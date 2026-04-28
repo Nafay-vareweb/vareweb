@@ -42,7 +42,6 @@ import {
 import { Card, CardContent } from '@/components/ui/card'
 import { toast } from 'sonner'
 import Navigation from '@/components/Navigation'
-import Footer from '@/components/Footer'
 import PageDecorations from '@/components/PageDecorations'
 import ParticleBackground from '@/components/ParticleBackground'
 
@@ -579,7 +578,6 @@ export default function CareersPage() {
         </DialogContent>
       </Dialog>
 
-      <Footer />
     </>
   )
 }

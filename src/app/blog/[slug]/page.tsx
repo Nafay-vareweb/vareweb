@@ -7,7 +7,6 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import ReactMarkdown from 'react-markdown';
 import Navigation from '@/components/Navigation';
-import Footer from '@/components/Footer';
 import ParticleBackground from '@/components/ParticleBackground';
 import { ArrowLeft, Calendar, User, Tag } from 'lucide-react';
 
@@ -89,7 +88,6 @@ export default function BlogPostPage() {
             </div>
           </div>
         </main>
-        <Footer />
       </>
     );
   }
@@ -110,7 +108,6 @@ export default function BlogPostPage() {
             </Link>
           </div>
         </main>
-        <Footer />
       </>
     );
   }
@@ -231,7 +228,6 @@ export default function BlogPostPage() {
           </div>
         </article>
       </main>
-      <Footer />
     </>
   );
 }
