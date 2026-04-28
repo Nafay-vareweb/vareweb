@@ -74,13 +74,15 @@ function VideoPopup({ isOpen, onClose, video }: VideoPopupProps) {
       {/* Backdrop */}
       <div
         ref={backdropRef}
-        className="absolute inset-0 bg-black/80 backdrop-blur-md"
+        className="absolute inset-0 bg-black/80 backdrop-blur-md z-0"
+        style={{ zIndex: 0 }}
       />
 
       {/* Content Container */}
       <div
         ref={contentRef}
         className="relative w-full max-w-5xl z-10"
+        style={{ zIndex: 10 }}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close Button */}
@@ -96,15 +98,16 @@ function VideoPopup({ isOpen, onClose, video }: VideoPopupProps) {
         <div className="grid grid-cols-1 md:grid-cols-[1fr_1fr] gap-6 md:gap-8 items-center">
           {/* LEFT: Video Player - Vertical Format (9:16) */}
           <div className="flex justify-center md:justify-end">
-            <div className="relative w-full max-w-xs aspect-[9/16] rounded-2xl overflow-hidden bg-black border border-white/10 shadow-2xl">
+            <div className="relative w-full max-w-xs aspect-[9/16] rounded-2xl overflow-hidden bg-black border border-white/10 shadow-2xl z-20" style={{ background: '#000', zIndex: 20 }}>
               <video
                 ref={videoRef}
                 src={video.videoUrl}
                 controls
                 autoPlay
                 preload="auto"
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover bg-black"
                 controlsList="nodownload"
+                style={{ zIndex: 21, background: '#000' }}
               />
             </div>
           </div>

@@ -621,6 +621,19 @@ function HeroSection() {
   const [typingPhase, setTypingPhase] = useState<'idle' | 'typing' | 'done'>('idle');
   const [isDiscountOpen, setIsDiscountOpen] = useState(false);
 
+  // Auto-open discount modal on first visit (once per session)
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const hasShown = sessionStorage.getItem('discountModalShown');
+    if (!hasShown) {
+      const timer = setTimeout(() => {
+        setIsDiscountOpen(true);
+        sessionStorage.setItem('discountModalShown', 'true');
+      }, 1800); // 1.8s delay after load
+      return () => clearTimeout(timer);
+    }
+  }, []);
+
   useEffect(() => {
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({ delay: 2.2 });
@@ -3196,6 +3209,7 @@ function ClientVideoReviewsSection() {
   ];
 
   const handleVideoClick = (video: typeof videoTestimonials[0]) => {
+    // Defensive: ensure click is not blocked by overlays
     setSelectedVideo(video);
     setIsPopupOpen(true);
   };
@@ -3278,7 +3292,11 @@ function ClientVideoReviewsSection() {
                 key={i}
                 ref={(el) => { if(cardsRef.current) cardsRef.current[i] = el; }}
                 className="video-card group cursor-pointer"
+                tabIndex={0}
+                role="button"
+                aria-label={`Play video review by ${video.name}`}
                 onClick={() => handleVideoClick(video)}
+                onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') handleVideoClick(video); }}
               >
                 <div className="relative h-full glass-card rounded-[32px] overflow-hidden border border-white/10 transition-all duration-500 hover:border-white/20 hover:shadow-2xl hover:shadow-purple-500/20">
                   {/* Vertical Thumbnail Area (9:16) */}
