@@ -5,7 +5,6 @@ import Link from 'next/link';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Navigation from '@/components/Navigation';
-import Footer from '@/components/Footer';
 import PageDecorations from '@/components/PageDecorations';
 import ParticleBackground from '@/components/ParticleBackground';
 import {
@@ -729,7 +728,6 @@ export default function ContactPage() {
           </div>
         </section>
       </main>
-      <Footer />
     </>
   );
 }

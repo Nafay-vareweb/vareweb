@@ -6,7 +6,6 @@ import { useParams } from 'next/navigation';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Navigation from '@/components/Navigation';
-import Footer from '@/components/Footer';
 import ParticleBackground from '@/components/ParticleBackground';
 import {
   Layers, ArrowRight, CheckCircle, Zap, Code, Search,
@@ -118,7 +117,6 @@ export default function ServiceDetailClient() {
             </Link>
           </div>
         </main>
-        <Footer />
       </>
     );
   }
@@ -445,7 +443,6 @@ export default function ServiceDetailClient() {
           </div>
         </section>
       </main>
-      <Footer />
     </>
   );
 }

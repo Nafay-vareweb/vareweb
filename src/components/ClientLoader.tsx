@@ -64,8 +64,6 @@ export default function ClientLoader({ children }: { children: React.ReactNode }
     if (prevPathRef.current === pathname) return;
     prevPathRef.current = pathname;
     
-    window.scrollTo({ top: 0 });
-    
     if (isNavigating.current) {
       isNavigating.current = false;
     } else {
@@ -96,7 +94,6 @@ export default function ClientLoader({ children }: { children: React.ReactNode }
       // If navigating into admin routes, skip the global page loader
       if (href.startsWith('/admin')) {
         e.preventDefault();
-        window.scrollTo({ top: 0 });
         router.push(href);
         return;
       }
@@ -108,7 +105,6 @@ export default function ClientLoader({ children }: { children: React.ReactNode }
       // Mark as navigating and show loader
       e.preventDefault();
       isNavigating.current = true;
-      window.scrollTo({ top: 0 });
       setShowLoader(true);
 
       // Navigate after a brief delay so the loader shows
@@ -127,14 +123,12 @@ export default function ClientLoader({ children }: { children: React.ReactNode }
       // Avoid showing loader for admin routes on history navigation
       const p = window.location.pathname;
       if (p.startsWith('/admin')) {
-        window.scrollTo({ top: 0 });
         return;
       }
       // Choose variant based on destination
       setLoaderVariant(p === '/' ? 'page' : 'simple');
       // Show loader immediately on popstate
       setShowLoader(true);
-      window.scrollTo({ top: 0 });
     };
 
     window.addEventListener('popstate', handlePopState);

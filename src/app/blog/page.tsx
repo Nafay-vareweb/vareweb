@@ -5,7 +5,6 @@ import Link from 'next/link';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Navigation from '@/components/Navigation';
-import Footer from '@/components/Footer';
 import PageDecorations from '@/components/PageDecorations';
 import ParticleBackground from '@/components/ParticleBackground';
 import { ArrowRight, FileText, Calendar, User, Mail, Send, Star, Sparkles, Target } from 'lucide-react';
@@ -373,7 +372,6 @@ export default function BlogListingPage() {
           </div>
         </section>
       </main>
-      <Footer />
     </>
   );
 }
