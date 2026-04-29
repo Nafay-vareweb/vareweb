@@ -4,7 +4,7 @@ import { useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { Mail, Instagram, Linkedin, Facebook, X, Send, Phone, MapPin } from 'lucide-react'
-import { SiPinterest } from 'react-icons/si'
+/* import { SiPinterest } from 'react-icons/si' */
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
 import { toast } from 'sonner'
@@ -278,7 +278,7 @@ export default function Footer() {
               className="text-gray-400 hover:text-[#6B2D71] transition-colors"
               aria-label="Pinterest"
             >
-              <SiPinterest size={20} />
+           {/*    <SiPinterest size={20} /> */}
             </a>
           </div>
 

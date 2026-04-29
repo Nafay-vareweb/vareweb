@@ -951,30 +951,6 @@ function HeroSection() {
       {/* Particle Background - reduced for performance on heavy pages */}
       <ParticleBackground count={100} connectLines={false} interactive={false} zIndex={5} />
 
-      {/* ========== Left Edge Discount Bar (NEW) ========== */}
-      <button
-        onClick={() => setIsDiscountOpen(true)}
-        className="hidden md:flex absolute left-0 top-0 bottom-0 z-20 w-[52px] bg-gradient-to-b from-red-600 to-red-700 flex-col items-center justify-center group hover:from-red-500 hover:to-red-600 transition-all duration-300 shadow-lg shadow-red-900/30"
-        aria-label="Get 50% discount"
-      >
-        <ShoppingBag className="w-5 h-5 text-white mb-6 group-hover:scale-110 transition-transform duration-300" />
-        <span
-          className="text-white text-[11px] font-bold tracking-[0.2em] uppercase whitespace-nowrap"
-          style={{ writingMode: 'vertical-rl', textOrientation: 'mixed' }}
-        >
-          Avail 50% Discount
-        </span>
-      </button>
-
-      {/* Mobile discount FAB */}
-      <button
-        onClick={() => setIsDiscountOpen(true)}
-        className="md:hidden absolute bottom-20 xs:bottom-24 right-4 z-20 flex items-center gap-2 px-3 xs:px-4 py-2 xs:py-2.5 rounded-full bg-red-600 text-white text-xs font-bold shadow-lg shadow-red-600/30 hover:bg-red-500 active:scale-95 transition-all duration-200"
-      >
-        <ShoppingBag className="w-3.5 h-3.5" />
-        50% OFF
-      </button>
-
       {/* ========== Main Content — Split Layout ========== */}
       <div className="relative z-10 max-w-8xl mx-auto px-4 sm:px-6 lg:px-8 md:pl-[88px] lg:pl-[120px] w-full pb-32 lg:pb-8">
         <div className="grid grid-cols-1 xl:grid-cols-5 gap-10 xl:gap-16 items-start">
