@@ -430,7 +430,7 @@ function DiscountModal({ isOpen, onClose }: { isOpen: boolean; onClose: () => vo
 
   return (
     <div
-      className="fixed inset-0 z-1 flex items-start sm:items-center justify-center p-4 pt-28 sm:pt-0"
+      className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-4 pt-28 sm:pt-0"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
@@ -2689,7 +2689,7 @@ function SkillsExpertiseSection() {
             {/* Left Side - Heading */}
             <div className="section-title">
               <h2 className="text-4xl md:text-5xl lg:text-6xl font-black text-white mb-8 leading-tight">
-                We're a <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple-light via-blue-400 to-vare-gold animate-pulse">creative agency</span> driven by design
+                We're a <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#EC008C] via-pink-400 to-[#FF48A5] animate-pulse">creative agency</span> driven by design
               </h2>
             </div>
 
@@ -2808,9 +2808,9 @@ function SkillsExpertiseSection() {
                   {skills.map((skill, idx) => (
                     <div
                       key={idx}
-                      className="flex items-center gap-4 text-white/80 font-semibold text-sm md:text-base flex-shrink-0 hover:text-vare-purple-light transition-all duration-300 hover:scale-105 cursor-pointer"
+                      className="flex items-center gap-4 text-white/80 font-semibold text-sm md:text-base flex-shrink-0 hover:text-[#EC008C] transition-all duration-300 hover:scale-105 cursor-pointer"
                     >
-                      <span className="text-vare-purple/60 group-hover:text-vare-gold transition-colors">●</span>
+                      <span className="text-[#EC008C]/60 group-hover:text-[#FF48A5] transition-colors">●</span>
                       <span>{skill}</span>
                     </div>
                   ))}
