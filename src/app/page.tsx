@@ -1005,16 +1005,16 @@ function HeroSection() {
                   <span className="invisible block whitespace-nowrap">Innovation</span>
 
                   {/* overlay the visible typed text and cursor so changes don't affect document flow */}
-                  <span className="absolute left-0 top-0 inline-flex items-baseline text-transparent bg-clip-text bg-gradient-to-r from-vare-gold via-yellow-400 to-amber-500 whitespace-nowrap">
+                  <span className="absolute left-0 top-0 inline-flex items-baseline text-transparent bg-clip-text bg-gradient-to-r from-[#EC008C] to-[#FF48A5] whitespace-nowrap">
                     <span className="inline-block align-baseline">{typedText}</span>
-                    <span className={`inline-block w-[4px] h-[0.9em] bg-vare-gold ml-[4px] align-baseline ${typingPhase === 'done' ? 'opacity-0' : 'animate-pulse'}`} />
+                    <span className={`inline-block w-[4px] h-[0.9em] bg-[#EC008C] ml-[4px] align-baseline ${typingPhase === 'done' ? 'opacity-0' : 'animate-pulse'}`} />
                   </span>
                 </div>
 
                 <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 mt-4 min-w-0">
                   <span className="word inline-block">Meets</span>
                   <span className="word inline-block">Creative</span>
-                  <span className="word inline-block text-vare-purple-light">Design</span>
+                  <span className="word inline-block text-[#EC008C]">Design</span>
                 </div>
               </div>
             </h1>
@@ -1579,11 +1579,11 @@ function ServicesSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
         {/* Header */}
         <div className="svc-header text-center mb-20">
-          <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-vare-purple-light text-xs font-bold uppercase tracking-widest mb-8">
+          <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-[#FF48A5] text-xs font-bold uppercase tracking-widest mb-8">
             Core Infrastructure
           </span>
-          <h2 className="text-5xl md:text-7xl lg:text-8xl font-black text-white mb-8 tracking-tighter leading-tight">
-            Innovative <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple-light to-blue-400">Solutions</span>
+          <h2 className="text-5xl md:text-7xl lg:text-8xl font-black text-white mb-8 leading-tight">
+            Innovative <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#EC008C] to-[#FF48A5]">Solutions</span>
           </h2>
           <p className="text-white/40 max-w-2xl mx-auto text-lg md:text-xl font-medium">
             Propelling brands into the future through elite technical architecture and visionary design.
@@ -2101,11 +2101,11 @@ function PortfolioSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="flex flex-col lg:flex-row items-start lg:items-end justify-between gap-8 md:gap-12 mb-16 md:mb-20">
           <div className="section-header lg:w-1/2">
-            <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-vare-purple-light text-xs font-bold uppercase tracking-widest mb-6 md:mb-8">
+            <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-[#FF48A5] text-xs font-bold uppercase tracking-widest mb-6 md:mb-8">
                Success Matrix
             </span>
             <h2 className="text-5xl md:text-7xl lg:text-8xl font-black text-white mb-0 leading-[1.1] md:leading-tight">
-              Case <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-gold via-yellow-300 to-yellow-500">Studies</span>
+              Case <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#EC008C] to-[#FF48A5]">Studies</span>
             </h2>
           </div>
           <div className="lg:w-1/2">
@@ -2157,7 +2157,7 @@ function PortfolioSection() {
                         <span className={`inline-block px-3 py-1 rounded-full text-[9px] md:text-[10px] font-black uppercase tracking-[0.2em] mb-4 md:mb-6 bg-gradient-to-r ${item.color} text-white`}>
                           {item.category}
                         </span>
-                        <h3 className="text-2xl sm:text-3xl lg:text-5xl font-black text-white tracking-tighter leading-tight mb-3 md:mb-6">
+                        <h3 className="text-2xl sm:text-3xl lg:text-5xl font-black text-white leading-tight mb-3 md:mb-6">
                           {item.title}
                         </h3>
                         <p className="text-white/50 text-sm md:text-lg leading-relaxed line-clamp-3 md:line-clamp-4">
@@ -2299,15 +2299,15 @@ function ProcessSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
         <div className="section-header text-center mb-16 md:mb-24 lg:mb-32">
-          <span className="inline-flex items-center gap-2 px-3 py-1 md:px-4 md:py-1.5 rounded-full bg-white/5 border border-white/10 text-vare-purple-light text-xs font-bold uppercase tracking-widest mb-4">
+          <span className="inline-flex items-center gap-2 px-3 py-1 md:px-4 md:py-1.5 rounded-full bg-white/5 border border-white/10 text-[#FF48A5] text-xs font-bold uppercase tracking-widest mb-4">
             <Route className="w-3 h-3 md:w-4 md:h-4" />
             Project Roadmap
           </span>
           <div className="text-xs md:text-sm font-medium text-white/60 uppercase tracking-[0.2em] mb-6 md:mb-8">
             Neural Protocol
           </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl xl:text-8xl font-black text-white mb-6 md:mb-8 tracking-tighter leading-tight">
-            Intelligence <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple-light to-blue-400">Flow</span>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl xl:text-8xl font-black text-white mb-6 md:mb-8 leading-tight">
+            Intelligence <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#EC008C] to-[#FF48A5]">Flow</span>
           </h2>
           <p className="text-white/40 max-w-2xl mx-auto text-base md:text-lg lg:text-xl font-medium px-4">
             A synaptic roadmap where each phase connects and evolves through intelligent data pathways.
@@ -2968,11 +2968,11 @@ function TestimonialsAndFAQSection() {
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="section-header text-center mb-20">
-          <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-white/[0.03] text-vare-purple-light text-xs font-bold uppercase tracking-widest mb-6 border border-white/[0.08]">
+          <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-white/[0.03] text-[#FF48A5] text-xs font-bold uppercase tracking-widest mb-6 border border-white/[0.08]">
              Client Success
           </span>
           <h2 className="text-4xl md:text-6xl font-black text-white mb-6">
-            Trusted by Leaders <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple-light to-blue-400">& Creators</span>
+            Trusted by Leaders <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#EC008C] to-[#FF48A5]">& Creators</span>
           </h2>
           <p className="text-white/50 max-w-2xl mx-auto text-lg leading-relaxed">
             Hear from our delighted customers and find answers to frequently asked questions.
@@ -3273,12 +3273,12 @@ function ClientVideoReviewsSection() {
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Section Header */}
           <div ref={headerRef} className="text-center mb-20 opacity-0">
-            <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-vare-purple/20 text-vare-purple-light text-xs font-bold uppercase tracking-widest mb-6 border border-white/10">
+            <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-vare-purple/20 text-[#FF48A5] text-xs font-bold uppercase tracking-widest mb-6 border border-white/10">
               <Quote className="w-4 h-4 mr-2 text-vare-gold" />
               Social Proof
             </span>
             <h2 className="text-3xl sm:text-5xl font-bold text-black mb-6">
-              Client Video <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple-dark to-blue-400">Reviews</span>
+              Client Video <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#EC008C] to-[#FF48A5]">Reviews</span>
             </h2>
             <p className="text-white/50 max-w-2xl mx-auto text-lg leading-relaxed">
               Real stories from business leaders who scaled with VareWeb
@@ -3424,12 +3424,12 @@ function WhyChooseUsSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="flex flex-col lg:flex-row gap-12 items-start mb-20">
           <div className="lg:w-1/2">
-            <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-white/[0.03] text-vare-purple-light text-xs font-bold uppercase tracking-widest mb-6 border border-white/[0.08]">
+            <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-white/[0.03] text-[#FF48A5] text-xs font-bold uppercase tracking-widest mb-6 border border-white/[0.08]">
                The Vare Difference
             </span>
-            <h2 className="text-5xl md:text-7xl font-black text-white leading-[1.1] tracking-tighter">
+            <h2 className="text-5xl md:text-7xl font-black text-white leading-[1.1]">
               DIGITAL SOLUTIONS <br />
-              BUILT FOR <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple-light to-blue-400">WHAT'S NEXT</span>
+              BUILT FOR <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#EC008C] to-[#FF48A5]">WHAT'S NEXT</span>
             </h2>
           </div>
           <div className="lg:w-1/2 lg:pt-12">
@@ -3784,15 +3784,15 @@ function NextLevelContactForm() {
         {/* Hero Title */}
         <div className="contact-title mb-20 text-center">
           <div className="inline-block mb-6">
-            <span className="relative inline-flex items-center px-6 py-2 rounded-full bg-gradient-to-r from-vare-purple/20 to-blue-500/20 border border-vare-purple/50 text-vare-purple-light text-xs font-black uppercase tracking-[0.2em] backdrop-blur-xl">
+            <span className="relative inline-flex items-center px-6 py-2 rounded-full bg-gradient-to-r from-vare-purple/20 to-blue-500/20 border border-vare-purple/50 text-[#FF48A5] text-xs font-black uppercase tracking-[0.2em] backdrop-blur-xl">
               <span className="absolute -left-2 w-2 h-2 bg-vare-gold rounded-full animate-pulse" />
               Let's Build Together
               <span className="absolute -right-2 w-2 h-2 bg-blue-400 rounded-full animate-pulse" style={{ animationDelay: '0.5s' }} />
             </span>
           </div>
-          <h2 className="text-5xl md:text-7xl lg:text-8xl font-black text-white mb-8 leading-[1.1] tracking-tighter">
+          <h2 className="text-5xl md:text-7xl lg:text-8xl font-black text-white mb-8 leading-[1.1]">
             Transform Your <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple-light via-blue-400 via-35% to-vare-gold animate-pulse">Vision Into Reality</span>
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#EC008C] to-[#FF48A5] animate-pulse">Vision Into Reality</span>
           </h2>
           <p className="text-white/70 max-w-3xl mx-auto text-lg md:text-xl leading-relaxed font-medium">
             Every project starts with a conversation. Share your vision and let's create something extraordinary together that will captivate your audience.
@@ -4119,7 +4119,7 @@ function CTABannerSection() {
           <span className="absolute inset-0 -z-10 blur-3xl opacity-20 bg-gradient-to-r from-vare-gold via-yellow-300 to-vare-gold" />
           Ready to Build Something
           <br />
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-gold via-yellow-300 to-vare-gold bg-[length:200%_auto]" style={{ animation: 'shimmer 3s linear infinite' }}>
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#EC008C] via-pink-300 to-[#FF48A5] bg-[length:200%_auto]" style={{ animation: 'shimmer 3s linear infinite' }}>
             Extraordinary?
           </span>
         </h2>

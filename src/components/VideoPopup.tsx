@@ -74,7 +74,7 @@ function VideoPopup({ isOpen, onClose, video }: VideoPopupProps) {
       {/* Backdrop */}
       <div
         ref={backdropRef}
-        className="absolute inset-0 bg-black/80 backdrop-blur-md z-0"
+        className="absolute inset-0 bg-black z-0"
         style={{ zIndex: 0 }}
       />
 
@@ -94,6 +94,10 @@ function VideoPopup({ isOpen, onClose, video }: VideoPopupProps) {
           <X className="w-6 h-6" />
         </button>
 
+        {/* DEBUG: Test Box and Text */}
+        <div style={{ width: '100%', height: 200, background: 'yellow', color: 'black', fontSize: 32, display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 32 }}>
+          MODAL CONTENT TEST
+        </div>
         {/* Horizontal Layout: Video left, Text right */}
         <div className="grid grid-cols-1 md:grid-cols-[1fr_1fr] gap-6 md:gap-8 items-center">
           {/* LEFT: Video Player - Vertical Format (9:16) */}
@@ -107,7 +111,7 @@ function VideoPopup({ isOpen, onClose, video }: VideoPopupProps) {
                 preload="auto"
                 className="w-full h-full object-cover bg-black"
                 controlsList="nodownload"
-                style={{ zIndex: 21, background: '#000' }}
+                style={{ zIndex: 21, background: '#000', border: '3px solid red' }}
               />
             </div>
           </div>

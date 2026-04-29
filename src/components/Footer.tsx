@@ -3,7 +3,8 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
-import { Mail, Instagram, Linkedin, Send, Phone, MapPin } from 'lucide-react'
+import { Mail, Instagram, Linkedin, Facebook, X, Send, Phone, MapPin } from 'lucide-react'
+import { SiPinterest } from 'react-icons/si'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
 import { toast } from 'sonner'
@@ -49,22 +50,21 @@ export default function Footer() {
 
   const footerLinks = {
     about: [
-      { label: 'ABOUT US', href: '/about' },
-      { label: 'FOR BRANDS', href: '/about#brands' },
-      { label: 'FOR PARTNERS', href: '/about#partners' },
-      { label: 'MARKETING', href: '/services' },
-      { label: 'PARTNERS', href: '/contact' },
+      { label: 'Who We Are', href: '/about' },
+      { label: 'Our Mission', href: '/about#mission' },
+      { label: 'Leadership', href: '/pricing' },
+      { label: 'Join Our Team', href: '/careers' },
+      { label: 'Press & Media', href: '/blog' },
     ],
     technology: [
-      { label: 'TECHNOLOGY', href: '/services' },
-      { label: 'CASE STUDIES', href: '/portfolio' },
-      { label: 'NEWS', href: '/blog' },
-      { label: 'CAREERS', href: '/careers' },
+      { label: 'What We Build', href: '/services' },
+      { label: 'Success Stories', href: '/portfolio' },
+      { label: 'Innovation Lab', href: '/newsletter' },
     ],
     contact: [
-      { label: 'CONTACT', href: '/contact' },
-      { label: 'PRIVACY POLICY', href: '/privacy' },
-      { label: 'COOKIE POLICY', href: '/privacy#cookies' },
+      { label: 'Support Center', href: '/contact' },
+      { label: 'Legal & Privacy', href: '/privacy' },
+      { label: 'User Terms', href: '/terms' },
     ],
   }
 
@@ -76,9 +76,6 @@ export default function Footer() {
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6 sm:gap-8 pb-8 border-b border-gray-800">
           {/* Brand Section */}
           <div className="flex items-center gap-3">
-            <div className="text-2xl sm:text-3xl lg:text-4xl font-bold text-amber-400">
-              VAREWEB
-            </div>
             <Image
               src="/logo.png"
               alt="VareWeb Logo"
@@ -86,11 +83,14 @@ export default function Footer() {
               height={48}
               className="w-10 h-10 sm:w-12 sm:h-12 object-contain"
             />
+            <div className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#6B2D71]">
+              VAREWEB
+            </div>
           </div>
 
           {/* Tagline Section */}
           <div className="lg:text-right">
-            <p className="text-base sm:text-lg lg:text-xl font-bold text-amber-400 max-w-md">
+            <p className="text-base sm:text-lg lg:text-xl font-bold text-[#6B2D71] max-w-md">
               TURNING DIGITAL DREAMS INTO REALITY
             </p>
           </div>
@@ -149,10 +149,10 @@ export default function Footer() {
                       rel={contact.label === 'Address' ? 'noopener noreferrer' : undefined}
                       className="flex items-start gap-3 hover:opacity-80 transition-opacity group"
                     >
-                      <Icon size={18} className="text-amber-400 mt-1 flex-shrink-0 group-hover:scale-110 transition-transform" />
+                      <Icon size={18} className="text-[#6B2D71] mt-1 flex-shrink-0 group-hover:scale-110 transition-transform" />
                       <div>
                         <p className="text-xs text-gray-400">{contact.label}</p>
-                        <p className="text-xs sm:text-sm font-semibold text-amber-400 hover:text-amber-300 transition-colors break-words">
+                        <p className="text-xs sm:text-sm font-semibold text-[#6B2D71] hover:text-[#3A1A70] transition-colors break-words">
                           {contact.value}
                         </p>
                       </div>
@@ -168,14 +168,15 @@ export default function Footer() {
             {/* Column 1 - About */}
             <div>
               <h3 className="text-xs sm:text-sm font-bold tracking-wide mb-4 border-b border-gray-700 pb-3">
-                ABOUT US
+                WHO WE ARE
               </h3>
               <ul className="space-y-2 sm:space-y-3">
                 {footerLinks.about.map((link) => (
                   <li key={link.label}>
                     <Link
                       href={link.href}
-                      className="text-xs sm:text-sm text-gray-300 hover:text-amber-400 transition-colors"
+                      className="text-xs sm:text-sm text-gray-300 hover:text-[#6B2D71] transition-colors"
+                      target={link.href.startsWith('http') ? '_blank' : undefined}
                     >
                       {link.label}
                     </Link>
@@ -184,17 +185,18 @@ export default function Footer() {
               </ul>
             </div>
 
-            {/* Column 2 - Technology */}
+            {/* Column 2 - Tech & Projects */}
             <div>
               <h3 className="text-xs sm:text-sm font-bold tracking-wide mb-4 border-b border-gray-700 pb-3">
-                TECHNOLOGY
+                OUR WORK
               </h3>
               <ul className="space-y-2 sm:space-y-3">
                 {footerLinks.technology.map((link) => (
                   <li key={link.label}>
                     <Link
                       href={link.href}
-                      className="text-xs sm:text-sm text-gray-300 hover:text-amber-400 transition-colors"
+                      className="text-xs sm:text-sm text-gray-300 hover:text-[#6B2D71] transition-colors"
+                      target={link.href.startsWith('http') ? '_blank' : undefined}
                     >
                       {link.label}
                     </Link>
@@ -203,17 +205,17 @@ export default function Footer() {
               </ul>
             </div>
 
-            {/* Column 3 - Contact */}
+            {/* Column 3 - Connect */}
             <div>
               <h3 className="text-xs sm:text-sm font-bold tracking-wide mb-4 border-b border-gray-700 pb-3">
-                CONTACT
+                CONNECT
               </h3>
               <ul className="space-y-2 sm:space-y-3">
                 {footerLinks.contact.map((link) => (
                   <li key={link.label}>
                     <Link
                       href={link.href}
-                      className="text-xs sm:text-sm text-gray-300 hover:text-amber-400 transition-colors"
+                      className="text-xs sm:text-sm text-gray-300 hover:text-[#6B2D71] transition-colors"
                     >
                       {link.label}
                     </Link>
@@ -237,7 +239,7 @@ export default function Footer() {
               href="https://instagram.com/vareweb"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-gray-400 hover:text-amber-400 transition-colors"
+              className="text-gray-400 hover:text-[#6B2D71] transition-colors"
               aria-label="Instagram"
             >
               <Instagram size={20} />
@@ -246,16 +248,43 @@ export default function Footer() {
               href="https://linkedin.com/company/vareweb"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-gray-400 hover:text-amber-400 transition-colors"
+              className="text-gray-400 hover:text-[#6B2D71] transition-colors"
               aria-label="LinkedIn"
             >
               <Linkedin size={20} />
+            </a>
+            <a
+              href="https://facebook.com/vareweb"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-gray-400 hover:text-[#6B2D71] transition-colors"
+              aria-label="Facebook"
+            >
+              <Facebook size={20} />
+            </a>
+            <a
+              href="https://twitter.com/vareweb"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-gray-400 hover:text-[#6B2D71] transition-colors"
+              aria-label="X/Twitter"
+            >
+              <X size={20} />
+            </a>
+            <a
+              href="https://pinterest.com/vareweb"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-gray-400 hover:text-[#6B2D71] transition-colors"
+              aria-label="Pinterest"
+            >
+              <SiPinterest size={20} />
             </a>
           </div>
 
           {/* Website By */}
           <div className="text-xs text-gray-400">
-            Website by <span className="text-amber-400">VareWeb</span>
+            Website by <span className="text-[#6B2D71]">VareWeb</span>
           </div>
         </div>
       </div>
