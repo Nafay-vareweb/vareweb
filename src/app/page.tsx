@@ -2,12 +2,14 @@
 
 import { useEffect, useRef, useState, useCallback } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { MotionPathPlugin } from 'gsap/MotionPathPlugin';
 import Navigation from '@/components/Navigation';
 import ParticleBackground from '@/components/ParticleBackground';
 import VideoPopup from '@/components/VideoPopup';
+import AnimatedDiscountModal from '@/components/AnimatedDiscountModal';
 import {
   Smartphone, RefreshCw, Palette, Search, ShoppingCart,
   Star, MousePointer, Target, TrendingDown, ArrowRight, ChevronLeft, ChevronRight, ChevronDown, Quote,
@@ -16,7 +18,7 @@ import {
   Layout, Monitor, Cpu, FileText,
   Briefcase, Heart, UserCircle, Globe, Play,
   Rocket, ShoppingBag, Lock, MoreHorizontal, X, MessageSquare, Bell, Send, Bookmark, Image,
-  Route, ArrowDown, Mail, Phone, MapPin, User,
+  Route, ArrowDown, Mail, Phone, MapPin, User, Database, DollarSign,
 } from 'lucide-react';
 
 gsap.registerPlugin(ScrollTrigger, MotionPathPlugin);
@@ -390,221 +392,6 @@ function BrowserFramesRotator({ count = 3, width = 460, widths }: { count?: numb
 // The right-side hero image carousel was replaced with a concise technical rotator component
 // that cycles through 3-4 highlighted services (Website, Mobile, GHL workflows, eCommerce).
 
-// ==================== DISCOUNT MODAL ====================
-function DiscountModal({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) {
-  const modalRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (!isOpen) return;
-
-    if (modalRef.current) {
-      gsap.fromTo(modalRef.current,
-        { scale: 0.85, opacity: 0, y: 50 },
-        { scale: 1, opacity: 1, y: 0, duration: 0.5, ease: 'back.out(1.4)' }
-      );
-    }
-
-    document.body.style.overflow = 'hidden';
-
-    return () => {
-      document.body.style.overflow = '';
-    };
-  }, [isOpen]);
-
-  useEffect(() => {
-    const handleEscape = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    if (isOpen) {
-      window.addEventListener('keydown', handleEscape);
-    }
-    return () => window.removeEventListener('keydown', handleEscape);
-  }, [isOpen, onClose]);
-
-  if (!isOpen) return null;
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    onClose();
-  };
-
-  return (
-    <div
-      className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-4 pt-28 sm:pt-0"
-      onClick={onClose}
-      role="dialog"
-      aria-modal="true"
-      aria-label="Discount Offer"
-    >
-      {/* Backdrop */}
-      <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" />
-
-      {/* Modal Container */}
-      <div
-        ref={modalRef}
-        className="relative max-w-4xl w-full max-h-[90vh] overflow-y-auto rounded-2xl overflow-hidden shadow-2xl grid grid-cols-1 md:grid-cols-[45%_55%]"
-        onClick={(e) => e.stopPropagation()}
-      >
-        {/* Close button */}
-        <button
-          onClick={onClose}
-          className="absolute top-4 right-4 z-10 w-9 h-9 flex items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20 transition-colors"
-          aria-label="Close modal"
-        >
-          <X className="w-4 h-4" />
-        </button>
-
-        {/* LEFT COLUMN — Black bg with rocket + stars */}
-        <div className="relative bg-black flex flex-col items-center justify-center p-6 xs:p-8 min-h-[240px] sm:min-h-[260px] md:min-h-[480px] overflow-hidden">
-          {/* Star field */}
-          {Array.from({ length: 30 }).map((_, i) => (
-            <div
-              key={i}
-              className="absolute rounded-full bg-white animate-star-twinkle"
-              style={{
-                left: `${(i * 37 + 13) % 100}%`,
-                top: `${(i * 53 + 7) % 100}%`,
-                width: `${1 + (i % 3)}px`,
-                height: `${1 + (i % 3)}px`,
-                animationDelay: `${(i * 0.17) % 3}s`,
-                animationDuration: `${1.5 + (i % 3) * 0.7}s`,
-              }}
-            />
-          ))}
-
-          {/* Rocket SVG */}
-          <svg
-            viewBox="0 0 80 100"
-            fill="none"
-            className="w-16 h-20 xs:w-20 xs:h-24 mb-4 xs:mb-6 animate-rocket-float relative z-10"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <path
-              d="M40 8C40 8 25 22 25 50C25 58 31 66 40 66C49 66 55 58 55 50C55 22 40 8 40 8Z"
-              fill="url(#rocketBodyGrad)"
-              stroke="rgba(255,255,255,0.15)"
-              strokeWidth="0.5"
-            />
-            <circle cx="40" cy="42" r="6" fill="#0f0f1a" stroke="rgba(255,255,255,0.25)" strokeWidth="0.5" />
-            <circle cx="40" cy="42" r="4.5" fill="#818cf8" />
-            <circle cx="38" cy="40" r="1.5" fill="rgba(255,255,255,0.4)" />
-            <path d="M25 50L16 62L27 56Z" fill="#ef4444" />
-            <path d="M55 50L64 62L53 56Z" fill="#ef4444" />
-            <path d="M33 62L40 72L47 62Z" fill="#dc2626" />
-            <path d="M34 66C34 66 37 82 40 88C43 82 46 66 46 66" fill="#f59e0b" opacity="0.9">
-              <animate attributeName="d" dur="0.3s" repeatCount="indefinite"
-                values="M34 66C34 66 37 82 40 88C43 82 46 66 46 66;M34 66C34 66 36 78 40 85C44 78 46 66 46 66;M34 66C34 66 37 82 40 88C43 82 46 66 46 66" />
-            </path>
-            <path d="M36 66C36 66 38 76 40 80C42 76 44 66 44 66" fill="#ef4444" opacity="0.9">
-              <animate attributeName="d" dur="0.2s" repeatCount="indefinite"
-                values="M36 66C36 66 38 76 40 80C42 76 44 66 44 66;M36 66C36 66 39 73 40 77C41 73 44 66 44 66;M36 66C36 66 38 76 40 80C42 76 44 66 44 66" />
-            </path>
-            <path d="M38 66C38 66 39 72 40 74C41 72 42 66 42 66" fill="#fbbf24" />
-            <defs>
-              <linearGradient id="rocketBodyGrad" x1="25" y1="8" x2="55" y2="66" gradientUnits="userSpaceOnUse">
-                <stop stopColor="#e0e7ff" />
-                <stop offset="0.5" stopColor="#c7d2fe" />
-                <stop offset="1" stopColor="#a5b4fc" />
-              </linearGradient>
-            </defs>
-          </svg>
-
-          {/* Headline */}
-          <div className="text-center relative z-10">
-            <h2 className="text-3xl font-bold text-white mb-1">
-              Get{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-pink-400 to-fuchsia-400">
-                50% OFF
-              </span>
-            </h2>
-            <p className="text-sm text-white/50">On All Services</p>
-          </div>
-        </div>
-
-        {/* RIGHT COLUMN — Deep purple with form */}
-        <div className="bg-[#1e0a3a] p-6 sm:p-8 flex flex-col justify-center">
-          <span className="inline-flex items-center self-start px-3 py-1 rounded-full bg-red-500/15 text-red-400 text-xs font-bold uppercase tracking-wider mb-5">
-            <Rocket className="w-3 h-3 mr-1.5" />
-            Limited Offer
-          </span>
-
-          <h3 className="text-xl sm:text-2xl font-bold text-white mb-2">
-            Launch Your Website Today
-          </h3>
-          <p className="text-sm text-white/50 mb-6">
-            Don&apos;t miss this limited-time opportunity. Get a premium website at half the price!
-          </p>
-
-          <form onSubmit={handleSubmit} className="space-y-3">
-            <input
-              type="text"
-              placeholder="Your Name"
-              required
-              className="w-full px-4 py-3 rounded-xl bg-white/[0.06] border border-white/[0.1] text-white placeholder:text-white/30 text-sm focus:outline-none focus:border-purple-500/50 focus:bg-white/[0.08] transition-all duration-200"
-            />
-            <input
-              type="tel"
-              placeholder="Phone Number"
-              required
-              className="w-full px-4 py-3 rounded-xl bg-white/[0.06] border border-white/[0.1] text-white placeholder:text-white/30 text-sm focus:outline-none focus:border-purple-500/50 focus:bg-white/[0.08] transition-all duration-200"
-            />
-            <input
-              type="email"
-              placeholder="Email Address"
-              required
-              className="w-full px-4 py-3 rounded-xl bg-white/[0.06] border border-white/[0.1] text-white placeholder:text-white/30 text-sm focus:outline-none focus:border-purple-500/50 focus:bg-white/[0.08] transition-all duration-200"
-            />
-            <div className="relative">
-              <select
-                required
-                defaultValue=""
-                className="w-full px-4 py-3 rounded-xl bg-white/[0.06] border border-white/[0.1] text-white/60 text-sm focus:outline-none focus:border-purple-500/50 focus:bg-black transition-all duration-200 appearance-none cursor-pointer"
-                style={{
-                  backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='rgba(255,255,255,0.35)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E")`,
-                  backgroundRepeat: 'no-repeat',
-                  backgroundPosition: 'right 16px center',
-                }}
-              >
-                <option value="" disabled>Select Service</option>
-                <option value="web-design">Web Design</option>
-                <option value="mobile-apps">Mobile Apps</option>
-                <option value="ecommerce">eCommerce Development</option>
-                <option value="performance">Performance Optimization</option>
-                <option value="custom-software">Custom Software</option>
-                <option value="digital-marketing">Digital Marketing</option>
-                <option value="social-media">Social Media Management</option>
-                <option value="brand-identity">Brand Identity</option>
-              </select>
-            </div>
-
-            <button
-              type="submit"
-              className="w-full py-3.5 rounded-xl bg-gradient-to-r from-purple-600 to-fuchsia-500 text-white font-semibold text-sm hover:from-purple-500 hover:to-fuchsia-400 hover:shadow-lg hover:shadow-purple-500/25 transform hover:-translate-y-0.5 transition-all duration-300"
-            >
-              Claim My Discount
-            </button>
-          </form>
-
-          {/* Trust indicators */}
-          <div className="flex items-center justify-center gap-4 sm:gap-5 mt-5">
-            <span className="flex items-center gap-1 text-[11px] text-white/40">
-              <Lock className="w-3 h-3" />
-              No Spam
-            </span>
-            <span className="flex items-center gap-1 text-[11px] text-white/40">
-              <Zap className="w-3 h-3" />
-              Instant Quote
-            </span>
-            <span className="flex items-center gap-1 text-[11px] text-white/40">
-              <MessageSquare className="w-3 h-3" />
-              Free Consult
-            </span>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
 
 function HeroSection() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -619,20 +406,9 @@ function HeroSection() {
   const trustBadgesRef = useRef<HTMLDivElement>(null);
   const [typedText, setTypedText] = useState('Growth');
   const [typingPhase, setTypingPhase] = useState<'idle' | 'typing' | 'done'>('idle');
-  const [isDiscountOpen, setIsDiscountOpen] = useState(false);
 
-  // Auto-open discount modal on first visit (once per session)
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    const hasShown = sessionStorage.getItem('discountModalShown');
-    if (!hasShown) {
-      const timer = setTimeout(() => {
-        setIsDiscountOpen(true);
-        sessionStorage.setItem('discountModalShown', 'true');
-      }, 1800); // 1.8s delay after load
-      return () => clearTimeout(timer);
-    }
-  }, []);
+
+
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -841,22 +617,6 @@ function HeroSection() {
   useEffect(() => {
     const el = slideContainerRef.current;
     if (!el) return;
-      const blogHeader = sectionRef.current?.querySelector('.section-header');
-      if (blogHeader) {
-        gsap.fromTo(
-          blogHeader,
-          { y: 30, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.7, ease: 'power3.out', scrollTrigger: { trigger: sectionRef.current, start: 'top 75%' } }
-        );
-      }
-      const blogCards = sectionRef.current?.querySelectorAll('.blog-card');
-      if (blogCards && blogCards.length) {
-        gsap.fromTo(
-          blogCards,
-          { y: 60, opacity: 0, scale: 0.98 },
-          { y: 0, opacity: 1, scale: 1, duration: 0.75, stagger: 0.1, ease: 'power3.out', scrollTrigger: { trigger: sectionRef.current, start: 'top 80%' } }
-        );
-      }
 
     const ctx = gsap.context(() => {
       const bars = Array.from(el.querySelectorAll<HTMLElement>('.hero-bar'));
@@ -886,6 +646,7 @@ function HeroSection() {
 
   return (
     <>
+    <AnimatedDiscountModal />
     <section
       id="hero"
       ref={sectionRef}
@@ -951,29 +712,7 @@ function HeroSection() {
       {/* Particle Background - reduced for performance on heavy pages */}
       <ParticleBackground count={100} connectLines={false} interactive={false} zIndex={5} />
 
-      {/* ========== Left Edge Discount Bar (NEW) ========== */}
-      <button
-        onClick={() => setIsDiscountOpen(true)}
-        className="hidden md:flex absolute left-0 top-0 bottom-0 z-20 w-[52px] bg-gradient-to-b from-red-600 to-red-700 flex-col items-center justify-center group hover:from-red-500 hover:to-red-600 transition-all duration-300 shadow-lg shadow-red-900/30"
-        aria-label="Get 50% discount"
-      >
-        <ShoppingBag className="w-5 h-5 text-white mb-6 group-hover:scale-110 transition-transform duration-300" />
-        <span
-          className="text-white text-[11px] font-bold tracking-[0.2em] uppercase whitespace-nowrap"
-          style={{ writingMode: 'vertical-rl', textOrientation: 'mixed' }}
-        >
-          Avail 50% Discount
-        </span>
-      </button>
 
-      {/* Mobile discount FAB */}
-      <button
-        onClick={() => setIsDiscountOpen(true)}
-        className="md:hidden absolute bottom-20 xs:bottom-24 right-4 z-20 flex items-center gap-2 px-3 xs:px-4 py-2 xs:py-2.5 rounded-full bg-red-600 text-white text-xs font-bold shadow-lg shadow-red-600/30 hover:bg-red-500 active:scale-95 transition-all duration-200"
-      >
-        <ShoppingBag className="w-3.5 h-3.5" />
-        50% OFF
-      </button>
 
       {/* ========== Main Content — Split Layout ========== */}
       <div className="relative z-10 max-w-8xl mx-auto px-4 sm:px-6 lg:px-8 md:pl-[88px] lg:pl-[120px] w-full pb-32 lg:pb-8">
@@ -1088,8 +827,7 @@ function HeroSection() {
       </div>
     </section>
 
-    {/* Discount Modal (rendered outside section to avoid overflow:hidden clipping) */}
-    <DiscountModal isOpen={isDiscountOpen} onClose={() => setIsDiscountOpen(false)} />
+
     </>
   );
 }
@@ -1099,58 +837,39 @@ function HeroSection() {
 function TrustedBySection() {
   const sectionRef = useRef<HTMLElement>(null);
   const row1TrackRef = useRef<HTMLDivElement>(null);
-  const row2TrackRef = useRef<HTMLDivElement>(null);
   const row1ContainerRef = useRef<HTMLDivElement>(null);
-  const row2ContainerRef = useRef<HTMLDivElement>(null);
   const row1Controls = useRef<{
     pauseScroll: () => void;
     resumeScroll: () => void;
   } | null>(null);
-  const row2Controls = useRef<{
-    pauseScroll: () => void;
-    resumeScroll: () => void;
-  } | null>(null);
 
-  const companiesTop = [
-    { name: 'Google', icon: Globe },
-    { name: 'Microsoft', icon: Monitor },
-    { name: 'Amazon', icon: ShoppingCart },
-    { name: 'Tesla', icon: Zap },
-    { name: 'Apple', icon: Smartphone },
-    { name: 'Meta', icon: Users },
-    { name: 'Netflix', icon: Layers },
-    { name: 'Spotify', icon: Heart },
+  const companies = [
+    { name: 'Quantum', icon: Zap, color: 'text-blue-400' },
+    { name: 'Aether', icon: Globe, color: 'text-emerald-400' },
+    { name: 'Velocity', icon: Rocket, color: 'text-purple-400' },
+    { name: 'Prism', icon: Layers, color: 'text-pink-400' },
+    { name: 'Nexus', icon: Cpu, color: 'text-amber-400' },
+    { name: 'Stellar', icon: Star, color: 'text-blue-500' },
+    { name: 'Horizon', icon: Target, color: 'text-red-400' },
+    { name: 'Pulse', icon: Heart, color: 'text-rose-400' },
+    { name: 'Cloudify', icon: Globe, color: 'text-cyan-400' },
+    { name: 'BitLogic', icon: Code, color: 'text-indigo-400' },
+    { name: 'DataCore', icon: Database, color: 'text-blue-400' },
+    { name: 'Alpha', icon: Target, color: 'text-orange-400' },
   ];
 
-  const companiesBottom = [
-    { name: 'Stripe', icon: ShoppingBag },
-    { name: 'Intel', icon: Cpu },
-    { name: 'GitHub', icon: Code },
-    { name: 'Notion', icon: FileText },
-    { name: 'Vercel', icon: Rocket },
-    { name: 'Upwork', icon: Briefcase },
-    { name: 'Cloud', icon: Globe },
-    { name: 'Dribbble', icon: Play },
-  ];
-
-  const allCompaniesTop = [...companiesTop, ...companiesTop, ...companiesTop, ...companiesTop];
-  const allCompaniesBottom = [...companiesBottom, ...companiesBottom, ...companiesBottom, ...companiesBottom];
+  const allCompanies = [...companies, ...companies, ...companies, ...companies];
 
   // GSAP-powered auto-scroll + snap-to-hover
   useEffect(() => {
     const track1 = row1TrackRef.current;
-    const track2 = row2TrackRef.current;
-    const container1 = row1ContainerRef.current;
-    const container2 = row2ContainerRef.current;
-    if (!track1 || !track2 || !container1 || !container2) return;
+    if (!track1) return;
 
     const speed = 0.5;
     let raf1 = 0;
-    let raf2 = 0;
     let isHovered1 = false;
-    let isHovered2 = false;
-    // Pause auto-scroll when section isn't visible to reduce CPU usage
     let isSectionVisible = false;
+
     const io = new IntersectionObserver((entries) => {
       entries.forEach((entry) => { isSectionVisible = entry.isIntersecting; });
     }, { threshold: 0 });
@@ -1160,52 +879,33 @@ function TrustedBySection() {
       const firstCard = track.children[0] as HTMLElement;
       if (!firstCard) return 1;
       const style = window.getComputedStyle(track);
-      const gap = parseFloat(style.gap) || 16;
+      const gap = parseFloat(style.gap) || 24;
       return (firstCard.offsetWidth + gap) * setCount;
     };
 
-    const w1 = getOneSetWidth(track1, companiesTop.length);
-    const w2 = getOneSetWidth(track2, companiesBottom.length);
+    const w = getOneSetWidth(track1, companies.length);
 
     gsap.set(track1, { x: 0 });
-    gsap.set(track2, { x: -w2 });
 
-    const animate1 = () => {
+    const animate = () => {
       if (!isHovered1 && isSectionVisible) {
         const cx = gsap.getProperty(track1, 'x') as number;
         let nx = cx - speed;
-        if (nx <= -w1) nx += w1;
+        if (nx <= -w) nx += w;
         gsap.set(track1, { x: nx });
       }
-      raf1 = requestAnimationFrame(animate1);
+      raf1 = requestAnimationFrame(animate);
     };
 
-    const animate2 = () => {
-      if (!isHovered2 && isSectionVisible) {
-        const cx = gsap.getProperty(track2, 'x') as number;
-        let nx = cx + speed;
-        if (nx >= 0) nx -= w2;
-        gsap.set(track2, { x: nx });
-      }
-      raf2 = requestAnimationFrame(animate2);
-    };
-
-    raf1 = requestAnimationFrame(animate1);
-    raf2 = requestAnimationFrame(animate2);
+    raf1 = requestAnimationFrame(animate);
 
     row1Controls.current = {
       pauseScroll: () => { isHovered1 = true; },
       resumeScroll: () => { isHovered1 = false; },
     };
 
-    row2Controls.current = {
-      pauseScroll: () => { isHovered2 = true; },
-      resumeScroll: () => { isHovered2 = false; },
-    };
-
     return () => {
       cancelAnimationFrame(raf1);
-      cancelAnimationFrame(raf2);
       if (io) io.disconnect();
     };
   }, []);
@@ -1236,109 +936,68 @@ function TrustedBySection() {
   }, []);
 
   return (
-    <section ref={sectionRef} className="py-20 sm:py-24 bg-[#5B2C68] overflow-hidden relative">
-      <div className="absolute inset-0 bg-gradient-to-br from-[#0a0612] via-[#1a0f2e] to-[#0d0820] opacity-50" />
-      {/* Floating 3D decorative elements */}
-      <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
-        {/* Rotating wireframe cube 1 */}
-        <div
-          className="absolute top-[12%] left-[7%] w-8 h-8"
-          style={{ transformStyle: 'preserve-3d', animation: 'trustSpin3d 12s linear infinite' }}
-        >
-          <div className="absolute inset-0 border border-purple-400/20 rounded-sm" />
-          <div className="absolute inset-0 border border-purple-400/20 rounded-sm" style={{ transform: 'rotateY(60deg)' }} />
-          <div className="absolute inset-0 border border-purple-400/20 rounded-sm" style={{ transform: 'rotateY(120deg)' }} />
-        </div>
-        {/* Glowing sphere */}
-        <div
-          className="absolute top-[20%] right-[10%] w-6 h-6 rounded-full bg-gradient-to-br from-amber-400/20 to-amber-600/5"
-          style={{ animation: 'float-slow 8s ease-in-out infinite', boxShadow: '0 0 20px rgba(245,158,11,0.15)' }}
-        />
-        {/* Rotating wireframe cube 2 */}
-        <div
-          className="absolute bottom-[18%] left-[12%] w-6 h-6"
-          style={{ transformStyle: 'preserve-3d', animation: 'trustSpin3d 16s linear infinite reverse' }}
-        >
-          <div className="absolute inset-0 border border-purple-400/15 rounded-sm" />
-          <div className="absolute inset-0 border border-purple-400/15 rounded-sm" style={{ transform: 'rotateY(60deg)' }} />
-          <div className="absolute inset-0 border border-purple-400/15 rounded-sm" style={{ transform: 'rotateY(120deg)' }} />
-        </div>
-        {/* Floating sphere 2 */}
-        <div
-          className="absolute bottom-[25%] right-[8%] w-5 h-5 rounded-full bg-gradient-to-br from-purple-400/20 to-purple-600/5"
-          style={{ animation: 'float-slow 10s ease-in-out infinite 3s', boxShadow: '0 0 15px rgba(124,77,187,0.2)' }}
-        />
-        {/* Small floating dots */}
-        <div className="absolute top-[45%] left-[4%] w-3 h-3 rounded-full bg-amber-400/25" style={{ animation: 'float-slow 7s ease-in-out infinite 1s' }} />
-        <div className="absolute top-[55%] right-[5%] w-2.5 h-2.5 rounded-full bg-purple-300/25" style={{ animation: 'float-slow 9s ease-in-out infinite 5s' }} />
+    <section ref={sectionRef} className="py-24 sm:py-32 bg-background overflow-hidden relative">
+      {/* Dynamic Background Elements */}
+      <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-vare-purple/10 rounded-full blur-[120px] mix-blend-screen opacity-50" />
+        <div className="absolute bottom-0 right-1/4 w-[600px] h-[600px] bg-blue-600/5 rounded-full blur-[150px] mix-blend-screen opacity-50" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full grid-pattern opacity-[0.03]" />
       </div>
 
-      {/* Section header */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <p className="text-center text-sm font-medium text-white/50 uppercase tracking-[0.2em] mb-10">
-          Trusted By Industry Leaders
-        </p>
+      {/* Section Header */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 mb-20">
+        <div className="flex flex-col items-center">
+          <div className="w-12 h-px bg-gradient-to-r from-transparent via-vare-purple-light to-transparent mb-8" />
+          <h2 className="text-center text-sm font-black text-white/40 uppercase tracking-[0.4em] mb-4">
+            Global Partnerships
+          </h2>
+          <p className="text-2xl md:text-3xl font-black text-white text-center ">
+            Trusted by Industry <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple-light to-blue-400">Architects</span>
+          </p>
+        </div>
       </div>
 
-      {/* Row 1 — scrolls left */}
+      {/* Marquee Row */}
       <div
         ref={row1ContainerRef}
-        className="overflow-hidden mb-5 relative z-10"
-        style={{ perspective: '1000px' }}
+        className="overflow-hidden relative z-10 py-4"
         onMouseLeave={() => row1Controls.current?.resumeScroll()}
       >
-        <div ref={row1TrackRef} className="flex gap-4 w-max" style={{ willChange: 'transform' }}>
-          {allCompaniesTop.map((company, i) => (
-            <div
-              key={`r1-${i}`}
-              onMouseEnter={() => row1Controls.current?.pauseScroll()}
-              onMouseMove={handleCardTilt}
-              onMouseLeave={(e) => handleCardTiltReset(e)}
-              className="group relative flex-shrink-0 flex items-center gap-4 px-8 py-5 rounded-2xl bg-white/[0.07] backdrop-blur-xl border border-white/[0.12] cursor-default transition-shadow duration-500 hover:shadow-[0_0_30px_rgba(124,77,187,0.25)]"
-              style={{ transformStyle: 'preserve-3d' }}
-            >
-              {/* Hover gradient glow ring */}
-              <div className="absolute -inset-px rounded-2xl bg-gradient-to-r from-purple-500/0 via-purple-400/30 to-purple-500/0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
-              {/* Icon */}
-              <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-500/20 to-purple-700/10 flex items-center justify-center flex-shrink-0 border border-white/[0.08] group-hover:from-purple-400/30 group-hover:to-purple-600/20 transition-all duration-500">
-                <company.icon className="w-6 h-6 text-white/60 group-hover:text-purple-300 transition-colors duration-500" />
-              </div>
-              <span className="text-lg font-bold text-white/50 whitespace-nowrap group-hover:text-white/90 transition-colors duration-500">
-                {company.name}
-              </span>
-            </div>
-          ))}
-        </div>
-      </div>
+        {/* Shadow Mask */}
+        <div className="absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-background to-transparent z-20 pointer-events-none" />
+        <div className="absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-background to-transparent z-20 pointer-events-none" />
 
-      {/* Row 2 — scrolls right */}
-      <div
-        ref={row2ContainerRef}
-        className="overflow-hidden relative z-10"
-        style={{ perspective: '1000px' }}
-        onMouseLeave={() => row2Controls.current?.resumeScroll()}
-      >
-        <div ref={row2TrackRef} className="flex gap-4 w-max" style={{ willChange: 'transform' }}>
-          {allCompaniesBottom.map((company, i) => (
-            <div
-              key={`r2-${i}`}
-              onMouseEnter={() => row2Controls.current?.pauseScroll()}
-              onMouseMove={handleCardTilt}
-              onMouseLeave={(e) => handleCardTiltReset(e)}
-              className="group relative flex-shrink-0 flex items-center gap-4 px-8 py-5 rounded-2xl bg-white/[0.07] backdrop-blur-xl border border-white/[0.12] cursor-default transition-shadow duration-500 hover:shadow-[0_0_30px_rgba(124,77,187,0.25)]"
-              style={{ transformStyle: 'preserve-3d' }}
-            >
-              {/* Hover gradient glow ring */}
-              <div className="absolute -inset-px rounded-2xl bg-gradient-to-r from-purple-500/0 via-purple-400/30 to-purple-500/0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
-              {/* Icon */}
-              <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-500/20 to-purple-700/10 flex items-center justify-center flex-shrink-0 border border-white/[0.08] group-hover:from-purple-400/30 group-hover:to-purple-600/20 transition-all duration-500">
-                <company.icon className="w-6 h-6 text-white/60 group-hover:text-purple-300 transition-colors duration-500" />
+        <div ref={row1TrackRef} className="flex gap-6 w-max" style={{ willChange: 'transform' }}>
+          {allCompanies.map((company, i) => {
+            const Icon = company.icon;
+            return (
+              <div
+                key={`company-${i}`}
+                onMouseEnter={() => row1Controls.current?.pauseScroll()}
+                onMouseMove={handleCardTilt}
+                onMouseLeave={(e) => handleCardTiltReset(e)}
+                className="group relative flex-shrink-0 flex items-center gap-5 px-10 py-7 rounded-[2rem] bg-white/[0.03] backdrop-blur-md border border-white/[0.06] cursor-default transition-all duration-500 hover:bg-white/[0.08] hover:border-white/[0.12] hover:shadow-[0_20px_50px_rgba(0,0,0,0.3)]"
+                style={{ transformStyle: 'preserve-3d' }}
+              >
+                {/* Glow Effect */}
+                <div className="absolute inset-0 rounded-[2rem] bg-gradient-to-br from-vare-purple-light/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+                
+                {/* Icon Container */}
+                <div className="w-14 h-14 rounded-2xl bg-white/[0.03] border border-white/[0.05] flex items-center justify-center transition-all duration-500 group-hover:scale-110 group-hover:bg-white/[0.06] group-hover:border-white/[0.1]">
+                  <Icon className={`w-7 h-7 ${company.color} opacity-40 group-hover:opacity-100 transition-all duration-500`} />
+                </div>
+                
+                <div className="flex flex-col">
+                  <span className="text-xl font-black text-white/30 group-hover:text-white transition-all duration-500 tracking-tight">
+                    {company.name}
+                  </span>
+                  <span className="text-[10px] font-bold text-white/10 group-hover:text-white/30 uppercase tracking-widest transition-all duration-500">
+                    Industry Leader
+                  </span>
+                </div>
               </div>
-              <span className="text-lg font-bold text-white/50 whitespace-nowrap group-hover:text-white/90 transition-colors duration-500">
-                {company.name}
-              </span>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
 
@@ -1483,11 +1142,311 @@ const services = [
 
 // ==================== SECTION: SERVICES (Cinematic Bento Grid Display) ====================
 function ServicesSection() {
+  const router = useRouter();
   const sectionRef = useRef<HTMLElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const previewRef = useRef<HTMLDivElement>(null);
   const barsRef = useRef<(HTMLDivElement | null)[]>([]);
   const reduced = usePrefersReducedMotion();
+
+  // Helper to render the custom 3D preview for each service
+  const renderServicePreview = (index: number) => {
+    switch (index) {
+      case 0:
+        return (
+          <div className="w-full max-w-[320px] aspect-[16/10] relative" style={{ perspective: '1200px' }}>
+            <div className="w-full h-full relative" style={{ transformStyle: 'preserve-3d', transform: 'rotateX(5deg) rotateY(-5deg)' }}>
+              <div className="absolute inset-0 bg-white/5 border border-white/20 rounded-xl overflow-hidden shadow-2xl backdrop-blur-sm">
+                <div className="bg-white/8 border-b border-white/10 px-4 py-3 flex items-center gap-2">
+                  <div className="flex gap-2">
+                    <div className="w-3 h-3 rounded-full bg-red-500/60" />
+                    <div className="w-3 h-3 rounded-full bg-yellow-500/60" />
+                    <div className="w-3 h-3 rounded-full bg-green-500/60" />
+                  </div>
+                  <div className="flex-1 mx-4 px-3 py-1 bg-white/5 border border-white/10 rounded text-xs text-white/40 font-mono truncate">vareweb.com</div>
+                </div>
+                <div className="p-4 space-y-2">
+                  <div className="h-3 bg-gradient-to-r from-vare-purple/40 to-transparent rounded w-3/4" />
+                  <div className="h-2 bg-gradient-to-r from-vare-purple/20 to-transparent rounded w-full" />
+                  <div className="h-2 bg-gradient-to-r from-vare-purple/20 to-transparent rounded w-5/6" />
+                  <div className="flex gap-2 pt-2">
+                     <div className="w-12 h-6 rounded bg-vare-gold/30" />
+                     <div className="w-12 h-6 rounded bg-white/10" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+      case 1:
+        return (
+          <div className="relative" style={{ perspective: '1200px' }}>
+            <div className="relative" style={{ transformStyle: 'preserve-3d', transform: 'rotateX(-8deg) rotateY(12deg)' }}>
+              <div className="w-40 h-72 bg-[#050505] rounded-[2.5rem] border-[6px] border-[#1a1a1a] shadow-2xl overflow-hidden relative">
+                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-20 h-5 bg-[#1a1a1a] rounded-b-2xl z-10" />
+                <div className="w-full h-full bg-gradient-to-b from-blue-900/20 via-black to-black pt-8 px-3">
+                  <div className="flex justify-between items-center mb-4 px-1">
+                     <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-400 to-cyan-500 shadow-lg" />
+                     <div className="flex gap-1">
+                        <div className="w-2 h-2 rounded-full bg-white/20" />
+                        <div className="w-2 h-2 rounded-full bg-white/20" />
+                     </div>
+                  </div>
+                  <div className="space-y-3">
+                    <div className="h-2 bg-white/20 rounded w-full" />
+                    <div className="h-2 bg-white/10 rounded w-3/4" />
+                    <div className="grid grid-cols-2 gap-2 pt-2">
+                      <div className="h-16 rounded-xl bg-white/5 border border-white/10" />
+                      <div className="h-16 rounded-xl bg-white/5 border border-white/10" />
+                    </div>
+                  </div>
+                </div>
+                <div className="absolute bottom-1.5 left-1/2 -translate-x-1/2 w-16 h-1 bg-white/20 rounded-full" />
+              </div>
+            </div>
+          </div>
+        );
+      case 2:
+        return (
+          <div className="w-72 h-64 relative" style={{ perspective: '1200px' }}>
+            <div className="absolute inset-0 bg-white/5 border border-white/20 rounded-3xl overflow-hidden shadow-2xl flex flex-col" style={{ transformStyle: 'preserve-3d', transform: 'rotateX(-10deg) rotateY(10deg)' }}>
+              <div className="h-36 bg-gradient-to-br from-emerald-500/20 to-teal-500/10 flex items-center justify-center p-6">
+                <div className="w-24 h-24 rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-600 shadow-2xl flex items-center justify-center" style={{ transform: 'rotateZ(-10deg)' }}>
+                   <ShoppingBag className="w-10 h-10 text-white" />
+                </div>
+              </div>
+              <div className="p-5 flex-1 bg-black/40">
+                <div className="h-3 bg-white/20 rounded w-1/2 mb-3" />
+                <div className="flex items-center justify-between mt-auto">
+                  <div className="h-4 bg-emerald-400/30 rounded w-20" />
+                  <div className="w-8 h-8 rounded-full bg-white/10 border border-white/20 flex items-center justify-center">
+                     <div className="w-3 h-0.5 bg-white" />
+                     <div className="w-3 h-0.5 bg-white rotate-90 absolute" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+      case 3:
+        return (
+          <div className="w-full max-w-[320px] aspect-[16/10] relative" style={{ perspective: '1200px' }}>
+            <div className="absolute inset-0 bg-[#0a0a0a]/80 border border-white/10 rounded-2xl overflow-hidden shadow-2xl p-5 flex flex-col" style={{ transformStyle: 'preserve-3d', transform: 'rotateX(8deg) rotateY(-8deg)' }}>
+              <div className="flex justify-between items-center mb-6">
+                 <div className="h-3 bg-white/20 rounded w-24" />
+                 <div className="flex gap-1">
+                    <div className="w-4 h-1 bg-vare-purple rounded-full" />
+                    <div className="w-4 h-1 bg-white/10 rounded-full" />
+                 </div>
+              </div>
+              <div className="grid grid-cols-3 gap-3 mb-6">
+                {[1, 2, 3].map(i => (
+                  <div key={i} className="h-10 rounded-lg bg-white/5 border border-white/5 p-2">
+                     <div className="h-1.5 bg-white/10 rounded w-full mb-1.5" />
+                     <div className={`h-1.5 rounded w-1/2 ${i === 2 ? 'bg-emerald-500/40' : 'bg-vare-purple/40'}`} />
+                  </div>
+                ))}
+              </div>
+              <div className="flex-1 flex items-end gap-1.5 px-2">
+                {[40, 70, 50, 90, 60, 80, 100, 75].map((h, i) => (
+                  <div key={i} className="flex-1 bg-gradient-to-t from-vare-purple to-vare-purple-light rounded-t-sm" style={{ height: `${h * 0.4}px`, opacity: 0.4 + i * 0.08 }} />
+                ))}
+              </div>
+            </div>
+          </div>
+        );
+      case 4:
+        return (
+          <div className="relative w-72 h-64" style={{ perspective: '1200px' }}>
+            <div className="w-full h-full relative" style={{ transformStyle: 'preserve-3d' }}>
+              <div className="absolute inset-0 bg-orange-500/10 border border-orange-500/20 rounded-2xl shadow-xl" style={{ transform: 'translateZ(-40px) rotateX(15deg) rotateY(-15deg)' }} />
+              <div className="absolute inset-4 border border-white/10 rounded-xl flex items-center justify-center" style={{ transform: 'translateZ(0px) rotateX(15deg) rotateY(-15deg)', background: 'radial-gradient(circle, rgba(255,255,255,0.05) 1px, transparent 1px)', backgroundSize: '10px 10px' }}>
+                 <div className="w-20 h-20 rounded-full border border-white/20 animate-ping" />
+              </div>
+              <div className="absolute -top-6 left-8 w-full h-full bg-white/5 border border-white/30 rounded-2xl shadow-2xl p-4 backdrop-blur-md" style={{ transform: 'translateZ(40px) rotateX(15deg) rotateY(-15deg)' }}>
+                 <div className="flex items-center gap-3 mb-4">
+                    <div className="w-10 h-10 rounded-full bg-gradient-to-br from-orange-400 to-red-500" />
+                    <div className="space-y-2">
+                       <div className="h-2 bg-white/20 rounded w-20" />
+                       <div className="h-1.5 bg-white/10 rounded w-12" />
+                    </div>
+                 </div>
+                 <div className="h-2 bg-white/10 rounded w-full mb-2" />
+                 <div className="h-2 bg-white/10 rounded w-2/3" />
+              </div>
+            </div>
+          </div>
+        );
+      case 5:
+        return (
+          <div className="w-full max-w-[320px] aspect-[16/11] relative" style={{ perspective: '1200px' }}>
+            <div className="absolute inset-0 bg-[#0a0a0a] border border-white/10 rounded-2xl overflow-hidden shadow-2xl flex" style={{ transformStyle: 'preserve-3d', transform: 'rotateX(5deg) rotateY(5deg)' }}>
+              <div className="w-1/2 h-full bg-gray-900/50 p-4 border-r border-white/10">
+                 <div className="text-[10px] text-white/20 font-black uppercase tracking-widest mb-4">Before</div>
+                 <div className="space-y-3 opacity-30">
+                    <div className="h-2 bg-white/20 rounded w-full" />
+                    <div className="h-2 bg-white/10 rounded w-full" />
+                    <div className="h-10 bg-white/5 rounded w-full" />
+                 </div>
+              </div>
+              <div className="w-1/2 h-full bg-gradient-to-br from-rose-500/20 to-pink-600/10 p-4">
+                 <div className="text-[10px] text-rose-400 font-black uppercase tracking-widest mb-4">After</div>
+                 <div className="space-y-3">
+                    <div className="h-3 bg-rose-500/40 rounded w-full" />
+                    <div className="h-2 bg-white/20 rounded w-full" />
+                    <div className="h-10 rounded-xl bg-gradient-to-r from-rose-500 to-pink-600 shadow-lg shadow-rose-500/20" />
+                 </div>
+              </div>
+              <div className="absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-0.5 bg-white/30 z-10 flex items-center justify-center">
+                 <div className="w-6 h-6 rounded-full bg-white border border-rose-500 flex items-center justify-center shadow-xl">
+                    <div className="flex gap-0.5">
+                       <div className="w-0.5 h-2 bg-rose-500" />
+                       <div className="w-0.5 h-2 bg-rose-500" />
+                    </div>
+                 </div>
+              </div>
+            </div>
+          </div>
+        );
+      case 6:
+        return (
+          <div className="w-full max-w-[320px] aspect-[16/10] relative" style={{ perspective: '1200px' }}>
+            <div className="absolute inset-0 bg-[#0d1117] border border-white/20 rounded-xl overflow-hidden shadow-2xl flex" style={{ transformStyle: 'preserve-3d', transform: 'rotateX(8deg) rotateY(-5deg)' }}>
+              <div className="w-12 h-full bg-[#161b22] border-r border-white/10 flex flex-col items-center py-4 gap-4">
+                 <div className="w-6 h-6 rounded bg-vare-gold/20 flex items-center justify-center"><Code className="w-3 h-3 text-vare-gold" /></div>
+                 <div className="w-6 h-6 rounded bg-white/5" />
+                 <div className="w-6 h-6 rounded bg-white/5" />
+              </div>
+              <div className="flex-1 p-4 font-mono text-[10px] leading-relaxed">
+                <div className="flex gap-2 mb-2"><span className="text-pink-400">import</span><span className="text-blue-300">Software</span><span className="text-pink-400">from</span><span className="text-vare-gold">'@vare/core'</span></div>
+                <div className="flex gap-2 mb-2"><span className="text-purple-400">const</span><span className="text-blue-300">engine</span><span className="text-white">=</span><span className="text-yellow-300">new</span><span className="text-blue-400">Engine</span>()</div>
+                <div className="flex gap-2 mb-2"><span className="text-blue-300">engine</span>.<span className="text-yellow-400">deploy</span>({`{`}</div>
+                <div className="pl-4 text-vare-gold">'scalable': true,</div>
+                <div className="pl-4 text-vare-gold">'performance': 100</div>
+                <div className="text-white">{`})`}</div>
+                <div className="mt-4 h-1 w-2/3 bg-white/10 rounded animate-pulse" />
+              </div>
+            </div>
+          </div>
+        );
+      case 7:
+        return (
+          <div className="w-72 h-64 relative" style={{ perspective: '1200px' }}>
+            <div className="absolute inset-0 bg-white/5 border border-white/10 rounded-3xl overflow-hidden shadow-2xl p-6 flex flex-col gap-6" style={{ transformStyle: 'preserve-3d', transform: 'rotateX(-5deg) rotateY(12deg)' }}>
+               <div className="flex items-center justify-center p-8 bg-gradient-to-br from-fuchsia-500/20 to-pink-600/10 rounded-2xl border border-white/5">
+                  <div className="relative">
+                     <div className="w-16 h-16 border-2 border-fuchsia-500 rotate-45 flex items-center justify-center">
+                        <div className="w-8 h-8 bg-fuchsia-500 -rotate-45 rounded-sm" />
+                     </div>
+                     <div className="absolute -top-2 -right-2 w-4 h-4 bg-vare-gold rounded-full" />
+                  </div>
+               </div>
+               <div className="flex gap-3 justify-center">
+                  {['#3a1a70', '#5b2d9e', '#EC008C', '#FF48A5', '#f59e0b'].map((c, i) => (
+                    <div key={i} className="group relative">
+                       <div className="w-10 h-10 rounded-xl border border-white/20 shadow-lg transition-transform hover:-translate-y-2" style={{ backgroundColor: c }} />
+                    </div>
+                  ))}
+               </div>
+            </div>
+          </div>
+        );
+      case 8:
+        return (
+          <div className="w-72 h-56 relative" style={{ perspective: '1200px' }}>
+            <div className="absolute inset-0 bg-gradient-to-br from-lime-500/10 to-green-600/5 border border-white/20 rounded-[2.5rem] overflow-hidden shadow-2xl flex flex-col items-center justify-center p-8" style={{ transformStyle: 'preserve-3d', transform: 'rotateX(10deg) rotateY(-10deg)' }}>
+               <div className="relative w-32 h-32 flex items-center justify-center">
+                  <svg className="w-full h-full -rotate-90">
+                     <circle cx="64" cy="64" r="56" fill="transparent" stroke="rgba(255,255,255,0.05)" strokeWidth="8" />
+                     <circle cx="64" cy="64" r="56" fill="transparent" stroke="url(#speed-gradient-mobile)" strokeWidth="8" strokeDasharray="351" strokeDashoffset="35" strokeLinecap="round" />
+                     <defs>
+                        <linearGradient id="speed-gradient-mobile" x1="0%" y1="0%" x2="100%" y2="0%">
+                           <stop offset="0%" stopColor="#84cc16" />
+                           <stop offset="100%" stopColor="#10b981" />
+                        </linearGradient>
+                     </defs>
+                  </svg>
+                  <div className="absolute flex flex-col items-center">
+                     <span className="text-4xl font-black text-white">100</span>
+                     <span className="text-[10px] text-green-400 font-bold uppercase tracking-widest">Score</span>
+                  </div>
+               </div>
+               <div className="mt-6 flex gap-3">
+                  <div className="px-3 py-1 bg-green-500/20 border border-green-500/40 rounded-full text-[9px] text-green-300 font-bold tracking-widest">0.4s LCP</div>
+               </div>
+            </div>
+          </div>
+        );
+      case 9:
+        return (
+          <div className="w-72 h-64 relative" style={{ perspective: '1200px' }}>
+            <div className="absolute inset-0 bg-[#0a0a0a] border border-red-500/20 rounded-3xl overflow-hidden shadow-2xl flex flex-col items-center justify-center p-10" style={{ transformStyle: 'preserve-3d', transform: 'rotateX(-5deg) rotateY(15deg)' }}>
+               <div className="relative">
+                  <div className="w-24 h-24 bg-red-500/10 rounded-full flex items-center justify-center border border-red-500/30">
+                     <Shield className="w-12 h-12 text-red-500" />
+                  </div>
+                  <div className="absolute inset-0 border border-red-500/40 rounded-full animate-[ping_3s_infinite]" />
+               </div>
+               <div className="mt-8 space-y-2 w-full">
+                  <div className="h-1 bg-red-500/30 rounded-full w-full overflow-hidden">
+                     <div className="h-full bg-red-500 w-2/3" />
+                  </div>
+                  <div className="flex justify-between">
+                     <span className="text-[9px] text-red-500 font-bold uppercase">Threat Protection</span>
+                     <span className="text-[9px] text-red-500 font-bold">ACTIVE</span>
+                  </div>
+               </div>
+            </div>
+          </div>
+        );
+      case 10:
+        return (
+          <div className="w-full max-w-[320px] aspect-[16/11] relative" style={{ perspective: '1200px' }}>
+            <div className="absolute inset-0 bg-white/5 border border-white/20 rounded-2xl overflow-hidden shadow-2xl p-5 flex flex-col" style={{ transformStyle: 'preserve-3d', transform: 'rotateX(8deg) rotateY(-8deg)' }}>
+               <div className="flex items-center gap-3 mb-6">
+                  <div className="w-8 h-8 rounded-lg bg-cyan-500 flex items-center justify-center text-white"><Target className="w-4 h-4" /></div>
+                  <div className="h-3 bg-white/20 rounded w-32" />
+               </div>
+               <div className="grid grid-cols-2 gap-4 flex-1">
+                  <div className="bg-white/5 rounded-xl border border-white/10 p-3 space-y-2">
+                     <div className="text-xl font-bold text-white">4.2x</div>
+                     <div className="text-[10px] text-white/40 uppercase tracking-widest font-bold">ROAS</div>
+                  </div>
+                  <div className="bg-white/5 rounded-xl border border-white/10 p-3 space-y-2">
+                     <div className="text-xl font-bold text-white">12.5k</div>
+                     <div className="text-[10px] text-white/40 uppercase tracking-widest font-bold">Conversions</div>
+                  </div>
+               </div>
+            </div>
+          </div>
+        );
+      case 11:
+        return (
+          <div className="w-64 h-80 relative" style={{ perspective: '1200px' }}>
+            <div className="absolute inset-0 bg-white/5 border border-white/20 rounded-[2rem] overflow-hidden shadow-2xl flex flex-col" style={{ transformStyle: 'preserve-3d', transform: 'rotateX(-5deg) rotateY(15deg)' }}>
+               <div className="p-3 flex items-center gap-2 border-b border-white/5">
+                  <div className="w-6 h-6 rounded-full bg-gradient-to-tr from-yellow-400 via-red-500 to-purple-600 p-[1px]" />
+                  <div className="h-2 bg-white/30 rounded w-16" />
+               </div>
+               <div className="flex-1 bg-gradient-to-br from-indigo-500/20 via-purple-500/20 to-pink-500/20 p-6 flex items-center justify-center">
+                  <div className="w-32 h-32 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 flex flex-col items-center justify-center gap-3">
+                     <Heart className="w-8 h-8 text-rose-500 fill-rose-500" />
+                  </div>
+               </div>
+               <div className="p-4 bg-black/60 backdrop-blur-md">
+                  <div className="flex gap-4 mb-3">
+                     <Heart className="w-4 h-4 text-white/60" />
+                     <MessageSquare className="w-4 h-4 text-white/60" />
+                  </div>
+                  <div className="h-2 bg-white/20 rounded w-3/4" />
+               </div>
+            </div>
+          </div>
+        );
+      default:
+        return null;
+    }
+  };
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -1566,6 +1525,18 @@ function ServicesSection() {
     });
   };
 
+  const handleBarClick = (index: number) => {
+    if (window.innerWidth < 1024) { // Mobile/Tablet check
+      if (activeIndex === index) {
+        setActiveIndex(-1); // Toggle off if already active
+      } else {
+        setActiveIndex(index);
+      }
+    } else {
+      setActiveIndex(index);
+    }
+  };
+
   return (
     <section id="services" ref={sectionRef} className="py-32 bg-[#5B2C68]  relative">
       {/* Background */}
@@ -1591,10 +1562,10 @@ function ServicesSection() {
         </div>
 
         {/* Services Grid - Left Bars & Right Preview */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
           {/* Left: Service Bars */}
           <div className="space-y-4 flex flex-col w-full">
-            {services.slice(0, 6).map((service, i) => (
+            {services.map((service, i) => (
               <div
                 key={i}
                 ref={(el) => {
@@ -1602,12 +1573,9 @@ function ServicesSection() {
                 }}
                 className="service-bar group cursor-pointer"
                 onMouseEnter={() => handleBarHover(i)}
-                onClick={() => handleBarHover(i)}
+                onClick={() => handleBarClick(i)}
               >
-                <Link
-                  href={`/services/${service.slug || ''}`}
-                  className="block relative overflow-hidden"
-                >
+                <div className="block relative overflow-hidden">
                   {/* Bar Background */}
                   <div
                     className={`relative p-6 rounded-2xl border transition-all duration-500 ${
@@ -1631,7 +1599,7 @@ function ServicesSection() {
                     />
 
                     {/* Content */}
-                    <div className="flex items-start justify-between gap-4 pl-4">
+                    <div className="flex items-center justify-between gap-4 pl-4">
                       {/* Icon & Text */}
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-4 mb-3">
@@ -1648,220 +1616,124 @@ function ServicesSection() {
                             {service.title}
                           </h3>
                         </div>
-                        <p className={`text-sm font-medium leading-relaxed line-clamp-2 transition-all duration-500 ${
-                          activeIndex === i ? 'text-white/70' : 'text-white/50 group-hover:text-white/60'
+                        <p className={`text-sm font-medium leading-relaxed transition-all duration-500 ${
+                          activeIndex === i ? 'text-white/70 line-clamp-none' : 'text-white/50 group-hover:text-white/60 line-clamp-2'
                         }`}>
                           {service.desc}
                         </p>
                       </div>
 
-                      {/* Arrow */}
-                      <ArrowRight className={`w-5 h-5 flex-shrink-0 transition-all duration-500 ${
-                        activeIndex === i
-                          ? 'text-vare-gold translate-x-1 opacity-100'
-                          : 'text-white/30 -translate-x-2 opacity-0 group-hover:opacity-60 group-hover:translate-x-0'
-                      }`} />
+                      {/* Desktop Arrow / Mobile Toggle */}
+                      <div className="flex items-center">
+                        {/* Desktop Arrow */}
+                        <ArrowRight className={`hidden lg:block w-5 h-5 flex-shrink-0 transition-all duration-500 ${
+                          activeIndex === i
+                            ? 'text-vare-gold translate-x-1 opacity-100'
+                            : 'text-white/30 -translate-x-2 opacity-0 group-hover:opacity-60 group-hover:translate-x-0'
+                        }`} onClick={(e) => {
+                          e.stopPropagation();
+                          router.push(`/services/${service.slug || ''}`);
+                        }} />
+                        
+                        {/* Mobile Toggle Arrow */}
+                        <div className="lg:hidden w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center transition-all duration-500">
+                          <ChevronDown className={`w-5 h-5 text-white/40 transition-transform duration-500 ${activeIndex === i ? 'rotate-180 text-vare-gold' : ''}`} />
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Mobile Expanded Content */}
+                    <div className={`lg:hidden overflow-hidden transition-all duration-700 ease-in-out ${
+                      activeIndex === i ? 'max-h-[800px] opacity-100 mt-8' : 'max-h-0 opacity-0'
+                    }`}>
+                      <div className="pt-6 border-t border-white/10 flex flex-col items-center">
+                        {/* Interactive Preview for Mobile */}
+                        <div 
+                          className="w-full flex justify-center py-10 relative group/preview"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            router.push(`/services/${service.slug || ''}`);
+                          }}
+                        >
+                           {renderServicePreview(i)}
+                           
+                           {/* Floating Navigation Hint for Mobile */}
+                           <div className="absolute bottom-0 left-1/2 -translate-x-1/2 px-4 py-2 rounded-full bg-vare-gold/20 border border-vare-gold/40 text-vare-gold text-[10px] font-black uppercase tracking-widest backdrop-blur-sm opacity-0 group-hover/preview:opacity-100 transition-opacity">
+                              Tap to View Service
+                           </div>
+                        </div>
+
+                        {/* Tags for Mobile */}
+                        <div className="flex flex-wrap gap-2 mt-12 justify-center">
+                          {service.tag.split(' • ').map((tag, j) => (
+                            <span key={j} className="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-white/40 text-[10px] font-bold uppercase tracking-wider">
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
+                        
+                        <button 
+                          className="mt-8 w-full py-4 rounded-xl bg-white/5 border border-white/10 text-white/60 text-xs font-black uppercase tracking-widest hover:bg-white/10 transition-colors"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            router.push(`/services/${service.slug || ''}`);
+                          }}
+                        >
+                          Learn More
+                        </button>
+                      </div>
                     </div>
 
                     {/* Shine Effect */}
                     <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/[0.05] to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 pointer-events-none" />
                   </div>
-                </Link>
+                </div>
               </div>
             ))}
           </div>
 
           {/* Right: Preview Image */}
-          <div ref={previewRef} className="hidden lg:block sticky top-20" style={{ height: 'auto', position: '-webkit-sticky' }}>
+          <div ref={previewRef} className="hidden lg:block sticky top-32 z-[50]" style={{ height: 'fit-content' }}>
             <div className="relative rounded-3xl overflow-hidden border border-white/10 h-[700px] bg-gradient-to-br from-white/5 to-white/[0.02]">
               {/* Animated Background */}
               <div className="absolute inset-0 bg-gradient-to-br from-vare-purple/20 via-transparent to-blue-500/10" />
 
               {/* Service Preview */}
               <div className="relative w-full h-full flex flex-col items-center justify-center p-8" style={{ perspective: '1200px' }}>
-                {/* 0: Web Development - Browser Window */}
-                {activeIndex === 0 && (
-                  <div className="w-80 h-48 relative" style={{ transformStyle: 'preserve-3d', transform: 'rotateX(5deg) rotateY(-5deg)' }}>
-                    <div className="absolute inset-0 bg-white/5 border border-white/20 rounded-xl overflow-hidden shadow-2xl backdrop-blur-sm">
-                      {/* Browser Header */}
-                      <div className="bg-white/8 border-b border-white/10 px-4 py-3 flex items-center gap-2">
-                        <div className="flex gap-2">
-                          <div className="w-3 h-3 rounded-full bg-red-500/60" />
-                          <div className="w-3 h-3 rounded-full bg-yellow-500/60" />
-                          <div className="w-3 h-3 rounded-full bg-green-500/60" />
-                        </div>
-                        <div className="flex-1 mx-4 px-3 py-1 bg-white/5 border border-white/10 rounded text-xs text-white/40">example.com</div>
-                      </div>
-                      {/* Browser Content */}
-                      <div className="p-4 space-y-2">
-                        <div className="h-3 bg-gradient-to-r from-green-400/40 to-transparent rounded w-3/4" />
-                        <div className="h-2 bg-gradient-to-r from-green-400/20 to-transparent rounded w-full" />
-                        <div className="h-2 bg-gradient-to-r from-green-400/20 to-transparent rounded w-5/6" />
-                      </div>
-                    </div>
-                  </div>
-                )}
+                {renderServicePreview(activeIndex)}
 
-                {/* 1: E-commerce - Product Card */}
-                {activeIndex === 1 && (
-                  <div className="w-72 h-56 relative" style={{ transformStyle: 'preserve-3d', transform: 'rotateX(-5deg) rotateY(8deg) rotateZ(2deg)' }}>
-                    <div className="absolute inset-0 bg-gradient-to-br from-orange-500/20 via-white/5 to-white/[0.02] border border-white/20 rounded-2xl overflow-hidden shadow-2xl">
-                      {/* Product Image */}
-                      <div className="h-32 bg-gradient-to-br from-orange-400/30 to-orange-600/20 flex items-center justify-center border-b border-white/10">
-                        <div className="w-20 h-20 rounded-lg bg-gradient-to-br from-orange-300 to-orange-600 shadow-lg" style={{ transform: 'rotateZ(-15deg)' }} />
-                      </div>
-                      {/* Product Info */}
-                      <div className="p-4">
-                        <div className="h-3 bg-white/20 rounded w-2/3 mb-3" />
-                        <div className="flex items-center justify-between">
-                          <div className="h-3 bg-gradient-to-r from-orange-400/40 to-transparent rounded w-1/3" />
-                          <div className="px-2 py-1 bg-orange-500/20 border border-orange-400/30 rounded text-xs text-orange-300">Add to Cart</div>
-                        </div>
+                {activeIndex !== -1 && (
+                  <>
+                    {/* Service Info */}
+                    <div className="mt-12">
+                      <h3 className="text-3xl font-black text-white text-center mb-4 tracking-tight">
+                        {services[activeIndex].title}
+                      </h3>
+                      <p className="text-white/60 text-center text-lg leading-relaxed mb-8 max-w-sm">
+                        {services[activeIndex].desc}
+                      </p>
+
+                      {/* Tags */}
+                      <div className="flex flex-wrap gap-3 justify-center">
+                        {services[activeIndex].tag.split(' • ').map((tag, i) => (
+                          <span
+                            key={i}
+                            className="px-4 py-2 rounded-full bg-white/10 border border-white/20 text-white/70 text-xs font-bold uppercase tracking-wider hover:bg-white/15 transition-colors"
+                          >
+                            {tag}
+                          </span>
+                        ))}
                       </div>
                     </div>
-                  </div>
-                )}
 
-                {/* 2: UI/UX - Design Mockup */}
-                {activeIndex === 2 && (
-                  <div className="space-y-3">
-                    <div className="w-72 h-40 relative" style={{ transformStyle: 'preserve-3d', transform: 'rotateX(8deg) rotateY(-8deg)' }}>
-                      <div className="absolute inset-0 bg-white/5 border border-white/20 rounded-xl overflow-hidden shadow-2xl p-4 space-y-3">
-                        <div className="flex gap-2">
-                          <div className="w-16 h-16 rounded-lg bg-gradient-to-br from-purple-400/40 to-blue-500/30" />
-                          <div className="flex-1 space-y-2">
-                            <div className="h-3 bg-white/15 rounded w-3/4" />
-                            <div className="h-2 bg-white/10 rounded w-1/2" />
-                          </div>
-                        </div>
-                        <div className="h-2 bg-white/10 rounded w-full" />
-                      </div>
+                    {/* Category Badge */}
+                    <div className="absolute top-6 right-6 px-4 py-2 rounded-full bg-gradient-to-r from-white/10 to-white/5 border border-white/20 backdrop-blur">
+                      <span className={`text-xs font-black uppercase tracking-widest text-transparent bg-clip-text bg-gradient-to-r ${services[activeIndex].color}`}>
+                        {services[activeIndex].category}
+                      </span>
                     </div>
-                  </div>
+                  </>
                 )}
-
-                {/* 3: AI Chatbots - Chat Interface */}
-                {activeIndex === 3 && (
-                  <div className="w-72 h-56 relative" style={{ transformStyle: 'preserve-3d', transform: 'rotateX(-5deg) rotateY(6deg)' }}>
-                    <div className="absolute inset-0 bg-white/5 border border-white/20 rounded-2xl overflow-hidden shadow-2xl flex flex-col">
-                      {/* Chat Header */}
-                      <div className="bg-gradient-to-r from-cyan-500/20 to-blue-500/10 border-b border-white/10 px-4 py-3">
-                        <div className="h-2 bg-white/15 rounded w-20" />
-                      </div>
-                      {/* Messages */}
-                      <div className="flex-1 p-3 space-y-3 overflow-hidden">
-                        <div className="flex justify-start">
-                          <div className="bg-white/10 rounded-lg px-3 py-2 max-w-xs">
-                            <div className="h-2 bg-white/15 rounded w-24" />
-                          </div>
-                        </div>
-                        <div className="flex justify-end">
-                          <div className="bg-cyan-500/20 rounded-lg px-3 py-2 max-w-xs">
-                            <div className="h-2 bg-cyan-300/40 rounded w-20" />
-                          </div>
-                        </div>
-                        <div className="flex justify-start">
-                          <div className="bg-white/10 rounded-lg px-3 py-2 max-w-xs">
-                            <div className="h-2 bg-white/15 rounded w-28" />
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                )}
-
-                {/* 4: SEO - Analytics Dashboard */}
-                {activeIndex === 4 && (
-                  <div className="w-80 h-48 relative" style={{ transformStyle: 'preserve-3d', transform: 'rotateX(6deg) rotateY(-6deg)' }}>
-                    <div className="absolute inset-0 bg-white/5 border border-white/20 rounded-xl overflow-hidden shadow-2xl p-4">
-                      <div className="grid grid-cols-2 gap-2 h-full">
-                        {/* Metric Cards */}
-                        <div className="bg-gradient-to-br from-blue-400/20 to-blue-600/10 rounded-lg p-3 border border-white/10">
-                          <div className="text-2xl font-black text-blue-300">#1</div>
-                          <div className="h-1 bg-blue-400/30 rounded w-3/4 mt-2" />
-                        </div>
-                        <div className="bg-gradient-to-br from-green-400/20 to-green-600/10 rounded-lg p-3 border border-white/10">
-                          <div className="text-2xl font-black text-green-300">+45%</div>
-                          <div className="h-1 bg-green-400/30 rounded w-3/4 mt-2" />
-                        </div>
-                        {/* Chart */}
-                        <div className="col-span-2 bg-white/5 rounded-lg p-3 border border-white/10 flex items-end gap-1">
-                          {[2, 4, 3, 5, 4, 6].map((h, i) => (
-                            <div key={i} className="flex-1 bg-gradient-to-t from-blue-400 to-blue-600 rounded-sm" style={{ height: `${h * 8}px`, opacity: 0.6 + i * 0.1 }} />
-                          ))}
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                )}
-
-                {/* 5: Mobile Apps - iPhone */}
-                {activeIndex === 5 && (
-                  <div className="relative" style={{ transformStyle: 'preserve-3d', transform: 'rotateX(-8deg) rotateY(0deg)' }}>
-                    <div className="w-40 h-72 bg-black rounded-[3rem] border-[8px] border-black shadow-2xl overflow-hidden relative">
-                      {/* Notch */}
-                      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-28 h-6 bg-black rounded-b-3xl z-10" />
-                      
-                      {/* Screen */}
-                      <div className="w-full h-full bg-gradient-to-b from-white/20 via-white/5 to-white/10 pt-8 px-2 overflow-hidden">
-                        {/* Status Bar */}
-                        <div className="h-4 flex justify-between items-center px-2 mb-2 text-xs text-white/60">
-                          <span>9:41</span>
-                          <div className="flex gap-1">
-                            <div className="w-3 h-2 border border-white/40 rounded-sm" />
-                          </div>
-                        </div>
-
-                        {/* App Content */}
-                        <div className="space-y-3">
-                          <div className="bg-gradient-to-r from-blue-500/30 to-purple-600/30 rounded-2xl p-3">
-                            <div className="h-3 bg-white/20 rounded w-2/3 mb-2" />
-                            <div className="h-2 bg-white/15 rounded w-full" />
-                          </div>
-                          <div className="grid grid-cols-2 gap-2">
-                            <div className="bg-gradient-to-br from-cyan-400/30 to-blue-500/20 rounded-lg p-2 h-20 flex items-end">
-                              <div className="w-full h-1/3 bg-cyan-400/40 rounded" />
-                            </div>
-                            <div className="bg-gradient-to-br from-purple-400/30 to-pink-500/20 rounded-lg p-2 h-20 flex items-end">
-                              <div className="w-full h-1/2 bg-purple-400/40 rounded" />
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-
-                      {/* Home Indicator */}
-                      <div className="absolute bottom-1 left-1/2 -translate-x-1/2 w-24 h-1 bg-black rounded-full" />
-                    </div>
-                  </div>
-                )}
-
-                {/* Service Info */}
-                <div className="mt-8">
-                  <h3 className="text-3xl font-black text-white text-center mb-4 tracking-tight">
-                    {services[activeIndex].title}
-                  </h3>
-                  <p className="text-white/60 text-center text-lg leading-relaxed mb-8 max-w-sm">
-                    {services[activeIndex].desc}
-                  </p>
-
-                {/* Tags */}
-                <div className="flex flex-wrap gap-3 justify-center">
-                  {services[activeIndex].tag.split(' • ').map((tag, i) => (
-                    <span
-                      key={i}
-                      className="px-4 py-2 rounded-full bg-white/10 border border-white/20 text-white/70 text-xs font-bold uppercase tracking-wider hover:bg-white/15 transition-colors"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-
-                {/* Category Badge */}
-                <div className="absolute top-6 right-6 px-4 py-2 rounded-full bg-gradient-to-r from-white/10 to-white/5 border border-white/20 backdrop-blur">
-                  <span className={`text-xs font-black uppercase tracking-widest text-transparent bg-clip-text bg-gradient-to-r ${services[activeIndex].color}`}>
-                    {services[activeIndex].category}
-                  </span>
-                </div>
               </div>
             </div>
           </div>
@@ -1879,9 +1751,8 @@ function ServicesSection() {
           </Link>
         </div>
       </div>
-      </div>
     </section>
-);
+  );
 }
 
 // ==================== SECTION: PORTFOLIO DATA ====================
@@ -3286,7 +3157,7 @@ function ClientVideoReviewsSection() {
           </div>
 
           {/* Vertical Video Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 sm:gap-8">
+          <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-8">
             {videoTestimonials.map((video, i) => (
               <div
                 key={i}
@@ -3312,31 +3183,31 @@ function ClientVideoReviewsSection() {
                     
                     {/* Play Button */}
                     <div className="absolute inset-0 flex items-center justify-center">
-                      <div className="w-12 h-12 xs:w-14 xs:h-14 sm:w-16 sm:h-16 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center border border-white/20 group-hover:bg-vare-purple group-hover:scale-110 group-hover:border-vare-purple-light transition-all duration-500 shadow-2xl">
-                        <Play className="w-4 h-4 xs:w-5 xs:h-5 sm:w-6 sm:h-6 text-white ml-1 fill-white" />
+                      <div className="w-10 h-10 sm:w-16 sm:h-16 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center border border-white/20 group-hover:bg-vare-purple group-hover:scale-110 group-hover:border-vare-purple-light transition-all duration-500 shadow-2xl">
+                        <Play className="w-3 h-3 sm:w-6 sm:h-6 text-white ml-1 fill-white" />
                       </div>
                     </div>
 
                     {/* Bottom Info Overlay */}
-                    <div className="absolute inset-x-0 bottom-0 p-6 bg-gradient-to-t from-[#0a0612] via-[#0a0612]/80 to-transparent">
-                      <div className="flex items-center gap-3 mb-4">
+                    <div className="absolute inset-x-0 bottom-0 p-3 sm:p-6 bg-gradient-to-t from-[#0a0612] via-[#0a0612]/80 to-transparent">
+                      <div className="flex items-center gap-2 sm:gap-3 mb-2 sm:mb-4">
                         <img
                           src={video.profileImage}
                           alt={video.name}
-                          className="w-10 h-10 rounded-full object-cover border border-white/20 shadow-lg"
+                          className="w-7 h-7 sm:w-10 sm:h-10 rounded-full object-cover border border-white/20 shadow-lg"
                         />
                         <div className="overflow-hidden">
-                          <h4 className="text-white font-bold text-sm truncate">{video.name}</h4>
-                          <p className="text-white/50 text-[10px] uppercase tracking-widest truncate">{video.role}</p>
+                          <h4 className="text-white font-bold text-[10px] sm:text-sm truncate">{video.name}</h4>
+                          <p className="text-white/50 text-[7px] sm:text-[10px] uppercase tracking-widest truncate">{video.role}</p>
                         </div>
                       </div>
-                      <p className="text-white/70 text-xs leading-relaxed line-clamp-3 italic">
+                      <p className="text-white/70 text-[9px] sm:text-xs leading-relaxed line-clamp-2 sm:line-clamp-3 italic">
                         &ldquo;{video.quote}&rdquo;
                       </p>
                     </div>
 
                     {/* Duration Badge */}
-                    <div className="absolute top-4 right-4 px-2 py-1 rounded-full bg-black/60 backdrop-blur-md text-white text-[10px] font-bold border border-white/10">
+                    <div className="absolute top-2 right-2 sm:top-4 sm:right-4 px-1.5 py-0.5 sm:px-2 sm:py-1 rounded-full bg-black/60 backdrop-blur-md text-white text-[8px] sm:text-[10px] font-bold border border-white/10">
                       {String(2).padStart(2, '0')}:{String(30 + i * 7).padStart(2, '0')}
                     </div>
                   </div>
@@ -4153,6 +4024,7 @@ export default function HomePage() {
       <SkillsExpertiseSection />
 
       <TrustedBySection />
+      
 
       <ServicesSection />
 

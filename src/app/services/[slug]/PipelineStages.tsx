@@ -99,7 +99,7 @@ export default function PipelineStages() {
           <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-vare-purple-light text-xs font-bold uppercase tracking-widest">
             Pipeline Stages
           </span>
-          <h3 className="mt-6 text-4xl md:text-5xl lg:text-6xl font-black text-white tracking-tighter">Every Lead. Tracked & Nurtured.</h3>
+          <h3 className="mt-6 text-4xl md:text-5xl lg:text-6xl font-black text-white ">Every Lead. Tracked & Nurtured.</h3>
         </div>
 
         <div className="mb-8 -mx-4 px-4 overflow-x-auto xl:overflow-visible xl:mx-0 xl:px-0 hide-scrollbar">

@@ -229,7 +229,7 @@ export default function CareersPage() {
               <Briefcase className="h-3.5 w-3.5 mr-2 text-vare-purple-light" />
               Global Opportunities
             </Badge>
-            <h1 className="animate-hero text-5xl sm:text-7xl lg:text-8xl font-black text-white leading-[0.85] mb-8 tracking-tighter">
+            <h1 className="animate-hero text-5xl sm:text-7xl lg:text-8xl font-black text-white leading-[0.85] mb-8 ">
               Build the <br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-gold via-yellow-300 to-yellow-500">
                 Next Era
@@ -266,7 +266,7 @@ export default function CareersPage() {
               { value: '98%', label: 'Loyalty' },
             ].map((stat) => (
               <div key={stat.label} className="animate-stat text-center group">
-                <p className="text-3xl md:text-5xl font-black text-white tracking-tighter mb-2 group-hover:scale-110 transition-transform duration-500">{stat.value}</p>
+                <p className="text-3xl md:text-5xl font-black text-white  mb-2 group-hover:scale-110 transition-transform duration-500">{stat.value}</p>
                 <p className="text-[10px] font-black text-white/30 uppercase tracking-[0.3em]">{stat.label}</p>
               </div>
             ))}
@@ -281,7 +281,7 @@ export default function CareersPage() {
             <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-vare-purple-light text-xs font-bold uppercase tracking-widest mb-6">
               <Sparkles className="w-4 h-4 mr-2" /> Global Benefits
             </span>
-            <h2 className="text-4xl md:text-6xl font-black text-white mb-8 tracking-tighter">
+            <h2 className="text-4xl md:text-6xl font-black text-white mb-8 ">
               Why You&apos;ll <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple-light to-blue-400">Excel Here</span>
             </h2>
             <p className="text-white/40 max-w-2xl mx-auto text-lg md:text-xl font-medium">
@@ -310,7 +310,7 @@ export default function CareersPage() {
             <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-vare-purple-light text-xs font-bold uppercase tracking-widest mb-6">
               <Briefcase className="w-4 h-4 mr-2" /> Open Frontiers
             </span>
-            <h2 className="text-4xl md:text-6xl font-black text-white mb-8 tracking-tighter">
+            <h2 className="text-4xl md:text-6xl font-black text-white mb-8 ">
               Current <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-gold to-yellow-300">Openings</span>
             </h2>
           </div>
@@ -331,7 +331,7 @@ export default function CareersPage() {
               <p className="text-white/30 max-w-md mx-auto mb-12 font-medium uppercase text-xs tracking-widest">Register for the talent pool below</p>
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 max-w-4xl mx-auto px-10">
                 {['Engineering', 'Design', 'Marketing', 'Systems'].map((dept) => (
-                  <div key={dept} className="flex items-center justify-center gap-3 px-6 py-4 rounded-2xl bg-white/5 text-sm font-black text-white/40 uppercase tracking-tighter border border-white/5">
+                  <div key={dept} className="flex items-center justify-center gap-3 px-6 py-4 rounded-2xl bg-white/5 text-sm font-black text-white/40 uppercase  border border-white/5">
                     <Sparkles className="w-4 h-4 text-vare-purple-light opacity-30" />
                     {dept}
                   </div>
@@ -403,7 +403,7 @@ export default function CareersPage() {
             <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-vare-purple-light text-xs font-bold uppercase tracking-widest mb-6">
               <Quote className="w-4 h-4 mr-2" /> Insider Voices
             </span>
-            <h2 className="text-4xl md:text-6xl font-black text-white mb-8 tracking-tighter">
+            <h2 className="text-4xl md:text-6xl font-black text-white mb-8 ">
               Inside the <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple-light to-blue-400">VareWeb Squad</span>
             </h2>
             <p className="text-white/40 max-w-2xl mx-auto text-lg md:text-xl font-medium">
@@ -446,7 +446,7 @@ export default function CareersPage() {
             <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-vare-purple-light text-xs font-bold uppercase tracking-widest mb-6">
               <Camera className="w-4 h-4 mr-2" /> Visual Log
             </span>
-            <h2 className="text-4xl md:text-6xl font-black text-white mb-8 tracking-tighter leading-none">
+            <h2 className="text-4xl md:text-6xl font-black text-white mb-8  leading-none">
               Life at <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple-light to-blue-400">VareWeb</span>
             </h2>
             <p className="text-white/40 max-w-2xl mx-auto text-lg md:text-xl font-medium">
@@ -466,7 +466,7 @@ export default function CareersPage() {
                 </div>
                 <div className="absolute inset-0 flex items-center justify-center">
                   <div className="text-center transform translate-y-8 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-700 p-8">
-                    <h3 className="text-2xl font-black text-white mb-3 tracking-tighter drop-shadow-2xl">{item.title}</h3>
+                    <h3 className="text-2xl font-black text-white mb-3  drop-shadow-2xl">{item.title}</h3>
                     <div className="w-12 h-1 bg-vare-gold mx-auto rounded-full" />
                   </div>
                 </div>
@@ -489,7 +489,7 @@ export default function CareersPage() {
               <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-white/90 text-xs font-bold uppercase tracking-widest mb-10">
                 <Target className="w-4 h-4 text-vare-gold" /> Initiate Your Departure
               </div>
-              <h2 className="text-5xl md:text-7xl lg:text-8xl font-black text-white mb-10 tracking-tighter leading-[0.85]">
+              <h2 className="text-5xl md:text-7xl lg:text-8xl font-black text-white mb-10  leading-[0.85]">
                 Ready to Join <br /><span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-gold via-yellow-300 to-yellow-500">The Frontier?</span>
               </h2>
               <p className="text-white/40 text-lg md:text-xl max-w-3xl mx-auto mb-16 font-medium leading-relaxed">

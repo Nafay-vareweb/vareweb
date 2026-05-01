@@ -1,7 +1,8 @@
 'use client';
 
-import { useEffect, useRef, useState, useCallback } from 'react';
+import { useEffect, useRef, useState, useCallback, Suspense } from 'react';
 import Link from 'next/link';
+import { useSearchParams } from 'next/navigation';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Navigation from '@/components/Navigation';
@@ -21,6 +22,18 @@ const contactInfo = [
   { icon: Phone, label: 'Call Us', value: '+1 659 200 6383', href: 'tel:+16592006383', desc: 'Mon-Fri 9am-6pm CST' },
   { icon: MapPin, label: 'Visit Us', value: '5400 Preston Oaks Rd, Dallas, TX 75254, USA', href: 'https://maps.app.goo.gl/VWgp48NrKJArhH6i7', desc: 'By appointment only' },
 ];
+
+const categoryToService: Record<string, string> = {
+  'Website': 'Web Design',
+  'Logo': 'Logo Design',
+  'Ecommerce Solutions': 'eCommerce',
+  'Animations': 'Web Design',
+  'Web Portal': 'Custom Software',
+  'Branding': 'Logo Design',
+  'SEO': 'SEO Optimization',
+  'SMM': 'Digital Marketing',
+  'Print': 'Digital Marketing'
+};
 
 const socialMedia = [
   {
@@ -59,7 +72,35 @@ const socialMedia = [
 
 const formInputClass = "w-full px-4 py-3 rounded-xl border border-white/[0.08] bg-white/[0.05] text-white text-sm placeholder:text-white/30 focus:outline-none focus:ring-2 focus:ring-vare-purple-light/20 focus:border-vare-purple-light transition-all";
 
-export default function ContactPage() {
+function ContactContent() {
+  const searchParams = useSearchParams();
+  const [selectedPackage, setSelectedPackage] = useState<string | null>(null);
+  const [selectedPrice, setSelectedPrice] = useState<string | null>(null);
+  const [currentService, setCurrentService] = useState('Web Design');
+  const [packageVisible, setPackageVisible] = useState(false);
+  const [initialized, setInitialized] = useState(false);
+
+  useEffect(() => {
+    if (initialized) return;
+
+    const pkg = searchParams.get('package');
+    const price = searchParams.get('price');
+    const category = searchParams.get('category');
+
+    if (pkg && price) {
+      setSelectedPackage(pkg);
+      setSelectedPrice(price);
+      setPackageVisible(true);
+      if (category) {
+        setCurrentService(categoryToService[category] || 'Web Design');
+      }
+      
+      // Clean the URL without triggering a reload or losing state
+      window.history.replaceState(null, '', '/contact');
+    }
+    setInitialized(true);
+  }, [searchParams, initialized]);
+
   const heroRef = useRef<HTMLElement>(null);
   const contentRef = useRef<HTMLElement>(null);
   const calendarRef = useRef<HTMLElement>(null);
@@ -203,8 +244,10 @@ export default function ContactPage() {
       name: formData.get('name'),
       email: formData.get('email'),
       phone: formData.get('phone'),
-      serviceType: formData.get('service'),
+      serviceType: currentService,
       message: formData.get('message'),
+      selectedPackage: packageVisible ? (selectedPackage || undefined) : undefined,
+      selectedPrice: packageVisible ? (selectedPrice || undefined) : undefined,
     };
     try {
       await fetch('/api/contact', {
@@ -313,6 +356,18 @@ export default function ContactPage() {
                       </div>
                     ) : (
                       <form onSubmit={handleSubmit} className="space-y-6">
+                        {selectedPackage && packageVisible && (
+                          <div className="p-5 rounded-2xl bg-vare-purple/10 border border-vare-purple-light/20 flex items-center justify-between mb-8 animate-in fade-in slide-in-from-top-4 duration-500">
+                             <div>
+                                <p className="text-[10px] uppercase font-bold text-vare-purple-light tracking-[0.2em] mb-1">Selected Package</p>
+                                <p className="text-white font-bold text-lg">{selectedPackage}</p>
+                             </div>
+                             <div className="text-right">
+                                <p className="text-[10px] uppercase font-bold text-white/40 tracking-[0.2em] mb-1">Price</p>
+                                <p className="text-vare-gold font-bold text-lg">{selectedPrice}</p>
+                             </div>
+                          </div>
+                        )}
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                           <div className="space-y-2">
                             <label className="text-sm font-semibold text-white/70 ml-1">Full Name</label>
@@ -331,7 +386,15 @@ export default function ContactPage() {
                           <div className="space-y-2">
                             <label className="text-sm font-semibold text-white/70 ml-1">Inquiry Type</label>
                             <div className="relative">
-                              <select name="service" className={`${formInputClass} appearance-none pr-10`}>
+                              <select 
+                                name="service" 
+                                value={currentService}
+                                onChange={(e) => {
+                                  setCurrentService(e.target.value);
+                                  setPackageVisible(false);
+                                }}
+                                className={`${formInputClass} appearance-none pr-10`}
+                              >
                                 {serviceOptions.map(opt => <option key={opt} value={opt}>{opt}</option>)}
                               </select>
                               <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-white/40">
@@ -729,5 +792,17 @@ export default function ContactPage() {
         </section>
       </main>
     </>
+  );
+}
+
+export default function ContactPage() {
+  return (
+    <Suspense fallback={
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <div className="w-12 h-12 border-4 border-vare-purple-light border-t-transparent rounded-full animate-spin" />
+      </div>
+    }>
+      <ContactContent />
+    </Suspense>
   );
 }

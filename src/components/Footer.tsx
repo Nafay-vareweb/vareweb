@@ -69,7 +69,7 @@ export default function Footer() {
   }
 
   return (
-    <footer className="bg-black text-white border-t border-gray-800">
+    <footer className="bg-black text-white border-t border-gray-800 font-sans">
       {/* Main Footer Content */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 lg:py-16">
         {/* Header Section */}
@@ -83,14 +83,14 @@ export default function Footer() {
               height={48}
               className="w-10 h-10 sm:w-12 sm:h-12 object-contain"
             />
-            <div className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#6B2D71]">
+            <div className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#6B2D71] ">
               VAREWEB
             </div>
           </div>
 
           {/* Tagline Section */}
           <div className="lg:text-right">
-            <p className="text-base sm:text-lg lg:text-xl font-bold text-[#6B2D71] max-w-md">
+            <p className="text-base sm:text-lg lg:text-xl font-black text-[#6B2D71] max-w-md tracking-tight">
               TURNING DIGITAL DREAMS INTO REALITY
             </p>
           </div>

@@ -199,7 +199,7 @@ export default function CustomCursor() {
       {/* Inner dot - follows exactly */}
       <div
         ref={dotRef}
-        className="fixed top-0 left-0 pointer-events-none z-[9999] opacity-0"
+        className="fixed top-0 left-0 pointer-events-none z-[11000] opacity-0"
         style={{
           width: '10px',
           height: '10px',
@@ -215,7 +215,7 @@ export default function CustomCursor() {
       {/* Outer ring - follows with delay */}
       <div
         ref={ringRef}
-        className="fixed top-0 left-0 pointer-events-none z-[9998] opacity-0"
+        className="fixed top-0 left-0 pointer-events-none z-[10999] opacity-0"
         style={{
           width: '40px',
           height: '40px',

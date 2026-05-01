@@ -90,7 +90,7 @@ export default function CongratulationsPage() {
           </div>
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-black text-white leading-tight tracking-tight mb-2">You&apos;re In! 🎉</h1>
           <div className="text-4xl sm:text-5xl md:text-6xl font-black leading-tight" style={{background:'linear-gradient(135deg,#a855f7,#ec4899,#f59e0b)',WebkitBackgroundClip:'text',WebkitTextFillColor:'transparent',backgroundClip:'text'}}>
-            50% Discount Claimed!
+            30% Discount Claimed!
           </div>
         </div>
 
@@ -101,7 +101,7 @@ export default function CongratulationsPage() {
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 w-full mb-10" style={{animation:'slideUp 0.7s ease both 0.5s'}}>
           {[
             {icon:Zap,color:'#f59e0b',bg:'rgba(245,158,11,0.1)',border:'rgba(245,158,11,0.25)',label:'Response in 24h',sub:'Fast turnaround'},
-            {icon:Rocket,color:'#a855f7',bg:'rgba(168,85,247,0.1)',border:'rgba(168,85,247,0.25)',label:'50% OFF Applied',sub:'All services'},
+            {icon:Rocket,color:'#a855f7',bg:'rgba(168,85,247,0.1)',border:'rgba(168,85,247,0.25)',label:'30% OFF Applied',sub:'All services'},
             {icon:Star,color:'#ec4899',bg:'rgba(236,72,153,0.1)',border:'rgba(236,72,153,0.25)',label:'Premium Quality',sub:'Award-winning team'},
           ].map(({icon:Icon,color,bg,border,label,sub})=>(
             <div key={label} className="rounded-2xl p-4 sm:p-5 text-center" style={{background:bg,border:`1px solid ${border}`}}>

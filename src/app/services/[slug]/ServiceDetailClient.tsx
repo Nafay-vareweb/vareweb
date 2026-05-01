@@ -155,7 +155,7 @@ export default function ServiceDetailClient() {
             </div>
 
             {/* Title */}
-            <h1 className="hero-anim text-5xl md:text-8xl lg:text-9xl font-black text-white mb-10 tracking-tighter leading-[0.85] opacity-0">
+            <h1 className="hero-anim text-5xl md:text-8xl lg:text-9xl font-black text-white mb-10  leading-[0.85] opacity-0">
               {service.title.split(' ').map((word, i) => (
                 <span key={i} className={i === 0 ? "text-transparent bg-clip-text bg-gradient-to-r from-vare-gold via-yellow-300 to-yellow-500" : ""}>
                    {word}{' '}
@@ -203,7 +203,7 @@ export default function ServiceDetailClient() {
                 <span className="ov-anim inline-flex items-center px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-vare-purple-light text-xs font-bold uppercase tracking-widest mb-8 opacity-0">
                   <Layers className="w-4 h-4 mr-2" /> Strategic Intel
                 </span>
-                <h2 className="ov-anim text-4xl sm:text-5xl lg:text-6xl font-black text-white mb-10 tracking-tighter leading-tight opacity-0">
+                <h2 className="ov-anim text-4xl sm:text-5xl lg:text-6xl font-black text-white mb-10  leading-tight opacity-0">
                   Service <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple-light to-blue-400">Architecture</span>
                 </h2>
                 <div className="space-y-8">
@@ -249,7 +249,7 @@ export default function ServiceDetailClient() {
               <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-vare-purple-light text-xs font-bold uppercase tracking-widest mb-8">
                 Solution Catalog
               </span>
-              <h2 className="text-4xl md:text-5xl lg:text-7xl font-black text-white mb-8 tracking-tighter">
+              <h2 className="text-4xl md:text-5xl lg:text-7xl font-black text-white mb-8 ">
                 What You <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-gold to-yellow-300">Gain</span>
               </h2>
               <p className="text-white/40 max-w-2xl mx-auto text-lg md:text-xl font-medium">
@@ -284,7 +284,7 @@ export default function ServiceDetailClient() {
               <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-vare-purple-light text-xs font-bold uppercase tracking-widest mb-8">
                 The Blueprint
               </span>
-              <h2 className="text-4xl md:text-5xl lg:text-7xl font-black text-white mb-8 tracking-tighter">
+              <h2 className="text-4xl md:text-5xl lg:text-7xl font-black text-white mb-8 ">
                 Operational <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple-light to-blue-400">Framework</span>
               </h2>
               <p className="text-white/40 max-w-2xl mx-auto text-lg md:text-xl font-medium">
@@ -319,7 +319,7 @@ export default function ServiceDetailClient() {
               <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-vare-purple-light text-xs font-bold uppercase tracking-widest mb-8">
                 The Engine
               </span>
-              <h2 className="text-4xl md:text-5xl lg:text-7xl font-black text-white mb-8 tracking-tighter">
+              <h2 className="text-4xl md:text-5xl lg:text-7xl font-black text-white mb-8 ">
                 Technical <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-gold to-yellow-300">Stack</span>
               </h2>
               <p className="text-white/40 max-w-2xl mx-auto text-lg md:text-xl font-medium">
@@ -348,7 +348,7 @@ export default function ServiceDetailClient() {
               <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-vare-purple-light text-xs font-bold uppercase tracking-widest mb-8">
                 Intel Hub
               </span>
-              <h2 className="text-4xl md:text-5xl lg:text-7xl font-black text-white mb-8 tracking-tighter">
+              <h2 className="text-4xl md:text-5xl lg:text-7xl font-black text-white mb-8 ">
                 Common <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple-light to-blue-400">Questions</span>
               </h2>
               <p className="text-white/40 max-w-2xl mx-auto text-lg md:text-xl font-medium">
@@ -397,7 +397,7 @@ export default function ServiceDetailClient() {
                    <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-white/90 text-[10px] font-black uppercase tracking-[0.2em] mb-10">
                     <Target className="w-4 h-4 text-vare-gold" /> Initiate Engagement
                   </div>
-                  <h2 className="text-4xl md:text-6xl font-black text-white mb-8 tracking-tighter leading-[0.9]">
+                  <h2 className="text-4xl md:text-6xl font-black text-white mb-8  leading-[0.9]">
                     Ready to Scale <br /><span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-gold via-yellow-300 to-yellow-500">Your Vision?</span>
                   </h2>
                   <p className="text-white/40 text-lg font-medium leading-relaxed mb-12 max-w-xl">
@@ -422,19 +422,19 @@ export default function ServiceDetailClient() {
                  
                  <div className="grid grid-cols-2 gap-4">
                     <div className="glass-card p-6 border-white/5 text-center group/stat hover:bg-white/[0.04] transition-all">
-                      <div className="text-3xl font-black text-white mb-1 tracking-tighter group-hover:text-vare-gold transition-colors">500+</div>
+                      <div className="text-3xl font-black text-white mb-1  group-hover:text-vare-gold transition-colors">500+</div>
                       <div className="text-white/20 text-[10px] font-black uppercase tracking-widest leading-none">Projects</div>
                     </div>
                     <div className="glass-card p-6 border-white/5 text-center group/stat hover:bg-white/[0.04] transition-all">
-                      <div className="text-3xl font-black text-white mb-1 tracking-tighter group-hover:text-emerald-500 transition-colors">98%</div>
+                      <div className="text-3xl font-black text-white mb-1  group-hover:text-emerald-500 transition-colors">98%</div>
                       <div className="text-white/20 text-[10px] font-black uppercase tracking-widest leading-none">Success</div>
                     </div>
                     <div className="glass-card p-6 border-white/5 text-center group/stat hover:bg-white/[0.04] transition-all">
-                      <div className="text-3xl font-black text-white mb-1 tracking-tighter group-hover:text-blue-400 transition-colors">24h</div>
+                      <div className="text-3xl font-black text-white mb-1  group-hover:text-blue-400 transition-colors">24h</div>
                       <div className="text-white/20 text-[10px] font-black uppercase tracking-widest leading-none">Response</div>
                     </div>
                     <div className="glass-card p-6 border-white/5 text-center group/stat hover:bg-white/[0.04] transition-all">
-                      <div className="text-3xl font-black text-white mb-1 tracking-tighter group-hover:text-vare-purple-light transition-colors">Tier-1</div>
+                      <div className="text-3xl font-black text-white mb-1  group-hover:text-vare-purple-light transition-colors">Tier-1</div>
                       <div className="text-white/20 text-[10px] font-black uppercase tracking-widest leading-none">Engineers</div>
                     </div>
                  </div>

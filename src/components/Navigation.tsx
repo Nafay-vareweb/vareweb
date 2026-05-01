@@ -85,11 +85,10 @@ export default function Navigation() {
             ? 'py-3'
             : 'py-5'
         }`}
-        style={{ opacity: 1 }}
       >
         <div className={`absolute inset-0 transition-all duration-500 pointer-events-none ${
           scrolled 
-            ? 'bg-[#fff]/20 backdrop-blur-xl shadow-[0_8px_32px_rgba(0,0,0,0.25)] border-b border-white/5' 
+            ? 'bg-[#0a0612]/80 backdrop-blur-xl shadow-[0_8px_32px_rgba(0,0,0,0.4)] border-b border-white/[0.08]' 
             : 'bg-transparent'
         }`} />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-20 pointer-events-auto">

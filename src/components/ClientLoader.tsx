@@ -180,9 +180,7 @@ export default function ClientLoader({ children }: { children: React.ReactNode }
       )}
       <div style={{
         opacity: showLoader ? 0 : 1,
-        transform: showLoader ? 'translateY(20px)' : 'translateY(0)',
-        transition: 'opacity 0.8s ease-in-out, transform 0.8s ease-in-out',
-        willChange: 'opacity, transform'
+        transition: 'opacity 0.8s ease-in-out',
       }}>
         {children}
       </div>
