@@ -10,7 +10,27 @@ export default function AnimatedDiscountModal() {
   const [isOpen, setIsOpen] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showRocketAnim, setShowRocketAnim] = useState(false);
+  const [formData, setFormData] = useState({ name: '', email: '', phone: '', company: '' });
   const router = useRouter();
+
+  const handlePhoneChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const val = e.target.value.replace(/\D/g, '');
+    if (val.length <= 10) setFormData({ ...formData, phone: val });
+  };
+
+  const formatPhone = (val: string) => {
+    if (!val) return '';
+    const match = val.match(/^(\d{0,3})(\d{0,3})(\d{0,4})$/);
+    if (!match) return val;
+    if (match[2]) return `(${match[1]}) ${match[2]}${match[3] ? `-${match[3]}` : ''}`;
+    if (match[1].length > 0) return `(${match[1]}`;
+    return val;
+  };
+
+  const handleNameChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const val = e.target.value.replace(/[^a-zA-Z\s]/g, '');
+    setFormData({ ...formData, name: val });
+  };
 
   // Prevent background scrolling when modal is open
   useEffect(() => {
@@ -26,23 +46,40 @@ export default function AnimatedDiscountModal() {
     };
   }, [isOpen]);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
+    
+    try {
+      await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          phone: formData.phone,
+          company: formData.company,
+          serviceType: '30% OFF Modal Discount',
+          message: 'Claiming 30% Off Promotion',
+        }),
+      });
+    } catch (error) {
+      console.error('Error submitting discount form:', error);
+    }
     
     // Simulate processing, then launch rocket
     setTimeout(() => {
       setIsOpen(false);
       setShowRocketAnim(true);
       
-      // Rocket flies for ~3 seconds, then boom/redirect
+      // Rocket flies for ~4 seconds, then boom/redirect
       setTimeout(() => {
         router.push('/congratulations');
         setTimeout(() => {
             setShowRocketAnim(false);
             setIsSubmitting(false);
-        }, 500);
-      }, 3000);
+        }, 100);
+      }, 4000);
     }, 800);
   };
 
@@ -50,7 +87,7 @@ export default function AnimatedDiscountModal() {
     <>
       {/* Desktop Left-aligned vertical bar */}
       <div 
-        className="hidden md:flex fixed left-0 top-[40%] -translate-y-1/2 z-[45] h-auto py-8 w-14 bg-gradient-to-t from-[#EC008C] to-purple-600 cursor-pointer items-center justify-center rounded-r-2xl border-r border-y border-white/20 shadow-[0_0_20px_rgba(236,0,140,0.5)] transition-all hover:w-16 hover:bg-gradient-to-t hover:from-[#EC008C] hover:to-cyan-500 group"
+        className="hidden md:flex fixed left-0 top-[40%] -translate-y-1/2 z-[45] h-auto py-8 w-[4.5rem] pl-2 bg-gradient-to-t from-[#EC008C] to-purple-600 cursor-pointer items-center justify-center rounded-r-2xl border-r border-y border-white/20 shadow-[0_0_20px_rgba(236,0,140,0.5)] transition-all hover:w-[5rem] hover:bg-gradient-to-t hover:from-[#EC008C] hover:to-cyan-500 group"
         onClick={() => setIsOpen(true)}
       >
         <div className="flex flex-col items-center gap-4 text-white -rotate-180" style={{ writingMode: 'vertical-rl' }}>
@@ -80,7 +117,7 @@ export default function AnimatedDiscountModal() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[99999] flex items-center justify-center bg-black/70 backdrop-blur-lg p-3 sm:p-6"
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/70 backdrop-blur-lg p-3 sm:p-6"
           >
             <motion.div
               initial={{ scale: 0.8, opacity: 0, rotateY: -30 }}
@@ -146,20 +183,20 @@ export default function AnimatedDiscountModal() {
                 <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
                   <div className="space-y-1.5">
                     <label className="text-xs font-bold text-white/50 uppercase tracking-widest pl-1">Full Name</label>
-                    <input required type="text" className="w-full bg-[#151b2e] border border-white/10 rounded-2xl px-5 py-4 text-white placeholder:text-white/20 focus:outline-none focus:border-[#EC008C] focus:ring-1 focus:ring-[#EC008C] transition-all" placeholder="John Doe" />
+                    <input required type="text" value={formData.name} onChange={handleNameChange} className="w-full bg-[#151b2e] border border-white/10 rounded-2xl px-5 py-4 text-white caret-[#EC008C] placeholder:text-white/20 focus:outline-none focus:border-[#EC008C] focus:ring-1 focus:ring-[#EC008C] transition-all" placeholder="John Doe" />
                   </div>
                   <div className="space-y-1.5">
                     <label className="text-xs font-bold text-white/50 uppercase tracking-widest pl-1">Email Address</label>
-                    <input required type="email" className="w-full bg-[#151b2e] border border-white/10 rounded-2xl px-5 py-4 text-white placeholder:text-white/20 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-all" placeholder="john@company.com" />
+                    <input required type="email" value={formData.email} onChange={(e) => setFormData({ ...formData, email: e.target.value })} className="w-full bg-[#151b2e] border border-white/10 rounded-2xl px-5 py-4 text-white caret-cyan-400 placeholder:text-white/20 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-all" placeholder="john@company.com" />
                   </div>
                   <div className="grid grid-cols-2 gap-5">
                     <div className="space-y-1.5">
                       <label className="text-xs font-bold text-white/50 uppercase tracking-widest pl-1">Phone</label>
-                      <input required type="tel" className="w-full bg-[#151b2e] border border-white/10 rounded-2xl px-5 py-4 text-white placeholder:text-white/20 focus:outline-none focus:border-[#EC008C] focus:ring-1 focus:ring-[#EC008C] transition-all" placeholder="+1 (555) 000-0000" />
+                      <input required type="tel" value={formatPhone(formData.phone)} onChange={handlePhoneChange} className="w-full bg-[#151b2e] border border-white/10 rounded-2xl px-5 py-4 text-white caret-[#EC008C] placeholder:text-white/20 focus:outline-none focus:border-[#EC008C] focus:ring-1 focus:ring-[#EC008C] transition-all" placeholder="(555) 000-0000" />
                     </div>
                     <div className="space-y-1.5">
                       <label className="text-xs font-bold text-white/50 uppercase tracking-widest pl-1">Company</label>
-                      <input type="text" className="w-full bg-[#151b2e] border border-white/10 rounded-2xl px-5 py-4 text-white placeholder:text-white/20 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-all" placeholder="Your Brand" />
+                      <input type="text" value={formData.company} onChange={(e) => setFormData({ ...formData, company: e.target.value })} className="w-full bg-[#151b2e] border border-white/10 rounded-2xl px-5 py-4 text-white caret-cyan-400 placeholder:text-white/20 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-all" placeholder="Your Brand" />
                     </div>
                   </div>
 
@@ -197,65 +234,201 @@ export default function AnimatedDiscountModal() {
         )}
       </AnimatePresence>
 
-      {/* Epic Rocket Fly Animation Overlay */}
+      {/* Epic Rocket Fly Animation Overlay (Pure Inline SVG) */}
       <AnimatePresence>
         {showRocketAnim && (
           <motion.div 
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[99999] pointer-events-none flex items-center justify-center bg-black/40 backdrop-blur-sm"
+            className="fixed inset-0 z-[110] pointer-events-none flex items-center justify-center bg-black/60 backdrop-blur-md"
           >
-            {/* The Rocket Container */}
-            <motion.div
-              initial={{ x: '-60vw', y: '60vh', rotate: 45, scale: 0.5 }}
-              animate={{ 
-                x: ['-60vw', '-20vw', '15vw', '30vw', '80vw', '130vw'], 
-                y: ['60vh', '-10vh', '40vh', '-30vh', '10vh', '-80vh'],
-                rotate: [45, 10, 65, 5, 55, 45],
-                scale: [0.5, 1.2, 1.5, 1.3, 2, 3]
-              }}
-              transition={{ duration: 3, ease: "easeInOut" }}
-              className="relative"
+            <svg 
+              viewBox="0 0 1000 1000" 
+              className="w-full h-full max-w-full max-h-full absolute inset-0" 
+              preserveAspectRatio="xMidYMid slice"
+              xmlns="http://www.w3.org/2000/svg"
             >
-              <Rocket className="w-32 h-32 text-white drop-shadow-[0_0_40px_rgba(0,255,255,0.8)] fill-cyan-400" />
-              
-              {/* Epic Exhaust Smoke & Fire Particles */}
-              <div className="absolute top-[80%] left-1/2 -translate-x-1/2 flex flex-col items-center">
-                {/* Fire core */}
-                <motion.div 
-                  animate={{ scale: [1, 1.5, 1], opacity: [0.8, 1, 0.8] }}
-                  transition={{ duration: 0.2, repeat: Infinity }}
-                  className="w-12 h-16 bg-gradient-to-t from-yellow-400 to-orange-500 rounded-full blur-[8px] mb-[-30px] origin-top"
-                />
-                <motion.div 
-                  initial={{ opacity: 1, scale: 0.5 }}
-                  animate={{ opacity: 0, scale: 4, y: 100 }}
-                  transition={{ duration: 0.4, repeat: Infinity }}
-                  className="w-16 h-16 bg-white/60 rounded-full blur-md mb-[-40px]"
-                />
-                <motion.div 
-                  initial={{ opacity: 1, scale: 0.5 }}
-                  animate={{ opacity: 0, scale: 6, y: 150 }}
-                  transition={{ duration: 0.5, repeat: Infinity, delay: 0.1 }}
-                  className="w-24 h-24 bg-gray-300/40 rounded-full blur-xl mb-[-50px]"
-                />
-                <motion.div 
-                  initial={{ opacity: 1, scale: 0.5 }}
-                  animate={{ opacity: 0, scale: 8, y: 250 }}
-                  transition={{ duration: 0.6, repeat: Infinity, delay: 0.2 }}
-                  className="w-32 h-32 bg-cyan-400/20 rounded-full blur-2xl"
-                />
-              </div>
-            </motion.div>
+              <defs>
+                <linearGradient id="rocketBody" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stopColor="#d1d5db" />
+                  <stop offset="25%" stopColor="#ffffff" />
+                  <stop offset="50%" stopColor="#9ca3af" />
+                  <stop offset="80%" stopColor="#4b5563" />
+                  <stop offset="100%" stopColor="#1f2937" />
+                </linearGradient>
+                <linearGradient id="rocketNose" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stopColor="#4b5563" />
+                  <stop offset="25%" stopColor="#6b7280" />
+                  <stop offset="60%" stopColor="#1f2937" />
+                  <stop offset="100%" stopColor="#030712" />
+                </linearGradient>
+                <linearGradient id="rocketWindow" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stopColor="#22d3ee" />
+                  <stop offset="100%" stopColor="#2563eb" />
+                </linearGradient>
+                <linearGradient id="rocketFin" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stopColor="#4b5563" />
+                  <stop offset="50%" stopColor="#1f2937" />
+                  <stop offset="100%" stopColor="#030712" />
+                </linearGradient>
+                <radialGradient id="fireGrad">
+                  <stop offset="0%" stopColor="#ffffff"/>
+                  <stop offset="30%" stopColor="#fef08a"/>
+                  <stop offset="70%" stopColor="#ea580c"/>
+                  <stop offset="100%" stopColor="#dc2626" stopOpacity="0"/>
+                </radialGradient>
+                <radialGradient id="boomGrad">
+                  <stop offset="0%" stopColor="#22d3ee" stopOpacity="1" />
+                  <stop offset="100%" stopColor="#22d3ee" stopOpacity="0" />
+                </radialGradient>
+              </defs>
 
-            {/* Boom Effect at the end */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0 }}
-              animate={{ opacity: [0, 1, 0], scale: [0, 10, 20] }}
-              transition={{ delay: 2.7, duration: 0.5 }}
-              className="absolute top-0 right-0 w-[20vw] h-[20vw] bg-cyan-400 rounded-full mix-blend-screen blur-[100px]"
-            />
+              {/* Launchpad Glow */}
+              <ellipse cx="200" cy="960" rx="100" ry="20" fill="rgba(236,0,140,0.3)">
+                <animate attributeName="opacity" values="0; 1; 0" keyTimes="0; 0.2; 1" dur="3s" fill="freeze" />
+              </ellipse>
+              <ellipse cx="200" cy="960" rx="60" ry="12" fill="rgba(34,211,238,0.5)">
+                <animate attributeName="opacity" values="0; 1; 0" keyTimes="0; 0.2; 1" dur="3s" fill="freeze" />
+              </ellipse>
+
+              {/* Launchpad Smoke */}
+              <g transform="translate(200, 950)">
+                <circle cx="-50" cy="10" r="0" fill="#4b5563" opacity="0.8">
+                  <animate attributeName="r" values="0; 100; 150" dur="3s" begin="0.2s" fill="freeze" />
+                  <animate attributeName="opacity" values="0.8; 0.5; 0" dur="3s" begin="0.2s" fill="freeze" />
+                </circle>
+                <circle cx="50" cy="10" r="0" fill="#6b7280" opacity="0.8">
+                  <animate attributeName="r" values="0; 110; 170" dur="3s" begin="0.25s" fill="freeze" />
+                  <animate attributeName="opacity" values="0.8; 0.5; 0" dur="3s" begin="0.25s" fill="freeze" />
+                </circle>
+                <circle cx="0" cy="20" r="0" fill="#d1d5db" opacity="0.8">
+                  <animate attributeName="r" values="0; 130; 200" dur="3s" begin="0.1s" fill="freeze" />
+                  <animate attributeName="opacity" values="0.8; 0.6; 0" dur="3s" begin="0.1s" fill="freeze" />
+                </circle>
+              </g>
+
+              {/* Smoke Trail */}
+              {[
+                { cx: 204, cy: 850, begin: 0.6 },
+                { cx: 212, cy: 765, begin: 0.8 },
+                { cx: 225, cy: 680, begin: 0.95 },
+                { cx: 246, cy: 600, begin: 1.15 },
+                { cx: 270, cy: 520, begin: 1.35 },
+                { cx: 303, cy: 453, begin: 1.55 },
+                { cx: 340, cy: 385, begin: 1.7 },
+                { cx: 379, cy: 322, begin: 1.9 },
+                { cx: 425, cy: 260, begin: 2.1 },
+                { cx: 475, cy: 206, begin: 2.3 },
+                { cx: 530, cy: 155, begin: 2.5 },
+                { cx: 589, cy: 104, begin: 2.7 },
+                { cx: 650, cy: 55, begin: 2.9 },
+                { cx: 719, cy: 14, begin: 3.1 },
+                { cx: 790, cy: -25, begin: 3.3 },
+                { cx: 866, cy: -66, begin: 3.5 },
+                { cx: 945, cy: -100, begin: 3.7 },
+                { cx: 1026, cy: -137, begin: 3.9 },
+              ].map((smoke, i) => (
+                <g key={i} transform={`translate(${smoke.cx}, ${smoke.cy})`}>
+                  <circle cx="0" cy="0" r="0" fill="#cbd5e1">
+                    <animate attributeName="r" values="0; 40; 70" dur="2.5s" begin={`${smoke.begin}s`} fill="freeze" />
+                    <animate attributeName="opacity" values="0; 0.5; 0" dur="2.5s" begin={`${smoke.begin}s`} fill="freeze" />
+                  </circle>
+                  <circle cx="-15" cy="15" r="0" fill="#94a3b8">
+                    <animate attributeName="r" values="0; 30; 60" dur="2.5s" begin={`${smoke.begin + 0.15}s`} fill="freeze" />
+                    <animate attributeName="opacity" values="0; 0.4; 0" dur="2.5s" begin={`${smoke.begin + 0.15}s`} fill="freeze" />
+                  </circle>
+                </g>
+              ))}
+
+              {/* Rocket Group */}
+              <g>
+                <animateMotion
+                  dur="4s"
+                  keyPoints="0;0;1"
+                  keyTimes="0;0.1;1"
+                  calcMode="spline"
+                  keySplines="0 0 1 1; 0.4 0 0.2 1"
+                  rotate="auto"
+                  fill="freeze"
+                  path="M 200,950 C 200,300 600,0 1200,-200"
+                />
+
+                {/* Realistic Rocket Scale and Alignment */}
+                <g>
+                  <animateTransform attributeName="transform" type="scale" values="1.2; 0.2" dur="4s" fill="freeze" />
+                  
+                  {/* Fire / Flame (Moved inside scale group) */}
+                  <g transform="translate(-62, 0)">
+                    {/* Outer wide plume */}
+                    <path d="M 0,-14 C -30,-18 -60,-10 -90,0 C -60,10 -30,18 0,14 Z" fill="url(#fireGrad)">
+                      <animateTransform attributeName="transform" type="scale" values="1 1; 1.2 0.9; 0.9 1.1; 1.15 0.95; 1 1" dur="0.08s" repeatCount="indefinite" />
+                    </path>
+                    {/* Inner intense core */}
+                    <path d="M 0,-6 C -15,-8 -30,-4 -45,0 C -30,4 -15,8 0,6 Z" fill="#fef08a">
+                      <animateTransform attributeName="transform" type="scale" values="1 1; 1.3 0.8; 0.9 1.1; 1.2 0.9; 1 1" dur="0.05s" repeatCount="indefinite" />
+                    </path>
+                    {/* Mach diamonds */}
+                    <path d="M -10,0 L -15,-3 L -20,0 L -15,3 Z M -25,0 L -30,-2 L -35,0 L -30,2 Z M -40,0 L -45,-1 L -50,0 L -45,1 Z" fill="#ffffff" opacity="0.8">
+                      <animate attributeName="opacity" values="0.8; 0.3; 0.9; 0.4; 0.8" dur="0.06s" repeatCount="indefinite" />
+                    </path>
+                    <animate attributeName="opacity" values="0; 0; 1; 1" keyTimes="0; 0.05; 0.1; 1" dur="4s" fill="freeze" />
+                  </g>
+
+                  {/* Stage/Engine Housing */}
+                  <path d="M -50,-10 L -40,-10 L -40,10 L -50,10 Z" fill="#111827" />
+
+                  {/* Fins */}
+                  <path d="M -42,-10 L -52,-28 L -35,-28 L -28,-10 Z" fill="url(#rocketFin)" />
+                  <path d="M -42,10 L -52,28 L -35,28 L -28,10 Z" fill="url(#rocketFin)" />
+                  {/* Center fin for 3D depth */}
+                  <path d="M -45,-1.5 L -50,-3 L -50,3 L -45,1.5 Z" fill="#030712" />
+
+                  {/* Engine Nozzles */}
+                  <path d="M -50,-7 L -60,-10 L -60,-4 L -50,-4 Z" fill="#1f2937" />
+                  <path d="M -50,7 L -60,10 L -60,4 L -50,4 Z" fill="#1f2937" />
+                  <path d="M -50,-3 L -62,-5 L -62,5 L -50,3 Z" fill="#111827" />
+                  
+                  {/* Nozzle Inner Glows */}
+                  <path d="M -58,-9 L -60,-10 L -60,-4 L -58,-4 Z" fill="#f59e0b" />
+                  <path d="M -58,9 L -60,10 L -60,4 L -58,4 Z" fill="#f59e0b" />
+                  <path d="M -60,-4 L -62,-5 L -62,5 L -60,4 Z" fill="#fef08a" />
+
+                  {/* Main Body */}
+                  <path d="M -40,-10 L 30,-10 L 30,10 L -40,10 Z" fill="url(#rocketBody)" />
+
+                  {/* Panel Lines / Decals */}
+                  <line x1="-20" y1="-10" x2="-20" y2="10" stroke="#6b7280" strokeWidth="0.5" />
+                  <line x1="-19" y1="-10" x2="-19" y2="10" stroke="#ffffff" strokeWidth="0.5" opacity="0.3" />
+                  <line x1="10" y1="-10" x2="10" y2="10" stroke="#6b7280" strokeWidth="0.5" />
+                  <line x1="11" y1="-10" x2="11" y2="10" stroke="#ffffff" strokeWidth="0.5" opacity="0.3" />
+
+                  {/* Subtle Brand Stripes */}
+                  <path d="M -10,-4 L 15,-4 L 15,-2 L -10,-2 Z" fill="#ec008c" opacity="0.8" />
+                  <path d="M -10,2 L 15,2 L 15,4 L -10,4 Z" fill="#22d3ee" opacity="0.8" />
+
+                  {/* Grid Fins (Aerodynamic stabilizers) */}
+                  <path d="M 22,-10 L 19,-14 L 25,-14 Z" fill="#374151" />
+                  <path d="M 22,10 L 19,14 L 25,14 Z" fill="#374151" />
+
+                  {/* Nose Cone */}
+                  <path d="M 30,-10 C 55,-10 65,-3 70,0 C 65,3 55,10 30,10 Z" fill="url(#rocketNose)" />
+                  {/* Nose Cone highlight */}
+                  <path d="M 30,-10 C 55,-10 65,-3 70,0 C 62,-1 45,-6 30,-6 Z" fill="#ffffff" opacity="0.15" />
+
+                  {/* Windows / Sensors */}
+                  <circle cx="45" cy="0" r="2" fill="#030712" />
+                  <circle cx="45" cy="0" r="1" fill="#22d3ee" />
+                  <circle cx="52" cy="0" r="1.5" fill="#030712" />
+                  <circle cx="52" cy="0" r="0.5" fill="#22d3ee" />
+                </g>
+              </g>
+
+              {/* Boom Effect at the end */}
+              <circle cx="1200" cy="-200" r="800" fill="url(#boomGrad)" opacity="0">
+                <animate attributeName="opacity" values="0; 1; 0" begin="3.6s" dur="0.4s" fill="freeze" />
+              </circle>
+            </svg>
           </motion.div>
         )}
       </AnimatePresence>

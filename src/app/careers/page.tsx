@@ -27,6 +27,7 @@ import {
   User,
 } from 'lucide-react'
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -110,8 +111,29 @@ export default function CareersPage() {
     fullName: '', email: '', phone: '', portfolioUrl: '', linkedinUrl: '',
     experience: '', education: '', skills: '', coverLetter: '',
   })
+  
+  const handlePhoneChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const val = e.target.value.replace(/\D/g, '');
+    if (val.length <= 10) setForm(p => ({ ...p, phone: val }));
+  };
+
+  const formatPhone = (val: string) => {
+    if (!val) return '';
+    const match = val.match(/^(\d{0,3})(\d{0,3})(\d{0,4})$/);
+    if (!match) return val;
+    if (match[2]) return `(${match[1]}) ${match[2]}${match[3] ? `-${match[3]}` : ''}`;
+    if (match[1].length > 0) return `(${match[1]}`;
+    return val;
+  };
+
+  const handleNameChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const val = e.target.value.replace(/[^a-zA-Z\s]/g, '');
+    setForm(p => ({ ...p, fullName: val }));
+  };
+
   const heroRef = useRef<HTMLDivElement>(null)
   const statsRef = useRef<HTMLDivElement>(null)
+  const router = useRouter()
 
   useEffect(() => {
     fetch('/api/careers')
@@ -192,6 +214,7 @@ export default function CareersPage() {
         toast.success('Application submitted successfully!')
         setShowApplyForm(false)
         setSelectedJob(null)
+        router.push('/thank-you')
       } else {
         toast.error(json.error || 'Failed to submit application')
       }
@@ -528,7 +551,7 @@ export default function CareersPage() {
               <div className="grid sm:grid-cols-2 gap-4">
                 <div className="space-y-2">
                   <Label htmlFor="fullName" className="text-white/80">Full Name *</Label>
-                  <Input id="fullName" required value={form.fullName} onChange={(e) => setForm(p => ({ ...p, fullName: e.target.value }))} placeholder="John Doe" className="bg-white/[0.05] border-white/[0.08] text-white placeholder:text-white/30 focus:border-vare-purple-light focus:ring-vare-purple-light/20" />
+                  <Input id="fullName" required value={form.fullName} onChange={handleNameChange} placeholder="John Doe" className="bg-white/[0.05] border-white/[0.08] text-white placeholder:text-white/30 focus:border-vare-purple-light focus:ring-vare-purple-light/20" />
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="email" className="text-white/80">Email *</Label>
@@ -536,7 +559,7 @@ export default function CareersPage() {
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="phone" className="text-white/80">Phone *</Label>
-                  <Input id="phone" required value={form.phone} onChange={(e) => setForm(p => ({ ...p, phone: e.target.value }))} placeholder="+1 (555) 000-0000" className="bg-white/[0.05] border-white/[0.08] text-white placeholder:text-white/30 focus:border-vare-purple-light focus:ring-vare-purple-light/20" />
+                  <Input id="phone" required value={formatPhone(form.phone)} onChange={handlePhoneChange} placeholder="(555) 000-0000" className="bg-white/[0.05] border-white/[0.08] text-white placeholder:text-white/30 focus:border-vare-purple-light focus:ring-vare-purple-light/20" />
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="linkedinUrl" className="text-white/80">LinkedIn URL</Label>

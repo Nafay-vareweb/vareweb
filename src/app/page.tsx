@@ -3504,12 +3504,47 @@ function NextLevelContactForm() {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
+    phone: '',
     company: '',
     service: '',
     message: '',
   });
   const [submitted, setSubmitted] = useState(false);
   const [focusedField, setFocusedField] = useState<string | null>(null);
+
+  const [captchaAnswer, setCaptchaAnswer] = useState<number>(0);
+  const [captchaQuestion, setCaptchaQuestion] = useState<string>('');
+  const [userCaptcha, setUserCaptcha] = useState<string>('');
+  const [captchaError, setCaptchaError] = useState<boolean>(false);
+  const router = useRouter();
+
+  useEffect(() => {
+    const num1 = Math.floor(Math.random() * 10) + 1;
+    const num2 = Math.floor(Math.random() * 10) + 1;
+    setCaptchaQuestion(`${num1} + ${num2}`);
+    setCaptchaAnswer(num1 + num2);
+  }, []);
+
+  const handlePhoneChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const val = e.target.value.replace(/\D/g, ''); // keep only digits
+    if (val.length <= 10) {
+      setFormData({ ...formData, phone: val });
+    }
+  };
+
+  const formatPhone = (val: string) => {
+    if (!val) return '';
+    const match = val.match(/^(\d{0,3})(\d{0,3})(\d{0,4})$/);
+    if (!match) return val;
+    if (match[2]) return `(${match[1]}) ${match[2]}${match[3] ? `-${match[3]}` : ''}`;
+    if (match[1].length > 0) return `(${match[1]}`;
+    return val;
+  };
+
+  const handleNameChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const val = e.target.value.replace(/[^a-zA-Z\s]/g, ''); // only alphabets and spaces
+    setFormData({ ...formData, name: val });
+  };
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -3596,6 +3631,12 @@ function NextLevelContactForm() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (parseInt(userCaptcha) !== captchaAnswer) {
+      setCaptchaError(true);
+      return;
+    }
+    setCaptchaError(false);
+
     try {
       const response = await fetch('/api/contact', {
         method: 'POST',
@@ -3604,8 +3645,8 @@ function NextLevelContactForm() {
       });
       if (response.ok) {
         setSubmitted(true);
-        setFormData({ name: '', email: '', company: '', service: '', message: '' });
-        setTimeout(() => setSubmitted(false), 3000);
+        setFormData({ name: '', email: '', phone: '', company: '', service: '', message: '' });
+        router.push('/thank-you');
       }
     } catch (error) {
       console.error('Error submitting form:', error);
@@ -3723,7 +3764,7 @@ function NextLevelContactForm() {
                       <input
                         type="text"
                         value={formData.name}
-                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                        onChange={handleNameChange}
                         onFocus={() => setFocusedField('name')}
                         onBlur={() => setFocusedField(null)}
                         placeholder="John Doe"
@@ -3735,8 +3776,33 @@ function NextLevelContactForm() {
                     </div>
                   </div>
 
-                  {/* Email Input */}
+                  {/* Phone Input */}
                   <div className="form-input-wrapper group">
+                    <label className="block text-xs font-black text-white/80 mb-3 uppercase tracking-[0.15em]">Phone Number</label>
+                    <div className="relative">
+                      <div className={`absolute inset-0 bg-gradient-to-r from-blue-500/20 to-vare-gold/20 rounded-xl transition-all duration-300 blur ${
+                        focusedField === 'phone' ? 'opacity-100' : 'opacity-0'
+                      }`} />
+                      <input
+                        type="text"
+                        value={formatPhone(formData.phone)}
+                        onChange={handlePhoneChange}
+                        onFocus={() => setFocusedField('phone')}
+                        onBlur={() => setFocusedField(null)}
+                        placeholder="(123) 456-7890"
+                        className="relative w-full px-5 py-4 rounded-xl bg-white/5 border border-white/15 text-white placeholder-white/30 focus:outline-none focus:border-blue-400 transition-all duration-300 font-medium text-sm focus:bg-white/10 focus:shadow-[0_0_20px_rgba(59,130,246,0.3)]"
+                      />
+                      <div className={`absolute bottom-0 left-0 h-1 bg-gradient-to-r from-blue-400 to-vare-gold rounded-full transition-all duration-300 ${
+                        focusedField === 'phone' ? 'w-full' : 'w-0'
+                      }`} />
+                    </div>
+                  </div>
+                </div>
+
+                {/* Row 1.5: Email (Full Width or grouped) */}
+                <div className="grid md:grid-cols-2 gap-5">
+                  {/* Email Input */}
+                  <div className="form-input-wrapper group md:col-span-2">
                     <label className="block text-xs font-black text-white/80 mb-3 uppercase tracking-[0.15em]">Email Address</label>
                     <div className="relative">
                       <div className={`absolute inset-0 bg-gradient-to-r from-blue-500/20 to-vare-gold/20 rounded-xl transition-all duration-300 blur ${
@@ -3832,6 +3898,29 @@ function NextLevelContactForm() {
                     <div className={`absolute bottom-0 left-0 h-1 bg-gradient-to-r from-vare-gold to-blue-400 rounded-full transition-all duration-300 ${
                       focusedField === 'message' ? 'w-full' : 'w-0'
                     }`} />
+                  </div>
+                </div>
+
+                {/* CAPTCHA Field */}
+                <div className="form-input-wrapper group">
+                  <label className="block text-xs font-black text-white/80 mb-3 uppercase tracking-[0.15em]">Security Check: What is {captchaQuestion}?</label>
+                  <div className="relative">
+                    <div className={`absolute inset-0 bg-gradient-to-r from-vare-purple/20 to-blue-500/20 rounded-xl transition-all duration-300 blur ${
+                      focusedField === 'captcha' ? 'opacity-100' : 'opacity-0'
+                    }`} />
+                    <input
+                      type="text"
+                      value={userCaptcha}
+                      onChange={(e) => {
+                        setUserCaptcha(e.target.value.replace(/\D/g, ''));
+                        setCaptchaError(false);
+                      }}
+                      onFocus={() => setFocusedField('captcha')}
+                      onBlur={() => setFocusedField(null)}
+                      placeholder="Answer..."
+                      className={`relative w-full px-5 py-4 rounded-xl bg-white/5 border ${captchaError ? 'border-red-500' : 'border-white/15'} text-white placeholder-white/30 focus:outline-none focus:border-vare-purple-light transition-all duration-300 font-medium text-sm focus:bg-white/10`}
+                    />
+                    {captchaError && <p className="text-red-400 text-xs mt-2">Incorrect answer. Please try again.</p>}
                   </div>
                 </div>
 

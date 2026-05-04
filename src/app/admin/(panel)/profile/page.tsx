@@ -95,20 +95,20 @@ export default function ProfilePage() {
   return (
     <div className="max-w-2xl mx-auto">
       <div className="mb-6">
-        <h1 className="text-2xl font-bold text-vare-slate">My Profile</h1>
-        <p className="text-vare-gray mt-1">View your account details and manage your password</p>
+        <h1 className="text-2xl font-bold text-vare-slate dark:text-slate-100">My Profile</h1>
+        <p className="text-vare-gray dark:text-slate-400 mt-1">View your account details and manage your password</p>
       </div>
 
       {/* Profile Card */}
-      <Card className="border-vare-border bg-white mb-6">
+      <Card className="border-vare-border dark:border-slate-800 bg-white dark:bg-slate-900 mb-6 shadow-sm">
         <CardContent className="p-6">
           <div className="flex items-start gap-4">
             <div className="w-16 h-16 rounded-full gradient-purple flex items-center justify-center shrink-0">
               <span className="text-white text-2xl font-bold">{user.name.charAt(0).toUpperCase()}</span>
             </div>
             <div className="flex-1">
-              <h2 className="text-xl font-semibold text-vare-slate">{user.name}</h2>
-              <p className="text-sm text-vare-gray">@{user.username}</p>
+              <h2 className="text-xl font-semibold text-vare-slate dark:text-slate-100">{user.name}</h2>
+              <p className="text-sm text-vare-gray dark:text-slate-400">@{user.username}</p>
               <div className="flex items-center gap-2 mt-2">
                 <Badge className={roleColors[user.role] || ''}>
                   <Shield className="h-3 w-3 mr-1" />
@@ -121,29 +121,29 @@ export default function ProfilePage() {
       </Card>
 
       {/* Password Change Section */}
-      <Card className="border-vare-border bg-white">
+      <Card className="border-vare-border dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
         <CardContent className="p-6">
           <div className="flex items-center gap-3 mb-4">
             <div className="w-10 h-10 rounded-xl bg-vare-purple/10 flex items-center justify-center">
               <Key className="h-5 w-5 text-vare-purple" />
             </div>
             <div>
-              <h3 className="text-lg font-semibold text-vare-slate">Change Password</h3>
-              <p className="text-sm text-vare-gray">
+              <h3 className="text-lg font-semibold text-vare-slate dark:text-slate-100">Change Password</h3>
+              <p className="text-sm text-vare-gray dark:text-slate-400">
                 Request a password change. An administrator will review and approve it.
               </p>
             </div>
           </div>
 
           {user.passwordChangeRequest && (
-            <div className="bg-amber-50 border border-amber-200 rounded-xl px-4 py-3 mb-4">
+            <div className="bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/50 rounded-xl px-4 py-3 mb-4">
               <div className="flex items-center gap-2">
-                <AlertTriangle className="h-4 w-4 text-amber-600" />
-                <p className="text-sm text-amber-700 font-medium">
+                <AlertTriangle className="h-4 w-4 text-amber-600 dark:text-amber-400" />
+                <p className="text-sm text-amber-700 dark:text-amber-300 font-medium">
                   Password change request is pending admin approval.
                 </p>
               </div>
-              <p className="text-xs text-amber-600 mt-1">
+              <p className="text-xs text-amber-600 dark:text-amber-500 mt-1">
                 An administrator will review your request. Once approved, your password will be updated automatically.
               </p>
             </div>
@@ -169,12 +169,12 @@ export default function ProfilePage() {
                   placeholder="Enter new password (min 6 characters)"
                   required
                   disabled={user.passwordChangeRequest}
-                  className="pr-10 border-vare-border"
+                  className="pr-10 border-vare-border dark:border-slate-800 dark:bg-slate-800/50"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPwd(!showPwd)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-vare-gray hover:text-vare-slate"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-vare-gray dark:text-slate-500 hover:text-vare-slate dark:hover:text-slate-300"
                 >
                   {showPwd ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                 </button>
@@ -190,7 +190,7 @@ export default function ProfilePage() {
                 placeholder="Confirm new password"
                 required
                 disabled={user.passwordChangeRequest}
-                className="border-vare-border"
+                className="border-vare-border dark:border-slate-800 dark:bg-slate-800/50"
               />
             </div>
             <Button
@@ -206,8 +206,8 @@ export default function ProfilePage() {
             </Button>
           </form>
 
-          <div className="mt-4 pt-4 border-t border-vare-border">
-            <p className="text-xs text-vare-gray">
+          <div className="mt-4 pt-4 border-t border-vare-border dark:border-slate-800">
+            <p className="text-xs text-vare-gray dark:text-slate-500">
               <strong>Note:</strong> Password changes require administrator approval. After you submit a request, your admin will review and approve it. Once approved, your password will be updated immediately.
             </p>
           </div>

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, useCallback, Suspense } from 'react';
 import Link from 'next/link';
-import { useSearchParams } from 'next/navigation';
+import { useSearchParams, useRouter } from 'next/navigation';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Navigation from '@/components/Navigation';
@@ -118,6 +118,51 @@ function ContactContent() {
   const [booking, setBooking] = useState(false);
   const [bookingSuccess, setBookingSuccess] = useState(false);
   const [formData, setFormData] = useState({ fullName: '', email: '', phone: '', serviceType: 'Web Design', message: '' });
+  const router = useRouter();
+
+  // Captcha states
+  const [captchaAnswer, setCaptchaAnswer] = useState<number>(0);
+  const [captchaQuestion, setCaptchaQuestion] = useState<string>('');
+  const [userCaptcha, setUserCaptcha] = useState<string>('');
+  const [captchaError, setCaptchaError] = useState<boolean>(false);
+
+  const [bookingCaptchaAnswer, setBookingCaptchaAnswer] = useState<number>(0);
+  const [bookingCaptchaQuestion, setBookingCaptchaQuestion] = useState<string>('');
+  const [bookingUserCaptcha, setBookingUserCaptcha] = useState<string>('');
+  const [bookingCaptchaError, setBookingCaptchaError] = useState<boolean>(false);
+
+  useEffect(() => {
+    const num1 = Math.floor(Math.random() * 10) + 1;
+    const num2 = Math.floor(Math.random() * 10) + 1;
+    setCaptchaQuestion(`${num1} + ${num2}`);
+    setCaptchaAnswer(num1 + num2);
+
+    const bNum1 = Math.floor(Math.random() * 10) + 1;
+    const bNum2 = Math.floor(Math.random() * 10) + 1;
+    setBookingCaptchaQuestion(`${bNum1} + ${bNum2}`);
+    setBookingCaptchaAnswer(bNum1 + bNum2);
+  }, []);
+
+  const handlePhoneChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const val = e.target.value.replace(/\D/g, ''); // keep only digits
+    if (val.length <= 10) {
+      setFormData({ ...formData, phone: val });
+    }
+  };
+
+  const formatPhone = (val: string) => {
+    if (!val) return '';
+    const match = val.match(/^(\d{0,3})(\d{0,3})(\d{0,4})$/);
+    if (!match) return val;
+    if (match[2]) return `(${match[1]}) ${match[2]}${match[3] ? `-${match[3]}` : ''}`;
+    if (match[1].length > 0) return `(${match[1]}`;
+    return val;
+  };
+
+  const handleNameChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const val = e.target.value.replace(/[^a-zA-Z\s]/g, ''); // only alphabets and spaces
+    setFormData({ ...formData, fullName: val });
+  };
 
   const timeSlots = ['9:00 AM', '10:00 AM', '11:00 AM', '1:00 PM', '2:00 PM', '3:00 PM', '4:00 PM', '5:00 PM'];
   const serviceOptions = ['Web Design', 'Logo Design', 'Digital Marketing', 'SEO Optimization', 'eCommerce', 'Custom Software', 'Mobile App Development', 'GHL Development & Automation'];
@@ -153,6 +198,12 @@ function ContactContent() {
 
   const handleBookingSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (parseInt(bookingUserCaptcha) !== bookingCaptchaAnswer) {
+      setBookingCaptchaError(true);
+      return;
+    }
+    setBookingCaptchaError(false);
+
     if (!selectedDate || !selectedTime) return;
     setBooking(true);
     try {
@@ -171,6 +222,7 @@ function ContactContent() {
       });
       if (res.ok) {
         setBookingSuccess(true);
+        router.push('/thank-you');
       } else {
         alert('Failed to book appointment. Please try again.');
       }
@@ -238,14 +290,19 @@ function ContactContent() {
 
   const handleSubmit = useCallback(async (e: React.FormEvent) => {
     e.preventDefault();
+    if (parseInt(userCaptcha) !== captchaAnswer) {
+      setCaptchaError(true);
+      return;
+    }
+    setCaptchaError(false);
     setSending(true);
-    const formData = new FormData(e.target as HTMLFormElement);
+
     const data = {
-      name: formData.get('name'),
-      email: formData.get('email'),
-      phone: formData.get('phone'),
+      name: formData.fullName,
+      email: formData.email,
+      phone: formData.phone,
       serviceType: currentService,
-      message: formData.get('message'),
+      message: formData.message,
       selectedPackage: packageVisible ? (selectedPackage || undefined) : undefined,
       selectedPrice: packageVisible ? (selectedPrice || undefined) : undefined,
     };
@@ -256,13 +313,13 @@ function ContactContent() {
         body: JSON.stringify(data),
       });
       setSent(true);
-      (e.target as HTMLFormElement).reset();
+      router.push('/thank-you');
     } catch {
       alert('Something went wrong. Please try again.');
     } finally {
       setSending(false);
     }
-  }, []);
+  }, [formData, currentService, packageVisible, selectedPackage, selectedPrice, userCaptcha, captchaAnswer, router]);
 
   return (
     <>
@@ -371,17 +428,17 @@ function ContactContent() {
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                           <div className="space-y-2">
                             <label className="text-sm font-semibold text-white/70 ml-1">Full Name</label>
-                            <input name="name" required className={formInputClass} placeholder="John Doe" />
+                            <input name="name" value={formData.fullName} onChange={handleNameChange} required className={formInputClass} placeholder="John Doe" />
                           </div>
                           <div className="space-y-2">
                             <label className="text-sm font-semibold text-white/70 ml-1">Email Address</label>
-                            <input name="email" type="email" required className={formInputClass} placeholder="john@example.com" />
+                            <input name="email" value={formData.email} onChange={(e) => setFormData({ ...formData, email: e.target.value })} type="email" required className={formInputClass} placeholder="john@example.com" />
                           </div>
                         </div>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                           <div className="space-y-2">
                             <label className="text-sm font-semibold text-white/70 ml-1">Phone Number</label>
-                            <input name="phone" required className={formInputClass} placeholder="+1 (555) 000-0000" />
+                            <input name="phone" value={formatPhone(formData.phone)} onChange={handlePhoneChange} required className={formInputClass} placeholder="+1 (555) 000-0000" />
                           </div>
                           <div className="space-y-2">
                             <label className="text-sm font-semibold text-white/70 ml-1">Inquiry Type</label>
@@ -395,7 +452,7 @@ function ContactContent() {
                                 }}
                                 className={`${formInputClass} appearance-none pr-10`}
                               >
-                                {serviceOptions.map(opt => <option key={opt} value={opt}>{opt}</option>)}
+                                {serviceOptions.map(opt => <option key={opt} value={opt} className="bg-[#0a0612]">{opt}</option>)}
                               </select>
                               <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-white/40">
                                 <ArrowRight className="w-4 h-4 rotate-90" />
@@ -405,7 +462,21 @@ function ContactContent() {
                         </div>
                         <div className="space-y-2">
                           <label className="text-sm font-semibold text-white/70 ml-1">Project Details</label>
-                          <textarea name="message" rows={5} className={`${formInputClass} resize-none`} placeholder="Tell us about your project..." />
+                          <textarea name="message" value={formData.message} onChange={(e) => setFormData({ ...formData, message: e.target.value })} rows={5} className={`${formInputClass} resize-none`} placeholder="Tell us about your project..." />
+                        </div>
+                        <div className="space-y-2">
+                          <label className="text-sm font-semibold text-white/70 ml-1">Security Check: What is {captchaQuestion}?</label>
+                          <input 
+                            required 
+                            className={`${formInputClass} ${captchaError ? 'border-red-500' : ''}`} 
+                            placeholder="Answer" 
+                            value={userCaptcha}
+                            onChange={(e) => {
+                              setUserCaptcha(e.target.value.replace(/\D/g, ''));
+                              setCaptchaError(false);
+                            }}
+                          />
+                          {captchaError && <p className="text-red-400 text-xs ml-1">Incorrect answer. Please try again.</p>}
                         </div>
                         <button
                           type="submit"
@@ -553,7 +624,7 @@ function ContactContent() {
                         className={formInputClass}
                         placeholder="Full Name"
                         value={formData.fullName}
-                        onChange={e => setFormData({ ...formData, fullName: e.target.value })}
+                        onChange={handleNameChange}
                       />
                       <input
                         required
@@ -563,6 +634,26 @@ function ContactContent() {
                         value={formData.email}
                         onChange={e => setFormData({ ...formData, email: e.target.value })}
                       />
+                      <input
+                        required
+                        className={formInputClass}
+                        placeholder="Phone Number"
+                        value={formatPhone(formData.phone)}
+                        onChange={handlePhoneChange}
+                      />
+                      <div className="relative">
+                        <input
+                          required
+                          className={`${formInputClass} ${bookingCaptchaError ? 'border-red-500' : ''}`}
+                          placeholder={`Security Check: ${bookingCaptchaQuestion} = ?`}
+                          value={bookingUserCaptcha}
+                          onChange={(e) => {
+                            setBookingUserCaptcha(e.target.value.replace(/\D/g, ''));
+                            setBookingCaptchaError(false);
+                          }}
+                        />
+                        {bookingCaptchaError && <p className="text-red-400 text-xs ml-1 mt-1 absolute -bottom-5">Incorrect answer.</p>}
+                      </div>
                     </div>
                     <div className="flex flex-col sm:flex-row items-center gap-6">
                       <div className="flex-1 w-full bg-white/5 border border-white/10 rounded-2xl p-4 flex items-center gap-4">

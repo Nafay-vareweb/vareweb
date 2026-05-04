@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
+import { usePathname } from 'next/navigation'
 import { Mail, Instagram, Linkedin, Facebook, X, Send, Phone, MapPin } from 'lucide-react'
 /* import { SiPinterest } from 'react-icons/si' */
 import { Input } from '@/components/ui/input'
@@ -10,8 +11,13 @@ import { Button } from '@/components/ui/button'
 import { toast } from 'sonner'
 
 export default function Footer() {
+  const pathname = usePathname()
   const [email, setEmail] = useState('')
   const [isLoading, setIsLoading] = useState(false)
+
+  if (pathname?.startsWith('/admin')) {
+    return null
+  }
 
   const contactDetails = [
     { icon: Mail, label: 'Email', value: 'contact@vareweb.com', href: 'mailto:contact@vareweb.com' },

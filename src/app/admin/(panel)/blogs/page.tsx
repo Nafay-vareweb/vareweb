@@ -132,8 +132,8 @@ export default function AdminBlogsPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
         <div>
-          <h1 className="text-2xl font-bold text-vare-slate">Blog Posts</h1>
-          <p className="text-vare-gray mt-1">Manage your blog content</p>
+          <h1 className="text-2xl font-bold text-vare-slate dark:text-slate-100">Blog Posts</h1>
+          <p className="text-vare-gray dark:text-slate-400 mt-1">Manage your blog content</p>
         </div>
         <Link href="/admin/blogs/new">
           <Button className="gap-2 bg-vare-purple hover:bg-vare-purple-light text-white">
@@ -144,7 +144,7 @@ export default function AdminBlogsPage() {
       </div>
 
       {/* Filters */}
-      <Card className="border-vare-border bg-white mb-6">
+      <Card className="border-vare-border dark:border-slate-800 bg-white dark:bg-slate-900 mb-6 shadow-sm">
         <CardContent className="p-4">
           <div className="flex flex-col sm:flex-row gap-3">
             <form onSubmit={handleSearch} className="flex-1 flex gap-2">
@@ -154,10 +154,10 @@ export default function AdminBlogsPage() {
                   placeholder="Search posts..."
                   value={searchInput}
                   onChange={(e) => setSearchInput(e.target.value)}
-                  className="pl-9"
+                  className="pl-9 dark:bg-slate-800/50 dark:border-slate-700"
                 />
               </div>
-              <Button type="submit" variant="outline" className="shrink-0">Search</Button>
+              <Button type="submit" variant="outline" className="shrink-0 dark:border-slate-700 dark:hover:bg-slate-800">Search</Button>
             </form>
             <div className="flex gap-2">
               {['', 'PUBLISHED', 'DRAFT'].map((s) => (
@@ -171,8 +171,8 @@ export default function AdminBlogsPage() {
                   }}
                   className={
                     statusFilter === s
-                      ? 'bg-vare-purple text-white hover:bg-vare-purple-light'
-                      : 'border-vare-border text-vare-gray hover:text-vare-purple hover:border-vare-purple/30'
+                      ? 'bg-vare-purple text-white hover:bg-vare-purple-light dark:bg-purple-600 dark:hover:bg-purple-700'
+                      : 'border-vare-border text-vare-gray hover:text-vare-purple hover:border-vare-purple/30 dark:border-slate-700 dark:text-slate-400 dark:hover:text-purple-400 dark:hover:bg-slate-800'
                   }
                 >
                   {s === '' ? 'All' : s.charAt(0) + s.slice(1).toLowerCase()}
@@ -184,10 +184,10 @@ export default function AdminBlogsPage() {
       </Card>
 
       {/* Table */}
-      <Card className="border-vare-border bg-white">
+      <Card className="border-vare-border dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm overflow-hidden">
         <CardContent className="p-0">
           {blogs.length === 0 ? (
-            <div className="flex flex-col items-center justify-center py-16 text-vare-gray">
+            <div className="flex flex-col items-center justify-center py-16 text-vare-gray dark:text-slate-500">
               <Eye className="h-12 w-12 mb-4 opacity-20" />
               <p className="text-lg font-medium mb-1">No blog posts found</p>
               <p className="text-sm mb-4">Create your first blog post or adjust your filters</p>
@@ -203,44 +203,44 @@ export default function AdminBlogsPage() {
               <div className="overflow-x-auto">
                 <Table>
                   <TableHeader>
-                    <TableRow className="bg-vare-ice/50 hover:bg-vare-ice/50">
-                      <TableHead className="font-semibold text-vare-slate">Title</TableHead>
-                      <TableHead className="font-semibold text-vare-slate hidden md:table-cell">Category</TableHead>
-                      <TableHead className="font-semibold text-vare-slate">Status</TableHead>
-                      <TableHead className="font-semibold text-vare-slate hidden sm:table-cell">Date</TableHead>
-                      <TableHead className="font-semibold text-vare-slate text-right">Actions</TableHead>
+                    <TableRow className="bg-vare-ice/50 hover:bg-vare-ice/50 dark:bg-slate-800/50 dark:hover:bg-slate-800/50 dark:border-slate-800">
+                      <TableHead className="font-semibold text-vare-slate dark:text-slate-300">Title</TableHead>
+                      <TableHead className="font-semibold text-vare-slate dark:text-slate-300 hidden md:table-cell">Category</TableHead>
+                      <TableHead className="font-semibold text-vare-slate dark:text-slate-300">Status</TableHead>
+                      <TableHead className="font-semibold text-vare-slate dark:text-slate-300 hidden sm:table-cell">Date</TableHead>
+                      <TableHead className="font-semibold text-vare-slate dark:text-slate-300 text-right">Actions</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
                     {blogs.map((blog) => (
-                      <TableRow key={blog.id} className="group">
+                      <TableRow key={blog.id} className="group dark:border-slate-800 dark:hover:bg-slate-800/30">
                         <TableCell>
                           <div className="max-w-xs">
-                            <p className="font-medium text-vare-slate truncate">{blog.title}</p>
-                            <p className="text-xs text-vare-gray truncate mt-0.5">{blog.slug}</p>
+                            <p className="font-medium text-vare-slate dark:text-slate-200 truncate">{blog.title}</p>
+                            <p className="text-xs text-vare-gray dark:text-slate-500 truncate mt-0.5">{blog.slug}</p>
                           </div>
                         </TableCell>
                         <TableCell className="hidden md:table-cell">
                           {blog.category ? (
-                            <Badge variant="secondary" className="bg-vare-ice text-vare-slate font-normal">
+                            <Badge variant="secondary" className="bg-vare-ice text-vare-slate dark:bg-slate-800 dark:text-slate-300 font-normal">
                               {blog.category}
                             </Badge>
                           ) : (
-                            <span className="text-vare-gray text-sm">—</span>
+                            <span className="text-vare-gray dark:text-slate-500 text-sm">—</span>
                           )}
                         </TableCell>
                         <TableCell>
                           <Badge
                             className={
                               blog.status === 'PUBLISHED'
-                                ? 'bg-emerald-600/10 text-emerald-600 hover:bg-emerald-600/10'
-                                : 'bg-amber-600/10 text-amber-600 hover:bg-amber-600/10'
+                                ? 'bg-emerald-600/10 text-emerald-600 hover:bg-emerald-600/10 dark:bg-emerald-500/10 dark:text-emerald-400'
+                                : 'bg-amber-600/10 text-amber-600 hover:bg-amber-600/10 dark:bg-amber-500/10 dark:text-amber-400'
                             }
                           >
                             {blog.status === 'PUBLISHED' ? 'Published' : 'Draft'}
                           </Badge>
                         </TableCell>
-                        <TableCell className="hidden sm:table-cell text-vare-gray text-sm">
+                        <TableCell className="hidden sm:table-cell text-vare-gray dark:text-slate-400 text-sm">
                           {new Date(blog.createdAt).toLocaleDateString('en-US', {
                             month: 'short',
                             day: 'numeric',
@@ -252,7 +252,7 @@ export default function AdminBlogsPage() {
                             <Button
                               variant="ghost"
                               size="icon"
-                              className="h-8 w-8 text-vare-gray hover:text-vare-purple hover:bg-vare-purple/10"
+                              className="h-8 w-8 text-vare-gray hover:text-vare-purple hover:bg-vare-purple/10 dark:hover:bg-purple-900/30 dark:hover:text-purple-400"
                               onClick={() => handleToggleStatus(blog.id, blog.status)}
                               title={blog.status === 'PUBLISHED' ? 'Unpublish' : 'Publish'}
                             >
@@ -266,7 +266,7 @@ export default function AdminBlogsPage() {
                               <Button
                                 variant="ghost"
                                 size="icon"
-                                className="h-8 w-8 text-vare-gray hover:text-vare-purple hover:bg-vare-purple/10"
+                                className="h-8 w-8 text-vare-gray hover:text-vare-purple hover:bg-vare-purple/10 dark:hover:bg-purple-900/30 dark:hover:text-purple-400"
                                 title="Edit"
                               >
                                 <Pencil className="h-4 w-4" />
@@ -275,7 +275,7 @@ export default function AdminBlogsPage() {
                             <Button
                               variant="ghost"
                               size="icon"
-                              className="h-8 w-8 text-vare-gray hover:text-red-600 hover:bg-red-600/10"
+                              className="h-8 w-8 text-vare-gray hover:text-red-600 hover:bg-red-600/10 dark:hover:bg-red-900/30 dark:hover:text-red-400"
                               onClick={() => setDeleteId(blog.id)}
                               title="Delete"
                             >
@@ -291,8 +291,8 @@ export default function AdminBlogsPage() {
 
               {/* Pagination */}
               {pagination.totalPages > 1 && (
-                <div className="flex items-center justify-between px-4 py-3 border-t border-vare-border">
-                  <p className="text-sm text-vare-gray">
+                <div className="flex items-center justify-between px-4 py-3 border-t border-vare-border dark:border-slate-800">
+                  <p className="text-sm text-vare-gray dark:text-slate-400">
                     Showing {(pagination.page - 1) * pagination.limit + 1}–{Math.min(pagination.page * pagination.limit, pagination.total)} of {pagination.total}
                   </p>
                   <div className="flex gap-2">
@@ -301,7 +301,7 @@ export default function AdminBlogsPage() {
                       size="sm"
                       disabled={pagination.page <= 1}
                       onClick={() => setPagination(prev => ({ ...prev, page: prev.page - 1 }))}
-                      className="border-vare-border text-vare-gray hover:text-vare-purple hover:border-vare-purple/30"
+                      className="border-vare-border text-vare-gray hover:text-vare-purple hover:border-vare-purple/30 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-purple-400"
                     >
                       Previous
                     </Button>
@@ -310,7 +310,7 @@ export default function AdminBlogsPage() {
                       size="sm"
                       disabled={pagination.page >= pagination.totalPages}
                       onClick={() => setPagination(prev => ({ ...prev, page: prev.page + 1 }))}
-                      className="border-vare-border text-vare-gray hover:text-vare-purple hover:border-vare-purple/30"
+                      className="border-vare-border text-vare-gray hover:text-vare-purple hover:border-vare-purple/30 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-purple-400"
                     >
                       Next
                     </Button>

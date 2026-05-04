@@ -173,25 +173,25 @@ export default function AdminClientsPage() {
     <div>
       {/* Header */}
       <div className="mb-6">
-        <h1 className="text-2xl font-bold text-vare-slate">Client Forms</h1>
-        <p className="text-vare-gray mt-1">Manage client service requests</p>
+        <h1 className="text-2xl font-bold text-vare-slate dark:text-slate-100">Client Forms</h1>
+        <p className="text-vare-gray dark:text-slate-400 mt-1">Manage client service requests</p>
       </div>
 
       {/* Filters */}
-      <Card className="border-vare-border bg-white mb-6">
+      <Card className="border-vare-border dark:border-slate-800 bg-white dark:bg-slate-900 mb-6 shadow-sm">
         <CardContent className="p-4">
           <div className="flex flex-col sm:flex-row gap-3">
             <form onSubmit={handleSearch} className="flex-1 flex gap-2">
               <div className="relative flex-1">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-vare-gray" />
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-vare-gray dark:text-slate-500" />
                 <Input
                   placeholder="Search by name, email, or company..."
                   value={searchInput}
                   onChange={(e) => setSearchInput(e.target.value)}
-                  className="pl-9"
+                  className="pl-9 dark:bg-slate-800/50 dark:border-slate-700"
                 />
               </div>
-              <Button type="submit" variant="outline" className="shrink-0">Search</Button>
+              <Button type="submit" variant="outline" className="shrink-0 dark:border-slate-700 dark:hover:bg-slate-800">Search</Button>
             </form>
             <div className="flex gap-2 flex-wrap">
               {['', 'NEW', 'CONTACTED', 'IN_PROGRESS', 'COMPLETED'].map((s) => (
@@ -205,8 +205,8 @@ export default function AdminClientsPage() {
                   }}
                   className={
                     statusFilter === s
-                      ? 'bg-vare-purple text-white hover:bg-vare-purple-light'
-                      : 'border-vare-border text-vare-gray hover:text-vare-purple hover:border-vare-purple/30'
+                      ? 'bg-vare-purple text-white hover:bg-vare-purple-light dark:bg-purple-600'
+                      : 'border-vare-border text-vare-gray hover:text-vare-purple hover:border-vare-purple/30 dark:border-slate-700 dark:text-slate-400 dark:hover:bg-slate-800'
                   }
                 >
                   {s === '' ? 'All' : s.replace(/_/g, ' ').charAt(0) + s.replace(/_/g, ' ').slice(1).toLowerCase()}
@@ -218,33 +218,33 @@ export default function AdminClientsPage() {
       </Card>
 
       {/* Table */}
-      <Card className="border-vare-border bg-white">
+      <Card className="border-vare-border dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm overflow-hidden">
         <CardContent className="p-0">
           {clients.length === 0 ? (
-            <div className="flex flex-col items-center justify-center py-16 text-vare-gray">
+            <div className="flex flex-col items-center justify-center py-16 text-vare-gray dark:text-slate-500">
               <Building2 className="h-12 w-12 mb-4 opacity-20" />
-              <p className="text-lg font-medium mb-1">No client forms found</p>
-              <p className="text-sm">No client submissions match your current filters</p>
+              <p className="text-lg font-medium mb-1 dark:text-slate-300">No client forms found</p>
+              <p className="text-sm dark:text-slate-500">No client submissions match your current filters</p>
             </div>
           ) : (
             <>
               <div className="overflow-x-auto">
                 <Table>
                   <TableHeader>
-                    <TableRow className="bg-vare-ice/50 hover:bg-vare-ice/50">
-                      <TableHead className="font-semibold text-vare-slate">Name</TableHead>
-                      <TableHead className="font-semibold text-vare-slate hidden md:table-cell">Email</TableHead>
-                      <TableHead className="font-semibold text-vare-slate hidden lg:table-cell">Company</TableHead>
-                      <TableHead className="font-semibold text-vare-slate hidden sm:table-cell">Service</TableHead>
-                      <TableHead className="font-semibold text-vare-slate hidden xl:table-cell">Budget</TableHead>
-                      <TableHead className="font-semibold text-vare-slate">Status</TableHead>
-                      <TableHead className="font-semibold text-vare-slate hidden sm:table-cell">Date</TableHead>
-                      <TableHead className="font-semibold text-vare-slate text-right">Actions</TableHead>
+                    <TableRow className="bg-vare-ice/50 hover:bg-vare-ice/50 dark:bg-slate-800/50 dark:hover:bg-slate-800/50 dark:border-slate-800">
+                      <TableHead className="font-semibold text-vare-slate dark:text-slate-300">Name</TableHead>
+                      <TableHead className="font-semibold text-vare-slate dark:text-slate-300 hidden md:table-cell">Email</TableHead>
+                      <TableHead className="font-semibold text-vare-slate dark:text-slate-300 hidden lg:table-cell">Company</TableHead>
+                      <TableHead className="font-semibold text-vare-slate dark:text-slate-300 hidden sm:table-cell">Service</TableHead>
+                      <TableHead className="font-semibold text-vare-slate dark:text-slate-300 hidden xl:table-cell">Budget</TableHead>
+                      <TableHead className="font-semibold text-vare-slate dark:text-slate-300">Status</TableHead>
+                      <TableHead className="font-semibold text-vare-slate dark:text-slate-300 hidden sm:table-cell">Date</TableHead>
+                      <TableHead className="font-semibold text-vare-slate dark:text-slate-300 text-right">Actions</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
                     {clients.map((client) => (
-                      <TableRow key={client.id} className="group">
+                      <TableRow key={client.id} className="group dark:border-slate-800 dark:hover:bg-slate-800/30">
                         <TableCell>
                           <p className="font-medium text-vare-slate">{client.fullName}</p>
                         </TableCell>
@@ -257,20 +257,20 @@ export default function AdminClientsPage() {
                         </TableCell>
                         <TableCell className="hidden xl:table-cell">
                           {client.budget ? (
-                            <span className="text-sm text-vare-slate flex items-center gap-1">
+                            <span className="text-sm text-vare-slate dark:text-slate-300 flex items-center gap-1">
                               <DollarSign className="h-3 w-3" />
                               {client.budget}
                             </span>
                           ) : (
-                            <span className="text-vare-gray text-sm">—</span>
+                            <span className="text-vare-gray dark:text-slate-500 text-sm">—</span>
                           )}
                         </TableCell>
                         <TableCell>
-                          <Badge className={statusConfig[client.status]?.className || ''}>
+                          <Badge className={`${statusConfig[client.status]?.className || ''} dark:bg-opacity-20`}>
                             {statusConfig[client.status]?.label || client.status}
                           </Badge>
                         </TableCell>
-                        <TableCell className="hidden sm:table-cell text-vare-gray text-sm">
+                        <TableCell className="hidden sm:table-cell text-vare-gray dark:text-slate-500 text-sm">
                           {new Date(client.createdAt).toLocaleDateString('en-US', {
                             month: 'short',
                             day: 'numeric',
@@ -282,7 +282,7 @@ export default function AdminClientsPage() {
                             <Button
                               variant="ghost"
                               size="icon"
-                              className="h-8 w-8 text-vare-gray hover:text-vare-purple hover:bg-vare-purple/10"
+                              className="h-8 w-8 text-vare-gray dark:text-slate-500 hover:text-vare-purple dark:hover:text-purple-400 dark:hover:bg-slate-800"
                               onClick={() => openDetail(client)}
                               title="View Details"
                             >
@@ -291,7 +291,7 @@ export default function AdminClientsPage() {
                             <Button
                               variant="ghost"
                               size="icon"
-                              className="h-8 w-8 text-vare-gray hover:text-red-600 hover:bg-red-600/10"
+                              className="h-8 w-8 text-vare-gray dark:text-slate-500 hover:text-red-600 dark:hover:text-red-400 dark:hover:bg-slate-800"
                               onClick={() => setDeleteId(client.id)}
                               title="Delete"
                             >
@@ -307,8 +307,8 @@ export default function AdminClientsPage() {
 
               {/* Pagination */}
               {pagination.totalPages > 1 && (
-                <div className="flex items-center justify-between px-4 py-3 border-t border-vare-border">
-                  <p className="text-sm text-vare-gray">
+                <div className="flex items-center justify-between px-4 py-3 border-t border-vare-border dark:border-slate-800">
+                  <p className="text-sm text-vare-gray dark:text-slate-400">
                     Showing {(pagination.page - 1) * pagination.limit + 1}–{Math.min(pagination.page * pagination.limit, pagination.total)} of {pagination.total}
                   </p>
                   <div className="flex gap-2">
@@ -317,7 +317,7 @@ export default function AdminClientsPage() {
                       size="sm"
                       disabled={pagination.page <= 1}
                       onClick={() => setPagination(prev => ({ ...prev, page: prev.page - 1 }))}
-                      className="border-vare-border text-vare-gray hover:text-vare-purple hover:border-vare-purple/30"
+                      className="border-vare-border text-vare-gray hover:text-vare-purple hover:border-vare-purple/30 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-purple-400"
                     >
                       Previous
                     </Button>
@@ -326,7 +326,7 @@ export default function AdminClientsPage() {
                       size="sm"
                       disabled={pagination.page >= pagination.totalPages}
                       onClick={() => setPagination(prev => ({ ...prev, page: prev.page + 1 }))}
-                      className="border-vare-border text-vare-gray hover:text-vare-purple hover:border-vare-purple/30"
+                      className="border-vare-border text-vare-gray hover:text-vare-purple hover:border-vare-purple/30 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-purple-400"
                     >
                       Next
                     </Button>
@@ -350,47 +350,47 @@ export default function AdminClientsPage() {
               <div className="space-y-6 mt-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <p className="text-xs font-medium text-vare-gray uppercase tracking-wider mb-1">Full Name</p>
-                    <p className="text-sm font-semibold text-vare-slate">{selectedClient.fullName}</p>
+                    <p className="text-xs font-medium text-vare-gray dark:text-slate-500 uppercase tracking-wider mb-1">Full Name</p>
+                    <p className="text-sm font-semibold text-vare-slate dark:text-slate-100">{selectedClient.fullName}</p>
                   </div>
                   <div>
-                    <p className="text-xs font-medium text-vare-gray uppercase tracking-wider mb-1">Email</p>
-                    <p className="text-sm text-vare-slate">{selectedClient.email}</p>
+                    <p className="text-xs font-medium text-vare-gray dark:text-slate-500 uppercase tracking-wider mb-1">Email</p>
+                    <p className="text-sm text-vare-slate dark:text-slate-300">{selectedClient.email}</p>
                   </div>
                   <div>
-                    <p className="text-xs font-medium text-vare-gray uppercase tracking-wider mb-1">Phone</p>
-                    <p className="text-sm text-vare-slate">{selectedClient.phone}</p>
+                    <p className="text-xs font-medium text-vare-gray dark:text-slate-500 uppercase tracking-wider mb-1">Phone</p>
+                    <p className="text-sm text-vare-slate dark:text-slate-300">{selectedClient.phone}</p>
                   </div>
                   <div>
-                    <p className="text-xs font-medium text-vare-gray uppercase tracking-wider mb-1">Company</p>
-                    <p className="text-sm text-vare-slate">{selectedClient.companyName || '—'}</p>
+                    <p className="text-xs font-medium text-vare-gray dark:text-slate-500 uppercase tracking-wider mb-1">Company</p>
+                    <p className="text-sm text-vare-slate dark:text-slate-300">{selectedClient.companyName || '—'}</p>
                   </div>
                   <div>
-                    <p className="text-xs font-medium text-vare-gray uppercase tracking-wider mb-1">Service Type</p>
-                    <p className="text-sm text-vare-slate">{selectedClient.serviceType}</p>
+                    <p className="text-xs font-medium text-vare-gray dark:text-slate-500 uppercase tracking-wider mb-1">Service Type</p>
+                    <p className="text-sm text-vare-slate dark:text-slate-300">{selectedClient.serviceType}</p>
                   </div>
                   <div>
-                    <p className="text-xs font-medium text-vare-gray uppercase tracking-wider mb-1">Budget</p>
-                    <p className="text-sm text-vare-slate">{selectedClient.budget || '—'}</p>
+                    <p className="text-xs font-medium text-vare-gray dark:text-slate-500 uppercase tracking-wider mb-1">Budget</p>
+                    <p className="text-sm text-vare-slate dark:text-slate-300">{selectedClient.budget || '—'}</p>
                   </div>
                 </div>
 
                 {selectedClient.message && (
-                  <div>
-                    <p className="text-xs font-medium text-vare-gray uppercase tracking-wider mb-2">Message</p>
-                    <div className="rounded-lg bg-vare-ice p-3 text-sm text-vare-slate whitespace-pre-wrap max-h-40 overflow-y-auto">
+                  <div className="bg-vare-ice/30 dark:bg-slate-800/50 rounded-xl p-4">
+                    <p className="text-xs font-medium text-vare-gray dark:text-slate-500 uppercase tracking-wider mb-2">Message</p>
+                    <div className="rounded-lg bg-vare-ice dark:bg-slate-800 p-3 text-sm text-vare-slate dark:text-slate-300 whitespace-pre-wrap max-h-40 overflow-y-auto">
                       {selectedClient.message}
                     </div>
                   </div>
                 )}
 
-                <div className="border-t border-vare-border pt-4 space-y-4">
-                  <p className="text-sm font-semibold text-vare-slate">Update Details</p>
+                <div className="border-t border-vare-border dark:border-slate-800 pt-4 space-y-4">
+                  <p className="text-sm font-semibold text-vare-slate dark:text-slate-200">Update Details</p>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="space-y-2">
-                      <Label className="text-sm font-medium text-vare-gray">Status</Label>
+                      <Label className="text-sm font-medium text-vare-gray dark:text-slate-400">Status</Label>
                       <Select value={detailStatus} onValueChange={setDetailStatus}>
-                        <SelectTrigger className="w-full border-vare-border">
+                        <SelectTrigger className="w-full border-vare-border dark:border-slate-700 dark:bg-slate-800/50">
                           <SelectValue />
                         </SelectTrigger>
                         <SelectContent>
@@ -402,23 +402,23 @@ export default function AdminClientsPage() {
                       </Select>
                     </div>
                     <div className="space-y-2">
-                      <Label className="text-sm font-medium text-vare-gray">Assigned To</Label>
+                      <Label className="text-sm font-medium text-vare-gray dark:text-slate-400">Assigned To</Label>
                       <Input
                         value={detailAssignedTo}
                         onChange={(e) => setDetailAssignedTo(e.target.value)}
                         placeholder="Assign to team member..."
-                        className="border-vare-border focus-visible:ring-vare-purple/30"
+                        className="border-vare-border dark:border-slate-700 dark:bg-slate-800/50 focus-visible:ring-vare-purple/30"
                       />
                     </div>
                   </div>
                   <div className="space-y-2">
-                    <Label className="text-sm font-medium text-vare-gray">Notes</Label>
+                    <Label className="text-sm font-medium text-vare-gray dark:text-slate-400">Notes</Label>
                     <Textarea
                       value={detailNotes}
                       onChange={(e) => setDetailNotes(e.target.value)}
                       placeholder="Add internal notes..."
                       rows={3}
-                      className="border-vare-border focus-visible:ring-vare-purple/30 resize-none"
+                      className="border-vare-border dark:border-slate-700 dark:bg-slate-800/50 focus-visible:ring-vare-purple/30 resize-none"
                     />
                   </div>
                 </div>

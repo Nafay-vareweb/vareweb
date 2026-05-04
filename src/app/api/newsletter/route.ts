@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { sendNotificationEmail, generateEmailHTML } from '@/lib/email'
 
 export async function POST(req: NextRequest) {
   try {
@@ -12,14 +13,16 @@ export async function POST(req: NextRequest) {
       )
     }
 
-    // You can integrate with your email service here (e.g., SendGrid, Mailchimp, etc.)
-    // For now, we'll just log it and return success
-    console.log('Newsletter subscription:', email)
-
-    // Example: You could save to database
-    // const subscription = await db.newsletter.create({
-    //   data: { email },
-    // })
+    // Send email notification
+    const emailContent = `
+      <div class="field"><div class="label">Action</div><div class="value">New Newsletter Subscription</div></div>
+      <div class="field"><div class="label">Email Address</div><div class="value">${email}</div></div>
+    `;
+    
+    await sendNotificationEmail({
+      subject: `New Newsletter Subscriber: ${email}`,
+      html: generateEmailHTML('New Newsletter Subscription', emailContent)
+    });
 
     return NextResponse.json(
       {

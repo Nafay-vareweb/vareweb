@@ -81,55 +81,55 @@ export default function AdminContactPage() {
     <div>
       {/* Header */}
       <div className="mb-6">
-        <h1 className="text-2xl font-bold text-vare-slate">Contact Messages</h1>
-        <p className="text-vare-gray mt-1">View and manage contact form submissions</p>
+        <h1 className="text-2xl font-bold text-vare-slate dark:text-slate-100">Contact Messages</h1>
+        <p className="text-vare-gray dark:text-slate-400 mt-1">View and manage contact form submissions</p>
       </div>
 
       {/* Search */}
-      <Card className="border-vare-border bg-white mb-6">
+      <Card className="border-vare-border dark:border-slate-800 bg-white dark:bg-slate-900 mb-6 shadow-sm">
         <CardContent className="p-4">
           <form onSubmit={handleSearch} className="flex gap-2">
             <div className="relative flex-1">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-vare-gray" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-vare-gray dark:text-slate-500" />
               <Input
                 placeholder="Search by name, email, or message..."
                 value={searchInput}
                 onChange={(e) => setSearchInput(e.target.value)}
-                className="pl-9"
+                className="pl-9 dark:bg-slate-800/50 dark:border-slate-700"
               />
             </div>
-            <Button type="submit" variant="outline" className="shrink-0">Search</Button>
+            <Button type="submit" variant="outline" className="shrink-0 dark:border-slate-700 dark:hover:bg-slate-800">Search</Button>
           </form>
         </CardContent>
       </Card>
 
       {/* Table */}
-      <Card className="border-vare-border bg-white">
+      <Card className="border-vare-border dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm overflow-hidden">
         <CardContent className="p-0">
           {submissions.length === 0 ? (
-            <div className="flex flex-col items-center justify-center py-16 text-vare-gray">
+            <div className="flex flex-col items-center justify-center py-16 text-vare-gray dark:text-slate-500">
               <Mail className="h-12 w-12 mb-4 opacity-20" />
-              <p className="text-lg font-medium mb-1">No contact submissions found</p>
-              <p className="text-sm">No messages match your current search</p>
+              <p className="text-lg font-medium mb-1 dark:text-slate-300">No contact submissions found</p>
+              <p className="text-sm dark:text-slate-500">No messages match your current search</p>
             </div>
           ) : (
             <>
               <div className="overflow-x-auto">
                 <Table>
                   <TableHeader>
-                    <TableRow className="bg-vare-ice/50 hover:bg-vare-ice/50">
-                      <TableHead className="font-semibold text-vare-slate">Name</TableHead>
-                      <TableHead className="font-semibold text-vare-slate hidden md:table-cell">Email</TableHead>
-                      <TableHead className="font-semibold text-vare-slate hidden lg:table-cell">Phone</TableHead>
-                      <TableHead className="font-semibold text-vare-slate hidden sm:table-cell">Service</TableHead>
-                      <TableHead className="font-semibold text-vare-slate">Message</TableHead>
-                      <TableHead className="font-semibold text-vare-slate hidden sm:table-cell">Date</TableHead>
-                      <TableHead className="font-semibold text-vare-slate text-right">Actions</TableHead>
+                    <TableRow className="bg-vare-ice/50 hover:bg-vare-ice/50 dark:bg-slate-800/50 dark:hover:bg-slate-800/50 dark:border-slate-800">
+                      <TableHead className="font-semibold text-vare-slate dark:text-slate-300">Name</TableHead>
+                      <TableHead className="font-semibold text-vare-slate dark:text-slate-300 hidden md:table-cell">Email</TableHead>
+                      <TableHead className="font-semibold text-vare-slate dark:text-slate-300 hidden lg:table-cell">Phone</TableHead>
+                      <TableHead className="font-semibold text-vare-slate dark:text-slate-300 hidden sm:table-cell">Service</TableHead>
+                      <TableHead className="font-semibold text-vare-slate dark:text-slate-300">Message</TableHead>
+                      <TableHead className="font-semibold text-vare-slate dark:text-slate-300 hidden sm:table-cell">Date</TableHead>
+                      <TableHead className="font-semibold text-vare-slate dark:text-slate-300 text-right">Actions</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
                     {submissions.map((submission) => (
-                      <TableRow key={submission.id} className="group">
+                      <TableRow key={submission.id} className="group dark:border-slate-800 dark:hover:bg-slate-800/30">
                         <TableCell>
                           <p className="font-medium text-vare-slate">{submission.name}</p>
                         </TableCell>
@@ -147,9 +147,9 @@ export default function AdminContactPage() {
                           )}
                         </TableCell>
                         <TableCell>
-                          <p className="text-sm text-vare-gray truncate max-w-[200px]">{submission.message}</p>
+                          <p className="text-sm text-vare-gray dark:text-slate-400 truncate max-w-[200px]">{submission.message}</p>
                         </TableCell>
-                        <TableCell className="hidden sm:table-cell text-vare-gray text-sm">
+                        <TableCell className="hidden sm:table-cell text-vare-gray dark:text-slate-500 text-sm">
                           {new Date(submission.createdAt).toLocaleDateString('en-US', {
                             month: 'short',
                             day: 'numeric',
@@ -161,7 +161,7 @@ export default function AdminContactPage() {
                             <Button
                               variant="ghost"
                               size="icon"
-                              className="h-8 w-8 text-vare-gray hover:text-vare-purple hover:bg-vare-purple/10"
+                              className="h-8 w-8 text-vare-gray dark:text-slate-500 hover:text-vare-purple dark:hover:text-purple-400 dark:hover:bg-slate-800"
                               onClick={() => setSelectedSubmission(submission)}
                               title="View Message"
                             >
@@ -177,8 +177,8 @@ export default function AdminContactPage() {
 
               {/* Pagination */}
               {pagination.totalPages > 1 && (
-                <div className="flex items-center justify-between px-4 py-3 border-t border-vare-border">
-                  <p className="text-sm text-vare-gray">
+                <div className="flex items-center justify-between px-4 py-3 border-t border-vare-border dark:border-slate-800">
+                  <p className="text-sm text-vare-gray dark:text-slate-400">
                     Showing {(pagination.page - 1) * pagination.limit + 1}–{Math.min(pagination.page * pagination.limit, pagination.total)} of {pagination.total}
                   </p>
                   <div className="flex gap-2">
@@ -187,7 +187,7 @@ export default function AdminContactPage() {
                       size="sm"
                       disabled={pagination.page <= 1}
                       onClick={() => setPagination(prev => ({ ...prev, page: prev.page - 1 }))}
-                      className="border-vare-border text-vare-gray hover:text-vare-purple hover:border-vare-purple/30"
+                      className="border-vare-border text-vare-gray hover:text-vare-purple hover:border-vare-purple/30 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-purple-400"
                     >
                       Previous
                     </Button>
@@ -196,7 +196,7 @@ export default function AdminContactPage() {
                       size="sm"
                       disabled={pagination.page >= pagination.totalPages}
                       onClick={() => setPagination(prev => ({ ...prev, page: prev.page + 1 }))}
-                      className="border-vare-border text-vare-gray hover:text-vare-purple hover:border-vare-purple/30"
+                      className="border-vare-border text-vare-gray hover:text-vare-purple hover:border-vare-purple/30 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-purple-400"
                     >
                       Next
                     </Button>

@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { db } from '@/lib/db'
+import { sendNotificationEmail, generateEmailHTML } from '@/lib/email'
 
 // POST /api/careers/apply - Submit a career application
 export async function POST(request: NextRequest) {
@@ -47,6 +48,25 @@ export async function POST(request: NextRequest) {
       },
       include: { job: { select: { title: true, department: true } } },
     })
+
+    // Send email notification
+    const emailContent = `
+      <div class="field"><div class="label">Job Title</div><div class="value">${application.job.title} (${application.job.department})</div></div>
+      <div class="field"><div class="label">Applicant Name</div><div class="value">${fullName}</div></div>
+      <div class="field"><div class="label">Email</div><div class="value">${email}</div></div>
+      <div class="field"><div class="label">Phone</div><div class="value">${phone}</div></div>
+      <div class="field"><div class="label">LinkedIn</div><div class="value">${linkedinUrl || 'N/A'}</div></div>
+      <div class="field"><div class="label">Portfolio</div><div class="value">${portfolioUrl || 'N/A'}</div></div>
+      <div class="field"><div class="label">Skills</div><div class="value">${skills}</div></div>
+      <div class="field"><div class="label">Experience</div><div class="value">${experience}</div></div>
+      <div class="field"><div class="label">Education</div><div class="value">${education}</div></div>
+      <div class="field"><div class="label">Cover Letter</div><div class="value">${coverLetter || 'N/A'}</div></div>
+    `;
+    
+    await sendNotificationEmail({
+      subject: `New Job Application: ${fullName} for ${application.job.title}`,
+      html: generateEmailHTML('New Career Application', emailContent)
+    });
 
     return NextResponse.json(
       {

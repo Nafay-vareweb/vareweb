@@ -111,16 +111,17 @@ function AnimatedCard({ stat, stats, index }: { stat: typeof statCards[0]; stats
 
   return (
     <Link href={stat.href}>
-      <Card ref={cardRef} className={`border ${stat.borderColor} bg-white hover:shadow-lg transition-all duration-300 cursor-pointer group opacity-0`}>
-        <CardContent className="p-6">
+      <Card ref={cardRef} className={`border ${stat.borderColor} dark:border-opacity-30 bg-white dark:bg-slate-900 hover:shadow-lg dark:shadow-none hover:border-${stat.color.split('-')[1]}-500/50 transition-all duration-300 cursor-pointer group opacity-0 relative overflow-hidden`}>
+        <div className="absolute inset-0 bg-gradient-to-br from-transparent to-black/5 dark:to-white/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+        <CardContent className="p-6 relative z-10">
           <div className="flex items-start justify-between">
             <div className="space-y-3">
-              <p className="text-sm font-medium text-vare-gray">{stat.title}</p>
-              <p className={`text-3xl font-bold ${stat.color}`}>{stat.getValue(stats)}</p>
-              <p className="text-xs text-vare-gray">{stat.getSub(stats)}</p>
+              <p className="text-sm font-medium text-vare-gray dark:text-slate-400">{stat.title}</p>
+              <p className={`text-3xl font-bold ${stat.color} dark:text-${stat.color.split('-')[1]}-400`}>{stat.getValue(stats)}</p>
+              <p className="text-xs text-vare-gray dark:text-slate-500">{stat.getSub(stats)}</p>
             </div>
-            <div className={`rounded-xl p-3 ${stat.bgColor} group-hover:scale-110 transition-transform duration-300`}>
-              <Icon className={`h-6 w-6 ${stat.color}`} />
+            <div className={`rounded-xl p-3 ${stat.bgColor} dark:bg-opacity-20 group-hover:scale-110 transition-transform duration-300 shadow-inner`}>
+              <Icon className={`h-6 w-6 ${stat.color} dark:text-${stat.color.split('-')[1]}-400`} />
             </div>
           </div>
         </CardContent>
@@ -245,20 +246,21 @@ export default function AdminDashboardPage() {
   return (
     <div>
       <div className="mb-8">
-        <h1 className="text-2xl font-bold text-vare-slate">Dashboard</h1>
-        <p className="text-vare-gray mt-1">Overview of your website content</p>
+        <h1 className="text-2xl font-bold text-vare-slate dark:text-slate-100 tracking-tight">Dashboard</h1>
+        <p className="text-vare-gray dark:text-slate-400 mt-1">Overview of your website content</p>
       </div>
 
       {/* Welcome Card */}
-      <Card className="border-vare-border bg-gradient-to-r from-vare-purple/5 to-vare-purple-light/5 mb-8">
+      <Card className="border-vare-border dark:border-slate-800 bg-gradient-to-r from-vare-purple/5 to-vare-purple-light/5 dark:from-vare-purple/20 dark:to-vare-purple-light/10 mb-8 relative overflow-hidden shadow-sm">
+        <div className="absolute top-0 right-0 -mt-4 -mr-4 w-32 h-32 bg-vare-purple/10 dark:bg-vare-purple/20 rounded-full blur-3xl pointer-events-none" />
         <CardContent className="p-6">
-          <div className="flex items-center gap-4">
-            <div className="w-12 h-12 rounded-full gradient-purple flex items-center justify-center">
+          <div className="flex items-center gap-4 relative z-10">
+            <div className="w-12 h-12 rounded-full gradient-purple flex items-center justify-center shadow-lg shadow-vare-purple/30">
               <span className="text-white text-lg font-bold">V</span>
             </div>
             <div>
-              <h2 className="text-lg font-semibold text-vare-slate">Welcome back!</h2>
-              <p className="text-vare-gray">Here's what's happening with your website today.</p>
+              <h2 className="text-lg font-semibold text-vare-slate dark:text-slate-100">Welcome back!</h2>
+              <p className="text-vare-gray dark:text-slate-400 text-sm">Here's what's happening with your website today.</p>
             </div>
           </div>
         </CardContent>
@@ -273,102 +275,102 @@ export default function AdminDashboardPage() {
 
       {/* Quick Stats Summary */}
       <div className="grid gap-6 lg:grid-cols-2 mb-8">
-        <Card className="border-vare-border bg-white">
-          <CardHeader className="pb-3">
-            <CardTitle className="text-base font-semibold flex items-center gap-2">
-              <TrendingUp className="h-4 w-4 text-vare-purple" />
+        <Card className="border-vare-border dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
+          <CardHeader className="pb-3 border-b border-vare-border/50 dark:border-slate-800/50 mb-4">
+            <CardTitle className="text-base font-semibold flex items-center gap-2 dark:text-slate-100">
+              <TrendingUp className="h-4 w-4 text-vare-purple dark:text-purple-400" />
               Content Breakdown
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="flex items-center justify-between">
-              <span className="text-sm text-vare-gray">Published Posts</span>
-              <div className="flex items-center gap-2">
-                <div className="h-2 w-24 rounded-full bg-vare-ice overflow-hidden">
+              <span className="text-sm text-vare-gray dark:text-slate-400">Published Posts</span>
+              <div className="flex items-center gap-3">
+                <div className="h-2 w-24 rounded-full bg-vare-ice dark:bg-slate-800 overflow-hidden shadow-inner">
                   <div
                     className="h-full rounded-full bg-vare-purple transition-all duration-700"
                     style={{ width: `${stats.blogs.total > 0 ? (stats.blogs.published / stats.blogs.total) * 100 : 0}%` }}
                   />
                 </div>
-                <span className="text-sm font-semibold text-vare-slate">{stats.blogs.published}</span>
+                <span className="text-sm font-semibold text-vare-slate dark:text-slate-200 w-6 text-right">{stats.blogs.published}</span>
               </div>
             </div>
             <div className="flex items-center justify-between">
-              <span className="text-sm text-vare-gray">New Resumes</span>
-              <div className="flex items-center gap-2">
-                <div className="h-2 w-24 rounded-full bg-vare-ice overflow-hidden">
+              <span className="text-sm text-vare-gray dark:text-slate-400">New Resumes</span>
+              <div className="flex items-center gap-3">
+                <div className="h-2 w-24 rounded-full bg-vare-ice dark:bg-slate-800 overflow-hidden shadow-inner">
                   <div
                     className="h-full rounded-full bg-emerald-500 transition-all duration-700"
                     style={{ width: `${stats.resumes.total > 0 ? (stats.resumes.new / stats.resumes.total) * 100 : 0}%` }}
                   />
                 </div>
-                <span className="text-sm font-semibold text-vare-slate">{stats.resumes.new}</span>
+                <span className="text-sm font-semibold text-vare-slate dark:text-slate-200 w-6 text-right">{stats.resumes.new}</span>
               </div>
             </div>
             <div className="flex items-center justify-between">
-              <span className="text-sm text-vare-gray">Active Clients</span>
-              <div className="flex items-center gap-2">
-                <div className="h-2 w-24 rounded-full bg-vare-ice overflow-hidden">
+              <span className="text-sm text-vare-gray dark:text-slate-400">Active Clients</span>
+              <div className="flex items-center gap-3">
+                <div className="h-2 w-24 rounded-full bg-vare-ice dark:bg-slate-800 overflow-hidden shadow-inner">
                   <div
                     className="h-full rounded-full bg-amber-500 transition-all duration-700"
                     style={{ width: `${stats.clients.total > 0 ? ((stats.clients.new + stats.clients.inProgress) / stats.clients.total) * 100 : 0}%` }}
                   />
                 </div>
-                <span className="text-sm font-semibold text-vare-slate">{stats.clients.new + stats.clients.inProgress}</span>
+                <span className="text-sm font-semibold text-vare-slate dark:text-slate-200 w-6 text-right">{stats.clients.new + stats.clients.inProgress}</span>
               </div>
             </div>
             <div className="flex items-center justify-between">
-              <span className="text-sm text-vare-gray">Completed Clients</span>
-              <div className="flex items-center gap-2">
-                <div className="h-2 w-24 rounded-full bg-vare-ice overflow-hidden">
+              <span className="text-sm text-vare-gray dark:text-slate-400">Completed Clients</span>
+              <div className="flex items-center gap-3">
+                <div className="h-2 w-24 rounded-full bg-vare-ice dark:bg-slate-800 overflow-hidden shadow-inner">
                   <div
                     className="h-full rounded-full bg-green-500 transition-all duration-700"
                     style={{ width: `${stats.clients.total > 0 ? (stats.clients.completed / stats.clients.total) * 100 : 0}%` }}
                   />
                 </div>
-                <span className="text-sm font-semibold text-vare-slate">{stats.clients.completed}</span>
+                <span className="text-sm font-semibold text-vare-slate dark:text-slate-200 w-6 text-right">{stats.clients.completed}</span>
               </div>
             </div>
           </CardContent>
         </Card>
 
         {/* Quick Links */}
-        <Card className="border-vare-border bg-white">
-          <CardHeader className="pb-3">
-            <CardTitle className="text-base font-semibold flex items-center gap-2">
-              <Eye className="h-4 w-4 text-vare-purple" />
+        <Card className="border-vare-border dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
+          <CardHeader className="pb-3 border-b border-vare-border/50 dark:border-slate-800/50 mb-4">
+            <CardTitle className="text-base font-semibold flex items-center gap-2 dark:text-slate-100">
+              <Eye className="h-4 w-4 text-vare-purple dark:text-purple-400" />
               Quick Actions
             </CardTitle>
           </CardHeader>
           <CardContent className="grid grid-cols-2 gap-3">
             <Link href="/admin/blogs/new">
-              <div className="flex items-center gap-2 rounded-lg border border-vare-border p-3 hover:bg-vare-ice hover:border-vare-purple/30 transition-all duration-200 cursor-pointer">
-                <FileText className="h-4 w-4 text-vare-purple" />
-                <span className="text-sm font-medium text-vare-slate">New Blog Post</span>
+              <div className="flex items-center gap-2 rounded-lg border border-vare-border dark:border-slate-800 p-3 hover:bg-vare-ice dark:hover:bg-slate-800 transition-all duration-200 cursor-pointer">
+                <FileText className="h-4 w-4 text-vare-purple dark:text-purple-400" />
+                <span className="text-sm font-medium text-vare-slate dark:text-slate-300">New Blog Post</span>
               </div>
             </Link>
             <Link href="/admin/blogs">
-              <div className="flex items-center gap-2 rounded-lg border border-vare-border p-3 hover:bg-vare-ice hover:border-vare-purple/30 transition-all duration-200 cursor-pointer">
-                <Eye className="h-4 w-4 text-vare-purple" />
-                <span className="text-sm font-medium text-vare-slate">View Blogs</span>
+              <div className="flex items-center gap-2 rounded-lg border border-vare-border dark:border-slate-800 p-3 hover:bg-vare-ice dark:hover:bg-slate-800 transition-all duration-200 cursor-pointer">
+                <Eye className="h-4 w-4 text-vare-purple dark:text-purple-400" />
+                <span className="text-sm font-medium text-vare-slate dark:text-slate-300">View Blogs</span>
               </div>
             </Link>
             <Link href="/admin/resumes">
-              <div className="flex items-center gap-2 rounded-lg border border-vare-border p-3 hover:bg-vare-ice hover:border-emerald-600/30 transition-all duration-200 cursor-pointer">
-                <Users className="h-4 w-4 text-emerald-600" />
-                <span className="text-sm font-medium text-vare-slate">View Resumes</span>
+              <div className="flex items-center gap-2 rounded-lg border border-vare-border dark:border-slate-800 p-3 hover:bg-vare-ice dark:hover:bg-slate-800 transition-all duration-200 cursor-pointer">
+                <Users className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+                <span className="text-sm font-medium text-vare-slate dark:text-slate-300">View Resumes</span>
               </div>
             </Link>
             <Link href="/admin/careers">
-              <div className="flex items-center gap-2 rounded-lg border border-vare-border p-3 hover:bg-vare-ice hover:border-indigo-600/30 transition-all duration-200 cursor-pointer">
-                <Briefcase className="h-4 w-4 text-indigo-600" />
-                <span className="text-sm font-medium text-vare-slate">View Careers</span>
+              <div className="flex items-center gap-2 rounded-lg border border-vare-border dark:border-slate-800 p-3 hover:bg-vare-ice dark:hover:bg-slate-800 transition-all duration-200 cursor-pointer">
+                <Briefcase className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
+                <span className="text-sm font-medium text-vare-slate dark:text-slate-300">View Careers</span>
               </div>
             </Link>
             <Link href="/admin/clients">
-              <div className="flex items-center gap-2 rounded-lg border border-vare-border p-3 hover:bg-vare-ice hover:border-amber-600/30 transition-all duration-200 cursor-pointer">
-                <ClipboardList className="h-4 w-4 text-amber-600" />
-                <span className="text-sm font-medium text-vare-slate">View Clients</span>
+              <div className="flex items-center gap-2 rounded-lg border border-vare-border dark:border-slate-800 p-3 hover:bg-vare-ice dark:hover:bg-slate-800 transition-all duration-200 cursor-pointer">
+                <ClipboardList className="h-4 w-4 text-amber-600 dark:text-amber-400" />
+                <span className="text-sm font-medium text-vare-slate dark:text-slate-300">View Clients</span>
               </div>
             </Link>
           </CardContent>
@@ -376,29 +378,29 @@ export default function AdminDashboardPage() {
       </div>
 
       {/* Recent Activity */}
-      <Card ref={activityRef} className="border-vare-border bg-white opacity-0">
-        <CardHeader className="pb-3">
-          <CardTitle className="text-base font-semibold flex items-center gap-2">
-            <Clock className="h-4 w-4 text-vare-purple" />
+      <Card ref={activityRef} className="border-vare-border dark:border-slate-800 bg-white dark:bg-slate-900 opacity-0 shadow-sm">
+        <CardHeader className="pb-3 border-b border-vare-border/50 dark:border-slate-800/50 mb-4">
+          <CardTitle className="text-base font-semibold flex items-center gap-2 dark:text-slate-100">
+            <Clock className="h-4 w-4 text-vare-purple dark:text-purple-400" />
             Recent Activity
           </CardTitle>
         </CardHeader>
         <CardContent>
           {recentItems.length === 0 ? (
-            <div className="flex flex-col items-center justify-center py-8 text-vare-gray">
+            <div className="flex flex-col items-center justify-center py-8 text-vare-gray dark:text-slate-500">
               <CheckCircle className="h-10 w-10 mb-3 opacity-30" />
               <p className="text-sm">No recent activity yet</p>
             </div>
           ) : (
-            <div className="space-y-3 max-h-96 overflow-y-auto">
+            <div className="space-y-3 max-h-96 overflow-y-auto pr-2 custom-scrollbar">
               {recentItems.map((item) => (
-                <div key={`${item.type}-${item.id}`} className="flex items-center gap-3 rounded-lg border border-vare-border/50 p-3 hover:bg-vare-ice/50 transition-colors">
-                  <div className="rounded-lg bg-vare-ice p-2 shrink-0">
+                <div key={`${item.type}-${item.id}`} className="flex items-center gap-3 rounded-lg border border-vare-border/50 dark:border-slate-800/80 p-3 hover:bg-vare-ice/50 dark:hover:bg-slate-800/40 transition-colors">
+                  <div className="rounded-lg bg-vare-ice dark:bg-slate-800 p-2 shrink-0">
                     {getTypeIcon(item.type)}
                   </div>
                   <div className="flex-1 min-w-0">
-                    <p className="text-sm font-medium text-vare-slate truncate">{item.label}</p>
-                    <p className="text-xs text-vare-gray">
+                    <p className="text-sm font-medium text-vare-slate dark:text-slate-300 truncate">{item.label}</p>
+                    <p className="text-xs text-vare-gray dark:text-slate-500">
                       {new Date(item.date).toLocaleDateString('en-US', {
                         month: 'short',
                         day: 'numeric',

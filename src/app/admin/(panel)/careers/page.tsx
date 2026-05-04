@@ -180,43 +180,43 @@ export default function AdminCareersPage() {
     <div>
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
         <div>
-          <h1 className="text-2xl font-bold text-vare-slate">Careers Management</h1>
-          <p className="text-vare-gray mt-1">Manage job listings and career applications</p>
+          <h1 className="text-2xl font-bold text-vare-slate dark:text-slate-100">Careers Management</h1>
+          <p className="text-vare-gray dark:text-slate-400 mt-1">Manage job listings and career applications</p>
         </div>
-        <Button onClick={() => setShowJobDialog(true)} className="bg-vare-purple hover:bg-vare-purple-light text-white gap-2">
+        <Button onClick={() => setShowJobDialog(true)} className="bg-vare-purple hover:bg-vare-purple-light text-white gap-2 shadow-lg shadow-vare-purple/20">
           <Plus className="h-4 w-4" />New Job Listing
         </Button>
       </div>
 
       <Tabs value={activeTab} onValueChange={setActiveTab}>
-        <TabsList className="mb-6">
-          <TabsTrigger value="applications" className="gap-2">
+        <TabsList className="mb-6 dark:bg-slate-900 dark:border-slate-800">
+          <TabsTrigger value="applications" className="gap-2 dark:data-[state=active]:bg-slate-800 dark:data-[state=active]:text-slate-100">
             <Users className="h-4 w-4" />Applications
-            <Badge variant="secondary" className="ml-1 h-5 px-1.5 text-xs">{applications.length}</Badge>
+            <Badge variant="secondary" className="ml-1 h-5 px-1.5 text-xs dark:bg-slate-800 dark:text-slate-300">{applications.length}</Badge>
           </TabsTrigger>
-          <TabsTrigger value="jobs" className="gap-2">
+          <TabsTrigger value="jobs" className="gap-2 dark:data-[state=active]:bg-slate-800 dark:data-[state=active]:text-slate-100">
             <Briefcase className="h-4 w-4" />Job Listings
-            <Badge variant="secondary" className="ml-1 h-5 px-1.5 text-xs">{jobs.length}</Badge>
+            <Badge variant="secondary" className="ml-1 h-5 px-1.5 text-xs dark:bg-slate-800 dark:text-slate-300">{jobs.length}</Badge>
           </TabsTrigger>
         </TabsList>
 
         {/* Applications Tab */}
         <TabsContent value="applications">
-          <Card className="border-vare-border bg-white mb-6">
+          <Card className="border-vare-border dark:border-slate-800 bg-white dark:bg-slate-900 mb-6 shadow-sm">
             <CardContent className="p-4">
               <div className="flex flex-col sm:flex-row gap-3">
                 <form onSubmit={(e) => { e.preventDefault(); fetchApplications() }} className="flex-1 flex gap-2">
                   <div className="relative flex-1">
-                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-vare-gray" />
-                    <Input placeholder="Search by name, email, or job title..." value={search} onChange={(e) => setSearch(e.target.value)} className="pl-9" />
+                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-vare-gray dark:text-slate-500" />
+                    <Input placeholder="Search by name, email, or job title..." value={search} onChange={(e) => setSearch(e.target.value)} className="pl-9 dark:bg-slate-800/50 dark:border-slate-700" />
                   </div>
-                  <Button type="submit" variant="outline">Search</Button>
+                  <Button type="submit" variant="outline" className="dark:border-slate-700 dark:hover:bg-slate-800">Search</Button>
                 </form>
                 <div className="flex gap-2 flex-wrap">
                   {['', 'NEW', 'REVIEWING', 'SHORTLISTED', 'INTERVIEW', 'OFFERED', 'REJECTED'].map((s) => (
                     <Button key={s} variant={statusFilter === s ? 'default' : 'outline'} size="sm"
                       onClick={() => { setStatusFilter(s) }}
-                      className={statusFilter === s ? 'bg-vare-purple text-white' : ''}>
+                      className={statusFilter === s ? 'bg-vare-purple text-white dark:bg-purple-600' : 'dark:border-slate-700 dark:text-slate-400 dark:hover:bg-slate-800'}>
                       {s === '' ? 'All' : s.charAt(0) + s.slice(1).toLowerCase()}
                     </Button>
                   ))}
@@ -225,31 +225,31 @@ export default function AdminCareersPage() {
             </CardContent>
           </Card>
 
-          <Card className="border-vare-border bg-white">
+          <Card className="border-vare-border dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm overflow-hidden">
             <CardContent className="p-0">
               {applications.length === 0 ? (
-                <div className="flex flex-col items-center justify-center py-16 text-vare-gray">
+                <div className="flex flex-col items-center justify-center py-16 text-vare-gray dark:text-slate-500">
                   <Users className="h-12 w-12 mb-4 opacity-20" />
-                  <p className="text-lg font-medium mb-1">No applications found</p>
-                  <p className="text-sm">Applications submitted from the careers page will appear here</p>
+                  <p className="text-lg font-medium mb-1 dark:text-slate-300">No applications found</p>
+                  <p className="text-sm dark:text-slate-500">Applications submitted from the careers page will appear here</p>
                 </div>
               ) : (
                 <>
                   <div className="overflow-x-auto">
                     <Table>
                       <TableHeader>
-                        <TableRow className="bg-vare-ice/50 hover:bg-vare-ice/50">
-                          <TableHead>Name</TableHead>
-                          <TableHead className="hidden md:table-cell">Job</TableHead>
-                          <TableHead className="hidden lg:table-cell">Email</TableHead>
-                          <TableHead>Status</TableHead>
-                          <TableHead className="hidden sm:table-cell">Date</TableHead>
-                          <TableHead className="text-right">Actions</TableHead>
+                        <TableRow className="bg-vare-ice/50 hover:bg-vare-ice/50 dark:bg-slate-800/50 dark:hover:bg-slate-800/50 dark:border-slate-800">
+                          <TableHead className="dark:text-slate-300">Name</TableHead>
+                          <TableHead className="hidden md:table-cell dark:text-slate-300">Job</TableHead>
+                          <TableHead className="hidden lg:table-cell dark:text-slate-300">Email</TableHead>
+                          <TableHead className="dark:text-slate-300">Status</TableHead>
+                          <TableHead className="hidden sm:table-cell dark:text-slate-300">Date</TableHead>
+                          <TableHead className="text-right dark:text-slate-300">Actions</TableHead>
                         </TableRow>
                       </TableHeader>
                       <TableBody>
                         {applications.map((app) => (
-                          <TableRow key={app.id}>
+                          <TableRow key={app.id} className="dark:border-slate-800 dark:hover:bg-slate-800/30">
                             <TableCell><p className="font-medium text-vare-slate">{app.fullName}</p></TableCell>
                             <TableCell className="hidden md:table-cell"><span className="text-sm text-vare-gray">{app.job.title}</span></TableCell>
                             <TableCell className="hidden lg:table-cell text-sm text-vare-gray">{app.email}</TableCell>
@@ -257,10 +257,10 @@ export default function AdminCareersPage() {
                             <TableCell className="hidden sm:table-cell text-sm text-vare-gray">{new Date(app.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</TableCell>
                             <TableCell>
                               <div className="flex items-center justify-end gap-1">
-                                <Button variant="ghost" size="icon" className="h-8 w-8 text-vare-gray hover:text-vare-purple" onClick={() => openAppDetail(app)}>
+                                <Button variant="ghost" size="icon" className="h-8 w-8 text-vare-gray dark:text-slate-500 hover:text-vare-purple dark:hover:text-purple-400 dark:hover:bg-slate-800" onClick={() => openAppDetail(app)}>
                                   <Eye className="h-4 w-4" />
                                 </Button>
-                                <Button variant="ghost" size="icon" className="h-8 w-8 text-vare-gray hover:text-red-600" onClick={() => setDeleteTarget({ type: 'application', id: app.id })}>
+                                <Button variant="ghost" size="icon" className="h-8 w-8 text-vare-gray dark:text-slate-500 hover:text-red-600 dark:hover:text-red-400 dark:hover:bg-slate-800" onClick={() => setDeleteTarget({ type: 'application', id: app.id })}>
                                   <Trash2 className="h-4 w-4" />
                                 </Button>
                               </div>
@@ -279,12 +279,12 @@ export default function AdminCareersPage() {
         {/* Jobs Tab */}
         <TabsContent value="jobs">
           {jobs.length === 0 ? (
-            <Card className="border-vare-border bg-white">
-              <CardContent className="flex flex-col items-center justify-center py-16 text-vare-gray">
+            <Card className="border-vare-border dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
+              <CardContent className="flex flex-col items-center justify-center py-16 text-vare-gray dark:text-slate-500">
                 <Briefcase className="h-12 w-12 mb-4 opacity-20" />
-                <p className="text-lg font-medium mb-1">No job listings</p>
-                <p className="text-sm mb-4">Create your first job listing to start receiving applications</p>
-                <Button onClick={() => setShowJobDialog(true)} className="bg-vare-purple hover:bg-vare-purple-light text-white">
+                <p className="text-lg font-medium mb-1 dark:text-slate-300">No job listings</p>
+                <p className="text-sm mb-4 dark:text-slate-500">Create your first job listing to start receiving applications</p>
+                <Button onClick={() => setShowJobDialog(true)} className="bg-vare-purple hover:bg-vare-purple-light text-white shadow-lg shadow-vare-purple/20">
                   <Plus className="h-4 w-4 mr-2" />Create Job
                 </Button>
               </CardContent>
@@ -292,27 +292,27 @@ export default function AdminCareersPage() {
           ) : (
             <div className="grid gap-4">
               {jobs.map((job) => (
-                <Card key={job.id} className="border-vare-border bg-white hover:shadow-md transition-shadow">
+                <Card key={job.id} className="border-vare-border dark:border-slate-800 bg-white dark:bg-slate-900 hover:shadow-md transition-shadow">
                   <CardContent className="p-5">
                     <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                       <div className="flex-1">
                         <div className="flex items-center gap-2 mb-1">
-                          <h3 className="font-semibold text-vare-slate">{job.title}</h3>
-                          <Badge className={job.isActive ? 'bg-emerald-100 text-emerald-700' : 'bg-gray-100 text-gray-500'}>
+                          <h3 className="font-semibold text-vare-slate dark:text-slate-200">{job.title}</h3>
+                          <Badge className={job.isActive ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-400' : 'bg-gray-100 text-gray-500 dark:bg-slate-800 dark:text-slate-400'}>
                             {job.isActive ? 'Active' : 'Inactive'}
                           </Badge>
                         </div>
-                        <p className="text-sm text-vare-gray">
+                        <p className="text-sm text-vare-gray dark:text-slate-400">
                           {job.department} · {job.location} · {job.type}
                           {job.salary && ` · ${job.salary}`}
                         </p>
-                        <p className="text-xs text-vare-gray mt-1">{job._count?.applications || 0} applications</p>
+                        <p className="text-xs text-vare-gray dark:text-slate-500 mt-1">{job._count?.applications || 0} applications</p>
                       </div>
                       <div className="flex items-center gap-2">
-                        <Button variant="ghost" size="sm" onClick={() => handleToggleJob(job)} className="text-vare-gray hover:text-vare-purple">
-                          {job.isActive ? <ToggleRight className="h-5 w-5 text-emerald-600" /> : <ToggleLeft className="h-5 w-5" />}
+                        <Button variant="ghost" size="sm" onClick={() => handleToggleJob(job)} className="text-vare-gray dark:text-slate-500 hover:text-vare-purple dark:hover:text-purple-400">
+                          {job.isActive ? <ToggleRight className="h-5 w-5 text-emerald-600 dark:text-emerald-500" /> : <ToggleLeft className="h-5 w-5" />}
                         </Button>
-                        <Button variant="ghost" size="icon" className="h-8 w-8 text-vare-gray hover:text-red-600" onClick={() => setDeleteTarget({ type: 'job', id: job.id })}>
+                        <Button variant="ghost" size="icon" className="h-8 w-8 text-vare-gray dark:text-slate-500 hover:text-red-600 dark:hover:text-red-400" onClick={() => setDeleteTarget({ type: 'job', id: job.id })}>
                           <Trash2 className="h-4 w-4" />
                         </Button>
                       </div>
@@ -393,12 +393,12 @@ export default function AdminCareersPage() {
               </DialogHeader>
               <div className="space-y-5 mt-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div><p className="text-xs font-medium text-vare-gray uppercase tracking-wider mb-1">Full Name</p><p className="text-sm font-semibold text-vare-slate">{selectedApp.fullName}</p></div>
-                  <div><p className="text-xs font-medium text-vare-gray uppercase tracking-wider mb-1">Email</p><p className="text-sm text-vare-slate">{selectedApp.email}</p></div>
-                  <div><p className="text-xs font-medium text-vare-gray uppercase tracking-wider mb-1">Phone</p><p className="text-sm text-vare-slate">{selectedApp.phone}</p></div>
+                  <div><p className="text-xs font-medium text-vare-gray dark:text-slate-500 uppercase tracking-wider mb-1">Full Name</p><p className="text-sm font-semibold text-vare-slate dark:text-slate-100">{selectedApp.fullName}</p></div>
+                  <div><p className="text-xs font-medium text-vare-gray dark:text-slate-500 uppercase tracking-wider mb-1">Email</p><p className="text-sm text-vare-slate dark:text-slate-300">{selectedApp.email}</p></div>
+                  <div><p className="text-xs font-medium text-vare-gray dark:text-slate-500 uppercase tracking-wider mb-1">Phone</p><p className="text-sm text-vare-slate dark:text-slate-300">{selectedApp.phone}</p></div>
                   <div>
-                    <p className="text-xs font-medium text-vare-gray uppercase tracking-wider mb-1">Applied For</p>
-                    <p className="text-sm text-vare-slate">{selectedApp.job.title} ({selectedApp.job.type})</p>
+                    <p className="text-xs font-medium text-vare-gray dark:text-slate-500 uppercase tracking-wider mb-1">Applied For</p>
+                    <p className="text-sm text-vare-slate dark:text-slate-300">{selectedApp.job.title} ({selectedApp.job.type})</p>
                   </div>
                 </div>
                 {selectedApp.linkedinUrl && (
@@ -408,50 +408,52 @@ export default function AdminCareersPage() {
                   <div><p className="text-xs font-medium text-vare-gray uppercase tracking-wider mb-1">Portfolio</p><a href={selectedApp.portfolioUrl} target="_blank" rel="noopener" className="text-sm text-vare-purple hover:underline">{selectedApp.portfolioUrl}</a></div>
                 )}
                 <div>
-                  <p className="text-xs font-medium text-vare-gray uppercase tracking-wider mb-1">Skills</p>
+                  <p className="text-xs font-medium text-vare-gray dark:text-slate-500 uppercase tracking-wider mb-1">Skills</p>
                   <div className="flex flex-wrap gap-1.5">
                     {selectedApp.skills.split(',').map((s, i) => (
-                      <Badge key={i} variant="secondary" className="bg-vare-ice text-vare-slate font-normal text-xs">{s.trim()}</Badge>
+                      <Badge key={i} variant="secondary" className="bg-vare-ice text-vare-slate dark:bg-slate-800 dark:text-slate-300 font-normal text-xs">{s.trim()}</Badge>
                     ))}
                   </div>
                 </div>
                 <div>
-                  <p className="text-xs font-medium text-vare-gray uppercase tracking-wider mb-1">Experience</p>
-                  <div className="rounded-lg bg-vare-ice p-3 text-sm text-vare-slate whitespace-pre-wrap max-h-40 overflow-y-auto">{selectedApp.experience}</div>
+                  <p className="text-xs font-medium text-vare-gray dark:text-slate-500 uppercase tracking-wider mb-1">Experience</p>
+                  <div className="rounded-lg bg-vare-ice dark:bg-slate-800 p-3 text-sm text-vare-slate dark:text-slate-300 whitespace-pre-wrap max-h-40 overflow-y-auto">{selectedApp.experience}</div>
                 </div>
                 <div>
-                  <p className="text-xs font-medium text-vare-gray uppercase tracking-wider mb-1">Education</p>
-                  <div className="rounded-lg bg-vare-ice p-3 text-sm text-vare-slate whitespace-pre-wrap max-h-40 overflow-y-auto">{selectedApp.education}</div>
+                  <p className="text-xs font-medium text-vare-gray dark:text-slate-500 uppercase tracking-wider mb-1">Education</p>
+                  <div className="rounded-lg bg-vare-ice dark:bg-slate-800 p-3 text-sm text-vare-slate dark:text-slate-300 whitespace-pre-wrap max-h-40 overflow-y-auto">{selectedApp.education}</div>
                 </div>
                 {selectedApp.coverLetter && (
                   <div>
-                    <p className="text-xs font-medium text-vare-gray uppercase tracking-wider mb-1">Cover Letter</p>
-                    <div className="rounded-lg bg-vare-ice p-3 text-sm text-vare-slate whitespace-pre-wrap max-h-40 overflow-y-auto">{selectedApp.coverLetter}</div>
+                    <p className="text-xs font-medium text-vare-gray dark:text-slate-500 uppercase tracking-wider mb-1">Cover Letter</p>
+                    <div className="rounded-lg bg-vare-ice dark:bg-slate-800 p-3 text-sm text-vare-slate dark:text-slate-300 whitespace-pre-wrap max-h-40 overflow-y-auto">{selectedApp.coverLetter}</div>
                   </div>
                 )}
-                <div className="border-t border-vare-border pt-4 space-y-4">
-                  <p className="text-sm font-semibold text-vare-slate">Update Status</p>
-                  <div className="grid sm:grid-cols-2 gap-4">
-                    <div className="space-y-2">
-                      <Label className="text-sm">Status</Label>
-                      <Select value={detailStatus} onValueChange={setDetailStatus}>
-                        <SelectTrigger><SelectValue /></SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="NEW">New</SelectItem>
-                          <SelectItem value="REVIEWING">Reviewing</SelectItem>
-                          <SelectItem value="SHORTLISTED">Shortlisted</SelectItem>
-                          <SelectItem value="INTERVIEW">Interview</SelectItem>
-                          <SelectItem value="OFFERED">Offered</SelectItem>
-                          <SelectItem value="REJECTED">Rejected</SelectItem>
-                        </SelectContent>
-                      </Select>
-                    </div>
-                    <div className="space-y-2">
-                      <Label className="text-sm">Notes</Label>
-                      <Textarea value={detailNotes} onChange={(e) => setDetailNotes(e.target.value)} placeholder="Add notes..." rows={3} className="border-vare-border resize-none" />
-                    </div>
+              <div className="border-t border-vare-border dark:border-slate-800 pt-4 space-y-4">
+                <p className="text-sm font-semibold text-vare-slate dark:text-slate-200">Update Status</p>
+                <div className="grid sm:grid-cols-2 gap-4">
+                  <div className="space-y-2">
+                    <Label className="text-sm dark:text-slate-400">Status</Label>
+                    <Select value={detailStatus} onValueChange={setDetailStatus}>
+                      <SelectTrigger className="dark:bg-slate-800/50 dark:border-slate-700">
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="NEW">New</SelectItem>
+                        <SelectItem value="REVIEWING">Reviewing</SelectItem>
+                        <SelectItem value="SHORTLISTED">Shortlisted</SelectItem>
+                        <SelectItem value="INTERVIEW">Interview</SelectItem>
+                        <SelectItem value="OFFERED">Offered</SelectItem>
+                        <SelectItem value="REJECTED">Rejected</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  <div className="space-y-2">
+                    <Label className="text-sm dark:text-slate-400">Notes</Label>
+                    <Textarea value={detailNotes} onChange={(e) => setDetailNotes(e.target.value)} placeholder="Add notes..." rows={3} className="border-vare-border dark:border-slate-700 dark:bg-slate-800/50 resize-none" />
                   </div>
                 </div>
+              </div>
               </div>
               <div className="flex justify-end gap-3 pt-2">
                 <Button variant="outline" onClick={() => setSelectedApp(null)}>Close</Button>

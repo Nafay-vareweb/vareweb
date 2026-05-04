@@ -189,25 +189,25 @@ export default function AdminResumesPage() {
     <div>
       {/* Header */}
       <div className="mb-6">
-        <h1 className="text-2xl font-bold text-vare-slate">Resumes/CVs</h1>
-        <p className="text-vare-gray mt-1">Manage submitted resumes and CVs</p>
+        <h1 className="text-2xl font-bold text-vare-slate dark:text-slate-100">Resumes/CVs</h1>
+        <p className="text-vare-gray dark:text-slate-400 mt-1">Manage submitted resumes and CVs</p>
       </div>
 
       {/* Filters */}
-      <Card className="border-vare-border bg-white mb-6">
+      <Card className="border-vare-border dark:border-slate-800 bg-white dark:bg-slate-900 mb-6 shadow-sm">
         <CardContent className="p-4">
           <div className="flex flex-col sm:flex-row gap-3">
             <form onSubmit={handleSearch} className="flex-1 flex gap-2">
               <div className="relative flex-1">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-vare-gray" />
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-vare-gray dark:text-slate-500" />
                 <Input
                   placeholder="Search by name, email, or position..."
                   value={searchInput}
                   onChange={(e) => setSearchInput(e.target.value)}
-                  className="pl-9"
+                  className="pl-9 dark:bg-slate-800/50 dark:border-slate-700"
                 />
               </div>
-              <Button type="submit" variant="outline" className="shrink-0">Search</Button>
+              <Button type="submit" variant="outline" className="shrink-0 dark:border-slate-700 dark:hover:bg-slate-800">Search</Button>
             </form>
             <div className="flex gap-2 flex-wrap">
               {['', 'NEW', 'REVIEWED', 'SHORTLISTED', 'REJECTED'].map((s) => (
@@ -221,8 +221,8 @@ export default function AdminResumesPage() {
                   }}
                   className={
                     statusFilter === s
-                      ? 'bg-vare-purple text-white hover:bg-vare-purple-light'
-                      : 'border-vare-border text-vare-gray hover:text-vare-purple hover:border-vare-purple/30'
+                      ? 'bg-vare-purple text-white hover:bg-vare-purple-light dark:bg-purple-600'
+                      : 'border-vare-border text-vare-gray hover:text-vare-purple hover:border-vare-purple/30 dark:border-slate-700 dark:text-slate-400 dark:hover:bg-slate-800'
                   }
                 >
                   {s === '' ? 'All' : s.charAt(0) + s.slice(1).toLowerCase()}
@@ -234,32 +234,32 @@ export default function AdminResumesPage() {
       </Card>
 
       {/* Table */}
-      <Card className="border-vare-border bg-white">
+      <Card className="border-vare-border dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm overflow-hidden">
         <CardContent className="p-0">
           {resumes.length === 0 ? (
-            <div className="flex flex-col items-center justify-center py-16 text-vare-gray">
+            <div className="flex flex-col items-center justify-center py-16 text-vare-gray dark:text-slate-500">
               <Eye className="h-12 w-12 mb-4 opacity-20" />
-              <p className="text-lg font-medium mb-1">No resumes found</p>
-              <p className="text-sm">No resumes match your current filters</p>
+              <p className="text-lg font-medium mb-1 dark:text-slate-300">No resumes found</p>
+              <p className="text-sm dark:text-slate-500">No resumes match your current filters</p>
             </div>
           ) : (
             <>
               <div className="overflow-x-auto">
                 <Table>
                   <TableHeader>
-                    <TableRow className="bg-vare-ice/50 hover:bg-vare-ice/50">
-                      <TableHead className="font-semibold text-vare-slate">Name</TableHead>
-                      <TableHead className="font-semibold text-vare-slate hidden md:table-cell">Email</TableHead>
-                      <TableHead className="font-semibold text-vare-slate hidden lg:table-cell">Phone</TableHead>
-                      <TableHead className="font-semibold text-vare-slate">Position</TableHead>
-                      <TableHead className="font-semibold text-vare-slate">Status</TableHead>
-                      <TableHead className="font-semibold text-vare-slate hidden sm:table-cell">Date</TableHead>
-                      <TableHead className="font-semibold text-vare-slate text-right">Actions</TableHead>
+                    <TableRow className="bg-vare-ice/50 hover:bg-vare-ice/50 dark:bg-slate-800/50 dark:hover:bg-slate-800/50 dark:border-slate-800">
+                      <TableHead className="font-semibold text-vare-slate dark:text-slate-300">Name</TableHead>
+                      <TableHead className="font-semibold text-vare-slate dark:text-slate-300 hidden md:table-cell">Email</TableHead>
+                      <TableHead className="font-semibold text-vare-slate dark:text-slate-300 hidden lg:table-cell">Phone</TableHead>
+                      <TableHead className="font-semibold text-vare-slate dark:text-slate-300">Position</TableHead>
+                      <TableHead className="font-semibold text-vare-slate dark:text-slate-300">Status</TableHead>
+                      <TableHead className="font-semibold text-vare-slate dark:text-slate-300 hidden sm:table-cell">Date</TableHead>
+                      <TableHead className="font-semibold text-vare-slate dark:text-slate-300 text-right">Actions</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
                     {resumes.map((resume) => (
-                      <TableRow key={resume.id} className="group">
+                      <TableRow key={resume.id} className="group dark:border-slate-800 dark:hover:bg-slate-800/30">
                         <TableCell>
                           <p className="font-medium text-vare-slate">{resume.fullName}</p>
                         </TableCell>
@@ -269,30 +269,26 @@ export default function AdminResumesPage() {
                           <span className="text-sm text-vare-slate">{resume.position}</span>
                         </TableCell>
                         <TableCell>
-                          <Badge className={statusConfig[resume.status]?.className || ''}>
+                          <Badge className={`${statusConfig[resume.status]?.className || ''} dark:bg-opacity-20`}>
                             {statusConfig[resume.status]?.label || resume.status}
                           </Badge>
                         </TableCell>
-                        <TableCell className="hidden sm:table-cell text-vare-gray text-sm">
-                          {new Date(resume.createdAt).toLocaleDateString('en-US', {
-                            month: 'short',
-                            day: 'numeric',
-                            year: 'numeric',
-                          })}
+                        <TableCell className="hidden sm:table-cell text-vare-gray dark:text-slate-500 text-sm">
+                          {new Date(resume.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
                         </TableCell>
                         <TableCell>
                           <div className="flex items-center justify-end gap-1">
                             <Button
                               variant="ghost"
                               size="icon"
-                              className="h-8 w-8 text-vare-gray hover:text-vare-purple hover:bg-vare-purple/10"
+                              className="h-8 w-8 text-vare-gray dark:text-slate-500 hover:text-vare-purple dark:hover:text-purple-400 dark:hover:bg-slate-800"
                               onClick={() => openDetail(resume)}
                               title="View Details"
                             >
                               <Eye className="h-4 w-4" />
                             </Button>
                             <Select onValueChange={(val) => handleQuickStatusChange(resume.id, val)}>
-                              <SelectTrigger size="sm" className="h-8 w-auto border-vare-border">
+                              <SelectTrigger size="sm" className="h-8 w-auto border-vare-border dark:border-slate-800 dark:bg-slate-800/50">
                                 <MoreHorizontal className="h-3.5 w-3.5" />
                               </SelectTrigger>
                               <SelectContent>
@@ -305,7 +301,7 @@ export default function AdminResumesPage() {
                             <Button
                               variant="ghost"
                               size="icon"
-                              className="h-8 w-8 text-vare-gray hover:text-red-600 hover:bg-red-600/10"
+                              className="h-8 w-8 text-vare-gray dark:text-slate-500 hover:text-red-600 dark:hover:text-red-400 dark:hover:bg-slate-800"
                               onClick={() => setDeleteId(resume.id)}
                               title="Delete"
                             >
@@ -321,8 +317,8 @@ export default function AdminResumesPage() {
 
               {/* Pagination */}
               {pagination.totalPages > 1 && (
-                <div className="flex items-center justify-between px-4 py-3 border-t border-vare-border">
-                  <p className="text-sm text-vare-gray">
+                <div className="flex items-center justify-between px-4 py-3 border-t border-vare-border dark:border-slate-800">
+                  <p className="text-sm text-vare-gray dark:text-slate-400">
                     Showing {(pagination.page - 1) * pagination.limit + 1}–{Math.min(pagination.page * pagination.limit, pagination.total)} of {pagination.total}
                   </p>
                   <div className="flex gap-2">
@@ -331,7 +327,7 @@ export default function AdminResumesPage() {
                       size="sm"
                       disabled={pagination.page <= 1}
                       onClick={() => setPagination(prev => ({ ...prev, page: prev.page - 1 }))}
-                      className="border-vare-border text-vare-gray hover:text-vare-purple hover:border-vare-purple/30"
+                      className="border-vare-border text-vare-gray hover:text-vare-purple hover:border-vare-purple/30 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-purple-400"
                     >
                       Previous
                     </Button>
@@ -340,7 +336,7 @@ export default function AdminResumesPage() {
                       size="sm"
                       disabled={pagination.page >= pagination.totalPages}
                       onClick={() => setPagination(prev => ({ ...prev, page: prev.page + 1 }))}
-                      className="border-vare-border text-vare-gray hover:text-vare-purple hover:border-vare-purple/30"
+                      className="border-vare-border text-vare-gray hover:text-vare-purple hover:border-vare-purple/30 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-purple-400"
                     >
                       Next
                     </Button>
@@ -382,10 +378,10 @@ export default function AdminResumesPage() {
                 </div>
 
                 <div>
-                  <p className="text-xs font-medium text-vare-gray uppercase tracking-wider mb-1">Skills</p>
+                  <p className="text-xs font-medium text-vare-gray dark:text-slate-500 uppercase tracking-wider mb-1">Skills</p>
                   <div className="flex flex-wrap gap-1.5">
                     {selectedResume.skills.split(',').map((skill, i) => (
-                      <Badge key={i} variant="secondary" className="bg-vare-ice text-vare-slate font-normal text-xs">
+                      <Badge key={i} variant="secondary" className="bg-vare-ice text-vare-slate dark:bg-slate-800 dark:text-slate-300 font-normal text-xs">
                         {skill.trim()}
                       </Badge>
                     ))}
@@ -393,35 +389,35 @@ export default function AdminResumesPage() {
                 </div>
 
                 <div>
-                  <p className="text-xs font-medium text-vare-gray uppercase tracking-wider mb-2">Experience</p>
-                  <div className="rounded-lg bg-vare-ice p-3 text-sm text-vare-slate whitespace-pre-wrap max-h-40 overflow-y-auto">
+                  <p className="text-xs font-medium text-vare-gray dark:text-slate-500 uppercase tracking-wider mb-2">Experience</p>
+                  <div className="rounded-lg bg-vare-ice dark:bg-slate-800 p-3 text-sm text-vare-slate dark:text-slate-300 whitespace-pre-wrap max-h-40 overflow-y-auto">
                     {selectedResume.experience}
                   </div>
                 </div>
 
                 <div>
-                  <p className="text-xs font-medium text-vare-gray uppercase tracking-wider mb-2">Education</p>
-                  <div className="rounded-lg bg-vare-ice p-3 text-sm text-vare-slate whitespace-pre-wrap max-h-40 overflow-y-auto">
+                  <p className="text-xs font-medium text-vare-gray dark:text-slate-500 uppercase tracking-wider mb-2">Education</p>
+                  <div className="rounded-lg bg-vare-ice dark:bg-slate-800 p-3 text-sm text-vare-slate dark:text-slate-300 whitespace-pre-wrap max-h-40 overflow-y-auto">
                     {selectedResume.education}
                   </div>
                 </div>
 
                 {selectedResume.coverLetter && (
                   <div>
-                    <p className="text-xs font-medium text-vare-gray uppercase tracking-wider mb-2">Cover Letter</p>
-                    <div className="rounded-lg bg-vare-ice p-3 text-sm text-vare-slate whitespace-pre-wrap max-h-40 overflow-y-auto">
+                    <p className="text-xs font-medium text-vare-gray dark:text-slate-500 uppercase tracking-wider mb-2">Cover Letter</p>
+                    <div className="rounded-lg bg-vare-ice dark:bg-slate-800 p-3 text-sm text-vare-slate dark:text-slate-300 whitespace-pre-wrap max-h-40 overflow-y-auto">
                       {selectedResume.coverLetter}
                     </div>
                   </div>
                 )}
 
-                <div className="border-t border-vare-border pt-4 space-y-4">
-                  <p className="text-sm font-semibold text-vare-slate">Update Status</p>
+                <div className="border-t border-vare-border dark:border-slate-800 pt-4 space-y-4">
+                  <p className="text-sm font-semibold text-vare-slate dark:text-slate-200">Update Status</p>
                   <div className="space-y-3">
                     <div className="space-y-2">
-                      <Label className="text-sm font-medium text-vare-gray">Status</Label>
+                      <Label className="text-sm font-medium text-vare-gray dark:text-slate-400">Status</Label>
                       <Select value={detailStatus} onValueChange={setDetailStatus}>
-                        <SelectTrigger className="w-full border-vare-border">
+                        <SelectTrigger className="w-full border-vare-border dark:border-slate-700 dark:bg-slate-800/50">
                           <SelectValue />
                         </SelectTrigger>
                         <SelectContent>
@@ -433,13 +429,13 @@ export default function AdminResumesPage() {
                       </Select>
                     </div>
                     <div className="space-y-2">
-                      <Label className="text-sm font-medium text-vare-gray">Notes</Label>
+                      <Label className="text-sm font-medium text-vare-gray dark:text-slate-400">Notes</Label>
                       <Textarea
                         value={detailNotes}
                         onChange={(e) => setDetailNotes(e.target.value)}
                         placeholder="Add internal notes..."
                         rows={3}
-                        className="border-vare-border focus-visible:ring-vare-purple/30 resize-none"
+                        className="border-vare-border dark:border-slate-700 dark:bg-slate-800/50 focus-visible:ring-vare-purple/30 resize-none"
                       />
                     </div>
                   </div>
