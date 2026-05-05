@@ -1,9 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { db } from '@/lib/db'
+import { getAuthUser, unauthorized } from '@/lib/auth-helpers'
 
 // GET /api/contact/submissions - List contact submissions for admin
 export async function GET(request: NextRequest) {
   try {
+    const user = await getAuthUser()
+    if (!user) return unauthorized()
     const { searchParams } = new URL(request.url)
     const page = parseInt(searchParams.get('page') || '1', 10)
     const limit = parseInt(searchParams.get('limit') || '10', 10)

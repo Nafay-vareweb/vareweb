@@ -1,10 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { db } from '@/lib/db'
+import { getAuthUser, unauthorized } from '@/lib/auth-helpers'
 import { sendNotificationEmail, generateEmailHTML } from '@/lib/email'
 
 // GET /api/appointments - Fetch all appointments (admin)
 export async function GET(request: NextRequest) {
   try {
+    const user = await getAuthUser()
+    if (!user) return unauthorized()
     const { searchParams } = new URL(request.url)
     const limit = searchParams.get('limit')
     const status = searchParams.get('status')

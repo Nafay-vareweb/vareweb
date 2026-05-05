@@ -77,7 +77,7 @@ export default function ClientLoader({ children }: { children: React.ReactNode }
       const handleClick = (e: MouseEvent) => {
       const target = e.target as HTMLElement;
       const anchor = target.closest('a');
-      if (!anchor) return;
+      if (!anchor || anchor.getAttribute('data-no-loader') === 'true') return;
 
       const href = anchor.getAttribute('href');
       if (!href) return;

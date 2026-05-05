@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { db } from '@/lib/db'
+import { getAuthUser, unauthorized } from '@/lib/auth-helpers'
 
 // GET /api/blogs/[id] - Get a single blog post
 export async function GET(
@@ -36,6 +37,9 @@ export async function PUT(
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+    const user = await getAuthUser()
+    if (!user) return unauthorized()
+
     const { id } = await params
     const body = await request.json()
     const { title, slug, excerpt, content, featuredImage, category, tags, status, authorName } = body
@@ -100,6 +104,9 @@ export async function DELETE(
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+    const user = await getAuthUser()
+    if (!user) return unauthorized()
+
     const { id } = await params
 
     const existing = await db.blogPost.findUnique({ where: { id } })

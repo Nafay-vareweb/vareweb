@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { db } from '@/lib/db'
+import { getAuthUser, unauthorized } from '@/lib/auth-helpers'
 
 // GET /api/resumes/[id] - Get a single resume
 export async function GET(
@@ -7,6 +8,9 @@ export async function GET(
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+    const user = await getAuthUser()
+    if (!user) return unauthorized()
+
     const { id } = await params
 
     const resume = await db.resume.findUnique({
@@ -36,6 +40,9 @@ export async function PUT(
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+    const user = await getAuthUser()
+    if (!user) return unauthorized()
+
     const { id } = await params
     const body = await request.json()
     const { fullName, email, phone, position, experience, education, skills, resumeFileUrl, coverLetter, status, notes } = body
@@ -82,6 +89,9 @@ export async function DELETE(
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+    const user = await getAuthUser()
+    if (!user) return unauthorized()
+
     const { id } = await params
 
     const existing = await db.resume.findUnique({ where: { id } })

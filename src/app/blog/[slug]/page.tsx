@@ -38,15 +38,21 @@ export default function BlogPostPage() {
   const contentRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    fetch('/api/blogs?status=PUBLISHED&limit=100')
+    // Fetch the specific blog post
+    fetch(`/api/blogs?slug=${slug}&status=PUBLISHED`)
       .then((r) => r.json())
       .then((data) => {
-        const posts = data.data || data.posts || [];
-        const found = posts.find((p: BlogPost) => p.slug === slug);
-        if (found) {
-          setBlog(found);
-          const others = posts.filter((p: BlogPost) => p.slug !== slug).slice(0, 3);
-          setRecentBlogs(others);
+        const posts = data.data || [];
+        if (posts.length > 0) {
+          setBlog(posts[0]);
+          
+          // Fetch other recent blogs for the sidebar
+          fetch('/api/blogs?status=PUBLISHED&limit=4')
+            .then(r => r.json())
+            .then(recentData => {
+              const recentPosts = recentData.data || [];
+              setRecentBlogs(recentPosts.filter((p: BlogPost) => p.slug !== slug).slice(0, 3));
+            });
         } else {
           setNotFound(true);
         }

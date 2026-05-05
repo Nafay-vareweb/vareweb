@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { db } from '@/lib/db'
+import { getAuthUser, unauthorized } from '@/lib/auth-helpers'
 
 // GET /api/blogs - List blogs with pagination, search, status filter
 export async function GET(request: NextRequest) {
@@ -10,10 +11,15 @@ export async function GET(request: NextRequest) {
     const search = searchParams.get('search') || ''
     const status = searchParams.get('status') || ''
     const category = searchParams.get('category') || ''
+    const slug = searchParams.get('slug') || ''
 
     const skip = (page - 1) * limit
 
     const where: Record<string, unknown> = {}
+
+    if (slug) {
+      where.slug = slug
+    }
 
     if (search) {
       where.OR = [
@@ -62,6 +68,9 @@ export async function GET(request: NextRequest) {
 // POST /api/blogs - Create a new blog post
 export async function POST(request: NextRequest) {
   try {
+    const user = await getAuthUser()
+    if (!user) return unauthorized()
+
     const body = await request.json()
     const { title, slug, excerpt, content, featuredImage, category, tags, status, authorName } = body
 

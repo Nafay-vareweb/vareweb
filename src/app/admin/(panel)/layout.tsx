@@ -72,10 +72,10 @@ const roleLabels: Record<string, string> = {
 }
 
 const roleColors: Record<string, string> = {
-  ADMIN: 'bg-purple-100 text-purple-700',
-  BLOG_MANAGER: 'bg-blue-100 text-blue-700',
-  CV_CHECKER: 'bg-emerald-100 text-emerald-700',
-  CLIENT_CHECKER: 'bg-amber-100 text-amber-700',
+  ADMIN: 'bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-300',
+  BLOG_MANAGER: 'bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300',
+  CV_CHECKER: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300',
+  CLIENT_CHECKER: 'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300',
 }
 
 function SidebarNav({ userRole, onNavigate }: { userRole: string; onNavigate?: () => void }) {
@@ -136,14 +136,14 @@ function SidebarNav({ userRole, onNavigate }: { userRole: string; onNavigate?: (
           <User className="h-4 w-4 shrink-0" />
           My Profile
         </Link>
-        <Link
+        <a
           href="/"
-          onClick={onNavigate}
+          data-no-loader="true"
           className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-vare-gray dark:text-slate-400 transition-all duration-200 hover:bg-vare-ice dark:hover:bg-slate-800/60 hover:text-vare-slate dark:hover:text-slate-200"
         >
           <ArrowLeft className="h-4 w-4 shrink-0" />
           Back to Website
-        </Link>
+        </a>
       </div>
     </nav>
   )
@@ -222,12 +222,12 @@ export default function AdminPanelLayout({
 
           {/* User Menu */}
           <div className="flex items-center gap-3">
-            <Link href="/">
-              <Button variant="outline" size="sm" className="gap-2 border-vare-purple/30 text-vare-purple hover:bg-vare-purple hover:text-white transition-all duration-200">
+            <Button variant="outline" size="sm" className="gap-2 border-vare-purple/30 text-vare-purple hover:bg-vare-purple hover:text-white transition-all duration-200" asChild>
+              <a href="/" data-no-loader="true">
                 <ExternalLink className="h-3.5 w-3.5" />
                 <span className="hidden sm:inline">View Website</span>
-              </Button>
-            </Link> 
+              </a>
+            </Button>
 
             <ThemeToggle />
 

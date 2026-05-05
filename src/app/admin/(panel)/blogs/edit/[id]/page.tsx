@@ -173,8 +173,8 @@ export default function EditBlogPostPage() {
             </Button>
           </Link>
           <div>
-            <h1 className="text-2xl font-bold text-vare-slate">Edit Blog Post</h1>
-            <p className="text-vare-gray mt-0.5 truncate max-w-md">{form.title}</p>
+            <h1 className="text-2xl font-bold text-vare-slate dark:text-slate-100">Edit Blog Post</h1>
+            <p className="text-vare-gray dark:text-slate-400 mt-0.5 truncate max-w-md">{form.title}</p>
           </div>
         </div>
         <div className="flex items-center gap-3">
@@ -202,49 +202,49 @@ export default function EditBlogPostPage() {
       <div className="grid gap-6 lg:grid-cols-3">
         {/* Main Content */}
         <div className="lg:col-span-2 space-y-6">
-          <Card className="border-vare-border bg-white">
+          <Card className="border-vare-border dark:border-slate-800 bg-white dark:bg-slate-900">
             <CardContent className="p-6 space-y-5">
               <div className="space-y-2">
-                <Label htmlFor="title" className="text-sm font-medium text-vare-slate">Title</Label>
+                <Label htmlFor="title" className="text-sm font-medium text-vare-slate dark:text-slate-200">Title</Label>
                 <Input
                   id="title"
                   placeholder="Enter your blog post title..."
                   value={form.title}
                   onChange={(e) => handleTitleChange(e.target.value)}
-                  className="text-lg border-vare-border focus-visible:ring-vare-purple/30"
+                  className="text-lg border-vare-border dark:border-slate-800 dark:bg-slate-800/50 dark:text-slate-100 focus-visible:ring-vare-purple/30"
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="slug" className="text-sm font-medium text-vare-slate">Slug</Label>
+                <Label htmlFor="slug" className="text-sm font-medium text-vare-slate dark:text-slate-200">Slug</Label>
                 <Input
                   id="slug"
                   placeholder="post-url-slug"
                   value={form.slug}
                   onChange={(e) => handleChange('slug', e.target.value)}
-                  className="border-vare-border focus-visible:ring-vare-purple/30"
+                  className="border-vare-border dark:border-slate-800 dark:bg-slate-800/50 dark:text-slate-100 focus-visible:ring-vare-purple/30"
                 />
-                <p className="text-xs text-vare-gray">Auto-generated from title. Edit if needed.</p>
+                <p className="text-xs text-vare-gray dark:text-slate-400">Auto-generated from title. Edit if needed.</p>
               </div>
               <div className="space-y-2">
-                <Label htmlFor="excerpt" className="text-sm font-medium text-vare-slate">Excerpt</Label>
+                <Label htmlFor="excerpt" className="text-sm font-medium text-vare-slate dark:text-slate-200">Excerpt</Label>
                 <Textarea
                   id="excerpt"
                   placeholder="A brief summary of your blog post..."
                   value={form.excerpt}
                   onChange={(e) => handleChange('excerpt', e.target.value)}
                   rows={3}
-                  className="border-vare-border focus-visible:ring-vare-purple/30 resize-none"
+                  className="border-vare-border dark:border-slate-800 dark:bg-slate-800/50 dark:text-slate-100 focus-visible:ring-vare-purple/30 resize-none"
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="content" className="text-sm font-medium text-vare-slate">Content <span className="text-vare-gray">(Markdown)</span></Label>
+                <Label htmlFor="content" className="text-sm font-medium text-vare-slate dark:text-slate-200">Content <span className="text-vare-gray dark:text-slate-400">(Markdown)</span></Label>
                 <Textarea
                   id="content"
                   placeholder="Write your blog post content in markdown..."
                   value={form.content}
                   onChange={(e) => handleChange('content', e.target.value)}
                   rows={20}
-                  className="font-mono text-sm border-vare-border focus-visible:ring-vare-purple/30 resize-y min-h-[400px]"
+                  className="font-mono text-sm border-vare-border dark:border-slate-800 dark:bg-slate-800/50 dark:text-slate-100 focus-visible:ring-vare-purple/30 resize-y min-h-[400px]"
                 />
               </div>
             </CardContent>
@@ -253,54 +253,54 @@ export default function EditBlogPostPage() {
 
         {/* Sidebar */}
         <div className="space-y-6">
-          <Card className="border-vare-border bg-white">
+          <Card className="border-vare-border dark:border-slate-800 bg-white dark:bg-slate-900">
             <CardContent className="p-6 space-y-5">
-              <h3 className="text-sm font-semibold text-vare-slate">Post Details</h3>
+              <h3 className="text-sm font-semibold text-vare-slate dark:text-slate-200">Post Details</h3>
               <div className="space-y-2">
-                <Label htmlFor="category" className="text-sm font-medium text-vare-slate">Category</Label>
+                <Label htmlFor="category" className="text-sm font-medium text-vare-slate dark:text-slate-200">Category</Label>
                 <Input
                   id="category"
                   placeholder="e.g., Technology"
                   value={form.category}
                   onChange={(e) => handleChange('category', e.target.value)}
-                  className="border-vare-border focus-visible:ring-vare-purple/30"
+                  className="border-vare-border dark:border-slate-800 dark:bg-slate-800/50 dark:text-slate-100 focus-visible:ring-vare-purple/30"
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="tags" className="text-sm font-medium text-vare-slate">Tags</Label>
+                <Label htmlFor="tags" className="text-sm font-medium text-vare-slate dark:text-slate-200">Tags</Label>
                 <Input
                   id="tags"
                   placeholder="tag1, tag2, tag3"
                   value={form.tags}
                   onChange={(e) => handleChange('tags', e.target.value)}
-                  className="border-vare-border focus-visible:ring-vare-purple/30"
+                  className="border-vare-border dark:border-slate-800 dark:bg-slate-800/50 dark:text-slate-100 focus-visible:ring-vare-purple/30"
                 />
-                <p className="text-xs text-vare-gray">Separate tags with commas</p>
+                <p className="text-xs text-vare-gray dark:text-slate-400">Separate tags with commas</p>
               </div>
               <div className="space-y-2">
-                <Label htmlFor="author" className="text-sm font-medium text-vare-slate">Author Name</Label>
+                <Label htmlFor="author" className="text-sm font-medium text-vare-slate dark:text-slate-200">Author Name</Label>
                 <Input
                   id="author"
                   placeholder="Author name"
                   value={form.authorName}
                   onChange={(e) => handleChange('authorName', e.target.value)}
-                  className="border-vare-border focus-visible:ring-vare-purple/30"
+                  className="border-vare-border dark:border-slate-800 dark:bg-slate-800/50 dark:text-slate-100 focus-visible:ring-vare-purple/30"
                 />
               </div>
             </CardContent>
           </Card>
 
-          <Card className="border-vare-border bg-white">
+          <Card className="border-vare-border dark:border-slate-800 bg-white dark:bg-slate-900">
             <CardContent className="p-6 space-y-5">
-              <h3 className="text-sm font-semibold text-vare-slate">Featured Image</h3>
+              <h3 className="text-sm font-semibold text-vare-slate dark:text-slate-200">Featured Image</h3>
               <div className="space-y-2">
-                <Label htmlFor="featuredImage" className="text-sm font-medium text-vare-slate">Image URL</Label>
+                <Label htmlFor="featuredImage" className="text-sm font-medium text-vare-slate dark:text-slate-200">Image URL</Label>
                 <Input
                   id="featuredImage"
                   placeholder="https://example.com/image.jpg"
                   value={form.featuredImage}
                   onChange={(e) => handleChange('featuredImage', e.target.value)}
-                  className="border-vare-border focus-visible:ring-vare-purple/30"
+                  className="border-vare-border dark:border-slate-800 dark:bg-slate-800/50 dark:text-slate-100 focus-visible:ring-vare-purple/30"
                 />
                 {form.featuredImage && (
                   <div className="mt-3 rounded-lg overflow-hidden border border-vare-border">
@@ -316,10 +316,10 @@ export default function EditBlogPostPage() {
             </CardContent>
           </Card>
 
-          <Card className="border-vare-border bg-vare-purple/5">
+          <Card className="border-vare-border dark:border-slate-800 bg-vare-purple/5 dark:bg-vare-purple/10">
             <CardContent className="p-6">
-              <h3 className="text-sm font-semibold text-vare-slate mb-2">Publishing Status</h3>
-              <p className="text-sm text-vare-gray">
+              <h3 className="text-sm font-semibold text-vare-slate dark:text-slate-200 mb-2">Publishing Status</h3>
+              <p className="text-sm text-vare-gray dark:text-slate-400">
                 Use <strong>Save Draft</strong> to save without publishing, or <strong>Update & Publish</strong> to make changes live immediately.
               </p>
             </CardContent>

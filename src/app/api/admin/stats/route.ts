@@ -1,9 +1,12 @@
 import { NextResponse } from 'next/server'
 import { db } from '@/lib/db'
+import { getAuthUser, unauthorized } from '@/lib/auth-helpers'
 
 // GET /api/admin/stats - Dashboard statistics
 export async function GET() {
   try {
+    const user = await getAuthUser()
+    if (!user) return unauthorized()
     const [
       totalBlogs, publishedBlogs, draftBlogs,
       totalResumes, newResumes,

@@ -89,13 +89,14 @@ function LoginContent() {
 
       {/* Back to Website */}
       <div className="absolute top-6 left-6 z-10">
-        <button
-          onClick={() => router.push('/')}
+        <a
+          href="/"
+          data-no-loader="true"
           className="flex items-center gap-2 text-white/70 hover:text-white transition-colors duration-200 group"
         >
           <ArrowLeft className="h-4 w-4 group-hover:-translate-x-1 transition-transform duration-200" />
           <span className="text-sm">Back to Website</span>
-        </button>
+        </a>
       </div>
 
       {/* Login Card */}
