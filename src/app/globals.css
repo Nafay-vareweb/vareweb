@@ -73,40 +73,6 @@
 
 :root {
   --radius: 0.625rem;
-  --background: #F8FAFC;
-  --foreground: #0f172a;
-  --card: #ffffff;
-  --card-foreground: #0f172a;
-  --popover: #ffffff;
-  --popover-foreground: #0f172a;
-  --primary: #7c4dbb;
-  --primary-foreground: #ffffff;
-  --secondary: #f1f5f9;
-  --secondary-foreground: #1e293b;
-  --muted: #f1f5f9;
-  --muted-foreground: #64748b;
-  --accent: #a78bfa;
-  --accent-foreground: #ffffff;
-  --destructive: #ef4444;
-  --border: #e2e8f0;
-  --input: #e2e8f0;
-  --ring: #7c4dbb;
-  --chart-1: #7c4dbb;
-  --chart-2: #a78bfa;
-  --chart-3: #c4b5e0;
-  --chart-4: #f59e0b;
-  --chart-5: #10b981;
-  --sidebar: #ffffff;
-  --sidebar-foreground: #0f172a;
-  --sidebar-primary: #7c4dbb;
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #f1f5f9;
-  --sidebar-accent-foreground: #1e293b;
-  --sidebar-border: #e2e8f0;
-  --sidebar-ring: #7c4dbb;
-}
-
-.dark {
   --background: #0a0612;
   --foreground: #e8e4f0;
   --card: #12081f;
@@ -140,6 +106,40 @@
   --sidebar-ring: #7c4dbb;
 }
 
+.light .admin-theme {
+  --background: #F8FAFC;
+  --foreground: #0f172a;
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+  --popover: #ffffff;
+  --popover-foreground: #0f172a;
+  --primary: #7c4dbb;
+  --primary-foreground: #ffffff;
+  --secondary: #f1f5f9;
+  --secondary-foreground: #1e293b;
+  --muted: #f1f5f9;
+  --muted-foreground: #64748b;
+  --accent: #a78bfa;
+  --accent-foreground: #ffffff;
+  --destructive: #ef4444;
+  --border: #e2e8f0;
+  --input: #e2e8f0;
+  --ring: #7c4dbb;
+  --chart-1: #7c4dbb;
+  --chart-2: #a78bfa;
+  --chart-3: #c4b5e0;
+  --chart-4: #f59e0b;
+  --chart-5: #10b981;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #0f172a;
+  --sidebar-primary: #7c4dbb;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f1f5f9;
+  --sidebar-accent-foreground: #1e293b;
+  --sidebar-border: #e2e8f0;
+  --sidebar-ring: #7c4dbb;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -169,7 +169,7 @@
   h4,
   h5,
   h6 {
-    color: #f0ecf7;
+    @apply text-foreground;
     font-weight: 700;
     letter-spacing: -0.025em;
   }
@@ -678,17 +678,18 @@ button {
 .prose h2,
 .prose h3,
 .prose h4 {
-  color: #f6eefc;
+  color: var(--foreground);
   font-weight: 700;
 }
 
 .prose p {
-  color: rgba(255, 255, 255, 0.9);
+  color: var(--foreground);
+  opacity: 0.9;
   line-height: 1.8;
 }
 
 .prose a {
-  color: #ff79c6;
+  color: var(--primary);
   text-decoration: underline;
 }
 

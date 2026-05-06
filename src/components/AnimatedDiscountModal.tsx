@@ -51,7 +51,8 @@ export default function AnimatedDiscountModal() {
     setIsSubmitting(true);
     
     try {
-      await fetch('/api/contact', {
+      // Send to internal API
+      const internalSubmit = fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -63,6 +64,22 @@ export default function AnimatedDiscountModal() {
           message: 'Claiming 30% Off Promotion',
         }),
       });
+
+      // Send to GHL Webhook
+      const ghlSubmit = fetch('https://services.leadconnectorhq.com/hooks/rx99tBGBqZ4vdz7759JW/webhook-trigger/02be28b2-2526-46fd-9d71-e1cbfd36f657', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          phone: formData.phone,
+          company: formData.company,
+          serviceType: '30% OFF Modal Discount',
+          message: 'Claiming 30% Off Promotion',
+        }),
+      });
+
+      await Promise.allSettled([internalSubmit, ghlSubmit]);
     } catch (error) {
       console.error('Error submitting discount form:', error);
     }
@@ -117,19 +134,21 @@ export default function AnimatedDiscountModal() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/70 backdrop-blur-lg p-3 sm:p-6"
+            className="fixed inset-0 z-[20000] flex items-center justify-center bg-black/80 backdrop-blur-xl p-4 sm:p-6"
+            onClick={() => setIsOpen(false)}
           >
             <motion.div
+              onClick={(e) => e.stopPropagation()}
               initial={{ scale: 0.8, opacity: 0, rotateY: -30 }}
               animate={{ scale: 1, opacity: 1, rotateY: 0 }}
               exit={{ scale: 0.9, opacity: 0, rotateY: 20 }}
               transition={{ type: "spring", damping: 25, stiffness: 300 }}
-              className="relative w-full max-w-5xl bg-[#0a0f1e] rounded-2xl sm:rounded-[2rem] overflow-x-hidden overflow-y-auto max-h-[calc(100vh-1.5rem)] sm:max-h-[calc(100vh-3rem)] border border-white/10 shadow-[0_0_50px_rgba(236,0,140,0.2)] flex flex-col lg:flex-row"
+              className="relative w-full max-w-5xl bg-[#0a0f1e] rounded-2xl sm:rounded-[2rem] overflow-x-hidden overflow-y-auto max-h-[90vh] sm:max-h-[calc(100vh-4rem)] border border-white/10 shadow-[0_0_50px_rgba(236,0,140,0.4)] flex flex-col lg:flex-row"
             >
               {/* Close Button */}
               <button 
                 onClick={() => setIsOpen(false)}
-                className="absolute top-3 right-3 sm:top-4 sm:right-4 z-50 w-10 h-10 sm:w-12 sm:h-12 bg-black/40 backdrop-blur-md rounded-full flex items-center justify-center text-white/70 hover:text-white hover:bg-white/20 transition-all border border-white/10"
+                className="absolute top-4 right-4 z-[60] w-10 h-10 sm:w-12 sm:h-12 bg-white/10 backdrop-blur-md rounded-full flex items-center justify-center text-white/70 hover:text-white hover:bg-white/20 transition-all border border-white/20"
               >
                 <X className="w-6 h-6" />
               </button>
@@ -142,8 +161,8 @@ export default function AnimatedDiscountModal() {
                   fill
                   className="object-cover opacity-90 scale-105 hover:scale-100 transition-transform duration-700"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0a0f1e] lg:from-transparent lg:bg-gradient-to-r lg:to-[#0a0f1e] via-[#0a0f1e]/20 to-transparent" />
-                <div className="absolute inset-0 bg-[#EC008C]/10 mix-blend-overlay" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#000] lg:from-transparent lg:bg-gradient-to-r lg:to-[#000] via-[#000]/40 to-transparent" />
+                <div className="absolute inset-0 bg-[#EC008C]/30 mix-blend-overlay" />
                 
                 <div className="absolute bottom-8 left-8 lg:bottom-16 lg:left-12 z-10 pr-8">
                   <motion.div 
@@ -199,7 +218,6 @@ export default function AnimatedDiscountModal() {
                       <input type="text" value={formData.company} onChange={(e) => setFormData({ ...formData, company: e.target.value })} className="w-full bg-[#151b2e] border border-white/10 rounded-2xl px-5 py-4 text-white caret-cyan-400 placeholder:text-white/20 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-all" placeholder="Your Brand" />
                     </div>
                   </div>
-
                   <button 
                     disabled={isSubmitting}
                     type="submit" 

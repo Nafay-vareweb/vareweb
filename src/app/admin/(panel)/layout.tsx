@@ -189,9 +189,9 @@ export default function AdminPanelLayout({
       setLoggingOut(false)
     }
   }
-
   return (
-    <div className="min-h-screen flex bg-vare-ice dark:bg-slate-950 dark:bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(120,119,198,0.15),rgba(255,255,255,0))]">
+    <div className="admin-theme min-h-screen bg-background">
+      <div className="min-h-screen flex bg-vare-ice dark:bg-slate-950 dark:bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(120,119,198,0.15),rgba(255,255,255,0))]">
       {/* Desktop Sidebar */}
       <aside className="hidden lg:flex lg:w-64 lg:flex-col lg:fixed lg:inset-y-0 bg-white/70 dark:bg-slate-950/50 backdrop-blur-2xl border-r border-vare-border dark:border-slate-800/60 z-30 transition-colors duration-300">
         <SidebarNav userRole={user.role} />
@@ -276,5 +276,6 @@ export default function AdminPanelLayout({
         </main>
       </div>
     </div>
+  </div>
   )
 }

@@ -10,6 +10,8 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
 import { toast } from 'sonner'
+import { BlogImageUpload } from '@/components/admin/BlogImageUpload'
+import { MarkdownEditor } from '@/components/admin/MarkdownEditor'
 
 const TEMPLATE_CONTENT = `## Introduction
 
@@ -205,14 +207,11 @@ export default function NewBlogPostPage() {
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="content" className="text-sm font-medium text-vare-slate dark:text-slate-200">Content <span className="text-vare-gray dark:text-slate-400">(Markdown)</span></Label>
-                <Textarea
-                  id="content"
-                  placeholder="Write your blog post content in markdown..."
+                <Label htmlFor="content" className="text-sm font-medium text-vare-slate dark:text-slate-200">Content</Label>
+                <MarkdownEditor
                   value={form.content}
-                  onChange={(e) => handleChange('content', e.target.value)}
-                  rows={20}
-                  className="font-mono text-sm border-vare-border dark:border-slate-800 dark:bg-slate-800/50 dark:text-slate-100 focus-visible:ring-vare-purple/30 resize-y min-h-[400px]"
+                  onChange={(val) => handleChange('content', val)}
+                  placeholder="Write your blog post content in markdown..."
                 />
               </div>
             </CardContent>
@@ -260,26 +259,22 @@ export default function NewBlogPostPage() {
 
           <Card className="border-vare-border dark:border-slate-800 bg-white dark:bg-slate-900">
             <CardContent className="p-6 space-y-5">
-              <h3 className="text-sm font-semibold text-vare-slate dark:text-slate-200">Featured Image</h3>
               <div className="space-y-2">
-                <Label htmlFor="featuredImage" className="text-sm font-medium text-vare-slate dark:text-slate-200">Image URL</Label>
-                <Input
-                  id="featuredImage"
-                  placeholder="https://example.com/image.jpg"
+                <BlogImageUpload
+                  label="Featured Image"
                   value={form.featuredImage}
-                  onChange={(e) => handleChange('featuredImage', e.target.value)}
-                  className="border-vare-border dark:border-slate-800 dark:bg-slate-800/50 dark:text-slate-100 focus-visible:ring-vare-purple/30"
+                  onChange={(url) => handleChange('featuredImage', url)}
                 />
-                {form.featuredImage && (
-                  <div className="mt-3 rounded-lg overflow-hidden border border-vare-border">
-                    <img
-                      src={form.featuredImage}
-                      alt="Featured preview"
-                      className="w-full h-40 object-cover"
-                      onError={(e) => { (e.target as HTMLImageElement).style.display = 'none' }}
-                    />
-                  </div>
-                )}
+                <div className="space-y-2 mt-4">
+                  <Label htmlFor="featuredImage" className="text-xs text-vare-gray">Or paste Image URL</Label>
+                  <Input
+                    id="featuredImage"
+                    placeholder="https://example.com/image.jpg"
+                    value={form.featuredImage}
+                    onChange={(e) => handleChange('featuredImage', e.target.value)}
+                    className="h-8 text-xs border-vare-border dark:border-slate-800 dark:bg-slate-800/50 dark:text-slate-100"
+                  />
+                </div>
               </div>
             </CardContent>
           </Card>

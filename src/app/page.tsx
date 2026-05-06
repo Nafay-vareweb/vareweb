@@ -287,7 +287,7 @@ function PhoneFloat({ frameWidth = 360 }: { frameWidth?: number }) {
   );
 }
 
-function BrowserFramesRotator({ count = 3, width = 460, widths }: { count?: number; width?: number; widths?: number[] }) {
+function BrowserFramesRotator({ count = 4, width = 460, widths }: { count?: number; width?: number; widths?: number[] }) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const prefersReduced = usePrefersReducedMotion();
 
@@ -299,9 +299,9 @@ function BrowserFramesRotator({ count = 3, width = 460, widths }: { count?: numb
     if (!frames.length) return;
 
     if (prefersReduced) {
-      gsap.set(frames, { autoAlpha: 0, pointerEvents: 'none', y: 12, zIndex: 0 });
+      gsap.set(frames, { autoAlpha: 0, pointerEvents: 'none', zIndex: 0 });
       const first = frames[0];
-      if (first) gsap.set(first, { autoAlpha: 1, pointerEvents: 'auto', y: 0, zIndex: 20 });
+      if (first) gsap.set(first, { autoAlpha: 1, pointerEvents: 'auto', zIndex: 20 });
       return;
     }
 
@@ -310,14 +310,13 @@ function BrowserFramesRotator({ count = 3, width = 460, widths }: { count?: numb
       const fadeOut = 0.9;
       const visible = Math.max(0, 5 - fadeIn - fadeOut); // total cycle ≈ 5s per frame
 
-      gsap.set(frames, { autoAlpha: 0, pointerEvents: 'none', y: 12, zIndex: 0 });
+      gsap.set(frames, { autoAlpha: 0, pointerEvents: 'none', zIndex: 0 });
 
       const tl = gsap.timeline({ repeat: -1 });
       frames.forEach((f) => {
         tl.to(f, {
           autoAlpha: 1,
           pointerEvents: 'auto',
-          y: 0,
           zIndex: 20,
           duration: fadeIn,
           ease: 'power2.out',
@@ -336,7 +335,6 @@ function BrowserFramesRotator({ count = 3, width = 460, widths }: { count?: numb
         tl.to(f, {
           autoAlpha: 0,
           pointerEvents: 'none',
-          y: -8,
           zIndex: 0,
           duration: fadeOut,
           ease: 'power2.in',
@@ -459,14 +457,24 @@ function HeroSection() {
         '-=0.2'
       );
 
-      // Right side: first slide animates in
+      // Right side: dashboard and badges entrance
       if (slideContainerRef.current) {
         tl.fromTo(
           slideContainerRef.current,
-          { x: 80, opacity: 0, scale: 0.9 },
-          { x: 0, opacity: 1, scale: 1, duration: 0.8, ease: 'back.out(1.4)' },
+          { x: 80, opacity: 0, scale: 0.95 },
+          { x: 0, opacity: 1, scale: 1, duration: 1, ease: 'power4.out' },
           '-=0.5'
         );
+
+        const badges = slideContainerRef.current.querySelectorAll('.hero-badge-1, .hero-badge-2, .hero-badge-3');
+        if (badges.length) {
+          tl.fromTo(
+            badges,
+            { x: 40, opacity: 0 },
+            { x: 0, opacity: 1, duration: 0.6, stagger: 0.1, ease: 'power2.out' },
+            '-=0.4'
+          );
+        }
       }
 
       // Parallax effect on floating orbs
@@ -618,23 +626,94 @@ function HeroSection() {
     const el = slideContainerRef.current;
     if (!el) return;
 
-    const ctx = gsap.context(() => {
-      const bars = Array.from(el.querySelectorAll<HTMLElement>('.hero-bar'));
-      if (!bars.length) return;
+    let activeSlide = 0;
+    const slides = el.querySelectorAll('.hero-slide');
+    
+    const switchSlide = () => {
+      const nextSlide = (activeSlide + 1) % slides.length;
+      
+      const currentEl = slides[activeSlide];
+      const nextEl = slides[nextSlide];
 
+      // Fade out current
+      gsap.to(currentEl, {
+        opacity: 0,
+        x: -60,
+        scale: 0.98,
+        duration: 0.8,
+        ease: 'power3.inOut',
+        pointerEvents: 'none',
+        onComplete: () => {
+          gsap.set(currentEl, { visibility: 'hidden' });
+        }
+      });
+
+      // Fade in next
+      gsap.set(nextEl, { opacity: 0, x: 60, scale: 0.98, pointerEvents: 'auto', visibility: 'visible' });
+      gsap.to(nextEl, {
+        opacity: 1,
+        x: 0,
+        scale: 1,
+        duration: 0.8,
+        ease: 'power3.out',
+        delay: 0.1
+      });
+
+      // Re-trigger internal animations if switching to dashboard (slide 0)
+      if (nextSlide === 0) {
+        triggerDashboardAnims(nextEl as HTMLElement);
+      }
+
+      activeSlide = nextSlide;
+    };
+
+    const triggerDashboardAnims = (container: HTMLElement) => {
+      // ROAS Counter
+      const roasEl = container.querySelector('.hero-roas-counter');
+      if (roasEl) {
+        const obj = { val: 0 };
+        gsap.to(obj, {
+          val: 9.6,
+          duration: 1.5,
+          ease: 'power3.out',
+          onUpdate: () => { roasEl.textContent = `${obj.val.toFixed(1)}×`; }
+        });
+      }
+
+      // Chart
+      const chartLine = container.querySelector('#chart-line');
+      if (chartLine) {
+        gsap.fromTo(chartLine, { strokeDashoffset: 452.343 }, { strokeDashoffset: 0, duration: 2, ease: 'power2.inOut' });
+      }
+
+      // Bars
+      const bars = container.querySelectorAll<HTMLElement>('.hero-bar');
       bars.forEach((bar, i) => {
         const base = parseFloat(bar.getAttribute('data-w') || '60');
-        // increase amplitude for more visible fluctuation and slightly faster tempo
-        const amp = Math.max(6, Math.min(18, Math.round(base * 0.12)));
-        const tl = gsap.timeline({ repeat: -1, yoyo: true });
-        tl.to(bar, { width: `${Math.min(100, base + amp)}%`, duration: 1.2 + (i % 3) * 0.35, ease: 'sine.inOut' })
-          .to(bar, { width: `${Math.max(4, base - amp)}%`, duration: 1.6 + ((i + 1) % 3) * 0.45, ease: 'sine.inOut' })
-          .to(bar, { width: `${base}%`, duration: 0.9, ease: 'power2.out' });
+        gsap.fromTo(bar, { width: 0 }, { width: `${base}%`, duration: 1, delay: i * 0.1, ease: 'power2.out' });
+      });
+    };
+
+    const timer = setInterval(switchSlide, 5000);
+
+    const ctx = gsap.context(() => {
+      // Initial trigger for dashboard
+      triggerDashboardAnims(slides[0] as HTMLElement);
+
+      // Bars fluctuation logic (kept active for background performance feel)
+      const bars = Array.from(el.querySelectorAll<HTMLElement>('.hero-bar'));
+      bars.forEach((bar, i) => {
+        const base = parseFloat(bar.getAttribute('data-w') || '60');
+        const amp = Math.max(3, Math.min(8, Math.round(base * 0.08)));
+        const tl = gsap.timeline({ repeat: -1, yoyo: true, delay: 2.5 });
+        tl.to(bar, { width: `${Math.min(100, base + amp)}%`, duration: 1.5 + (i % 3) * 0.5, ease: 'sine.inOut' })
+          .to(bar, { width: `${Math.max(4, base - amp)}%`, duration: 2 + ((i + 1) % 3) * 0.6, ease: 'sine.inOut' });
         (bar as any).__heroTl = tl;
       });
     });
 
     return () => {
+      clearInterval(timer);
       ctx.revert();
       const bars2 = Array.from(el.querySelectorAll<HTMLElement>('.hero-bar'));
       bars2.forEach((b) => {
@@ -715,7 +794,7 @@ function HeroSection() {
 
 
       {/* ========== Main Content — Split Layout ========== */}
-      <div className="relative z-10 max-w-8xl mx-auto px-4 sm:px-6 lg:px-8 md:pl-[88px] lg:pl-[120px] w-full pb-32 lg:pb-8">
+      <div className="relative z-10 max-w-8xl mx-auto px-4 sm:px-6 lg:px-8 md:pl-[88px] lg:pl-[120px] w-full pb-32 lg:pb-8 mt-8">
         <div className="grid grid-cols-1 xl:grid-cols-5 gap-10 xl:gap-16 items-start">
 
           {/* ===== LEFT COLUMN — Text Content (~60%) ===== */}
@@ -739,9 +818,9 @@ function HeroSection() {
                   <span className="word inline-block">Automated</span>
                 </div>
 
-                <div className="typed-growth mt-2 relative inline-block align-baseline overflow-hidden">
+                <div className="typed-growth mt-2 relative inline-block align-baseline overflow-hidden px-2">
                   {/* invisible sizer reserves space using the longest word to prevent layout shifts */}
-                  <span className="invisible block whitespace-nowrap">Innovation</span>
+                  <span className="invisible block whitespace-nowrap">Innovation Agency</span>
 
                   {/* overlay the visible typed text and cursor so changes don't affect document flow */}
                   <span className="absolute left-0 top-0 inline-flex items-baseline text-transparent bg-clip-text bg-gradient-to-r from-[#EC008C] to-[#FF48A5] whitespace-nowrap">
@@ -819,9 +898,155 @@ function HeroSection() {
             </div>
           </div>
 
-          {/* ===== RIGHT COLUMN — 4 Images with Smooth Fade Animation ===== */}
-          <div className="xl:col-span-2 flex justify-center items-center relative w-full h-auto">
-            <BrowserFramesRotator count={3} widths={[700, 600, 300]} />
+          <div className="xl:col-span-2 flex items-start justify-center py-8 xl:py-0 h-[500px] sm:h-[600px]">
+            <div className="relative w-full h-full max-w-[500px] xl:max-w-none" ref={slideContainerRef}>
+              
+              {/* Slide 1: Ads Performance Dashboard */}
+              <div className="hero-slide hero-slide-0 absolute inset-0 z-10">
+                <div className="absolute -top-4 -left-4 sm:-top-6 sm:-left-6 z-20 hero-badge-1">
+                  <div className="bg-emerald-400/95 text-black px-3 py-1.5 rounded-full flex items-center gap-2 shadow-xl shadow-emerald-400/30 backdrop-blur">
+                    <span className="w-1.5 h-1.5 rounded-full bg-black/50 animate-ping" />
+                    <span className="text-[9px] font-black uppercase tracking-widest whitespace-nowrap">Live Campaign</span>
+                  </div>
+                </div>
+
+                <div className="absolute -top-4 right-4 sm:-top-5 sm:right-0 z-20 hero-badge-2">
+                  <div className="bg-white/10 backdrop-blur-sm border border-white/20 text-white px-3 py-1.5 rounded-full flex items-center gap-2 shadow-xl" style={{ WebkitBackdropFilter: 'blur(6px)', backdropFilter: 'blur(6px)' }}>
+                    <Globe className="w-3 h-3 text-primary" />
+                    <span className="text-[9px] font-black uppercase tracking-widest whitespace-nowrap">Google Certified</span>
+                  </div>
+                </div>
+
+                <div className="bg-white/[.06] border border-white/10 rounded-[28px] sm:rounded-[36px] overflow-hidden backdrop-blur-md" style={{ WebkitBackdropFilter: 'blur(10px)', backdropFilter: 'blur(10px)' }}>
+                  <div className="flex items-center justify-between px-5 sm:px-7 py-4 border-b border-white/[.07] bg-white/[.03]">
+                    <div className="flex items-center gap-3">
+                      <div className="w-6 h-6 rounded-lg bg-primary/20 border border-primary/30 flex items-center justify-center">
+                        <Globe className="w-3 h-3 text-primary" />
+                      </div>
+                      <span className="text-[10px] font-black uppercase tracking-widest text-white/50">Ads Performance</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" style={{ animation: 'pulse 2s ease-out infinite' }} />
+                      <span className="text-[9px] font-bold text-white/30 uppercase tracking-widest">Live</span>
+                    </div>
+                  </div>
+
+                  <div className="px-5 sm:px-7 pt-5 pb-2">
+                    <div className="flex items-end justify-between mb-1">
+                      <span className="text-[9px] font-black uppercase tracking-widest text-white/25">ROAS This Month</span>
+                      <span className="font-display text-[clamp(28px,3.5vw,44px)] text-primary hero-roas-counter">9.6×</span>
+                    </div>
+                    <div className="relative h-[clamp(90px,12vw,140px)] w-full mt-3 mb-4">
+                      <svg id="hero-chart" className="w-full h-full" viewBox="0 0 400 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                        <line x1="0" y1="30" x2="400" y2="30" stroke="rgba(71,142,206,.08)" strokeWidth="1" />
+                        <line x1="0" y1="60" x2="400" y2="60" stroke="rgba(71,142,206,.08)" strokeWidth="1" />
+                        <line x1="0" y1="90" x2="400" y2="90" stroke="rgba(71,142,206,.08)" strokeWidth="1" />
+                        <defs>
+                          <linearGradient id="chartGrad" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stopColor="#478ECE" stopOpacity={0.25} />
+                            <stop offset="100%" stopColor="#478ECE" stopOpacity={0} />
+                          </linearGradient>
+                        </defs>
+                        <path id="chart-area" d="M0,120 L0.0,110.0 L26.7,95.0 L53.3,100.0 L80.0,80.0 L106.7,85.0 L133.3,60.0 L160.0,70.0 L186.7,45.0 L213.3,55.0 L240.0,35.0 L266.7,40.0 L293.3,20.0 L320.0,25.0 L346.7,15.0 L373.3,18.0 L400.0,10.0 L400,120 Z" fill="url(#chartGrad)" />
+                        <path id="chart-line" d="M0.0,110.0 L26.7,95.0 L53.3,100.0 L80.0,80.0 L106.7,85.0 L133.3,60.0 L160.0,70.0 L186.7,45.0 L213.3,55.0 L240.0,35.0 L266.7,40.0 L293.3,20.0 L320.0,25.0 L346.7,15.0 L373.3,18.0 L400.0,10.0" fill="none" stroke="#478ECE" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" strokeDasharray="452.343" strokeDashoffset="0" style={{ transition: 'stroke-dashoffset 2s cubic-bezier(0.22, 1, 0.36, 1)' }} />
+                        <circle id="chart-dot" cx="400" cy="10" r="4" fill="#478ECE" />
+                        <circle id="chart-dot-ring" cx="400" cy="10" r="7" fill="none" stroke="#478ECE" strokeWidth="1.5" opacity="0.4" />
+                      </svg>
+                    </div>
+                  </div>
+
+                  <div className="px-5 sm:px-7 pb-5 space-y-3">
+                    <div className="flex items-center justify-between gap-3">
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <div className="w-6 h-6 rounded-lg bg-primary/15 flex items-center justify-center flex-shrink-0">
+                          <MousePointer className="w-3 h-3 text-primary" />
+                        </div>
+                        <span className="text-[10px] font-black uppercase tracking-widest text-white/40 truncate">CTR</span>
+                      </div>
+                      <div className="flex items-center gap-2 flex-shrink-0">
+                        <div className="h-1 w-[clamp(60px,10vw,120px)] bg-white/[.07] rounded-full overflow-hidden">
+                          <div className="h-full bg-primary rounded-full hero-bar" style={{ width: '84%', transition: 'width 1.8s cubic-bezier(0.22, 1, 0.36, 1)' }} data-w="84" />
+                        </div>
+                        <span className="text-[10px] font-black text-primary w-10 text-right">8.4%</span>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center justify-between gap-3">
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <div className="w-6 h-6 rounded-lg bg-primary/15 flex items-center justify-center flex-shrink-0">
+                          <Target className="w-3 h-3 text-primary" />
+                        </div>
+                        <span className="text-[10px] font-black uppercase tracking-widest text-white/40 truncate">Conv Rate</span>
+                      </div>
+                      <div className="flex items-center gap-2 flex-shrink-0">
+                        <div className="h-1 w-[clamp(60px,10vw,120px)] bg-white/[.07] rounded-full overflow-hidden">
+                          <div className="h-full bg-primary rounded-full hero-bar" style={{ width: '67%', transition: 'width 2s cubic-bezier(0.22, 1, 0.36, 1)' }} data-w="67" />
+                        </div>
+                        <span className="text-[10px] font-black text-primary w-10 text-right">6.7%</span>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center justify-between gap-3">
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <div className="w-6 h-6 rounded-lg bg-emerald-400/15 flex items-center justify-center flex-shrink-0">
+                          <Star className="w-3 h-3 text-emerald-400" />
+                        </div>
+                        <span className="text-[10px] font-black uppercase tracking-widest text-white/40 truncate">Quality Score</span>
+                      </div>
+                      <div className="flex items-center gap-2 flex-shrink-0">
+                        <div className="h-1 w-[clamp(60px,10vw,120px)] bg-white/[.07] rounded-full overflow-hidden">
+                          <div className="h-full bg-emerald-400 rounded-full hero-bar" style={{ width: '90%', transition: 'width 2.2s cubic-bezier(0.22, 1, 0.36, 1)' }} data-w="90" />
+                        </div>
+                        <span className="text-[10px] font-black text-emerald-400 w-10 text-right">9/10</span>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center justify-between gap-3">
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <div className="w-6 h-6 rounded-lg bg-yellow-400/10 flex items-center justify-center flex-shrink-0">
+                          <TrendingDown className="w-3 h-3 text-yellow-400/70" />
+                        </div>
+                        <span className="text-[10px] font-black uppercase tracking-widest text-white/40 truncate">CPA Drop</span>
+                      </div>
+                      <div className="flex items-center gap-2 flex-shrink-0">
+                        <div className="h-1 w-[clamp(60px,10vw,120px)] bg-white/[.07] rounded-full overflow-hidden">
+                          <div className="h-full bg-yellow-400/60 rounded-full hero-bar" style={{ width: '52%', transition: 'width 2.4s cubic-bezier(0.22, 1, 0.36, 1)' }} data-w="52" />
+                        </div>
+                        <span className="text-[10px] font-black text-yellow-400/70 w-10 text-right">−52%</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="border-t border-white/[.07] px-5 sm:px-7 py-3 flex items-center justify-between bg-white/[.02]">
+                    <div className="flex items-center gap-2">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" style={{ animation: 'pulse 2.5s ease-out infinite' }} />
+                      <span className="text-[9px] font-black uppercase tracking-widest text-white/25">All Above Benchmark</span>
+                    </div>
+                    <span className="text-[9px] font-black uppercase tracking-widest text-primary/50">$30M+ Managed</span>
+                  </div>
+                </div>
+
+                <div className="absolute -bottom-4 right-6 sm:-bottom-5 sm:right-8 z-20 hero-badge-3">
+                  <div className="bg-black border border-primary/30 text-white px-4 py-2 rounded-2xl flex items-center gap-3 shadow-2xl shadow-primary/20">
+                      <div className="w-8 h-8 rounded-xl bg-primary/20 flex items-center justify-center flex-shrink-0">
+                      <Zap className="w-4 h-4 text-primary" />
+                    </div>
+                    <div>
+                      <div className="text-[8px] font-black uppercase tracking-widest text-white/30">Launch Time</div>
+                      <div className="font-display text-lg text-primary leading-none">&lt;24h</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Slide 2: Browser Mockups Rotator */}
+              <div className="hero-slide hero-slide-1 absolute inset-0 opacity-0 pointer-events-none flex items-center justify-center">
+                <div className="w-full scale-90 sm:scale-100">
+                  <BrowserFramesRotator count={4} widths={[700, 600, 300]} />
+                </div>
+              </div>
+
+            </div>
           </div>
         </div>
       </div>
@@ -904,6 +1129,40 @@ function TrustedBySection() {
       resumeScroll: () => { isHovered1 = false; },
     };
 
+    // Animate background elements on scroll
+    const orbs = sectionRef.current?.querySelectorAll('.trust-orb');
+    const objects3d = sectionRef.current?.querySelectorAll('.trust-3d-object');
+
+    if (orbs) {
+      orbs.forEach((orb, i) => {
+        gsap.to(orb, {
+          y: (i + 1) * -80,
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: 1,
+          }
+        });
+      });
+    }
+
+    if (objects3d) {
+      objects3d.forEach((obj) => {
+        const speed = parseFloat(obj.getAttribute('data-speed') || '1');
+        gsap.to(obj, {
+          y: speed * 120,
+          rotate: speed * 180,
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: 1 + speed * 0.2,
+          }
+        });
+      });
+    }
+
     return () => {
       cancelAnimationFrame(raf1);
       if (io) io.disconnect();
@@ -942,6 +1201,46 @@ function TrustedBySection() {
         <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-vare-purple/10 rounded-full blur-[120px] mix-blend-screen opacity-50" />
         <div className="absolute bottom-0 right-1/4 w-[600px] h-[600px] bg-blue-600/5 rounded-full blur-[150px] mix-blend-screen opacity-50" />
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full grid-pattern opacity-[0.03]" />
+        
+        {/* Floating 3D-like Objects */}
+        <div className="trust-orb absolute top-20 right-[10%] w-32 h-32 rounded-full bg-gradient-to-br from-vare-purple-light/20 to-blue-500/10 blur-xl opacity-40 animate-pulse" />
+        <div className="trust-orb absolute bottom-20 left-[5%] w-48 h-48 rounded-full bg-gradient-to-tr from-blue-400/10 to-vare-purple/20 blur-2xl opacity-30" />
+        <div className="trust-orb absolute top-1/2 left-[15%] w-24 h-24 rounded-full bg-gradient-to-br from-vare-gold/10 to-transparent blur-xl opacity-20" />
+        
+        {/* Interactive 3D Wireframe Objects */}
+        {/* Prism */}
+        <div className="trust-3d-object absolute top-1/2 right-[15%] w-24 h-24 opacity-20 hidden lg:block" data-speed="1.5">
+          <svg viewBox="0 0 100 100" className="w-full h-full">
+            <path d="M50 10 L90 30 L90 70 L50 90 L10 70 L10 30 Z" fill="none" stroke="currentColor" strokeWidth="1" className="text-vare-purple-light" />
+            <path d="M50 10 L50 90 M90 30 L10 70 M90 70 L10 30" fill="none" stroke="currentColor" strokeWidth="0.5" className="text-white/20" />
+          </svg>
+        </div>
+
+        {/* Torus / Ring */}
+        <div className="trust-3d-object absolute bottom-[10%] right-[25%] w-32 h-32 opacity-15 hidden xl:block" data-speed="2">
+          <svg viewBox="0 0 100 100" className="w-full h-full">
+            <circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" strokeWidth="2" className="text-blue-400" strokeDasharray="10 5" />
+            <circle cx="50" cy="50" r="25" fill="none" stroke="currentColor" strokeWidth="1" className="text-white/10" />
+          </svg>
+        </div>
+
+        {/* Diamond */}
+        <div className="trust-3d-object absolute top-[10%] left-[20%] w-20 h-20 opacity-20 hidden md:block" data-speed="0.8">
+          <svg viewBox="0 0 100 100" className="w-full h-full">
+            <path d="M50 0 L100 50 L50 100 L0 50 Z" fill="none" stroke="currentColor" strokeWidth="1" className="text-vare-gold" />
+            <path d="M0 50 L100 50 M50 0 L50 100" fill="none" stroke="currentColor" strokeWidth="0.5" className="text-white/20" />
+          </svg>
+        </div>
+
+        {/* Floating Crosses */}
+        <div className="trust-3d-object absolute top-[40%] left-[40%] w-8 h-8 opacity-40" data-speed="3">
+          <div className="absolute top-1/2 left-0 w-full h-[1px] bg-white/20" />
+          <div className="absolute left-1/2 top-0 w-[1px] h-full bg-white/20" />
+        </div>
+        <div className="trust-3d-object absolute bottom-[30%] right-[40%] w-6 h-6 opacity-40" data-speed="2.5">
+          <div className="absolute top-1/2 left-0 w-full h-[1px] bg-white/20" />
+          <div className="absolute left-1/2 top-0 w-[1px] h-full bg-white/20" />
+        </div>
       </div>
 
       {/* Section Header */}
@@ -967,7 +1266,7 @@ function TrustedBySection() {
         <div className="absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-background to-transparent z-20 pointer-events-none" />
         <div className="absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-background to-transparent z-20 pointer-events-none" />
 
-        <div ref={row1TrackRef} className="flex gap-6 w-max" style={{ willChange: 'transform' }}>
+        <div ref={row1TrackRef} className="flex gap-4 sm:gap-6 w-max" style={{ willChange: 'transform' }}>
           {allCompanies.map((company, i) => {
             const Icon = company.icon;
             return (
@@ -976,22 +1275,22 @@ function TrustedBySection() {
                 onMouseEnter={() => row1Controls.current?.pauseScroll()}
                 onMouseMove={handleCardTilt}
                 onMouseLeave={(e) => handleCardTiltReset(e)}
-                className="group relative flex-shrink-0 flex items-center gap-5 px-10 py-7 rounded-[2rem] bg-white/[0.03] backdrop-blur-md border border-white/[0.06] cursor-default transition-all duration-500 hover:bg-white/[0.08] hover:border-white/[0.12] hover:shadow-[0_20px_50px_rgba(0,0,0,0.3)]"
+                className="group relative flex-shrink-0 flex items-center gap-3 sm:gap-5 px-6 py-4 sm:px-8 sm:py-5 rounded-2xl bg-white/[0.03] backdrop-blur-md border border-white/[0.06] cursor-default transition-all duration-500 hover:bg-white/[0.08] hover:border-white/[0.12] hover:shadow-[0_20px_50px_rgba(0,0,0,0.3)]"
                 style={{ transformStyle: 'preserve-3d' }}
               >
                 {/* Glow Effect */}
-                <div className="absolute inset-0 rounded-[2rem] bg-gradient-to-br from-vare-purple-light/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+                <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-vare-purple-light/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
                 
                 {/* Icon Container */}
-                <div className="w-14 h-14 rounded-2xl bg-white/[0.03] border border-white/[0.05] flex items-center justify-center transition-all duration-500 group-hover:scale-110 group-hover:bg-white/[0.06] group-hover:border-white/[0.1]">
-                  <Icon className={`w-7 h-7 ${company.color} opacity-40 group-hover:opacity-100 transition-all duration-500`} />
+                <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-white/[0.03] border border-white/[0.05] flex items-center justify-center transition-all duration-500 group-hover:scale-110 group-hover:bg-white/[0.06] group-hover:border-white/[0.1]">
+                  <Icon className={`w-5 h-5 sm:w-6 sm:h-6 ${company.color} opacity-40 group-hover:opacity-100 transition-all duration-500`} />
                 </div>
                 
                 <div className="flex flex-col">
-                  <span className="text-xl font-black text-white/30 group-hover:text-white transition-all duration-500 tracking-tight">
+                  <span className="text-base sm:text-lg font-black text-white/30 group-hover:text-white transition-all duration-500 tracking-tight">
                     {company.name}
                   </span>
-                  <span className="text-[10px] font-bold text-white/10 group-hover:text-white/30 uppercase tracking-widest transition-all duration-500">
+                  <span className="text-[9px] font-bold text-white/10 group-hover:text-white/30 uppercase tracking-widest transition-all duration-500">
                     Industry Leader
                   </span>
                 </div>

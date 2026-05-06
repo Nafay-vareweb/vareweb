@@ -111,7 +111,7 @@ export default function Navigation() {
                     href={link.href}
                     className={`px-4 py-2 text-sm font-medium rounded-lg flex items-center space-x-1 transition-all duration-200 hover:bg-white/10 decoration-vare-purple ${
                       scrolled
-                        ? 'text-white hover:text-vare-purple-dark hover:bg-white/[0.06]'
+                        ? 'text-white hover:text-vare-purple-light hover:bg-white/[0.06]'
                         : 'text-white/90 hover:text-white'
                     }`}
                   >
