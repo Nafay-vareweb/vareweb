@@ -1,18 +1,18 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { db } from '@/lib/db'
-import { getAuthUser, unauthorized } from '@/lib/auth-helpers'
+import { createClient } from '@/utils/supabase/server'
+import { cookies } from 'next/headers'
 
 // GET /api/careers/applications - List all applications (admin)
 export async function GET(request: NextRequest) {
-  const user = await getAuthUser()
-  if (!user) return unauthorized()
-
-  // Only ADMIN and CV_CHECKER can access
-  if (!['ADMIN', 'CV_CHECKER'].includes(user.role)) {
-    return NextResponse.json({ error: 'Access denied' }, { status: 403 })
-  }
-
   try {
+    const cookieStore = await cookies()
+    const supabase = createClient(cookieStore)
+    
+    const { data: { session } } = await supabase.auth.getSession()
+    if (!session) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+    }
+
     const { searchParams } = new URL(request.url)
     const page = parseInt(searchParams.get('page') || '1')
     const limit = parseInt(searchParams.get('limit') || '10')
@@ -20,35 +20,31 @@ export async function GET(request: NextRequest) {
     const status = searchParams.get('status') || ''
     const jobId = searchParams.get('jobId') || ''
 
-    const where: Record<string, unknown> = {}
-    if (status) where.status = status
-    if (jobId) where.jobId = jobId
+    const skip = (page - 1) * limit
+
+    let query = supabase
+      .from('career_applications')
+      .select('*, job:job_listings(title, department, location, type)', { count: 'exact' })
+      .order('created_at', { ascending: false })
+      .range(skip, skip + limit - 1)
+
+    if (status) query = query.eq('status', status)
+    if (jobId) query = query.eq('job_id', jobId)
     if (search) {
-      where.OR = [
-        { fullName: { contains: search } },
-        { email: { contains: search } },
-        { job: { title: { contains: search } } },
-      ]
+      query = query.or(`full_name.ilike.%${search}%,email.ilike.%${search}%`)
     }
 
-    const [applications, total] = await Promise.all([
-      db.careerApplication.findMany({
-        where,
-        include: { job: { select: { title: true, department: true, location: true, type: true } } },
-        orderBy: { createdAt: 'desc' },
-        skip: (page - 1) * limit,
-        take: limit,
-      }),
-      db.careerApplication.count({ where }),
-    ])
+    const { data: applications, count: total, error } = await query
+
+    if (error) throw error
 
     return NextResponse.json({
       data: applications,
       pagination: {
         page,
         limit,
-        total,
-        totalPages: Math.ceil(total / limit),
+        total: total || 0,
+        totalPages: Math.ceil((total || 0) / limit),
       },
     })
   } catch (error) {

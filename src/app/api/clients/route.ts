@@ -1,12 +1,18 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { db } from '@/lib/db'
-import { getAuthUser, unauthorized } from '@/lib/auth-helpers'
+import { createClient } from '@/utils/supabase/server'
+import { cookies } from 'next/headers'
 
 // GET /api/clients - List client forms with pagination, search, status filter
 export async function GET(request: NextRequest) {
   try {
-    const user = await getAuthUser()
-    if (!user) return unauthorized()
+    const cookieStore = await cookies()
+    const supabase = createClient(cookieStore)
+    
+    const { data: { session } } = await supabase.auth.getSession()
+    if (!session) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+    }
+
     const { searchParams } = new URL(request.url)
     const page = parseInt(searchParams.get('page') || '1', 10)
     const limit = parseInt(searchParams.get('limit') || '10', 10)
@@ -15,37 +21,31 @@ export async function GET(request: NextRequest) {
 
     const skip = (page - 1) * limit
 
-    const where: Record<string, unknown> = {}
-
-    if (search) {
-      where.OR = [
-        { fullName: { contains: search } },
-        { email: { contains: search } },
-        { companyName: { contains: search } },
-      ]
-    }
+    let query = supabase
+      .from('client_forms')
+      .select('*', { count: 'exact' })
+      .order('created_at', { ascending: false })
+      .range(skip, skip + limit - 1)
 
     if (status) {
-      where.status = status
+      query = query.eq('status', status)
     }
 
-    const [clients, total] = await Promise.all([
-      db.clientForm.findMany({
-        where,
-        orderBy: { createdAt: 'desc' },
-        skip,
-        take: limit,
-      }),
-      db.clientForm.count({ where }),
-    ])
+    if (search) {
+      query = query.or(`full_name.ilike.%${search}%,email.ilike.%${search}%,company_name.ilike.%${search}%`)
+    }
+
+    const { data: clients, count: total, error } = await query
+
+    if (error) throw error
 
     return NextResponse.json({
       data: clients,
       pagination: {
         page,
         limit,
-        total,
-        totalPages: Math.ceil(total / limit),
+        total: total || 0,
+        totalPages: Math.ceil((total || 0) / limit),
       },
     })
   } catch (error) {
@@ -70,17 +70,26 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    const client = await db.clientForm.create({
-      data: {
-        fullName,
-        email,
-        phone,
-        companyName: companyName || null,
-        serviceType,
-        budget: budget || null,
-        message: message || null,
-      },
-    })
+    const cookieStore = await cookies()
+    const supabase = createClient(cookieStore)
+
+    const { data: client, error } = await supabase
+      .from('client_forms')
+      .insert([
+        {
+          full_name: fullName,
+          email,
+          phone,
+          company_name: companyName,
+          service_type: serviceType,
+          budget,
+          message,
+        }
+      ])
+      .select()
+      .single()
+
+    if (error) throw error
 
     return NextResponse.json({ data: client }, { status: 201 })
   } catch (error) {
