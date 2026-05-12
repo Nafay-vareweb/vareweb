@@ -1,14 +1,9 @@
 import { type NextRequest, NextResponse } from 'next/server'
-import { createClient } from '@/utils/supabase/middleware'
+import { updateSession } from '@/utils/supabase/middleware'
 
 export async function middleware(request: NextRequest) {
-  let supabaseResponse = await createClient(request)
+  const { supabase, response, user } = await updateSession(request)
 
-  const supabase = (await import('@/utils/supabase/middleware')).createClient(request)
-  // Note: Using the helper again to get the supabase client instance
-  // In a real middleware, you'd refactor the helper to return both response and client
-  
-  // For now, let's just use the logic from proxy.ts but with Supabase
   const { pathname } = request.nextUrl
   
   // Routes that require authentication
@@ -16,31 +11,13 @@ export async function middleware(request: NextRequest) {
   const isProtectedRoute = protectedRoutes.some(route => pathname.startsWith(route))
 
   if (isProtectedRoute) {
-    // We need to re-create the client to check the user
-    // (A bit inefficient but safe for now given the current helpers)
-    const { createServerClient } = await import('@supabase/ssr')
-    const supabaseClient = createServerClient(
-      process.env.NEXT_PUBLIC_SUPABASE_URL!,
-      process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,
-      {
-        cookies: {
-          getAll() { return request.cookies.getAll() },
-          setAll(cookiesToSet) {
-            cookiesToSet.forEach(({ name, value, options }) => request.cookies.set(name, value))
-          },
-        },
-      }
-    )
-
-    const { data: { user }, error } = await supabaseClient.auth.getUser()
-
-    if (error || !user) {
+    if (!user) {
       const loginUrl = new URL('/admin/login', request.url)
       loginUrl.searchParams.set('redirect', pathname)
       return NextResponse.redirect(loginUrl)
     }
 
-    // Role-based access (optional, if you have roles in user_metadata)
+    // Role-based access
     const role = user.user_metadata?.role || 'ADMIN'
     const rolePermissions: Record<string, string[]> = {
       ADMIN: ['*'],
@@ -57,7 +34,7 @@ export async function middleware(request: NextRequest) {
     }
   }
 
-  return supabaseResponse
+  return response
 }
 
 export const config = {
@@ -67,7 +44,7 @@ export const config = {
      * - _next/static (static files)
      * - _next/image (image optimization files)
      * - favicon.ico (favicon file)
-     * - images, etc.
+     * - Public assets
      */
     '/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
   ],
