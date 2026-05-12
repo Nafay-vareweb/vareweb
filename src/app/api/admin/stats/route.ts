@@ -1,46 +1,60 @@
 import { NextResponse } from 'next/server'
-import { db } from '@/lib/db'
-import { getAuthUser, unauthorized } from '@/lib/auth-helpers'
+import { createClient } from '@/utils/supabase/server'
+import { cookies } from 'next/headers'
+import { unauthorized } from '@/lib/auth-helpers'
 
 // GET /api/admin/stats - Dashboard statistics
 export async function GET() {
   try {
-    const user = await getAuthUser()
-    if (!user) return unauthorized()
+    const cookieStore = await cookies()
+    const supabase = createClient(cookieStore)
+
+    // Verify session
+    const { data: { session } } = await supabase.auth.getSession()
+    if (!session) return unauthorized()
+
     const [
-      totalBlogs, publishedBlogs, draftBlogs,
-      totalResumes, newResumes,
-      totalClients, newClients, inProgressClients, completedClients,
-      totalContactSubmissions,
-      totalApplications, newApplications,
-      totalActiveJobs,
-      totalAppointments, newAppointments,
+      { count: totalBlogs },
+      { count: publishedBlogs },
+      { count: draftBlogs },
+      { count: totalResumes },
+      { count: newResumes },
+      { count: totalClients },
+      { count: newClients },
+      { count: inProgressClients },
+      { count: completedClients },
+      { count: totalContactSubmissions },
+      { count: totalApplications },
+      { count: newApplications },
+      { count: totalActiveJobs },
+      { count: totalAppointments },
+      { count: newAppointments },
     ] = await Promise.all([
-      db.blogPost.count(),
-      db.blogPost.count({ where: { status: 'PUBLISHED' } }),
-      db.blogPost.count({ where: { status: 'DRAFT' } }),
-      db.resume.count(),
-      db.resume.count({ where: { status: 'NEW' } }),
-      db.clientForm.count(),
-      db.clientForm.count({ where: { status: 'NEW' } }),
-      db.clientForm.count({ where: { status: 'IN_PROGRESS' } }),
-      db.clientForm.count({ where: { status: 'COMPLETED' } }),
-      db.contactSubmission.count(),
-      db.careerApplication.count(),
-      db.careerApplication.count({ where: { status: 'NEW' } }),
-      db.jobListing.count({ where: { isActive: true } }),
-      db.appointment.count(),
-      db.appointment.count({ where: { status: 'PENDING' } }),
+      supabase.from('blog_posts').select('*', { count: 'exact', head: true }),
+      supabase.from('blog_posts').select('*', { count: 'exact', head: true }).eq('status', 'PUBLISHED'),
+      supabase.from('blog_posts').select('*', { count: 'exact', head: true }).eq('status', 'DRAFT'),
+      supabase.from('resumes').select('*', { count: 'exact', head: true }),
+      supabase.from('resumes').select('*', { count: 'exact', head: true }).eq('status', 'NEW'),
+      supabase.from('client_forms').select('*', { count: 'exact', head: true }),
+      supabase.from('client_forms').select('*', { count: 'exact', head: true }).eq('status', 'NEW'),
+      supabase.from('client_forms').select('*', { count: 'exact', head: true }).eq('status', 'IN_PROGRESS'),
+      supabase.from('client_forms').select('*', { count: 'exact', head: true }).eq('status', 'COMPLETED'),
+      supabase.from('contact_submissions').select('*', { count: 'exact', head: true }),
+      supabase.from('career_applications').select('*', { count: 'exact', head: true }),
+      supabase.from('career_applications').select('*', { count: 'exact', head: true }).eq('status', 'NEW'),
+      supabase.from('job_listings').select('*', { count: 'exact', head: true }).eq('is_active', true),
+      supabase.from('appointments').select('*', { count: 'exact', head: true }),
+      supabase.from('appointments').select('*', { count: 'exact', head: true }).eq('status', 'PENDING'),
     ])
 
     return NextResponse.json({
       data: {
-        blogs: { total: totalBlogs, published: publishedBlogs, draft: draftBlogs },
-        resumes: { total: totalResumes, new: newResumes },
-        clients: { total: totalClients, new: newClients, inProgress: inProgressClients, completed: completedClients },
-        contact: { total: totalContactSubmissions },
-        careers: { totalApplications: totalApplications, newApplications, activeJobs: totalActiveJobs },
-        appointments: { total: totalAppointments, new: newAppointments },
+        blogs: { total: totalBlogs || 0, published: publishedBlogs || 0, draft: draftBlogs || 0 },
+        resumes: { total: totalResumes || 0, new: newResumes || 0 },
+        clients: { total: totalClients || 0, new: newClients || 0, inProgress: inProgressClients || 0, completed: completedClients || 0 },
+        contact: { total: totalContactSubmissions || 0 },
+        careers: { totalApplications: totalApplications || 0, newApplications: newApplications || 0, activeJobs: totalActiveJobs || 0 },
+        appointments: { total: totalAppointments || 0, new: newAppointments || 0 },
       },
     })
   } catch (error) {

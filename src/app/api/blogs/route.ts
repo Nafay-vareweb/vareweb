@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { db } from '@/lib/db'
-import { getAuthUser, unauthorized } from '@/lib/auth-helpers'
+import { createClient } from '@/utils/supabase/server'
+import { cookies } from 'next/headers'
+import { unauthorized } from '@/lib/auth-helpers'
 
 // GET /api/blogs - List blogs with pagination, search, status filter
 export async function GET(request: NextRequest) {
@@ -14,46 +15,42 @@ export async function GET(request: NextRequest) {
     const slug = searchParams.get('slug') || ''
 
     const skip = (page - 1) * limit
+    const cookieStore = await cookies()
+    const supabase = createClient(cookieStore)
 
-    const where: Record<string, unknown> = {}
+    let query = supabase
+      .from('blog_posts')
+      .select('*', { count: 'exact' })
+      .order('created_at', { ascending: false })
+      .range(skip, skip + limit - 1)
 
     if (slug) {
-      where.slug = slug
-    }
-
-    if (search) {
-      where.OR = [
-        { title: { contains: search } },
-        { excerpt: { contains: search } },
-        { authorName: { contains: search } },
-      ]
+      query = query.eq('slug', slug)
     }
 
     if (status) {
-      where.status = status
+      query = query.eq('status', status)
     }
 
     if (category) {
-      where.category = category
+      query = query.eq('category', category)
     }
 
-    const [blogs, total] = await Promise.all([
-      db.blogPost.findMany({
-        where,
-        orderBy: { createdAt: 'desc' },
-        skip,
-        take: limit,
-      }),
-      db.blogPost.count({ where }),
-    ])
+    if (search) {
+      query = query.or(`title.ilike.%${search}%,excerpt.ilike.%${search}%,author_name.ilike.%${search}%`)
+    }
+
+    const { data: blogs, count: total, error } = await query
+
+    if (error) throw error
 
     return NextResponse.json({
       data: blogs,
       pagination: {
         page,
         limit,
-        total,
-        totalPages: Math.ceil(total / limit),
+        total: total || 0,
+        totalPages: Math.ceil((total || 0) / limit),
       },
     })
   } catch (error) {
@@ -68,8 +65,11 @@ export async function GET(request: NextRequest) {
 // POST /api/blogs - Create a new blog post
 export async function POST(request: NextRequest) {
   try {
-    const user = await getAuthUser()
-    if (!user) return unauthorized()
+    const cookieStore = await cookies()
+    const supabase = createClient(cookieStore)
+    
+    const { data: { session } } = await supabase.auth.getSession()
+    if (!session) return unauthorized()
 
     const body = await request.json()
     const { title, slug, excerpt, content, featuredImage, category, tags, status, authorName } = body
@@ -81,34 +81,36 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    // Check for duplicate slug
-    const existingPost = await db.blogPost.findUnique({
-      where: { slug },
-    })
+    const publishedAt = status === 'PUBLISHED' ? new Date().toISOString() : null
 
-    if (existingPost) {
-      return NextResponse.json(
-        { error: 'A blog post with this slug already exists' },
-        { status: 409 }
-      )
+    const { data: blog, error } = await supabase
+      .from('blog_posts')
+      .insert([
+        {
+          title,
+          slug,
+          excerpt,
+          content,
+          featured_image: featuredImage,
+          category,
+          tags: Array.isArray(tags) ? tags : [],
+          status: status || 'DRAFT',
+          author_name: authorName,
+          published_at: publishedAt,
+        }
+      ])
+      .select()
+      .single()
+
+    if (error) {
+      if (error.code === '23505') {
+        return NextResponse.json(
+          { error: 'A blog post with this slug already exists' },
+          { status: 409 }
+        )
+      }
+      throw error
     }
-
-    const publishedAt = status === 'PUBLISHED' ? new Date() : null
-
-    const blog = await db.blogPost.create({
-      data: {
-        title,
-        slug,
-        excerpt: excerpt || null,
-        content,
-        featuredImage: featuredImage || null,
-        category: category || '',
-        tags: tags || '',
-        status: status || 'DRAFT',
-        authorName: authorName || '',
-        publishedAt,
-      },
-    })
 
     return NextResponse.json({ data: blog }, { status: 201 })
   } catch (error) {

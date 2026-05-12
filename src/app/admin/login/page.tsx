@@ -46,27 +46,23 @@ function LoginContent() {
     setLoading(true)
 
     try {
-      const res = await fetch('/api/auth/login', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ username, password }),
+      const { createClient } = await import('@/utils/supabase/client')
+      const supabase = createClient()
+      
+      const { data, error: authError } = await supabase.auth.signInWithPassword({
+        email: username, // Assuming username is used as email for Supabase
+        password,
       })
 
-      const json = await res.json()
-
-      if (res.ok) {
-        toast.success(`Welcome back, ${json.data.name}!`)
-
-        if (json.data.passwordChangeRequest) {
-          router.push('/admin/profile?mustChange=true')
-        } else {
-          const redirect = searchParams.get('redirect') || '/admin/dashboard'
-          router.push(redirect)
-        }
+      if (authError) {
+        setError(authError.message)
       } else {
-        setError(json.error || 'Login failed')
+        toast.success(`Welcome back!`)
+        const redirect = searchParams.get('redirect') || '/admin/dashboard'
+        router.push(redirect)
+        router.refresh()
       }
-    } catch {
+    } catch (err) {
       setError('Connection error. Please try again.')
     } finally {
       setLoading(false)
@@ -128,7 +124,7 @@ function LoginContent() {
               {/* Username */}
               <div className="space-y-2">
                 <Label htmlFor="username" className="text-white/80 text-sm font-medium">
-                  Username
+                  Email
                 </Label>
                 <div className="relative">
                   <User className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-white/40" />
@@ -137,7 +133,7 @@ function LoginContent() {
                     type="text"
                     value={username}
                     onChange={(e) => setUsername(e.target.value)}
-                    placeholder="Enter your username"
+                    placeholder="Enter your email"
                     required
                     className="pl-10 bg-white/10 border-white/20 text-white placeholder:text-white/30 focus:border-vare-purple-light focus:ring-vare-purple-light/30 h-11 rounded-xl"
                   />

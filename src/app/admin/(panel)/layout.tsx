@@ -161,27 +161,31 @@ export default function AdminPanelLayout({
   const router = useRouter()
 
   useEffect(() => {
-    fetch('/api/auth/me')
-      .then(res => {
-        if (!res.ok) throw new Error('Not authenticated')
-        return res.json()
-      })
-      .then(data => {
-        if (data && data.data) {
-          setUser(data.data as User)
-        } else {
-          router.push('/admin/login')
-        }
-      })
-      .catch(() => {
+    async function checkAuth() {
+      const { createClient } = await import('@/utils/supabase/client')
+      const supabase = createClient()
+      const { data: { user: supabaseUser }, error } = await supabase.auth.getUser()
+
+      if (error || !supabaseUser) {
         router.push('/admin/login')
+        return
+      }
+
+      setUser({
+        name: supabaseUser.user_metadata?.full_name || supabaseUser.email?.split('@')[0] || 'Admin',
+        role: supabaseUser.user_metadata?.role || 'ADMIN',
+        username: supabaseUser.email || 'admin'
       })
+    }
+    checkAuth()
   }, [router])
 
   const handleLogout = async () => {
     setLoggingOut(true)
     try {
-      await fetch('/api/auth/logout', { method: 'POST' })
+      const { createClient } = await import('@/utils/supabase/client')
+      const supabase = createClient()
+      await supabase.auth.signOut()
       toast.success('Logged out successfully')
       router.push('/admin/login')
     } catch {
