@@ -1,7 +1,6 @@
 import { NextResponse } from 'next/server'
 import { createClient } from '@/utils/supabase/server'
 import { cookies } from 'next/headers'
-import { unauthorized } from '@/lib/auth-helpers'
 
 // GET /api/admin/stats - Dashboard statistics
 export async function GET() {
@@ -11,7 +10,9 @@ export async function GET() {
 
     // Verify session
     const { data: { session } } = await supabase.auth.getSession()
-    if (!session) return unauthorized()
+    if (!session) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+    }
 
     const [
       { count: totalBlogs },

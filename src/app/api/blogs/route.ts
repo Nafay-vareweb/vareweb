@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/utils/supabase/server'
 import { cookies } from 'next/headers'
-import { unauthorized } from '@/lib/auth-helpers'
 
 // GET /api/blogs - List blogs with pagination, search, status filter
 export async function GET(request: NextRequest) {
@@ -69,7 +68,9 @@ export async function POST(request: NextRequest) {
     const supabase = createClient(cookieStore)
     
     const { data: { session } } = await supabase.auth.getSession()
-    if (!session) return unauthorized()
+    if (!session) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+    }
 
     const body = await request.json()
     const { title, slug, excerpt, content, featuredImage, category, tags, status, authorName } = body
