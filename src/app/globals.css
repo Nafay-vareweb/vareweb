@@ -1,3 +1,5 @@
+/* Blinking effect for footer particles */
+
 @import "tailwindcss";
 @import "tw-animate-css";
 
@@ -57,16 +59,13 @@
 /* Prevent thin seams/artifacts when using backdrop-filter + transforms on large screens */
 @media (min-width: 1280px) {
 
-  .glass-card,
-  .glass-card * {
+  .glass-card {
     -webkit-backface-visibility: hidden;
     backface-visibility: hidden;
     -webkit-transform: translateZ(0);
     transform: translateZ(0);
+    /* Scoped only to the card element, NOT its children */
     will-change: transform;
-  }
-
-  .glass-card {
     outline: 1px solid transparent;
   }
 }
@@ -698,10 +697,9 @@ button {
   transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
-/* Parallax layer */
+/* Parallax layer - let GSAP handle transforms, no CSS transition conflict */
 .parallax-layer {
   will-change: transform;
-  transition: transform 0.1s linear;
 }
 
 /* Reduce motion for accessibility */
@@ -1002,3 +1000,39 @@ html {
     transform: scale(1);
   }
 }
+
+/* ===== FLOATING SHAPE KEYFRAMES (moved from inline React style tags) ===== */
+@keyframes floatingShapeA {
+  0%, 100% { transform: translateY(0) translateX(0) rotate(0deg); }
+  25%       { transform: translateY(-15px) translateX(8px) rotate(45deg); }
+  50%       { transform: translateY(-28px) translateX(-5px) rotate(180deg); }
+  75%       { transform: translateY(-10px) translateX(12px) rotate(270deg); }
+}
+
+@keyframes floatingShapeB {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50%       { transform: translateY(-35px) rotate(-120deg); }
+}
+
+@keyframes floatingShapeC {
+  0%, 100% { transform: translateY(0) translateX(0) rotate(0deg); }
+  33%       { transform: translateY(-22px) translateX(-10px) rotate(90deg); }
+  66%       { transform: translateY(-38px) translateX(6px) rotate(200deg); }
+}
+
+@keyframes floatShape1 {
+  0%, 100% { transform: translateY(0) translateX(0) rotate(0deg); }
+  50%       { transform: translateY(-25px) translateX(10px) rotate(180deg); }
+}
+
+@keyframes floatShape2 {
+  0%, 100% { transform: translateY(0) translateX(0) rotate(0deg); }
+  33%       { transform: translateY(-18px) translateX(-12px) rotate(120deg); }
+  66%       { transform: translateY(-30px) translateX(8px) rotate(240deg); }
+}
+
+@keyframes floatShape3 {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50%       { transform: translateY(-35px) rotate(-90deg); }
+}
+

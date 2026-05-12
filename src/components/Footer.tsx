@@ -8,7 +8,11 @@ import { Mail, Instagram, Linkedin, Facebook, X, Send, Phone, MapPin } from 'luc
 /* import { SiPinterest } from 'react-icons/si' */
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
+
 import { toast } from 'sonner'
+import dynamic from 'next/dynamic'
+
+const ParticleBackground = dynamic(() => import('./ParticleBackground'), { ssr: false })
 
 export default function Footer() {
   const pathname = usePathname()
@@ -75,13 +79,25 @@ export default function Footer() {
   }
 
   return (
-    <footer className="bg-black text-white border-t border-gray-800 font-sans">
+    <footer className="relative bg-black text-white border-t border-gray-800 font-sans overflow-hidden">
+      {/* Blinking White Particles */}
+      <div className="absolute inset-0 w-full h-full pointer-events-none z-0">
+        <ParticleBackground
+          count={30}
+          opacity={{ min: 0.5 , max: 1 }}
+          connectLines={false}
+          theme="dark"
+          color="white"
+          zIndex={0}
+        />
+      </div>
       {/* Main Footer Content */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 lg:py-16">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-12 lg:py-16">
         {/* Header Section */}
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6 sm:gap-8 pb-8 border-b border-gray-800">
           {/* Brand Section */}
           <div className="flex items-center gap-3">
+          <a href="/">
             <Image
               src="/logo.png"
               alt="VareWeb Logo"
@@ -89,8 +105,12 @@ export default function Footer() {
               height={48}
               className="w-10 h-10 sm:w-12 sm:h-12 object-contain"
             />
+            </a>
+            
             <div className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#6B2D71] ">
+              <a href="/">
               VAREWEB
+              </a>
             </div>
           </div>
 
@@ -290,7 +310,7 @@ export default function Footer() {
 
           {/* Website By */}
           <div className="text-xs text-gray-400">
-            Website by <span className="text-[#6B2D71]">VareWeb</span>
+            Website by <a href="/" className="text-[#6B2D71] hover:underline">VareWeb</a>
           </div>
         </div>
       </div>

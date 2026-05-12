@@ -369,7 +369,7 @@ function BrowserFramesRotator({ count = 4, width = 460, widths }: { count?: numb
     }, el);
 
     return () => ctx.revert();
-  }, [count, width]);
+  }, [count, width, prefersReduced]);
 
   const getFrameWidth = (index: number) => {
     if (widths && widths[index]) return widths[index];
@@ -789,7 +789,7 @@ function HeroSection() {
       </div>
 
       {/* Particle Background - reduced for performance on heavy pages */}
-      <ParticleBackground count={100} connectLines={false} interactive={false} zIndex={5} />
+      <ParticleBackground count={40} connectLines={false} interactive={false} zIndex={5} />
 
 
 
@@ -1840,11 +1840,11 @@ function ServicesSection() {
     <section id="services" ref={sectionRef} className="py-32 bg-[#5B2C68]  relative">
       {/* Background */}
       <div className="absolute inset-0 mesh-gradient-dark opacity-20 pointer-events-none" />
-      <div className="absolute inset-0 bg-[#090510]/30 backdrop-blur-3xl pointer-events-none" />
+      <div className="absolute inset-0 bg-[#090510]/30 backdrop-blur-md pointer-events-none" />
       
-      {/* Animated Orbs */}
-      <div className="absolute top-1/4 left-1/4 w-[700px] h-[700px] bg-vare-purple/15 rounded-full blur-[180px] animate-pulse-slow" />
-      <div className="absolute bottom-1/4 right-1/4 w-[600px] h-[600px] bg-blue-500/12 rounded-full blur-[160px] animate-pulse-slow" />
+      {/* Animated Orbs - reduced size for performance */}
+      <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-vare-purple/15 rounded-full blur-[120px] animate-pulse" />
+      <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-blue-500/12 rounded-full blur-[100px] animate-pulse" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
         {/* Header */}
@@ -2094,7 +2094,8 @@ const portfolioItems = [
   },
   { 
     title: 'Restaurant Website', 
-    category: 'Development', 
+    category: 'Development',
+    slug: 'restaurant-website',
     desc: 'Immersive culinary experience with online booking and menu exploration.',
     color: 'from-pink-500 to-rose-500', 
     icon: Globe,
@@ -2102,7 +2103,8 @@ const portfolioItems = [
   },
   { 
     title: 'Real Estate Portal', 
-    category: 'Architecture', 
+    category: 'Architecture',
+    slug: 'real-estate-portal',
     desc: 'Elite property listings with VR tours and advanced search capabilities.',
     color: 'from-indigo-500 to-purple-500', 
     icon: Layout,
@@ -2266,7 +2268,7 @@ function PortfolioSection() {
   return (
     <section id="portfolio" ref={sectionRef} className="py-32 bg-gradient-to-br from-[#0a0612] via-[#1a0f2e] to-[#0d0820] relative overflow-hidden">
       <div className="absolute inset-0 mesh-gradient-dark opacity-30" />
-      <div className="absolute inset-0 bg-[#0a0612]/60 backdrop-blur-3xl" />
+      <div className="absolute inset-0 bg-[#0a0612]/60 backdrop-blur-md" />
       
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="flex flex-col lg:flex-row items-start lg:items-end justify-between gap-8 md:gap-12 mb-16 md:mb-20">
@@ -2335,7 +2337,7 @@ function PortfolioSection() {
                         </p>
                       </div>
                       
-                      <Link href={`/portfolio/${item.slug}`} className="mt-6 md:mt-8 flex items-center gap-4 group/btn">
+                      <Link href={item.slug ? `/portfolio/${item.slug}` : '/portfolio'} className="mt-6 md:mt-8 flex items-center gap-4 group/btn">
                         <div className="w-10 h-10 md:w-12 md:h-12 rounded-xl md:rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center">
                           <item.icon className="w-5 h-5 md:w-6 md:h-6 text-vare-purple-light" />
                         </div>
@@ -2385,19 +2387,23 @@ function ProcessSection() {
     if (reduced) return;
 
     const ctx = gsap.context(() => {
-      // Section header animation
-      gsap.fromTo(
-        '.section-header',
-        { y: 50, opacity: 0 },
-        {
-          y: 0, opacity: 1, duration: 0.8, ease: 'power3.out',
-          scrollTrigger: { trigger: sectionRef.current, start: 'top 80%' }
-        }
-      );
+      // Section header animation — scoped to sectionRef so it won't target .section-header in other sections
+      const headerEl = sectionRef.current?.querySelector('.section-header');
+      if (headerEl) {
+        gsap.fromTo(
+          headerEl,
+          { y: 50, opacity: 0 },
+          {
+            y: 0, opacity: 1, duration: 0.8, ease: 'power3.out',
+            scrollTrigger: { trigger: sectionRef.current, start: 'top 80%' }
+          }
+        );
+      }
 
       // Progress timeline animation
+      const progressTimeline = sectionRef.current?.querySelector('.progress-timeline');
       gsap.fromTo(
-        '.progress-timeline',
+        progressTimeline || '.progress-timeline',
         { y: 30, opacity: 0 },
         {
           y: 0, opacity: 1, duration: 0.6, ease: 'power3.out',
@@ -2405,46 +2411,26 @@ function ProcessSection() {
         }
       );
 
-      // Neural nodes sequential animation
+      // Neural nodes sequential animation — scoped to sectionRef
+      const nodesGrid = sectionRef.current?.querySelector('.neural-nodes-grid');
+      const neuralNodes = sectionRef.current?.querySelectorAll('.neural-node');
       const tl = gsap.timeline({
         scrollTrigger: {
-          trigger: '.neural-nodes-grid',
+          trigger: nodesGrid || '.neural-nodes-grid',
           start: 'top 85%',
           toggleActions: 'play none none reverse'
         }
       });
 
-      // First node
-      tl.fromTo('.neural-node:nth-child(1)',
-        { y: 40, opacity: 0, scale: 0.9 },
-        {
-          y: 0, opacity: 1, scale: 1, duration: 0.4, ease: 'power2.out'
-        }
-      )
-      // Second node starts after first completes
-      .fromTo('.neural-node:nth-child(2)',
-        { y: 40, opacity: 0, scale: 0.9 },
-        {
-          y: 0, opacity: 1, scale: 1, duration: 0.4, ease: 'power2.out'
-        },
-        '+=0.1'
-      )
-      // Third node starts after second completes
-      .fromTo('.neural-node:nth-child(3)',
-        { y: 40, opacity: 0, scale: 0.9 },
-        {
-          y: 0, opacity: 1, scale: 1, duration: 0.4, ease: 'power2.out'
-        },
-        '+=0.1'
-      )
-      // Fourth node starts after third completes
-      .fromTo('.neural-node:nth-child(4)',
-        { y: 40, opacity: 0, scale: 0.9 },
-        {
-          y: 0, opacity: 1, scale: 1, duration: 0.4, ease: 'power2.out'
-        },
-        '+=0.1'
-      );
+      if (neuralNodes && neuralNodes.length) {
+        neuralNodes.forEach((node, idx) => {
+          tl.fromTo(node,
+            { y: 40, opacity: 0, scale: 0.9 },
+            { y: 0, opacity: 1, scale: 1, duration: 0.4, ease: 'power2.out' },
+            idx === 0 ? undefined : '+=0.1'
+          );
+        });
+      }
 
       // Connection lines animation - removed to prevent overlay issues
       // gsap.fromTo(
@@ -2697,38 +2683,45 @@ function SkillsExpertiseSection() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      // Heading animation
-      gsap.fromTo(
-        '.section-title',
-        { x: -50, opacity: 0 },
-        {
-          x: 0, opacity: 1, duration: 0.8, ease: 'power3.out',
-          scrollTrigger: { trigger: sectionRef.current, start: 'top 80%' }
-        }
-      );
+      // Heading animation — scoped to sectionRef
+      const sectionTitleEl = sectionRef.current?.querySelector('.section-title');
+      const sectionContentEl = sectionRef.current?.querySelector('.section-content');
 
-      // Content animation
-      gsap.fromTo(
-        '.section-content',
-        { x: 50, opacity: 0 },
-        {
-          x: 0, opacity: 1, duration: 0.8, ease: 'power3.out', delay: 0.2,
-          scrollTrigger: { trigger: sectionRef.current, start: 'top 80%' }
-        }
-      );
+      if (sectionTitleEl) {
+        gsap.fromTo(
+          sectionTitleEl,
+          { x: -50, opacity: 0 },
+          {
+            x: 0, opacity: 1, duration: 0.8, ease: 'power3.out',
+            scrollTrigger: { trigger: sectionRef.current, start: 'top 80%' }
+          }
+        );
+      }
 
-      // Animated counter for stats
+      if (sectionContentEl) {
+        gsap.fromTo(
+          sectionContentEl,
+          { x: 50, opacity: 0 },
+          {
+            x: 0, opacity: 1, duration: 0.8, ease: 'power3.out', delay: 0.2,
+            scrollTrigger: { trigger: sectionRef.current, start: 'top 80%' }
+          }
+        );
+      }
+
+      // Animated counter for stats — scoped to sectionRef
       const onEnter = () => {
         stats.forEach((stat, idx) => {
           const counter = { value: 0 };
+          // Use scoped querySelector inside sectionRef
+          const statNumEl = sectionRef.current?.querySelector(`.stat-number-${idx}`);
           gsap.to(counter, {
             value: stat.number,
             duration: 2,
             ease: 'power3.out',
             onUpdate: function() {
-              const statNum = document.querySelector(`.stat-number-${idx}`);
-              if (statNum) {
-                statNum.textContent = Math.floor(counter.value).toLocaleString() + (stat.suffix || '+');
+              if (statNumEl) {
+                statNumEl.textContent = Math.floor(counter.value).toLocaleString() + (stat.suffix || '+');
               }
             }
           });
@@ -2760,39 +2753,49 @@ function SkillsExpertiseSection() {
         });
       }
 
-      // Stat items with scale and glow on scroll
-      gsap.fromTo(
-        '.stat-item',
-        { scale: 0.5, opacity: 0 },
-        {
-          scale: 1, opacity: 1, duration: 0.8, ease: 'elastic.out(1, 0.5)', stagger: 0.15,
-          scrollTrigger: { trigger: gridRef.current, start: 'top 85%' }
-        }
-      );
+      // Stat items — scoped to sectionRef
+      const statItems = sectionRef.current?.querySelectorAll('.stat-item');
+      if (statItems && statItems.length) {
+        gsap.fromTo(
+          statItems,
+          { scale: 0.5, opacity: 0 },
+          {
+            scale: 1, opacity: 1, duration: 0.8, ease: 'elastic.out(1, 0.5)', stagger: 0.15,
+            scrollTrigger: { trigger: gridRef.current, start: 'top 85%' }
+          }
+        );
 
-      // Hover effects on stat items
-      document.querySelectorAll('.stat-item').forEach((el) => {
-        el.addEventListener('mouseenter', () => {
-          gsap.to(el, { scale: 1.1, duration: 0.3, ease: 'power2.out' });
-          gsap.to(el.querySelector('.stat-glow'), { opacity: 1, duration: 0.3 });
+        // Hover effects — listeners tracked for cleanup
+        const cleanupHovers: (() => void)[] = [];
+        statItems.forEach((el) => {
+          const onEnterStat = () => {
+            gsap.to(el, { scale: 1.1, duration: 0.3, ease: 'power2.out' });
+            gsap.to(el.querySelector('.stat-glow'), { opacity: 1, duration: 0.3 });
+          };
+          const onLeaveStat = () => {
+            gsap.to(el, { scale: 1, duration: 0.3, ease: 'power2.out' });
+            gsap.to(el.querySelector('.stat-glow'), { opacity: 0.5, duration: 0.3 });
+          };
+          el.addEventListener('mouseenter', onEnterStat);
+          el.addEventListener('mouseleave', onLeaveStat);
+          cleanupHovers.push(() => {
+            el.removeEventListener('mouseenter', onEnterStat);
+            el.removeEventListener('mouseleave', onLeaveStat);
+          });
         });
-        el.addEventListener('mouseleave', () => {
-          gsap.to(el, { scale: 1, duration: 0.3, ease: 'power2.out' });
-          gsap.to(el.querySelector('.stat-glow'), { opacity: 0.5, duration: 0.3 });
-        });
-      });
+        // Store cleanup for GSAP context revert to handle
+        return () => cleanupHovers.forEach(fn => fn());
+      }
 
-      // Infinite loop animation for text - seamless looping
-      const loopingText = document.querySelector('.looping-text') as HTMLElement;
+      // Infinite loop animation for text — scoped to sectionRef
+      const loopingText = sectionRef.current?.querySelector('.looping-text') as HTMLElement | null;
       if (loopingText) {
         const firstChild = loopingText.firstElementChild as HTMLElement;
         if (firstChild) {
           const childWidth = firstChild.offsetWidth;
           const totalWidth = loopingText.offsetWidth;
-          // Calculate translate distance to create seamless loop
           const translateDistance = -(childWidth / totalWidth) * 100;
-          
-          gsap.to('.looping-text', {
+          gsap.to(loopingText, {
             x: translateDistance + '%',
             duration: 25,
             ease: 'none',
@@ -2801,17 +2804,20 @@ function SkillsExpertiseSection() {
         }
       }
 
-      // Floating particles animation
-      gsap.utils.toArray<HTMLElement>('.floating-particle').forEach((particle, idx) => {
-        gsap.to(particle, {
-          y: -30,
-          opacity: 0,
-          duration: 3 + idx * 0.5,
-          repeat: -1,
-          ease: 'power1.inOut',
-          delay: idx * 0.3
+      // Floating particles animation — scoped to sectionRef
+      const floatingParticles = sectionRef.current?.querySelectorAll<HTMLElement>('.floating-particle');
+      if (floatingParticles) {
+        floatingParticles.forEach((particle, idx) => {
+          gsap.to(particle, {
+            y: -30,
+            opacity: 0,
+            duration: 3 + idx * 0.5,
+            repeat: -1,
+            ease: 'power1.inOut',
+            delay: idx * 0.3
+          });
         });
-      });
+      }
     }, sectionRef);
 
     return () => ctx.revert();
@@ -3046,9 +3052,11 @@ function TestimonialsAndFAQSection() {
     });
   }, [active]);
 
+  // Autoplay: clear previous interval before creating a new one to prevent leaks
   useEffect(() => {
+    if (autoPlayRef.current) clearInterval(autoPlayRef.current);
     autoPlayRef.current = setInterval(() => { goTo(active + 1, 'left'); }, 5000);
-    return () => { if (autoPlayRef.current) clearInterval(autoPlayRef.current); };
+    return () => { if (autoPlayRef.current) { clearInterval(autoPlayRef.current); autoPlayRef.current = null; } };
   }, [active, goTo]);
 
   const resetAutoPlay = useCallback(() => {
@@ -3118,7 +3126,7 @@ function TestimonialsAndFAQSection() {
     <section ref={sectionRef} className="py-24 sm:py-32 relative overflow-hidden bg-[#0a0612]">
       {/* Gradient mesh background */}
       <div className="absolute inset-0 mesh-gradient-dark opacity-40" />
-      <div className="absolute inset-0 bg-[#0a0612]/60 backdrop-blur-3xl" />
+      <div className="absolute inset-0 bg-[#0a0612]/60 backdrop-blur-md" />
 
       {/* Floating translucent 3D shapes */}
       <div className="absolute top-[8%] left-[5%] w-20 h-20 rounded-full opacity-10 pointer-events-none" style={{ background: 'radial-gradient(circle, rgba(124,77,187,0.4), rgba(124,77,187,0.1))', animation: 'float-slow 18s ease-in-out infinite' }} />
@@ -3128,12 +3136,7 @@ function TestimonialsAndFAQSection() {
       <div className="absolute bottom-[30%] right-[25%] w-10 h-10 opacity-[0.07] pointer-events-none" style={{ background: 'linear-gradient(135deg, rgba(124,77,187,0.3), rgba(124,77,187,0.05))', borderRadius: '4px', animation: 'floatShape1 16s ease-in-out infinite 3s' }} />
       <div className="absolute top-[40%] left-[20%] w-12 h-12 opacity-[0.05] pointer-events-none" style={{ background: 'linear-gradient(135deg, rgba(245,158,11,0.25), rgba(236,72,153,0.15))', borderRadius: '30%', animation: 'floatShape3 24s ease-in-out infinite 1s reverse' }} />
 
-      {/* Keyframes for section shapes */}
-      <style>{`
-        @keyframes floatShape1 { 0%, 100% { transform: translateY(0) translateX(0) rotate(0deg); } 50% { transform: translateY(-25px) translateX(10px) rotate(180deg); } }
-        @keyframes floatShape2 { 0%, 100% { transform: translateY(0) translateX(0) rotate(0deg); } 33% { transform: translateY(-18px) translateX(-12px) rotate(120deg); } 66% { transform: translateY(-30px) translateX(8px) rotate(240deg); } }
-        @keyframes floatShape3 { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-35px) rotate(-90deg); } }
-      `}</style>
+
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
@@ -3418,8 +3421,8 @@ function ClientVideoReviewsSection() {
 
   return (
     <>
-      <section ref={sectionRef} className="py-24 sm:py-32 relative overflow-hidden mesh-gradient-dark">
-        <div className="absolute inset-0 bg-[#F5F5DC] backdrop-blur-3xl" />
+      <section ref={sectionRef} className="py-24 sm:py-32 relative overflow-hidden mesh-gradient-dark bg-[#0a0612]">
+        <div className="absolute inset-0 bg-[#0a0612]/80" />
         
         {/* Floating particle dots */}
         <div className="absolute inset-0 pointer-events-none opacity-20">
@@ -3447,10 +3450,10 @@ function ClientVideoReviewsSection() {
               <Quote className="w-4 h-4 mr-2 text-vare-gold" />
               Social Proof
             </span>
-            <h2 className="text-3xl sm:text-5xl font-bold text-black mb-6">
+            <h2 className="text-3xl sm:text-5xl font-bold text-white mb-6">
               Client Video <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#EC008C] to-[#FF48A5]">Reviews</span>
             </h2>
-            <p className="text-white/50 max-w-2xl mx-auto text-lg leading-relaxed">
+            <p className="text-white/60 max-w-2xl mx-auto text-lg leading-relaxed">
               Real stories from business leaders who scaled with VareWeb
             </p>
           </div>
@@ -3589,7 +3592,7 @@ function WhyChooseUsSection() {
     <section ref={sectionRef} className="py-24 sm:py-32 bg-[#0a0612] relative overflow-hidden">
       {/* Background patterns */}
       <div className="absolute inset-0 mesh-gradient-dark opacity-30" />
-      <div className="absolute inset-0 bg-[#0a0612]/30 backdrop-blur-3xl" />
+      <div className="absolute inset-0 bg-[#0a0612]/30 backdrop-blur-md" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="flex flex-col lg:flex-row gap-12 items-start mb-20">
@@ -4255,36 +4258,16 @@ function NextLevelContactForm() {
 
 // ==================== FLOATING 3D ELEMENTS (Global Page Decor) ====================
 function FloatingElements() {
+  // Reduced to 4 shapes (from 8) – barely visible decor.
   const shapes = [
-    { type: 'circle', size: 44, top: '3%', left: '7%', opacity: 0.08, duration: '20s', delay: '0s', bg: 'radial-gradient(circle, rgba(124,77,187,0.4), rgba(124,77,187,0.1))' },
-    { type: 'square', size: 32, top: '12%', left: '92%', opacity: 0.06, duration: '25s', delay: '2s', bg: 'linear-gradient(135deg, rgba(124,77,187,0.3), rgba(124,77,187,0.1))' },
-    { type: 'triangle', size: 38, top: '28%', left: '4%', opacity: 0.1, duration: '18s', delay: '4s', bg: 'linear-gradient(135deg, rgba(245,158,11,0.25), rgba(245,158,11,0.05))' },
-    { type: 'circle', size: 52, top: '42%', left: '93%', opacity: 0.05, duration: '22s', delay: '1s', bg: 'radial-gradient(circle, rgba(139,92,246,0.4), rgba(139,92,246,0.1))' },
-    { type: 'square', size: 26, top: '58%', left: '6%', opacity: 0.08, duration: '28s', delay: '3s', bg: 'linear-gradient(135deg, rgba(16,185,129,0.25), rgba(16,185,129,0.05))' },
-    { type: 'triangle', size: 46, top: '72%', left: '90%', opacity: 0.07, duration: '24s', delay: '5s', bg: 'linear-gradient(135deg, rgba(236,72,153,0.25), rgba(236,72,153,0.05))' },
-    { type: 'circle', size: 36, top: '85%', left: '11%', opacity: 0.06, duration: '19s', delay: '2s', bg: 'radial-gradient(circle, rgba(124,77,187,0.3), rgba(124,77,187,0.1))' },
-    { type: 'hexagon', size: 30, top: '50%', left: '96%', opacity: 0.09, duration: '23s', delay: '4s', bg: 'linear-gradient(135deg, rgba(245,158,11,0.3), rgba(124,77,187,0.15))' },
+    { type: 'circle',   size: 44, top: '3%',  left: '7%',  opacity: 0.07, duration: '20s', delay: '0s',  bg: 'radial-gradient(circle, rgba(124,77,187,0.4), rgba(124,77,187,0.1))' },
+    { type: 'square',   size: 32, top: '12%', left: '92%', opacity: 0.05, duration: '25s', delay: '2s',  bg: 'linear-gradient(135deg, rgba(124,77,187,0.3), rgba(124,77,187,0.1))' },
+    { type: 'triangle', size: 38, top: '58%', left: '4%',  opacity: 0.08, duration: '22s', delay: '3s',  bg: 'linear-gradient(135deg, rgba(245,158,11,0.25), rgba(245,158,11,0.05))' },
+    { type: 'hexagon',  size: 30, top: '82%', left: '93%', opacity: 0.07, duration: '24s', delay: '5s',  bg: 'linear-gradient(135deg, rgba(245,158,11,0.3), rgba(124,77,187,0.15))' },
   ];
 
   return (
     <div className="fixed inset-0 pointer-events-none z-0" aria-hidden="true">
-      <style>{`
-        @keyframes floatingShapeA {
-          0%, 100% { transform: translateY(0) translateX(0) rotate(0deg); }
-          25% { transform: translateY(-15px) translateX(8px) rotate(45deg); }
-          50% { transform: translateY(-28px) translateX(-5px) rotate(180deg); }
-          75% { transform: translateY(-10px) translateX(12px) rotate(270deg); }
-        }
-        @keyframes floatingShapeB {
-          0%, 100% { transform: translateY(0) rotate(0deg); }
-          50% { transform: translateY(-35px) rotate(-120deg); }
-        }
-        @keyframes floatingShapeC {
-          0%, 100% { transform: translateY(0) translateX(0) rotate(0deg); }
-          33% { transform: translateY(-22px) translateX(-10px) rotate(90deg); }
-          66% { transform: translateY(-38px) translateX(6px) rotate(200deg); }
-        }
-      `}</style>
       {shapes.map((shape, i) => {
         const anim = i % 3 === 0 ? 'floatingShapeA' : i % 3 === 1 ? 'floatingShapeB' : 'floatingShapeC';
         const dir = i % 2 === 0 ? 'normal' : 'reverse';
@@ -4299,6 +4282,7 @@ function FloatingElements() {
               height: shape.size,
               opacity: shape.opacity,
               background: shape.bg,
+              willChange: 'transform',
               borderRadius: shape.type === 'circle' ? '50%' : shape.type === 'hexagon' ? '30%' : shape.type === 'triangle' ? '0' : '4px',
               clipPath: shape.type === 'triangle' ? 'polygon(50% 0%, 0% 100%, 100% 100%)' : undefined,
               animation: `${anim} ${shape.duration} ease-in-out infinite ${shape.delay}`,
@@ -4321,22 +4305,20 @@ function CTABannerSection() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
+      const speeds = [0.15, -0.2, 0.1, -0.12];
       const orbs = [orb1Ref, orb2Ref, orb3Ref, orb4Ref];
       orbs.forEach((orbRef, i) => {
         if (!orbRef.current) return;
-        ScrollTrigger.create({
-          trigger: sectionRef.current,
-          start: 'top bottom',
-          end: 'bottom top',
-          scrub: true,
-          onUpdate: (self) => {
-            const speed = [0.15, -0.2, 0.1, -0.12][i] || 0.1;
-            gsap.to(orbRef.current, {
-              y: self.progress * speed * 300,
-              x: Math.sin(self.progress * Math.PI * 2 + i) * 30,
-              ease: 'none',
-              force3D: true,
-            });
+        // Use scrub-based gsap.to instead of onUpdate to avoid tween spam
+        gsap.to(orbRef.current, {
+          y: speeds[i] * 300,
+          ease: 'none',
+          force3D: true,
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: 1.5,
           },
         });
       });

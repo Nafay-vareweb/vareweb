@@ -21,6 +21,8 @@ interface ParticleBackgroundProps {
   interactive?: boolean;
   /** Background color for particles (default: matches dark purple theme) */
   theme?: 'dark' | 'light';
+  /** Only use white particles (for footer) */
+  color?: 'white';
 }
 
 export default function ParticleBackground({
@@ -32,6 +34,7 @@ export default function ParticleBackground({
   connectionDistance = 100,
   interactive = true,
   theme = 'dark',
+  color,
 }: ParticleBackgroundProps) {
   const canvasRef = React.useRef<HTMLCanvasElement | null>(null);
 
@@ -53,9 +56,12 @@ export default function ParticleBackground({
     window.addEventListener('resize', resize);
 
     const isDark = theme === 'dark';
-    const colors = isDark
-      ? ['rgba(255,255,255,', 'rgba(124,77,187,', 'rgba(245,158,11,']
-      : ['rgba(58,26,112,', 'rgba(124,77,187,', 'rgba(139,92,246,'];
+    // If color prop is 'white', use only white particles
+    const colors = color === 'white'
+      ? ['rgba(255,255,255,']
+      : isDark
+        ? ['rgba(255,255,255,', 'rgba(124,77,187,', 'rgba(245,158,11,']
+        : ['rgba(58,26,112,', 'rgba(124,77,187,', 'rgba(139,92,246,'];
 
     interface Particle {
       x: number;
@@ -69,7 +75,10 @@ export default function ParticleBackground({
       baseSpeedY: number;
     }
 
-    const particles: Particle[] = Array.from({ length: count }, () => {
+    // For blink animation: each particle gets a phase offset
+    const blinkPhases = Array.from({ length: count }, () => Math.random() * Math.PI * 2);
+
+    const particles: Particle[] = Array.from({ length: count }, (_, i) => {
       const speedX = (Math.random() - 0.5) * 0.4;
       const speedY = -(0.15 + Math.random() * 0.4);
       return {
@@ -154,12 +163,13 @@ export default function ParticleBackground({
       }
     }
 
+    let frame = 0;
     let animId = 0;
     const animate = () => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
       // Update and draw particles
-      particles.forEach((p) => {
+      particles.forEach((p, i) => {
         // Mouse repulsion is disabled for static behavior.
         if (interactiveEnabled && mouseRadius > 0) {
           const dx = p.x - mouseX;
@@ -182,11 +192,19 @@ export default function ParticleBackground({
         if (p.x < -10) p.x = canvas.width + 10;
         if (p.x > canvas.width + 10) p.x = -10;
 
+        // Blinking effect: animate opacity with a sine wave
+        let blinkOpacity = p.opacity;
+        if (color === 'white') {
+          blinkOpacity = 0.5 + 0.5 * Math.sin(frame / 20 + blinkPhases[i]);
+          blinkOpacity = Math.max(0.3, blinkOpacity); // keep visible
+        }
+
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-        ctx.fillStyle = `${p.color}${p.opacity})`;
+        ctx.fillStyle = `${p.color}${blinkOpacity})`;
         ctx.fill();
       });
+      frame++;
 
       // Connect nearby particles
       if (connectLines) {
