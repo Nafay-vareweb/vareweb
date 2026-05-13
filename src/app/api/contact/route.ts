@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { db } from '@/lib/db'
+import { createClient } from '@/utils/supabase/server'
+import { cookies } from 'next/headers'
 import { sendNotificationEmail, generateEmailHTML } from '@/lib/email'
 
 // POST /api/contact - Submit a contact form
@@ -15,15 +16,24 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    const submission = await db.contactSubmission.create({
-      data: {
-        name,
-        email,
-        phone: phone || null,
-        serviceType: serviceType || null,
-        message,
-      },
-    })
+    const cookieStore = await cookies()
+    const supabase = createClient(cookieStore)
+
+    const { data: submission, error } = await supabase
+      .from('contact_submissions')
+      .insert([
+        {
+          name,
+          email,
+          phone: phone || null,
+          service_type: serviceType || null,
+          message,
+        }
+      ])
+      .select()
+      .single()
+
+    if (error) throw error
 
     // Send email notification
     const emailContent = `

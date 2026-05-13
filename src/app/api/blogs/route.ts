@@ -43,8 +43,18 @@ export async function GET(request: NextRequest) {
 
     if (error) throw error
 
+    // Map to camelCase for frontend compatibility
+    const mappedBlogs = blogs.map(blog => ({
+      ...blog,
+      featuredImage: blog.featured_image,
+      authorName: blog.author_name,
+      publishedAt: blog.published_at,
+      createdAt: blog.created_at,
+      updatedAt: blog.updated_at,
+    }))
+
     return NextResponse.json({
-      data: blogs,
+      data: mappedBlogs,
       pagination: {
         page,
         limit,

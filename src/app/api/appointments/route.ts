@@ -1,25 +1,34 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { db } from '@/lib/db'
-import { getAuthUser, unauthorized } from '@/lib/auth-helpers'
+import { createClient } from '@/utils/supabase/server'
+import { cookies } from 'next/headers'
 import { sendNotificationEmail, generateEmailHTML } from '@/lib/email'
 
 // GET /api/appointments - Fetch all appointments (admin)
 export async function GET(request: NextRequest) {
   try {
-    const user = await getAuthUser()
-    if (!user) return unauthorized()
+    const cookieStore = await cookies()
+    const supabase = createClient(cookieStore)
+    
+    const { data: { session } } = await supabase.auth.getSession()
+    if (!session) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+    }
+
     const { searchParams } = new URL(request.url)
     const limit = searchParams.get('limit')
     const status = searchParams.get('status')
 
-    const where: Record<string, string> = {}
-    if (status) where.status = status
+    let query = supabase
+      .from('appointments')
+      .select('*')
+      .order('created_at', { ascending: false })
 
-    const appointments = await db.appointment.findMany({
-      where: Object.keys(where).length > 0 ? where : undefined,
-      orderBy: { createdAt: 'desc' },
-      take: limit ? parseInt(limit) : undefined,
-    })
+    if (status) query = query.eq('status', status)
+    if (limit) query = query.limit(parseInt(limit))
+
+    const { data: appointments, error } = await query
+
+    if (error) throw error
 
     return NextResponse.json({ data: appointments })
   } catch (error) {
@@ -41,17 +50,26 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    const appointment = await db.appointment.create({
-      data: {
-        fullName,
-        email,
-        phone,
-        serviceType,
-        preferredDate,
-        preferredTime,
-        message: message || null,
-      },
-    })
+    const cookieStore = await cookies()
+    const supabase = createClient(cookieStore)
+
+    const { data: appointment, error } = await supabase
+      .from('appointments')
+      .insert([
+        {
+          full_name: fullName,
+          email,
+          phone,
+          service_type: serviceType,
+          preferred_date: preferredDate,
+          preferred_time: preferredTime,
+          message: message || null,
+        }
+      ])
+      .select()
+      .single()
+
+    if (error) throw error
 
     // Send email notification
     const emailContent = `

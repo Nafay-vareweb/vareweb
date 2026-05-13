@@ -31,7 +31,17 @@ export async function GET() {
 
     if (error) throw error
 
-    return NextResponse.json({ data: users })
+    // Map to camelCase for frontend compatibility
+    const mappedUsers = users.map(u => ({
+      ...u,
+      name: u.full_name,
+      isActive: u.is_active,
+      createdAt: u.created_at,
+      updatedAt: u.updated_at,
+      passwordChangeRequest: false, // Not relevant for Supabase auth
+    }))
+
+    return NextResponse.json({ data: mappedUsers })
   } catch (error) {
     console.error('Error fetching users:', error)
     return NextResponse.json({ error: 'Failed to fetch users' }, { status: 500 })

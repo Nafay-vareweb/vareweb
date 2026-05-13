@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { db } from '@/lib/db'
+import { createClient } from '@/utils/supabase/server'
+import { cookies } from 'next/headers'
 import { sendNotificationEmail, generateEmailHTML } from '@/lib/email'
 
 // POST /api/careers/apply - Submit a career application
@@ -16,42 +17,49 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    // Validate email
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-    if (!emailRegex.test(email)) {
-      return NextResponse.json({ error: 'Please enter a valid email address' }, { status: 400 })
-    }
+    const cookieStore = await cookies()
+    const supabase = createClient(cookieStore)
 
     // Check job exists and is active
-    const job = await db.jobListing.findUnique({ where: { id: jobId } })
-    if (!job) {
+    const { data: job, error: jobError } = await supabase
+      .from('job_listings')
+      .select('title, department, is_active')
+      .eq('id', jobId)
+      .single()
+
+    if (jobError || !job) {
       return NextResponse.json({ error: 'Job listing not found' }, { status: 404 })
     }
-    if (!job.isActive) {
+    if (!job.is_active) {
       return NextResponse.json({ error: 'This position is no longer accepting applications' }, { status: 400 })
     }
 
     // Create the application
-    const application = await db.careerApplication.create({
-      data: {
-        jobId,
-        fullName,
-        email,
-        phone,
-        portfolioUrl: portfolioUrl || null,
-        linkedinUrl: linkedinUrl || null,
-        experience,
-        education,
-        skills,
-        coverLetter: coverLetter || null,
-        status: 'NEW',
-      },
-      include: { job: { select: { title: true, department: true } } },
-    })
+    const { data: application, error: appError } = await supabase
+      .from('career_applications')
+      .insert([
+        {
+          job_id: jobId,
+          full_name: fullName,
+          email,
+          phone,
+          portfolio_url: portfolioUrl,
+          linkedin_url: linkedinUrl,
+          experience,
+          education,
+          skills,
+          cover_letter: coverLetter,
+          status: 'NEW',
+        }
+      ])
+      .select()
+      .single()
+
+    if (appError) throw appError
 
     // Send email notification
     const emailContent = `
-      <div class="field"><div class="label">Job Title</div><div class="value">${application.job.title} (${application.job.department})</div></div>
+      <div class="field"><div class="label">Job Title</div><div class="value">${job.title} (${job.department})</div></div>
       <div class="field"><div class="label">Applicant Name</div><div class="value">${fullName}</div></div>
       <div class="field"><div class="label">Email</div><div class="value">${email}</div></div>
       <div class="field"><div class="label">Phone</div><div class="value">${phone}</div></div>
@@ -64,7 +72,7 @@ export async function POST(request: NextRequest) {
     `;
     
     await sendNotificationEmail({
-      subject: `New Job Application: ${fullName} for ${application.job.title}`,
+      subject: `New Job Application: ${fullName} for ${job.title}`,
       html: generateEmailHTML('New Career Application', emailContent)
     });
 
@@ -72,7 +80,7 @@ export async function POST(request: NextRequest) {
       {
         data: {
           id: application.id,
-          jobTitle: application.job.title,
+          jobTitle: job.title,
           status: application.status,
           message: 'Application submitted successfully! We will review your application and get back to you.',
         },
