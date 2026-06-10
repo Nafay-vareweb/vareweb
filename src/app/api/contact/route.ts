@@ -7,7 +7,7 @@ import { sendNotificationEmail, generateEmailHTML } from '@/lib/email'
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json()
-    const { name, email, phone, serviceType, message } = body
+    const { name, email, phone, serviceType, message, business, budget } = body
 
     if (!name || !email || !message) {
       return NextResponse.json(
@@ -19,6 +19,10 @@ export async function POST(request: NextRequest) {
     const cookieStore = await cookies()
     const supabase = createClient(cookieStore)
 
+    // Append business and budget to message if those columns don't exist in DB
+    // Or just try to insert them if they do. For now, let's include them in the insert
+    // but handle potential errors or just keep them in the email.
+    
     const { data: submission, error } = await supabase
       .from('contact_submissions')
       .insert([
@@ -26,8 +30,8 @@ export async function POST(request: NextRequest) {
           name,
           email,
           phone: phone || null,
-          service_type: serviceType || null,
-          message,
+          service_type: serviceType || budget || null,
+          message: `${message}${business ? `\n\nBusiness: ${business}` : ''}${budget ? `\nBudget: ${budget}` : ''}`,
         }
       ])
       .select()
@@ -39,13 +43,13 @@ export async function POST(request: NextRequest) {
     const emailContent = `
       <div class="field"><div class="label">Name</div><div class="value">${name}</div></div>
       <div class="field"><div class="label">Email</div><div class="value">${email}</div></div>
-      <div class="field"><div class="label">Phone</div><div class="value">${phone || 'N/A'}</div></div>
-      <div class="field"><div class="label">Service Type</div><div class="value">${serviceType || 'General Inquiry'}</div></div>
+      <div class="field"><div class="label">Business</div><div class="value">${business || 'N/A'}</div></div>
+      <div class="field"><div class="label">Budget</div><div class="value">${budget || 'N/A'}</div></div>
       <div class="field"><div class="label">Message</div><div class="value">${message}</div></div>
     `;
     
     await sendNotificationEmail({
-      subject: `New Contact Request from ${name}`,
+      subject: `New Project Inquiry from ${name}`,
       html: generateEmailHTML('New Project Inquiry', emailContent)
     });
 

@@ -6,8 +6,24 @@ import { Rocket, X, ArrowRight, Tag } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 
-export default function AnimatedDiscountModal() {
-  const [isOpen, setIsOpen] = useState(false);
+interface AnimatedDiscountModalProps {
+  isOpen?: boolean;
+  onClose?: () => void;
+  showDefaultTriggers?: boolean;
+}
+
+export default function AnimatedDiscountModal({ 
+  isOpen: externalOpen, 
+  onClose: externalClose, 
+  showDefaultTriggers = true 
+}: AnimatedDiscountModalProps) {
+  const [internalOpen, setInternalOpen] = useState(false);
+  const isOpen = externalOpen !== undefined ? externalOpen : internalOpen;
+  
+  const setIsOpen = (val: boolean) => {
+    if (externalClose && !val) externalClose();
+    setInternalOpen(val);
+  };
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showRocketAnim, setShowRocketAnim] = useState(false);
   const [formData, setFormData] = useState({ name: '', email: '', phone: '', company: '' });
@@ -102,31 +118,33 @@ export default function AnimatedDiscountModal() {
 
   return (
     <>
-      {/* Desktop Left-aligned vertical bar */}
-      <div 
-        className="hidden md:flex fixed left-0 top-[40%] -translate-y-1/2 z-[45] h-auto py-8 w-[4.5rem] pl-2 bg-gradient-to-t from-[#EC008C] to-purple-600 cursor-pointer items-center justify-center rounded-r-2xl border-r border-y border-white/20 shadow-[0_0_20px_rgba(236,0,140,0.5)] transition-all hover:w-[5rem] hover:bg-gradient-to-t hover:from-[#EC008C] hover:to-cyan-500 group"
-        onClick={() => setIsOpen(true)}
-      >
-        <div className="flex flex-col items-center gap-4 text-white -rotate-180" style={{ writingMode: 'vertical-rl' }}>
-          <span className="font-black tracking-[0.15em] text-lg uppercase whitespace-nowrap group-hover:text-amber-300 transition-colors drop-shadow-md">
-            Avail 30% Off
-          </span>
-          <Tag className="w-5 h-5 animate-pulse drop-shadow-md mt-2" />
-        </div>
-      </div>
-
-      {/* Mobile/Tablet button floating on the right */}
-      <div 
-        className="md:hidden fixed bottom-6 right-6 z-[50]"
-      >
-        <button
+      {showDefaultTriggers && (
+        <div 
+          className="hidden md:flex fixed left-0 top-[40%] -translate-y-1/2 z-[45] h-auto py-8 w-[4.5rem] pl-2 bg-gradient-to-t from-[#EC008C] to-purple-600 cursor-pointer items-center justify-center rounded-r-2xl border-r border-y border-white/20 shadow-[0_0_20px_rgba(236,0,140,0.5)] transition-all hover:w-[5rem] hover:bg-gradient-to-t hover:from-[#EC008C] hover:to-cyan-500 group"
           onClick={() => setIsOpen(true)}
-          className="flex items-center justify-center gap-2 bg-gradient-to-r from-[#EC008C] to-purple-600 text-white px-6 py-3 rounded-full font-black tracking-wider shadow-[0_0_20px_rgba(236,0,140,0.6)] border border-white/30 animate-bounce"
         >
-          <Tag className="w-5 h-5" />
-          <span>30% OFF</span>
-        </button>
-      </div>
+          <div className="flex flex-col items-center gap-4 text-white -rotate-180" style={{ writingMode: 'vertical-rl' }}>
+            <span className="font-black tracking-[0.15em] text-lg uppercase whitespace-nowrap group-hover:text-amber-300 transition-colors drop-shadow-md">
+              Avail 30% Off
+            </span>
+            <Tag className="w-5 h-5 animate-pulse drop-shadow-md mt-2" />
+          </div>
+        </div>
+      )}
+
+      {showDefaultTriggers && (
+        <div 
+          className="md:hidden fixed bottom-6 right-6 z-[50]"
+        >
+          <button
+            onClick={() => setIsOpen(true)}
+            className="flex items-center justify-center gap-2 bg-gradient-to-r from-[#EC008C] to-purple-600 text-white px-6 py-3 rounded-full font-black tracking-wider shadow-[0_0_20px_rgba(236,0,140,0.6)] border border-white/30 animate-bounce"
+          >
+            <Tag className="w-5 h-5" />
+            <span>30% OFF</span>
+          </button>
+        </div>
+      )}
 
       <AnimatePresence>
         {isOpen && (

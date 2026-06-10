@@ -95,7 +95,7 @@ export default function Navigation() {
           <div className="flex items-center justify-between h-20">
             {/* Logo (bare image) */}
             <Link href="/" className="group">
-              <Image src="/logo.png" alt="VareWeb logo" width={80} height={80} className="object-contain" />
+              <Image src="/Vareweb_logo_light_bg_1.png" alt="VareWeb logo" width={80} height={80} className="object-contain" />
             </Link>
 
             {/* Desktop Navigation */}
@@ -140,7 +140,8 @@ export default function Navigation() {
             {/* CTA Button */}
             <Link
               href="/contact"
-              className="hidden lg:inline-flex px-6 py-2.5 text-xs font-bold uppercase tracking-widest text-white gradient-purple rounded-xl hover:shadow-[0_0_30px_rgba(124,77,187,0.4)] transform hover:-translate-y-1 transition-all duration-300 items-center justify-center border border-white/100"
+              className="hidden lg:inline-flex px-6 py-2.5 text-xs font-bold uppercase tracking-widest text-white rounded-xl hover:shadow-[0_0_30px_rgba(236,0,140,0.4)] transform hover:-translate-y-1 transition-all duration-300 items-center justify-center border border-white/20"
+              style={{ background: 'linear-gradient(135deg, #EC008C, #633585)' }}
             >
               Get a Quote
             </Link>

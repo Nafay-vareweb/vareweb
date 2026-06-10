@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import gsap from 'gsap';
@@ -32,10 +32,32 @@ export default function BlogPostPage() {
   const slug = params.slug as string;
   const [blog, setBlog] = useState<BlogPost | null>(null);
   const [recentBlogs, setRecentBlogs] = useState<BlogPost[]>([]);
-  const [headings, setHeadings] = useState<{ id: string, text: string, level: number }[]>([]);
   const [loading, setLoading] = useState(true);
   const [notFound, setNotFound] = useState(false);
   const contentRef = useRef<HTMLDivElement>(null);
+
+  const headings = useMemo(() => {
+    if (!blog?.content) {
+      return [] as { id: string; text: string; level: number }[];
+    }
+
+    const headingRegex = /^(#{2,3})\s+(.+)$/gm;
+    let match;
+    const extractedHeadings: { id: string; text: string; level: number }[] = [];
+
+    while ((match = headingRegex.exec(blog.content)) !== null) {
+      const level = match[1].length;
+      const text = match[2].replace(/(\*\*|__|\*|_)/g, '').trim();
+      const id = text
+        .toLowerCase()
+        .replace(/[^\w\s-]/g, '')
+        .replace(/[\s_-]+/g, '-')
+        .replace(/^-+|-+$/g, '');
+      extractedHeadings.push({ id, text, level });
+    }
+
+    return extractedHeadings;
+  }, [blog]);
 
   useEffect(() => {
     // Fetch the specific blog post
@@ -63,22 +85,6 @@ export default function BlogPostPage() {
       .finally(() => setLoading(false));
   }, [slug]);
 
-  useEffect(() => {
-    if (blog?.content) {
-      // Extract H2 and H3 headings
-      const headingRegex = /^(#{2,3})\s+(.+)$/gm;
-      let match;
-      const extractedHeadings = [];
-      while ((match = headingRegex.exec(blog.content)) !== null) {
-        const level = match[1].length;
-        // Strip out bold/italic markers from TOC text
-        const text = match[2].replace(/(\*\*|__|\*|_)/g, '').trim();
-        const id = text.toLowerCase().replace(/[^\w\s-]/g, '').replace(/[\s_-]+/g, '-').replace(/^-+|-+$/g, '');
-        extractedHeadings.push({ id, text, level });
-      }
-      setHeadings(extractedHeadings);
-    }
-  }, [blog]);
 
   useEffect(() => {
     if (contentRef.current) {
@@ -333,7 +339,7 @@ export default function BlogPostPage() {
                       img: ({node, ...props}) => (
                         <figure className="my-16 relative rounded-[2rem] overflow-hidden border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.4)] group">
                           <div className="absolute inset-0 bg-gradient-to-tr from-[#a16cf0]/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 z-10 pointer-events-none"></div>
-                          <img className="w-full h-auto object-cover transform transition-transform duration-1000 group-hover:scale-[1.03]" {...props} />
+                          <img alt={props.alt || ''} className="w-full h-auto object-cover transform transition-transform duration-1000 group-hover:scale-[1.03]" {...props} />
                         </figure>
                       ),
                       code: ({node, inline, ...props}: any) => {

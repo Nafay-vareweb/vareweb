@@ -5,6 +5,7 @@ import { Toaster } from "@/components/ui/toaster";
 import ClientLoader from "@/components/ClientLoader";
 import CustomCursor from "@/components/CustomCursor";
 import Footer from "@/components/Footer";
+import TitleRotator from "@/components/TitleRotator";
 
 const outfit = Outfit({
   variable: "--font-outfit",
@@ -113,6 +114,7 @@ export default function RootLayout({
         className={`${outfit.variable} ${jetbrainsMono.variable} antialiased bg-background text-foreground`}
       >
         <ClientLoader>
+          <TitleRotator />
           {children}
           <Footer />
         </ClientLoader>
