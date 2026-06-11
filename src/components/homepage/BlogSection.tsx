@@ -1,39 +1,11 @@
-'use client';
-import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { BlogPost } from '@/lib/blog';
 
-type BlogPost = {
-  id: string;
-  title: string;
-  slug: string;
-  excerpt?: string;
-  featuredImage?: string;
-  authorName?: string;
-  publishedAt?: string;
+type BlogSectionProps = {
+  posts: BlogPost[];
 };
 
-export default function BlogSection() {
-  const [posts, setPosts] = useState<BlogPost[] | null>(null);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    let mounted = true;
-    setLoading(true);
-    fetch('/api/blogs?status=PUBLISHED&limit=3')
-      .then((res) => res.json())
-      .then((data) => {
-        if (!mounted) return;
-        setPosts(data?.data || []);
-      })
-      .catch(() => {
-        if (!mounted) return;
-        setPosts([]);
-      })
-      .finally(() => mounted && setLoading(false));
-
-    return () => { mounted = false };
-  }, []);
-
+export default function BlogSection({ posts }: BlogSectionProps) {
   return (
     <section className="py-20 sm:py-24 bg-transparent">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -44,15 +16,11 @@ export default function BlogSection() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {loading && Array.from({ length: 3 }).map((_, i) => (
-            <div key={i} className="animate-pulse rounded-2xl bg-white/[0.02] p-6 h-56" />
-          ))}
-
-          {!loading && posts && posts.length === 0 && (
+          {posts.length === 0 && (
             <div className="col-span-3 rounded-2xl bg-white/[0.02] p-8 text-center">No recent posts.</div>
           )}
 
-          {!loading && posts && posts.map((post) => (
+          {posts.map((post) => (
             <Link key={post.id} href={`/blog/${post.slug}`} className="group block rounded-2xl overflow-hidden border border-white/6 bg-[#0b0710] hover:shadow-2xl transition-shadow">
               <div className="relative h-44 bg-cover bg-center" style={{ backgroundImage: post.featuredImage ? `linear-gradient(180deg, rgba(0,0,0,0.3), rgba(0,0,0,0.6)), url(${post.featuredImage})` : undefined }}>
                 <div className="absolute inset-0 p-4 flex items-end">

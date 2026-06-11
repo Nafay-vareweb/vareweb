@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { useParams } from 'next/navigation';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Navigation from '@/components/Navigation';
@@ -11,15 +10,16 @@ import {
   Layers, ArrowRight, CheckCircle, Zap, Code, Search,
   BarChart3, BookOpen, ChevronDown, Target,
 } from 'lucide-react';
-import { servicesData, type ServiceData } from './data';
+import { type ServiceData } from './data';
 import layouts from '@/components/ServiceLayouts';
 
 gsap.registerPlugin(ScrollTrigger);
 
-export default function ServiceDetailClient() {
-  const params = useParams();
-  const slug = params.slug as string;
-  const service = servicesData.find((s) => s.slug === slug);
+type ServiceDetailClientProps = {
+  service: ServiceData;
+};
+
+export default function ServiceDetailClient({ service }: ServiceDetailClientProps) {
 
   const heroRef = useRef<HTMLElement>(null);
   const overviewRef = useRef<HTMLElement>(null);

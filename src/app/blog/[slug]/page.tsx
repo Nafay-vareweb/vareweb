@@ -1,117 +1,35 @@
-'use client';
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import { getPublishedBlogBySlug } from '@/lib/blog';
+import BlogPostClient from '@/app/blog/BlogPostClient';
 
-import { useEffect, useMemo, useRef, useState } from 'react';
-import Link from 'next/link';
-import { useParams } from 'next/navigation';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import ReactMarkdown from 'react-markdown';
-import Navigation from '@/components/Navigation';
-import ParticleBackground from '@/components/ParticleBackground';
-import { ArrowLeft, Calendar, User, Tag, Share2, Facebook, Twitter, Linkedin, ChevronRight } from 'lucide-react';
+export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
+  const { blog } = await getPublishedBlogBySlug(params.slug);
 
-gsap.registerPlugin(ScrollTrigger);
+  if (!blog) {
+    return {
+      title: 'Post Not Found | VareWeb',
+      description: 'The requested blog post could not be found.',
+    };
+  }
 
-interface BlogPost {
-  id: string;
-  title: string;
-  slug: string;
-  excerpt: string;
-  content: string;
-  category: string;
-  tags: string;
-  featuredImage: string;
-  authorName: string;
-  publishedAt: string;
-  createdAt: string;
-  status: string;
+  return {
+    title: `${blog.title} | VareWeb`,
+    description: blog.excerpt || 'Explore expert insights on web design, development, and conversion-driven strategy from VareWeb.',
+    openGraph: {
+      title: blog.title,
+      description: blog.excerpt || 'Explore expert insights on web design, development, and conversion-driven strategy from VareWeb.',
+      type: 'article',
+    },
+  };
 }
 
-export default function BlogPostPage() {
-  const params = useParams();
-  const slug = params.slug as string;
-  const [blog, setBlog] = useState<BlogPost | null>(null);
-  const [recentBlogs, setRecentBlogs] = useState<BlogPost[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [notFound, setNotFound] = useState(false);
-  const contentRef = useRef<HTMLDivElement>(null);
+export default async function BlogPostPage({ params }: { params: { slug: string } }) {
+  const { blog, recentBlogs } = await getPublishedBlogBySlug(params.slug);
+  if (!blog) notFound();
 
-  const headings = useMemo(() => {
-    if (!blog?.content) {
-      return [] as { id: string; text: string; level: number }[];
-    }
-
-    const headingRegex = /^(#{2,3})\s+(.+)$/gm;
-    let match;
-    const extractedHeadings: { id: string; text: string; level: number }[] = [];
-
-    while ((match = headingRegex.exec(blog.content)) !== null) {
-      const level = match[1].length;
-      const text = match[2].replace(/(\*\*|__|\*|_)/g, '').trim();
-      const id = text
-        .toLowerCase()
-        .replace(/[^\w\s-]/g, '')
-        .replace(/[\s_-]+/g, '-')
-        .replace(/^-+|-+$/g, '');
-      extractedHeadings.push({ id, text, level });
-    }
-
-    return extractedHeadings;
-  }, [blog]);
-
-  useEffect(() => {
-    // Fetch the specific blog post
-    fetch(`/api/blogs?slug=${slug}&status=PUBLISHED`)
-      .then((r) => r.json())
-      .then((data) => {
-        const posts = data.data || [];
-        if (posts.length > 0) {
-          setBlog(posts[0]);
-          
-          // Fetch other recent blogs for the sidebar
-          fetch('/api/blogs?status=PUBLISHED&limit=4')
-            .then(r => r.json())
-            .then(recentData => {
-              const recentPosts = recentData.data || [];
-              setRecentBlogs(recentPosts.filter((p: BlogPost) => p.slug !== slug).slice(0, 3));
-            });
-        } else {
-          setNotFound(true);
-        }
-      })
-      .catch(() => {
-        setNotFound(true);
-      })
-      .finally(() => setLoading(false));
-  }, [slug]);
-
-
-  useEffect(() => {
-    if (contentRef.current) {
-      const ctx = gsap.context(() => {
-        gsap.fromTo(
-          contentRef.current!.querySelectorAll('.blog-animate'),
-          { y: 30, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.6, stagger: 0.1, ease: 'power3.out' }
-        );
-      });
-      return () => ctx.revert();
-    }
-  }, [!loading]);
-
-  const formatDate = (dateStr: string) => {
-    if (!dateStr) return '';
-    const d = new Date(dateStr);
-    return d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
-  };
-
-  if (loading) {
-    return (
-      <>
-        <Navigation />
-        <main className="pt-32 pb-24 bg-[#1b052f]">
-          <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 animate-pulse">
-            <div className="h-8 bg-white/[0.06] rounded w-48 mb-6" />
+  return <BlogPostClient blog={blog} recentBlogs={recentBlogs} />;
+}
             <div className="h-10 bg-white/[0.06] rounded w-full mb-4" />
             <div className="h-10 bg-white/[0.06] rounded w-3/4 mb-8" />
             <div className="space-y-3">

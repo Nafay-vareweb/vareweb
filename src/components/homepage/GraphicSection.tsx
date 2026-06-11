@@ -1,4 +1,6 @@
-import React, { useEffect, useRef, useState } from 'react';
+'use client';
+
+import React, { JSX, useEffect, useRef, useState } from 'react';
 
 const tabs = [
   {

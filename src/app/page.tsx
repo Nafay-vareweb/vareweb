@@ -1,26 +1,26 @@
-'use client';
 import Navigation from '@/components/Navigation';
 import AnimatedMockupPopup from '@/components/AnimatedMockupPopup';
 import MockupReopenButton from '@/components/MockupReopenButton';
-import dynamic from 'next/dynamic';
+import HeroSection from '@/components/homepage/HeroSection';
+import TrustedBySection from '@/components/homepage/TrustedBySection';
+import AboutSection from '@/components/homepage/AboutSection';
+import ServicesSection from '@/components/homepage/ServicesSection';
+import GraphicSection from '@/components/homepage/GraphicSection';
+/* import CaseStudiesSection from '@/components/homepage/CaseStudiesSection'; */
+import VideoReviewsSection from '@/components/homepage/VideoReviewsSection';
+import ProjectsSection from '@/components/homepage/ProjectsSection';
+import BlogSection from '@/components/homepage/BlogSection';
+import FAQTestimonialsSection from '@/components/homepage/FAQTestimonialsSection';
+import OffersSection from '@/components/homepage/OffersSection';
+/* import HowItWorksSection from '@/components/homepage/HowItWorksSection'; */
+import ContactSection from '@/components/homepage/ContactSection';
+import CTABannerSection from '@/components/homepage/CTABannerSection';
+import FloatingCTA from '@/components/homepage/FloatingCTA';
+import { getPublishedBlogPosts } from '@/lib/blog';
 
-const HeroSection = dynamic(() => import('@/components/homepage/HeroSection'), { ssr: false });
-const TrustedBySection = dynamic(() => import('@/components/homepage/TrustedBySection'), { ssr: false });
-const AboutSection = dynamic(() => import('@/components/homepage/AboutSection'), { ssr: false });
-const ServicesSection = dynamic(() => import('@/components/homepage/ServicesSection'), { ssr: false });
-const GraphicSection = dynamic(() => import('@/components/homepage/GraphicSection'), { ssr: false });
-/* const CaseStudiesSection = dynamic(() => import('@/components/homepage/CaseStudiesSection'), { ssr: false }); */
-const VideoReviewsSection = dynamic(() => import('@/components/homepage/VideoReviewsSection'), { ssr: false });
-const ProjectsSection = dynamic(() => import('@/components/homepage/ProjectsSection'), { ssr: false });
-const BlogSection = dynamic(() => import('@/components/homepage/BlogSection'), { ssr: false });
-const FAQTestimonialsSection = dynamic(() => import('@/components/homepage/FAQTestimonialsSection'), { ssr: false });
-const OffersSection = dynamic(() => import('@/components/homepage/OffersSection'), { ssr: false });
-/* const HowItWorksSection = dynamic(() => import('@/components/homepage/HowItWorksSection'), { ssr: false }); */
-const ContactSection = dynamic(() => import('@/components/homepage/ContactSection'), { ssr: false });
-const CTABannerSection = dynamic(() => import('@/components/homepage/CTABannerSection'), { ssr: false });
-const FloatingCTA = dynamic(() => import('@/components/homepage/FloatingCTA'), { ssr: false });
+export default async function HomePage() {
+  const posts = await getPublishedBlogPosts(3);
 
-export default function HomePage() {
   return (
     <main className="relative w-full">
       <Navigation />
@@ -32,14 +32,14 @@ export default function HomePage() {
         <TrustedBySection />
         <AboutSection />
         <ServicesSection />
-     {/*    <CaseStudiesSection /> */}
+        {/* <CaseStudiesSection /> */}
         <ProjectsSection />
         <VideoReviewsSection />
-           <GraphicSection />
+        <GraphicSection />
         <FAQTestimonialsSection />
         <OffersSection />
-    {/*     <HowItWorksSection /> */}
-        <BlogSection />
+        {/* <HowItWorksSection /> */}
+        <BlogSection posts={posts} />
         <ContactSection />
         <CTABannerSection />
       </div>

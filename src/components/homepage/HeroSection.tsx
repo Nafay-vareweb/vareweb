@@ -93,8 +93,7 @@ export default function HeroSection() {
         {/* Floating Particles */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
           {particles.map((particle, i) => (
-            <div
-              key={i}
+            <div key={i}
               className="absolute rounded-full bg-white/20 blur-[1px] animate-float-particle"
               style={{
                 width: particle.width,
