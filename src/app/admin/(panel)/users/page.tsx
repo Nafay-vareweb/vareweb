@@ -48,7 +48,7 @@ export default function AdminUsersPage() {
 
   // Create user dialog
   const [showCreateDialog, setShowCreateDialog] = useState(false)
-  const [newUser, setNewUser] = useState({ username: '', password: '', name: '', email: '', role: 'CV_CHECKER' })
+  const [newUser, setNewUser] = useState({ email: '', password: '', name: '', role: 'CV_CHECKER' })
   const [creating, setCreating] = useState(false)
 
   // Edit user dialog
@@ -87,7 +87,7 @@ export default function AdminUsersPage() {
 
   // Create user
   const handleCreate = async () => {
-    if (!newUser.username || !newUser.password || !newUser.name || !newUser.role) {
+    if (!newUser.email || !newUser.password || !newUser.name || !newUser.role) {
       toast.error('Please fill all required fields')
       return
     }
@@ -103,7 +103,7 @@ export default function AdminUsersPage() {
       if (res.ok) {
         toast.success('User created successfully!')
         setShowCreateDialog(false)
-        setNewUser({ username: '', password: '', name: '', email: '', role: 'CV_CHECKER' })
+        setNewUser({ email: '', password: '', name: '', role: 'CV_CHECKER' })
         fetchUsers()
       } else {
         const json = await res.json()
@@ -318,16 +318,12 @@ export default function AdminUsersPage() {
               <Input value={newUser.name} onChange={(e) => setNewUser(p => ({ ...p, name: e.target.value }))} placeholder="John Doe" className="dark:bg-slate-800/50 dark:border-slate-700" />
             </div>
             <div className="space-y-2">
-              <Label className="dark:text-slate-400">Username *</Label>
-              <Input value={newUser.username} onChange={(e) => setNewUser(p => ({ ...p, username: e.target.value }))} placeholder="johndoe" className="dark:bg-slate-800/50 dark:border-slate-700" />
+              <Label className="dark:text-slate-400">Email *</Label>
+              <Input type="email" value={newUser.email} onChange={(e) => setNewUser(p => ({ ...p, email: e.target.value }))} placeholder="john@example.com" className="dark:bg-slate-800/50 dark:border-slate-700" />
             </div>
             <div className="space-y-2">
               <Label className="dark:text-slate-400">Password *</Label>
               <Input type="password" value={newUser.password} onChange={(e) => setNewUser(p => ({ ...p, password: e.target.value }))} placeholder="Min 6 characters" className="dark:bg-slate-800/50 dark:border-slate-700" />
-            </div>
-            <div className="space-y-2">
-              <Label className="dark:text-slate-400">Email</Label>
-              <Input type="email" value={newUser.email} onChange={(e) => setNewUser(p => ({ ...p, email: e.target.value }))} placeholder="john@example.com" className="dark:bg-slate-800/50 dark:border-slate-700" />
             </div>
             <div className="space-y-2">
               <Label className="dark:text-slate-400">Role *</Label>

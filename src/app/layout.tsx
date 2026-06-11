@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Outfit, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
@@ -68,6 +69,12 @@ export default function RootLayout({
         </ClientLoader>
         <CustomCursor />
         <Toaster />
+        <Script
+          src="https://widgets.leadconnectorhq.com/loader.js"
+          data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js"
+          data-widget-id="69baf7cf88f7833fffd22a37"
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   );

@@ -15,7 +15,7 @@ import OffersSection from '@/components/homepage/OffersSection';
 /* import HowItWorksSection from '@/components/homepage/HowItWorksSection'; */
 import ContactSection from '@/components/homepage/ContactSection';
 import CTABannerSection from '@/components/homepage/CTABannerSection';
-import FloatingCTA from '@/components/homepage/FloatingCTA';
+/* import FloatingCTA from '@/components/homepage/FloatingCTA'; */
 import { getPublishedBlogPosts } from '@/lib/blog';
 
 export default async function HomePage() {
@@ -26,7 +26,7 @@ export default async function HomePage() {
       <Navigation />
       <AnimatedMockupPopup />
       <MockupReopenButton />
-      <FloatingCTA />
+      {/* <FloatingCTA /> */}
       <div className="relative w-full">
         <HeroSection />
         <TrustedBySection />

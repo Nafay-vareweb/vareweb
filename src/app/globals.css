@@ -318,7 +318,25 @@
     position: relative;
     border: 2px solid transparent;
     background-clip: padding-box;
-    border-radius: 1rem;
+  }
+
+  .ghl-chat-widget {
+    position: fixed !important;
+    right: 1rem !important;
+    bottom: 1rem !important;
+    left: auto !important;
+    z-index: 999999 !important;
+    max-width: min(100%, 380px) !important;
+  }
+
+  @media (max-width: 640px) {
+    .ghl-chat-widget {
+      right: 0.75rem !important;
+      bottom: 0.75rem !important;
+      max-width: min(100%, 90vw) !important;
+          border-radius: 1rem;
+    }
+  }
   }
 
   .futuristic-border::before {
@@ -352,7 +370,7 @@
     position: -webkit-sticky;
     position: sticky;
   }
-}
+
 
 /* Page Loader Animation */
 @keyframes loader-pulse {
