@@ -8,13 +8,14 @@ const HeroSection = dynamic(() => import('@/components/homepage/HeroSection'), {
 const TrustedBySection = dynamic(() => import('@/components/homepage/TrustedBySection'), { ssr: false });
 const AboutSection = dynamic(() => import('@/components/homepage/AboutSection'), { ssr: false });
 const ServicesSection = dynamic(() => import('@/components/homepage/ServicesSection'), { ssr: false });
-const CaseStudiesSection = dynamic(() => import('@/components/homepage/CaseStudiesSection'), { ssr: false });
+const GraphicSection = dynamic(() => import('@/components/homepage/GraphicSection'), { ssr: false });
+/* const CaseStudiesSection = dynamic(() => import('@/components/homepage/CaseStudiesSection'), { ssr: false }); */
 const VideoReviewsSection = dynamic(() => import('@/components/homepage/VideoReviewsSection'), { ssr: false });
 const ProjectsSection = dynamic(() => import('@/components/homepage/ProjectsSection'), { ssr: false });
 const BlogSection = dynamic(() => import('@/components/homepage/BlogSection'), { ssr: false });
 const FAQTestimonialsSection = dynamic(() => import('@/components/homepage/FAQTestimonialsSection'), { ssr: false });
 const OffersSection = dynamic(() => import('@/components/homepage/OffersSection'), { ssr: false });
-const HowItWorksSection = dynamic(() => import('@/components/homepage/HowItWorksSection'), { ssr: false });
+/* const HowItWorksSection = dynamic(() => import('@/components/homepage/HowItWorksSection'), { ssr: false }); */
 const ContactSection = dynamic(() => import('@/components/homepage/ContactSection'), { ssr: false });
 const CTABannerSection = dynamic(() => import('@/components/homepage/CTABannerSection'), { ssr: false });
 const FloatingCTA = dynamic(() => import('@/components/homepage/FloatingCTA'), { ssr: false });
@@ -31,13 +32,13 @@ export default function HomePage() {
         <TrustedBySection />
         <AboutSection />
         <ServicesSection />
-        <CaseStudiesSection />
+     {/*    <CaseStudiesSection /> */}
         <ProjectsSection />
-        <BlogSection />
         <VideoReviewsSection />
+           <GraphicSection />
         <FAQTestimonialsSection />
         <OffersSection />
-        <HowItWorksSection />
+    {/*     <HowItWorksSection /> */}
         <BlogSection />
         <ContactSection />
         <CTABannerSection />

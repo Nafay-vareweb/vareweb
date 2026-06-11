@@ -83,18 +83,36 @@ export default function AnimatedMockupPopup() {
   return (
     <>
       {/* Backdrop */}
-      <div className="fixed inset-0 z-40 bg-black/50 backdrop-blur-sm" onClick={handleClose} />
+      <div className="fixed inset-0 z-[20000] bg-black/50 backdrop-blur-sm" onClick={handleClose} />
 
       {/* Popup */}
-      <div ref={popupRef} className="mockup-popup fixed inset-0 z-50 flex items-center justify-center px-4 py-6 overflow-x-hidden overflow-y-auto" onClick={handleClose}>
-        <div onClick={e => e.stopPropagation()} className="relative w-full max-w-[min(640px,calc(100vw-3rem))] sm:max-w-[min(720px,calc(100vw-4rem))] max-h-[calc(100vh-80px)] overflow-auto overflow-x-hidden bg-gradient-to-br from-white/10 to-white/[0.02] border border-white/20 rounded-3xl p-6 sm:p-8 backdrop-blur-xl shadow-2xl" style={{ boxShadow: '0 20px 60px rgba(236, 0, 140, 0.2), 0 0 60px rgba(99, 53, 133, 0.1)' }}>
+      <div
+        ref={popupRef}
+        role="dialog"
+        aria-modal="true"
+        className="mockup-popup fixed inset-0 z-[20001] flex items-center justify-center px-4 py-6 overflow-x-hidden overflow-y-auto"
+        onClick={handleClose}
+      >
+        <div
+          onClick={e => e.stopPropagation()}
+          className="relative w-full max-w-[min(640px,calc(100vw-3rem))] sm:max-w-[min(720px,calc(100vw-4rem))] max-h-[calc(100vh-80px)] overflow-auto overflow-x-hidden bg-gradient-to-br from-white/10 to-white/[0.02] border border-white/20 rounded-3xl p-6 sm:p-8 backdrop-blur-xl shadow-2xl"
+          style={{ boxShadow: '0 20px 60px rgba(236, 0, 140, 0.2), 0 0 60px rgba(99, 53, 133, 0.1)' }}
+        >
           {/* Animated background gradient */}
           <div className="absolute inset-0 opacity-30 pointer-events-none overflow-hidden">
             <div className="absolute -top-1/2 -right-1/2 w-72 h-72 sm:w-96 sm:h-96 bg-gradient-to-br from-[#EC008C] to-[#633585] rounded-full blur-3xl animate-pulse" />
           </div>
 
           {/* Close button */}
-          <button type="button" onClick={handleClose} className="absolute top-6 right-6 z-10 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-all duration-300">
+          <button
+            type="button"
+            aria-label="Close mockup popup"
+            onClick={e => {
+              e.stopPropagation();
+              handleClose();
+            }}
+            className="absolute top-6 right-6 z-99 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-all duration-300"
+          >
             <X className="w-5 h-5 text-white" />
           </button>
 

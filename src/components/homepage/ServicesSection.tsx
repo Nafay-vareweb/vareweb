@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -100,16 +100,6 @@ const services = [
     catNum: '09',
   },
   {
-    icon: Shield,
-    title: 'Cyber Security',
-    slug: 'cyber-security',
-    desc: 'Protect your digital assets with enterprise-grade security.',
-    color: 'from-red-500 to-rose-600',
-    tag: 'SSL • FIREWALL',
-    category: 'SECURITY',
-    catNum: '10',
-  },
-  {
     icon: TrendingUp,
     title: 'Digital Marketing',
     slug: 'digital-marketing',
@@ -117,7 +107,7 @@ const services = [
     color: 'from-cyan-500 to-blue-600',
     tag: 'PPC • SOCIAL • EMAIL',
     category: 'MARKETING',
-    catNum: '11',
+    catNum: '10',
   },
   {
     icon: Users,
@@ -388,28 +378,6 @@ export default function ServicesSection() {
         );
       case 9:
         return (
-          <div className="w-72 h-64 relative" style={{ perspective: '1200px' }}>
-            <div className="absolute inset-0 bg-[#0a0a0a] border border-red-500/20 rounded-3xl overflow-hidden shadow-2xl flex flex-col items-center justify-center p-10" style={{ transformStyle: 'preserve-3d', transform: 'rotateX(-5deg) rotateY(15deg)' }}>
-               <div className="relative">
-                  <div className="w-24 h-24 bg-red-500/10 rounded-full flex items-center justify-center border border-red-500/30">
-                     <Shield className="w-12 h-12 text-red-500" />
-                  </div>
-                  <div className="absolute inset-0 border border-red-500/40 rounded-full animate-[ping_3s_infinite]" />
-               </div>
-               <div className="mt-8 space-y-2 w-full">
-                  <div className="h-1 bg-red-500/30 rounded-full w-full overflow-hidden">
-                     <div className="h-full bg-red-500 w-2/3" />
-                  </div>
-                  <div className="flex justify-between">
-                     <span className="text-[9px] text-red-500 font-bold uppercase">Threat Protection</span>
-                     <span className="text-[9px] text-red-500 font-bold">ACTIVE</span>
-                  </div>
-               </div>
-            </div>
-          </div>
-        );
-      case 10:
-        return (
           <div className="w-full max-w-[320px] aspect-[16/11] relative" style={{ perspective: '1200px' }}>
             <div className="absolute inset-0 bg-white/5 border border-white/20 rounded-2xl overflow-hidden shadow-2xl p-5 flex flex-col" style={{ transformStyle: 'preserve-3d', transform: 'rotateX(8deg) rotateY(-8deg)' }}>
                <div className="flex items-center gap-3 mb-6">
@@ -429,7 +397,7 @@ export default function ServicesSection() {
             </div>
           </div>
         );
-      case 11:
+      case 10:
         return (
           <div className="w-64 h-80 relative" style={{ perspective: '1200px' }}>
             <div className="absolute inset-0 bg-white/5 border border-white/20 rounded-[2rem] overflow-hidden shadow-2xl flex flex-col" style={{ transformStyle: 'preserve-3d', transform: 'rotateX(-5deg) rotateY(15deg)' }}>
@@ -452,7 +420,7 @@ export default function ServicesSection() {
             </div>
           </div>
         );
-      case 12:
+      case 11:
         return (
           <div className="w-full max-w-[320px] aspect-[16/11] relative" style={{ perspective: '1200px' }}>
             <div className="absolute inset-0 bg-[#05070c] border border-white/10 rounded-[2rem] overflow-hidden shadow-2xl flex flex-col" style={{ transformStyle: 'preserve-3d', transform: 'rotateX(8deg) rotateY(-6deg)' }}>
@@ -510,7 +478,7 @@ export default function ServicesSection() {
             </div>
           </div>
         );
-      case 13:
+      case 12:
         return (
           <div className="w-full max-w-[320px] aspect-[16/11] relative" style={{ perspective: '1200px' }}>
             <div className="absolute inset-0 bg-[#051107] border border-white/10 rounded-[2rem] overflow-hidden shadow-2xl flex flex-col" style={{ transformStyle: 'preserve-3d', transform: 'rotateX(8deg) rotateY(-6deg)' }}>

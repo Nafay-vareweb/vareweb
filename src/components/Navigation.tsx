@@ -95,7 +95,7 @@ export default function Navigation() {
           <div className="flex items-center justify-between h-20">
             {/* Logo (bare image) */}
             <Link href="/" className="group">
-              <Image src="/Vareweb_logo_light_bg_1.png" alt="VareWeb logo" width={80} height={80} className="object-contain" />
+              <Image src="/white-logo.png" alt="VareWeb logo" width={85} height={85} className="object-contain" />
             </Link>
 
             {/* Desktop Navigation */}
