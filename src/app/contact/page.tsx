@@ -504,6 +504,29 @@ function ContactContent() {
           </div>
         </section>
 
+          {/* What Happens Next Section */}
+        <section className="py-24 relative overflow-hidden mesh-gradient-gold">
+          <div className="absolute inset-0 bg-background/40" />
+          <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 className="text-3xl md:text-4xl font-bold text-white mb-16">What Happens <span className="text-vare-gold">Next?</span></h2>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              {[
+                { icon: Send, title: 'Submission', desc: 'We receive your inquiry and review your project requirements within 24 hours.' },
+                { icon: MessageCircle, title: 'Consultation', desc: 'We schedule a call to deep dive into your vision and technical needs.' },
+                { icon: CheckCircle2, title: 'Transformation', desc: 'Receive a tailored roadmap and proposal to bring your project to life.' }
+              ].map((step, i) => (
+                <div key={i} className="group p-8 rounded-3xl glass-card border border-white/5 hover:border-vare-gold/20 transition-all duration-500">
+                  <div className="w-16 h-16 rounded-2xl bg-white/5 flex items-center justify-center mx-auto mb-8 text-vare-gold border border-white/5 group-hover:scale-110 transition-transform">
+                    <step.icon className="w-8 h-8" />
+                  </div>
+                  <h3 className="text-xl font-bold text-white mb-4">{step.title}</h3>
+                  <p className="text-white/50 leading-relaxed">{step.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* Calendar Booking Section */}
         <section ref={calendarRef} className="py-24 sm:py-32 bg-background relative overflow-hidden">
           <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
@@ -855,29 +878,6 @@ function ContactContent() {
                 </div>
               </div>
 
-            </div>
-          </div>
-        </section>
-
-        {/* What Happens Next Section */}
-        <section className="py-24 relative overflow-hidden mesh-gradient-gold">
-          <div className="absolute inset-0 bg-background/40" />
-          <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h2 className="text-3xl md:text-4xl font-bold text-white mb-16">What Happens <span className="text-vare-gold">Next?</span></h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {[
-                { icon: Send, title: 'Submission', desc: 'We receive your inquiry and review your project requirements within 24 hours.' },
-                { icon: MessageCircle, title: 'Consultation', desc: 'We schedule a call to deep dive into your vision and technical needs.' },
-                { icon: CheckCircle2, title: 'Transformation', desc: 'Receive a tailored roadmap and proposal to bring your project to life.' }
-              ].map((step, i) => (
-                <div key={i} className="group p-8 rounded-3xl glass-card border border-white/5 hover:border-vare-gold/20 transition-all duration-500">
-                  <div className="w-16 h-16 rounded-2xl bg-white/5 flex items-center justify-center mx-auto mb-8 text-vare-gold border border-white/5 group-hover:scale-110 transition-transform">
-                    <step.icon className="w-8 h-8" />
-                  </div>
-                  <h3 className="text-xl font-bold text-white mb-4">{step.title}</h3>
-                  <p className="text-white/50 leading-relaxed">{step.desc}</p>
-                </div>
-              ))}
             </div>
           </div>
         </section>
