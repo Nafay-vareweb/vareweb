@@ -6,8 +6,8 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowRight, Award, Sparkles, Tag } from 'lucide-react';
 import dynamic from 'next/dynamic';
 import Magnetic from './Magnetic';
-const PhoneMockup = dynamic(() => import('./PhoneMockup'), { ssr: false });
-const AnimatedDiscountModal = dynamic(() => import('../AnimatedDiscountModal'), { ssr: false });
+const PhoneMockup = dynamic(() => import('./PhoneMockup'), { ssr: true });
+const AnimatedDiscountModal = dynamic(() => import('../AnimatedDiscountModal'), { ssr: true});
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -159,17 +159,17 @@ export default function HeroSection() {
 
             <h1 ref={headingRef} className="text-5xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-white leading-[1.05] mb-8 opacity-0 tracking-tight">
               <span>Automated</span>
-              <div className="mt-2 relative block sm:inline-block sm:mt-2 sm:mx-2">
+              <span className="mt-2 relative block sm:inline-block sm:mt-2 sm:mx-2">
                 <span className="invisible block whitespace-nowrap">Innovation</span>
                 <span className="absolute left-0 top-0 inline-flex items-baseline text-transparent bg-clip-text bg-gradient-to-r from-[#EC008C] to-[#FF48A5] whitespace-nowrap">
                   <span>{typedText}</span>
                   <span className={`inline-block w-[3px] h-[0.85em] bg-[#EC008C] ml-1 ${phase === 'done' ? 'opacity-0' : 'animate-pulse'}`} />
                 </span>
-              </div>
-              <div className="mt-3">
+              </span>
+              <span className="mt-3 block">
                 <span>Meets Creative </span>
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#EC008C] to-[#633585]">Design</span>
-              </div>
+              </span>
             </h1>
 
             <p ref={subRef} className="max-w-xl text-base sm:text-lg text-white/60 leading-relaxed mb-10 opacity-0">
