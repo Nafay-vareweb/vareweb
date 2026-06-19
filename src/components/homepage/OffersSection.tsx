@@ -60,24 +60,24 @@ export default function HowItWorksSection() {
   }, [reduced]);
 
   return (
-    <section ref={sectionRef} className="py-24 sm:py-32 bg-[#0a0612] relative overflow-hidden">
+    <section ref={sectionRef} className="py-24 sm:py-32 bg-white dark:bg-[#0a0612] relative overflow-hidden">
       {/* Background patterns */}
       <div className="absolute inset-0 mesh-gradient-dark opacity-30" />
-      <div className="absolute inset-0 bg-[#0a0612]/30 backdrop-blur-md" />
+      <div className="absolute inset-0 bg-white/30 dark:bg-transparent backdrop-blur-md" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="flex flex-col lg:flex-row gap-12 items-start mb-20">
           <div className="lg:w-1/2">
-            <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-white/[0.03] text-[#FF48A5] text-xs font-bold uppercase tracking-widest mb-6 border border-white/[0.08]">
+            <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-gray-50 dark:bg-white/5 text-[#FF48A5] text-xs font-bold uppercase tracking-widest mb-6 border border-gray-200 dark:border-white/[0.08]">
               The Vare Difference
             </span>
-            <h2 className="text-5xl md:text-7xl font-black text-white leading-[1.1]">
+            <h2 className="text-5xl md:text-7xl font-black text-gray-900 dark:text-white leading-[1.1]">
               DIGITAL SOLUTIONS <br />
               BUILT FOR <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#EC008C] to-[#FF48A5]">WHAT'S NEXT</span>
             </h2>
           </div>
           <div className="lg:w-1/2 lg:pt-12">
-            <p className="text-white/40 text-lg md:text-xl font-medium max-w-xl leading-relaxed">
+            <p className="text-gray-500 dark:text-white/50 text-lg md:text-xl font-medium max-w-xl leading-relaxed">
               VareWeb offers technical ecosystems tailored to the future demands of your industry — from high-performance web architecture to brand scaling — helping you optimize reach, reduce friction, and meet visionary goals.
             </p>
           </div>

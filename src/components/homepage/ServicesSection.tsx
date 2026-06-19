@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -626,10 +626,10 @@ export default function ServicesSection() {
   };
 
   return (
-    <section id="services" ref={sectionRef} className="py-32 bg-[#5B2C68]  relative">
+    <section id="services" ref={sectionRef} className="py-32 bg-gray-50 dark:bg-[#0f0820] relative">
       {/* Background */}
       <div className="absolute inset-0 mesh-gradient-dark opacity-20 pointer-events-none" />
-      <div className="absolute inset-0 bg-[#090510]/30 backdrop-blur-md pointer-events-none" />
+      <div className="absolute inset-0 bg-white/30 dark:bg-transparent backdrop-blur-md pointer-events-none" />
       
       {/* Animated Orbs - reduced size for performance */}
       <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-vare-purple/15 rounded-full blur-[120px] animate-pulse" />
@@ -638,13 +638,13 @@ export default function ServicesSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
         {/* Header */}
         <div className="svc-header text-center mb-20">
-          <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-[#FF48A5] text-xs font-bold uppercase tracking-widest mb-8">
+          <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/[0.08] text-[#FF48A5] text-xs font-bold uppercase tracking-widest mb-8">
             Core Infrastructure
           </span>
-          <h2 className="text-5xl md:text-7xl lg:text-8xl font-black text-white mb-8 leading-tight">
+          <h2 className="text-5xl md:text-7xl lg:text-8xl font-black text-gray-900 dark:text-white mb-8 leading-tight">
             Innovative <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#EC008C] to-[#FF48A5]">Solutions</span>
           </h2>
-          <p className="text-white/40 max-w-2xl mx-auto text-lg md:text-xl font-medium">
+          <p className="text-gray-400 dark:text-white/40 max-w-2xl mx-auto text-lg md:text-xl font-medium">
             Propelling brands into the future through elite technical architecture and visionary design.
           </p>
         </div>
@@ -668,21 +668,16 @@ export default function ServicesSection() {
                   <div
                     className={`relative p-6 rounded-2xl border transition-all duration-500 ${
                       activeIndex === i
-                        ? 'bg-gradient-to-r from-white/10 to-white/5 border-white/30 shadow-[0_0_40px_rgba(124,77,187,0.3)]'
-                        : 'bg-white/[0.03] border-white/10 hover:border-white/20'
+                        ? 'bg-white dark:bg-white/[0.04] border-gray-300 dark:border-white/10 shadow-[0_0_40px_rgba(124,77,187,0.15)]'
+                        : 'bg-white dark:bg-white/[0.04] border-gray-200 dark:border-white/[0.08] hover:border-gray-300 dark:hover:border-white/10'
                     }`}
-                    style={{
-                      background: activeIndex === i 
-                        ? 'linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.02) 100%)'
-                        : 'rgba(255,255,255,0.02)'
-                    }}
                   >
                     {/* Active Indicator Line */}
                     <div
                       className={`absolute left-0 top-0 bottom-0 w-1 rounded-full transition-all duration-500 ${
                         activeIndex === i
                           ? `bg-gradient-to-b ${service.color}`
-                          : 'bg-white/10'
+                          : 'bg-gray-200 dark:bg-white/[0.08]'
                       }`}
                     />
 
@@ -699,13 +694,13 @@ export default function ServicesSection() {
                             <service.icon className="w-5 h-5 text-white" />
                           </div>
                           <h3 className={`font-black tracking-tight transition-colors duration-500 truncate ${
-                            activeIndex === i ? 'text-vare-gold text-lg' : 'text-white text-base group-hover:text-vare-purple-light'
+                            activeIndex === i ? 'text-vare-gold text-lg' : 'text-gray-900 dark:text-white text-base group-hover:text-vare-purple-light'
                           }`}>
                             {service.title}
                           </h3>
                         </div>
                         <p className={`text-sm font-medium leading-relaxed transition-all duration-500 ${
-                          activeIndex === i ? 'text-white/70 line-clamp-none' : 'text-white/50 group-hover:text-white/60 line-clamp-2'
+                          activeIndex === i ? 'text-gray-600 dark:text-white/60 line-clamp-none' : 'text-gray-500 dark:text-white/50 group-hover:text-gray-600 dark:group-hover:text-white/60 line-clamp-2'
                         }`}>
                           {service.desc}
                         </p>
@@ -717,15 +712,15 @@ export default function ServicesSection() {
                         <ArrowRight className={`hidden lg:block w-5 h-5 flex-shrink-0 transition-all duration-500 ${
                           activeIndex === i
                             ? 'text-vare-gold translate-x-1 opacity-100'
-                            : 'text-white/30 -translate-x-2 opacity-0 group-hover:opacity-60 group-hover:translate-x-0'
+                            : 'text-gray-400 dark:text-white/40 -translate-x-2 opacity-0 group-hover:opacity-60 group-hover:translate-x-0'
                         }`} onClick={(e) => {
                           e.stopPropagation();
                           router.push(`/services/${service.slug || ''}`);
                         }} />
                         
                         {/* Mobile Toggle Arrow */}
-                        <div className="lg:hidden w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center transition-all duration-500">
-                          <ChevronDown className={`w-5 h-5 text-white/40 transition-transform duration-500 ${activeIndex === i ? 'rotate-180 text-vare-gold' : ''}`} />
+                        <div className="lg:hidden w-8 h-8 rounded-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/[0.08] flex items-center justify-center transition-all duration-500">
+                          <ChevronDown className={`w-5 h-5 text-gray-400 dark:text-white/40 transition-transform duration-500 ${activeIndex === i ? 'rotate-180 text-vare-gold' : ''}`} />
                         </div>
                       </div>
                     </div>
@@ -734,7 +729,7 @@ export default function ServicesSection() {
                     <div className={`lg:hidden overflow-hidden transition-all duration-700 ease-in-out ${
                       activeIndex === i ? 'max-h-[800px] opacity-100 mt-8' : 'max-h-0 opacity-0'
                     }`}>
-                      <div className="pt-6 border-t border-white/10 flex flex-col items-center">
+                      <div className="pt-6 border-t border-gray-200 dark:border-white/[0.08] flex flex-col items-center">
                         {/* Interactive Preview for Mobile */}
                         <div 
                           className="w-full flex justify-center py-10 relative group/preview"
@@ -754,14 +749,14 @@ export default function ServicesSection() {
                         {/* Tags for Mobile */}
                         <div className="flex flex-wrap gap-2 mt-12 justify-center">
                           {service.tag.split(' • ').map((tag, j) => (
-                            <span key={j} className="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-white/40 text-[10px] font-bold uppercase tracking-wider">
+                            <span key={j} className="px-3 py-1.5 rounded-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/[0.08] text-gray-400 dark:text-white/40 text-[10px] font-bold uppercase tracking-wider">
                               {tag}
                             </span>
                           ))}
                         </div>
                         
-                        <button 
-                          className="mt-8 w-full py-4 rounded-xl bg-white/5 border border-white/10 text-white/60 text-xs font-black uppercase tracking-widest hover:bg-white/10 transition-colors"
+                        <button
+                          className="mt-8 w-full py-4 rounded-xl bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/[0.08] text-gray-500 dark:text-white/50 text-xs font-black uppercase tracking-widest hover:bg-gray-100 dark:hover:bg-white/[0.08] transition-colors"
                           onClick={(e) => {
                             e.stopPropagation();
                             router.push(`/services/${service.slug || ''}`);
@@ -773,7 +768,7 @@ export default function ServicesSection() {
                     </div>
 
                     {/* Shine Effect */}
-                    <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/[0.05] to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 pointer-events-none" />
+                    <div className="absolute inset-0 bg-gradient-to-r from-transparent via-gray-200/30 dark:via-white/5 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 pointer-events-none" />
                   </div>
                 </div>
               </div>
@@ -782,7 +777,7 @@ export default function ServicesSection() {
 
           {/* Right: Preview Image */}
           <div ref={previewRef} className="hidden lg:block sticky top-32 z-[50]" style={{ height: 'fit-content' }}>
-            <div className="relative rounded-3xl overflow-hidden border border-white/10 h-[700px] bg-gradient-to-br from-white/5 to-white/[0.02]">
+            <div className="relative rounded-3xl overflow-hidden border border-gray-200 dark:border-white/[0.08] h-[700px] bg-gradient-to-br from-gray-50 dark:from-[#0f0820] to-white dark:to-[#0a0612]">
               {/* Animated Background */}
               <div className="absolute inset-0 bg-gradient-to-br from-vare-purple/20 via-transparent to-blue-500/10" />
 
@@ -794,10 +789,10 @@ export default function ServicesSection() {
                   <>
                     {/* Service Info */}
                     <div className="mt-12">
-                      <h3 className="text-3xl font-black text-white text-center mb-4 tracking-tight">
+                      <h3 className="text-3xl font-black text-gray-900 dark:text-white text-center mb-4 tracking-tight">
                         {services[activeIndex].title}
                       </h3>
-                      <p className="text-white/60 text-center text-lg leading-relaxed mb-8 max-w-sm">
+                      <p className="text-gray-500 dark:text-white/50 text-center text-lg leading-relaxed mb-8 max-w-sm">
                         {services[activeIndex].desc}
                       </p>
 
@@ -806,7 +801,7 @@ export default function ServicesSection() {
                         {services[activeIndex].tag.split(' • ').map((tag, i) => (
                           <span
                             key={i}
-                            className="px-4 py-2 rounded-full bg-white/10 border border-white/20 text-white/70 text-xs font-bold uppercase tracking-wider hover:bg-white/15 transition-colors"
+                            className="px-4 py-2 rounded-full bg-gray-100 dark:bg-white/[0.08] border border-gray-200 dark:border-white/[0.08] text-gray-600 dark:text-white/60 text-xs font-bold uppercase tracking-wider hover:bg-gray-200 dark:hover:bg-white/[0.12] transition-colors"
                           >
                             {tag}
                           </span>
@@ -815,7 +810,7 @@ export default function ServicesSection() {
                     </div>
 
                     {/* Category Badge */}
-                    <div className="absolute top-6 right-6 px-4 py-2 rounded-full bg-gradient-to-r from-white/10 to-white/5 border border-white/20 backdrop-blur">
+                    <div className="absolute top-6 right-6 px-4 py-2 rounded-full bg-gradient-to-r from-gray-100 dark:from-white/[0.08] to-gray-50 dark:to-white/5 border border-gray-200 dark:border-white/[0.08] backdrop-blur">
                       <span className={`text-xs font-black uppercase tracking-widest text-transparent bg-clip-text bg-gradient-to-r ${services[activeIndex].color}`}>
                         {services[activeIndex].category}
                       </span>

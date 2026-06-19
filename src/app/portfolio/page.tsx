@@ -479,21 +479,21 @@ function PortfolioContent() {
         {/* ════════════════════════════════════════
             3. PORTFOLIO GRID WITH FILTERS
             ════════════════════════════════════════ */}
-        <section id="portfolio-grid" ref={gridSectionRef} className="py-28 sm:py-32 bg-[#0d0818] relative">
+        <section id="portfolio-grid" ref={gridSectionRef} className="py-28 sm:py-32 bg-white dark:bg-[#0a0612] relative">
           {/* Subtle top gradient */}
-          <div className="absolute top-0 left-0 right-0 h-24 bg-gradient-to-b from-[#12081f] to-transparent pointer-events-none" />
+          <div className="absolute top-0 left-0 right-0 h-24 bg-gradient-to-b from-white dark:from-[#0a0612] to-transparent pointer-events-none" />
 
           <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             {/* Section header */}
             <div className="text-center mb-12">
-              <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-white/[0.06] text-vare-purple-light text-sm font-medium mb-4">
+              <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-gray-100 dark:bg-white/[0.08] text-vare-purple-light text-sm font-medium mb-4">
                 <Layout className="w-4 h-4 mr-1.5" />
                 All Projects
               </span>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4">
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4">
                 Our Creative <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Portfolio</span>
               </h2>
-              <p className="max-w-2xl mx-auto text-white/60 text-lg">
+              <p className="max-w-2xl mx-auto text-gray-500 dark:text-white/50 text-lg">
                 Browse through our diverse collection of projects across multiple industries and disciplines.
               </p>
             </div>
@@ -506,7 +506,7 @@ function PortfolioContent() {
                   onClick={() => setActiveFilter(cat)}
                   className={`inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 cursor-pointer ${activeFilter === cat
                       ? 'gradient-purple text-white shadow-lg shadow-purple-500/25 scale-105'
-                      : 'glass-card text-white/60 hover:text-white hover:bg-white/[0.08] hover:shadow-md border border-white/[0.08] hover:border-purple-500/30'
+                      : 'bg-gray-50 dark:bg-white/5 text-gray-500 dark:text-white/50 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/[0.08] hover:shadow-md border border-gray-200 dark:border-white/[0.08] hover:border-purple-500/30'
                     }`}
                 >
                   {cat !== 'All' && categoryIcons[cat]}
@@ -574,10 +574,10 @@ function PortfolioContent() {
                         </span>
                       ))}
                     </div>
-                    <h3 className="text-lg font-bold text-white group-hover:text-vare-purple-light transition-colors duration-300 leading-tight">
+                    <h3 className="text-lg font-bold text-gray-900 dark:text-white group-hover:text-vare-purple-light transition-colors duration-300 leading-tight">
                       {item.title}
                     </h3>
-                    <p className="text-sm text-white/50 mt-2 line-clamp-2 leading-relaxed">
+                    <p className="text-sm text-gray-500 dark:text-white/50 mt-2 line-clamp-2 leading-relaxed">
                       {item.description}
                     </p>
                   </div>
@@ -587,8 +587,8 @@ function PortfolioContent() {
 
             {filteredItems.length === 0 && (
               <div className="text-center py-20">
-                <Layout className="w-12 h-12 text-white/20 mx-auto mb-4" />
-                <p className="text-white/50 text-lg font-medium">No projects found in this category.</p>
+                <Layout className="w-12 h-12 text-gray-300 dark:text-white/30 mx-auto mb-4" />
+                <p className="text-gray-500 dark:text-white/50 text-lg font-medium">No projects found in this category.</p>
               </div>
             )}
           </div>
@@ -661,29 +661,29 @@ function PortfolioContent() {
         {/* ════════════════════════════════════════
             5. CLIENT LOGOS MARQUEE
             ════════════════════════════════════════ */}
-        <section className="py-20 sm:py-24 bg-[#0d0818] relative overflow-hidden">
+        <section className="py-20 sm:py-24 bg-gray-50 dark:bg-[#0f0820] relative overflow-hidden">
           <div className="text-center mb-10">
-            <p className="text-white/50 font-medium text-sm uppercase tracking-widest">
+            <p className="text-gray-500 dark:text-white/50 font-medium text-sm uppercase tracking-widest">
               Trusted by Industry Leaders
             </p>
           </div>
 
           <div ref={marqueeRef} className="relative">
             {/* Fade edges */}
-            <div className="absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-[#0d0818] to-transparent z-10 pointer-events-none" />
-            <div className="absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-[#0d0818] to-transparent z-10 pointer-events-none" />
+            <div className="absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-gray-50 dark:from-[#0f0820] to-transparent z-10 pointer-events-none" />
+            <div className="absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-gray-50 dark:from-[#0f0820] to-transparent z-10 pointer-events-none" />
 
             <div className="marquee-track flex items-center gap-12 whitespace-nowrap w-max">
               {/* Double the logos for seamless loop */}
               {[...clientLogos, ...clientLogos].map((logo, idx) => (
                 <div
                   key={`${logo}-${idx}`}
-                  className="flex items-center gap-2 px-6 py-3 rounded-xl glass-card hover:bg-white/[0.06] transition-colors duration-300 group"
+                  className="flex items-center gap-2 px-6 py-3 rounded-xl bg-white dark:bg-white/[0.04] border border-gray-200 dark:border-white/[0.08] hover:bg-gray-50 dark:hover:bg-white/[0.06] transition-colors duration-300 group shadow-sm dark:shadow-none"
                 >
                   <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-vare-purple to-vare-purple-light flex items-center justify-center text-white font-bold text-xs">
                     {logo.charAt(0)}
                   </div>
-                  <span className="text-white/60 font-semibold text-sm group-hover:text-vare-purple-light transition-colors duration-300">
+                  <span className="text-gray-500 dark:text-white/50 font-semibold text-sm group-hover:text-vare-purple-light transition-colors duration-300">
                     {logo}
                   </span>
                 </div>

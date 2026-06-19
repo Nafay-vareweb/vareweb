@@ -216,11 +216,11 @@ export default function TermsPage() {
         </section>
 
         {/* Content */}
-        <section ref={contentRef} className="flex-1 py-16 md:py-24 bg-[#0d0818]">
+        <section ref={contentRef} className="flex-1 py-16 md:py-24 bg-white dark:bg-[#0a0612]">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             {/* Table of Contents */}
             <div className="glass-card rounded-2xl p-6 sm:p-8 mb-12">
-              <h2 className="text-lg font-bold text-white mb-4 flex items-center gap-2">
+              <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
                 <span className="w-8 h-8 rounded-lg gradient-purple flex items-center justify-center flex-shrink-0">
                   <FileText className="w-4 h-4 text-white" />
                 </span>
@@ -239,7 +239,7 @@ export default function TermsPage() {
                             element.scrollIntoView({ behavior: 'smooth', block: 'start' });
                           }
                         }}
-                        className="block px-3 py-2 text-sm text-white/70 hover:text-[#a78bfa] hover:bg-white/[0.06] rounded-lg transition-all duration-200"
+                        className="block px-3 py-2 text-sm text-gray-600 dark:text-white/60 hover:text-[#a78bfa] hover:bg-gray-100 dark:hover:bg-white/[0.08] rounded-lg transition-all duration-200"
                       >
                         {section.title}
                       </a>
@@ -256,13 +256,13 @@ export default function TermsPage() {
                 id={section.id}
                 className="legal-section mb-10 scroll-mt-28"
               >
-                <h2 className="section-heading text-xl sm:text-2xl font-bold text-white mb-4 flex items-start gap-3">
+                <h2 className="section-heading text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mb-4 flex items-start gap-3">
                   <span className="w-1.5 h-8 rounded-full gradient-purple flex-shrink-0 mt-0.5" />
                   {section.title}
                 </h2>
                 <div className="ml-4 sm:ml-6 space-y-4">
                   {section.content.map((paragraph, idx) => (
-                    <p key={idx} className="content-block text-white/70 leading-relaxed text-[15px]">
+                    <p key={idx} className="content-block text-gray-600 dark:text-white/60 leading-relaxed text-[15px]">
                       {paragraph}
                     </p>
                   ))}
@@ -272,15 +272,15 @@ export default function TermsPage() {
                       <div className="flex items-start gap-3">
                         <MapPin className="w-5 h-5 text-vare-purple-light flex-shrink-0 mt-0.5" />
                         <div>
-                          <p className="text-sm font-semibold text-white">Office Address</p>
-                          <p className="text-sm text-white/70">5400 Preston Oaks Rd, Dallas, TX 75254, USA</p>
+                          <p className="text-sm font-semibold text-gray-900 dark:text-white">Office Address</p>
+                          <p className="text-sm text-gray-600 dark:text-white/60">5400 Preston Oaks Rd, Dallas, TX 75254, USA</p>
                         </div>
                       </div>
                       <div className="flex items-start gap-3">
                         <Phone className="w-5 h-5 text-vare-purple-light flex-shrink-0 mt-0.5" />
                         <div>
-                          <p className="text-sm font-semibold text-white">Phone</p>
-                          <a href="tel:+16592006383" className="text-sm text-white/70 hover:text-[#a78bfa] transition-colors">
+                          <p className="text-sm font-semibold text-gray-900 dark:text-white">Phone</p>
+                          <a href="tel:+16592006383" className="text-sm text-gray-600 dark:text-white/60 hover:text-[#a78bfa] transition-colors">
                             +1 659 200 6383
                           </a>
                         </div>
@@ -288,8 +288,8 @@ export default function TermsPage() {
                       <div className="flex items-start gap-3">
                         <Mail className="w-5 h-5 text-vare-purple-light flex-shrink-0 mt-0.5" />
                         <div>
-                          <p className="text-sm font-semibold text-white">Email</p>
-                          <a href="mailto:legal@vareweb.com" className="text-sm text-white/70 hover:text-[#a78bfa] transition-colors">
+                          <p className="text-sm font-semibold text-gray-900 dark:text-white">Email</p>
+                          <a href="mailto:legal@vareweb.com" className="text-sm text-gray-600 dark:text-white/60 hover:text-[#a78bfa] transition-colors">
                             legal@vareweb.com
                           </a>
                         </div>
@@ -301,11 +301,11 @@ export default function TermsPage() {
             ))}
 
             {/* Separator */}
-            <div className="border-t border-white/[0.08] my-12" />
+            <div className="border-t border-gray-200 dark:border-white/[0.08] my-12" />
 
             {/* Bottom Note */}
             <div className="glass-card rounded-2xl p-6 sm:p-8 text-center">
-              <p className="text-white/70 text-sm leading-relaxed mb-4">
+              <p className="text-gray-600 dark:text-white/60 text-sm leading-relaxed mb-4">
                 These Terms of Service are effective as of July 1, 2025. By using our services, you acknowledge that you have read, understood, and agree to be bound by these Terms.
               </p>
               <Link

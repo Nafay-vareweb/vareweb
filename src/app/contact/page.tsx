@@ -452,7 +452,7 @@ function ContactContent() {
                                 }}
                                 className={`${formInputClass} appearance-none pr-10`}
                               >
-                                {serviceOptions.map(opt => <option key={opt} value={opt} className="bg-[#0a0612]">{opt}</option>)}
+                                {serviceOptions.map(opt => <option key={opt} value={opt} className="bg-white">{opt}</option>)}
                               </select>
                               <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-white/40">
                                 <ArrowRight className="w-4 h-4 rotate-90" />
@@ -761,7 +761,7 @@ function ContactContent() {
                       title="Google Map"
                     />
                   </div>
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0a0612] via-[#0a0612]/20 to-transparent pointer-events-none" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-white dark:from-[#0a0612] via-white/20 to-transparent pointer-events-none" />
 
                   <div className="absolute inset-0 flex items-center justify-center">
                     <div className="text-center group-hover:scale-110 transition-transform duration-500">
@@ -782,7 +782,7 @@ function ContactContent() {
         </section>
 
         {/* Social Media Section */}
-        <section ref={socialRef} className="py-24 sm:py-32 bg-[#090510] relative overflow-hidden">
+        <section ref={socialRef} className="py-24 sm:py-32 bg-white dark:bg-[#0a0612] relative overflow-hidden">
           <div className="absolute inset-0">
             <div className="absolute top-1/2 left-0 w-[500px] h-[500px] bg-vare-purple/10 blur-[120px] rounded-full -translate-y-1/2 -translate-x-1/2" />
             <div className="absolute top-1/2 right-0 w-[500px] h-[500px] bg-vare-gold/5 blur-[120px] rounded-full -translate-y-1/2 translate-x-1/2" />
@@ -792,13 +792,13 @@ function ContactContent() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
 
               <div className="lg:col-span-6 section-header opacity-0">
-                <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-white/[0.03] text-vare-purple-light text-xs font-bold uppercase tracking-widest mb-6 border border-white/[0.08]">
+                <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-gray-50 dark:bg-white/5 text-vare-purple-light text-xs font-bold uppercase tracking-widest mb-6 border border-gray-200 dark:border-white/[0.08]">
                   Digital Footprint
                 </span>
-                <h2 className="text-3xl md:text-5xl font-bold text-white mb-8">
+                <h2 className="text-3xl md:text-5xl font-bold text-gray-900 dark:text-white mb-8">
                   Connect <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple-light to-blue-400">With Us</span>
                 </h2>
-                <p className="text-white/60 text-lg mb-12 leading-relaxed max-w-xl">
+                <p className="text-gray-500 dark:text-white/50 text-lg mb-12 leading-relaxed max-w-xl">
                   Follow our journey and stay updated with the latest trends in digital innovation. We're active across all major platforms.
                 </p>
 
@@ -813,8 +813,8 @@ function ContactContent() {
                         <div className="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center mb-6 group-hover:scale-110 group-hover:bg-white/20 transition-all">
                           <social.icon className="w-6 h-6 text-white" />
                         </div>
-                        <h3 className="text-xl font-bold text-white mb-2">{social.name}</h3>
-                        <p className="text-white/40 text-sm font-medium">{social.followers}</p>
+                        <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">{social.name}</h3>
+                        <p className="text-gray-400 dark:text-white/40 text-sm font-medium">{social.followers}</p>
                       </div>
                     </div>
                   ))}
@@ -828,7 +828,7 @@ function ContactContent() {
 
                   {/* Central Core Orb */}
                   <div className="relative w-48 h-48 rounded-full gradient-purple p-px shadow-[0_0_60px_rgba(124,77,187,0.3)] group-hover:scale-105 transition-transform duration-700">
-                    <div className="w-full h-full rounded-full bg-[#090510] flex items-center justify-center relative overflow-hidden">
+                    <div className="w-full h-full rounded-full bg-white flex items-center justify-center relative overflow-hidden">
                       <div className="absolute inset-0 bg-gradient-to-br from-vare-purple/20 via-transparent to-vare-gold/20" />
                       <div className="absolute inset-0 opacity-30 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.1)_1px,transparent_1px)] bg-[length:12px_12px]" />
                       <div className="relative z-10 w-24 h-24 rounded-full border border-white/10 flex items-center justify-center shadow-inner">
@@ -867,7 +867,7 @@ function ContactContent() {
                         <div className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center">
                           <MapPin className="w-4 h-4 text-white" />
                         </div>
-                        <span className="text-white/80 font-bold text-sm tracking-tight">Dallas, TX HQ</span>
+                        <span className="text-gray-700 dark:text-white/80 font-bold text-sm tracking-tight">Dallas, TX HQ</span>
                       </div>
                     </div>
 

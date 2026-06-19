@@ -9,7 +9,7 @@ export default function ThankYouPage() {
   return (
     <>
       <Navigation />
-      <div className="relative min-h-screen bg-[#0a0612] flex items-center justify-center overflow-hidden">
+      <div className="relative min-h-screen bg-white dark:bg-[#0a0612] flex items-center justify-center overflow-hidden">
         {/* Background Effects */}
         <div className="absolute inset-0 z-0">
           <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-vare-purple/20 blur-[120px] rounded-full mix-blend-screen" />
@@ -30,18 +30,18 @@ export default function ThankYouPage() {
             </div>
           </div>
 
-          <h1 className="text-5xl md:text-7xl font-black text-white mb-6 animate-in slide-in-from-bottom-8 duration-700 delay-150 fill-mode-both">
+          <h1 className="text-5xl md:text-7xl font-black text-gray-900 dark:text-white mb-6 animate-in slide-in-from-bottom-8 duration-700 delay-150 fill-mode-both">
             Thank <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple-light to-blue-400">You!</span>
           </h1>
           
-          <p className="text-xl text-white/70 mb-12 animate-in slide-in-from-bottom-8 duration-700 delay-300 fill-mode-both leading-relaxed">
+          <p className="text-xl text-gray-600 dark:text-white/60 mb-12 animate-in slide-in-from-bottom-8 duration-700 delay-300 fill-mode-both leading-relaxed">
             Your submission has been received. Our team is reviewing your details and will get back to you shortly. We're excited to learn more about your vision!
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-5 animate-in slide-in-from-bottom-8 duration-700 delay-500 fill-mode-both">
             <Link 
               href="/"
-              className="w-full sm:w-auto px-8 py-4 rounded-2xl bg-white/5 border border-white/10 text-white font-bold hover:bg-white/10 hover:border-white/20 transition-all duration-300 flex items-center justify-center gap-3 group"
+              className="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gray-100 dark:bg-white/[0.08] border border-gray-200 dark:border-white/[0.08] text-gray-900 dark:text-white font-bold hover:bg-gray-200 dark:hover:bg-white/10 hover:border-gray-300 dark:hover:border-white/10 transition-all duration-300 flex items-center justify-center gap-3 group"
             >
               <Home className="w-5 h-5 group-hover:scale-110 transition-transform" />
               Back to Home

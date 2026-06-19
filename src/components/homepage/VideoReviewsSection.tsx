@@ -130,21 +130,21 @@ const videoTestimonials = [
 
   return (
     <>
-      <section ref={sectionRef} className="py-24 sm:py-32 relative overflow-hidden mesh-gradient-dark bg-[#0a0612]">
-        <div className="absolute inset-0 bg-[#0a0612]/80" />
+      <section ref={sectionRef} className="py-24 sm:py-32 relative overflow-hidden bg-gray-50 dark:bg-[#0f0820]">
+        <div className="absolute inset-0 bg-gray-50/80 dark:bg-[#0f0820]/80" />
         
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Section Header */}
           <div ref={headerRef} className="text-center mb-20 opacity-0">
-            <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-vare-purple/20 text-[#FF48A5] text-xs font-bold uppercase tracking-widest mb-6 border border-white/10">
+            <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-vare-purple/10 text-[#FF48A5] text-xs font-bold uppercase tracking-widest mb-6 border border-gray-200 dark:border-white/[0.08]">
               <Quote className="w-4 h-4 mr-2 text-vare-gold" />
               Social Proof
             </span>
-            <h2 className="text-3xl sm:text-5xl font-bold text-white mb-6">
+            <h2 className="text-3xl sm:text-5xl font-bold text-gray-900 dark:text-white mb-6">
               Client Video <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#EC008C] to-[#FF48A5]">Reviews</span>
             </h2>
-            <p className="text-white/60 max-w-2xl mx-auto text-lg leading-relaxed">
+            <p className="text-gray-500 dark:text-white/50 max-w-2xl mx-auto text-lg leading-relaxed">
               Real stories from business leaders who scaled with VareWeb
             </p>
           </div>
@@ -162,7 +162,7 @@ const videoTestimonials = [
                 onClick={() => handleVideoClick(video)}
                 onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') handleVideoClick(video); }}
               >
-                <div className="relative h-full glass-card rounded-[32px] overflow-hidden border border-white/10 transition-all duration-500 hover:border-white/20 hover:shadow-2xl hover:shadow-purple-500/20">
+                <div className="relative h-full rounded-[32px] overflow-hidden border border-gray-200 dark:border-white/[0.08] bg-white dark:bg-white/[0.04] transition-all duration-500 hover:border-gray-300 dark:hover:border-white/10 hover:shadow-2xl hover:shadow-purple-500/10">
                   {/* Vertical Thumbnail Area (9:16) */}
                   <div className="relative aspect-[9/16] overflow-hidden bg-gradient-to-br from-[#1a1128] to-[#0a0612]">
                     {/* Thumbnail Image */}

@@ -55,7 +55,7 @@ export default function NotFound() {
   }, []);
 
   return (
-    <div ref={pageRef} className="min-h-screen bg-slate-50 flex items-center justify-center px-4 py-12 relative overflow-hidden">
+    <div ref={pageRef} className="min-h-screen bg-slate-50 dark:bg-[#0f0820] flex items-center justify-center px-4 py-12 relative overflow-hidden">
       <ParticleBackground count={60} interactive={true} zIndex={5} theme="light" />
       {/* Subtle background decoration */}
       <div className="absolute inset-0 pointer-events-none">
@@ -93,12 +93,12 @@ export default function NotFound() {
         </div>
 
         {/* Title */}
-        <h1 className="error-title text-2xl sm:text-3xl font-bold text-slate-900 mb-4">
+        <h1 className="error-title text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-4">
           Page Not Found
         </h1>
 
         {/* Description */}
-        <p className="error-desc text-slate-600 text-base sm:text-lg leading-relaxed mb-10 max-w-md mx-auto">
+        <p className="error-desc text-slate-600 dark:text-white/60 text-base sm:text-lg leading-relaxed mb-10 max-w-md mx-auto">
           Oops! The page you are looking for seems to have wandered off into the digital void. It might have been moved, deleted, or never existed in the first place.
         </p>
 
@@ -113,7 +113,7 @@ export default function NotFound() {
           </Link>
           <button
             onClick={() => window.history.back()}
-            className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-medium text-vare-purple bg-slate-200/50 border border-slate-200 rounded-xl hover:border-vare-purple/30 hover:bg-slate-200 transition-all duration-300"
+            className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-medium text-vare-purple bg-slate-200/50 dark:bg-white/5 border border-slate-200 dark:border-white/[0.08] rounded-xl hover:border-vare-purple/30 hover:bg-slate-200 dark:hover:bg-white/10 transition-all duration-300"
           >
             <ArrowLeft className="w-4 h-4" />
             Go Back
@@ -121,8 +121,8 @@ export default function NotFound() {
         </div>
 
         {/* Quick Links */}
-        <div className="mt-12 pt-8 border-t border-slate-200">
-          <p className="text-xs text-slate-500 mb-4 uppercase tracking-wider font-medium">Popular Pages</p>
+        <div className="mt-12 pt-8 border-t border-slate-200 dark:border-white/[0.08]">
+          <p className="text-xs text-slate-500 dark:text-white/50 mb-4 uppercase tracking-wider font-medium">Popular Pages</p>
           <div className="flex flex-wrap items-center justify-center gap-3">
             {[
               { label: 'Services', href: '/services' },
@@ -134,7 +134,7 @@ export default function NotFound() {
               <Link
                 key={link.href}
                 href={link.href}
-                className="text-xs px-3 py-1.5 rounded-full bg-slate-100 border border-slate-200 text-slate-600 hover:text-vare-purple hover:border-vare-purple/30 transition-all duration-200"
+                className="text-xs px-3 py-1.5 rounded-full bg-slate-100 dark:bg-white/[0.06] border border-slate-200 dark:border-white/[0.08] text-slate-600 dark:text-white/60 hover:text-vare-purple hover:border-vare-purple/30 transition-all duration-200"
               >
                 {link.label}
               </Link>

@@ -376,7 +376,7 @@ ${plan.features.map((f: string) => `• ${f}`).join('\n')}`;
                   className={`px-6 py-3 rounded-xl text-sm font-bold transition-all duration-300 relative overflow-hidden group ${
                     activeCategory === category
                       ? 'text-white'
-                      : 'bg-[#E8E9FF] text-[#312E81] hover:bg-[#D9DAFF]'
+                      : 'bg-[#E8E9FF] dark:bg-white/[0.08] text-[#312E81] dark:text-white/70 hover:bg-[#D9DAFF] dark:hover:bg-white/10'
                   }`}
                 >
                   {activeCategory === category && (

@@ -152,7 +152,7 @@ export default function AnimatedDiscountModal({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[20000] flex items-center justify-center bg-black/80 backdrop-blur-xl p-4 sm:p-6"
+            className="fixed inset-0 z-[20000] flex items-center justify-center bg-black/40 backdrop-blur-xl p-4 sm:p-6"
             onClick={() => setIsOpen(false)}
           >
             <motion.div
@@ -161,12 +161,12 @@ export default function AnimatedDiscountModal({
               animate={{ scale: 1, opacity: 1, rotateY: 0 }}
               exit={{ scale: 0.9, opacity: 0, rotateY: 20 }}
               transition={{ type: "spring", damping: 25, stiffness: 300 }}
-              className="relative w-full max-w-5xl bg-[#0a0f1e] rounded-2xl sm:rounded-[2rem] overflow-x-hidden overflow-y-auto max-h-[90vh] sm:max-h-[calc(100vh-4rem)] border border-white/10 shadow-[0_0_50px_rgba(236,0,140,0.4)] flex flex-col lg:flex-row"
+              className="relative w-full max-w-5xl bg-white dark:bg-[#12081f] rounded-2xl sm:rounded-[2rem] overflow-x-hidden overflow-y-auto max-h-[90vh] sm:max-h-[calc(100vh-4rem)] border border-gray-200 dark:border-white/[0.08] shadow-2xl flex flex-col lg:flex-row"
             >
               {/* Close Button */}
               <button 
                 onClick={() => setIsOpen(false)}
-                className="absolute top-4 right-4 z-[60] w-10 h-10 sm:w-12 sm:h-12 bg-white/10 backdrop-blur-md rounded-full flex items-center justify-center text-white/70 hover:text-white hover:bg-white/20 transition-all border border-white/20"
+                className="absolute top-4 right-4 z-[60] w-10 h-10 sm:w-12 sm:h-12 bg-gray-100 dark:bg-white/[0.08] backdrop-blur-md rounded-full flex items-center justify-center text-gray-500 dark:text-white/50 hover:text-gray-900 dark:hover:text-white hover:bg-gray-200 dark:hover:bg-white/10 transition-all border border-gray-200 dark:border-white/[0.08]"
               >
                 <X className="w-6 h-6" />
               </button>
@@ -214,26 +214,26 @@ export default function AnimatedDiscountModal({
               </div>
 
               {/* Right Side: Form */}
-              <div className="w-full lg:w-1/2 p-6 sm:p-8 lg:p-14 flex flex-col justify-center bg-gradient-to-b from-[#0a0f1e] to-[#0f152a]">
-                <h3 className="text-2xl sm:text-3xl font-bold text-white mb-6 sm:mb-8">Claim Your Discount</h3>
+              <div className="w-full lg:w-1/2 p-6 sm:p-8 lg:p-14 flex flex-col justify-center bg-gradient-to-b from-white to-gray-50 dark:from-[#12081f] dark:to-[#0a0612]">
+                <h3 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-6 sm:mb-8">Claim Your Discount</h3>
                 
                 <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
                   <div className="space-y-1.5">
-                    <label className="text-xs font-bold text-white/50 uppercase tracking-widest pl-1">Full Name</label>
-                    <input required type="text" value={formData.name} onChange={handleNameChange} className="w-full bg-[#151b2e] border border-white/10 rounded-2xl px-5 py-4 text-white caret-[#EC008C] placeholder:text-white/20 focus:outline-none focus:border-[#EC008C] focus:ring-1 focus:ring-[#EC008C] transition-all" placeholder="John Doe" />
+                    <label className="text-xs font-bold text-gray-500 dark:text-white/50 uppercase tracking-widest pl-1">Full Name</label>
+                    <input required type="text" value={formData.name} onChange={handleNameChange} className="w-full bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/[0.08] rounded-2xl px-5 py-4 text-gray-900 dark:text-white caret-[#EC008C] placeholder:text-gray-400 dark:placeholder:text-white/30 focus:outline-none focus:border-[#EC008C] focus:ring-1 focus:ring-[#EC008C] transition-all" placeholder="John Doe" />
                   </div>
                   <div className="space-y-1.5">
-                    <label className="text-xs font-bold text-white/50 uppercase tracking-widest pl-1">Email Address</label>
-                    <input required type="email" value={formData.email} onChange={(e) => setFormData({ ...formData, email: e.target.value })} className="w-full bg-[#151b2e] border border-white/10 rounded-2xl px-5 py-4 text-white caret-cyan-400 placeholder:text-white/20 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-all" placeholder="john@company.com" />
+                    <label className="text-xs font-bold text-gray-500 dark:text-white/50 uppercase tracking-widest pl-1">Email Address</label>
+                    <input required type="email" value={formData.email} onChange={(e) => setFormData({ ...formData, email: e.target.value })} className="w-full bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/[0.08] rounded-2xl px-5 py-4 text-gray-900 dark:text-white caret-cyan-400 placeholder:text-gray-400 dark:placeholder:text-white/30 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-all" placeholder="john@company.com" />
                   </div>
                   <div className="grid grid-cols-2 gap-5">
                     <div className="space-y-1.5">
-                      <label className="text-xs font-bold text-white/50 uppercase tracking-widest pl-1">Phone</label>
-                      <input required type="tel" value={formatPhone(formData.phone)} onChange={handlePhoneChange} className="w-full bg-[#151b2e] border border-white/10 rounded-2xl px-5 py-4 text-white caret-[#EC008C] placeholder:text-white/20 focus:outline-none focus:border-[#EC008C] focus:ring-1 focus:ring-[#EC008C] transition-all" placeholder="(555) 000-0000" />
+                      <label className="text-xs font-bold text-gray-500 dark:text-white/50 uppercase tracking-widest pl-1">Phone</label>
+                      <input required type="tel" value={formatPhone(formData.phone)} onChange={handlePhoneChange} className="w-full bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/[0.08] rounded-2xl px-5 py-4 text-gray-900 dark:text-white caret-[#EC008C] placeholder:text-gray-400 dark:placeholder:text-white/30 focus:outline-none focus:border-[#EC008C] focus:ring-1 focus:ring-[#EC008C] transition-all" placeholder="(555) 000-0000" />
                     </div>
                     <div className="space-y-1.5">
-                      <label className="text-xs font-bold text-white/50 uppercase tracking-widest pl-1">Company</label>
-                      <input type="text" value={formData.company} onChange={(e) => setFormData({ ...formData, company: e.target.value })} className="w-full bg-[#151b2e] border border-white/10 rounded-2xl px-5 py-4 text-white caret-cyan-400 placeholder:text-white/20 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-all" placeholder="Your Brand" />
+                      <label className="text-xs font-bold text-gray-500 dark:text-white/50 uppercase tracking-widest pl-1">Company</label>
+                      <input type="text" value={formData.company} onChange={(e) => setFormData({ ...formData, company: e.target.value })} className="w-full bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/[0.08] rounded-2xl px-5 py-4 text-gray-900 dark:text-white caret-cyan-400 placeholder:text-gray-400 dark:placeholder:text-white/30 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-all" placeholder="Your Brand" />
                     </div>
                   </div>
                   <button 
@@ -241,7 +241,7 @@ export default function AnimatedDiscountModal({
                     type="submit" 
                     className={`w-full mt-6 text-white font-black text-lg py-5 rounded-2xl flex items-center justify-center gap-3 transition-all duration-300 relative overflow-hidden ${
                       isSubmitting 
-                        ? 'bg-[#151b2e] border border-[#EC008C]/30 text-white/50 scale-95' 
+                        ? 'bg-gray-100 border border-[#EC008C]/30 text-gray-400 scale-95'
                         : 'bg-gradient-to-r from-cyan-500 to-[#EC008C] hover:opacity-90 hover:scale-[1.02] shadow-[0_10px_30px_rgba(236,0,140,0.3)]'
                     }`}
                   >
@@ -261,7 +261,7 @@ export default function AnimatedDiscountModal({
                     </span>
                   </button>
                 </form>
-                <p className="text-xs text-white/30 text-center mt-8 px-4 leading-relaxed">
+                <p className="text-xs text-gray-400 dark:text-white/40 text-center mt-8 px-4 leading-relaxed">
                   By submitting, you agree to our Terms of Service and Privacy Policy. Your data is strictly confidential.
                 </p>
               </div>

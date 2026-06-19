@@ -71,41 +71,91 @@
   }
 }
 
+/* ============================================================
+   :root — WHITE / LIGHT THEME (brand purple accents preserved)
+   ============================================================ */
 :root {
   --radius: 0.625rem;
-  --background: #0a0612;
-  --foreground: #e8e4f0;
-  --card: #12081f;
-  --card-foreground: #e8e4f0;
-  --popover: #12081f;
-  --popover-foreground: #e8e4f0;
+  /* Core backgrounds & text */
+  --background: #ffffff;
+  --foreground: #111111;
+  /* Cards & Popovers */
+  --card: #f8f9fa;
+  --card-foreground: #111111;
+  --popover: #ffffff;
+  --popover-foreground: #111111;
+  /* Brand purple kept exactly */
   --primary: #7c4dbb;
   --primary-foreground: #ffffff;
-  --secondary: #1a0e2e;
-  --secondary-foreground: #c4b5e0;
-  --muted: #1a0e2e;
-  --muted-foreground: #8b7da8;
+  /* Secondary / Muted — very light grays */
+  --secondary: #f3f4f6;
+  --secondary-foreground: #374151;
+  --muted: #f3f4f6;
+  --muted-foreground: #6b7280;
+  /* Accent stays purple */
   --accent: #a78bfa;
-  --accent-foreground: #0a0612;
+  --accent-foreground: #1f0a45;
+  /* Destructive */
   --destructive: #ef4444;
-  --border: rgba(255, 255, 255, 0.08);
-  --input: rgba(255, 255, 255, 0.1);
+  /* Borders & Inputs — visible on white */
+  --border: #e5e7eb;
+  --input: #e5e7eb;
+  --ring: #7c4dbb;
+  /* Charts */
+  --chart-1: #7c4dbb;
+  --chart-2: #a78bfa;
+  --chart-3: #c4b5e0;
+  --chart-4: #f59e0b;
+  --chart-5: #10b981;
+  /* Sidebar — light */
+  --sidebar: #f8f9fa;
+  --sidebar-foreground: #111111;
+  --sidebar-primary: #7c4dbb;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f1f5f9;
+  --sidebar-accent-foreground: #1e293b;
+  --sidebar-border: #e2e8f0;
+  --sidebar-ring: #7c4dbb;
+}
+
+/* ============================================================
+   .dark — DARK THEME (brand purple accents preserved)
+   ============================================================ */
+.dark {
+  --background: #0a0612;
+  --foreground: #f1f1f1;
+  --card: #12081f;
+  --card-foreground: #f1f1f1;
+  --popover: #12081f;
+  --popover-foreground: #f1f1f1;
+  --primary: #7c4dbb;
+  --primary-foreground: #ffffff;
+  --secondary: #1a1028;
+  --secondary-foreground: #d1d5db;
+  --muted: #1a1028;
+  --muted-foreground: #9ca3af;
+  --accent: #a78bfa;
+  --accent-foreground: #ffffff;
+  --destructive: #ef4444;
+  --border: #2a1e3d;
+  --input: #2a1e3d;
   --ring: #7c4dbb;
   --chart-1: #7c4dbb;
   --chart-2: #a78bfa;
   --chart-3: #c4b5e0;
   --chart-4: #f59e0b;
   --chart-5: #10b981;
-  --sidebar: #0a0612;
-  --sidebar-foreground: #e8e4f0;
+  --sidebar: #0f0820;
+  --sidebar-foreground: #f1f1f1;
   --sidebar-primary: #7c4dbb;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #1a0e2e;
-  --sidebar-accent-foreground: #c4b5e0;
-  --sidebar-border: rgba(255, 255, 255, 0.08);
+  --sidebar-accent: #1a1028;
+  --sidebar-accent-foreground: #d1d5db;
+  --sidebar-border: #2a1e3d;
   --sidebar-ring: #7c4dbb;
 }
 
+/* Admin panel retains its own light theme (unchanged) */
 .light .admin-theme {
   --background: #F8FAFC;
   --foreground: #0f172a;
@@ -208,55 +258,82 @@
     animation: gradient-shift 6s ease infinite;
   }
 
+  /* ============================================================
+     GLASS EFFECTS — updated for white/light background
+     ============================================================ */
   .glass-effect {
-    background: rgba(255, 255, 255, 0.06);
+    background: rgba(255, 255, 255, 0.6);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(0, 0, 0, 0.10);
   }
 
   .glass-card {
-    background: rgba(255, 255, 255, 0.04);
+    background: rgba(255, 255, 255, 0.75);
     backdrop-filter: blur(20px) saturate(180%);
     -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+  }
+
+  .glass-card-light {
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(24px) saturate(200%);
+    -webkit-backdrop-filter: blur(24px) saturate(200%);
+    border: 1px solid rgba(0, 0, 0, 0.07);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
+  }
+
+  .glass-card-accent {
+    background: linear-gradient(135deg, rgba(124, 77, 187, 0.08), rgba(167, 139, 250, 0.04));
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(124, 77, 187, 0.15);
+    box-shadow: 0 8px 32px rgba(124, 77, 187, 0.06);
+  }
+
+  /* Dark-mode overrides */
+  .dark .glass-effect {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .dark .glass-card {
+    background: rgba(255, 255, 255, 0.04);
     border: 1px solid rgba(255, 255, 255, 0.08);
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
   }
 
-  .glass-card-light {
-    background: rgba(255, 255, 255, 0.08);
-    backdrop-filter: blur(24px) saturate(200%);
-    -webkit-backdrop-filter: blur(24px) saturate(200%);
-    border: 1px solid rgba(255, 255, 255, 0.15);
+  .dark .glass-card-light {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.08);
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
   }
 
-  .glass-card-accent {
-    background: linear-gradient(135deg, rgba(124, 77, 187, 0.12), rgba(167, 139, 250, 0.06));
-    backdrop-filter: blur(20px) saturate(180%);
-    -webkit-backdrop-filter: blur(20px) saturate(180%);
-    border: 1px solid rgba(124, 77, 187, 0.2);
+  .dark .glass-card-accent {
+    background: linear-gradient(135deg, rgba(124, 77, 187, 0.15), rgba(167, 139, 250, 0.08));
+    border: 1px solid rgba(124, 77, 187, 0.25);
     box-shadow: 0 8px 32px rgba(124, 77, 187, 0.1);
   }
 
   .mesh-gradient-dark {
     background:
-      radial-gradient(at 20% 20%, rgba(124, 77, 187, 0.15) 0%, transparent 50%),
-      radial-gradient(at 80% 80%, rgba(58, 26, 112, 0.2) 0%, transparent 50%),
-      radial-gradient(at 50% 50%, rgba(245, 158, 11, 0.05) 0%, transparent 50%);
+      radial-gradient(at 20% 20%, rgba(124, 77, 187, 0.10) 0%, transparent 50%),
+      radial-gradient(at 80% 80%, rgba(58, 26, 112, 0.12) 0%, transparent 50%),
+      radial-gradient(at 50% 50%, rgba(245, 158, 11, 0.04) 0%, transparent 50%);
   }
 
   .mesh-gradient-purple {
     background:
-      radial-gradient(at 10% 90%, rgba(124, 77, 187, 0.2) 0%, transparent 40%),
-      radial-gradient(at 90% 10%, rgba(167, 139, 250, 0.15) 0%, transparent 40%),
-      radial-gradient(at 40% 60%, rgba(58, 26, 112, 0.25) 0%, transparent 50%);
+      radial-gradient(at 10% 90%, rgba(124, 77, 187, 0.12) 0%, transparent 40%),
+      radial-gradient(at 90% 10%, rgba(167, 139, 250, 0.10) 0%, transparent 40%),
+      radial-gradient(at 40% 60%, rgba(58, 26, 112, 0.15) 0%, transparent 50%);
   }
 
   .mesh-gradient-gold {
     background:
-      radial-gradient(at 30% 20%, rgba(245, 158, 11, 0.08) 0%, transparent 40%),
-      radial-gradient(at 70% 80%, rgba(124, 77, 187, 0.12) 0%, transparent 40%);
+      radial-gradient(at 30% 20%, rgba(245, 158, 11, 0.06) 0%, transparent 40%),
+      radial-gradient(at 70% 80%, rgba(124, 77, 187, 0.08) 0%, transparent 40%);
   }
 
   .bento-grid {
@@ -295,15 +372,13 @@
     }
   }
 
-  .dark .glass-card {
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-  }
-
+  /* ============================================================
+     GRID PATTERNS — updated for light background
+     ============================================================ */
   .grid-pattern {
     background-image:
-      linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      linear-gradient(rgba(0, 0, 0, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
     background-size: 40px 40px;
   }
 
@@ -334,9 +409,8 @@
       right: 0.75rem !important;
       bottom: 0.75rem !important;
       max-width: min(100%, 90vw) !important;
-          border-radius: 1rem;
+      border-radius: 1rem;
     }
-  }
   }
 
   .futuristic-border::before {
@@ -351,11 +425,11 @@
   }
 
   .glow-purple {
-    box-shadow: 0 0 20px rgba(58, 26, 112, 0.3), 0 0 60px rgba(58, 26, 112, 0.1);
+    box-shadow: 0 0 20px rgba(58, 26, 112, 0.25), 0 0 60px rgba(58, 26, 112, 0.08);
   }
 
   .glow-gold {
-    box-shadow: 0 0 20px rgba(245, 158, 11, 0.3), 0 0 60px rgba(245, 158, 11, 0.1);
+    box-shadow: 0 0 20px rgba(245, 158, 11, 0.25), 0 0 60px rgba(245, 158, 11, 0.08);
   }
 
   /* Infinite looping text animation */
@@ -371,6 +445,13 @@
     position: sticky;
   }
 
+  /* ============================================================
+     OFFERS/ACCORDION — allow height to grow on small screens
+     ============================================================ */
+  .reason-segment {
+    min-height: 120px;
+  }
+}
 
 /* Page Loader Animation */
 @keyframes loader-pulse {
@@ -565,10 +646,12 @@
   }
 }
 
-/* Custom scrollbar - consistent across all pages */
+/* ============================================================
+   SCROLLBAR — light theme (purple on light gray)
+   ============================================================ */
 * {
   scrollbar-width: thin;
-  scrollbar-color: #5b2d9e #0a0612;
+  scrollbar-color: #7c4dbb #f3f4f6;
 }
 
 ::-webkit-scrollbar {
@@ -577,13 +660,13 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #0a0612;
+  background: #f3f4f6;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #7c4dbb, #3a1a70);
+  background: linear-gradient(180deg, #7c4dbb, #633585);
   border-radius: 4px;
-  border: 2px solid #0a0612;
+  border: 2px solid #f3f4f6;
 }
 
 ::-webkit-scrollbar-thumb:hover {
@@ -591,8 +674,15 @@
 }
 
 ::-webkit-scrollbar-corner {
-  background: #0a0612;
+  background: #f3f4f6;
 }
+
+.dark {
+  scrollbar-color: #7c4dbb #1a1028;
+}
+.dark ::-webkit-scrollbar-track { background: #1a1028; }
+.dark ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #7c4dbb, #633585); border-color: #1a1028; }
+.dark ::-webkit-scrollbar-corner { background: #1a1028; }
 
 /* Hide horizontal scrollbar on desktop for intentional scrolling areas */
 @media (min-width: 1280px) {
@@ -652,8 +742,6 @@ html {
   -webkit-backface-visibility: hidden;
 }
 
-/* Isolate sections for paint performance */
-
 /* Smooth GPU-accelerated transitions */
 a,
 button {
@@ -689,7 +777,9 @@ button {
   transform: translateY(0);
 }
 
-/* Prose fallback styles for blog content (applies if typography plugin not installed yet) */
+/* ============================================================
+   PROSE — light background (blog content)
+   ============================================================ */
 .prose {
   max-width: 65ch;
   color: var(--foreground);
@@ -703,11 +793,11 @@ button {
 
 .prose pre {
   overflow: auto;
-  background: #12081f;
-  color: #f6eefc;
+  background: #f3f4f6;
+  color: #1e293b;
   padding: 1rem;
   border-radius: 0.75rem;
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid #e5e7eb;
 }
 
 .prose h1,
@@ -727,6 +817,12 @@ button {
 .prose a {
   color: var(--primary);
   text-decoration: underline;
+}
+
+.dark .prose pre {
+  background: #1a1028;
+  color: #d1d5db;
+  border: 1px solid #2a1e3d;
 }
 
 /* Magnetic button effect base */
@@ -904,14 +1000,16 @@ html {
 }
 
 
-/* Browser preview frame (small demo) */
+/* ============================================================
+   BROWSER PREVIEW FRAME — light theme
+   ============================================================ */
 .browser-frame {
   max-width: 380px;
   border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(0, 0, 0, 0.08);
   overflow: hidden;
-  background: #071024;
-  box-shadow: 0 12px 40px rgba(2, 6, 23, 0.6);
+  background: #f5f7fa;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.10);
 }
 
 .browser-frame .browser-bar {
@@ -919,8 +1017,8 @@ html {
   align-items: center;
   gap: 8px;
   padding: 8px 12px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
-  background: rgba(255, 255, 255, 0.01);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  background: rgba(0, 0, 0, 0.02);
 }
 
 .browser-frame .b-dot {
@@ -936,7 +1034,7 @@ html {
   gap: 8px;
   flex: 1;
   font-size: 10px;
-  color: rgba(255, 255, 255, 0.45);
+  color: rgba(0, 0, 0, 0.35);
   font-weight: 700;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, 'Roboto Mono', 'Courier New', monospace;
 }
@@ -944,7 +1042,7 @@ html {
 .browser-frame .code-content {
   font-family: 'Courier New', monospace;
   font-size: 11px;
-  color: rgba(255, 255, 255, 0.85);
+  color: rgba(0, 0, 0, 0.75);
 }
 
 @keyframes fadeRight {
@@ -973,8 +1071,6 @@ html {
 }
 
 .browser-rotator .browser-frame {
-  /* use grid overlay so the container keeps the height of the frames
-     while allowing frames to be centered and responsively sized */
   position: relative;
   grid-area: 1 / 1 / 2 / 2;
   opacity: 0;
@@ -996,13 +1092,15 @@ html {
   z-index: 10;
 }
 
-/* Rank bars used in SERP preview */
+/* ============================================================
+   RANK BARS — light theme
+   ============================================================ */
 .rank-bar {
   height: 8px;
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(0, 0, 0, 0.06);
   border-radius: 9999px;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(0, 0, 0, 0.03);
 }
 
 .rank-fill {
@@ -1109,4 +1207,188 @@ html {
 .hide-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+/* ============================================================
+   COMPREHENSIVE RESPONSIVE SYSTEM
+   Covers 25+ devices: 320px → 2560px
+   ============================================================ */
+
+/* ---- Ultra-small phones: 320px (iPhone SE gen1, Galaxy A01, Moto E) ---- */
+@media (max-width: 360px) {
+  html {
+    font-size: 14px;
+  }
+  .text-5xl { font-size: clamp(1.75rem, 8vw, 2.5rem) !important; }
+  .text-6xl { font-size: clamp(2rem, 9vw, 3rem) !important; }
+  .text-7xl { font-size: clamp(2.25rem, 10vw, 3.5rem) !important; }
+  .text-8xl { font-size: clamp(2.5rem, 11vw, 4rem) !important; }
+  /* Accordion / offer cards — allow natural height on tiny phones */
+  .flex.flex-col.md\:flex-row.gap-4 {
+    flex-direction: column !important;
+    height: auto !important;
+    min-height: unset !important;
+  }
+}
+
+/* ---- Small phones: 360px (Galaxy S20 FE, Pixel 4a, Redmi Note) ---- */
+@media (min-width: 361px) and (max-width: 390px) {
+  .text-5xl { font-size: clamp(1.85rem, 7.5vw, 2.75rem) !important; }
+  .text-7xl { font-size: clamp(2.5rem, 9vw, 3.75rem) !important; }
+  .text-8xl { font-size: clamp(2.75rem, 10vw, 4.25rem) !important; }
+}
+
+/* ---- Standard phones: 390–430px (iPhone 14, 15, Pro Max, Galaxy S22+) ---- */
+@media (min-width: 391px) and (max-width: 430px) {
+  .text-7xl { font-size: clamp(2.75rem, 8.5vw, 4rem) !important; }
+  .text-8xl { font-size: clamp(3rem, 9.5vw, 4.5rem) !important; }
+}
+
+/* ---- Large phones / mini-tablets: 430–540px (iPhone Plus, Galaxy Z Fold open) ---- */
+@media (min-width: 431px) and (max-width: 540px) {
+  .text-7xl { font-size: clamp(3rem, 8vw, 4.25rem) !important; }
+  .text-8xl { font-size: clamp(3.25rem, 9vw, 4.75rem) !important; }
+}
+
+/* ---- Small tablets / large fold: 540–767px (Surface Duo, Galaxy Tab S FE) ---- */
+@media (min-width: 541px) and (max-width: 767px) {
+  .text-7xl { font-size: clamp(3.5rem, 7vw, 5rem) !important; }
+  .text-8xl { font-size: clamp(3.75rem, 8vw, 5.5rem) !important; }
+}
+
+/* ---- Tablets: 768–1023px (iPad Mini, iPad 10th gen, Galaxy Tab A8) ---- */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .text-8xl { font-size: clamp(4rem, 7.5vw, 6rem) !important; }
+}
+
+/* ---- Large tablets / small laptops: 820px (iPad Air 11", Surface Pro) ---- */
+@media (min-width: 820px) and (max-width: 1023px) {
+  .text-8xl { font-size: clamp(4.5rem, 7vw, 6.5rem) !important; }
+}
+
+/* ---- Laptops: 1024–1279px (iPad Pro 12.9, MacBook Air 11) ---- */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  /* Services section preview — shrink for smaller laptop screens */
+  .service-preview-pane {
+    height: 550px !important;
+  }
+}
+
+/* ---- Standard laptops: 1280–1439px (MacBook Air 13", Dell XPS 13) ---- */
+@media (min-width: 1280px) and (max-width: 1439px) {
+  /* Comfortable desktop scale — no overrides needed */
+}
+
+/* ---- Large laptops / monitors: 1440–1919px (MacBook Pro 14/16, 1440p monitor) ---- */
+@media (min-width: 1440px) and (max-width: 1919px) {
+  .max-w-7xl {
+    max-width: 1320px;
+  }
+}
+
+/* ---- Full HD desktops: 1920px (1080p monitors) ---- */
+@media (min-width: 1920px) and (max-width: 2559px) {
+  body {
+    font-size: 17px;
+  }
+  .max-w-7xl {
+    max-width: 1600px;
+  }
+}
+
+/* ---- 2K / 4K large screens: 2560px+ (Studio Display, LG 27UK850) ---- */
+@media (min-width: 2560px) {
+  body {
+    font-size: 18px;
+  }
+  .max-w-7xl {
+    max-width: 1920px;
+  }
+  html {
+    font-size: 18px;
+  }
+}
+
+/* ---- Universal: prevent horizontal overflow at ANY width ---- */
+*,
+*::before,
+*::after {
+  max-width: 100%;
+}
+
+img,
+video,
+svg,
+canvas {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ---- Offers/Reason accordion: fix h-[600px] on small phones ---- */
+@media (max-width: 767px) {
+  /* The flex container with fixed height in OffersSection */
+  .flex.flex-col.md\:flex-row.h-\[600px\],
+  .flex.flex-col.md\:flex-row {
+    height: auto !important;
+    min-height: unset !important;
+  }
+  .reason-segment {
+    flex: none !important;
+    width: 100% !important;
+    min-height: 80px;
+    height: auto !important;
+  }
+  /* When active, give it more room */
+  .reason-segment.flex-\[4\],
+  .reason-segment.flex-\[5\] {
+    min-height: 300px !important;
+    flex: none !important;
+  }
+}
+
+/* ---- Services preview panel: fix 700px height on small screens ---- */
+@media (max-width: 1023px) {
+  .lg\:block.sticky.top-32 {
+    position: relative !important;
+    top: auto !important;
+  }
+}
+
+/* ---- Safe area support for notched devices ---- */
+@supports (padding: env(safe-area-inset-bottom)) {
+  body {
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+  .fixed.bottom-0,
+  footer {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+/* ---- Landscape phone fix ---- */
+@media (max-height: 500px) and (orientation: landscape) {
+  .min-h-screen {
+    min-height: auto !important;
+  }
+  .pt-32 {
+    padding-top: 5rem !important;
+  }
+}
+
+/* ---- Foldable devices: Galaxy Z Fold, Duo ---- */
+@media (min-width: 280px) and (max-width: 320px) {
+  html { font-size: 13px; }
+  .text-5xl { font-size: 1.5rem !important; }
+  .text-6xl { font-size: 1.75rem !important; }
+  .text-7xl { font-size: 2rem !important; }
+  .px-4 { padding-left: 0.75rem !important; padding-right: 0.75rem !important; }
+}
+
+/* ---- Touch device optimizations ---- */
+@media (hover: none) and (pointer: coarse) {
+  button, a, [role="button"] {
+    min-height: 44px;
+    min-width: 44px;
+  }
 }

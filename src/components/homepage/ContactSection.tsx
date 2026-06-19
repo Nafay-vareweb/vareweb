@@ -38,7 +38,7 @@ export default function ContactSection() {
   ];
 
   return (
-    <section ref={ref} id="contact" className="py-24 sm:py-32 bg-[#0a0612] relative overflow-hidden">
+    <section ref={ref} id="contact" className="py-24 sm:py-32 bg-white dark:bg-[#0a0612] relative overflow-hidden">
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute top-0 left-1/2 w-[800px] h-[800px] -translate-x-1/2 bg-[#633585]/8 rounded-full blur-[200px]" />
       </div>
@@ -46,49 +46,49 @@ export default function ContactSection() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start mb-12">
           <div className="text-left lg:pr-8">
             <div className="w-12 h-px bg-gradient-to-r from-transparent via-[#EC008C] to-transparent mb-6" />
-            <h2 className="text-sm font-black text-white/40 uppercase tracking-[0.4em] mb-4">Get In Touch</h2>
-            <p className="text-3xl sm:text-4xl lg:text-5xl font-black text-white mb-6">
+            <h2 className="text-sm font-black text-gray-400 dark:text-white/40 uppercase tracking-[0.4em] mb-4">Get In Touch</h2>
+            <p className="text-3xl sm:text-4xl lg:text-5xl font-black text-gray-900 dark:text-white mb-6">
               Let&apos;s Build Something <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#EC008C] to-[#633585]">Amazing</span>
             </p>
 
             <div className="mt-6">
-              <div className="bg-white/[0.02] border border-white/[0.06] rounded-2xl p-6 shadow-sm">
+              <div className="bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/[0.08] rounded-2xl p-6 shadow-sm dark:shadow-none">
                 <div className="flex items-start gap-4">
                   <div className="flex-none w-12 h-12 rounded-lg bg-gradient-to-br from-[#EC008C]/30 to-[#633585]/20 flex items-center justify-center">
-                    <Mail className="w-5 h-5 text-white/90" />
+                    <Mail className="w-5 h-5 text-gray-700 dark:text-white/80" />
                   </div>
                   <div>
-                    <div className="text-sm text-white/40 uppercase tracking-wide">Email</div>
-                    <a href="mailto:contact@vareweb.com" className="font-semibold text-white/90">contact@vareweb.com</a>
+                    <div className="text-sm text-gray-500 dark:text-white/50 uppercase tracking-wide">Email</div>
+                    <a href="mailto:contact@vareweb.com" className="font-semibold text-gray-700 dark:text-white/80">contact@vareweb.com</a>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-4 mt-4">
                   <div className="flex-none w-12 h-12 rounded-lg bg-gradient-to-br from-[#EC008C]/30 to-[#633585]/20 flex items-center justify-center">
-                    <Phone className="w-5 h-5 text-white/90" />
+                    <Phone className="w-5 h-5 text-gray-700 dark:text-white/80" />
                   </div>
                   <div>
-                    <div className="text-sm text-white/40 uppercase tracking-wide">Phone</div>
-                    <a href="tel:+14694666031" className="font-semibold text-white/90">+1 (469) 466-6031</a>
+                    <div className="text-sm text-gray-500 dark:text-white/50 uppercase tracking-wide">Phone</div>
+                    <a href="tel:+14694666031" className="font-semibold text-gray-700 dark:text-white/80">+1 (469) 466-6031</a>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-4 mt-4">
                   <div className="flex-none w-12 h-12 rounded-lg bg-gradient-to-br from-[#EC008C]/30 to-[#633585]/20 flex items-center justify-center">
-                    <MapPin className="w-5 h-5 text-white/90" />
+                    <MapPin className="w-5 h-5 text-gray-700 dark:text-white/80" />
                   </div>
                   <div>
-                    <div className="text-sm text-white/40 uppercase tracking-wide">Address</div>
-                    <a href="https://www.google.com/maps/search/?api=1&query=5400+Preston+Oaks+Rd%2C+Dallas%2C+TX+75254" target="_blank" rel="noreferrer" className="font-semibold text-white/90">5400 Preston Oaks Rd, Dallas, TX 75254, United States</a>
+                    <div className="text-sm text-gray-500 dark:text-white/50 uppercase tracking-wide">Address</div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=5400+Preston+Oaks+Rd%2C+Dallas%2C+TX+75254" target="_blank" rel="noreferrer" className="font-semibold text-gray-700 dark:text-white/80">5400 Preston Oaks Rd, Dallas, TX 75254, United States</a>
                   </div>
                 </div>
 
-                <p className="text-white/50 mt-4">Prefer a quick chat? Use WhatsApp or send a message via the form.</p>
+                <p className="text-gray-500 dark:text-white/50 mt-4">Prefer a quick chat? Use WhatsApp or send a message via the form.</p>
               </div>
             </div>
           </div>
 
-          <div className="contact-form relative p-6 sm:p-8 rounded-3xl bg-white/[0.03] border border-white/[0.08] backdrop-blur-md" style={{ boxShadow: '0 30px 80px rgba(0,0,0,0.3), 0 0 60px rgba(236,0,140,0.05)' }}>
+          <div className="contact-form relative p-6 sm:p-8 rounded-3xl bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/[0.08] backdrop-blur-md" style={{ boxShadow: '0 30px 80px rgba(0,0,0,0.06), 0 0 60px rgba(236,0,140,0.05)' }}>
             <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-[#EC008C]/[0.02] to-[#633585]/[0.02] pointer-events-none" />
 
             {submitted ? (
@@ -96,15 +96,15 @@ export default function ContactSection() {
                 <div className="w-16 h-16 rounded-full bg-green-400/20 border border-green-400/30 flex items-center justify-center mx-auto mb-4">
                   <Send className="w-7 h-7 text-green-400" />
                 </div>
-                <h3 className="text-2xl font-bold text-white mb-2">Message Sent!</h3>
-                <p className="text-white/50">We&apos;ll get back to you within 24 hours.</p>
+                <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">Message Sent!</h3>
+                <p className="text-gray-500 dark:text-white/50">We&apos;ll get back to you within 24 hours.</p>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="relative z-10 space-y-5">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   {fields.map(f => (
                     <div key={f.key} className="relative">
-                      <label className={`absolute left-4 transition-all duration-300 pointer-events-none ${focused === f.key || (form as any)[f.key] ? 'top-2 text-[10px] text-[#EC008C] font-bold uppercase tracking-widest' : 'top-4 text-sm text-white/30'}`}>
+                      <label className={`absolute left-4 transition-all duration-300 pointer-events-none ${focused === f.key || (form as any)[f.key] ? 'top-2 text-[10px] text-[#EC008C] font-bold uppercase tracking-widest' : 'top-4 text-sm text-gray-400 dark:text-white/40'}`}>
                         {f.label}
                       </label>
                       <input
@@ -113,7 +113,7 @@ export default function ContactSection() {
                         onChange={e => setForm({ ...form, [f.key]: e.target.value })}
                         onFocus={() => setFocused(f.key)}
                         onBlur={() => setFocused('')}
-                        className="w-full pt-7 pb-3 px-4 rounded-xl bg-white/[0.04] border border-white/[0.08] text-white text-sm focus:border-[#EC008C]/40 focus:bg-white/[0.06] focus:shadow-[0_0_20px_rgba(236,0,140,0.1)] outline-none transition-all duration-300"
+                        className="w-full pt-7 pb-3 px-4 rounded-xl bg-white dark:bg-white/[0.04] border border-gray-200 dark:border-white/[0.08] text-gray-900 dark:text-white text-sm focus:border-[#EC008C]/40 focus:bg-white dark:focus:bg-white/[0.06] focus:shadow-[0_0_20px_rgba(236,0,140,0.1)] outline-none transition-all duration-300"
                         required={f.key === 'name' || f.key === 'email'}
                       />
                     </div>
@@ -121,14 +121,14 @@ export default function ContactSection() {
                 </div>
 
                 <div className="relative">
-                  <label className={`absolute left-4 transition-all duration-300 pointer-events-none ${focused === 'message' || form.message ? 'top-2 text-[10px] text-[#EC008C] font-bold uppercase tracking-widest' : 'top-4 text-sm text-white/30'}`}>Message</label>
+                  <label className={`absolute left-4 transition-all duration-300 pointer-events-none ${focused === 'message' || form.message ? 'top-2 text-[10px] text-[#EC008C] font-bold uppercase tracking-widest' : 'top-4 text-sm text-gray-400 dark:text-white/40'}`}>Message</label>
                   <textarea
                     value={form.message}
                     onChange={e => setForm({ ...form, message: e.target.value })}
                     onFocus={() => setFocused('message')}
                     onBlur={() => setFocused('')}
                     rows={4}
-                    className="w-full pt-7 pb-3 px-4 rounded-xl bg-white/[0.04] border border-white/[0.08] text-white text-sm focus:border-[#EC008C]/40 focus:bg-white/[0.06] focus:shadow-[0_0_20px_rgba(236,0,140,0.1)] outline-none transition-all duration-300 resize-none"
+                    className="w-full pt-7 pb-3 px-4 rounded-xl bg-white dark:bg-white/[0.04] border border-gray-200 dark:border-white/[0.08] text-gray-900 dark:text-white text-sm focus:border-[#EC008C]/40 focus:bg-white dark:focus:bg-white/[0.06] focus:shadow-[0_0_20px_rgba(236,0,140,0.1)] outline-none transition-all duration-300 resize-none"
                   />
                 </div>
 

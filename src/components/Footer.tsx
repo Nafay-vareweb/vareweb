@@ -79,22 +79,22 @@ export default function Footer() {
   }
 
   return (
-    <footer className="relative bg-black text-white border-t border-gray-800 font-sans overflow-hidden">
+    <footer className="relative bg-gray-50 dark:bg-[#0a0612] text-gray-900 dark:text-white border-t border-gray-200 dark:border-white/[0.08] font-sans overflow-hidden">
       {/* Blinking White Particles */}
       <div className="absolute inset-0 w-full h-full pointer-events-none z-0">
         <ParticleBackground
           count={30}
           opacity={{ min: 0.5 , max: 1 }}
           connectLines={false}
-          theme="dark"
-          color="white"
+          theme="light"
+          color="#633585"
           zIndex={0}
         />
       </div>
       {/* Main Footer Content */}
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-12 lg:py-16">
         {/* Header Section */}
-        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6 sm:gap-8 pb-8 border-b border-gray-800">
+        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6 sm:gap-8 pb-8 border-b border-gray-200 dark:border-white/[0.08]">
           {/* Brand Section */}
           <div className="flex items-center gap-3">
           <a href="/">
@@ -123,12 +123,12 @@ export default function Footer() {
         </div>
 
         {/* Content Section */}
-        <div className="py-8 sm:py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-12 border-b border-gray-800">
+        <div className="py-8 sm:py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-12 border-b border-gray-200 dark:border-white/[0.08]">
           {/* Newsletter & Contact Section */}
           <div className="lg:col-span-1 flex flex-col gap-8">
             {/* Newsletter */}
             <div>
-              <h3 className="text-xs sm:text-sm font-bold tracking-wide mb-4">
+              <h3 className="text-xs sm:text-sm font-bold tracking-wide mb-4 text-gray-900 dark:text-white">
                 Subscribe to our newsletter
               </h3>
               <form onSubmit={handleNewsletterSubmit} className="flex flex-col gap-3">
@@ -144,14 +144,14 @@ export default function Footer() {
                   <button
                     type="submit"
                     disabled={isLoading}
-                    className="absolute right-2 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600 disabled:opacity-50"
+                    className="absolute right-2 top-1/2 transform -translate-y-1/2 text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 disabled:opacity-50"
                   >
                     <Send size={18} />
                   </button>
                 </div>
-                <p className="text-xs text-gray-400">
+                <p className="text-xs text-gray-400 dark:text-gray-500">
                   By subscribing you agree to our{' '}
-                  <Link href="/privacy" className="underline hover:text-gray-300">
+                  <Link href="/privacy" className="underline hover:text-gray-500 dark:hover:text-gray-300">
                     privacy policy
                   </Link>
                   {' '}and it's terms.
@@ -160,8 +160,8 @@ export default function Footer() {
             </div>
 
             {/* Contact Details */}
-            <div className="pt-4 border-t border-gray-800">
-              <h3 className="text-xs sm:text-sm font-bold tracking-wide mb-6">
+            <div className="pt-4 border-t border-gray-200 dark:border-white/[0.08]">
+              <h3 className="text-xs sm:text-sm font-bold tracking-wide mb-6 text-gray-900 dark:text-white">
                 Contact Details
               </h3>
               <div className="space-y-4">
@@ -177,7 +177,7 @@ export default function Footer() {
                     >
                       <Icon size={18} className="text-[#6B2D71] mt-1 flex-shrink-0 group-hover:scale-110 transition-transform" />
                       <div>
-                        <p className="text-xs text-gray-400">{contact.label}</p>
+                        <p className="text-xs text-gray-400 dark:text-gray-500">{contact.label}</p>
                         <p className="text-xs sm:text-sm font-semibold text-[#6B2D71] hover:text-[#3A1A70] transition-colors break-words">
                           {contact.value}
                         </p>
@@ -193,7 +193,7 @@ export default function Footer() {
           <div className="sm:col-span-1 lg:col-span-2 grid grid-cols-2 sm:grid-cols-3 gap-6 sm:gap-8">
             {/* Column 1 - About */}
             <div>
-              <h3 className="text-xs sm:text-sm font-bold tracking-wide mb-4 border-b border-gray-700 pb-3">
+              <h3 className="text-xs sm:text-sm font-bold tracking-wide mb-4 border-b border-gray-200 dark:border-white/[0.08] pb-3 text-gray-900 dark:text-white">
                 WHO WE ARE
               </h3>
               <ul className="space-y-2 sm:space-y-3">
@@ -201,7 +201,7 @@ export default function Footer() {
                   <li key={link.label}>
                     <Link
                       href={link.href}
-                      className="text-xs sm:text-sm text-gray-300 hover:text-[#6B2D71] transition-colors"
+                      className="text-xs sm:text-sm text-gray-600 dark:text-white/60 hover:text-[#6B2D71] transition-colors"
                       target={link.href.startsWith('http') ? '_blank' : undefined}
                     >
                       {link.label}
@@ -213,7 +213,7 @@ export default function Footer() {
 
             {/* Column 2 - Tech & Projects */}
             <div>
-              <h3 className="text-xs sm:text-sm font-bold tracking-wide mb-4 border-b border-gray-700 pb-3">
+              <h3 className="text-xs sm:text-sm font-bold tracking-wide mb-4 border-b border-gray-200 dark:border-white/[0.08] pb-3 text-gray-900 dark:text-white">
                 OUR WORK
               </h3>
               <ul className="space-y-2 sm:space-y-3">
@@ -221,7 +221,7 @@ export default function Footer() {
                   <li key={link.label}>
                     <Link
                       href={link.href}
-                      className="text-xs sm:text-sm text-gray-300 hover:text-[#6B2D71] transition-colors"
+                      className="text-xs sm:text-sm text-gray-600 dark:text-white/60 hover:text-[#6B2D71] transition-colors"
                       target={link.href.startsWith('http') ? '_blank' : undefined}
                     >
                       {link.label}
@@ -233,7 +233,7 @@ export default function Footer() {
 
             {/* Column 3 - Connect */}
             <div>
-              <h3 className="text-xs sm:text-sm font-bold tracking-wide mb-4 border-b border-gray-700 pb-3">
+              <h3 className="text-xs sm:text-sm font-bold tracking-wide mb-4 border-b border-gray-200 dark:border-white/[0.08] pb-3 text-gray-900 dark:text-white">
                 CONNECT
               </h3>
               <ul className="space-y-2 sm:space-y-3">
@@ -241,7 +241,7 @@ export default function Footer() {
                   <li key={link.label}>
                     <Link
                       href={link.href}
-                      className="text-xs sm:text-sm text-gray-300 hover:text-[#6B2D71] transition-colors"
+                      className="text-xs sm:text-sm text-gray-600 dark:text-white/60 hover:text-[#6B2D71] transition-colors"
                     >
                       {link.label}
                     </Link>
@@ -255,7 +255,7 @@ export default function Footer() {
         {/* Bottom Section */}
         <div className="py-6 sm:py-8 flex flex-col sm:flex-row justify-between items-center gap-4 sm:gap-6">
           {/* Copyright */}
-          <div className="text-xs text-gray-400">
+          <div className="text-xs text-gray-400 dark:text-gray-500">
             © VareWeb {new Date().getFullYear()}
           </div>
 
@@ -265,7 +265,7 @@ export default function Footer() {
               href="https://instagram.com/vareweb"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-gray-400 hover:text-[#6B2D71] transition-colors"
+              className="text-gray-400 dark:text-gray-500 hover:text-[#6B2D71] transition-colors"
               aria-label="Instagram"
             >
               <Instagram size={20} />
@@ -274,7 +274,7 @@ export default function Footer() {
               href="https://linkedin.com/company/vareweb"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-gray-400 hover:text-[#6B2D71] transition-colors"
+              className="text-gray-400 dark:text-gray-500 hover:text-[#6B2D71] transition-colors"
               aria-label="LinkedIn"
             >
               <Linkedin size={20} />
@@ -283,7 +283,7 @@ export default function Footer() {
               href="https://facebook.com/vareweb"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-gray-400 hover:text-[#6B2D71] transition-colors"
+              className="text-gray-400 dark:text-gray-500 hover:text-[#6B2D71] transition-colors"
               aria-label="Facebook"
             >
               <Facebook size={20} />
@@ -292,7 +292,7 @@ export default function Footer() {
               href="https://twitter.com/vareweb"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-gray-400 hover:text-[#6B2D71] transition-colors"
+              className="text-gray-400 dark:text-gray-500 hover:text-[#6B2D71] transition-colors"
               aria-label="X/Twitter"
             >
               <X size={20} />
@@ -301,7 +301,7 @@ export default function Footer() {
               href="https://pinterest.com/vareweb"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-gray-400 hover:text-[#6B2D71] transition-colors"
+              className="text-gray-400 dark:text-gray-500 hover:text-[#6B2D71] transition-colors"
               aria-label="Pinterest"
             >
            {/*    <SiPinterest size={20} /> */}
@@ -309,7 +309,7 @@ export default function Footer() {
           </div>
 
           {/* Website By */}
-          <div className="text-xs text-gray-400">
+          <div className="text-xs text-gray-400 dark:text-gray-500">
             Website by <a href="/" className="text-[#6B2D71] hover:underline">VareWeb</a>
           </div>
         </div>

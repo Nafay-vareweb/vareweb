@@ -104,8 +104,8 @@ export default function CustomCursor() {
 
         // Dot color + glow
         if (onLight) {
-          dotRef.current.style.backgroundColor = '#0a0612';
-          dotRef.current.style.boxShadow = '0 0 8px rgba(0,0,0,0.6)';
+          dotRef.current.style.backgroundColor = '#633585';
+          dotRef.current.style.boxShadow = '0 0 8px rgba(99,53,133,0.6)';
         } else {
           dotRef.current.style.backgroundColor = '#ffffff';
           dotRef.current.style.boxShadow = '0 0 8px rgba(167,139,250,0.9)';
@@ -113,13 +113,13 @@ export default function CustomCursor() {
 
         // Ring styles depend on interaction + background
         if (isViewMode.current) {
-          ringRef.current.style.borderColor = onLight ? 'rgba(0,0,0,0.6)' : 'rgba(167, 139, 250, 0.95)';
-          ringRef.current.style.background = onLight ? 'rgba(0,0,0,0.06)' : 'rgba(167, 139, 250, 0.06)';
+          ringRef.current.style.borderColor = onLight ? 'rgba(99,53,133,0.7)' : 'rgba(167, 139, 250, 0.95)';
+          ringRef.current.style.background = onLight ? 'rgba(99,53,133,0.06)' : 'rgba(167, 139, 250, 0.06)';
         } else if (isHovering.current) {
-          ringRef.current.style.borderColor = onLight ? 'rgba(0,0,0,0.6)' : 'rgba(124, 77, 187, 0.95)';
-          ringRef.current.style.background = onLight ? 'rgba(0,0,0,0.04)' : 'rgba(124, 77, 187, 0.06)';
+          ringRef.current.style.borderColor = onLight ? 'rgba(99,53,133,0.8)' : 'rgba(124, 77, 187, 0.95)';
+          ringRef.current.style.background = onLight ? 'rgba(99,53,133,0.04)' : 'rgba(124, 77, 187, 0.06)';
         } else {
-          ringRef.current.style.borderColor = onLight ? 'rgba(0,0,0,0.75)' : 'rgba(255, 255, 255, 0.75)';
+          ringRef.current.style.borderColor = onLight ? 'rgba(99,53,133,0.5)' : 'rgba(255, 255, 255, 0.75)';
           ringRef.current.style.background = 'transparent';
         }
 
@@ -204,8 +204,8 @@ export default function CustomCursor() {
           width: '10px',
           height: '10px',
           borderRadius: '50%',
-          backgroundColor: '#ffffff',
-          boxShadow: '0 0 8px rgba(167,139,250,0.9)',
+          backgroundColor: '#633585',
+          boxShadow: '0 0 8px rgba(99,53,133,0.6)',
           transition: 'opacity 0.25s ease, transform 0.08s linear',
           willChange: 'transform',
         }}
@@ -220,7 +220,7 @@ export default function CustomCursor() {
           width: '40px',
           height: '40px',
           borderRadius: '50%',
-          border: '1.5px solid rgba(255,255,255,0.75)',
+          border: '1.5px solid rgba(99,53,133,0.5)',
           boxShadow: '0 4px 18px rgba(124,77,187,0.12)',
           transition: 'width 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94), height 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94), border-color 0.2s ease, background 0.2s ease, opacity 0.25s ease',
           willChange: 'transform, width, height',

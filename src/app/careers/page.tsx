@@ -540,59 +540,59 @@ export default function CareersPage() {
 
       {/* Apply Dialog - must be before Footer for proper layering */}
       <Dialog open={showApplyForm} onOpenChange={setShowApplyForm}>
-        <DialogContent className="sm:max-w-2xl max-h-[90vh] overflow-y-auto bg-[#12081f] border-white/[0.08] backdrop-blur-xl shadow-2xl shadow-black/50">
+        <DialogContent className="sm:max-w-2xl max-h-[90vh] overflow-y-auto bg-white dark:bg-[#12081f] border-gray-200 dark:border-white/[0.08] backdrop-blur-xl shadow-2xl shadow-black/50">
           <DialogHeader>
-            <DialogTitle className="text-xl text-white">Apply for {selectedJob?.title}</DialogTitle>
-            <DialogDescription className="text-white/60">{selectedJob?.department} · {selectedJob?.location} · {selectedJob?.type}</DialogDescription>
+            <DialogTitle className="text-xl text-gray-900 dark:text-white">Apply for {selectedJob?.title}</DialogTitle>
+            <DialogDescription className="text-gray-500 dark:text-white/50">{selectedJob?.department} · {selectedJob?.location} · {selectedJob?.type}</DialogDescription>
           </DialogHeader>
           <form onSubmit={handleSubmitApplication} className="space-y-5 mt-4">
             <div className="space-y-4">
-              <h3 className="text-sm font-semibold text-white flex items-center gap-2"><Users className="h-4 w-4 text-vare-purple-light" />Personal Information</h3>
+              <h3 className="text-sm font-semibold text-gray-900 dark:text-white flex items-center gap-2"><Users className="h-4 w-4 text-vare-purple-light" />Personal Information</h3>
               <div className="grid sm:grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <Label htmlFor="fullName" className="text-white/80">Full Name *</Label>
-                  <Input id="fullName" required value={form.fullName} onChange={handleNameChange} placeholder="John Doe" className="bg-white/[0.05] border-white/[0.08] text-white placeholder:text-white/30 focus:border-vare-purple-light focus:ring-vare-purple-light/20" />
+                  <Label htmlFor="fullName" className="text-gray-700 dark:text-white/80">Full Name *</Label>
+                  <Input id="fullName" required value={form.fullName} onChange={handleNameChange} placeholder="John Doe" className="bg-gray-50 dark:bg-white/5 border-gray-200 dark:border-white/[0.08] text-gray-900 dark:text-white placeholder:text-gray-400 dark:placeholder:text-white/30 focus:border-vare-purple-light focus:ring-vare-purple-light/20" />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="email" className="text-white/80">Email *</Label>
-                  <Input id="email" type="email" required value={form.email} onChange={(e) => setForm(p => ({ ...p, email: e.target.value }))} placeholder="john@example.com" className="bg-white/[0.05] border-white/[0.08] text-white placeholder:text-white/30 focus:border-vare-purple-light focus:ring-vare-purple-light/20" />
+                  <Label htmlFor="email" className="text-gray-700 dark:text-white/80">Email *</Label>
+                  <Input id="email" type="email" required value={form.email} onChange={(e) => setForm(p => ({ ...p, email: e.target.value }))} placeholder="john@example.com" className="bg-gray-50 dark:bg-white/5 border-gray-200 dark:border-white/[0.08] text-gray-900 dark:text-white placeholder:text-gray-400 dark:placeholder:text-white/30 focus:border-vare-purple-light focus:ring-vare-purple-light/20" />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="phone" className="text-white/80">Phone *</Label>
-                  <Input id="phone" required value={formatPhone(form.phone)} onChange={handlePhoneChange} placeholder="(555) 000-0000" className="bg-white/[0.05] border-white/[0.08] text-white placeholder:text-white/30 focus:border-vare-purple-light focus:ring-vare-purple-light/20" />
+                  <Label htmlFor="phone" className="text-gray-700 dark:text-white/80">Phone *</Label>
+                  <Input id="phone" required value={formatPhone(form.phone)} onChange={handlePhoneChange} placeholder="(555) 000-0000" className="bg-gray-50 dark:bg-white/5 border-gray-200 dark:border-white/[0.08] text-gray-900 dark:text-white placeholder:text-gray-400 dark:placeholder:text-white/30 focus:border-vare-purple-light focus:ring-vare-purple-light/20" />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="linkedinUrl" className="text-white/80">LinkedIn URL</Label>
-                  <Input id="linkedinUrl" value={form.linkedinUrl} onChange={(e) => setForm(p => ({ ...p, linkedinUrl: e.target.value }))} placeholder="https://linkedin.com/in/yourprofile" className="bg-white/[0.05] border-white/[0.08] text-white placeholder:text-white/30 focus:border-vare-purple-light focus:ring-vare-purple-light/20" />
+                  <Label htmlFor="linkedinUrl" className="text-gray-700 dark:text-white/80">LinkedIn URL</Label>
+                  <Input id="linkedinUrl" value={form.linkedinUrl} onChange={(e) => setForm(p => ({ ...p, linkedinUrl: e.target.value }))} placeholder="https://linkedin.com/in/yourprofile" className="bg-gray-50 dark:bg-white/5 border-gray-200 dark:border-white/[0.08] text-gray-900 dark:text-white placeholder:text-gray-400 dark:placeholder:text-white/30 focus:border-vare-purple-light focus:ring-vare-purple-light/20" />
                 </div>
               </div>
             </div>
             <div className="space-y-2">
-              <Label htmlFor="portfolioUrl" className="text-white/80">Portfolio / Website URL</Label>
-              <Input id="portfolioUrl" value={form.portfolioUrl} onChange={(e) => setForm(p => ({ ...p, portfolioUrl: e.target.value }))} placeholder="https://yourportfolio.com" className="bg-white/[0.05] border-white/[0.08] text-white placeholder:text-white/30 focus:border-vare-purple-light focus:ring-vare-purple-light/20" />
+              <Label htmlFor="portfolioUrl" className="text-gray-700 dark:text-white/80">Portfolio / Website URL</Label>
+              <Input id="portfolioUrl" value={form.portfolioUrl} onChange={(e) => setForm(p => ({ ...p, portfolioUrl: e.target.value }))} placeholder="https://yourportfolio.com" className="bg-gray-50 dark:bg-white/5 border-gray-200 dark:border-white/[0.08] text-gray-900 dark:text-white placeholder:text-gray-400 dark:placeholder:text-white/30 focus:border-vare-purple-light focus:ring-vare-purple-light/20" />
             </div>
             <div className="space-y-4">
-              <h3 className="text-sm font-semibold text-white flex items-center gap-2"><FileText className="h-4 w-4 text-vare-purple-light" />Experience & Education</h3>
+              <h3 className="text-sm font-semibold text-gray-900 dark:text-white flex items-center gap-2"><FileText className="h-4 w-4 text-vare-purple-light" />Experience & Education</h3>
               <div className="space-y-2">
-                <Label htmlFor="experience" className="text-white/80">Work Experience *</Label>
-                <Textarea id="experience" required rows={4} value={form.experience} onChange={(e) => setForm(p => ({ ...p, experience: e.target.value }))} placeholder="Describe your relevant work experience..." className="bg-white/[0.05] border-white/[0.08] text-white placeholder:text-white/30 focus:border-vare-purple-light focus:ring-vare-purple-light/20 resize-none" />
+                <Label htmlFor="experience" className="text-gray-700 dark:text-white/80">Work Experience *</Label>
+                <Textarea id="experience" required rows={4} value={form.experience} onChange={(e) => setForm(p => ({ ...p, experience: e.target.value }))} placeholder="Describe your relevant work experience..." className="bg-gray-50 dark:bg-white/5 border-gray-200 dark:border-white/[0.08] text-gray-900 dark:text-white placeholder:text-gray-400 dark:placeholder:text-white/30 focus:border-vare-purple-light focus:ring-vare-purple-light/20 resize-none" />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="education" className="text-white/80">Education *</Label>
-                <Textarea id="education" required rows={3} value={form.education} onChange={(e) => setForm(p => ({ ...p, education: e.target.value }))} placeholder="Your educational background..." className="bg-white/[0.05] border-white/[0.08] text-white placeholder:text-white/30 focus:border-vare-purple-light focus:ring-vare-purple-light/20 resize-none" />
+                <Label htmlFor="education" className="text-gray-700 dark:text-white/80">Education *</Label>
+                <Textarea id="education" required rows={3} value={form.education} onChange={(e) => setForm(p => ({ ...p, education: e.target.value }))} placeholder="Your educational background..." className="bg-gray-50 dark:bg-white/5 border-gray-200 dark:border-white/[0.08] text-gray-900 dark:text-white placeholder:text-gray-400 dark:placeholder:text-white/30 focus:border-vare-purple-light focus:ring-vare-purple-light/20 resize-none" />
               </div>
             </div>
             <div className="space-y-2">
-              <Label htmlFor="skills" className="text-white/80">Skills *</Label>
-              <Input id="skills" required value={form.skills} onChange={(e) => setForm(p => ({ ...p, skills: e.target.value }))} placeholder="React, Node.js, TypeScript, UI/UX, etc." className="bg-white/[0.05] border-white/[0.08] text-white placeholder:text-white/30 focus:border-vare-purple-light focus:ring-vare-purple-light/20" />
-              <p className="text-xs text-white/40">Separate skills with commas</p>
+              <Label htmlFor="skills" className="text-gray-700 dark:text-white/80">Skills *</Label>
+              <Input id="skills" required value={form.skills} onChange={(e) => setForm(p => ({ ...p, skills: e.target.value }))} placeholder="React, Node.js, TypeScript, UI/UX, etc." className="bg-gray-50 dark:bg-white/5 border-gray-200 dark:border-white/[0.08] text-gray-900 dark:text-white placeholder:text-gray-400 dark:placeholder:text-white/30 focus:border-vare-purple-light focus:ring-vare-purple-light/20" />
+              <p className="text-xs text-gray-400 dark:text-white/40">Separate skills with commas</p>
             </div>
             <div className="space-y-2">
-              <Label htmlFor="coverLetter" className="text-white/80">Cover Letter</Label>
-              <Textarea id="coverLetter" rows={5} value={form.coverLetter} onChange={(e) => setForm(p => ({ ...p, coverLetter: e.target.value }))} placeholder="Tell us why you're a great fit for this role..." className="bg-white/[0.05] border-white/[0.08] text-white placeholder:text-white/30 focus:border-vare-purple-light focus:ring-vare-purple-light/20 resize-none" />
+              <Label htmlFor="coverLetter" className="text-gray-700 dark:text-white/80">Cover Letter</Label>
+              <Textarea id="coverLetter" rows={5} value={form.coverLetter} onChange={(e) => setForm(p => ({ ...p, coverLetter: e.target.value }))} placeholder="Tell us why you're a great fit for this role..." className="bg-gray-50 dark:bg-white/5 border-gray-200 dark:border-white/[0.08] text-gray-900 dark:text-white placeholder:text-gray-400 dark:placeholder:text-white/30 focus:border-vare-purple-light focus:ring-vare-purple-light/20 resize-none" />
             </div>
             <div className="flex justify-end gap-3 pt-2">
-              <Button type="button" variant="outline" onClick={() => setShowApplyForm(false)} className="border-white/[0.08] text-white/70 hover:bg-white/[0.06] hover:text-white">Cancel</Button>
+              <Button type="button" variant="outline" onClick={() => setShowApplyForm(false)} className="border-gray-200 dark:border-white/[0.08] text-gray-600 dark:text-white/60 hover:bg-gray-100 dark:hover:bg-white/[0.08] hover:text-gray-900 dark:hover:text-white">Cancel</Button>
               <Button type="submit" disabled={submitting} className="bg-vare-purple hover:bg-vare-purple-light text-white">
                 {submitting ? (<><Loader2 className="mr-2 h-4 w-4 animate-spin" />Submitting...</>) : (<><Send className="mr-2 h-4 w-4" />Submit Application</>)}
               </Button>

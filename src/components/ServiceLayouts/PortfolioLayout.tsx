@@ -65,33 +65,33 @@ export default function PortfolioLayout({ service }: { service: ServiceData }) {
   };
 
   return (
-    <section className="py-20 bg-[#07101a]">
+    <section className="py-20 bg-white dark:bg-[#0a0612]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start mb-12">
           <div>
             <div className="text-xs text-vare-purple-light uppercase tracking-widest font-black mb-3">Design Portfolio</div>
-            <h3 className="text-4xl md:text-5xl font-black text-white mb-4">Selected Work & Case Studies</h3>
-            <p className="text-white/40 mb-6">A visual overview of design systems, landing pages, and interfaces created for clients — tailored to the needs of the project and optimized for conversions.</p>
-            <Link href="/case-studies" className="inline-flex items-center gap-3 px-6 py-3 rounded-2xl bg-white/5 border border-white/10 text-white font-black hover:bg-white/10">
+            <h3 className="text-4xl md:text-5xl font-black text-gray-900 dark:text-white mb-4">Selected Work & Case Studies</h3>
+            <p className="text-gray-500 dark:text-white/50 mb-6">A visual overview of design systems, landing pages, and interfaces created for clients — tailored to the needs of the project and optimized for conversions.</p>
+            <Link href="/case-studies" className="inline-flex items-center gap-3 px-6 py-3 rounded-2xl bg-gray-50 dark:bg-[#0f0820] border border-gray-200 dark:border-white/[0.08] text-gray-900 dark:text-white font-black hover:bg-gray-100 dark:hover:bg-white/[0.08]">
               View Case Studies <ArrowRight className="w-4 h-4" />
             </Link>
 
             <div className="mt-6">
-              <div className="glass-card p-4 rounded-2xl border border-white/6 bg-white/[0.02]">
-                <div className="text-sm font-black text-white mb-2">Interactive Controls</div>
+              <div className="bg-white dark:bg-[#0a0612] shadow-sm border border-gray-100 dark:border-white/[0.06] p-4 rounded-2xl">
+                <div className="text-sm font-black text-gray-900 dark:text-white mb-2">Interactive Controls</div>
 
-                <div className="text-xs text-white/40 mb-2">Preview Size</div>
+                <div className="text-xs text-gray-500 dark:text-white/50 mb-2">Preview Size</div>
                 <div className="flex gap-2 mb-3">
-                  <button onClick={() => setViewport('mobile')} className={`px-3 py-2 rounded-md text-sm font-black w-1/3 ${viewport === 'mobile' ? 'bg-vare-purple text-white' : 'bg-white/5 text-white/80'}`}>Mobile</button>
-                  <button onClick={() => setViewport('tablet')} className={`px-3 py-2 rounded-md text-sm font-black w-1/3 ${viewport === 'tablet' ? 'bg-vare-purple text-white' : 'bg-white/5 text-white/80'}`}>Tablet</button>
-                  <button onClick={() => setViewport('desktop')} className={`px-3 py-2 rounded-md text-sm font-black w-1/3 ${viewport === 'desktop' ? 'bg-vare-purple text-white' : 'bg-white/5 text-white/80'}`}>Desktop</button>
+                  <button onClick={() => setViewport('mobile')} className={`px-3 py-2 rounded-md text-sm font-black w-1/3 ${viewport === 'mobile' ? 'bg-vare-purple text-white' : 'bg-gray-50 dark:bg-[#0f0820] text-gray-700 dark:text-white/80'}`}>Mobile</button>
+                  <button onClick={() => setViewport('tablet')} className={`px-3 py-2 rounded-md text-sm font-black w-1/3 ${viewport === 'tablet' ? 'bg-vare-purple text-white' : 'bg-gray-50 dark:bg-[#0f0820] text-gray-700 dark:text-white/80'}`}>Tablet</button>
+                  <button onClick={() => setViewport('desktop')} className={`px-3 py-2 rounded-md text-sm font-black w-1/3 ${viewport === 'desktop' ? 'bg-vare-purple text-white' : 'bg-gray-50 dark:bg-[#0f0820] text-gray-700 dark:text-white/80'}`}>Desktop</button>
                 </div>
 
-                <div className="text-xs text-white/40 mb-2">Overlay Pattern</div>
+                <div className="text-xs text-gray-500 dark:text-white/50 mb-2">Overlay Pattern</div>
                 <div className="flex gap-2 mb-3">
-                  <button onClick={() => setPattern('none')} className={`px-3 py-2 rounded-md text-sm w-1/3 ${pattern === 'none' ? 'bg-vare-purple text-white' : 'bg-white/5 text-white/80'}`}>None</button>
-                  <button onClick={() => setPattern('dots')} className={`px-3 py-2 rounded-md text-sm w-1/3 ${pattern === 'dots' ? 'bg-vare-purple text-white' : 'bg-white/5 text-white/80'}`}>Dots</button>
-                  <button onClick={() => setPattern('lines')} className={`px-3 py-2 rounded-md text-sm w-1/3 ${pattern === 'lines' ? 'bg-vare-purple text-white' : 'bg-white/5 text-white/80'}`}>Lines</button>
+                  <button onClick={() => setPattern('none')} className={`px-3 py-2 rounded-md text-sm w-1/3 ${pattern === 'none' ? 'bg-vare-purple text-white' : 'bg-gray-50 dark:bg-[#0f0820] text-gray-700 dark:text-white/80'}`}>None</button>
+                  <button onClick={() => setPattern('dots')} className={`px-3 py-2 rounded-md text-sm w-1/3 ${pattern === 'dots' ? 'bg-vare-purple text-white' : 'bg-gray-50 dark:bg-[#0f0820] text-gray-700 dark:text-white/80'}`}>Dots</button>
+                  <button onClick={() => setPattern('lines')} className={`px-3 py-2 rounded-md text-sm w-1/3 ${pattern === 'lines' ? 'bg-vare-purple text-white' : 'bg-gray-50 dark:bg-[#0f0820] text-gray-700 dark:text-white/80'}`}>Lines</button>
                 </div>
 
                 <div className="mt-2">
@@ -107,27 +107,27 @@ export default function PortfolioLayout({ service }: { service: ServiceData }) {
                 <button
                   key={i}
                   onClick={() => setSelectedIndex(i)}
-                  className={`glass-card p-6 border-white/5 bg-white/[0.02] rounded-2xl text-left flex items-center gap-4 transition-all duration-200 h-full min-h-[88px] ${selectedIndex === i ? 'ring-2 ring-vare-purple/20 border-vare-purple-light' : ''}`}
+                  className={`bg-white dark:bg-[#0a0612] shadow-sm border border-gray-100 dark:border-white/[0.06] p-6 rounded-2xl text-left flex items-center gap-4 transition-all duration-200 h-full min-h-[88px] ${selectedIndex === i ? 'ring-2 ring-vare-purple/20 border-vare-purple-light' : ''}`}
                 >
-                  <div className="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center flex-shrink-0">
+                  <div className="w-12 h-12 rounded-full bg-gray-50 dark:bg-[#0f0820] flex items-center justify-center flex-shrink-0">
                     <f.icon className="w-5 h-5 text-vare-purple-light" />
                   </div>
                   <div className="min-w-0">
-                    <div className="text-sm font-black text-white mb-1">{f.title}</div>
-                    <div className="text-xs text-white/40">{f.desc}</div>
+                    <div className="text-sm font-black text-gray-900 dark:text-white mb-1">{f.title}</div>
+                    <div className="text-xs text-gray-500 dark:text-white/50">{f.desc}</div>
                   </div>
                 </button>
               ))}
             </div>
 
-            <div className="glass-card-accent p-6 border border-white/10 rounded-3xl mt-8">
+            <div className="bg-gray-50 dark:bg-[#0f0820] p-6 border border-gray-200 dark:border-white/[0.08] rounded-3xl mt-8">
               <div className="flex gap-6 flex-col md:flex-row items-start">
                 {/* Preview removed — now rendered in a separate device mockup section below */}
 
                 <div className="w-full md:w-80 flex-shrink-0">
                   <div className="mb-2 flex items-center justify-between">
                     <div className="text-xs text-vare-purple-light uppercase tracking-widest font-black">Customize</div>
-                    <button onClick={randomAccent} className="text-white/80 hover:text-white p-2 rounded-md">
+                    <button onClick={randomAccent} className="text-gray-700 dark:text-white/80 hover:text-gray-900 dark:hover:text-white p-2 rounded-md">
                       <RotateCw className="w-4 h-4" />
                     </button>
                   </div>
@@ -140,7 +140,7 @@ export default function PortfolioLayout({ service }: { service: ServiceData }) {
                           key={c}
                           onClick={() => applyColor(c)}
                           aria-label={c}
-                          className={`w-8 h-8 rounded-full border-2 ${active ? 'border-white' : 'border-white/10'}`}
+                          className={`w-8 h-8 rounded-full border-2 ${active ? 'border-gray-900 dark:border-white' : 'border-gray-200 dark:border-white/[0.08]'}`}
                           style={{ background: c }}
                         />
                       );
@@ -148,7 +148,7 @@ export default function PortfolioLayout({ service }: { service: ServiceData }) {
                   </div>
 
                   {/* Typography controls */}
-                  <div className="mt-3 p-3 bg-white/[0.02] rounded-2xl border border-white/6">
+                  <div className="mt-3 p-3 bg-white dark:bg-[#0a0612] rounded-2xl border border-gray-200 dark:border-white/[0.08]">
                     <div className="text-xs text-vare-purple-light uppercase tracking-widest font-black mb-2">Typography</div>
                     <select
                       value={fontFamily}
@@ -160,14 +160,14 @@ export default function PortfolioLayout({ service }: { service: ServiceData }) {
                           setFontFamily(v);
                         }
                       }}
-                      className="w-full mb-2 p-2 bg-transparent border border-white/5 rounded text-white"
+                      className="w-full mb-2 p-2 bg-white dark:bg-[#0a0612] border border-gray-200 dark:border-white/[0.08] rounded text-gray-900 dark:text-white"
                     >
                       <option value={'Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial'}>System / Inter</option>
                       <option value={'Poppins, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial'}>Poppins</option>
                       <option value={'Georgia, serif'}>Georgia (serif)</option>
                       <option value={'\"Courier New\", monospace'}>Monospace</option>
                     </select>
-                    <label className="text-xs text-white/60">Font size: <span className="text-white ml-2">{fontSize}px</span></label>
+                    <label className="text-xs text-gray-600 dark:text-white/60">Font size: <span className="text-gray-900 dark:text-white ml-2">{fontSize}px</span></label>
                     <input
                       type="range"
                       min={12}
@@ -185,18 +185,18 @@ export default function PortfolioLayout({ service }: { service: ServiceData }) {
                     />
 
                     <div className="mt-2 flex flex-col sm:flex-row gap-2">
-                      <input value={sampleText} onChange={(e) => setSampleText(e.target.value)} className="flex-1 min-w-0 p-2 bg-transparent border border-white/5 rounded text-white" placeholder="Sample CTA text" />
-                      <button onClick={() => setSampleText('View Project')} className="px-3 py-2 rounded-md bg-white/5 text-white min-w-[84px] shrink-0">Reset</button>
+                      <input value={sampleText} onChange={(e) => setSampleText(e.target.value)} className="flex-1 min-w-0 p-2 bg-white dark:bg-[#0a0612] border border-gray-200 dark:border-white/[0.08] rounded text-gray-900 dark:text-white" placeholder="Sample CTA text" />
+                      <button onClick={() => setSampleText('View Project')} className="px-3 py-2 rounded-md bg-gray-50 dark:bg-[#0f0820] text-gray-900 dark:text-white min-w-[84px] shrink-0">Reset</button>
                     </div>
 
-                    <label className="mt-2 inline-flex items-center gap-2 text-xs text-white/60">
+                    <label className="mt-2 inline-flex items-center gap-2 text-xs text-gray-600 dark:text-white/60">
                       <input type="checkbox" checked={applyFontToRegion} onChange={(e) => setApplyFontToRegion(e.target.checked)} />
                       <span>Apply to selected region</span>
                     </label>
                   </div>
 
                   <div className="flex items-center gap-2">
-                    <button onClick={() => setLayout(layout === 'hero' ? 'cards' : 'hero')} className="px-3 py-2 rounded-lg bg-white/5 text-white/80 w-full">
+                    <button onClick={() => setLayout(layout === 'hero' ? 'cards' : 'hero')} className="px-3 py-2 rounded-lg bg-gray-50 dark:bg-[#0f0820] text-gray-700 dark:text-white/80 w-full">
                       <Palette className="w-4 h-4 inline-block mr-2 -mt-0.5" /> Toggle Layout
                     </button>
                   </div>
@@ -209,16 +209,16 @@ export default function PortfolioLayout({ service }: { service: ServiceData }) {
 
         {/* Separate device preview section */}
         <div className="mt-10">
-          <div className="glass-card-accent p-6 border border-white/10 rounded-3xl">
+          <div className="bg-gray-50 dark:bg-[#0f0820] p-6 border border-gray-200 dark:border-white/[0.08] rounded-3xl">
             <div className="flex items-center justify-between mb-4">
               <div>
                 <div className="text-xs text-vare-purple-light uppercase tracking-widest font-black">Device Preview</div>
-                <div className="text-sm text-white/40">Click regions to select and style — tap the device to interact.</div>
+                <div className="text-sm text-gray-500 dark:text-white/50">Click regions to select and style — tap the device to interact.</div>
               </div>
               <div className="flex gap-2">
-                <button onClick={() => setViewport('mobile')} className={`p-2 rounded-md ${viewport === 'mobile' ? 'bg-white/10' : 'bg-white/5'}`}><Smartphone className="w-4 h-4" /></button>
-                <button onClick={() => setViewport('tablet')} className={`p-2 rounded-md ${viewport === 'tablet' ? 'bg-white/10' : 'bg-white/5'}`}><Tablet className="w-4 h-4" /></button>
-                <button onClick={() => setViewport('desktop')} className={`p-2 rounded-md ${viewport === 'desktop' ? 'bg-white/10' : 'bg-white/5'}`}><Monitor className="w-4 h-4" /></button>
+                <button onClick={() => setViewport('mobile')} className={`p-2 rounded-md ${viewport === 'mobile' ? 'bg-gray-200 dark:bg-white/[0.08]' : 'bg-gray-100 dark:bg-white/[0.08]'}`}><Smartphone className="w-4 h-4" /></button>
+                <button onClick={() => setViewport('tablet')} className={`p-2 rounded-md ${viewport === 'tablet' ? 'bg-gray-200 dark:bg-white/[0.08]' : 'bg-gray-100 dark:bg-white/[0.08]'}`}><Tablet className="w-4 h-4" /></button>
+                <button onClick={() => setViewport('desktop')} className={`p-2 rounded-md ${viewport === 'desktop' ? 'bg-gray-200 dark:bg-white/[0.08]' : 'bg-gray-100 dark:bg-white/[0.08]'}`}><Monitor className="w-4 h-4" /></button>
               </div>
             </div>
 
@@ -370,19 +370,19 @@ export default function PortfolioLayout({ service }: { service: ServiceData }) {
           </div>
         </div>
 
-        <div className="glass-card-accent p-8 border border-white/10 rounded-3xl">
+        <div className="bg-gray-50 dark:bg-[#0f0820] p-8 border border-gray-200 dark:border-white/[0.08] rounded-3xl">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="p-6 bg-white/[0.02] rounded-2xl">
-              <div className="text-3xl font-black text-white">Design System</div>
-              <div className="text-white/40 mt-2">Component libraries, tokens, and guidelines for consistent implementation.</div>
+            <div className="p-6 bg-white dark:bg-[#0a0612] rounded-2xl shadow-sm">
+              <div className="text-3xl font-black text-gray-900 dark:text-white">Design System</div>
+              <div className="text-gray-500 dark:text-white/50 mt-2">Component libraries, tokens, and guidelines for consistent implementation.</div>
             </div>
-            <div className="p-6 bg-white/[0.02] rounded-2xl">
-              <div className="text-3xl font-black text-white">Landing Pages</div>
-              <div className="text-white/40 mt-2">High-converting landing experiences tailored to campaigns and audiences.</div>
+            <div className="p-6 bg-white dark:bg-[#0a0612] rounded-2xl shadow-sm">
+              <div className="text-3xl font-black text-gray-900 dark:text-white">Landing Pages</div>
+              <div className="text-gray-500 dark:text-white/50 mt-2">High-converting landing experiences tailored to campaigns and audiences.</div>
             </div>
-            <div className="p-6 bg-white/[0.02] rounded-2xl">
-              <div className="text-3xl font-black text-white">Prototypes</div>
-              <div className="text-white/40 mt-2">Interactive prototypes for stakeholder alignment and user testing.</div>
+            <div className="p-6 bg-white dark:bg-[#0a0612] rounded-2xl shadow-sm">
+              <div className="text-3xl font-black text-gray-900 dark:text-white">Prototypes</div>
+              <div className="text-gray-500 dark:text-white/50 mt-2">Interactive prototypes for stakeholder alignment and user testing.</div>
             </div>
           </div>
         </div>

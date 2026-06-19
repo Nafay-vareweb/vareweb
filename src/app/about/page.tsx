@@ -276,7 +276,7 @@ export default function AboutPage() {
         </section>
 
         {/* Our Story */}
-        <section ref={storyRef} className="py-24 sm:py-32 bg-[#0a0112] relative overflow-hidden">
+        <section ref={storyRef} className="py-24 sm:py-32 bg-white dark:bg-[#0a0612] relative overflow-hidden">
           <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-vare-purple/5 blur-[120px] rounded-full pointer-events-none -mr-96 -mt-96" />
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
@@ -284,21 +284,21 @@ export default function AboutPage() {
                 <span className="story-anim inline-flex items-center px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-vare-purple-light text-xs font-bold uppercase tracking-widest mb-8">
                   <Award className="w-4 h-4 mr-2" /> Our Genesis
                 </span>
-                <h2 className="story-anim text-4xl md:text-6xl font-black text-white mb-10  leading-[1.1]">
+                <h2 className="story-anim text-4xl md:text-6xl font-black text-gray-900 dark:text-white mb-10  leading-[1.1]">
                   A Decade of <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple-light to-blue-400">Digital Excellence</span>
                 </h2>
                 <div className="space-y-6">
-                  <p className="story-anim text-white/50 text-lg leading-relaxed font-medium">
+                  <p className="story-anim text-gray-500 dark:text-white/50 text-lg leading-relaxed font-medium">
                     Founded with a singular mission to elevate the standard of the web, VareWeb has evolved from a boutique design house into a global powerhouse of technical innovation.
                   </p>
-                  <p className="story-anim text-white/40 text-base leading-relaxed">
+                  <p className="story-anim text-gray-400 dark:text-white/40 text-base leading-relaxed">
                     Over the years, we have mastered the art of balancing complex engineering with seamless user experiences. Our journey is defined by the 15,000+ success stories we&apos;ve built alongside our partners.
                   </p>
                   <div className="story-anim pt-8 flex items-center gap-6">
                      <div className="flex -space-x-4">
-                        {[1,2,3,4].map(i => <div key={i} className="w-12 h-12 rounded-full border-2 border-[#0a0112] bg-zinc-800" />)}
+                        {[1,2,3,4].map(i => <div key={i} className="w-12 h-12 rounded-full border-2 border-white bg-zinc-800" />)}
                      </div>
-                     <p className="text-white/40 text-sm font-bold uppercase tracking-widest">Join 15K+ Success Stories</p>
+                     <p className="text-gray-400 dark:text-white/40 text-sm font-bold uppercase tracking-widest">Join 15K+ Success Stories</p>
                   </div>
                 </div>
               </div>
@@ -400,7 +400,7 @@ export default function AboutPage() {
                   const isLeft = i % 2 === 0;
                   return (
                     <div key={i} className="timeline-item relative flex items-start gap-10 md:gap-0">
-                      <div className="timeline-badge hidden md:flex absolute left-1/2 top-8 -translate-x-1/2 z-10 w-4 h-4 rounded-full bg-vare-purple border-4 border-[#0a0612] shadow-[0_0_20px_rgba(124,77,187,0.5)]" style={{ opacity: 0 }} />
+                      <div className="timeline-badge hidden md:flex absolute left-1/2 top-8 -translate-x-1/2 z-10 w-4 h-4 rounded-full bg-vare-purple border-4 border-white shadow-[0_0_20px_rgba(124,77,187,0.5)]" style={{ opacity: 0 }} />
                       <div className={`ml-12 md:ml-0 md:w-[calc(50%-3rem)] ${isLeft ? 'md:mr-auto md:text-right' : 'md:ml-auto md:text-left'}`}>
                         <div className="timeline-card glass-card p-8 hover:bg-white/[0.05] transition-all duration-500 rounded-3xl border-white/5" style={{ opacity: 0 }}>
                           <div className="timeline-content">
@@ -487,8 +487,8 @@ export default function AboutPage() {
             </div>
           </div>
           <div className="relative">
-            <div className="absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-[#0a0612] to-transparent z-10 pointer-events-none" />
-            <div className="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-[#0a0612] to-transparent z-10 pointer-events-none" />
+            <div className="absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-white dark:from-[#0a0612] to-transparent z-10 pointer-events-none" />
+            <div className="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-white dark:from-[#0a0612] to-transparent z-10 pointer-events-none" />
             
             <div className="mb-6 group">
               <div className="flex animate-scroll-left gap-6 w-max hover:[animation-play-state:paused]">
@@ -497,9 +497,9 @@ export default function AboutPage() {
                   return (
                     <div key={i} className="flex-shrink-0 flex items-center gap-4 px-10 py-6 glass-card rounded-2xl border-white/5 min-w-[220px] hover:border-vare-purple/30 transition-all duration-500 group/partner">
                       <div className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center group-hover/partner:bg-vare-purple/20 transition-colors duration-500">
-                        {Icon && <Icon className="w-5 h-5 text-white/20 group-hover/partner:text-vare-purple-light transition-colors duration-500" />}
+                        {Icon && <Icon className="w-5 h-5 text-gray-300 group-hover/partner:text-vare-purple-light transition-colors duration-500" />}
                       </div>
-                      <span className="text-xl font-black text-white/20 whitespace-nowrap  group-hover/partner:text-white/40 transition-colors uppercase">{name}</span>
+                      <span className="text-xl font-black text-gray-300 whitespace-nowrap  group-hover/partner:text-gray-500 transition-colors uppercase">{name}</span>
                     </div>
                   );
                 })}
@@ -512,9 +512,9 @@ export default function AboutPage() {
                   return (
                     <div key={i} className="flex-shrink-0 flex items-center gap-4 px-10 py-6 glass-card rounded-2xl border-white/5 min-w-[220px] hover:border-vare-gold/30 transition-all duration-500 group/partner">
                       <div className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center group-hover/partner:bg-vare-gold/20 transition-colors duration-500">
-                        {Icon && <Icon className="w-5 h-5 text-white/20 group-hover/partner:text-vare-gold transition-colors duration-500" />}
+                        {Icon && <Icon className="w-5 h-5 text-gray-300 group-hover/partner:text-vare-gold transition-colors duration-500" />}
                       </div>
-                      <span className="text-xl font-black text-white/20 whitespace-nowrap  group-hover/partner:text-white/40 transition-colors uppercase">{name}</span>
+                      <span className="text-xl font-black text-gray-300 whitespace-nowrap  group-hover/partner:text-gray-500 transition-colors uppercase">{name}</span>
                     </div>
                   );
                 })}
