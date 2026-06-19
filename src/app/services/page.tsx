@@ -336,6 +336,9 @@ export default function ServicesPage() {
   const industriesRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
+    // Scroll to top on page load
+    window.scrollTo({ top: 0, behavior: 'auto' });
+
     const ctx = gsap.context(() => {
       // Hero animations
       if (heroRef.current) {

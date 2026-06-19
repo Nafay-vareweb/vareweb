@@ -48,6 +48,10 @@ export default function ClientLoader({ children }: { children: React.ReactNode }
     if (pathname.startsWith('/admin')) {
       setShowLoader(false);
     }
+    // Scroll to top on route change (except admin routes)
+    if (!pathname.startsWith('/admin')) {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
   }, [pathname]);
 
   // Hide simple spinner when navigation finishes (path changes)
@@ -91,9 +95,12 @@ export default function ClientLoader({ children }: { children: React.ReactNode }
       // Same page - don't show loader
       if (href === currentPath) return;
 
+      // Scroll to top BEFORE navigation to prevent showing footer first
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'auto' });
+
       // If navigating into admin routes, skip the global page loader
       if (href.startsWith('/admin')) {
-        e.preventDefault();
         router.push(href);
         return;
       }
@@ -103,7 +110,6 @@ export default function ClientLoader({ children }: { children: React.ReactNode }
       setLoaderVariant(variant);
 
       // Mark as navigating and show loader
-      e.preventDefault();
       isNavigating.current = true;
       setShowLoader(true);
 
@@ -125,6 +131,8 @@ export default function ClientLoader({ children }: { children: React.ReactNode }
       if (p.startsWith('/admin')) {
         return;
       }
+      // Scroll to top BEFORE page renders from history
+      window.scrollTo({ top: 0, behavior: 'auto' });
       // Choose variant based on destination
       setLoaderVariant(p === '/' ? 'page' : 'simple');
       // Show loader immediately on popstate
