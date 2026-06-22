@@ -136,7 +136,7 @@ export default function ServiceDetailClient({ slug }: ServiceDetailClientProps) 
         <Navigation />
         <main className="min-h-screen flex items-center justify-center bg-white dark:bg-[#0a0612]">
           <div className="text-center">
-            <h1 className="text-4xl font-bold text-gray-900 dark:text-white mb-4">Service Not Found</h1>
+            <h1 className="text-4xl font-bold text-black dark:text-white mb-4">Service Not Found</h1>
             <p className="text-gray-500 dark:text-white/50 mb-8">The service you are looking for does not exist.</p>
             <Link href="/services" className="inline-flex items-center px-6 py-3 gradient-purple text-white rounded-xl font-medium hover:shadow-xl hover:shadow-purple-500/20 transition-all duration-300">
               <ArrowRight className="mr-2 w-4 h-4 rotate-180" /> Back to Services
@@ -229,7 +229,7 @@ export default function ServiceDetailClient({ slug }: ServiceDetailClientProps) 
                 <span className="ov-anim inline-flex items-center px-4 py-1.5 rounded-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/[0.08] text-vare-purple-light text-xs font-bold uppercase tracking-widest mb-8 opacity-0">
                   <Layers className="w-4 h-4 mr-2" /> Strategic Intel
                 </span>
-                <h2 className="ov-anim text-4xl sm:text-5xl lg:text-6xl font-black text-gray-900 dark:text-white mb-10  leading-tight opacity-0">
+                <h2 className="ov-anim text-4xl sm:text-5xl lg:text-6xl font-black text-black dark:text-white mb-10  leading-tight opacity-0">
                   Service <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple-light to-blue-400">Architecture</span>
                 </h2>
                 <div className="space-y-8">
@@ -245,7 +245,7 @@ export default function ServiceDetailClient({ slug }: ServiceDetailClientProps) 
                 <div className="ov-anim glass-card-accent p-10 lg:p-12 opacity-0 rounded-[3rem] border border-gray-200 dark:border-white/[0.08] relative group">
                   <div className="absolute inset-0 bg-gradient-to-br from-vare-purple/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
                   <div className="relative z-10">
-                    <h3 className="text-xl font-black text-gray-900 dark:text-white mb-10 tracking-tight flex items-center gap-3">
+                    <h3 className="text-xl font-black text-black dark:text-white mb-10 tracking-tight flex items-center gap-3">
                       <Target className="w-6 h-6 text-vare-gold" /> Critical Highlights
                     </h3>
                     <ul className="space-y-6">
@@ -275,7 +275,7 @@ export default function ServiceDetailClient({ slug }: ServiceDetailClientProps) 
               <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/[0.08] text-vare-purple-light text-xs font-bold uppercase tracking-widest mb-8">
                 Solution Catalog
               </span>
-              <h2 className="text-4xl md:text-5xl lg:text-7xl font-black text-gray-900 dark:text-white mb-8 ">
+              <h2 className="text-4xl md:text-5xl lg:text-7xl font-black text-black dark:text-white mb-8 ">
                 What You <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-gold to-yellow-300">Gain</span>
               </h2>
               <p className="text-gray-500 dark:text-white/50 max-w-2xl mx-auto text-lg md:text-xl font-medium">
@@ -292,7 +292,7 @@ export default function ServiceDetailClient({ slug }: ServiceDetailClientProps) 
                    <div className="w-16 h-16 rounded-2xl bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/[0.08] group-hover:bg-gradient-to-br group-hover:from-vare-purple group-hover:to-vare-purple-light flex items-center justify-center mb-10 transition-all duration-500 group-hover:scale-110 group-hover:shadow-[0_0_30px_rgba(124,77,187,0.3)]">
                     <feat.icon className="w-7 h-7 text-vare-purple-light group-hover:text-white transition-colors duration-500" />
                   </div>
-                  <h3 className="text-xl font-black text-gray-900 dark:text-white mb-4 group-hover:text-vare-purple-light transition-colors duration-500 tracking-tight leading-tight">
+                  <h3 className="text-xl font-black text-black dark:text-white mb-4 group-hover:text-vare-purple-light transition-colors duration-500 tracking-tight leading-tight">
                     {feat.title}
                   </h3>
                   <p className="text-gray-500 dark:text-white/50 text-sm md:text-base font-medium leading-relaxed">{feat.desc}</p>
@@ -310,7 +310,7 @@ export default function ServiceDetailClient({ slug }: ServiceDetailClientProps) 
               <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/[0.08] text-vare-purple-light text-xs font-bold uppercase tracking-widest mb-8">
                 The Blueprint
               </span>
-              <h2 className="text-4xl md:text-5xl lg:text-7xl font-black text-gray-900 dark:text-white mb-8 ">
+              <h2 className="text-4xl md:text-5xl lg:text-7xl font-black text-black dark:text-white mb-8 ">
                 Operational <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple-light to-blue-400">Framework</span>
               </h2>
               <p className="text-gray-500 dark:text-white/50 max-w-2xl mx-auto text-lg md:text-xl font-medium">
@@ -328,7 +328,7 @@ export default function ServiceDetailClient({ slug }: ServiceDetailClientProps) 
                     <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-vare-purple to-vare-purple-light flex items-center justify-center mb-10 shadow-[0_10px_30px_rgba(124,77,187,0.3)] group-hover:scale-110 transition-transform duration-500">
                       <step.icon className="w-6 h-6 text-white" />
                     </div>
-                    <h3 className="text-xl font-black text-gray-900 dark:text-white mb-4 tracking-tight leading-tight">{step.title}</h3>
+                    <h3 className="text-xl font-black text-black dark:text-white mb-4 tracking-tight leading-tight">{step.title}</h3>
                     <p className="text-gray-500 dark:text-white/50 text-sm md:text-base font-medium leading-relaxed">{step.desc}</p>
                   </div>
                 </div>
@@ -374,7 +374,7 @@ export default function ServiceDetailClient({ slug }: ServiceDetailClientProps) 
               <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/[0.08] text-vare-purple-light text-xs font-bold uppercase tracking-widest mb-8">
                 Intel Hub
               </span>
-              <h2 className="text-4xl md:text-5xl lg:text-7xl font-black text-gray-900 dark:text-white mb-8 ">
+              <h2 className="text-4xl md:text-5xl lg:text-7xl font-black text-black dark:text-white mb-8 ">
                 Common <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple-light to-blue-400">Questions</span>
               </h2>
               <p className="text-gray-500 dark:text-white/50 max-w-2xl mx-auto text-lg md:text-xl font-medium">
@@ -392,7 +392,7 @@ export default function ServiceDetailClient({ slug }: ServiceDetailClientProps) 
                     className="w-full flex items-center justify-between p-8 text-left"
                     aria-expanded={openFaq === i}
                   >
-                    <span className="text-lg font-black text-gray-900 dark:text-white tracking-tight group-hover:text-vare-purple-light transition-colors">{faq.question}</span>
+                    <span className="text-lg font-black text-black dark:text-white tracking-tight group-hover:text-vare-purple-light transition-colors">{faq.question}</span>
                     <div className={`flex-shrink-0 w-10 h-10 rounded-xl bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/[0.08] flex items-center justify-center transition-all duration-500 ${openFaq === i ? 'bg-vare-purple text-white' : 'text-vare-purple-light'}`}>
                       <ChevronDown className={`w-5 h-5 transition-transform duration-500 ${openFaq === i ? 'rotate-180' : ''}`} />
                     </div>
@@ -423,7 +423,7 @@ export default function ServiceDetailClient({ slug }: ServiceDetailClientProps) 
                    <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/[0.08] text-gray-700 dark:text-white/80 text-[10px] font-black uppercase tracking-[0.2em] mb-10">
                     <Target className="w-4 h-4 text-vare-gold" /> Initiate Engagement
                   </div>
-                  <h2 className="text-4xl md:text-6xl font-black text-gray-900 dark:text-white mb-8  leading-[0.9]">
+                  <h2 className="text-4xl md:text-6xl font-black text-black dark:text-white mb-8  leading-[0.9]">
                     Ready to Scale <br /><span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-gold via-yellow-300 to-yellow-500">Your Vision?</span>
                   </h2>
                   <p className="text-gray-500 dark:text-white/50 text-lg font-medium leading-relaxed mb-12 max-w-xl">
@@ -439,7 +439,7 @@ export default function ServiceDetailClient({ slug }: ServiceDetailClientProps) 
                     </Link>
                     <Link
                       href="/pricing"
-                      className="px-10 py-5 bg-gray-50 dark:bg-white/5 text-gray-900 dark:text-white font-black text-xs uppercase tracking-[0.15em] rounded-2xl hover:bg-gray-100 dark:hover:bg-white/[0.08] transition-all border border-gray-200 dark:border-white/[0.08] flex items-center justify-center gap-4 group text-center"
+                      className="px-10 py-5 bg-gray-50 dark:bg-white/5 text-black dark:text-white font-black text-xs uppercase tracking-[0.15em] rounded-2xl hover:bg-gray-100 dark:hover:bg-white/[0.08] transition-all border border-gray-200 dark:border-white/[0.08] flex items-center justify-center gap-4 group text-center"
                     >
                       View Options <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                     </Link>
@@ -448,19 +448,19 @@ export default function ServiceDetailClient({ slug }: ServiceDetailClientProps) 
 
                  <div className="grid grid-cols-2 gap-4">
                     <div className="bg-gray-50 dark:bg-white/5 rounded-2xl p-6 border border-gray-100 dark:border-white/[0.06] text-center group/stat hover:bg-gray-100 dark:hover:bg-white/[0.08] transition-all">
-                      <div className="text-3xl font-black text-gray-900 dark:text-white mb-1  group-hover/stat:text-vare-gold transition-colors">500+</div>
+                      <div className="text-3xl font-black text-black dark:text-white mb-1  group-hover/stat:text-vare-gold transition-colors">500+</div>
                       <div className="text-gray-400 dark:text-white/40 text-[10px] font-black uppercase tracking-widest leading-none">Projects</div>
                     </div>
                     <div className="bg-gray-50 dark:bg-white/5 rounded-2xl p-6 border border-gray-100 dark:border-white/[0.06] text-center group/stat hover:bg-gray-100 dark:hover:bg-white/[0.08] transition-all">
-                      <div className="text-3xl font-black text-gray-900 dark:text-white mb-1  group-hover/stat:text-emerald-500 transition-colors">98%</div>
+                      <div className="text-3xl font-black text-black dark:text-white mb-1  group-hover/stat:text-emerald-500 transition-colors">98%</div>
                       <div className="text-gray-400 dark:text-white/40 text-[10px] font-black uppercase tracking-widest leading-none">Success</div>
                     </div>
                     <div className="bg-gray-50 dark:bg-white/5 rounded-2xl p-6 border border-gray-100 dark:border-white/[0.06] text-center group/stat hover:bg-gray-100 dark:hover:bg-white/[0.08] transition-all">
-                      <div className="text-3xl font-black text-gray-900 dark:text-white mb-1  group-hover/stat:text-blue-400 transition-colors">24h</div>
+                      <div className="text-3xl font-black text-black dark:text-white mb-1  group-hover/stat:text-blue-400 transition-colors">24h</div>
                       <div className="text-gray-400 dark:text-white/40 text-[10px] font-black uppercase tracking-widest leading-none">Response</div>
                     </div>
                     <div className="bg-gray-50 dark:bg-white/5 rounded-2xl p-6 border border-gray-100 dark:border-white/[0.06] text-center group/stat hover:bg-gray-100 dark:hover:bg-white/[0.08] transition-all">
-                      <div className="text-3xl font-black text-gray-900 dark:text-white mb-1  group-hover/stat:text-vare-purple-light transition-colors">Tier-1</div>
+                      <div className="text-3xl font-black text-black dark:text-white mb-1  group-hover/stat:text-vare-purple-light transition-colors">Tier-1</div>
                       <div className="text-gray-400 dark:text-white/40 text-[10px] font-black uppercase tracking-widest leading-none">Engineers</div>
                     </div>
                  </div>

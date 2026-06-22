@@ -30,7 +30,7 @@ export default function ThankYouPage() {
             </div>
           </div>
 
-          <h1 className="text-5xl md:text-7xl font-black text-gray-900 dark:text-white mb-6 animate-in slide-in-from-bottom-8 duration-700 delay-150 fill-mode-both">
+          <h1 className="text-5xl md:text-7xl font-black text-black dark:text-white mb-6 animate-in slide-in-from-bottom-8 duration-700 delay-150 fill-mode-both">
             Thank <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple-light to-blue-400">You!</span>
           </h1>
           
@@ -41,7 +41,7 @@ export default function ThankYouPage() {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-5 animate-in slide-in-from-bottom-8 duration-700 delay-500 fill-mode-both">
             <Link 
               href="/"
-              className="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gray-100 dark:bg-white/[0.08] border border-gray-200 dark:border-white/[0.08] text-gray-900 dark:text-white font-bold hover:bg-gray-200 dark:hover:bg-white/10 hover:border-gray-300 dark:hover:border-white/10 transition-all duration-300 flex items-center justify-center gap-3 group"
+              className="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gray-100 dark:bg-white/[0.08] border border-gray-200 dark:border-white/[0.08] text-black dark:text-white font-bold hover:bg-gray-200 dark:hover:bg-white/10 hover:border-gray-300 dark:hover:border-white/10 transition-all duration-300 flex items-center justify-center gap-3 group"
             >
               <Home className="w-5 h-5 group-hover:scale-110 transition-transform" />
               Back to Home

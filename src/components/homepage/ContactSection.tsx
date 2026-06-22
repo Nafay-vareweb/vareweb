@@ -42,12 +42,12 @@ export default function ContactSection() {
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute top-0 left-1/2 w-[800px] h-[800px] -translate-x-1/2 bg-[#633585]/8 rounded-full blur-[200px]" />
       </div>
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start mb-12">
           <div className="text-left lg:pr-8">
             <div className="w-12 h-px bg-gradient-to-r from-transparent via-[#EC008C] to-transparent mb-6" />
             <h2 className="text-sm font-black text-gray-400 dark:text-white/40 uppercase tracking-[0.4em] mb-4">Get In Touch</h2>
-            <p className="text-3xl sm:text-4xl lg:text-5xl font-black text-gray-900 dark:text-white mb-6">
+            <p className="text-3xl sm:text-4xl lg:text-5xl font-black text-black dark:text-white mb-6">
               Let&apos;s Build Something <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#EC008C] to-[#633585]">Amazing</span>
             </p>
 
@@ -96,7 +96,7 @@ export default function ContactSection() {
                 <div className="w-16 h-16 rounded-full bg-green-400/20 border border-green-400/30 flex items-center justify-center mx-auto mb-4">
                   <Send className="w-7 h-7 text-green-400" />
                 </div>
-                <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">Message Sent!</h3>
+                <h3 className="text-2xl font-bold text-black dark:text-white mb-2">Message Sent!</h3>
                 <p className="text-gray-500 dark:text-white/50">We&apos;ll get back to you within 24 hours.</p>
               </div>
             ) : (
@@ -113,7 +113,7 @@ export default function ContactSection() {
                         onChange={e => setForm({ ...form, [f.key]: e.target.value })}
                         onFocus={() => setFocused(f.key)}
                         onBlur={() => setFocused('')}
-                        className="w-full pt-7 pb-3 px-4 rounded-xl bg-white dark:bg-white/[0.04] border border-gray-200 dark:border-white/[0.08] text-gray-900 dark:text-white text-sm focus:border-[#EC008C]/40 focus:bg-white dark:focus:bg-white/[0.06] focus:shadow-[0_0_20px_rgba(236,0,140,0.1)] outline-none transition-all duration-300"
+                        className="w-full pt-7 pb-3 px-4 rounded-xl bg-white dark:bg-white/[0.04] border border-gray-200 dark:border-white/[0.08] text-black dark:text-white text-sm focus:border-[#EC008C]/40 focus:bg-white dark:focus:bg-white/[0.06] focus:shadow-[0_0_20px_rgba(236,0,140,0.1)] outline-none transition-all duration-300"
                         required={f.key === 'name' || f.key === 'email'}
                       />
                     </div>
@@ -128,7 +128,7 @@ export default function ContactSection() {
                     onFocus={() => setFocused('message')}
                     onBlur={() => setFocused('')}
                     rows={4}
-                    className="w-full pt-7 pb-3 px-4 rounded-xl bg-white dark:bg-white/[0.04] border border-gray-200 dark:border-white/[0.08] text-gray-900 dark:text-white text-sm focus:border-[#EC008C]/40 focus:bg-white dark:focus:bg-white/[0.06] focus:shadow-[0_0_20px_rgba(236,0,140,0.1)] outline-none transition-all duration-300 resize-none"
+                    className="w-full pt-7 pb-3 px-4 rounded-xl bg-white dark:bg-white/[0.04] border border-gray-200 dark:border-white/[0.08] text-black dark:text-white text-sm focus:border-[#EC008C]/40 focus:bg-white dark:focus:bg-white/[0.06] focus:shadow-[0_0_20px_rgba(236,0,140,0.1)] outline-none transition-all duration-300 resize-none"
                   />
                 </div>
 

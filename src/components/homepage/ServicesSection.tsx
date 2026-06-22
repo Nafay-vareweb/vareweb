@@ -641,7 +641,7 @@ export default function ServicesSection() {
           <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/[0.08] text-[#FF48A5] text-xs font-bold uppercase tracking-widest mb-8">
             Core Infrastructure
           </span>
-          <h2 className="text-5xl md:text-7xl lg:text-8xl font-black text-gray-900 dark:text-white mb-8 leading-tight">
+          <h2 className="text-5xl md:text-7xl lg:text-8xl font-black text-black dark:text-white mb-8 leading-tight">
             Innovative <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#EC008C] to-[#FF48A5]">Solutions</span>
           </h2>
           <p className="text-gray-400 dark:text-white/40 max-w-2xl mx-auto text-lg md:text-xl font-medium">
@@ -694,7 +694,7 @@ export default function ServicesSection() {
                             <service.icon className="w-5 h-5 text-white" />
                           </div>
                           <h3 className={`font-black tracking-tight transition-colors duration-500 truncate ${
-                            activeIndex === i ? 'text-vare-gold text-lg' : 'text-gray-900 dark:text-white text-base group-hover:text-vare-purple-light'
+                            activeIndex === i ? 'text-vare-gold text-lg' : 'text-black dark:text-white text-base group-hover:text-vare-purple-light'
                           }`}>
                             {service.title}
                           </h3>
@@ -789,7 +789,7 @@ export default function ServicesSection() {
                   <>
                     {/* Service Info */}
                     <div className="mt-12">
-                      <h3 className="text-3xl font-black text-gray-900 dark:text-white text-center mb-4 tracking-tight">
+                      <h3 className="text-3xl font-black text-black dark:text-white text-center mb-4 tracking-tight">
                         {services[activeIndex].title}
                       </h3>
                       <p className="text-gray-500 dark:text-white/50 text-center text-lg leading-relaxed mb-8 max-w-sm">

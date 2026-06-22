@@ -79,7 +79,7 @@ export default function Footer() {
   }
 
   return (
-    <footer className="relative bg-gray-50 dark:bg-[#0a0612] text-gray-900 dark:text-white border-t border-gray-200 dark:border-white/[0.08] font-sans overflow-hidden">
+    <footer className="relative bg-gray-50 dark:bg-[#0a0612] text-black dark:text-white border-t border-gray-200 dark:border-white/[0.08] font-sans overflow-hidden">
       {/* Blinking White Particles */}
       <div className="absolute inset-0 w-full h-full pointer-events-none z-0">
         <ParticleBackground
@@ -128,7 +128,7 @@ export default function Footer() {
           <div className="lg:col-span-1 flex flex-col gap-8">
             {/* Newsletter */}
             <div>
-              <h3 className="text-xs sm:text-sm font-bold tracking-wide mb-4 text-gray-900 dark:text-white">
+              <h3 className="text-xs sm:text-sm font-bold tracking-wide mb-4 text-black dark:text-white">
                 Subscribe to our newsletter
               </h3>
               <form onSubmit={handleNewsletterSubmit} className="flex flex-col gap-3">
@@ -161,7 +161,7 @@ export default function Footer() {
 
             {/* Contact Details */}
             <div className="pt-4 border-t border-gray-200 dark:border-white/[0.08]">
-              <h3 className="text-xs sm:text-sm font-bold tracking-wide mb-6 text-gray-900 dark:text-white">
+              <h3 className="text-xs sm:text-sm font-bold tracking-wide mb-6 text-black dark:text-white">
                 Contact Details
               </h3>
               <div className="space-y-4">
@@ -193,7 +193,7 @@ export default function Footer() {
           <div className="sm:col-span-1 lg:col-span-2 grid grid-cols-2 sm:grid-cols-3 gap-6 sm:gap-8">
             {/* Column 1 - About */}
             <div>
-              <h3 className="text-xs sm:text-sm font-bold tracking-wide mb-4 border-b border-gray-200 dark:border-white/[0.08] pb-3 text-gray-900 dark:text-white">
+              <h3 className="text-xs sm:text-sm font-bold tracking-wide mb-4 border-b border-gray-200 dark:border-white/[0.08] pb-3 text-black dark:text-white">
                 WHO WE ARE
               </h3>
               <ul className="space-y-2 sm:space-y-3">
@@ -213,7 +213,7 @@ export default function Footer() {
 
             {/* Column 2 - Tech & Projects */}
             <div>
-              <h3 className="text-xs sm:text-sm font-bold tracking-wide mb-4 border-b border-gray-200 dark:border-white/[0.08] pb-3 text-gray-900 dark:text-white">
+              <h3 className="text-xs sm:text-sm font-bold tracking-wide mb-4 border-b border-gray-200 dark:border-white/[0.08] pb-3 text-black dark:text-white">
                 OUR WORK
               </h3>
               <ul className="space-y-2 sm:space-y-3">
@@ -233,7 +233,7 @@ export default function Footer() {
 
             {/* Column 3 - Connect */}
             <div>
-              <h3 className="text-xs sm:text-sm font-bold tracking-wide mb-4 border-b border-gray-200 dark:border-white/[0.08] pb-3 text-gray-900 dark:text-white">
+              <h3 className="text-xs sm:text-sm font-bold tracking-wide mb-4 border-b border-gray-200 dark:border-white/[0.08] pb-3 text-black dark:text-white">
                 CONNECT
               </h3>
               <ul className="space-y-2 sm:space-y-3">

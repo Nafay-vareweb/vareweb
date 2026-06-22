@@ -70,7 +70,9 @@ const socialMedia = [
   },
 ];
 
-const formInputClass = "w-full px-4 py-3 rounded-xl border border-white/[0.08] bg-white/[0.05] text-white text-sm placeholder:text-white/30 focus:outline-none focus:ring-2 focus:ring-vare-purple-light/20 focus:border-vare-purple-light transition-all";
+const formInputClass = "w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-white/[0.08] bg-gray-50 dark:bg-white/[0.05] text-black dark:text-white text-sm placeholder:text-black/30 dark:placeholder:text-white/30 focus:outline-none focus:ring-2 focus:ring-vare-purple-light/20 focus:border-vare-purple-light transition-all";
+
+const bookingInputClass = "w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-white/[0.08] bg-gray-50 dark:bg-white/[0.05] text-black dark:text-white text-sm placeholder:text-black/30 dark:placeholder:text-white/30 focus:outline-none focus:ring-2 focus:ring-vare-purple-light/20 focus:border-vare-purple-light transition-all";
 
 function ContactContent() {
   const searchParams = useSearchParams();
@@ -359,8 +361,8 @@ function ContactContent() {
               {/* Left Column: Info & Socials */}
               <div className="lg:col-span-5 space-y-12">
                 <div className="contact-detail opacity-0">
-                  <h2 className="text-3xl font-bold text-white mb-6">Contact Information</h2>
-                  <p className="text-white/60 text-lg mb-10 leading-relaxed">
+                  <h2 className="text-3xl font-bold text-black dark:text-white mb-6">Contact Information</h2>
+                  <p className="text-black/60 dark:text-white/60 text-lg mb-10 leading-relaxed">
                     Ready to take your digital presence to the next level? Connect with us via any of these channels or fill out the form.
                   </p>
 
@@ -369,15 +371,15 @@ function ContactContent() {
                       <a
                         key={i}
                         href={item.href}
-                        className="flex items-start gap-5 p-6 rounded-2xl glass-card border border-white/5 hover:border-vare-purple-light/20 hover:bg-white/[0.08] transition-all duration-300 group"
+                        className="flex items-start gap-5 p-6 rounded-2xl glass-card border border-gray-200 dark:border-white/5 hover:border-vare-purple-light/20 hover:bg-gray-50 dark:hover:bg-white/[0.08] transition-all duration-300 group"
                       >
                         <div className="w-12 h-12 rounded-xl gradient-purple flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
                           <item.icon className="w-6 h-6 text-white" />
                         </div>
                         <div>
-                          <p className="text-white/40 text-xs font-bold uppercase tracking-widest mb-1">{item.label}</p>
-                          <p className="text-lg text-white font-semibold mb-1">{item.value}</p>
-                          <p className="text-white/50 text-sm">{item.desc}</p>
+                          <p className="text-black/40 dark:text-white/40 text-xs font-bold uppercase tracking-widest mb-1">{item.label}</p>
+                          <p className="text-lg text-black dark:text-white font-semibold mb-1">{item.value}</p>
+                          <p className="text-black/50 dark:text-white/50 text-sm">{item.desc}</p>
                         </div>
                       </a>
                     ))}
@@ -508,19 +510,19 @@ function ContactContent() {
         <section className="py-24 relative overflow-hidden mesh-gradient-gold">
           <div className="absolute inset-0 bg-background/40" />
           <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h2 className="text-3xl md:text-4xl font-bold text-white mb-16">What Happens <span className="text-vare-gold">Next?</span></h2>
+            <h2 className="text-3xl md:text-4xl font-bold text-black dark:text-white mb-16">What Happens <span className="text-vare-gold">Next?</span></h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               {[
                 { icon: Send, title: 'Submission', desc: 'We receive your inquiry and review your project requirements within 24 hours.' },
                 { icon: MessageCircle, title: 'Consultation', desc: 'We schedule a call to deep dive into your vision and technical needs.' },
                 { icon: CheckCircle2, title: 'Transformation', desc: 'Receive a tailored roadmap and proposal to bring your project to life.' }
               ].map((step, i) => (
-                <div key={i} className="group p-8 rounded-3xl glass-card border border-white/5 hover:border-vare-gold/20 transition-all duration-500">
-                  <div className="w-16 h-16 rounded-2xl bg-white/5 flex items-center justify-center mx-auto mb-8 text-vare-gold border border-white/5 group-hover:scale-110 transition-transform">
+                <div key={i} className="group p-8 rounded-3xl glass-card border border-gray-200 dark:border-white/5 hover:border-vare-gold/20 transition-all duration-500">
+                  <div className="w-16 h-16 rounded-2xl bg-gray-50 dark:bg-white/5 flex items-center justify-center mx-auto mb-8 text-vare-gold border border-gray-200 dark:border-white/5 group-hover:scale-110 transition-transform">
                     <step.icon className="w-8 h-8" />
                   </div>
-                  <h3 className="text-xl font-bold text-white mb-4">{step.title}</h3>
-                  <p className="text-white/50 leading-relaxed">{step.desc}</p>
+                  <h3 className="text-xl font-bold text-black dark:text-white mb-4">{step.title}</h3>
+                  <p className="text-black/50 dark:text-white/50 leading-relaxed">{step.desc}</p>
                 </div>
               ))}
             </div>
@@ -529,16 +531,15 @@ function ContactContent() {
 
         {/* Calendar Booking Section */}
         <section ref={calendarRef} className="py-24 sm:py-32 bg-background relative overflow-hidden">
-          <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-black/10 dark:via-white/10 to-transparent" />
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="cal-anim text-center mb-16 opacity-0">
               <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-vare-gold/10 text-vare-gold text-xs font-bold uppercase tracking-widest mb-6 border border-vare-gold/20">
                 <Calendar className="w-4 h-4 mr-2" /> Booking System
               </span>
-              <h2 className="text-3xl md:text-5xl font-bold text-white mb-6">
-                Ready to <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-gold to-yellow-300">Start?</span>
+              <h2 className="text-3xl md:text-5xl font-bold text-black dark:text-white mb-6">
               </h2>
-              <p className="text-white/60 max-w-2xl mx-auto text-lg leading-relaxed">
+              <p className="text-black/60 dark:text-white/60 max-w-2xl mx-auto text-lg leading-relaxed">
                 Schedule a discovery call with our experts to discuss your project in detail. No obligation, just a conversation about your future.
               </p>
             </div>
@@ -548,8 +549,8 @@ function ContactContent() {
                 <div className="w-24 h-24 rounded-full bg-emerald-500/10 flex items-center justify-center mx-auto mb-8">
                   <CheckCircle2 className="w-12 h-12 text-emerald-400" />
                 </div>
-                <h3 className="text-3xl font-bold text-white mb-4">You&apos;re All Set!</h3>
-                <p className="text-white/60 mb-8 max-w-md mx-auto">We&apos;ve added your consultation to our calendar for <span className="text-white font-bold">{selectedDate}</span> at <span className="text-white font-bold">{selectedTime}</span>.</p>
+                <h3 className="text-3xl font-bold text-black dark:text-white mb-4">You&apos;re All Set!</h3>
+                <p className="text-black/60 dark:text-white/60 mb-8 max-w-md mx-auto">We&apos;ve added your consultation to our calendar for <span className="text-black dark:text-white font-bold">{selectedDate}</span> at <span className="text-black dark:text-white font-bold">{selectedTime}</span>.</p>
                 <button
                   onClick={() => {
                     setBookingSuccess(false);
@@ -564,23 +565,23 @@ function ContactContent() {
             ) : (
               <div className="space-y-8">
                 {/* Calendar Grid Integration */}
-                <div className="cal-anim glass-card rounded-3xl p-8 border border-white/10 opacity-0">
+                <div className="cal-anim glass-card rounded-3xl p-8 border border-gray-200 dark:border-white/10 opacity-0">
                   <div className="flex flex-col md:flex-row gap-12">
                     {/* Left: Day Selection */}
                     <div className="flex-1">
                       <div className="flex items-center justify-between mb-8">
-                        <button onClick={prevMonth} className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center hover:bg-white/10 transition-colors text-white">
+                        <button onClick={prevMonth} className="w-10 h-10 rounded-xl bg-gray-100 dark:bg-white/5 flex items-center justify-center hover:bg-gray-200 dark:hover:bg-white/10 transition-colors text-black dark:text-white">
                           <ChevronLeft className="w-5 h-5" />
                         </button>
-                        <h3 className="text-xl font-bold text-white">{monthNames[currentMonth]} {currentYear}</h3>
-                        <button onClick={nextMonth} className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center hover:bg-white/10 transition-colors text-white">
+                        <h3 className="text-xl font-bold text-black dark:text-white">{monthNames[currentMonth]} {currentYear}</h3>
+                        <button onClick={nextMonth} className="w-10 h-10 rounded-xl bg-gray-100 dark:bg-white/5 flex items-center justify-center hover:bg-gray-200 dark:hover:bg-white/10 transition-colors text-black dark:text-white">
                           <ChevronRight className="w-5 h-5" />
                         </button>
                       </div>
 
                       <div className="grid grid-cols-7 gap-2 mb-4">
                         {dayNames.map(day => (
-                          <div key={day} className="text-center text-[10px] font-bold text-white/30 uppercase tracking-widest py-2">{day}</div>
+                          <div key={day} className="text-center text-[10px] font-bold text-black/30 dark:text-white/30 uppercase tracking-widest py-2">{day}</div>
                         ))}
                       </div>
 
@@ -596,10 +597,10 @@ function ContactContent() {
                               key={day}
                               disabled={past}
                               onClick={() => { setSelectedDate(dateStr); setSelectedTime(null); }}
-                              className={`aspect-square flex items-center justify-center rounded-xl text-sm font-bold transition-all ${past ? 'text-white/10 cursor-not-allowed' :
+                              className={`aspect-square flex items-center justify-center rounded-xl text-sm font-bold transition-all ${past ? 'text-black/10 dark:text-white/10 cursor-not-allowed' :
                                 selected ? 'bg-vare-purple text-white shadow-[0_0_20px_rgba(124,77,187,0.4)]' :
-                                  isToday(day) ? 'bg-white/10 text-vare-purple-light ring-1 ring-vare-purple-light/50' :
-                                    'text-white/70 hover:bg-white/10 hover:text-white'
+                                  isToday(day) ? 'bg-gray-100 dark:bg-white/10 text-vare-purple-light ring-1 ring-vare-purple-light/50' :
+                                    'text-black/70 dark:text-white/70 hover:bg-gray-100 dark:hover:bg-white/10 hover:text-black dark:hover:text-white'
                                 }`}
                             >
                               {day}
@@ -610,17 +611,17 @@ function ContactContent() {
                     </div>
 
                     {/* Right: Time Selection */}
-                    <div className="w-full md:w-64 border-l border-white/5 md:pl-12">
-                      <h3 className="text-lg font-bold text-white mb-6">Available Times</h3>
+                    <div className="w-full md:w-64 border-l border-gray-200 dark:border-white/5 md:pl-12">
+                      <h3 className="text-lg font-bold text-black dark:text-white mb-6">Available Times</h3>
                       <div className="grid grid-cols-2 md:grid-cols-1 gap-3">
                         {timeSlots.map(time => (
                           <button
                             key={time}
                             disabled={!selectedDate}
                             onClick={() => setSelectedTime(time)}
-                            className={`py-3 rounded-xl text-xs font-bold transition-all border ${!selectedDate ? 'border-transparent text-white/10' :
+                            className={`py-3 rounded-xl text-xs font-bold transition-all border ${!selectedDate ? 'border-transparent text-black/10 dark:text-white/10' :
                               selectedTime === time ? 'bg-vare-purple text-white border-vare-purple shadow-md' :
-                                'bg-white/5 text-white/60 border-white/5 hover:border-white/20 hover:text-white'
+                                'bg-gray-100 dark:bg-white/5 text-black/60 dark:text-white/60 border-gray-200 dark:border-white/5 hover:border-gray-300 dark:hover:border-white/20 hover:text-black dark:hover:text-white'
                               }`}
                           >
                             {time}
@@ -632,19 +633,19 @@ function ContactContent() {
                 </div>
 
                 {/* Confirm Booking Form */}
-                <div className="cal-anim glass-card rounded-3xl p-8 border border-white/10 opacity-0 relative overflow-hidden">
+                <div className="cal-anim glass-card rounded-3xl p-8 border border-gray-200 dark:border-white/10 opacity-0 relative overflow-hidden">
                   {!selectedDate || !selectedTime ? (
                     <div className="absolute inset-0 z-10 bg-background/80 backdrop-blur-sm flex items-center justify-center p-8 text-center">
-                      <p className="text-white/60 font-medium">Select a date and time slot first to continue booking.</p>
+                      <p className="text-black/60 dark:text-white/60 font-medium">Select a date and time slot first to continue booking.</p>
                     </div>
                   ) : null}
 
-                  <h3 className="text-xl font-bold text-white mb-8">Confirm Your Details</h3>
+                  <h3 className="text-xl font-bold text-black dark:text-white mb-8">Confirm Your Details</h3>
                   <form onSubmit={handleBookingSubmit} className="space-y-6">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                       <input
                         required
-                        className={formInputClass}
+                        className={bookingInputClass}
                         placeholder="Full Name"
                         value={formData.fullName}
                         onChange={handleNameChange}
@@ -652,14 +653,14 @@ function ContactContent() {
                       <input
                         required
                         type="email"
-                        className={formInputClass}
+                        className={bookingInputClass}
                         placeholder="Email Address"
                         value={formData.email}
                         onChange={e => setFormData({ ...formData, email: e.target.value })}
                       />
                       <input
                         required
-                        className={formInputClass}
+                        className={bookingInputClass}
                         placeholder="Phone Number"
                         value={formatPhone(formData.phone)}
                         onChange={handlePhoneChange}
@@ -667,7 +668,7 @@ function ContactContent() {
                       <div className="relative">
                         <input
                           required
-                          className={`${formInputClass} ${bookingCaptchaError ? 'border-red-500' : ''}`}
+                          className={`${bookingInputClass} ${bookingCaptchaError ? 'border-red-500' : ''}`}
                           placeholder={`Security Check: ${bookingCaptchaQuestion} = ?`}
                           value={bookingUserCaptcha}
                           onChange={(e) => {
@@ -679,11 +680,11 @@ function ContactContent() {
                       </div>
                     </div>
                     <div className="flex flex-col sm:flex-row items-center gap-6">
-                      <div className="flex-1 w-full bg-white/5 border border-white/10 rounded-2xl p-4 flex items-center gap-4">
+                      <div className="flex-1 w-full bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-2xl p-4 flex items-center gap-4">
                         <Calendar className="w-5 h-5 text-vare-gold" />
                         <div>
-                          <p className="text-[10px] uppercase font-bold text-white/40 tracking-widest">Selected Appointment</p>
-                          <p className="text-white font-bold">{selectedDate} at {selectedTime}</p>
+                          <p className="text-[10px] uppercase font-bold text-black/40 dark:text-white/40 tracking-widest">Selected Appointment</p>
+                          <p className="text-black dark:text-white font-bold">{selectedDate} at {selectedTime}</p>
                         </div>
                       </div>
                       <button
@@ -795,7 +796,7 @@ function ContactContent() {
                 <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-gray-50 dark:bg-white/5 text-vare-purple-light text-xs font-bold uppercase tracking-widest mb-6 border border-gray-200 dark:border-white/[0.08]">
                   Digital Footprint
                 </span>
-                <h2 className="text-3xl md:text-5xl font-bold text-gray-900 dark:text-white mb-8">
+                <h2 className="text-3xl md:text-5xl font-bold text-black dark:text-white mb-8">
                   Connect <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple-light to-blue-400">With Us</span>
                 </h2>
                 <p className="text-gray-500 dark:text-white/50 text-lg mb-12 leading-relaxed max-w-xl">
@@ -810,10 +811,10 @@ function ContactContent() {
                     >
                       <div className={`absolute inset-0 bg-gradient-to-br ${social.color} opacity-10 group-hover:opacity-20 transition-opacity duration-500`} />
                       <div className="relative z-10">
-                        <div className="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center mb-6 group-hover:scale-110 group-hover:bg-white/20 transition-all">
-                          <social.icon className="w-6 h-6 text-white" />
+                        <div className="w-12 h-12 rounded-xl bg-gray-100 dark:bg-white/10 flex items-center justify-center mb-6 group-hover:scale-110 group-hover:bg-gray-200 dark:group-hover:bg-white/20 transition-all">
+                          <social.icon className="w-6 h-6 text-black dark:text-white" />
                         </div>
-                        <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">{social.name}</h3>
+                        <h3 className="text-xl font-bold text-black dark:text-white mb-2">{social.name}</h3>
                         <p className="text-gray-400 dark:text-white/40 text-sm font-medium">{social.followers}</p>
                       </div>
                     </div>
@@ -843,11 +844,11 @@ function ContactContent() {
                   <div className="absolute inset-0">
                     {/* Node 1: Email */}
                     <div className="absolute top-[15%] left-[10%] animate-float" style={{ animationDelay: '0s' }}>
-                      <div className="glass-card px-5 py-3 rounded-2xl border border-white/10 flex items-center gap-3 backdrop-blur-xl shadow-2xl">
+                      <div className="glass-card px-5 py-3 rounded-2xl border border-gray-200 dark:border-white/10 flex items-center gap-3 backdrop-blur-xl shadow-2xl">
                         <div className="w-8 h-8 rounded-lg gradient-purple flex items-center justify-center">
                           <Mail className="w-4 h-4 text-white" />
                         </div>
-                        <span className="text-white font-bold text-sm tracking-tight text-glow">contact@vareweb.com</span>
+                        <span className="text-black dark:text-white font-bold text-sm tracking-tight text-glow">contact@vareweb.com</span>
                       </div>
                     </div>
 
@@ -857,15 +858,15 @@ function ContactContent() {
                         <div className="w-8 h-8 rounded-lg bg-vare-gold/20 flex items-center justify-center">
                           <Phone className="w-4 h-4 text-vare-gold" />
                         </div>
-                        <span className="text-white font-bold text-sm tracking-tight text-glow">+1 659 200 6383</span>
+                        <span className="text-black dark:text-white font-bold text-sm tracking-tight text-glow">+1 659 200 6383</span>
                       </div>
                     </div>
 
                     {/* Node 3: Location */}
                     <div className="absolute bottom-[15%] left-[20%] animate-float" style={{ animationDelay: '0.8s' }}>
-                      <div className="glass-card px-5 py-3 rounded-2xl border border-white/10 flex items-center gap-3 backdrop-blur-xl shadow-2xl">
-                        <div className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center">
-                          <MapPin className="w-4 h-4 text-white" />
+                      <div className="glass-card px-5 py-3 rounded-2xl border border-gray-200 dark:border-white/10 flex items-center gap-3 backdrop-blur-xl shadow-2xl">
+                        <div className="w-8 h-8 rounded-lg bg-gray-100 dark:bg-white/10 flex items-center justify-center">
+                          <MapPin className="w-4 h-4 text-black dark:text-white" />
                         </div>
                         <span className="text-gray-700 dark:text-white/80 font-bold text-sm tracking-tight">Dallas, TX HQ</span>
                       </div>

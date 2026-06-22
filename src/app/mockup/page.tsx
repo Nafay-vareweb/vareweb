@@ -86,7 +86,7 @@ export default function MockupDesignPage() {
         {/* Hero Section */}
         <div className="text-center mb-16">
           <div className="w-12 h-px bg-gradient-to-r from-transparent via-[#EC008C] to-transparent mx-auto mb-6" />
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-gray-900 dark:text-white mb-4">
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-black dark:text-white mb-4">
             Let's Create Your <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#EC008C] to-[#633585]">Perfect Design</span>
           </h1>
           <p className="text-lg text-gray-500 dark:text-white/50 max-w-2xl mx-auto">
@@ -100,21 +100,21 @@ export default function MockupDesignPage() {
             <div className="w-16 h-16 rounded-full bg-green-400/20 border border-green-400/30 flex items-center justify-center mx-auto mb-4">
               <Send className="w-7 h-7 text-green-400" />
             </div>
-            <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">Mockup Request Submitted!</h3>
+            <h3 className="text-2xl font-bold text-black dark:text-white mb-2">Mockup Request Submitted!</h3>
             <p className="text-gray-500 dark:text-white/50">We'll review your details and send you a custom mockup design within 48 hours.</p>
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="mockup-form space-y-8">
             {/* Business Description */}
             <div className="bg-gray-50 dark:bg-white/[0.04] border border-gray-200 dark:border-white/[0.08] rounded-2xl p-6">
-              <label className="block text-gray-900 dark:text-white font-semibold mb-2">Please describe your business in 2–3 sentences. *</label>
+              <label className="block text-black dark:text-white font-semibold mb-2">Please describe your business in 2–3 sentences. *</label>
               <textarea
                 value={formData.businessDescription}
                 onChange={e => setFormData({ ...formData, businessDescription: e.target.value })}
                 onFocus={() => setFocused('businessDescription')}
                 onBlur={() => setFocused('')}
                 rows={4}
-                className="w-full p-4 rounded-xl bg-white dark:bg-white/5 border border-gray-300 dark:border-white/[0.08] text-gray-900 dark:text-white text-sm focus:border-[#EC008C]/40 focus:bg-white focus:shadow-[0_0_20px_rgba(236,0,140,0.1)] outline-none transition-all duration-300 resize-none placeholder-gray-400 dark:placeholder-white/30"
+                className="w-full p-4 rounded-xl bg-white dark:bg-white/5 border border-gray-300 dark:border-white/[0.08] text-black dark:text-white text-sm focus:border-[#EC008C]/40 focus:bg-white focus:shadow-[0_0_20px_rgba(236,0,140,0.1)] outline-none transition-all duration-300 resize-none placeholder-gray-400 dark:placeholder-white/30"
                 placeholder="Describe your business..."
                 required
               />
@@ -122,7 +122,7 @@ export default function MockupDesignPage() {
 
             {/* Website Purpose */}
             <div className="bg-gray-50 dark:bg-white/[0.04] border border-gray-200 dark:border-white/[0.08] rounded-2xl p-6">
-              <label className="block text-gray-900 dark:text-white font-semibold mb-4">What is the main purpose of your website? *</label>
+              <label className="block text-black dark:text-white font-semibold mb-4">What is the main purpose of your website? *</label>
               <div className="space-y-3">
                 {['Brand Presence', 'Showcase Services / Portfolio', 'Generate Leads / Customer Inquiries', 'Provide Information / Resources', 'Sell Service / Products', 'Other'].map(option => (
                   <label key={option} className="flex items-center gap-3 cursor-pointer">
@@ -135,19 +135,19 @@ export default function MockupDesignPage() {
 
             {/* Existing Website */}
             <div className="bg-gray-50 dark:bg-white/[0.04] border border-gray-200 dark:border-white/[0.08] rounded-2xl p-6">
-              <label className="block text-gray-900 dark:text-white font-semibold mb-2">Do you have any existing website? If Yes, Please share the link</label>
-              <input type="url" value={formData.existingWebsite} onChange={e => setFormData({ ...formData, existingWebsite: e.target.value })} className="w-full p-4 rounded-xl bg-white dark:bg-white/5 border border-gray-300 dark:border-white/[0.08] text-gray-900 dark:text-white text-sm focus:border-[#EC008C]/40 focus:bg-white focus:shadow-[0_0_20px_rgba(236,0,140,0.1)] outline-none transition-all duration-300 placeholder-gray-400 dark:placeholder-white/30" placeholder="https://example.com" />
+              <label className="block text-black dark:text-white font-semibold mb-2">Do you have any existing website? If Yes, Please share the link</label>
+              <input type="url" value={formData.existingWebsite} onChange={e => setFormData({ ...formData, existingWebsite: e.target.value })} className="w-full p-4 rounded-xl bg-white dark:bg-white/5 border border-gray-300 dark:border-white/[0.08] text-black dark:text-white text-sm focus:border-[#EC008C]/40 focus:bg-white focus:shadow-[0_0_20px_rgba(236,0,140,0.1)] outline-none transition-all duration-300 placeholder-gray-400 dark:placeholder-white/30" placeholder="https://example.com" />
             </div>
 
             {/* Target Audience */}
             <div className="bg-gray-50 dark:bg-white/[0.04] border border-gray-200 dark:border-white/[0.08] rounded-2xl p-6">
-              <label className="block text-gray-900 dark:text-white font-semibold mb-2">Who is your target audience? *</label>
-              <input type="text" value={formData.targetAudience} onChange={e => setFormData({ ...formData, targetAudience: e.target.value })} className="w-full p-4 rounded-xl bg-white dark:bg-white/5 border border-gray-300 dark:border-white/[0.08] text-gray-900 dark:text-white text-sm focus:border-[#EC008C]/40 focus:bg-white focus:shadow-[0_0_20px_rgba(236,0,140,0.1)] outline-none transition-all duration-300 placeholder-gray-400 dark:placeholder-white/30" placeholder="Enter your target audience..." required />
+              <label className="block text-black dark:text-white font-semibold mb-2">Who is your target audience? *</label>
+              <input type="text" value={formData.targetAudience} onChange={e => setFormData({ ...formData, targetAudience: e.target.value })} className="w-full p-4 rounded-xl bg-white dark:bg-white/5 border border-gray-300 dark:border-white/[0.08] text-black dark:text-white text-sm focus:border-[#EC008C]/40 focus:bg-white focus:shadow-[0_0_20px_rgba(236,0,140,0.1)] outline-none transition-all duration-300 placeholder-gray-400 dark:placeholder-white/30" placeholder="Enter your target audience..." required />
             </div>
 
             {/* Primary Action */}
             <div className="bg-gray-50 dark:bg-white/[0.04] border border-gray-200 dark:border-white/[0.08] rounded-2xl p-6">
-              <label className="block text-gray-900 dark:text-white font-semibold mb-4">What is the primary action you want visitors to take on your website? *</label>
+              <label className="block text-black dark:text-white font-semibold mb-4">What is the primary action you want visitors to take on your website? *</label>
               <div className="space-y-3">
                 {['Contact you', 'Book an Appointment / Reservation', 'Sign up for Newsletter', 'Download Brochure / File', 'Other'].map(option => (
                   <label key={option} className="flex items-center gap-3 cursor-pointer">
@@ -160,7 +160,7 @@ export default function MockupDesignPage() {
 
             {/* Pages Needed */}
             <div className="bg-gray-50 dark:bg-white/[0.04] border border-gray-200 dark:border-white/[0.08] rounded-2xl p-6">
-              <label className="block text-gray-900 dark:text-white font-semibold mb-4">Which pages do you need on your website?</label>
+              <label className="block text-black dark:text-white font-semibold mb-4">Which pages do you need on your website?</label>
               <div className="space-y-3">
                 {['Home', 'About Us', 'Services / Offerings', 'Products', 'Portfolio / Case Studies', 'FAQs', 'Contact', 'Other'].map(option => (
                   <label key={option} className="flex items-center gap-3 cursor-pointer">
@@ -173,7 +173,7 @@ export default function MockupDesignPage() {
 
             {/* Content Ready */}
             <div className="bg-gray-50 dark:bg-white/[0.04] border border-gray-200 dark:border-white/[0.08] rounded-2xl p-6">
-              <label className="block text-gray-900 dark:text-white font-semibold mb-4">Do you already have content (text, images, videos) ready? *</label>
+              <label className="block text-black dark:text-white font-semibold mb-4">Do you already have content (text, images, videos) ready? *</label>
               <div className="space-y-3">
                 {['Yes, all content is ready', 'Some content is ready, need help completing', 'No, I need help with all content', 'Other'].map(option => (
                   <label key={option} className="flex items-center gap-3 cursor-pointer">
@@ -186,19 +186,19 @@ export default function MockupDesignPage() {
 
             {/* Brand Guide */}
             <div className="bg-gray-50 dark:bg-white/[0.04] border border-gray-200 dark:border-white/[0.08] rounded-2xl p-6">
-              <label className="block text-gray-900 dark:text-white font-semibold mb-2">Do you have a brand style guide or any specific design preferences (colors, fonts, etc.)? If yes please mention *</label>
-              <textarea value={formData.brandGuide} onChange={e => setFormData({ ...formData, brandGuide: e.target.value })} rows={3} className="w-full p-4 rounded-xl bg-white dark:bg-white/5 border border-gray-300 dark:border-white/[0.08] text-gray-900 dark:text-white text-sm focus:border-[#EC008C]/40 focus:bg-white focus:shadow-[0_0_20px_rgba(236,0,140,0.1)] outline-none transition-all duration-300 resize-none placeholder-gray-400 dark:placeholder-white/30" placeholder="Describe your brand preferences..." />
+              <label className="block text-black dark:text-white font-semibold mb-2">Do you have a brand style guide or any specific design preferences (colors, fonts, etc.)? If yes please mention *</label>
+              <textarea value={formData.brandGuide} onChange={e => setFormData({ ...formData, brandGuide: e.target.value })} rows={3} className="w-full p-4 rounded-xl bg-white dark:bg-white/5 border border-gray-300 dark:border-white/[0.08] text-black dark:text-white text-sm focus:border-[#EC008C]/40 focus:bg-white focus:shadow-[0_0_20px_rgba(236,0,140,0.1)] outline-none transition-all duration-300 resize-none placeholder-gray-400 dark:placeholder-white/30" placeholder="Describe your brand preferences..." />
             </div>
 
             {/* Reference Websites */}
             <div className="bg-gray-50 dark:bg-white/[0.04] border border-gray-200 dark:border-white/[0.08] rounded-2xl p-6">
-              <label className="block text-gray-900 dark:text-white font-semibold mb-2">Please share websites you like (style inspiration or competitors). *</label>
-              <textarea value={formData.referenceWebsites} onChange={e => setFormData({ ...formData, referenceWebsites: e.target.value })} rows={3} className="w-full p-4 rounded-xl bg-white dark:bg-white/5 border border-gray-300 dark:border-white/[0.08] text-gray-900 dark:text-white text-sm focus:border-[#EC008C]/40 focus:bg-white focus:shadow-[0_0_20px_rgba(236,0,140,0.1)] outline-none transition-all duration-300 resize-none placeholder-gray-400 dark:placeholder-white/30" placeholder="Share reference URLs or competitor sites..." />
+              <label className="block text-black dark:text-white font-semibold mb-2">Please share websites you like (style inspiration or competitors). *</label>
+              <textarea value={formData.referenceWebsites} onChange={e => setFormData({ ...formData, referenceWebsites: e.target.value })} rows={3} className="w-full p-4 rounded-xl bg-white dark:bg-white/5 border border-gray-300 dark:border-white/[0.08] text-black dark:text-white text-sm focus:border-[#EC008C]/40 focus:bg-white focus:shadow-[0_0_20px_rgba(236,0,140,0.1)] outline-none transition-all duration-300 resize-none placeholder-gray-400 dark:placeholder-white/30" placeholder="Share reference URLs or competitor sites..." />
             </div>
 
             {/* Design Style */}
             <div className="bg-gray-50 dark:bg-white/[0.04] border border-gray-200 dark:border-white/[0.08] rounded-2xl p-6">
-              <label className="block text-gray-900 dark:text-white font-semibold mb-4">What design style do you prefer? *</label>
+              <label className="block text-black dark:text-white font-semibold mb-4">What design style do you prefer? *</label>
               <div className="space-y-3">
                 {['Modern', 'Minimal', 'Professional / Corporate', 'Creative / Bold', 'Other'].map(option => (
                   <label key={option} className="flex items-center gap-3 cursor-pointer">
@@ -211,7 +211,7 @@ export default function MockupDesignPage() {
 
             {/* Graphics Needed */}
             <div className="bg-gray-50 dark:bg-white/[0.04] border border-gray-200 dark:border-white/[0.08] rounded-2xl p-6">
-              <label className="block text-gray-900 dark:text-white font-semibold mb-4">Do you need custom graphics or stock images? *</label>
+              <label className="block text-black dark:text-white font-semibold mb-4">Do you need custom graphics or stock images? *</label>
               <div className="space-y-3">
                 {['I will provide my own images', 'I need help sourcing stock images', 'I need custom graphics'].map(option => (
                   <label key={option} className="flex items-center gap-3 cursor-pointer">
@@ -224,32 +224,32 @@ export default function MockupDesignPage() {
 
             {/* Social Media */}
             <div className="bg-gray-50 dark:bg-white/[0.04] border border-gray-200 dark:border-white/[0.08] rounded-2xl p-6">
-              <label className="block text-gray-900 dark:text-white font-semibold mb-2">Do you have any social media? please share your social media links. (Write "None" if you don't have any) *</label>
-              <textarea value={formData.socialMedia} onChange={e => setFormData({ ...formData, socialMedia: e.target.value })} rows={3} className="w-full p-4 rounded-xl bg-white dark:bg-white/5 border border-gray-300 dark:border-white/[0.08] text-gray-900 dark:text-white text-sm focus:border-[#EC008C]/40 focus:bg-white focus:shadow-[0_0_20px_rgba(236,0,140,0.1)] outline-none transition-all duration-300 resize-none placeholder-gray-400 dark:placeholder-white/30" placeholder="Share social media links or write None..." />
+              <label className="block text-black dark:text-white font-semibold mb-2">Do you have any social media? please share your social media links. (Write "None" if you don't have any) *</label>
+              <textarea value={formData.socialMedia} onChange={e => setFormData({ ...formData, socialMedia: e.target.value })} rows={3} className="w-full p-4 rounded-xl bg-white dark:bg-white/5 border border-gray-300 dark:border-white/[0.08] text-black dark:text-white text-sm focus:border-[#EC008C]/40 focus:bg-white focus:shadow-[0_0_20px_rgba(236,0,140,0.1)] outline-none transition-all duration-300 resize-none placeholder-gray-400 dark:placeholder-white/30" placeholder="Share social media links or write None..." />
             </div>
 
             {/* Additional Info */}
             <div className="bg-gray-50 dark:bg-white/[0.04] border border-gray-200 dark:border-white/[0.08] rounded-2xl p-6">
-              <label className="block text-gray-900 dark:text-white font-semibold mb-2">Anything else you'd like us to know about your project?</label>
-              <textarea value={formData.additionalInfo} onChange={e => setFormData({ ...formData, additionalInfo: e.target.value })} rows={3} className="w-full p-4 rounded-xl bg-white dark:bg-white/5 border border-gray-300 dark:border-white/[0.08] text-gray-900 dark:text-white text-sm focus:border-[#EC008C]/40 focus:bg-white focus:shadow-[0_0_20px_rgba(236,0,140,0.1)] outline-none transition-all duration-300 resize-none placeholder-gray-400 dark:placeholder-white/30" placeholder="Any additional information..." />
+              <label className="block text-black dark:text-white font-semibold mb-2">Anything else you'd like us to know about your project?</label>
+              <textarea value={formData.additionalInfo} onChange={e => setFormData({ ...formData, additionalInfo: e.target.value })} rows={3} className="w-full p-4 rounded-xl bg-white dark:bg-white/5 border border-gray-300 dark:border-white/[0.08] text-black dark:text-white text-sm focus:border-[#EC008C]/40 focus:bg-white focus:shadow-[0_0_20px_rgba(236,0,140,0.1)] outline-none transition-all duration-300 resize-none placeholder-gray-400 dark:placeholder-white/30" placeholder="Any additional information..." />
             </div>
 
             {/* Personal Info */}
             <div className="bg-gradient-to-br from-[#EC008C]/5 to-[#633585]/5 border border-gray-200 dark:border-white/[0.08] rounded-2xl p-6">
-              <h3 className="text-gray-900 dark:text-white font-bold text-lg mb-6">Your Information</h3>
+              <h3 className="text-black dark:text-white font-bold text-lg mb-6">Your Information</h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div className="relative">
-                  <label className="block text-gray-900 dark:text-white font-semibold mb-2">Full Name *</label>
-                  <input type="text" value={formData.fullName} onChange={e => setFormData({ ...formData, fullName: e.target.value })} className="w-full p-4 rounded-xl bg-white dark:bg-white/5 border border-gray-300 dark:border-white/[0.08] text-gray-900 dark:text-white text-sm focus:border-[#EC008C]/40 focus:bg-white focus:shadow-[0_0_20px_rgba(236,0,140,0.1)] outline-none transition-all duration-300 placeholder-gray-400 dark:placeholder-white/30" placeholder="Your full name" required />
+                  <label className="block text-black dark:text-white font-semibold mb-2">Full Name *</label>
+                  <input type="text" value={formData.fullName} onChange={e => setFormData({ ...formData, fullName: e.target.value })} className="w-full p-4 rounded-xl bg-white dark:bg-white/5 border border-gray-300 dark:border-white/[0.08] text-black dark:text-white text-sm focus:border-[#EC008C]/40 focus:bg-white focus:shadow-[0_0_20px_rgba(236,0,140,0.1)] outline-none transition-all duration-300 placeholder-gray-400 dark:placeholder-white/30" placeholder="Your full name" required />
                 </div>
                 <div className="relative">
-                  <label className="block text-gray-900 dark:text-white font-semibold mb-2">Email Address *</label>
-                  <input type="email" value={formData.email} onChange={e => setFormData({ ...formData, email: e.target.value })} className="w-full p-4 rounded-xl bg-white dark:bg-white/5 border border-gray-300 dark:border-white/[0.08] text-gray-900 dark:text-white text-sm focus:border-[#EC008C]/40 focus:bg-white focus:shadow-[0_0_20px_rgba(236,0,140,0.1)] outline-none transition-all duration-300 placeholder-gray-400 dark:placeholder-white/30" placeholder="your@email.com" required />
+                  <label className="block text-black dark:text-white font-semibold mb-2">Email Address *</label>
+                  <input type="email" value={formData.email} onChange={e => setFormData({ ...formData, email: e.target.value })} className="w-full p-4 rounded-xl bg-white dark:bg-white/5 border border-gray-300 dark:border-white/[0.08] text-black dark:text-white text-sm focus:border-[#EC008C]/40 focus:bg-white focus:shadow-[0_0_20px_rgba(236,0,140,0.1)] outline-none transition-all duration-300 placeholder-gray-400 dark:placeholder-white/30" placeholder="your@email.com" required />
                 </div>
               </div>
               <div className="mt-5">
-                <label className="block text-gray-900 dark:text-white font-semibold mb-2">Phone Number *</label>
-                <input type="tel" value={formData.phone} onChange={e => setFormData({ ...formData, phone: e.target.value })} className="w-full p-4 rounded-xl bg-white dark:bg-white/5 border border-gray-300 dark:border-white/[0.08] text-gray-900 dark:text-white text-sm focus:border-[#EC008C]/40 focus:bg-white focus:shadow-[0_0_20px_rgba(236,0,140,0.1)] outline-none transition-all duration-300 placeholder-gray-400 dark:placeholder-white/30" placeholder="+1 (XXX) XXX-XXXX" required />
+                <label className="block text-black dark:text-white font-semibold mb-2">Phone Number *</label>
+                <input type="tel" value={formData.phone} onChange={e => setFormData({ ...formData, phone: e.target.value })} className="w-full p-4 rounded-xl bg-white dark:bg-white/5 border border-gray-300 dark:border-white/[0.08] text-black dark:text-white text-sm focus:border-[#EC008C]/40 focus:bg-white focus:shadow-[0_0_20px_rgba(236,0,140,0.1)] outline-none transition-all duration-300 placeholder-gray-400 dark:placeholder-white/30" placeholder="+1 (XXX) XXX-XXXX" required />
               </div>
             </div>
 

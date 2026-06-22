@@ -16,7 +16,7 @@ export default function EcommerceLayout({ service }: { service: ServiceData }) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mb-8">
           <div className="text-xs text-vare-purple-light uppercase tracking-widest font-black">eCommerce Solutions</div>
-          <h3 className="text-4xl md:text-5xl font-black text-gray-900 dark:text-white">Storefronts That Convert</h3>
+          <h3 className="text-4xl md:text-5xl font-black text-black dark:text-white">Storefronts That Convert</h3>
           <p className="text-gray-500 dark:text-white/50 mt-3">From product discovery to checkout optimization — we build stores that scale and convert.</p>
         </div>
 
@@ -25,12 +25,12 @@ export default function EcommerceLayout({ service }: { service: ServiceData }) {
             <div key={p.id} className="bg-white dark:bg-[#0a0612] shadow-sm border border-gray-100 dark:border-white/[0.06] p-6 rounded-2xl flex flex-col justify-between">
               <div>
                 <div className="text-sm text-gray-500 dark:text-white/50 uppercase tracking-widest">Package</div>
-                <div className="text-xl font-black text-gray-900 dark:text-white mt-3">{p.name}</div>
+                <div className="text-xl font-black text-black dark:text-white mt-3">{p.name}</div>
                 <p className="text-gray-400 dark:text-white/40 mt-2 text-sm">Includes storefront design, checkout flow, and basic integrations.</p>
               </div>
               <div className="mt-6 flex items-center justify-between">
                 <div className="text-2xl font-black text-vare-purple-light">{p.price}</div>
-                <button className="px-4 py-2 rounded-lg bg-gray-50 dark:bg-[#0f0820] border border-gray-200 dark:border-white/[0.08] text-gray-900 dark:text-white flex items-center gap-2">
+                <button className="px-4 py-2 rounded-lg bg-gray-50 dark:bg-[#0f0820] border border-gray-200 dark:border-white/[0.08] text-black dark:text-white flex items-center gap-2">
                   <ShoppingCart className="w-4 h-4" /> Buy
                 </button>
               </div>

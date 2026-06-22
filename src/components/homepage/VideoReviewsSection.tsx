@@ -141,7 +141,7 @@ const videoTestimonials = [
               <Quote className="w-4 h-4 mr-2 text-vare-gold" />
               Social Proof
             </span>
-            <h2 className="text-3xl sm:text-5xl font-bold text-gray-900 dark:text-white mb-6">
+            <h2 className="text-3xl sm:text-5xl font-bold text-black dark:text-white mb-6">
               Client Video <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#EC008C] to-[#FF48A5]">Reviews</span>
             </h2>
             <p className="text-gray-500 dark:text-white/50 max-w-2xl mx-auto text-lg leading-relaxed">

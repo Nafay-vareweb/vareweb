@@ -10,7 +10,7 @@ export default function SEOLayout({ service }: { service: ServiceData }) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mb-8">
           <div className="text-xs text-vare-purple-light uppercase tracking-widest font-black">SEO & Performance</div>
-          <h3 className="text-4xl md:text-5xl font-black text-gray-900 dark:text-white">Data-Driven Organic Growth</h3>
+          <h3 className="text-4xl md:text-5xl font-black text-black dark:text-white">Data-Driven Organic Growth</h3>
           <p className="text-gray-500 dark:text-white/50 mt-3">Technical SEO, content strategy, and link building combined to improve visibility and drive qualified traffic.</p>
         </div>
 

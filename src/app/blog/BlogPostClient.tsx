@@ -84,28 +84,28 @@ export default function BlogPostClient({ blog, recentBlogs }: BlogPostClientProp
 
           <div className="relative z-10 w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center flex flex-col items-center mt-10">
             {blog.category && (
-              <span className="blog-animate inline-block px-4 py-1.5 rounded-full bg-white/10 text-white text-xs sm:text-sm font-semibold tracking-wider uppercase mb-6 opacity-0 border border-white/20 backdrop-blur-md shadow-lg">
+              <span className="blog-animate inline-block px-4 py-1.5 rounded-full bg-black/10 dark:bg-white/10 text-black dark:text-white text-xs sm:text-sm font-semibold tracking-wider uppercase mb-6 opacity-0 border border-black/20 dark:border-white/20 backdrop-blur-md shadow-lg">
                 {blog.category}
               </span>
             )}
-            <h1 className="blog-animate text-4xl md:text-5xl lg:text-6xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-white via-white to-white/70 mb-8 leading-tight opacity-0 drop-shadow-sm px-4">
+            <h1 className="blog-animate text-4xl md:text-5xl lg:text-6xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-black via-black to-black/70 dark:from-white dark:via-white dark:to-white/70 mb-8 leading-tight opacity-0 drop-shadow-sm px-4">
               {blog.title}
             </h1>
-            <div className="blog-animate flex flex-wrap items-center justify-center gap-4 sm:gap-8 text-white/80 text-sm md:text-base font-medium opacity-0">
+            <div className="blog-animate flex flex-wrap items-center justify-center gap-4 sm:gap-8 text-black/80 dark:text-white/80 text-sm md:text-base font-medium opacity-0">
               {blog.authorName && (
-                <span className="flex items-center gap-2 bg-white/5 px-4 py-2 rounded-full border border-white/10 backdrop-blur-sm">
+                <span className="flex items-center gap-2 bg-black/5 dark:bg-white/5 px-4 py-2 rounded-full border border-black/10 dark:border-white/10 backdrop-blur-sm">
                   <div className="w-6 h-6 rounded-full bg-gradient-to-br from-[#a16cf0] to-[#dcb7ff] flex items-center justify-center text-white text-xs font-bold">
                     {blog.authorName.charAt(0).toUpperCase()}
                   </div>
                   {blog.authorName}
                 </span>
               )}
-              <span className="flex items-center gap-2 bg-white/5 px-4 py-2 rounded-full border border-white/10 backdrop-blur-sm">
+              <span className="flex items-center gap-2 bg-black/5 dark:bg-white/5 px-4 py-2 rounded-full border border-black/10 dark:border-white/10 backdrop-blur-sm">
                 <Calendar className="w-4 h-4 text-[#a16cf0]" />
                 {formatDate(blog.publishedAt || blog.createdAt)}
               </span>
               {blog.tags && (
-                <span className="flex items-center gap-2 bg-white/5 px-4 py-2 rounded-full border border-white/10 backdrop-blur-sm">
+                <span className="flex items-center gap-2 bg-black/5 dark:bg-white/5 px-4 py-2 rounded-full border border-black/10 dark:border-white/10 backdrop-blur-sm">
                   <Tag className="w-4 h-4 text-[#a16cf0]" />
                   {blog.tags}
                 </span>
@@ -119,7 +119,7 @@ export default function BlogPostClient({ blog, recentBlogs }: BlogPostClientProp
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 xl:gap-12 items-start">
               <div className="hidden lg:block lg:col-span-2 sticky top-32 blog-animate opacity-0">
                 <div className="bg-white/95 dark:bg-[#12081f]/95 backdrop-blur-2xl border border-gray-200 dark:border-white/[0.08] rounded-3xl p-6 shadow-2xl dark:shadow-none flex flex-col gap-6 max-h-[calc(100vh-8rem)] overflow-hidden">
-                  <Link href="/blog" className="inline-flex items-center text-gray-500 dark:text-white/50 hover:text-gray-900 dark:hover:text-white text-sm font-medium transition-all group">
+                  <Link href="/blog" className="inline-flex items-center text-gray-500 dark:text-white/50 hover:text-black dark:hover:text-white text-sm font-medium transition-all group">
                     <ArrowLeft className="mr-2 w-4 h-4 transition-transform group-hover:-translate-x-1" /> Back
                   </Link>
                   <hr className="border-gray-200 dark:border-white/[0.08]" />
@@ -139,7 +139,7 @@ export default function BlogPostClient({ blog, recentBlogs }: BlogPostClientProp
                                 window.scrollTo({ top: y, behavior: 'smooth' });
                               }
                             }}
-                            className={`text-sm transition-colors block leading-snug ${h.level === 3 ? 'ml-3 text-gray-500 dark:text-white/50 hover:text-[#dcb7ff]' : 'text-gray-700 dark:text-white/80 hover:text-gray-900 dark:hover:text-white font-medium'}`}
+                            className={`text-sm transition-colors block leading-snug ${h.level === 3 ? 'ml-3 text-gray-500 dark:text-white/50 hover:text-[#dcb7ff]' : 'text-gray-700 dark:text-white/80 hover:text-black dark:hover:text-white font-medium'}`}
                           >
                             {h.text}
                           </a>
@@ -171,7 +171,7 @@ export default function BlogPostClient({ blog, recentBlogs }: BlogPostClientProp
               </div>
 
               <div className="lg:col-span-7 bg-white/95 dark:bg-[#12081f]/95 backdrop-blur-2xl border border-gray-200 dark:border-white/[0.08] rounded-[2rem] p-6 sm:p-10 md:p-14 shadow-xl dark:shadow-none">
-                <Link href="/blog" className="lg:hidden blog-animate inline-flex items-center text-gray-500 dark:text-white/50 hover:text-gray-900 dark:hover:text-white text-sm font-medium mb-10 opacity-0 transition-all duration-300 hover:bg-gray-100 dark:hover:bg-white/[0.08] px-4 py-2 rounded-full -ml-4">
+                <Link href="/blog" className="lg:hidden blog-animate inline-flex items-center text-gray-500 dark:text-white/50 hover:text-black dark:hover:text-white text-sm font-medium mb-10 opacity-0 transition-all duration-300 hover:bg-gray-100 dark:hover:bg-white/[0.08] px-4 py-2 rounded-full -ml-4">
                   <ArrowLeft className="mr-2 w-4 h-4 transition-transform group-hover:-translate-x-1" /> Back to Blog
                 </Link>
                 {blog.excerpt && (
@@ -193,7 +193,7 @@ export default function BlogPostClient({ blog, recentBlogs }: BlogPostClientProp
                         const text = String(node?.children?.[0]?.value || props.children?.toString() || '');
                         const id = text.toLowerCase().replace(/[^\w\s-]/g, '').replace(/[\s_-]+/g, '-').replace(/^-+|-+$/g, '');
                         return (
-                          <h3 id={id} className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mt-16 mb-6 flex items-center gap-4 scroll-mt-32">
+                          <h3 id={id} className="text-2xl md:text-3xl font-bold text-black dark:text-white mt-16 mb-6 flex items-center gap-4 scroll-mt-32">
                             <span className="w-8 h-1 bg-gradient-to-r from-[#a16cf0] to-[#dcb7ff] rounded-full"></span>
                             {props.children}
                           </h3>
@@ -218,10 +218,10 @@ export default function BlogPostClient({ blog, recentBlogs }: BlogPostClientProp
                         <li className="text-gray-700 dark:text-white/80 text-lg md:text-xl leading-[1.8]" {...props} />
                       ),
                       strong: ({node, ...props}) => (
-                        <strong className="font-bold text-gray-900 dark:text-white bg-gray-100 dark:bg-white/[0.08] px-1.5 py-0.5 rounded" {...props} />
+                        <strong className="font-bold text-black dark:text-white bg-gray-100 dark:bg-white/[0.08] px-1.5 py-0.5 rounded" {...props} />
                       ),
                       a: ({node, ...props}) => (
-                        <a className="text-[#dcb7ff] font-medium hover:text-gray-900 border-b border-[#a16cf0]/50 hover:border-[#dcb7ff] transition-all pb-0.5" {...props} />
+                        <a className="text-[#dcb7ff] font-medium hover:text-black border-b border-[#a16cf0]/50 hover:border-[#dcb7ff] transition-all pb-0.5" {...props} />
                       ),
                       img: ({node, ...props}) => (
                         <figure className="my-16 relative rounded-[2rem] overflow-hidden border border-gray-200 dark:border-white/[0.08] shadow-[0_20px_50px_rgba(0,0,0,0.4)] group">
@@ -254,7 +254,7 @@ export default function BlogPostClient({ blog, recentBlogs }: BlogPostClientProp
                       {blog.authorName ? blog.authorName.charAt(0).toUpperCase() : 'V'}
                     </div>
                     <div className="text-center sm:text-left flex-1">
-                      <h3 className="text-2xl font-bold text-gray-900 mb-2">{blog.authorName || 'VareWeb Team'}</h3>
+                      <h3 className="text-2xl font-bold text-black dark:text-white mb-2">{blog.authorName || 'VareWeb Team'}</h3>
                       <p className="text-gray-500 text-base leading-relaxed mb-4">
                         Contributing Author at VareWeb. Sharing insights on web development, digital innovation, and creating exceptional user experiences.
                       </p>
@@ -272,8 +272,8 @@ export default function BlogPostClient({ blog, recentBlogs }: BlogPostClientProp
               </div>
 
               <div className="hidden lg:block lg:col-span-3 sticky top-32 blog-animate opacity-0">
-                <div className="bg-white/95 backdrop-blur-2xl border border-gray-200 rounded-3xl p-6 shadow-2xl">
-                  <h4 className="text-gray-900 font-bold mb-6 text-lg flex items-center gap-2">
+                <div className="bg-white/95 dark:bg-[#12081f]/95 backdrop-blur-2xl border border-gray-200 dark:border-white/[0.08] rounded-3xl p-6 shadow-2xl dark:shadow-none">
+                  <h4 className="text-black dark:text-white font-bold mb-6 text-lg flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-[#a16cf0]"></span>
                     Recent Articles
                   </h4>
@@ -287,14 +287,14 @@ export default function BlogPostClient({ blog, recentBlogs }: BlogPostClientProp
                             ) : (
                               <div className="w-full h-full mesh-gradient-dark"></div>
                             )}
-                            <div className="absolute inset-0 bg-gradient-to-t from-white/90 to-transparent"></div>
+                            <div className="absolute inset-0 bg-gradient-to-t from-white/90 dark:from-[#12081f]/90 to-transparent"></div>
                             {recentBlog.category && (
                               <span className="absolute top-2 left-2 px-2 py-0.5 rounded bg-vare-purple/80 text-white text-[10px] uppercase font-bold backdrop-blur-md">
                                 {recentBlog.category}
                               </span>
                             )}
                           </div>
-                          <h5 className="text-gray-800 font-semibold text-sm group-hover:text-[#dcb7ff] transition-colors line-clamp-2 leading-snug">
+                          <h5 className="text-gray-800 dark:text-white/80 font-semibold text-sm group-hover:text-[#dcb7ff] transition-colors line-clamp-2 leading-snug">
                             {recentBlog.title}
                           </h5>
                           <p className="text-gray-400 text-xs mt-2 flex items-center gap-1">
@@ -307,7 +307,7 @@ export default function BlogPostClient({ blog, recentBlogs }: BlogPostClientProp
                       <p className="text-gray-400 text-sm">No recent articles found.</p>
                     )}
                   </div>
-                  <Link href="/blog" className="mt-8 flex items-center justify-center w-full py-3 rounded-xl bg-gray-50 border border-gray-200 text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-colors text-sm font-medium group">
+                  <Link href="/blog" className="mt-8 flex items-center justify-center w-full py-3 rounded-xl bg-gray-50 border border-gray-200 text-gray-600 hover:text-black hover:bg-gray-100 transition-colors text-sm font-medium group">
                     View All Posts <ChevronRight className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" />
                   </Link>
                 </div>

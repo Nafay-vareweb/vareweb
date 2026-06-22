@@ -67,7 +67,7 @@ export default function AboutSection() {
             <div className="about-reveal">
               <span className="inline-flex items-center px-3 py-1.5 rounded-full bg-[#EC008C]/10 border border-[#EC008C]/20 text-[#EC008C] text-xs font-bold uppercase tracking-widest mb-6">About VareWeb</span>
             </div>
-            <h2 className="about-reveal text-3xl sm:text-4xl lg:text-5xl font-black text-gray-900 dark:text-white leading-tight mb-6">
+            <h2 className="about-reveal text-3xl sm:text-4xl lg:text-5xl font-black text-black dark:text-white leading-tight mb-6">
               We Build Digital <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#EC008C] to-[#633585]">Experiences</span> That Drive Results
             </h2>
             <p className="about-reveal text-gray-500 dark:text-white/50 text-lg leading-relaxed mb-6">

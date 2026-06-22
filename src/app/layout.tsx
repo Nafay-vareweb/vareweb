@@ -7,6 +7,7 @@ import { ThemeProvider } from "@/components/theme-provider";
 import CustomCursor from "@/components/CustomCursor";
 import Footer from "@/components/Footer";
 import TitleRotator from "@/components/TitleRotator";
+import ScrollToTop from "@/components/ScrollToTop";
 
 const outfit = Outfit({
   variable: "--font-outfit",
@@ -138,6 +139,7 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
+          <ScrollToTop />
           <TitleRotator />
           {children}
           <Footer />

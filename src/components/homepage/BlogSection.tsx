@@ -12,7 +12,7 @@ export default function BlogSection({ posts }: BlogSectionProps) {
         <div className="text-center mb-10">
           <div className="w-12 h-px bg-gradient-to-r from-transparent via-[#EC008C] to-transparent mx-auto mb-6" />
           <h2 className="text-sm font-black text-gray-400 dark:text-white/40 uppercase tracking-[0.4em] mb-4">From the Blog</h2>
-          <p className="text-2xl sm:text-3xl lg:text-4xl font-black text-gray-900 dark:text-white">Latest Insights & Stories</p>
+          <p className="text-2xl sm:text-3xl lg:text-4xl font-black text-black dark:text-white">Latest Insights & Stories</p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -28,7 +28,7 @@ export default function BlogSection({ posts }: BlogSectionProps) {
                 </div>
               </div>
               <div className="p-5">
-                <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2 group-hover:text-[#EC008C]">{post.title}</h3>
+                <h3 className="text-lg font-bold text-black dark:text-white mb-2 group-hover:text-[#EC008C]">{post.title}</h3>
                 <p className="text-sm text-gray-500 dark:text-white/50 mb-4">{post.excerpt}</p>
                 <div className="flex items-center justify-between text-xs text-gray-400 dark:text-white/40">
                   <span>{post.authorName || 'VareWeb'}</span>

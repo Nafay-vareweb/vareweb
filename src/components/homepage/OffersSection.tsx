@@ -71,7 +71,7 @@ export default function HowItWorksSection() {
             <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-gray-50 dark:bg-white/5 text-[#FF48A5] text-xs font-bold uppercase tracking-widest mb-6 border border-gray-200 dark:border-white/[0.08]">
               The Vare Difference
             </span>
-            <h2 className="text-5xl md:text-7xl font-black text-gray-900 dark:text-white leading-[1.1]">
+            <h2 className="text-5xl md:text-7xl font-black text-black dark:text-white leading-[1.1]">
               DIGITAL SOLUTIONS <br />
               BUILT FOR <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#EC008C] to-[#FF48A5]">WHAT'S NEXT</span>
             </h2>
@@ -111,18 +111,18 @@ export default function HowItWorksSection() {
                     activeIndex === i ? 'opacity-0 pointer-events-none' : 'opacity-100'
                   }`}
                 >
-                  <h3 className="text-white font-black uppercase tracking-[0.2em] whitespace-nowrap -rotate-90 text-sm md:text-base opacity-40 group-hover:opacity-100 transition-opacity">
+                  <h3 className="text-black dark:text-white font-black uppercase tracking-[0.2em] whitespace-nowrap -rotate-90 text-sm md:text-base opacity-40 group-hover:opacity-100 transition-opacity">
                     {reason.title}
                   </h3>
                 </div>
 
                 {/* Expanded State Content */}
                 <div className={`transition-all duration-700 delay-100 ${activeIndex === i ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
-                  <div className="w-12 h-12 rounded-xl bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center mb-6">
-                    <reason.icon className="w-6 h-6 text-white" />
+                  <div className="w-12 h-12 rounded-xl bg-gray-100 dark:bg-white/10 backdrop-blur-md border border-gray-200 dark:border-white/20 flex items-center justify-center mb-6">
+                    <reason.icon className="w-6 h-6 text-black dark:text-white" />
                   </div>
-                  <h3 className="text-3xl font-black text-white mb-4 tracking-tight">{reason.title}</h3>
-                  <p className="text-white/70 text-lg leading-relaxed max-w-md">{reason.desc}</p>
+                  <h3 className="text-3xl font-black text-black dark:text-white mb-4 tracking-tight">{reason.title}</h3>
+                  <p className="text-black/70 dark:text-white/70 text-lg leading-relaxed max-w-md">{reason.desc}</p>
                 </div>
               </div>
 

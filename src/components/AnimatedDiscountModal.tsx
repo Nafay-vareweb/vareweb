@@ -166,7 +166,7 @@ export default function AnimatedDiscountModal({
               {/* Close Button */}
               <button 
                 onClick={() => setIsOpen(false)}
-                className="absolute top-4 right-4 z-[60] w-10 h-10 sm:w-12 sm:h-12 bg-gray-100 dark:bg-white/[0.08] backdrop-blur-md rounded-full flex items-center justify-center text-gray-500 dark:text-white/50 hover:text-gray-900 dark:hover:text-white hover:bg-gray-200 dark:hover:bg-white/10 transition-all border border-gray-200 dark:border-white/[0.08]"
+                className="absolute top-4 right-4 z-[60] w-10 h-10 sm:w-12 sm:h-12 bg-gray-100 dark:bg-white/[0.08] backdrop-blur-md rounded-full flex items-center justify-center text-gray-500 dark:text-white/50 hover:text-black dark:hover:text-white hover:bg-gray-200 dark:hover:bg-white/10 transition-all border border-gray-200 dark:border-white/[0.08]"
               >
                 <X className="w-6 h-6" />
               </button>
@@ -215,25 +215,25 @@ export default function AnimatedDiscountModal({
 
               {/* Right Side: Form */}
               <div className="w-full lg:w-1/2 p-6 sm:p-8 lg:p-14 flex flex-col justify-center bg-gradient-to-b from-white to-gray-50 dark:from-[#12081f] dark:to-[#0a0612]">
-                <h3 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-6 sm:mb-8">Claim Your Discount</h3>
+                <h3 className="text-2xl sm:text-3xl font-bold text-black dark:text-white mb-6 sm:mb-8">Claim Your Discount</h3>
                 
                 <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
                   <div className="space-y-1.5">
                     <label className="text-xs font-bold text-gray-500 dark:text-white/50 uppercase tracking-widest pl-1">Full Name</label>
-                    <input required type="text" value={formData.name} onChange={handleNameChange} className="w-full bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/[0.08] rounded-2xl px-5 py-4 text-gray-900 dark:text-white caret-[#EC008C] placeholder:text-gray-400 dark:placeholder:text-white/30 focus:outline-none focus:border-[#EC008C] focus:ring-1 focus:ring-[#EC008C] transition-all" placeholder="John Doe" />
+                    <input required type="text" value={formData.name} onChange={handleNameChange} className="w-full bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/[0.08] rounded-2xl px-5 py-4 text-black dark:text-white caret-[#EC008C] placeholder:text-gray-400 dark:placeholder:text-white/30 focus:outline-none focus:border-[#EC008C] focus:ring-1 focus:ring-[#EC008C] transition-all" placeholder="John Doe" />
                   </div>
                   <div className="space-y-1.5">
                     <label className="text-xs font-bold text-gray-500 dark:text-white/50 uppercase tracking-widest pl-1">Email Address</label>
-                    <input required type="email" value={formData.email} onChange={(e) => setFormData({ ...formData, email: e.target.value })} className="w-full bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/[0.08] rounded-2xl px-5 py-4 text-gray-900 dark:text-white caret-cyan-400 placeholder:text-gray-400 dark:placeholder:text-white/30 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-all" placeholder="john@company.com" />
+                    <input required type="email" value={formData.email} onChange={(e) => setFormData({ ...formData, email: e.target.value })} className="w-full bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/[0.08] rounded-2xl px-5 py-4 text-black dark:text-white caret-cyan-400 placeholder:text-gray-400 dark:placeholder:text-white/30 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-all" placeholder="john@company.com" />
                   </div>
                   <div className="grid grid-cols-2 gap-5">
                     <div className="space-y-1.5">
                       <label className="text-xs font-bold text-gray-500 dark:text-white/50 uppercase tracking-widest pl-1">Phone</label>
-                      <input required type="tel" value={formatPhone(formData.phone)} onChange={handlePhoneChange} className="w-full bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/[0.08] rounded-2xl px-5 py-4 text-gray-900 dark:text-white caret-[#EC008C] placeholder:text-gray-400 dark:placeholder:text-white/30 focus:outline-none focus:border-[#EC008C] focus:ring-1 focus:ring-[#EC008C] transition-all" placeholder="(555) 000-0000" />
+                      <input required type="tel" value={formatPhone(formData.phone)} onChange={handlePhoneChange} className="w-full bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/[0.08] rounded-2xl px-5 py-4 text-black dark:text-white caret-[#EC008C] placeholder:text-gray-400 dark:placeholder:text-white/30 focus:outline-none focus:border-[#EC008C] focus:ring-1 focus:ring-[#EC008C] transition-all" placeholder="(555) 000-0000" />
                     </div>
                     <div className="space-y-1.5">
                       <label className="text-xs font-bold text-gray-500 dark:text-white/50 uppercase tracking-widest pl-1">Company</label>
-                      <input type="text" value={formData.company} onChange={(e) => setFormData({ ...formData, company: e.target.value })} className="w-full bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/[0.08] rounded-2xl px-5 py-4 text-gray-900 dark:text-white caret-cyan-400 placeholder:text-gray-400 dark:placeholder:text-white/30 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-all" placeholder="Your Brand" />
+                      <input type="text" value={formData.company} onChange={(e) => setFormData({ ...formData, company: e.target.value })} className="w-full bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/[0.08] rounded-2xl px-5 py-4 text-black dark:text-white caret-cyan-400 placeholder:text-gray-400 dark:placeholder:text-white/30 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-all" placeholder="Your Brand" />
                     </div>
                   </div>
                   <button 

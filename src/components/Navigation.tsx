@@ -5,38 +5,167 @@ import Image from 'next/image';
 import Link from 'next/link';
 import gsap from 'gsap';
 import { useTheme } from 'next-themes';
-import { Menu, X, ChevronDown, Home, User, Layers, Grid, Tag, FileText, Briefcase, Monitor, Smartphone, Search, Zap, ShoppingCart, Megaphone, Globe, PenTool, Sun, Moon } from 'lucide-react';
+import {
+  Menu, X, ChevronDown, ChevronRight, Home, User, Layers, Grid, Tag, FileText, Briefcase,
+  Monitor, Smartphone, Search, Zap, ShoppingCart, Megaphone, Globe, PenTool,
+  Sun, Moon, RefreshCw, Palette, Code, Share2, BookOpen, Cloud, Star, MessageSquare,
+  type LucideIcon,
+} from 'lucide-react';
+
+const servicePages = [
+  { name: 'Custom Web Design', href: '/services/custom-web-design', icon: Monitor, desc: 'Bespoke, pixel-perfect websites', image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&q=80' },
+  { name: 'Responsive Design', href: '/services/responsive-web-design', icon: Smartphone, desc: 'Flawless on every device', image: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=600&q=80' },
+  { name: 'Website Redesign', href: '/services/website-redesign', icon: RefreshCw, desc: 'Modernize your digital presence', image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80' },
+  { name: 'UX/UI Design', href: '/services/ux-ui-design', icon: Palette, desc: 'Research-driven interfaces', image: 'https://images.unsplash.com/photo-1586717791821-3f44a563eb4c?auto=format&fit=crop&w=600&q=80' },
+  { name: 'SEO Optimization', href: '/services/search-engine-optimization', icon: Search, desc: 'Dominate search rankings', image: 'https://images.unsplash.com/photo-1562577309-4932fdd64cd1?auto=format&fit=crop&w=600&q=80' },
+  { name: 'eCommerce', href: '/services/ecommerce-development', icon: ShoppingCart, desc: 'Stores that convert', image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=600&q=80' },
+  { name: 'Custom Software', href: '/services/custom-software-development', icon: Code, desc: 'Tailored business solutions', image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80' },
+  { name: 'GHL Automation', href: '/services/ghl-development', icon: Zap, desc: 'GoHighLevel workflows', image: 'https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=600&q=80' },
+  { name: 'AI Chat & Voice Bots', href: '/services/ai-chat-bot', icon: MessageSquare, desc: 'Conversational AI agents', image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=600&q=80' },
+  { name: 'Mobile Apps', href: '/services/mobile-app-development', icon: Smartphone, desc: 'iOS & Android apps', image: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=600&q=80' },
+  { name: 'Digital Marketing', href: '/services/digital-marketing', icon: Megaphone, desc: 'PPC, social & email', image: 'https://images.unsplash.com/photo-1533750349088-cd871a92f312?auto=format&fit=crop&w=600&q=80' },
+  { name: 'Social Media', href: '/services/social-media-management', icon: Share2, desc: 'Grow your audience', image: 'https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=600&q=80' },
+  { name: 'Brand Identity', href: '/services/brand-identity-design', icon: Star, desc: 'Logos & brand systems', image: 'https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=600&q=80' },
+  { name: 'Content Strategy', href: '/services/content-writing-strategy', icon: BookOpen, desc: 'SEO-optimized content', image: 'https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=600&q=80' },
+  { name: 'Cloud & Hosting', href: '/services/cloud-solutions-hosting', icon: Cloud, desc: '99.99% uptime infra', image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80' },
+];
+
+const portfolioPages = [
+  { name: 'E-Commerce Platform', href: '/portfolio/e-commerce-platform', category: 'eCommerce', image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&q=80' },
+  { name: 'Brand Identity System', href: '/portfolio/brand-identity-system', category: 'Branding', image: 'https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=600&q=80' },
+  { name: 'SaaS Dashboard', href: '/portfolio/saas-dashboard', category: 'UI/UX', image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80' },
+  { name: 'Mobile Banking App', href: '/portfolio/mobile-banking-app', category: 'Mobile', image: 'https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=600&q=80' },
+  { name: 'Restaurant Chain', href: '/portfolio/restaurant-chain-website', category: 'Web Design', image: 'https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=600&q=80' },
+  { name: 'Real Estate Portal', href: '/portfolio/real-estate-portal', category: 'Web Design', image: 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=600&q=80' },
+  { name: 'Healthcare Platform', href: '/portfolio/healthcare-platform', category: 'Web + Mobile', image: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=600&q=80' },
+  { name: 'Fashion Brand', href: '/portfolio/fashion-brand-redesign', category: 'Branding', image: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=600&q=80' },
+];
 
 const navLinks = [
-  { name: 'Home', href: '/', icon: Home },
-  { name: 'About', href: '/about', icon: User },
-  {
-    name: 'Services',
-    href: '/services',
-    icon: Layers,
-    children: [
-      { name: 'Web Design', href: '/services/custom-web-design', icon: Monitor },
-      { name: 'Mobile Apps', href: '/services/mobile-app-development', icon: Smartphone },
-      { name: 'SEO Optimization', href: '/services/search-engine-optimization', icon: Search },
-      { name: 'GHL Automation', href: '/services/ghl-development', icon: Zap },
-      { name: 'eCommerce', href: '/services/ecommerce-development', icon: ShoppingCart },
-      { name: 'Digital Marketing', href: '/services/digital-marketing', icon: Megaphone },
-    ],
-  },
-  {
-    name: 'Portfolio',
-    href: '/portfolio',
-    icon: Grid,
-    children: [
-      { name: 'Websites', href: '/portfolio?filter=Web Design', icon: Globe },
-      { name: 'Branding', href: '/portfolio?filter=Branding', icon: PenTool },
-      { name: 'eCommerce', href: '/portfolio?filter=eCommerce', icon: ShoppingCart },
-    ],
-  },
-  { name: 'Pricing', href: '/pricing', icon: Tag },
-  { name: 'Blog', href: '/blog', icon: FileText },
-  { name: 'Careers', href: '/careers', icon: Briefcase },
+  { name: 'Home', href: '/' },
+  { name: 'About', href: '/about' },
+  { name: 'Services', href: '/services', mega: 'services' as const },
+  { name: 'Portfolio', href: '/portfolio', mega: 'portfolio' as const },
+  { name: 'Pricing', href: '/pricing' },
+  { name: 'Blog', href: '/blog' },
+  { name: 'Careers', href: '/careers' },
 ];
+
+function MegaServices({ hoveredIdx, setHoveredIdx }: { hoveredIdx: number; setHoveredIdx: (i: number) => void }) {
+  const preview = servicePages[hoveredIdx];
+  return (
+    <div className="grid grid-cols-12 gap-0 min-h-[420px]">
+      {/* Left: service links in 2 columns */}
+      <div className="col-span-8 p-6 grid grid-cols-2 gap-x-4 gap-y-1 content-start">
+        <div className="col-span-2 mb-3">
+          <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-gray-400 dark:text-white/30">Our Services</p>
+        </div>
+        {servicePages.map((s, i) => {
+          const Icon = s.icon;
+          return (
+            <Link
+              key={s.href}
+              href={s.href}
+              onMouseEnter={() => setHoveredIdx(i)}
+              className={`flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all duration-150 group ${
+                hoveredIdx === i
+                  ? 'bg-vare-purple/5 dark:bg-vare-purple/10'
+                  : 'hover:bg-gray-50 dark:hover:bg-white/[0.04]'
+              }`}
+            >
+              <div className={`w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 transition-colors ${
+                hoveredIdx === i
+                  ? 'bg-vare-purple text-white'
+                  : 'bg-gray-100 dark:bg-white/[0.06] text-gray-500 dark:text-white/50 group-hover:bg-vare-purple/10 group-hover:text-vare-purple'
+              }`}>
+                <Icon className="w-4 h-4" />
+              </div>
+              <div className="min-w-0">
+                <p className={`text-sm font-semibold leading-tight truncate ${hoveredIdx === i ? 'text-vare-purple dark:text-vare-purple-light' : 'text-black dark:text-white'}`}>{s.name}</p>
+                <p className="text-[11px] text-gray-400 dark:text-white/40 truncate">{s.desc}</p>
+              </div>
+            </Link>
+          );
+        })}
+        <div className="col-span-2 mt-3 pt-3 border-t border-gray-100 dark:border-white/[0.06]">
+          <Link href="/services" className="inline-flex items-center gap-1.5 text-xs font-bold text-vare-purple hover:text-vare-purple-light transition-colors uppercase tracking-wider">
+            View All Services <ChevronRight className="w-3.5 h-3.5" />
+          </Link>
+        </div>
+      </div>
+      {/* Right: preview image */}
+      <div className="col-span-4 bg-gray-50 dark:bg-white/[0.03] border-l border-gray-100 dark:border-white/[0.06] p-5 flex flex-col">
+        <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-gray-400 dark:text-white/30 mb-3">Preview</p>
+        <div className="flex-1 rounded-xl overflow-hidden relative bg-gray-200 dark:bg-white/[0.06]">
+          <img
+            key={preview.image}
+            src={preview.image}
+            alt={preview.name}
+            className="absolute inset-0 w-full h-full object-cover transition-opacity duration-300"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+          <div className="absolute bottom-0 left-0 right-0 p-4">
+            <p className="text-white text-sm font-bold">{preview.name}</p>
+            <p className="text-white/70 text-xs">{preview.desc}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function MegaPortfolio({ hoveredIdx, setHoveredIdx }: { hoveredIdx: number; setHoveredIdx: (i: number) => void }) {
+  const preview = portfolioPages[hoveredIdx];
+  return (
+    <div className="grid grid-cols-12 gap-0 min-h-[360px]">
+      {/* Left: portfolio links */}
+      <div className="col-span-7 p-6">
+        <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-gray-400 dark:text-white/30 mb-4">Case Studies</p>
+        <div className="grid grid-cols-2 gap-x-4 gap-y-1">
+          {portfolioPages.map((p, i) => (
+            <Link
+              key={p.href}
+              href={p.href}
+              onMouseEnter={() => setHoveredIdx(i)}
+              className={`flex items-center gap-3 px-3 py-3 rounded-lg transition-all duration-150 ${
+                hoveredIdx === i
+                  ? 'bg-vare-purple/5 dark:bg-vare-purple/10'
+                  : 'hover:bg-gray-50 dark:hover:bg-white/[0.04]'
+              }`}
+            >
+              <div className="min-w-0">
+                <p className={`text-sm font-semibold leading-tight ${hoveredIdx === i ? 'text-vare-purple dark:text-vare-purple-light' : 'text-black dark:text-white'}`}>{p.name}</p>
+                <p className="text-[11px] text-gray-400 dark:text-white/40">{p.category}</p>
+              </div>
+            </Link>
+          ))}
+        </div>
+        <div className="mt-4 pt-3 border-t border-gray-100 dark:border-white/[0.06]">
+          <Link href="/portfolio" className="inline-flex items-center gap-1.5 text-xs font-bold text-vare-purple hover:text-vare-purple-light transition-colors uppercase tracking-wider">
+            View Full Portfolio <ChevronRight className="w-3.5 h-3.5" />
+          </Link>
+        </div>
+      </div>
+      {/* Right: preview image */}
+      <div className="col-span-5 bg-gray-50 dark:bg-white/[0.03] border-l border-gray-100 dark:border-white/[0.06] p-5 flex flex-col">
+        <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-gray-400 dark:text-white/30 mb-3">Project Preview</p>
+        <div className="flex-1 rounded-xl overflow-hidden relative bg-gray-200 dark:bg-white/[0.06]">
+          <img
+            key={preview.image}
+            src={preview.image}
+            alt={preview.name}
+            className="absolute inset-0 w-full h-full object-cover transition-opacity duration-300"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+          <div className="absolute bottom-0 left-0 right-0 p-4">
+            <p className="text-white text-sm font-bold">{preview.name}</p>
+            <span className="inline-block mt-1 px-2 py-0.5 rounded-full bg-white/20 text-white text-[10px] font-semibold">{preview.category}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export default function Navigation() {
   const [isOpen, setIsOpen] = useState(false);
@@ -44,223 +173,215 @@ export default function Navigation() {
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const [mobileAccordion, setMobileAccordion] = useState<string | null>(null);
   const [mounted, setMounted] = useState(false);
+  const [megaServiceIdx, setMegaServiceIdx] = useState(0);
+  const [megaPortfolioIdx, setMegaPortfolioIdx] = useState(0);
   const navRef = useRef<HTMLElement>(null);
   const mobileMenuRef = useRef<HTMLDivElement>(null);
-  const { theme, setTheme, resolvedTheme } = useTheme();
+  const dropdownTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const { setTheme, resolvedTheme } = useTheme();
 
   useEffect(() => { setMounted(true); }, []);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
-    };
+    const handleScroll = () => setScrolled(window.scrollY > 50);
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   useEffect(() => {
     if (navRef.current) {
-      gsap.fromTo(
-        navRef.current,
-        { y: -100, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.8, ease: 'power3.out', delay: 0 }
-      );
+      gsap.fromTo(navRef.current, { y: -100, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: 'power3.out' });
     }
   }, []);
 
   useEffect(() => {
-    if (mobileMenuRef.current) {
-      if (isOpen) {
-        gsap.fromTo(
-          mobileMenuRef.current,
-          { x: '100%', opacity: 0 },
-          { x: 0, opacity: 1, duration: 0.4, ease: 'power3.out' }
-        );
-      }
+    if (mobileMenuRef.current && isOpen) {
+      gsap.fromTo(mobileMenuRef.current, { x: '100%', opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, ease: 'power3.out' });
     }
   }, [isOpen]);
 
   const isDark = resolvedTheme === 'dark';
+  const toggleTheme = () => setTheme(isDark ? 'light' : 'dark');
 
-  const toggleTheme = () => {
-    setTheme(isDark ? 'light' : 'dark');
+  const openDropdown = (name: string) => {
+    if (dropdownTimeout.current) clearTimeout(dropdownTimeout.current);
+    setActiveDropdown(name);
+    if (name === 'Services') setMegaServiceIdx(0);
+    if (name === 'Portfolio') setMegaPortfolioIdx(0);
+  };
+
+  const closeDropdown = () => {
+    dropdownTimeout.current = setTimeout(() => setActiveDropdown(null), 150);
+  };
+
+  const keepDropdown = () => {
+    if (dropdownTimeout.current) clearTimeout(dropdownTimeout.current);
   };
 
   return (
     <>
       <nav
         ref={navRef}
-        className={`fixed top-0 left-0 right-0 z-[9999] pointer-events-auto transition-all duration-500 will-change-transform ${
-          scrolled ? 'py-3' : 'py-5'
-        }`}
+        className={`fixed top-0 left-0 right-0 z-[9999] pointer-events-auto transition-all duration-500 will-change-transform ${scrolled ? 'py-2' : 'py-4'}`}
       >
         <div className={`absolute inset-0 transition-all duration-500 pointer-events-none ${
           scrolled
-            ? 'bg-white/85 dark:bg-[#0a0612]/85 backdrop-blur-xl shadow-[0_4px_24px_rgba(0,0,0,0.08)] dark:shadow-[0_4px_24px_rgba(0,0,0,0.4)] border-b border-gray-200/80 dark:border-white/[0.08]'
+            ? 'bg-white/90 dark:bg-[#0a0612]/90 backdrop-blur-xl shadow-[0_2px_16px_rgba(0,0,0,0.06)] dark:shadow-[0_2px_16px_rgba(0,0,0,0.4)] border-b border-gray-200/80 dark:border-white/[0.06]'
             : 'bg-transparent'
         }`} />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-20 pointer-events-auto">
-          <div className="flex items-center justify-between h-20">
+          <div className="flex items-center justify-between h-16">
             {/* Logo */}
-            <Link href="/" className="group">
+            <Link href="/" className="flex-shrink-0">
               <Image
-                src={scrolled && !isDark ? "/vareweb-logo.png" : "/white-logo.png"}
-                alt="VareWeb logo" width={85} height={85} className="object-contain" priority
+                src={isDark ? "/white-logo.png" : "/vareweb-logo.png"}
+                alt="VareWeb" width={72} height={72} className="object-contain" priority
               />
             </Link>
 
-            {/* Desktop Navigation */}
-            <div className="hidden lg:flex items-center space-x-1">
+            {/* Desktop Nav Links */}
+            <div className="hidden lg:flex items-center gap-0.5">
               {navLinks.map((link) => (
                 <div
                   key={link.name}
                   className="relative"
-                  onMouseEnter={() => link.children && setActiveDropdown(link.name)}
-                  onMouseLeave={() => setActiveDropdown(null)}
+                  onMouseEnter={() => link.mega ? openDropdown(link.name) : undefined}
+                  onMouseLeave={() => link.mega ? closeDropdown() : undefined}
                 >
                   <Link
                     href={link.href}
-                    className={`px-4 py-2 text-sm font-medium rounded-lg flex items-center space-x-1 transition-all duration-200 decoration-vare-purple ${
+                    className={`px-3 py-2 text-[13px] font-medium rounded-md flex items-center gap-1 transition-all duration-200 ${
                       scrolled
-                        ? 'text-gray-700 dark:text-white/90 hover:text-vare-purple dark:hover:text-vare-purple-light hover:bg-gray-100 dark:hover:bg-white/[0.06]'
-                        : 'text-white/90 hover:text-white hover:bg-white/10'
-                    }`}
+                        ? 'text-black dark:text-white/90 hover:text-vare-purple dark:hover:text-vare-purple-light hover:bg-gray-100 dark:hover:bg-white/[0.06]'
+                        : 'text-black/80 dark:text-white/90 hover:text-black dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10'
+                    } ${activeDropdown === link.name ? (scrolled ? 'text-vare-purple bg-gray-100 dark:bg-white/[0.06]' : 'text-vare-purple dark:text-white bg-black/5 dark:bg-white/10') : ''}`}
                   >
-                    {link.icon && React.createElement(link.icon, { className: `w-4 h-4 ${scrolled ? 'text-gray-500 dark:text-white/60' : 'text-white/80'}` })}
                     <span>{link.name}</span>
-                    {link.children && <ChevronDown className="w-3 h-3" />}
+                    {link.mega && <ChevronDown className={`w-3 h-3 transition-transform duration-200 ${activeDropdown === link.name ? 'rotate-180' : ''}`} />}
                   </Link>
-                  {link.children && activeDropdown === link.name && (
-                    <div className="absolute top-full left-0 mt-1 w-56 bg-white/95 dark:bg-[#12081f]/95 backdrop-blur-xl rounded-xl shadow-xl shadow-black/10 dark:shadow-black/30 border border-gray-200 dark:border-white/[0.08] overflow-hidden animate-[scaleIn_0.2s_ease-out] origin-top">
-                      {link.children.map((child) => (
-                        <Link
-                          key={child.name}
-                          href={child.href}
-                          className="flex items-center gap-3 px-4 py-3 text-sm text-gray-700 dark:text-white/80 hover:bg-gray-50 dark:hover:bg-white/[0.06] hover:text-vare-purple dark:hover:text-vare-purple-light transition-colors duration-200 hover:underline underline-offset-4 decoration-vare-purple"
-                        >
-                          {child.icon && React.createElement(child.icon, { className: 'w-4 h-4 text-gray-400 dark:text-white/50' })}
-                          <span>{child.name}</span>
-                        </Link>
-                      ))}
-                    </div>
-                  )}
                 </div>
               ))}
             </div>
 
-            {/* Right side: Theme Toggle + CTA + Mobile Toggle */}
-            <div className="flex items-center gap-2">
-              {/* Theme Toggle */}
+            {/* Right: toggle + CTA + mobile */}
+            <div className="flex items-center gap-1.5">
               {mounted && (
                 <button
                   onClick={toggleTheme}
-                  className={`p-2 rounded-lg transition-all duration-200 ${
+                  className={`p-2 rounded-md transition-all duration-200 ${
                     scrolled
-                      ? 'text-gray-600 dark:text-white/70 hover:bg-gray-100 dark:hover:bg-white/[0.06]'
-                      : 'text-white/80 hover:bg-white/10'
+                      ? 'text-black/60 dark:text-white/60 hover:bg-gray-100 dark:hover:bg-white/[0.06]'
+                      : 'text-black/60 dark:text-white/70 hover:bg-black/5 dark:hover:bg-white/10'
                   }`}
                   aria-label="Toggle theme"
                 >
-                  {isDark ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
+                  {isDark ? <Sun className="w-[18px] h-[18px]" /> : <Moon className="w-[18px] h-[18px]" />}
                 </button>
               )}
-
-              {/* CTA Button */}
               <Link
                 href="/contact"
-                className="hidden lg:inline-flex px-6 py-2.5 text-xs font-bold uppercase tracking-widest text-white rounded-xl hover:shadow-[0_0_30px_rgba(236,0,140,0.4)] transform hover:-translate-y-1 transition-all duration-300 items-center justify-center border border-white/20"
+                className="hidden lg:inline-flex px-5 py-2 text-[11px] font-bold uppercase tracking-widest text-white rounded-lg hover:shadow-[0_0_24px_rgba(236,0,140,0.35)] transform hover:-translate-y-0.5 transition-all duration-300 items-center justify-center"
                 style={{ background: 'linear-gradient(135deg, #EC008C, #633585)' }}
               >
                 Get a Quote
               </Link>
-
-              {/* Mobile Toggle */}
               <button
                 onClick={() => setIsOpen(!isOpen)}
-                className={`lg:hidden p-2 rounded-lg transition-colors duration-200 ${
-                  scrolled ? 'text-gray-700 dark:text-white hover:bg-gray-100 dark:hover:bg-white/[0.06]' : 'text-white hover:bg-white/10'
+                className={`lg:hidden p-2 rounded-md transition-colors duration-200 ${
+                  scrolled ? 'text-black dark:text-white hover:bg-gray-100 dark:hover:bg-white/[0.06]' : 'text-black dark:text-white hover:bg-black/5 dark:hover:bg-white/10'
                 }`}
               >
-                {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+                {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
               </button>
             </div>
           </div>
         </div>
+
+        {/* Mega Dropdown Panels */}
+        {activeDropdown && (activeDropdown === 'Services' || activeDropdown === 'Portfolio') && (
+          <div
+            className="absolute left-0 right-0 top-full"
+            onMouseEnter={keepDropdown}
+            onMouseLeave={closeDropdown}
+          >
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-2">
+              <div className="bg-white dark:bg-[#12081f] rounded-2xl shadow-2xl shadow-black/10 dark:shadow-black/40 border border-gray-200 dark:border-white/[0.08] overflow-hidden animate-[scaleIn_0.15s_ease-out] origin-top">
+                {activeDropdown === 'Services' && (
+                  <MegaServices hoveredIdx={megaServiceIdx} setHoveredIdx={setMegaServiceIdx} />
+                )}
+                {activeDropdown === 'Portfolio' && (
+                  <MegaPortfolio hoveredIdx={megaPortfolioIdx} setHoveredIdx={setMegaPortfolioIdx} />
+                )}
+              </div>
+            </div>
+          </div>
+        )}
       </nav>
 
       {/* Mobile Menu */}
       {isOpen && (
-        <div
-          ref={mobileMenuRef}
-          className="fixed inset-0 z-[99] bg-white/98 dark:bg-[#0a0612]/98 backdrop-blur-xl lg:hidden overflow-y-auto"
-        >
-          <div className="pt-32 px-6 pb-8">
-            <div className="space-y-1">
+        <div ref={mobileMenuRef} className="fixed inset-0 z-[99] bg-white/98 dark:bg-[#0a0612]/98 backdrop-blur-xl lg:hidden overflow-y-auto">
+          <div className="pt-28 px-5 pb-8">
+            <div className="space-y-0.5">
               {navLinks.map((link, index) => (
                 <div key={link.name}>
-                  {link.children ? (
+                  {link.mega ? (
                     <button
                       onClick={() => setMobileAccordion(mobileAccordion === link.name ? null : link.name)}
-                      className={`flex items-center justify-between w-full px-4 py-3 text-lg font-medium rounded-lg transition-all duration-200 ${
+                      className={`flex items-center justify-between w-full px-4 py-3 text-base font-medium rounded-lg transition-all duration-200 ${
                         mobileAccordion === link.name
                           ? 'text-vare-purple bg-vare-purple/5 dark:bg-vare-purple/10'
-                          : 'text-gray-700 dark:text-white/80 hover:text-gray-900 dark:hover:text-white hover:bg-gray-50 dark:hover:bg-white/[0.06]'
+                          : 'text-black dark:text-white/80 hover:bg-gray-50 dark:hover:bg-white/[0.06]'
                       }`}
                     >
-                      <div className="flex items-center gap-3">
-                        {link.icon && React.createElement(link.icon, { className: 'w-5 h-5' })}
-                        <span>{link.name}</span>
-                      </div>
-                      <ChevronDown
-                        className={`w-5 h-5 transition-transform duration-300 ${
-                          mobileAccordion === link.name ? 'rotate-180' : ''
-                        }`}
-                      />
+                      <span>{link.name}</span>
+                      <ChevronDown className={`w-4 h-4 transition-transform duration-300 ${mobileAccordion === link.name ? 'rotate-180' : ''}`} />
                     </button>
                   ) : (
                     <Link
                       href={link.href}
                       onClick={() => setIsOpen(false)}
-                      className="block px-4 py-3 text-lg font-medium text-gray-700 dark:text-white/80 hover:text-gray-900 dark:hover:text-white hover:bg-gray-50 dark:hover:bg-white/[0.06] rounded-lg transition-colors duration-200"
-                      style={{ animationDelay: `${index * 0.05}s` }}
+                      className="block px-4 py-3 text-base font-medium text-black dark:text-white/80 hover:bg-gray-50 dark:hover:bg-white/[0.06] rounded-lg transition-colors duration-200"
                     >
-                      <div className="flex items-center gap-3">
-                        {link.icon && React.createElement(link.icon, { className: 'w-5 h-5' })}
-                        <span>{link.name}</span>
-                      </div>
+                      {link.name}
                     </Link>
                   )}
-                  {link.children && mobileAccordion === link.name && (
-                    <div className="ml-4 mt-1 space-y-1 overflow-hidden">
-                      <Link
-                        href={link.href}
-                        onClick={() => setIsOpen(false)}
-                        className="block px-4 py-2.5 text-sm font-medium text-vare-purple hover:bg-vare-purple/5 dark:hover:bg-vare-purple/10 rounded-lg transition-colors duration-200"
-                      >
-                        {link.name === 'Portfolio' ? 'View Portfolio →' : 'All Services →'}
-                      </Link>
-                      {link.children.map((child) => (
-                        <Link
-                          key={child.name}
-                          href={child.href}
-                          onClick={() => setIsOpen(false)}
-                          className="flex items-center gap-3 px-4 py-2.5 text-sm text-gray-500 dark:text-white/50 hover:text-gray-900 dark:hover:text-white hover:bg-gray-50 dark:hover:bg-white/[0.06] rounded-lg transition-colors duration-200"
-                        >
-                          {child.icon && React.createElement(child.icon, { className: 'w-4 h-4 text-gray-400 dark:text-white/40' })}
-                          <span>{child.name}</span>
+                  {link.mega === 'services' && mobileAccordion === 'Services' && (
+                    <div className="ml-2 mt-1 space-y-0.5 border-l-2 border-vare-purple/20 pl-3">
+                      {servicePages.map((s) => (
+                        <Link key={s.href} href={s.href} onClick={() => setIsOpen(false)}
+                          className="flex items-center gap-2.5 px-3 py-2 text-sm text-gray-600 dark:text-white/60 hover:text-black dark:hover:text-white hover:bg-gray-50 dark:hover:bg-white/[0.06] rounded-lg transition-colors">
+                          <s.icon className="w-4 h-4 text-gray-400 dark:text-white/30 flex-shrink-0" />
+                          <span>{s.name}</span>
                         </Link>
                       ))}
+                      <Link href="/services" onClick={() => setIsOpen(false)}
+                        className="block px-3 py-2 text-sm font-semibold text-vare-purple">
+                        View All Services →
+                      </Link>
+                    </div>
+                  )}
+                  {link.mega === 'portfolio' && mobileAccordion === 'Portfolio' && (
+                    <div className="ml-2 mt-1 space-y-0.5 border-l-2 border-vare-purple/20 pl-3">
+                      {portfolioPages.map((p) => (
+                        <Link key={p.href} href={p.href} onClick={() => setIsOpen(false)}
+                          className="flex items-center justify-between px-3 py-2 text-sm text-gray-600 dark:text-white/60 hover:text-black dark:hover:text-white hover:bg-gray-50 dark:hover:bg-white/[0.06] rounded-lg transition-colors">
+                          <span>{p.name}</span>
+                          <span className="text-[10px] text-gray-400 dark:text-white/30">{p.category}</span>
+                        </Link>
+                      ))}
+                      <Link href="/portfolio" onClick={() => setIsOpen(false)}
+                        className="block px-3 py-2 text-sm font-semibold text-vare-purple">
+                        View Full Portfolio →
+                      </Link>
                     </div>
                   )}
                 </div>
               ))}
             </div>
-            <div className="mt-8 space-y-3">
-              <Link
-                href="/contact"
-                onClick={() => setIsOpen(false)}
-                className="block w-full text-center px-6 py-3 text-white gradient-purple rounded-xl font-medium"
-              >
+            <div className="mt-6">
+              <Link href="/contact" onClick={() => setIsOpen(false)}
+                className="block w-full text-center px-6 py-3 text-sm text-white gradient-purple rounded-xl font-semibold">
                 Get a Quote
               </Link>
             </div>

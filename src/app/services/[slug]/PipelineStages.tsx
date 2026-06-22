@@ -99,7 +99,7 @@ export default function PipelineStages() {
           <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-gray-50 dark:bg-[#0f0820] border border-gray-200 dark:border-white/[0.08] text-vare-purple-light text-xs font-bold uppercase tracking-widest">
             Pipeline Stages
           </span>
-          <h3 className="mt-6 text-4xl md:text-5xl lg:text-6xl font-black text-gray-900 dark:text-white ">Every Lead. Tracked & Nurtured.</h3>
+          <h3 className="mt-6 text-4xl md:text-5xl lg:text-6xl font-black text-black dark:text-white ">Every Lead. Tracked & Nurtured.</h3>
         </div>
 
         <div className="mb-8 -mx-4 px-4 overflow-x-auto xl:overflow-visible xl:mx-0 xl:px-0 hide-scrollbar">
@@ -115,7 +115,7 @@ export default function PipelineStages() {
                     <s.Icon className={`w-6 h-6 ${selected === s.key ? 'text-white' : 'text-gray-600 dark:text-white/60'}`} />
                   </div>
                   <div className="flex-1 text-center xl:text-left">
-                    <div className="text-lg font-black text-gray-900 dark:text-white leading-tight">{s.title}</div>
+                    <div className="text-lg font-black text-black dark:text-white leading-tight">{s.title}</div>
                     <div className="text-xs text-gray-500 dark:text-white/50 mt-1 min-h-[2.25rem] overflow-hidden">{s.subtitle}</div>
                   </div>
                 </div>
@@ -132,7 +132,7 @@ export default function PipelineStages() {
           <div className="flex flex-col xl:flex-row items-start xl:items-center justify-between gap-6">
             <div>
               <div className="text-xs text-vare-purple-light uppercase tracking-widest font-black">Automation Fires</div>
-              <div className="text-lg font-black text-gray-900 dark:text-white">{titleCase(selected)} Stage</div>
+              <div className="text-lg font-black text-black dark:text-white">{titleCase(selected)} Stage</div>
             </div>
 
             <div className="flex-1 min-w-0">
@@ -146,7 +146,7 @@ export default function PipelineStages() {
                       <a.Icon className="w-6 h-6 text-vare-purple-light" />
                     </div>
                     <div className="flex flex-col">
-                      <div className="text-sm sm:text-base font-black text-gray-900 dark:text-white">{AUTOMATION_OVERRIDES[selected]?.[a.id] ?? a.title}</div>
+                      <div className="text-sm sm:text-base font-black text-black dark:text-white">{AUTOMATION_OVERRIDES[selected]?.[a.id] ?? a.title}</div>
                       <div className="text-xs text-gray-500 dark:text-white/50 mt-1">{titleCase(selected)}</div>
                     </div>
                   </div>

@@ -450,13 +450,13 @@ export default function ServicesPage() {
         <section ref={servicesRef} className="py-24 sm:py-32 bg-background relative overflow-hidden">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="section-header text-center mb-24 px-4">
-              <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-vare-purple-light text-xs font-bold uppercase tracking-[0.2em] mb-8">
+              <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-vare-purple-light text-xs font-bold uppercase tracking-[0.2em] mb-8">
                 The Solutions Hub
               </span>
-              <h2 className="text-4xl md:text-5xl lg:text-6xl font-black text-white mb-8 tracking-tighter">
+              <h2 className="text-4xl md:text-5xl lg:text-6xl font-black text-black dark:text-white mb-8 tracking-tighter">
                 Comprehensive <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple-light to-blue-400">Digital Architecture</span>
               </h2>
-              <p className="text-white/40 max-w-2xl mx-auto text-lg md:text-xl font-medium leading-relaxed">
+              <p className="text-black/40 dark:text-white/40 max-w-2xl mx-auto text-lg md:text-xl font-medium leading-relaxed">
                 We deliver a paradigm shift in digital execution, blending creative supremacy with Tier-1 technical performance.
               </p>
             </div>
@@ -465,32 +465,32 @@ export default function ServicesPage() {
               {services.map((service, i) => (
                 <div
                   key={i}
-                  className="service-card group relative glass-card p-10 lg:p-12 border-white/5 hover:bg-white/[0.04] transition-all duration-700 flex flex-col"
+                  className="service-card group relative glass-card p-10 lg:p-12 border-gray-200 dark:border-white/5 hover:bg-gray-50 dark:hover:bg-white/[0.04] transition-all duration-700 flex flex-col"
                 >
                   <div className={`w-16 h-16 rounded-[1.5rem] bg-gradient-to-r ${service.color} flex items-center justify-center mb-10 shadow-lg shadow-black/40 group-hover:scale-110 transition-transform duration-500`}>
                     <service.icon className="w-8 h-8 text-white" />
                   </div>
-                  <h3 className="text-2xl font-black text-white mb-5 tracking-tight group-hover:text-vare-purple-light transition-colors duration-500 leading-tight">
+                  <h3 className="text-2xl font-black text-black dark:text-white mb-5 tracking-tight group-hover:text-vare-purple-light transition-colors duration-500 leading-tight">
                     {service.title}
                   </h3>
-                  <p className="text-white/40 text-sm font-medium leading-relaxed mb-8 line-clamp-3">
+                  <p className="text-black/40 dark:text-white/40 text-sm font-medium leading-relaxed mb-8 line-clamp-3">
                     {service.desc}
                   </p>
                   
                   <ul className="space-y-4 mb-10 flex-1">
                     {service.features.map((feature, j) => (
-                      <li key={j} className="flex items-start text-sm text-white/50 group/item">
+                      <li key={j} className="flex items-start text-sm text-black/50 dark:text-white/50 group/item">
                         <div className="w-5 h-5 rounded-full bg-vare-purple/10 flex items-center justify-center mr-3 mt-0.5 flex-shrink-0 group-hover/item:scale-110 transition-transform">
                           <CheckCircle className="w-3 h-3 text-vare-purple-light" />
                         </div>
-                        <span className="group-hover/item:text-white transition-colors leading-snug">{feature}</span>
+                        <span className="group-hover/item:text-black dark:group-hover/item:text-white transition-colors leading-snug">{feature}</span>
                       </li>
                     ))}
                   </ul>
 
                   <Link
                     href={`/services/${service.slug}`}
-                    className="mt-auto group/link inline-flex items-center text-white/90 font-black text-[10px] uppercase tracking-widest hover:text-vare-purple-light transition-colors"
+                    className="mt-auto group/link inline-flex items-center text-black/90 dark:text-white/90 font-black text-[10px] uppercase tracking-widest hover:text-vare-purple-light transition-colors"
                   >
                     Deep Dive <ArrowRight className="ml-2 w-4 h-4 group-hover/link:translate-x-2 transition-transform duration-500" />
                   </Link>
@@ -505,28 +505,28 @@ export default function ServicesPage() {
           <div className="absolute inset-0 bg-background/40" />
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div className="text-center mb-24 px-4">
-              <span className="inline-flex items-center px-4 py-1.5 rounded-full glass-card border border-white/10 text-vare-purple-light text-xs font-bold uppercase tracking-widest mb-8">
+              <span className="inline-flex items-center px-4 py-1.5 rounded-full glass-card border border-gray-200 dark:border-white/10 text-vare-purple-light text-xs font-bold uppercase tracking-widest mb-8">
                 Operational Framework
               </span>
-              <h2 className="text-4xl md:text-5xl lg:text-7xl font-black text-white mb-8 tracking-tighter">
+              <h2 className="text-4xl md:text-5xl lg:text-7xl font-black text-black dark:text-white mb-8 tracking-tighter">
                 Strategic <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-gold to-yellow-300">Methodology</span>
               </h2>
-              <p className="text-white/40 max-w-2xl mx-auto text-lg md:text-xl font-medium">
+              <p className="text-black/40 dark:text-white/40 max-w-2xl mx-auto text-lg md:text-xl font-medium">
                 Our elite operational cycle guarantees precision delivery across every engagement vector.
               </p>
             </div>
-            
+
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
               {steps.map((step, i) => (
-                <div key={i} className="process-step group relative glass-card-accent p-10 border border-white/5 hover:bg-white/[0.04] transition-all duration-700">
-                  <div className="absolute -top-6 -right-6 text-8xl font-black text-white/[0.03] pointer-events-none group-hover:text-vare-purple/5 transition-colors duration-700 select-none">
+                <div key={i} className="process-step group relative glass-card-accent p-10 border border-gray-200 dark:border-white/5 hover:bg-gray-50 dark:hover:bg-white/[0.04] transition-all duration-700">
+                  <div className="absolute -top-6 -right-6 text-8xl font-black text-black/[0.03] dark:text-white/[0.03] pointer-events-none group-hover:text-vare-purple/5 transition-colors duration-700 select-none">
                     {step.num}
                   </div>
                   <div className="w-16 h-16 rounded-[1.5rem] gradient-purple flex items-center justify-center mb-8 shadow-2xl shadow-purple-900/40 group-hover:scale-110 transition-transform duration-700">
                     <step.icon className="w-7 h-7 text-white" />
                   </div>
-                  <h3 className="text-2xl font-black text-white mb-4 tracking-tight leading-tight">{step.title}</h3>
-                  <p className="text-white/40 text-sm font-medium leading-relaxed">{step.desc}</p>
+                  <h3 className="text-2xl font-black text-black dark:text-white mb-4 tracking-tight leading-tight">{step.title}</h3>
+                  <p className="text-black/40 dark:text-white/40 text-sm font-medium leading-relaxed">{step.desc}</p>
                 </div>
               ))}
             </div>
@@ -538,13 +538,13 @@ export default function ServicesPage() {
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-vare-purple/5 blur-[120px] rounded-full pointer-events-none" />
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div className="section-header text-center mb-24 px-4">
-              <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-vare-purple-light text-xs font-bold uppercase tracking-widest mb-8">
+              <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-vare-purple-light text-xs font-bold uppercase tracking-widest mb-8">
                 The Engine
               </span>
-              <h2 className="text-4xl md:text-5xl lg:text-6xl font-black text-white mb-8 tracking-tighter">
+              <h2 className="text-4xl md:text-5xl lg:text-6xl font-black text-black dark:text-white mb-8 tracking-tighter">
                 Our <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple-light to-blue-400">Technology Stack</span>
               </h2>
-              <p className="text-white/40 max-w-2xl mx-auto text-lg md:text-xl font-medium">
+              <p className="text-black/40 dark:text-white/40 max-w-2xl mx-auto text-lg md:text-xl font-medium">
                 We leverage a Tier-1 modular tech stack designed for peak performance and infinite scalability.
               </p>
             </div>
@@ -553,7 +553,7 @@ export default function ServicesPage() {
               {techCategories.map((category, i) => (
                 <div
                   key={i}
-                  className="tech-card group relative glass-card p-10 lg:p-12 border-white/5 hover:bg-white/[0.04] transition-all duration-700 hover:-translate-y-2 overflow-hidden"
+                  className="tech-card group relative glass-card p-10 lg:p-12 border-gray-200 dark:border-white/5 hover:bg-gray-50 dark:hover:bg-white/[0.04] transition-all duration-700 hover:-translate-y-2 overflow-hidden"
                 >
                   <div className={`absolute inset-0 bg-gradient-to-br ${category.color} opacity-[0.02] group-hover:opacity-[0.05] transition-opacity duration-700`} />
                   <div className="relative z-10">
@@ -561,13 +561,13 @@ export default function ServicesPage() {
                       <div className={`w-16 h-16 rounded-[1.5rem] bg-gradient-to-br ${category.color} flex items-center justify-center shadow-xl shadow-black/40 group-hover:scale-110 transition-transform duration-500`}>
                         <category.icon className="w-8 h-8 text-white" />
                       </div>
-                      <h3 className="text-2xl font-black text-white tracking-tight">{category.title}</h3>
+                      <h3 className="text-2xl font-black text-black dark:text-white tracking-tight">{category.title}</h3>
                     </div>
                     <div className="flex flex-wrap gap-3">
                       {category.technologies.map((tech, j) => (
                         <span
                           key={j}
-                          className="px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-white/50 text-xs font-bold uppercase tracking-widest hover:border-vare-purple-light/40 hover:text-white transition-all duration-300"
+                          className="px-4 py-2 rounded-xl bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-black/50 dark:text-white/50 text-xs font-bold uppercase tracking-widest hover:border-vare-purple-light/40 hover:text-vare-purple-light dark:hover:text-white transition-all duration-300"
                         >
                           {tech}
                         </span>
@@ -585,40 +585,40 @@ export default function ServicesPage() {
           <div className="absolute inset-0 bg-background/30" />
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div className="section-header text-center mb-24 px-4">
-              <span className="inline-flex items-center px-4 py-1.5 rounded-full glass-card border border-white/10 text-vare-purple-light text-xs font-bold uppercase tracking-widest mb-8">
+              <span className="inline-flex items-center px-4 py-1.5 rounded-full glass-card border border-gray-200 dark:border-white/10 text-vare-purple-light text-xs font-bold uppercase tracking-widest mb-8">
                 Performance Portfolio
               </span>
-              <h2 className="text-4xl md:text-5xl lg:text-7xl font-black text-white mb-8 tracking-tighter">
+              <h2 className="text-4xl md:text-5xl lg:text-7xl font-black text-black dark:text-white mb-8 tracking-tighter">
                 Proven <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-gold to-yellow-300">Impact</span>
               </h2>
-              <p className="text-white/40 max-w-2xl mx-auto text-lg md:text-xl font-medium">
+              <p className="text-black/40 dark:text-white/40 max-w-2xl mx-auto text-lg md:text-xl font-medium">
                 High-stakes metrics delivered for global industry leaders.
               </p>
             </div>
-            
+
             <div className="case-grid grid grid-cols-1 lg:grid-cols-3 gap-8 md:gap-10">
               {caseStudies.map((study, i) => (
                 <div
                   key={i}
-                  className="case-card group relative glass-card p-10 lg:p-12 border-white/5 hover:bg-white/[0.04] transition-all duration-700 flex flex-col min-h-[500px]"
+                  className="case-card group relative glass-card p-10 lg:p-12 border-gray-200 dark:border-white/5 hover:bg-gray-50 dark:hover:bg-white/[0.04] transition-all duration-700 flex flex-col min-h-[500px]"
                 >
                   <div className={`absolute inset-0 bg-gradient-to-br ${study.gradient} opacity-[0.05] group-hover:opacity-[0.1] transition-opacity duration-700`} />
-                  
+
                   <div className="relative z-10 flex flex-col h-full">
                     <div className="mb-12">
-                      <div className="w-14 h-14 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center mb-10 group-hover:scale-110 transition-transform duration-500">
+                      <div className="w-14 h-14 rounded-2xl bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 flex items-center justify-center mb-10 group-hover:scale-110 transition-transform duration-500">
                         <TrendingUp className="w-7 h-7 text-vare-gold" />
                       </div>
-                      <h3 className="text-2xl font-black text-white mb-4 tracking-tight leading-tight group-hover:text-vare-purple-light transition-colors">{study.title}</h3>
-                      <p className="text-white/40 text-sm font-medium leading-relaxed">{study.description}</p>
+                      <h3 className="text-2xl font-black text-black dark:text-white mb-4 tracking-tight leading-tight group-hover:text-vare-purple-light transition-colors">{study.title}</h3>
+                      <p className="text-black/40 dark:text-white/40 text-sm font-medium leading-relaxed">{study.description}</p>
                     </div>
 
                     <div className="mt-auto space-y-8">
                       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                         {study.stats.map((stat, j) => (
-                          <div key={j} className="glass-card rounded-2xl p-5 border-white/5 bg-white/[0.02] flex flex-col items-center justify-center text-center group/stat hover:bg-white/[0.04] transition-colors">
-                            <div className="text-xl md:text-2xl font-black text-white tracking-tighter leading-none">{stat.value}</div>
-                            <div className="text-[10px] text-white/30 font-black uppercase tracking-widest mt-2 leading-none group-hover/stat:text-vare-purple-light transition-colors">{stat.label}</div>
+                          <div key={j} className="glass-card rounded-2xl p-5 border-gray-200 dark:border-white/5 bg-gray-50 dark:bg-white/[0.02] flex flex-col items-center justify-center text-center group/stat hover:bg-gray-100 dark:hover:bg-white/[0.04] transition-colors">
+                            <div className="text-xl md:text-2xl font-black text-black dark:text-white tracking-tighter leading-none">{stat.value}</div>
+                            <div className="text-[10px] text-black/30 dark:text-white/30 font-black uppercase tracking-widest mt-2 leading-none group-hover/stat:text-vare-purple-light transition-colors">{stat.label}</div>
                           </div>
                         ))}
                       </div>
@@ -626,7 +626,7 @@ export default function ServicesPage() {
                         {study.tags.map((tag, j) => (
                           <span
                             key={j}
-                            className="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-white/40 text-[10px] font-black uppercase tracking-widest"
+                            className="px-3 py-1 rounded-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-black/40 dark:text-white/40 text-[10px] font-black uppercase tracking-widest"
                           >
                             {tag}
                           </span>
@@ -644,13 +644,13 @@ export default function ServicesPage() {
         <section ref={industriesRef} className="py-24 sm:py-32 bg-background relative overflow-hidden">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div className="section-header text-center mb-24 px-4">
-              <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-vare-purple-light text-xs font-bold uppercase tracking-widest mb-8">
+              <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-vare-purple-light text-xs font-bold uppercase tracking-widest mb-8">
                 Global Sector Expertise
               </span>
-              <h2 className="text-4xl md:text-5xl lg:text-6xl font-black text-white mb-8 tracking-tighter">
+              <h2 className="text-4xl md:text-5xl lg:text-6xl font-black text-black dark:text-white mb-8 tracking-tighter">
                 Industries <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple-light to-blue-400">We Serve</span>
               </h2>
-              <p className="text-white/40 max-w-2xl mx-auto text-lg md:text-xl font-medium">
+              <p className="text-black/40 dark:text-white/40 max-w-2xl mx-auto text-lg md:text-xl font-medium">
                 Deep-domain intelligence across the world's most critical sectors.
               </p>
             </div>
@@ -659,15 +659,15 @@ export default function ServicesPage() {
               {industries.map((industry, i) => (
                 <div
                   key={i}
-                  className="industry-card group glass-card p-8 border-white/5 hover:bg-white/[0.04] transition-all duration-500 hover:-translate-y-1 cursor-default"
+                  className="industry-card group glass-card p-8 border-gray-200 dark:border-white/5 hover:bg-gray-50 dark:hover:bg-white/[0.04] transition-all duration-500 hover:-translate-y-1 cursor-default"
                 >
-                  <div className="w-14 h-14 rounded-2xl bg-white/[0.04] border border-white/10 group-hover:bg-gradient-to-br group-hover:from-vare-purple group-hover:to-vare-purple-light flex items-center justify-center mb-8 transition-all duration-500 group-hover:scale-110">
+                  <div className="w-14 h-14 rounded-2xl bg-gray-50 dark:bg-white/[0.04] border border-gray-200 dark:border-white/10 group-hover:bg-gradient-to-br group-hover:from-vare-purple group-hover:to-vare-purple-light flex items-center justify-center mb-8 transition-all duration-500 group-hover:scale-110">
                     <industry.icon className="w-6 h-6 text-vare-purple-light group-hover:text-white transition-colors duration-500" />
                   </div>
-                  <h3 className="text-lg font-black text-white mb-3 group-hover:text-vare-purple-light transition-colors duration-500 leading-tight">
+                  <h3 className="text-lg font-black text-black dark:text-white mb-3 group-hover:text-vare-purple-light transition-colors duration-500 leading-tight">
                     {industry.name}
                   </h3>
-                  <p className="text-white/40 text-sm font-medium leading-relaxed">{industry.description}</p>
+                  <p className="text-black/40 dark:text-white/40 text-sm font-medium leading-relaxed">{industry.description}</p>
                 </div>
               ))}
             </div>
@@ -677,17 +677,17 @@ export default function ServicesPage() {
         {/* Final CTA */}
         <section className="py-24 sm:py-32 bg-background relative overflow-hidden">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
-            <div className="glass-card-accent rounded-[4rem] p-12 sm:p-24 border border-white/5 relative overflow-hidden group">
+            <div className="glass-card-accent rounded-[4rem] p-12 sm:p-24 border border-gray-200 dark:border-white/5 relative overflow-hidden group">
               <div className="absolute inset-0 bg-gradient-to-br from-vare-purple/10 via-transparent to-vare-gold/5 pointer-events-none opacity-50 group-hover:opacity-100 transition-opacity duration-700" />
               
               <div className="relative z-10">
-                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-white/90 text-xs font-bold uppercase tracking-widest mb-10">
+                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-black/90 dark:text-white/90 text-xs font-bold uppercase tracking-widest mb-10">
                   <Target className="w-4 h-4 text-vare-gold" /> Initiate Your Project
                 </div>
-                <h2 className="text-5xl md:text-7xl lg:text-8xl font-black text-white mb-10 tracking-tighter leading-[0.85]">
+                <h2 className="text-5xl md:text-7xl lg:text-8xl font-black text-black dark:text-white mb-10 tracking-tighter leading-[0.85]">
                   Ready to Build <br /><span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-gold via-yellow-300 to-yellow-500">The Future?</span>
                 </h2>
-                <p className="text-white/40 text-lg md:text-xl max-w-3xl mx-auto mb-16 font-medium leading-relaxed">
+                <p className="text-black/40 dark:text-white/40 text-lg md:text-xl max-w-3xl mx-auto mb-16 font-medium leading-relaxed">
                   Our team of digital architects is ready to transform your vision into an elite digital ecosystem. Let&apos;s start the conversation.
                 </p>
                 <div className="flex flex-col sm:flex-row gap-8 justify-center items-center">
@@ -700,12 +700,12 @@ export default function ServicesPage() {
                   </Link>
                   <Link 
                      href="/pricing"
-                     className="px-14 py-7 bg-white/5 text-white font-black text-sm uppercase tracking-[0.2em] rounded-2xl hover:bg-white/10 hover:border-white/20 transition-all border border-white/5 flex items-center justify-center gap-4 group min-w-[280px]"
+                     className="px-14 py-7 bg-gray-50 dark:bg-white/5 text-black dark:text-white font-black text-sm uppercase tracking-[0.2em] rounded-2xl hover:bg-gray-100 dark:hover:bg-white/10 hover:border-gray-300 dark:hover:border-white/20 transition-all border border-gray-200 dark:border-white/5 flex items-center justify-center gap-4 group min-w-[280px]"
                   >
                     View Pricing Plans <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                   </Link>
                 </div>
-                <div className="mt-16 flex flex-wrap justify-center gap-10 text-white/20 text-[10px] uppercase font-black tracking-widest">
+                <div className="mt-16 flex flex-wrap justify-center gap-10 text-black/20 dark:text-white/20 text-[10px] uppercase font-black tracking-widest">
                   <span className="flex items-center gap-2"><CheckCircle className="w-4 h-4 text-emerald-500" /> Free Strategy Session</span>
                   <span className="flex items-center gap-2"><CheckCircle className="w-4 h-4 text-emerald-500" /> Custom Roadmap</span>
                   <span className="flex items-center gap-2"><CheckCircle className="w-4 h-4 text-emerald-500" /> Tier-1 Architecture</span>

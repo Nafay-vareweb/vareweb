@@ -78,12 +78,12 @@
   --radius: 0.625rem;
   /* Core backgrounds & text */
   --background: #ffffff;
-  --foreground: #111111;
+  --foreground: #000000;
   /* Cards & Popovers */
   --card: #f8f9fa;
-  --card-foreground: #111111;
+  --card-foreground: #000000;
   --popover: #ffffff;
-  --popover-foreground: #111111;
+  --popover-foreground: #000000;
   /* Brand purple kept exactly */
   --primary: #7c4dbb;
   --primary-foreground: #ffffff;
@@ -109,7 +109,7 @@
   --chart-5: #10b981;
   /* Sidebar — light */
   --sidebar: #f8f9fa;
-  --sidebar-foreground: #111111;
+  --sidebar-foreground: #000000;
   --sidebar-primary: #7c4dbb;
   --sidebar-primary-foreground: #ffffff;
   --sidebar-accent: #f1f5f9;
@@ -318,22 +318,42 @@
 
   .mesh-gradient-dark {
     background:
-      radial-gradient(at 20% 20%, rgba(124, 77, 187, 0.10) 0%, transparent 50%),
-      radial-gradient(at 80% 80%, rgba(58, 26, 112, 0.12) 0%, transparent 50%),
-      radial-gradient(at 50% 50%, rgba(245, 158, 11, 0.04) 0%, transparent 50%);
+      radial-gradient(at 20% 20%, rgba(124, 77, 187, 0.06) 0%, transparent 50%),
+      radial-gradient(at 80% 80%, rgba(58, 26, 112, 0.06) 0%, transparent 50%),
+      radial-gradient(at 50% 50%, rgba(245, 158, 11, 0.02) 0%, transparent 50%);
+  }
+
+  .dark .mesh-gradient-dark {
+    background:
+      radial-gradient(at 20% 20%, rgba(124, 77, 187, 0.15) 0%, transparent 50%),
+      radial-gradient(at 80% 80%, rgba(58, 26, 112, 0.18) 0%, transparent 50%),
+      radial-gradient(at 50% 50%, rgba(245, 158, 11, 0.06) 0%, transparent 50%);
   }
 
   .mesh-gradient-purple {
     background:
-      radial-gradient(at 10% 90%, rgba(124, 77, 187, 0.12) 0%, transparent 40%),
-      radial-gradient(at 90% 10%, rgba(167, 139, 250, 0.10) 0%, transparent 40%),
-      radial-gradient(at 40% 60%, rgba(58, 26, 112, 0.15) 0%, transparent 50%);
+      radial-gradient(at 10% 90%, rgba(124, 77, 187, 0.06) 0%, transparent 40%),
+      radial-gradient(at 90% 10%, rgba(167, 139, 250, 0.05) 0%, transparent 40%),
+      radial-gradient(at 40% 60%, rgba(58, 26, 112, 0.08) 0%, transparent 50%);
+  }
+
+  .dark .mesh-gradient-purple {
+    background:
+      radial-gradient(at 10% 90%, rgba(124, 77, 187, 0.18) 0%, transparent 40%),
+      radial-gradient(at 90% 10%, rgba(167, 139, 250, 0.15) 0%, transparent 40%),
+      radial-gradient(at 40% 60%, rgba(58, 26, 112, 0.22) 0%, transparent 50%);
   }
 
   .mesh-gradient-gold {
     background:
-      radial-gradient(at 30% 20%, rgba(245, 158, 11, 0.06) 0%, transparent 40%),
-      radial-gradient(at 70% 80%, rgba(124, 77, 187, 0.08) 0%, transparent 40%);
+      radial-gradient(at 30% 20%, rgba(245, 158, 11, 0.04) 0%, transparent 40%),
+      radial-gradient(at 70% 80%, rgba(124, 77, 187, 0.05) 0%, transparent 40%);
+  }
+
+  .dark .mesh-gradient-gold {
+    background:
+      radial-gradient(at 30% 20%, rgba(245, 158, 11, 0.10) 0%, transparent 40%),
+      radial-gradient(at 70% 80%, rgba(124, 77, 187, 0.12) 0%, transparent 40%);
   }
 
   .bento-grid {
@@ -1209,6 +1229,15 @@ html {
   scrollbar-width: none;
 }
 
+/* Constrain content width and prevent bloat */
+section {
+  overflow-x: clip;
+}
+
+.max-w-7xl {
+  max-width: min(80rem, 95vw);
+}
+
 /* ============================================================
    COMPREHENSIVE RESPONSIVE SYSTEM
    Covers 25+ devices: 320px → 2560px
@@ -1219,10 +1248,10 @@ html {
   html {
     font-size: 14px;
   }
-  .text-5xl { font-size: clamp(1.75rem, 8vw, 2.5rem) !important; }
-  .text-6xl { font-size: clamp(2rem, 9vw, 3rem) !important; }
-  .text-7xl { font-size: clamp(2.25rem, 10vw, 3.5rem) !important; }
-  .text-8xl { font-size: clamp(2.5rem, 11vw, 4rem) !important; }
+  .text-5xl { font-size: clamp(1.75rem, 8vw, 2.5rem); }
+  .text-6xl { font-size: clamp(2rem, 9vw, 3rem); }
+  .text-7xl { font-size: clamp(2.25rem, 10vw, 3.5rem); }
+  .text-8xl { font-size: clamp(2.5rem, 11vw, 4rem); }
   /* Accordion / offer cards — allow natural height on tiny phones */
   .flex.flex-col.md\:flex-row.gap-4 {
     flex-direction: column !important;
@@ -1233,37 +1262,37 @@ html {
 
 /* ---- Small phones: 360px (Galaxy S20 FE, Pixel 4a, Redmi Note) ---- */
 @media (min-width: 361px) and (max-width: 390px) {
-  .text-5xl { font-size: clamp(1.85rem, 7.5vw, 2.75rem) !important; }
-  .text-7xl { font-size: clamp(2.5rem, 9vw, 3.75rem) !important; }
-  .text-8xl { font-size: clamp(2.75rem, 10vw, 4.25rem) !important; }
+  .text-5xl { font-size: clamp(1.85rem, 7.5vw, 2.75rem); }
+  .text-7xl { font-size: clamp(2.5rem, 9vw, 3.75rem); }
+  .text-8xl { font-size: clamp(2.75rem, 10vw, 4.25rem); }
 }
 
 /* ---- Standard phones: 390–430px (iPhone 14, 15, Pro Max, Galaxy S22+) ---- */
 @media (min-width: 391px) and (max-width: 430px) {
-  .text-7xl { font-size: clamp(2.75rem, 8.5vw, 4rem) !important; }
-  .text-8xl { font-size: clamp(3rem, 9.5vw, 4.5rem) !important; }
+  .text-7xl { font-size: clamp(2.75rem, 8.5vw, 4rem); }
+  .text-8xl { font-size: clamp(3rem, 9.5vw, 4.5rem); }
 }
 
 /* ---- Large phones / mini-tablets: 430–540px (iPhone Plus, Galaxy Z Fold open) ---- */
 @media (min-width: 431px) and (max-width: 540px) {
-  .text-7xl { font-size: clamp(3rem, 8vw, 4.25rem) !important; }
-  .text-8xl { font-size: clamp(3.25rem, 9vw, 4.75rem) !important; }
+  .text-7xl { font-size: clamp(3rem, 8vw, 4.25rem); }
+  .text-8xl { font-size: clamp(3.25rem, 9vw, 4.75rem); }
 }
 
 /* ---- Small tablets / large fold: 540–767px (Surface Duo, Galaxy Tab S FE) ---- */
 @media (min-width: 541px) and (max-width: 767px) {
-  .text-7xl { font-size: clamp(3.5rem, 7vw, 5rem) !important; }
-  .text-8xl { font-size: clamp(3.75rem, 8vw, 5.5rem) !important; }
+  .text-7xl { font-size: clamp(3.5rem, 7vw, 5rem); }
+  .text-8xl { font-size: clamp(3.75rem, 8vw, 5.5rem); }
 }
 
 /* ---- Tablets: 768–1023px (iPad Mini, iPad 10th gen, Galaxy Tab A8) ---- */
 @media (min-width: 768px) and (max-width: 1023px) {
-  .text-8xl { font-size: clamp(4rem, 7.5vw, 6rem) !important; }
+  .text-8xl { font-size: clamp(4rem, 7.5vw, 6rem); }
 }
 
 /* ---- Large tablets / small laptops: 820px (iPad Air 11", Surface Pro) ---- */
 @media (min-width: 820px) and (max-width: 1023px) {
-  .text-8xl { font-size: clamp(4.5rem, 7vw, 6.5rem) !important; }
+  .text-8xl { font-size: clamp(4.5rem, 7vw, 6.5rem); }
 }
 
 /* ---- Laptops: 1024–1279px (iPad Pro 12.9, MacBook Air 11) ---- */
@@ -1379,9 +1408,9 @@ canvas {
 /* ---- Foldable devices: Galaxy Z Fold, Duo ---- */
 @media (min-width: 280px) and (max-width: 320px) {
   html { font-size: 13px; }
-  .text-5xl { font-size: 1.5rem !important; }
-  .text-6xl { font-size: 1.75rem !important; }
-  .text-7xl { font-size: 2rem !important; }
+  .text-5xl { font-size: 1.5rem; }
+  .text-6xl { font-size: 1.75rem; }
+  .text-7xl { font-size: 2rem; }
   .px-4 { padding-left: 0.75rem !important; padding-right: 0.75rem !important; }
 }
 

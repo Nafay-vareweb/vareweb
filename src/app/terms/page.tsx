@@ -220,7 +220,7 @@ export default function TermsPage() {
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             {/* Table of Contents */}
             <div className="glass-card rounded-2xl p-6 sm:p-8 mb-12">
-              <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
+              <h2 className="text-lg font-bold text-black dark:text-white mb-4 flex items-center gap-2">
                 <span className="w-8 h-8 rounded-lg gradient-purple flex items-center justify-center flex-shrink-0">
                   <FileText className="w-4 h-4 text-white" />
                 </span>
@@ -256,7 +256,7 @@ export default function TermsPage() {
                 id={section.id}
                 className="legal-section mb-10 scroll-mt-28"
               >
-                <h2 className="section-heading text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mb-4 flex items-start gap-3">
+                <h2 className="section-heading text-xl sm:text-2xl font-bold text-black dark:text-white mb-4 flex items-start gap-3">
                   <span className="w-1.5 h-8 rounded-full gradient-purple flex-shrink-0 mt-0.5" />
                   {section.title}
                 </h2>
@@ -272,14 +272,14 @@ export default function TermsPage() {
                       <div className="flex items-start gap-3">
                         <MapPin className="w-5 h-5 text-vare-purple-light flex-shrink-0 mt-0.5" />
                         <div>
-                          <p className="text-sm font-semibold text-gray-900 dark:text-white">Office Address</p>
+                          <p className="text-sm font-semibold text-black dark:text-white">Office Address</p>
                           <p className="text-sm text-gray-600 dark:text-white/60">5400 Preston Oaks Rd, Dallas, TX 75254, USA</p>
                         </div>
                       </div>
                       <div className="flex items-start gap-3">
                         <Phone className="w-5 h-5 text-vare-purple-light flex-shrink-0 mt-0.5" />
                         <div>
-                          <p className="text-sm font-semibold text-gray-900 dark:text-white">Phone</p>
+                          <p className="text-sm font-semibold text-black dark:text-white">Phone</p>
                           <a href="tel:+16592006383" className="text-sm text-gray-600 dark:text-white/60 hover:text-[#a78bfa] transition-colors">
                             +1 659 200 6383
                           </a>
@@ -288,7 +288,7 @@ export default function TermsPage() {
                       <div className="flex items-start gap-3">
                         <Mail className="w-5 h-5 text-vare-purple-light flex-shrink-0 mt-0.5" />
                         <div>
-                          <p className="text-sm font-semibold text-gray-900 dark:text-white">Email</p>
+                          <p className="text-sm font-semibold text-black dark:text-white">Email</p>
                           <a href="mailto:legal@vareweb.com" className="text-sm text-gray-600 dark:text-white/60 hover:text-[#a78bfa] transition-colors">
                             legal@vareweb.com
                           </a>

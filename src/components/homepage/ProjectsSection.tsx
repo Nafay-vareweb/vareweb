@@ -37,7 +37,7 @@ export default function ProjectsSection() {
         <div className="text-center mb-6">
           <div className="w-12 h-px bg-gradient-to-r from-transparent via-[#EC008C] to-transparent mx-auto mb-6" />
           <h2 className="text-sm font-black text-gray-400 dark:text-white/40 uppercase tracking-[0.4em] mb-4">Our Projects</h2>
-          <p className="text-3xl sm:text-4xl lg:text-5xl font-black text-gray-900 dark:text-white">
+          <p className="text-3xl sm:text-4xl lg:text-5xl font-black text-black dark:text-white">
             Selected <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#EC008C] to-[#633585]">Work</span>
           </p>
         </div>
@@ -56,11 +56,11 @@ export default function ProjectsSection() {
           </div>
         </div>
 
-        <div className="mb-6 text-center text-sm text-gray-400 dark:text-white/40">Showing <span className="text-gray-900 dark:text-white font-semibold">{filtered.length}</span> projects — filter: <span className="text-gray-900 dark:text-white font-semibold">{activeFilter}</span></div>
+        <div className="mb-6 text-center text-sm text-gray-400 dark:text-white/40">Showing <span className="text-black dark:text-white font-semibold">{filtered.length}</span> projects — filter: <span className="text-black dark:text-white font-semibold">{activeFilter}</span></div>
 
         {filtered.length === 0 ? (
           <div className="rounded-2xl p-8 bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/[0.08] text-center">
-            <p className="text-gray-500 dark:text-white/50">No projects found for <span className="text-gray-900 dark:text-white font-semibold">{activeFilter}</span>.</p>
+            <p className="text-gray-500 dark:text-white/50">No projects found for <span className="text-black dark:text-white font-semibold">{activeFilter}</span>.</p>
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">

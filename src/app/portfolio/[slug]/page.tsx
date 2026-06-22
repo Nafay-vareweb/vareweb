@@ -158,7 +158,7 @@ export default function CaseStudyPage() {
                     <div className="w-10 h-10 rounded-lg bg-red-500/10 flex items-center justify-center text-red-500">
                       <Target className="w-5 h-5" />
                     </div>
-                    <h2 className="text-2xl font-bold text-gray-900 dark:text-white">The Challenge</h2>
+                    <h2 className="text-2xl font-bold text-black dark:text-white">The Challenge</h2>
                   </div>
                   <p className="anim-item text-gray-600 dark:text-white/60 text-lg leading-loose opacity-0">
                     {project.challenge}
@@ -171,7 +171,7 @@ export default function CaseStudyPage() {
                     <div className="w-10 h-10 rounded-lg bg-emerald-500/10 flex items-center justify-center text-emerald-500">
                       <Lightbulb className="w-5 h-5" />
                     </div>
-                    <h2 className="text-2xl font-bold text-gray-900 dark:text-white">The Solution</h2>
+                    <h2 className="text-2xl font-bold text-black dark:text-white">The Solution</h2>
                   </div>
                   <p className="anim-item text-gray-600 dark:text-white/60 text-lg leading-loose opacity-0">
                     {project.solution}
@@ -184,7 +184,7 @@ export default function CaseStudyPage() {
                     <div className="w-10 h-10 rounded-lg bg-blue-500/10 flex items-center justify-center text-blue-500">
                       <Code2 className="w-5 h-5" />
                     </div>
-                    <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Tech Stack</h2>
+                    <h2 className="text-2xl font-bold text-black dark:text-white">Tech Stack</h2>
                   </div>
                   <div className="anim-item flex flex-wrap gap-3 opacity-0">
                     {project.techStack.map((tech) => (
@@ -203,7 +203,7 @@ export default function CaseStudyPage() {
                     <div className="w-10 h-10 rounded-lg bg-vare-gold/10 flex items-center justify-center text-vare-gold">
                       <Zap className="w-5 h-5" />
                     </div>
-                    <h3 className="text-xl font-bold text-gray-900 dark:text-white">Key Results</h3>
+                    <h3 className="text-xl font-bold text-black dark:text-white">Key Results</h3>
                   </div>
 
                   <ul className="space-y-6">
@@ -240,7 +240,7 @@ export default function CaseStudyPage() {
                 <div className="w-10 h-10 rounded-lg bg-purple-500/10 flex items-center justify-center text-purple-500">
                   <Camera className="w-5 h-5" />
                 </div>
-                <h2 className="text-3xl font-bold text-gray-900 dark:text-white">Project Showcase</h2>
+                <h2 className="text-3xl font-bold text-black dark:text-white">Project Showcase</h2>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 {project.gallery.map((img, idx) => (
@@ -265,7 +265,7 @@ export default function CaseStudyPage() {
               <div className="w-10 h-10 rounded-lg bg-vare-gold/10 flex items-center justify-center text-vare-gold">
                 <Layers className="w-5 h-5" />
               </div>
-              <h2 className="text-3xl font-bold text-gray-900 dark:text-white">The Process</h2>
+              <h2 className="text-3xl font-bold text-black dark:text-white">The Process</h2>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -278,7 +278,7 @@ export default function CaseStudyPage() {
                     <div className="w-12 h-12 rounded-xl bg-vare-gold/10 flex items-center justify-center text-vare-gold mb-6 border border-vare-gold/20">
                       <Sparkles className="w-5 h-5" />
                     </div>
-                    <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-3">{step.title}</h3>
+                    <h3 className="text-xl font-bold text-black dark:text-white mb-3">{step.title}</h3>
                     <p className="text-gray-500 dark:text-white/50 leading-relaxed">{step.description}</p>
                   </div>
                 </div>
@@ -292,11 +292,11 @@ export default function CaseStudyPage() {
           <section className="py-24 mesh-gradient-dark content-section">
             <div className="max-w-4xl mx-auto px-4 text-center">
               <Quote className="anim-item opacity-0 w-16 h-16 text-vare-gold/20 mx-auto mb-8" />
-              <h3 className="anim-item opacity-0 text-3xl md:text-4xl font-medium text-gray-900 dark:text-white italic leading-snug mb-10">
+              <h3 className="anim-item opacity-0 text-3xl md:text-4xl font-medium text-black dark:text-white italic leading-snug mb-10">
                 &quot;{project.testimonial.quote}&quot;
               </h3>
               <div className="anim-item opacity-0">
-                <p className="text-xl font-bold text-gray-900 dark:text-white">{project.testimonial.author}</p>
+                <p className="text-xl font-bold text-black dark:text-white">{project.testimonial.author}</p>
                 <p className="text-vare-gold/60 font-medium">{project.testimonial.role}</p>
               </div>
             </div>
@@ -315,10 +315,10 @@ export default function CaseStudyPage() {
               return (
                 <div className="anim-item opacity-0 group cursor-pointer">
                   <Link href={`/portfolio/${nextProject.slug}`}>
-                    <h2 className="text-5xl md:text-7xl font-bold text-gray-900 dark:text-white mb-12 hover:text-transparent hover:bg-clip-text hover:bg-gradient-to-r hover:from-vare-purple hover:to-vare-purple-light transition-all duration-500">
+                    <h2 className="text-5xl md:text-7xl font-bold text-black dark:text-white mb-12 hover:text-transparent hover:bg-clip-text hover:bg-gradient-to-r hover:from-vare-purple hover:to-vare-purple-light transition-all duration-500">
                       Next: {nextProject.title}
                     </h2>
-                    <div className="inline-flex items-center gap-3 px-10 py-5 text-lg font-bold text-gray-900 dark:text-white bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/[0.08] rounded-2xl hover:bg-gray-100 dark:hover:bg-white/[0.08] hover:border-gray-300 dark:hover:border-white/10 transition-all duration-300">
+                    <div className="inline-flex items-center gap-3 px-10 py-5 text-lg font-bold text-black dark:text-white bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/[0.08] rounded-2xl hover:bg-gray-100 dark:hover:bg-white/[0.08] hover:border-gray-300 dark:hover:border-white/10 transition-all duration-300">
                       View Next Project <ArrowRight className="w-6 h-6 group-hover:translate-x-2 transition-transform" />
                     </div>
                   </Link>

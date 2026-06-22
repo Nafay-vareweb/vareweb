@@ -73,7 +73,7 @@ const clientLogos = [
 
 function SectionLabel({ children }: { children: React.ReactNode }) {
   return (
-    <span className="inline-flex items-center px-4 py-1.5 rounded-full glass-effect text-white/90 text-sm font-medium">
+    <span className="inline-flex items-center px-4 py-1.5 rounded-full glass-effect text-black/90 dark:text-white/90 text-sm font-medium">
       <Sparkles className="w-4 h-4 mr-1.5 text-vare-gold" />
       {children}
     </span>
@@ -384,14 +384,14 @@ function PortfolioContent() {
         <section ref={featuredRef} className="py-28 sm:py-32 mesh-gradient-dark relative">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="featured-anim text-center mb-16">
-              <span className="inline-flex items-center px-4 py-1.5 rounded-full glass-effect text-[#a78bfa] text-xs font-bold uppercase tracking-widest mb-6 border border-white/10">
+              <span className="inline-flex items-center px-4 py-1.5 rounded-full glass-effect text-[#a78bfa] text-xs font-bold uppercase tracking-widest mb-6 border border-gray-200 dark:border-white/10">
                 <Sparkles className="w-4 h-4 mr-2" />
                 Featured Project
               </span>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-6">
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-black dark:text-white mb-6">
                 Case Study <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Spotlight</span>
               </h2>
-              <p className="max-w-2xl mx-auto text-white/70 text-lg">
+              <p className="max-w-2xl mx-auto text-black/70 dark:text-white/70 text-lg">
                 A closer look at one of our most impactful projects and the results it delivered.
               </p>
             </div>
@@ -433,16 +433,16 @@ function PortfolioContent() {
                 <div className="flex flex-col justify-center lg:pt-4">
                   <div className="flex flex-wrap items-center gap-2 mb-6">
                     {portfolioItems[0].categories.map((cat) => (
-                      <span key={cat} className="px-4 py-1.5 rounded-full bg-white/[0.06] text-[#a78bfa] text-xs font-bold uppercase tracking-widest border border-white/10">
+                      <span key={cat} className="px-4 py-1.5 rounded-full bg-gray-50 dark:bg-white/[0.06] text-[#a78bfa] text-xs font-bold uppercase tracking-widest border border-gray-200 dark:border-white/10">
                         {cat}
                       </span>
                     ))}
                   </div>
-                  <h3 className="text-3xl sm:text-4xl font-bold text-white mb-6">
+                  <h3 className="text-3xl sm:text-4xl font-bold text-black dark:text-white mb-6">
                     {portfolioItems[0].title}
                   </h3>
-                  <p className="text-white/40 text-xs font-bold uppercase tracking-widest mb-3">Client: {portfolioItems[0].client}</p>
-                  <p className="text-white/70 text-lg leading-relaxed mb-10">
+                  <p className="text-black/40 dark:text-white/40 text-xs font-bold uppercase tracking-widest mb-3">Client: {portfolioItems[0].client}</p>
+                  <p className="text-black/70 dark:text-white/70 text-lg leading-relaxed mb-10">
                     {portfolioItems[0].description} {portfolioItems[0].challenge}
                   </p>
 
@@ -451,15 +451,15 @@ function PortfolioContent() {
                     {portfolioItems[0].results.slice(0, 2).map((result, idx) => (
                       <div
                         key={idx}
-                        className="p-5 rounded-2xl glass-card border border-white/[0.08] hover:border-purple-500/30 transition-all duration-300"
+                        className="p-5 rounded-2xl glass-card border border-gray-200 dark:border-white/[0.08] hover:border-purple-500/30 transition-all duration-300"
                       >
                         <div className="flex items-center gap-3 mb-2">
                           <div className="w-8 h-8 rounded-lg bg-emerald-500/10 flex items-center justify-center text-emerald-500">
                             <CheckCircle2 className="w-5 h-5" />
                           </div>
-                          <p className="text-xl font-bold text-white">Impact</p>
+                          <p className="text-xl font-bold text-black dark:text-white">Impact</p>
                         </div>
-                        <p className="text-sm text-white/50">{result}</p>
+                        <p className="text-sm text-black/50 dark:text-white/50">{result}</p>
                       </div>
                     ))}
                   </div>
@@ -490,7 +490,7 @@ function PortfolioContent() {
                 <Layout className="w-4 h-4 mr-1.5" />
                 All Projects
               </span>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4">
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-black dark:text-white mb-4">
                 Our Creative <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Portfolio</span>
               </h2>
               <p className="max-w-2xl mx-auto text-gray-500 dark:text-white/50 text-lg">
@@ -506,7 +506,7 @@ function PortfolioContent() {
                   onClick={() => setActiveFilter(cat)}
                   className={`inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 cursor-pointer ${activeFilter === cat
                       ? 'gradient-purple text-white shadow-lg shadow-purple-500/25 scale-105'
-                      : 'bg-gray-50 dark:bg-white/5 text-gray-500 dark:text-white/50 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/[0.08] hover:shadow-md border border-gray-200 dark:border-white/[0.08] hover:border-purple-500/30'
+                      : 'bg-gray-50 dark:bg-white/5 text-gray-500 dark:text-white/50 hover:text-black dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/[0.08] hover:shadow-md border border-gray-200 dark:border-white/[0.08] hover:border-purple-500/30'
                     }`}
                 >
                   {cat !== 'All' && categoryIcons[cat]}
@@ -574,7 +574,7 @@ function PortfolioContent() {
                         </span>
                       ))}
                     </div>
-                    <h3 className="text-lg font-bold text-gray-900 dark:text-white group-hover:text-vare-purple-light transition-colors duration-300 leading-tight">
+                    <h3 className="text-lg font-bold text-black dark:text-white group-hover:text-vare-purple-light transition-colors duration-300 leading-tight">
                       {item.title}
                     </h3>
                     <p className="text-sm text-gray-500 dark:text-white/50 mt-2 line-clamp-2 leading-relaxed">
@@ -613,14 +613,14 @@ function PortfolioContent() {
 
           <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-16">
-              <span className="inline-flex items-center px-4 py-1.5 rounded-full glass-effect text-white/90 text-sm font-medium mb-6">
+              <span className="inline-flex items-center px-4 py-1.5 rounded-full glass-effect text-black/90 dark:text-white/90 text-sm font-medium mb-6">
                 <TrendingUp className="w-4 h-4 mr-1.5 text-vare-gold" />
                 Our Impact
               </span>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4">
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-black dark:text-white mb-4">
                 Results That <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-gold to-yellow-300">Speak</span>
               </h2>
-              <p className="max-w-2xl mx-auto text-white/60 text-lg">
+              <p className="max-w-2xl mx-auto text-black/60 dark:text-white/60 text-lg">
                 Numbers don&apos;t lie. Here&apos;s the impact we&apos;ve created for our clients worldwide.
               </p>
             </div>
@@ -629,16 +629,16 @@ function PortfolioContent() {
               {stats.map((stat, idx) => (
                 <div
                   key={stat.label}
-                  className="stat-item relative flex flex-col items-center justify-center p-10 rounded-3xl glass-card-accent hover:bg-white/[0.08] transition-all duration-500 group border border-white/[0.1] hover:border-vare-gold/30 hover:-translate-y-2"
+                  className="stat-item relative flex flex-col items-center justify-center p-10 rounded-3xl glass-card-accent hover:bg-gray-50 dark:hover:bg-white/[0.08] transition-all duration-500 group border border-gray-200 dark:border-white/[0.1] hover:border-vare-gold/30 hover:-translate-y-2"
                 >
                   {/* Glowing background accent */}
                   <div className="absolute inset-0 bg-gradient-to-b from-vare-gold/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-3xl" />
 
-                  <div className="relative z-10 w-20 h-20 rounded-2xl bg-white/5 flex items-center justify-center text-vare-gold mb-8 group-hover:scale-110 group-hover:bg-white/10 transition-all duration-500 border border-white/10 group-hover:border-vare-gold/40">
+                  <div className="relative z-10 w-20 h-20 rounded-2xl bg-gray-50 dark:bg-white/5 flex items-center justify-center text-vare-gold mb-8 group-hover:scale-110 group-hover:bg-gray-100 dark:group-hover:bg-white/10 transition-all duration-500 border border-gray-200 dark:border-white/10 group-hover:border-vare-gold/40">
                     {stat.icon}
                   </div>
 
-                  <div className="relative z-10 text-5xl sm:text-6xl font-bold text-white mb-3 tracking-tight">
+                  <div className="relative z-10 text-5xl sm:text-6xl font-bold text-black dark:text-white mb-3 tracking-tight">
                     {stat.prefix && <span className="text-vare-gold mr-1">{stat.prefix}</span>}
                     <span className="counter-value" data-target={stat.value}>
                       0
@@ -646,7 +646,7 @@ function PortfolioContent() {
                     <span className="text-vare-gold">{stat.suffix}</span>
                   </div>
 
-                  <p className="relative z-10 text-white/60 text-base font-semibold uppercase tracking-widest text-center">
+                  <p className="relative z-10 text-black/60 dark:text-white/60 text-base font-semibold uppercase tracking-widest text-center">
                     {stat.label}
                   </p>
 
@@ -703,17 +703,17 @@ function PortfolioContent() {
           </div>
 
           <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <span className="cta-anim inline-flex items-center px-4 py-1.5 rounded-full bg-white/[0.06] text-vare-purple-light text-sm font-medium mb-6">
+            <span className="cta-anim inline-flex items-center px-4 py-1.5 rounded-full bg-gray-50 dark:bg-white/[0.06] text-vare-purple-light text-sm font-medium mb-6">
               <Sparkles className="w-4 h-4 mr-1.5" />
               Let&apos;s Work Together
             </span>
-            <h2 className="cta-anim text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-6">
+            <h2 className="cta-anim text-3xl sm:text-4xl md:text-5xl font-bold text-black dark:text-white mb-6">
               Ready to Start Your{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">
                 Project?
               </span>
             </h2>
-            <p className="cta-anim max-w-2xl mx-auto text-white/70 text-lg mb-10 leading-relaxed">
+            <p className="cta-anim max-w-2xl mx-auto text-black/70 dark:text-white/70 text-lg mb-10 leading-relaxed">
               Have a vision? We have the expertise to bring it to life. Let&apos;s discuss
               your goals and create something extraordinary together.
             </p>
@@ -727,7 +727,7 @@ function PortfolioContent() {
               </Link>
               <Link
                 href="/services"
-                className="inline-flex items-center px-8 py-4 text-base font-semibold text-vare-purple-light glass-card border-2 border-white/[0.08] rounded-xl hover:border-purple-500/30 hover:shadow-lg transform hover:-translate-y-1 transition-all duration-300"
+                className="inline-flex items-center px-8 py-4 text-base font-semibold text-vare-purple-light glass-card border-2 border-gray-200 dark:border-white/[0.08] rounded-xl hover:border-purple-500/30 hover:shadow-lg transform hover:-translate-y-1 transition-all duration-300"
               >
                 View Our Services
                 <ChevronRight className="ml-1 w-4 h-4" />

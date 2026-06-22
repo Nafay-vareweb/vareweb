@@ -95,7 +95,7 @@ export default function AnimatedMockupPopup() {
       >
         <div
           onClick={e => e.stopPropagation()}
-          className="relative w-full max-w-[min(640px,calc(100vw-3rem))] sm:max-w-[min(720px,calc(100vw-4rem))] max-h-[calc(100vh-80px)] overflow-auto overflow-x-hidden bg-white dark:bg-[#12081f] border border-gray-200 dark:border-white/[0.08] rounded-3xl p-6 sm:p-8 shadow-2xl"
+          className="relative w-full max-w-[min(480px,calc(90vw-2rem))] sm:max-w-[min(520px,calc(100vw-4rem))] max-h-[calc(100vh-80px)] overflow-auto overflow-x-hidden bg-white dark:bg-[#12081f] border border-gray-200 dark:border-white/[0.08] rounded-3xl p-6 sm:p-8 shadow-2xl"
           style={{ boxShadow: '0 20px 60px rgba(236, 0, 140, 0.2), 0 0 60px rgba(99, 53, 133, 0.1)' }}
         >
           {/* Animated background gradient */}
@@ -126,7 +126,7 @@ export default function AnimatedMockupPopup() {
             </div>
 
             {/* Heading */}
-            <h2 className="text-2xl sm:text-3xl font-black text-gray-900 dark:text-white text-center mb-3 leading-tight">
+            <h2 className="text-2xl sm:text-3xl font-black text-black dark:text-white text-center mb-3 leading-tight">
               Get Your <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#EC008C] to-[#633585]">Mockup Design</span>
             </h2>
 

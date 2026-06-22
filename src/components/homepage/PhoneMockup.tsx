@@ -293,7 +293,7 @@ export default function PhoneMockup() {
       <div className="relative z-10">
         <button onClick={()=>goTo((active-1+total)%total)} className="absolute -left-12 top-1/2 -translate-y-1/2 z-30 w-8 h-8 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center text-white/70 hover:text-white hover:bg-white/20 transition-all" aria-label="Previous"><ChevronLeft className="w-4 h-4" /></button>
         <button onClick={()=>goTo((active+1)%total)} className="absolute -right-12 top-1/2 -translate-y-1/2 z-30 w-8 h-8 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center text-white/70 hover:text-white hover:bg-white/20 transition-all" aria-label="Next"><ChevronRight className="w-4 h-4" /></button>
-        <div className="relative w-[260px] sm:w-[280px] h-[520px] sm:h-[560px] bg-[#1a1a2e] rounded-[44px] border-[3px] border-white/15 shadow-2xl overflow-hidden" style={{boxShadow:'0 25px 80px rgba(0,0,0,0.5), 0 0 60px rgba(99,53,133,0.3), inset 0 1px 0 rgba(255,255,255,0.1)'}}>
+        <div className="relative w-[260px] sm:w-[280px] h-[520px] sm:h-[560px] bg-[#1a1a2e] rounded-[44px] border-[3px] border-white/15 shadow-[0_20px_60px_rgba(0,0,0,0.15)] dark:shadow-[0_20px_60px_rgba(0,0,0,0.5)] overflow-hidden" style={{boxShadow:'0 25px 80px rgba(0,0,0,0.5), 0 0 60px rgba(99,53,133,0.3), inset 0 1px 0 rgba(255,255,255,0.1)'}}>
           <div className="absolute top-2 left-1/2 -translate-x-1/2 w-[100px] h-[28px] bg-black rounded-full z-20" />
           <div className="absolute inset-0 bg-gradient-to-br from-white/[0.08] via-transparent to-transparent pointer-events-none z-10 rounded-[44px]" />
           <div className="relative w-full h-full overflow-hidden rounded-[40px]">

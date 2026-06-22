@@ -5,6 +5,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowRight, Award, Sparkles, Tag } from 'lucide-react';
 import dynamic from 'next/dynamic';
+import { useTheme } from 'next-themes';
 import Magnetic from './Magnetic';
 const PhoneMockup = dynamic(() => import('./PhoneMockup'), { ssr: true });
 const AnimatedDiscountModal = dynamic(() => import('../AnimatedDiscountModal'), { ssr: true});
@@ -22,6 +23,8 @@ export default function HeroSection() {
   const [typedText, setTypedText] = useState('Growth');
   const [phase, setPhase] = useState<'idle'|'typing'|'done'>('idle');
   const [modalOpen, setModalOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
+  const { resolvedTheme } = useTheme();
   const discountRef = useRef<HTMLDivElement>(null);
 
   const particles = useMemo(
@@ -51,6 +54,8 @@ export default function HeroSection() {
     });
     return () => ctx.revert();
   }, []);
+
+  useEffect(() => setMounted(true), []);
 
   // Typing effect
   useEffect(() => {
@@ -83,7 +88,7 @@ export default function HeroSection() {
   }, []);
 
   return (
-    <section id="hero" ref={sectionRef} className="relative min-h-screen flex items-center overflow-hidden pt-32 sm:pt-40" style={{ background: 'linear-gradient(135deg, #1a0a2e 0%, #2d1252 40%, #633585 100%)' }}>
+    <section id="hero" ref={sectionRef} className="relative min-h-screen flex items-center overflow-hidden pt-32 sm:pt-40" style={{ background: mounted && resolvedTheme === 'dark' ? 'linear-gradient(135deg, #1a0a2e 0%, #2d1252 40%, #633585 100%)' : 'linear-gradient(135deg, #f8f6ff 0%, #ede5ff 40%, #e0d4f5 100%)' }}>
       {/* Background effects */}
       <div className="absolute inset-0">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(236,0,140,0.15),transparent_50%)]" />
@@ -94,7 +99,7 @@ export default function HeroSection() {
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
           {particles.map((particle, i) => (
             <div key={i}
-              className="absolute rounded-full bg-white/20 blur-[1px] animate-float-particle"
+              className="absolute rounded-full bg-black/10 dark:bg-white/20 blur-[1px] animate-float-particle"
               style={{
                 width: particle.width,
                 height: particle.height,
@@ -131,7 +136,7 @@ export default function HeroSection() {
           {/* Left Column */}
           <div className="text-left">
             <div ref={badgeRef} className="mb-8 opacity-0 flex flex-wrap gap-4 items-center">
-              <span className="inline-flex items-center space-x-2 px-4 py-2 rounded-full bg-white/[0.08] backdrop-blur-sm border border-white/[0.12] text-white/90 text-sm">
+              <span className="inline-flex items-center space-x-2 px-4 py-2 rounded-full bg-black/[0.05] dark:bg-white/[0.08] backdrop-blur-sm border border-black/[0.08] dark:border-white/[0.12] text-black/80 dark:text-white/90 text-sm">
                 <Award className="w-4 h-4 text-[#EC008C]" />
                 <span>Award-Winning Digital Agency</span>
                 <Sparkles className="w-3 h-3 text-[#EC008C]" />
@@ -157,7 +162,7 @@ export default function HeroSection() {
               </Magnetic>
             </div>
 
-            <h1 ref={headingRef} className="text-5xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-white leading-[1.05] mb-8 opacity-0 tracking-tight">
+            <h1 ref={headingRef} className="text-5xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-black dark:text-white leading-[1.05] mb-8 opacity-0 tracking-tight">
               <span>Automated</span>
               <span className="mt-2 relative block sm:inline-block sm:mt-2 sm:mx-2">
                 <span className="invisible block whitespace-nowrap">Innovation</span>
@@ -172,7 +177,7 @@ export default function HeroSection() {
               </span>
             </h1>
 
-            <p ref={subRef} className="max-w-xl text-base sm:text-lg text-white/60 leading-relaxed mb-10 opacity-0">
+            <p ref={subRef} className="max-w-xl text-base sm:text-lg text-black/60 dark:text-white/60 leading-relaxed mb-10 opacity-0">
               We combine powerful automation with modern web design to create high-converting, visually stunning digital experiences that help your business grow faster.
             </p>
 
@@ -183,7 +188,7 @@ export default function HeroSection() {
                 </Link>
               </Magnetic>
               <Magnetic strength={0.3}>
-                <Link href="/portfolio" className="inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-white bg-white/10 backdrop-blur-sm border border-white/20 rounded-xl hover:bg-white/20 transform hover:-translate-y-1 transition-all duration-300">
+                <Link href="/portfolio" className="inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-black dark:text-white bg-black/5 dark:bg-white/10 backdrop-blur-sm border border-black/10 dark:border-white/20 rounded-xl hover:bg-black/10 dark:hover:bg-white/20 transform hover:-translate-y-1 transition-all duration-300">
                   View Work
                 </Link>
               </Magnetic>
@@ -191,7 +196,7 @@ export default function HeroSection() {
 
             {/* Trust badges */}
             <div ref={trustRef} className="mt-12 opacity-0">
-              <p className="text-xs text-white/40 mb-3">Trusted & Recommended</p>
+              <p className="text-xs text-black/40 dark:text-white/40 mb-3">Trusted & Recommended</p>
               <div className="flex flex-wrap items-center gap-3">
                 {[
                   { url: 'https://res.cloudinary.com/dahmphiup/image/upload/v1776812740/01B77B-3-1_aee4u3.webp', alt: 'Trustpilot', href: 'https://www.trustpilot.com/review/vareweb.com' },
@@ -200,7 +205,7 @@ export default function HeroSection() {
                   { url: 'https://res.cloudinary.com/dahmphiup/image/upload/v1776812740/01B77B_yqigsn.webp', alt: 'Clutch', href: 'https://www.clutch.co/profile/vareweb' },
                 ].map(b => (
                   <Magnetic key={b.alt} strength={0.2}>
-                    <a href={b.href} target="_blank" rel="noopener noreferrer" className="px-3 py-2 rounded-lg bg-white/[0.06] border border-white/[0.08] hover:bg-white/[0.1] transition-colors">
+                    <a href={b.href} target="_blank" rel="noopener noreferrer" className="px-3 py-2 rounded-lg bg-black/[0.03] dark:bg-white/[0.06] border border-black/[0.06] dark:border-white/[0.08] hover:bg-black/[0.06] dark:hover:bg-white/[0.1] transition-colors">
                       <img src={b.url} alt={b.alt} className="w-28 h-auto rounded-sm" />
                     </a>
                   </Magnetic>

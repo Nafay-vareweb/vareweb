@@ -12,7 +12,7 @@ const companies = [
   { name: 'Microsoft', icon: Code, color: 'text-cyan-400' },
   { name: 'Airbnb', icon: Heart, color: 'text-rose-400' },
   { name: 'Stripe', icon: Zap, color: 'text-purple-400' },
-  { name: 'Vercel', icon: Rocket, color: 'text-gray-900' },
+  { name: 'Vercel', icon: Rocket, color: 'text-black' },
   { name: 'AWS', icon: Database, color: 'text-amber-400' },
 ];
 
@@ -66,7 +66,7 @@ export default function TrustedBySection() {
         <div className="flex flex-col items-center">
           <div className="w-12 h-px bg-gradient-to-r from-transparent via-[#EC008C] to-transparent mb-6" />
           <h2 className="text-center text-sm font-black text-gray-400 dark:text-white/40 uppercase tracking-[0.4em] mb-3">Global Partnerships</h2>
-          <p className="text-2xl md:text-3xl font-black text-gray-900 dark:text-white text-center">
+          <p className="text-2xl md:text-3xl font-black text-black dark:text-white text-center">
             Trusted by Industry <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#EC008C] to-[#633585]">Leaders</span>
           </p>
         </div>
@@ -84,7 +84,7 @@ export default function TrustedBySection() {
                 <div className="w-10 h-10 rounded-xl bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/[0.08] flex items-center justify-center transition-all duration-500 group-hover:scale-110 group-hover:bg-gray-100 dark:group-hover:bg-white/[0.08]">
                   <Icon className={`w-5 h-5 ${co.color} opacity-30 group-hover:opacity-100 transition-all duration-500`} />
                 </div>
-                <span className="text-base font-black text-gray-400 dark:text-white/40 group-hover:text-gray-900 dark:group-hover:text-white transition-all duration-500 tracking-tight">{co.name}</span>
+                <span className="text-base font-black text-gray-400 dark:text-white/40 group-hover:text-black dark:group-hover:text-white transition-all duration-500 tracking-tight">{co.name}</span>
               </div>
             );
           })}

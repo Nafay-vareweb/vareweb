@@ -516,7 +516,7 @@ export default function AIChatBotLayout({ service }: { service: ServiceData }) {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start mb-12">
           <div>
             <div className="text-xs text-vare-purple-light uppercase tracking-widest font-black mb-3">{service.badge ?? 'Conversational AI'}</div>
-            <h3 className="text-4xl md:text-5xl font-black text-gray-900 dark:text-white mb-4">{service.title}</h3>
+            <h3 className="text-4xl md:text-5xl font-black text-black dark:text-white mb-4">{service.title}</h3>
             <p className="text-gray-500 dark:text-white/50 mb-6">{service.overviewP1}</p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
@@ -527,7 +527,7 @@ export default function AIChatBotLayout({ service }: { service: ServiceData }) {
                       <f.icon className="w-5 h-5 text-vare-purple-light" />
                     </div>
                     <div>
-                      <div className="text-sm font-black text-gray-900 dark:text-white">{f.title}</div>
+                      <div className="text-sm font-black text-black dark:text-white">{f.title}</div>
                       <div className="text-xs text-gray-500 dark:text-white/50 mt-1">{f.desc}</div>
                     </div>
                   </div>
@@ -537,7 +537,7 @@ export default function AIChatBotLayout({ service }: { service: ServiceData }) {
 
             <div className="flex gap-3">
               <a href="/contact" className="px-6 py-3 rounded-2xl bg-vare-purple text-white font-black">Get Started</a>
-              <button onClick={() => setTab('chat')} className="px-6 py-3 rounded-2xl bg-gray-50 dark:bg-[#0f0820] text-gray-900 dark:text-white font-black">See Demo</button>
+              <button onClick={() => setTab('chat')} className="px-6 py-3 rounded-2xl bg-gray-50 dark:bg-[#0f0820] text-black dark:text-white font-black">See Demo</button>
             </div>
           </div>
 
@@ -545,8 +545,8 @@ export default function AIChatBotLayout({ service }: { service: ServiceData }) {
             <div className="bg-gray-50 dark:bg-[#0f0820] p-6 rounded-3xl border border-gray-200 dark:border-white/[0.08]">
               <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-3">
-                  <button onClick={() => setTab('chat')} className={`px-4 py-2 rounded-lg ${tab === 'chat' ? 'bg-gray-200 dark:bg-white/[0.08] text-gray-900 dark:text-white font-black' : 'bg-transparent text-gray-500 dark:text-white/50'}`}>Chat Bot</button>
-                  <button onClick={() => setTab('voice')} className={`px-4 py-2 rounded-lg ${tab === 'voice' ? 'bg-gray-200 dark:bg-white/[0.08] text-gray-900 dark:text-white font-black' : 'bg-transparent text-gray-500 dark:text-white/50'}`}>Voice Bot</button>
+                  <button onClick={() => setTab('chat')} className={`px-4 py-2 rounded-lg ${tab === 'chat' ? 'bg-gray-200 dark:bg-white/[0.08] text-black dark:text-white font-black' : 'bg-transparent text-gray-500 dark:text-white/50'}`}>Chat Bot</button>
+                  <button onClick={() => setTab('voice')} className={`px-4 py-2 rounded-lg ${tab === 'voice' ? 'bg-gray-200 dark:bg-white/[0.08] text-black dark:text-white font-black' : 'bg-transparent text-gray-500 dark:text-white/50'}`}>Voice Bot</button>
                 </div>
                 <div className="text-xs text-gray-500 dark:text-white/50">Live Demo</div>
               </div>
