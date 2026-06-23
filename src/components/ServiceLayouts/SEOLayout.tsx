@@ -311,7 +311,7 @@ export default function SEOLayout({ service }: { service: ServiceData }) {
             </span>
             <h2 className="text-3xl md:text-[2.75rem] font-black text-black dark:text-white  mb-5">
               A Full-Stack SEO Engine,{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500 italic">Not Just Keywords</span>
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500 ">Not Just Keywords</span>
             </h2>
             <p className="text-black/40 dark:text-white/40 max-w-2xl text-[15px] leading-relaxed">
               Every engagement combines technical foundation, content authority, and off-page signals — the three pillars Google&apos;s current ranking systems weight most heavily.
@@ -348,7 +348,7 @@ export default function SEOLayout({ service }: { service: ServiceData }) {
             </span>
             <h2 className="text-3xl md:text-[2.75rem] font-black text-black dark:text-white  mb-5">
               SEO Built For{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500 italic">Your Industry</span>
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500 ">Your Industry</span>
             </h2>
             <p className="text-black/40 dark:text-white/40 max-w-2xl text-[15px] leading-relaxed">
               Generic SEO playbooks underperform. Each vertical has its own intent patterns, SERP features, and ranking factors — we build around them.
@@ -422,7 +422,7 @@ export default function SEOLayout({ service }: { service: ServiceData }) {
             </span>
             <h2 className="text-3xl md:text-[2.75rem] font-black text-black dark:text-white ">
               How We Take You to{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500 italic">Page One</span>
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500 ">Page One</span>
             </h2>
           </div>
 
@@ -474,7 +474,7 @@ export default function SEOLayout({ service }: { service: ServiceData }) {
             </span>
             <h2 className="text-3xl md:text-[2.75rem] font-black text-black dark:text-white  mb-5">
               Real Results,{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500 italic">Real Revenue</span>
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500 ">Real Revenue</span>
             </h2>
             <p className="text-black/40 dark:text-white/40 max-w-2xl text-[15px] leading-relaxed">
               A sample of ranking and revenue outcomes delivered across eCommerce, real estate, and healthcare engagements.
@@ -527,7 +527,7 @@ export default function SEOLayout({ service }: { service: ServiceData }) {
                 </div>
                 {/* Quote */}
                 <div className="mt-auto pt-5 border-t border-gray-100 dark:border-white/[0.05]">
-                  <p className="text-black/40 dark:text-white/40 text-[12px] leading-[1.7] italic mb-2">&ldquo;{cs.quote}&rdquo;</p>
+                  <p className="text-black/40 dark:text-white/40 text-[12px] leading-[1.7]  mb-2">&ldquo;{cs.quote}&rdquo;</p>
                   <p className="text-black/25 dark:text-white/25 text-[11px]">— {cs.author}</p>
                 </div>
               </div>
@@ -555,7 +555,7 @@ export default function SEOLayout({ service }: { service: ServiceData }) {
               </span>
               <h2 className="text-3xl md:text-[2.75rem] font-black text-black dark:text-white  mb-6">
                 Optimized for Google{' '}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500 italic">and the AI Engines</span>
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500 ">and the AI Engines</span>
               </h2>
               <p className="text-black/60 dark:text-white/45 text-[15px] leading-[1.8] mb-10 max-w-[540px]">
                 Search no longer ends at the ten blue links. We structure your content so it&apos;s eligible for citation inside AI Overviews, ChatGPT, Gemini, and Perplexity — while still winning the traditional SERP.

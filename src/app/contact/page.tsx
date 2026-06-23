@@ -329,21 +329,21 @@ function ContactContent() {
       <main>
 
         {/* Hero */}
-        <section ref={heroRef} className="relative pt-32 pb-24 overflow-hidden gradient-purple-dark">
+        <section ref={heroRef} className="relative pt-32 pb-24 overflow-hidden bg-gradient-to-b from-gray-50 via-white to-white dark:from-[#1a0a2e] dark:via-[#2a1050] dark:to-[#1a0a2e]">
           <div className="absolute inset-0">
-            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(123,77,187,0.3),transparent_50%)]" />
-            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,rgba(58,26,112,0.4),transparent_50%)]" />
-            <div className="absolute top-20 left-10 w-72 h-72 bg-purple-500/10 rounded-full blur-3xl" />
-            <div className="absolute bottom-20 right-10 w-96 h-96 bg-purple-400/10 rounded-full blur-3xl" />
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(123,77,187,0.06),transparent_50%)] dark:bg-[radial-gradient(ellipse_at_top_right,rgba(123,77,187,0.3),transparent_50%)]" />
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,rgba(58,26,112,0.04),transparent_50%)] dark:bg-[radial-gradient(ellipse_at_bottom_left,rgba(58,26,112,0.4),transparent_50%)]" />
+            <div className="absolute top-20 left-10 w-72 h-72 bg-purple-500/[0.04] dark:bg-purple-500/10 rounded-full blur-3xl" />
+            <div className="absolute bottom-20 right-10 w-96 h-96 bg-purple-400/[0.04] dark:bg-purple-400/10 rounded-full blur-3xl" />
           </div>
           <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <span className="hero-anim inline-flex items-center px-3 py-1 rounded-full glass-effect text-white/90 text-sm font-medium mb-6 opacity-0">
+            <span className="hero-anim inline-flex items-center px-3 py-1 rounded-full bg-gray-100 dark:bg-white/10 border border-gray-200 dark:border-white/10 text-black/70 dark:text-white/90 text-sm font-medium mb-6 opacity-0">
               <MessageCircle className="w-4 h-4 mr-1.5" /> Get In Touch
             </span>
-            <h1 className="hero-anim text-4xl sm:text-5xl md:text-6xl font-bold text-white mb-6 opacity-0">
+            <h1 className="hero-anim text-4xl sm:text-5xl md:text-6xl font-bold text-black dark:text-white mb-6 opacity-0">
               Let&apos;s <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-gold to-yellow-300">Talk</span>
             </h1>
-            <p className="hero-anim max-w-2xl mx-auto text-lg text-white/70 leading-relaxed opacity-0">
+            <p className="hero-anim max-w-2xl mx-auto text-lg text-black/50 dark:text-white/70 leading-relaxed opacity-0">
               Have a project in mind? We would love to hear about it. Reach out and let&apos;s discuss how we can help bring your vision to life.
             </p>
           </div>
@@ -393,8 +393,8 @@ function ContactContent() {
 
                   <div className="relative z-10">
                     <div className="mb-10">
-                      <h2 className="text-2xl md:text-3xl font-bold text-white mb-3">Send a Message</h2>
-                      <p className="text-white/50">Drop us a line and we&apos;ll get back to you within 24 business hours.</p>
+                      <h2 className="text-2xl md:text-3xl font-bold text-black dark:text-white mb-3">Send a Message</h2>
+                      <p className="text-black/50 dark:text-white/50">Drop us a line and we&apos;ll get back to you within 24 business hours.</p>
                     </div>
 
                     {sent ? (
@@ -402,11 +402,11 @@ function ContactContent() {
                         <div className="w-20 h-20 rounded-full bg-emerald-500/10 flex items-center justify-center mx-auto mb-6">
                           <CheckCircle2 className="w-10 h-10 text-emerald-400" />
                         </div>
-                        <h3 className="text-2xl font-bold text-white mb-3">Message Sent!</h3>
-                        <p className="text-white/60 mb-8 max-w-sm mx-auto">Thank you for your interest. A member of our team will reach out to you shortly.</p>
+                        <h3 className="text-2xl font-bold text-black dark:text-white mb-3">Message Sent!</h3>
+                        <p className="text-black/60 dark:text-white/60 mb-8 max-w-sm mx-auto">Thank you for your interest. A member of our team will reach out to you shortly.</p>
                         <button
                           onClick={() => setSent(false)}
-                          className="px-8 py-3 glass-card text-white font-bold rounded-xl hover:bg-white/10 transition-all"
+                          className="px-8 py-3 glass-card text-black dark:text-white font-bold rounded-xl hover:bg-white/10 transition-all"
                         >
                           Send Another
                         </button>
@@ -427,21 +427,21 @@ function ContactContent() {
                         )}
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                           <div className="space-y-2">
-                            <label className="text-sm font-semibold text-white/70 ml-1">Full Name</label>
+                            <label className="text-sm font-semibold text-black/70 dark:text-white/70 ml-1">Full Name</label>
                             <input name="name" value={formData.fullName} onChange={handleNameChange} required className={formInputClass} placeholder="John Doe" />
                           </div>
                           <div className="space-y-2">
-                            <label className="text-sm font-semibold text-white/70 ml-1">Email Address</label>
+                            <label className="text-sm font-semibold text-black/70 dark:text-white/70 ml-1">Email Address</label>
                             <input name="email" value={formData.email} onChange={(e) => setFormData({ ...formData, email: e.target.value })} type="email" required className={formInputClass} placeholder="john@example.com" />
                           </div>
                         </div>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                           <div className="space-y-2">
-                            <label className="text-sm font-semibold text-white/70 ml-1">Phone Number</label>
+                            <label className="text-sm font-semibold text-black/70 dark:text-white/70 ml-1">Phone Number</label>
                             <input name="phone" value={formatPhone(formData.phone)} onChange={handlePhoneChange} required className={formInputClass} placeholder="+1 (555) 000-0000" />
                           </div>
                           <div className="space-y-2">
-                            <label className="text-sm font-semibold text-white/70 ml-1">Inquiry Type</label>
+                            <label className="text-sm font-semibold text-black/70 dark:text-white/70 ml-1">Inquiry Type</label>
                             <div className="relative">
                               <select 
                                 name="service" 
@@ -461,11 +461,11 @@ function ContactContent() {
                           </div>
                         </div>
                         <div className="space-y-2">
-                          <label className="text-sm font-semibold text-white/70 ml-1">Project Details</label>
+                          <label className="text-sm font-semibold text-black/70 dark:text-white/70 ml-1">Project Details</label>
                           <textarea name="message" value={formData.message} onChange={(e) => setFormData({ ...formData, message: e.target.value })} rows={5} className={`${formInputClass} resize-none`} placeholder="Tell us about your project..." />
                         </div>
                         <div className="space-y-2">
-                          <label className="text-sm font-semibold text-white/70 ml-1">Security Check: What is {captchaQuestion}?</label>
+                          <label className="text-sm font-semibold text-black/70 dark:text-white/70 ml-1">Security Check: What is {captchaQuestion}?</label>
                           <input 
                             required 
                             className={`${formInputClass} ${captchaError ? 'border-red-500' : ''}`} 
@@ -887,11 +887,7 @@ function ContactContent() {
 
 export default function ContactPage() {
   return (
-    <Suspense fallback={
-      <div className="min-h-screen bg-background flex items-center justify-center">
-        <div className="w-12 h-12 border-4 border-vare-purple-light border-t-transparent rounded-full animate-spin" />
-      </div>
-    }>
+    <Suspense fallback={null}>
       <ContactContent />
     </Suspense>
   );

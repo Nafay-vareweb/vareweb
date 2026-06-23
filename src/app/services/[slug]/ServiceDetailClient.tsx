@@ -19,14 +19,7 @@ type ServiceDetailClientProps = {
 };
 
 export default function ServiceDetailClient({ slug }: ServiceDetailClientProps) {
-  const [service, setService] = useState<ServiceData | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
-
-  useEffect(() => {
-    const foundService = servicesData.find((s) => s.slug === slug);
-    setService(foundService || null);
-    setIsLoading(false);
-  }, [slug]);
+  const service = servicesData.find((s) => s.slug === slug) || null;
 
   const heroRef = useRef<HTMLElement>(null);
   const overviewRef = useRef<HTMLElement>(null);
@@ -115,19 +108,6 @@ export default function ServiceDetailClient({ slug }: ServiceDetailClientProps) 
   }, [service]);
 
   const Variant = service ? (layouts as Record<string, any>)[service.layoutVariant ?? ''] : null;
-
-  if (isLoading) {
-    return (
-      <>
-        <Navigation />
-        <main className="min-h-screen flex items-center justify-center bg-white dark:bg-[#0a0612]">
-          <div className="text-center">
-            <div className="w-12 h-12 border-4 border-vare-purple/20 border-t-vare-purple rounded-full animate-spin mx-auto"></div>
-          </div>
-        </main>
-      </>
-    );
-  }
 
   if (!service) {
     return (

@@ -111,7 +111,7 @@ export default function HowItWorksSection() {
                     activeIndex === i ? 'opacity-0 pointer-events-none' : 'opacity-100'
                   }`}
                 >
-                  <h3 className="text-black dark:text-white font-black uppercase tracking-[0.2em] whitespace-nowrap -rotate-90 text-sm md:text-base opacity-40 group-hover:opacity-100 transition-opacity">
+                  <h3 className="text-white dark:text-white font-black uppercase tracking-[0.2em] whitespace-nowrap -rotate-90 text-sm md:text-base opacity-40 group-hover:opacity-100 transition-opacity">
                     {reason.title}
                   </h3>
                 </div>
@@ -121,8 +121,8 @@ export default function HowItWorksSection() {
                   <div className="w-12 h-12 rounded-xl bg-gray-100 dark:bg-white/10 backdrop-blur-md border border-gray-200 dark:border-white/20 flex items-center justify-center mb-6">
                     <reason.icon className="w-6 h-6 text-black dark:text-white" />
                   </div>
-                  <h3 className="text-3xl font-black text-black dark:text-white mb-4 tracking-tight">{reason.title}</h3>
-                  <p className="text-black/70 dark:text-white/70 text-lg leading-relaxed max-w-md">{reason.desc}</p>
+                  <h3 className="text-3xl font-black text-white dark:text-white mb-4 tracking-tight">{reason.title}</h3>
+                  <p className="text-white/70 dark:text-white/70 text-lg leading-relaxed max-w-md">{reason.desc}</p>
                 </div>
               </div>
 

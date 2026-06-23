@@ -102,7 +102,6 @@ const galleryItems = [
 
 export default function CareersPage() {
   const [jobs] = useState<JobListing[]>(getActiveJobs() as any)
-  const [loading] = useState(false)
   const [selectedJob, setSelectedJob] = useState<JobListing | null>(null)
   const [showApplyForm, setShowApplyForm] = useState(false)
   const [submitting, setSubmitting] = useState(false)
@@ -316,16 +315,7 @@ export default function CareersPage() {
             </h2>
           </div>
 
-          {loading ? (
-            <div className="space-y-6">
-              {[...Array(3)].map((_, i) => (
-                <div key={i} className="glass-card rounded-[2.5rem] p-10 animate-pulse border-gray-200 dark:border-white/5">
-                  <div className="h-8 bg-gray-100 dark:bg-white/5 rounded-xl w-1/3 mb-4" />
-                  <div className="h-4 bg-gray-100 dark:bg-white/5 rounded-lg w-1/4" />
-                </div>
-              ))}
-            </div>
-          ) : jobs.length === 0 ? (
+          {jobs.length === 0 ? (
             <div className="text-center py-24 glass-card rounded-[3rem] border-gray-200 dark:border-white/5 border-dashed border-2">
               <Briefcase className="h-20 w-20 text-black/5 dark:text-white/5 mx-auto mb-8" />
               <h3 className="text-3xl font-black text-black dark:text-white mb-4 tracking-tight">No Open Missions Currently</h3>

@@ -85,7 +85,7 @@ function SectionLabel({ children }: { children: React.ReactNode }) {
 
 export default function PortfolioPage() {
   return (
-    <Suspense fallback={<div>Loading portfolio...</div>}>
+    <Suspense fallback={null}>
       <PortfolioContent />
     </Suspense>
   );
@@ -322,58 +322,44 @@ function PortfolioContent() {
         {/* ════════════════════════════════════════
             1. HERO SECTION
             ════════════════════════════════════════ */}
-        <section ref={heroRef} className="relative min-h-[70vh] flex items-center justify-center pt-32 pb-20 overflow-hidden gradient-purple-dark">
-          {/* Background effects */}
+        <section ref={heroRef} className="relative min-h-[70vh] flex items-center justify-center pt-32 pb-20 overflow-hidden bg-gradient-to-b from-gray-50 via-white to-white dark:from-[#1a0a2e] dark:via-[#2a1050] dark:to-[#1a0a2e]">
           <div className="absolute inset-0 pointer-events-none">
-            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(123,77,187,0.35),transparent_50%)]" />
-            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,rgba(58,26,112,0.5),transparent_50%)]" />
-            <div className="absolute top-20 left-10 w-72 h-72 bg-purple-500/10 rounded-full blur-3xl" />
-            <div className="absolute bottom-20 right-10 w-96 h-96 bg-purple-400/10 rounded-full blur-3xl" />
-            {/* Grid pattern */}
-            <div
-              className="absolute inset-0 opacity-[0.04]"
-              style={{
-                backgroundImage: `linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)`,
-                backgroundSize: '60px 60px',
-              }}
-            />
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(123,77,187,0.08),transparent_50%)] dark:bg-[radial-gradient(ellipse_at_top_right,rgba(123,77,187,0.35),transparent_50%)]" />
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,rgba(58,26,112,0.06),transparent_50%)] dark:bg-[radial-gradient(ellipse_at_bottom_left,rgba(58,26,112,0.5),transparent_50%)]" />
+            <div className="absolute top-20 left-10 w-72 h-72 bg-purple-500/[0.04] dark:bg-purple-500/10 rounded-full blur-3xl" />
+            <div className="absolute bottom-20 right-10 w-96 h-96 bg-purple-400/[0.04] dark:bg-purple-400/10 rounded-full blur-3xl" />
           </div>
 
           <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <span className="hero-anim inline-flex items-center px-4 py-2 rounded-full glass-effect text-white/90 text-sm font-medium mb-8 opacity-0">
+            <span className="hero-anim inline-flex items-center px-4 py-2 rounded-full bg-gray-100 dark:bg-white/10 border border-gray-200 dark:border-white/10 text-black/70 dark:text-white/90 text-sm font-medium mb-8 opacity-0">
               <Sparkles className="w-4 h-4 mr-2 text-vare-gold" />
               Our Creative Work
             </span>
-            <h1 className="hero-anim text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold text-white mb-6 opacity-0 leading-tight">
+            <h1 className="hero-anim text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold text-black dark:text-white mb-6 opacity-0 leading-tight">
               Portfo
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-gold via-yellow-300 to-vare-gold">lio</span>
             </h1>
-            <p className="hero-anim max-w-3xl mx-auto text-lg sm:text-xl text-white/70 leading-relaxed mb-10 opacity-0">
+            <p className="hero-anim max-w-3xl mx-auto text-lg sm:text-xl text-black/50 dark:text-white/70 leading-relaxed mb-10 opacity-0">
               Showcasing our finest designs, digital products, and latest projects.
               Every pixel crafted with purpose, every interaction designed to inspire.
             </p>
             <div className="hero-anim flex flex-col sm:flex-row items-center justify-center gap-4 opacity-0">
               <Link
                 href="#portfolio-grid"
-                className="inline-flex items-center px-8 py-4 text-base font-semibold text-white glass-card rounded-xl hover:shadow-2xl hover:shadow-white/20 transform hover:-translate-y-1 transition-all duration-300"
+                className="inline-flex items-center px-8 py-4 text-base font-semibold text-white gradient-purple rounded-xl hover:shadow-2xl hover:shadow-vare-purple/20 transform hover:-translate-y-1 transition-all duration-300"
               >
                 Explore Projects
                 <ArrowRight className="ml-2 w-5 h-5" />
               </Link>
               <Link
                 href="/contact"
-                className="inline-flex items-center px-8 py-4 text-base font-semibold text-white border-2 border-white/30 rounded-xl hover:bg-white/10 hover:border-white/50 transition-all duration-300"
+                className="inline-flex items-center px-8 py-4 text-base font-semibold text-black dark:text-white border-2 border-gray-300 dark:border-white/30 rounded-xl hover:bg-gray-100 dark:hover:bg-white/10 hover:border-gray-400 dark:hover:border-white/50 transition-all duration-300"
               >
                 Start a Project
                 <ChevronRight className="ml-1 w-4 h-4" />
               </Link>
             </div>
           </div>
-
-          {/* Decorative floating elements */}
-          <div className="absolute top-1/4 left-[8%] w-3 h-3 bg-vare-gold/40 rounded-full hidden lg:block" style={{ animation: 'float 6s ease-in-out infinite' }} />
-          <div className="absolute bottom-1/3 right-[12%] w-2 h-2 bg-purple-400/50 rounded-full hidden lg:block" style={{ animation: 'float 8s ease-in-out infinite 1s' }} />
-          <div className="absolute top-1/2 right-[6%] w-4 h-4 bg-ice-blue/20 rounded-full hidden lg:block" style={{ animation: 'float 7s ease-in-out infinite 2s' }} />
         </section>
 
         {/* ════════════════════════════════════════
