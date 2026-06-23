@@ -7,7 +7,6 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { motion, AnimatePresence } from 'framer-motion';
 import Navigation from '@/components/Navigation';
 import PageDecorations from '@/components/PageDecorations';
-import ParticleBackground from '@/components/ParticleBackground';
 import {
   ArrowRight,
   CheckCircle,
@@ -340,16 +339,15 @@ ${plan.features.map((f: string) => `• ${f}`).join('\n')}`;
              <div className="absolute top-20 left-10 w-96 h-96 bg-vare-purple/20 rounded-full blur-[120px] animate-pulse" />
              <div className="absolute bottom-20 right-10 w-[500px] h-[500px] bg-vare-gold/10 rounded-full blur-[150px]" />
           </div>
-          <ParticleBackground count={100} interactive={true} zIndex={5} />
           
           <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <span className="hero-anim inline-flex items-center px-4 py-1.5 rounded-full glass-card border border-white/10 text-white/90 text-xs font-bold uppercase tracking-widest mb-8 opacity-0">
+            <span className="hero-anim inline-flex items-center px-4 py-1.5 rounded-full glass-card border border-black/10 text-black/90 dark:text-white/90 dark:border-white/10 text-xs font-bold uppercase tracking-widest mb-8 opacity-0">
               <Sparkles className="w-4 h-4 mr-2 text-vare-gold" /> Investment Plans
             </span>
-            <h1 className="hero-anim text-5xl sm:text-6xl md:text-8xl font-black text-white mb-8 opacity-0  leading-[0.9]">
+            <h1 className="hero-anim text-5xl sm:text-6xl md:text-8xl font-black text-black dark:text-white mb-8 opacity-0  leading-[0.9]">
               Transparent <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-gold to-yellow-300">Solutions</span>
             </h1>
-            <p className="hero-anim max-w-2xl mx-auto text-lg md:text-xl text-white/70 leading-relaxed opacity-0 font-medium">
+            <p className="hero-anim max-w-2xl mx-auto text-lg md:text-xl text-black/70 dark:text-white/70 leading-relaxed opacity-0 font-medium">
               No hidden fees. No legacy constraints. Choose a roadmap that fits your vision and your budget — engineered for growth.
             </p>
           </div>

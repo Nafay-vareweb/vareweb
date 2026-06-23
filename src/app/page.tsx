@@ -18,8 +18,8 @@ import CTABannerSection from '@/components/homepage/CTABannerSection';
 /* import FloatingCTA from '@/components/homepage/FloatingCTA'; */
 import { getPublishedBlogPosts } from '@/lib/blog';
 
-export default async function HomePage() {
-  const posts = await getPublishedBlogPosts(3);
+export default function HomePage() {
+  const posts = getPublishedBlogPosts(3);
 
   return (
     <main className="relative w-full">

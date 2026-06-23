@@ -6,7 +6,6 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Navigation from '@/components/Navigation';
 import PageDecorations from '@/components/PageDecorations';
-import ParticleBackground from '@/components/ParticleBackground';
 import {
   Monitor, Smartphone, RefreshCw, Palette, Search, ShoppingCart,
   ArrowRight, Layers, Code, Zap, TrendingUp, CheckCircle,
@@ -430,16 +429,15 @@ export default function ServicesPage() {
              <div className="absolute top-20 left-10 w-96 h-96 bg-vare-purple/20 rounded-full blur-[120px] animate-pulse" />
              <div className="absolute bottom-20 right-10 w-[500px] h-[500px] bg-vare-gold/10 rounded-full blur-[150px]" />
           </div>
-          <ParticleBackground count={120} interactive={true} zIndex={5} />
           
           <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <span className="hero-anim inline-flex items-center px-4 py-1.5 rounded-full glass-card border border-white/10 text-white/90 text-xs font-bold uppercase tracking-widest mb-8 opacity-0">
+            <span className="hero-anim inline-flex items-center px-4 py-1.5 rounded-full glass-card border border-black/10 text-black/90 text-xs dark:text-white dark:border-white/10 font-bold uppercase tracking-widest mb-8 opacity-0">
               <Layers className="w-4 h-4 mr-2" /> Strategic Solutions
             </span>
-            <h1 className="hero-anim text-5xl sm:text-6xl md:text-8xl lg:text-9xl font-black text-white mb-8 opacity-0 tracking-tighter leading-[0.85]">
+            <h1 className="hero-anim text-5xl sm:text-6xl md:text-8xl lg:text-9xl font-black text-black dark:text-white mb-8 opacity-0 tracking-tighter leading-[0.85]">
               Elite Digital <br /><span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-gold to-yellow-300">Engineering</span>
             </h1>
-            <p className="hero-anim max-w-3xl mx-auto text-lg md:text-xl text-white/60 leading-relaxed opacity-0 font-medium">
+            <p className="hero-anim max-w-3xl mx-auto text-lg md:text-xl text-black/60 dark:text-white/60 leading-relaxed opacity-0 font-medium">
               We architect sophisticated digital ecosystems that transcend standard development. 
               Our suite of services is precision-engineered for market dominance and global scalability.
             </p>
@@ -581,61 +579,86 @@ export default function ServicesPage() {
         </section>
 
         {/* Results & Case Study Highlights */}
-        <section ref={caseStudiesRef} className="py-24 sm:py-32 mesh-gradient-purple relative overflow-hidden">
-          <div className="absolute inset-0 bg-background/30" />
+        <section ref={caseStudiesRef} className="py-24 sm:py-32 relative overflow-hidden bg-gray-50 dark:bg-[#0a0e1a]">
+          <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-vare-purple/[0.04] dark:bg-vare-purple/[0.06] rounded-full blur-[150px]" />
+          <div className="absolute bottom-0 right-1/4 w-[400px] h-[400px] bg-cyan-500/[0.03] dark:bg-cyan-500/[0.04] rounded-full blur-[120px]" />
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div className="section-header text-center mb-24 px-4">
-              <span className="inline-flex items-center px-4 py-1.5 rounded-full glass-card border border-gray-200 dark:border-white/10 text-vare-purple-light text-xs font-bold uppercase tracking-widest mb-8">
-                Performance Portfolio
+            <div className="section-header text-center mb-16 sm:mb-20 px-4">
+              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-6">
+                <span className="w-2 h-2 rounded-full bg-vare-purple" />
+                <span className="text-vare-purple">Performance Portfolio</span>
               </span>
-              <h2 className="text-4xl md:text-5xl lg:text-7xl font-black text-black dark:text-white mb-8 tracking-tighter">
-                Proven <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-gold to-yellow-300">Impact</span>
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-black text-black dark:text-white mb-6">
+                Proven <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Impact</span>
               </h2>
-              <p className="text-black/40 dark:text-white/40 max-w-2xl mx-auto text-lg md:text-xl font-medium">
-                High-stakes metrics delivered for global industry leaders.
+              <p className="text-black/40 dark:text-white/40 max-w-xl mx-auto text-base sm:text-lg">
+                Real metrics from recent client engagements.
               </p>
             </div>
 
-            <div className="case-grid grid grid-cols-1 lg:grid-cols-3 gap-8 md:gap-10">
-              {caseStudies.map((study, i) => (
-                <div
-                  key={i}
-                  className="case-card group relative glass-card p-10 lg:p-12 border-gray-200 dark:border-white/5 hover:bg-gray-50 dark:hover:bg-white/[0.04] transition-all duration-700 flex flex-col min-h-[500px]"
-                >
-                  <div className={`absolute inset-0 bg-gradient-to-br ${study.gradient} opacity-[0.05] group-hover:opacity-[0.1] transition-opacity duration-700`} />
-
-                  <div className="relative z-10 flex flex-col h-full">
-                    <div className="mb-12">
-                      <div className="w-14 h-14 rounded-2xl bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 flex items-center justify-center mb-10 group-hover:scale-110 transition-transform duration-500">
-                        <TrendingUp className="w-7 h-7 text-vare-gold" />
-                      </div>
-                      <h3 className="text-2xl font-black text-black dark:text-white mb-4 tracking-tight leading-tight group-hover:text-vare-purple-light transition-colors">{study.title}</h3>
-                      <p className="text-black/40 dark:text-white/40 text-sm font-medium leading-relaxed">{study.description}</p>
+            {/* Featured card (first study) */}
+            <div className="case-card mb-6 group">
+              <div className="rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-white dark:bg-white/[0.02] shadow-sm dark:shadow-none overflow-hidden hover:border-vare-purple/20 dark:hover:border-white/10 transition-all">
+                <div className="grid grid-cols-1 lg:grid-cols-2">
+                  {/* Left: gradient visual */}
+                  <div className="relative bg-gradient-to-br from-vare-purple/10 via-vare-purple-light/5 to-cyan-500/5 dark:from-vare-purple/20 dark:via-vare-purple-light/10 dark:to-cyan-500/10 p-8 sm:p-10 flex flex-col justify-center min-h-[200px] lg:min-h-[300px]">
+                    <div className="absolute top-6 right-6 px-2.5 py-1 rounded-full bg-white/80 dark:bg-white/10 border border-gray-200 dark:border-white/[0.08] text-[9px] font-bold text-vare-purple uppercase tracking-wider">Featured</div>
+                    <div className="flex items-baseline gap-6 sm:gap-8 flex-wrap">
+                      {caseStudies[0].stats.map((stat, j) => (
+                        <div key={j}>
+                          <div className="text-3xl sm:text-4xl lg:text-5xl font-black text-vare-purple leading-none">{stat.value}</div>
+                          <div className="text-[10px] sm:text-[11px] text-black/30 dark:text-white/30 font-bold uppercase tracking-wider mt-1.5">{stat.label}</div>
+                        </div>
+                      ))}
                     </div>
+                  </div>
+                  {/* Right: content */}
+                  <div className="p-8 sm:p-10 flex flex-col justify-center">
+                    <div className="flex flex-wrap gap-1.5 mb-4">
+                      {caseStudies[0].tags.map((tag, j) => (
+                        <span key={j} className="px-2.5 py-1 rounded-full bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/[0.08] text-black/40 dark:text-white/40 text-[9px] font-bold uppercase tracking-wider">{tag}</span>
+                      ))}
+                    </div>
+                    <h3 className="text-xl sm:text-2xl font-black text-black dark:text-white mb-3 tracking-tight">{caseStudies[0].title}</h3>
+                    <p className="text-black/40 dark:text-white/40 text-sm leading-relaxed mb-6">{caseStudies[0].description}</p>
+                    <Link href="/portfolio" className="inline-flex items-center gap-2 text-vare-purple text-sm font-bold hover:text-vare-purple-light transition-colors">
+                      View case study <ArrowRight className="w-4 h-4" />
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            </div>
 
-                    <div className="mt-auto space-y-8">
-                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                        {study.stats.map((stat, j) => (
-                          <div key={j} className="glass-card rounded-2xl p-5 border-gray-200 dark:border-white/5 bg-gray-50 dark:bg-white/[0.02] flex flex-col items-center justify-center text-center group/stat hover:bg-gray-100 dark:hover:bg-white/[0.04] transition-colors">
-                            <div className="text-xl md:text-2xl font-black text-black dark:text-white tracking-tighter leading-none">{stat.value}</div>
-                            <div className="text-[10px] text-black/30 dark:text-white/30 font-black uppercase tracking-widest mt-2 leading-none group-hover/stat:text-vare-purple-light transition-colors">{stat.label}</div>
-                          </div>
-                        ))}
-                      </div>
-                      <div className="flex flex-wrap gap-2">
-                        {study.tags.map((tag, j) => (
-                          <span
-                            key={j}
-                            className="px-3 py-1 rounded-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-black/40 dark:text-white/40 text-[10px] font-black uppercase tracking-widest"
-                          >
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
+            {/* Two smaller cards */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 lg:gap-6">
+              {caseStudies.slice(1).map((study, i) => (
+                <div key={i} className="case-card group rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-white dark:bg-white/[0.02] shadow-sm dark:shadow-none p-6 sm:p-8 hover:border-vare-purple/20 dark:hover:border-white/10 transition-all flex flex-col">
+                  <div className="flex flex-wrap gap-1.5 mb-4">
+                    {study.tags.map((tag, j) => (
+                      <span key={j} className="px-2.5 py-1 rounded-full bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/[0.08] text-black/40 dark:text-white/40 text-[9px] font-bold uppercase tracking-wider">{tag}</span>
+                    ))}
+                  </div>
+                  <h3 className="text-lg sm:text-xl font-black text-black dark:text-white mb-2 tracking-tight">{study.title}</h3>
+                  <p className="text-black/40 dark:text-white/40 text-sm leading-relaxed mb-6">{study.description}</p>
+                  <div className="mt-auto">
+                    <div className="flex items-baseline gap-5 sm:gap-8 pt-5 border-t border-gray-100 dark:border-white/[0.05]">
+                      {study.stats.map((stat, j) => (
+                        <div key={j}>
+                          <div className="text-2xl sm:text-3xl font-black text-vare-purple leading-none">{stat.value}</div>
+                          <div className="text-[9px] sm:text-[10px] text-black/30 dark:text-white/30 font-bold uppercase tracking-wider mt-1">{stat.label}</div>
+                        </div>
+                      ))}
                     </div>
                   </div>
                 </div>
               ))}
+            </div>
+
+            {/* View all link */}
+            <div className="text-center mt-10">
+              <Link href="/portfolio" className="inline-flex items-center px-8 py-3.5 rounded-full border border-gray-200 dark:border-white/[0.1] text-black/70 dark:text-white/70 text-sm font-semibold hover:bg-gray-100 dark:hover:bg-white/[0.04] transition-all">
+                View Full Portfolio
+              </Link>
             </div>
           </div>
         </section>

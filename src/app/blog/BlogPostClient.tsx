@@ -6,7 +6,6 @@ import ReactMarkdown from 'react-markdown';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Navigation from '@/components/Navigation';
-import ParticleBackground from '@/components/ParticleBackground';
 import { ArrowLeft, ArrowRight, Calendar, Tag, Share2, Facebook, Twitter, Linkedin, ChevronRight } from 'lucide-react';
 import { BlogPost } from '@/lib/blog';
 
@@ -80,7 +79,6 @@ export default function BlogPostClient({ blog, recentBlogs }: BlogPostClientProp
             <div className="absolute inset-0 mesh-gradient-dark opacity-50" />
           )}
 
-          <ParticleBackground count={40} interactive={true} zIndex={1} />
 
           <div className="relative z-10 w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center flex flex-col items-center mt-10">
             {blog.category && (

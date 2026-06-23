@@ -87,7 +87,7 @@ function LoginContent() {
       <div className="absolute top-6 left-6 z-10">
         <a
           href="/"
-          data-no-loader="true"
+
           className="flex items-center gap-2 text-white/70 hover:text-white transition-colors duration-200 group"
         >
           <ArrowLeft className="h-4 w-4 group-hover:-translate-x-1 transition-transform duration-200" />

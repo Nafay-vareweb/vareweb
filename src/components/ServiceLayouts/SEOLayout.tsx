@@ -1,46 +1,723 @@
 'use client';
 
-import React from 'react';
+import React, { useState, useEffect, useRef } from 'react';
+import { useTheme } from 'next-themes';
+import Link from 'next/link';
 import { ServiceData } from '../../app/services/[slug]/data';
-import { BarChart3, TrendingUp } from 'lucide-react';
+import {
+  Search, BarChart3, TrendingUp, Globe, FileText, Share2, Target, Shield,
+  Server, CheckCircle, ArrowRight, ChevronDown, Zap, Eye, Code, BookOpen,
+  ArrowUpRight, Star,
+} from 'lucide-react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
+
+const seoServices = [
+  { icon: Server, title: 'Technical SEO Audit & Implementation', desc: 'Comprehensive crawl analysis, indexation fixes, schema markup, site speed optimization, and Core Web Vitals improvements.' },
+  { icon: Target, title: 'Keyword Research & Content Strategy', desc: 'Data-driven keyword mapping, topic clusters, pillar pages, and content calendars aligned with search intent.' },
+  { icon: Globe, title: 'On-Page & Off-Page Optimization', desc: 'Meta optimization, internal linking architecture, quality backlink acquisition through digital PR and outreach.' },
+  { icon: Shield, title: 'Local SEO & Google Business Setup', desc: 'Google Business Profile optimization, local citations, review management, and location-based content strategy.' },
+  { icon: Zap, title: 'AI Search & SERP Optimization', desc: 'Structured data for AI engines, featured snippet targeting, and optimization for ChatGPT, Gemini, and Perplexity.' },
+  { icon: BarChart3, title: 'Monthly Reporting & Performance Analysis', desc: 'Detailed dashboards tracking rankings, traffic, conversions, and ROI with actionable strategic recommendations.' },
+];
+
+const industries = [
+  { name: 'SEO for eCommerce', desc: 'Product schema, category optimization, and high-intent keyword targeting for online stores.' },
+  { name: 'SEO for Real Estate', desc: 'Local SEO, property listing optimization, and neighborhood-focused content strategies.' },
+  { name: 'SEO for Healthcare', desc: 'HIPAA-compliant content, medical schema markup, and patient-focused search strategies.' },
+  { name: 'Local SEO', desc: 'Google Business Profile, local citations, review generation, and map pack domination.' },
+];
+
+const processSteps = [
+  { num: '01', label: 'AUDIT', title: 'Audit & Competitive Analysis', desc: 'Deep technical crawl, competitor gap analysis, and keyword opportunity mapping.' },
+  { num: '02', label: 'STRATEGY', title: 'Strategy & Content Plan', desc: 'Prioritized roadmap with content calendar, link targets, and technical fixes.' },
+  { num: '03', label: 'EXECUTE', title: 'On-Page, Content & Links', desc: 'Implementation of optimizations, content creation, and authority building.' },
+  { num: '04', label: 'REPORT', title: 'Monitor & Refine', desc: 'Continuous tracking, monthly reports, and strategy adjustments based on data.' },
+];
+
+const stats = [
+  { value: '120+', label: 'Keywords Ranked' },
+  { value: '340%', label: 'Avg. Traffic Growth' },
+  { value: '92%', label: 'Client Retention' },
+  { value: '4.9/5', label: 'Client Satisfaction' },
+];
+
+const caseStudies = [
+  {
+    name: 'GlobalTech Retail Redesign',
+    stats: ['+150%', '+82'],
+    labels: ['Traffic', 'Keywords'],
+    tags: ['WEB DESIGN', 'ECOMMERCE', 'SEO'],
+  },
+  {
+    name: 'Vanguard Realty Listings Portal',
+    stats: ['+185%', '+62'],
+    labels: ['Leads', 'Rankings'],
+    tags: ['REAL ESTATE', 'LOCAL SEO', 'CONTENT'],
+  },
+  {
+    name: 'CareSync Medical Platform',
+    stats: ['+140%', '120+'],
+    labels: ['Visibility', 'Backlinks'],
+    tags: ['HEALTHCARE', 'TECHNICAL', 'AUTHORITY'],
+  },
+];
+
+const blogPosts = [
+  { title: 'How Google\'s AI Overviews Are Reshaping Click-Through Rates', category: 'AI & SEARCH' },
+  { title: 'The Local SEO Checklist Every Multi-Location Business Needs', category: 'LOCAL SEO' },
+  { title: 'Category Page SEO: The Hidden Leverage for eCommerce Sites', category: 'ECOMMERCE SEO' },
+];
 
 export default function SEOLayout({ service }: { service: ServiceData }) {
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
+  const [mounted, setMounted] = useState(false);
+  const sectionRef = useRef<HTMLDivElement>(null);
+  const { resolvedTheme } = useTheme();
+
+  useEffect(() => { setMounted(true); }, []);
+
+  useEffect(() => {
+    if (!sectionRef.current) return;
+    const ctx = gsap.context(() => {
+      gsap.utils.toArray<HTMLElement>('.seo-fade').forEach((el) => {
+        gsap.fromTo(el, { y: 30, opacity: 0 }, {
+          y: 0, opacity: 1, duration: 0.7, ease: 'power3.out',
+          scrollTrigger: { trigger: el, start: 'top 85%' },
+        });
+      });
+    }, sectionRef.current);
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <section className="py-20 bg-white dark:bg-[#0a0612]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="mb-8">
-          <div className="text-xs text-vare-purple-light uppercase tracking-widest font-black">SEO & Performance</div>
-          <h3 className="text-4xl md:text-5xl font-black text-black dark:text-white">Data-Driven Organic Growth</h3>
-          <p className="text-gray-500 dark:text-white/50 mt-3">Technical SEO, content strategy, and link building combined to improve visibility and drive qualified traffic.</p>
-        </div>
+    <div ref={sectionRef} className="bg-white dark:bg-[#0a0e1a]">
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-          <div className="bg-white dark:bg-[#0a0612] shadow-sm border border-gray-100 dark:border-white/[0.06] p-6 rounded-2xl">
-            <div className="text-xs text-gray-500 dark:text-white/50 uppercase tracking-widest">Organic Traffic</div>
-            <div className="text-3xl font-black text-vare-purple-light mt-4">+68%</div>
-            <div className="text-gray-400 dark:text-white/40 mt-2 text-sm">QoQ traffic growth on average for recent clients</div>
-          </div>
-          <div className="bg-white dark:bg-[#0a0612] shadow-sm border border-gray-100 dark:border-white/[0.06] p-6 rounded-2xl">
-            <div className="text-xs text-gray-500 dark:text-white/50 uppercase tracking-widest">Keyword Wins</div>
-            <div className="text-3xl font-black text-vare-purple-light mt-4">120+</div>
-            <div className="text-gray-400 dark:text-white/40 mt-2 text-sm">Top 10 rankings across targeted terms</div>
-          </div>
-          <div className="bg-white dark:bg-[#0a0612] shadow-sm border border-gray-100 dark:border-white/[0.06] p-6 rounded-2xl">
-            <div className="text-xs text-gray-500 dark:text-white/50 uppercase tracking-widest">Conversion Lift</div>
-            <div className="text-3xl font-black text-vare-purple-light mt-4">+24%</div>
-            <div className="text-gray-400 dark:text-white/40 mt-2 text-sm">Average conversion increase from SEO-led improvements</div>
+      {/* ─── Hero ─── */}
+      <section className="relative pt-40 pb-28 overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-b from-white via-gray-50 to-white dark:from-[#0a0e1a] dark:via-[#0d1225] dark:to-[#0a0e1a]" />
+        <div className="absolute top-1/4 left-1/6 w-[600px] h-[600px] bg-cyan-500/[0.07] dark:bg-cyan-500/5 rounded-full blur-[150px]" />
+        <div className="absolute bottom-1/4 right-1/6 w-[500px] h-[500px] bg-blue-500/[0.06] dark:bg-blue-500/5 rounded-full blur-[120px]" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-violet-500/[0.03] dark:bg-violet-500/[0.03] rounded-full blur-[180px]" />
+
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            {/* Left column */}
+            <div>
+              <div className="seo-fade mb-10">
+                <span className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em]">
+                  <span className="w-2 h-2 rounded-full bg-cyan-400" />
+                  <span className="text-black/60 dark:text-white/60">Search Engine Optimization</span>
+                  <span className="text-black/20 dark:text-white/20 mx-1">&middot;</span>
+                  <span className="text-black/40 dark:text-white/40">2026</span>
+                </span>
+              </div>
+              <h1 className="seo-fade text-[clamp(2.5rem,5vw,4.5rem)] font-black text-black dark:text-white leading-[1.08] mb-8">
+                Engineered to Rank in<br />
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-400 to-violet-500">Google &amp; AI Search</span>
+              </h1>
+              <p className="seo-fade text-black/60 dark:text-white/45 text-[17px] leading-[1.75] mb-10 max-w-[540px]">
+                Technical SEO, content strategy, and authority building — re-architected for an AI-search world where Google, ChatGPT, Gemini, and Perplexity all compete for the same query. We optimize for both.
+              </p>
+              <div className="seo-fade flex flex-wrap gap-4 mb-14">
+                <Link href="/contact" className="px-8 py-4 bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-bold text-sm rounded-full hover:shadow-[0_10px_40px_rgba(6,182,212,0.35)] transition-all hover:-translate-y-0.5">
+                  Get a Free SEO Audit
+                </Link>
+                <Link href="/portfolio" className="px-8 py-4 bg-transparent text-black/80 dark:text-white/80 font-bold text-sm rounded-full border border-gray-300 dark:border-white/15 hover:bg-gray-100 dark:hover:bg-white/5 transition-all">
+                  View Case Studies
+                </Link>
+              </div>
+              {/* Stats row */}
+              <div className="seo-fade flex items-end gap-12">
+                <div>
+                  <div className="text-[2rem] font-black text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-400 leading-none">340%</div>
+                  <div className="text-black/30 dark:text-white/30 text-[11px] mt-1.5">Avg. organic traffic lift</div>
+                </div>
+                <div>
+                  <div className="text-[2rem] font-black text-black dark:text-white leading-none">92%</div>
+                  <div className="text-black/30 dark:text-white/30 text-[11px] mt-1.5">Clients ranking page 1</div>
+                </div>
+                <div>
+                  <div className="text-[2rem] font-black text-black dark:text-white leading-none">120+</div>
+                  <div className="text-black/30 dark:text-white/30 text-[11px] mt-1.5">SEO campaigns delivered</div>
+                </div>
+              </div>
+            </div>
+
+            {/* Right column — Interactive ranking dashboard */}
+            <div className="seo-fade hidden lg:flex flex-col items-center">
+              <div className="w-full max-w-[440px] rounded-2xl border border-gray-200 dark:border-white/[0.08] bg-gray-50 dark:bg-[#0d1225]/80 backdrop-blur-sm overflow-hidden shadow-xl dark:shadow-none">
+
+                {/* Dashboard header */}
+                <div className="flex items-center justify-between px-5 py-3 border-b border-gray-200 dark:border-white/[0.06] bg-gray-100/50 dark:bg-white/[0.02]">
+                  <div className="flex items-center gap-2">
+                    <div className="w-6 h-6 rounded-lg bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center">
+                      <BarChart3 className="w-3.5 h-3.5 text-white" />
+                    </div>
+                    <span className="text-[10px] font-bold text-black/50 dark:text-white/40 uppercase tracking-widest">Live Rankings</span>
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                    <span className="text-[9px] font-bold text-emerald-500 uppercase tracking-wider">Live</span>
+                  </div>
+                </div>
+
+                {/* Keyword rankings */}
+                <div className="divide-y divide-gray-200 dark:divide-white/[0.06]">
+                  {[
+                    { keyword: '"best digital agency"', rank: '#1', change: '+3', color: 'text-emerald-400', barW: '95%' },
+                    { keyword: '"seo services near me"', rank: '#2', change: '+5', color: 'text-cyan-400', barW: '88%' },
+                    { keyword: '"ecommerce seo agency"', rank: '#1', change: '+7', color: 'text-emerald-400', barW: '97%' },
+                    { keyword: '"web design company"', rank: '#3', change: '+2', color: 'text-cyan-400', barW: '82%' },
+                  ].map((item, i) => (
+                    <div key={i} className="px-5 py-3.5 group hover:bg-gray-100/50 dark:hover:bg-white/[0.02] transition-colors">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-black/60 dark:text-white/60 text-[13px]">{item.keyword}</span>
+                        <div className="flex items-center gap-2">
+                          <span className="text-[10px] text-emerald-500 font-bold bg-emerald-500/10 px-1.5 py-0.5 rounded">{item.change}</span>
+                          <span className={`${item.color} text-[13px] font-black flex items-center gap-0.5`}>
+                            {item.rank} <TrendingUp className="w-3 h-3" />
+                          </span>
+                        </div>
+                      </div>
+                      <div className="h-1 bg-gray-200 dark:bg-white/[0.06] rounded-full overflow-hidden">
+                        <div className="h-full bg-gradient-to-r from-cyan-400 to-blue-500 rounded-full transition-all duration-1000" style={{ width: item.barW }} />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                {/* AI visibility status */}
+                <div className="px-5 py-3 border-t border-gray-200 dark:border-white/[0.06]">
+                  <div className="flex items-center justify-between mb-3">
+                    <span className="text-[10px] font-bold text-black/35 dark:text-white/25 uppercase tracking-widest">AI Engine Visibility</span>
+                  </div>
+                  <div className="grid grid-cols-3 gap-2">
+                    {[
+                      { name: 'Google AI', status: 'Cited' },
+                      { name: 'ChatGPT', status: 'Indexed' },
+                      { name: 'Perplexity', status: 'Cited' },
+                    ].map((engine, i) => (
+                      <div key={i} className="rounded-lg bg-white dark:bg-white/[0.03] border border-gray-200 dark:border-white/[0.06] p-2 text-center">
+                        <div className="text-[9px] text-black/40 dark:text-white/30 mb-1">{engine.name}</div>
+                        <div className="text-[10px] font-bold text-emerald-500 flex items-center justify-center gap-1">
+                          {engine.status} <CheckCircle className="w-2.5 h-2.5" />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Bottom bar */}
+                <div className="px-5 py-3 bg-gray-100/50 dark:bg-white/[0.02] border-t border-gray-200 dark:border-white/[0.06] flex items-center justify-between">
+                  <p className="text-black/25 dark:text-white/20 text-[10px]">Tracked across Google, Bing &amp; AI engines</p>
+                  <div className="flex items-center gap-1">
+                    <div className="w-4 h-4 rounded bg-gray-200 dark:bg-white/[0.06]" />
+                    <div className="w-4 h-4 rounded bg-gray-200 dark:bg-white/[0.06]" />
+                    <div className="w-4 h-4 rounded bg-gray-200 dark:bg-white/[0.06]" />
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
+      </section>
 
-        <div className="bg-gray-50 dark:bg-[#0f0820] p-6 rounded-3xl border border-gray-200 dark:border-white/[0.08]">
-          <div className="text-sm text-vare-purple-light uppercase tracking-widest font-black mb-4">Top Keyword Targets</div>
-          <div className="flex flex-wrap gap-2">
-            {service.technologies.slice(0, 10).map((k, i) => (
-              <span key={i} className="px-3 py-2 rounded-full bg-gray-50 dark:bg-[#0f0820] border border-gray-200 dark:border-white/[0.08] text-gray-600 dark:text-white/60 text-xs font-black uppercase">{k}</span>
+      {/* ─── Tracking Bar ─── */}
+      <section className="py-5 border-y border-gray-200 dark:border-white/[0.04]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between">
+            <span className="text-black/20 dark:text-white/20 text-[11px] font-bold uppercase tracking-[0.2em] whitespace-nowrap">Ranking Growth Tracked Across</span>
+            <div className="hidden sm:flex items-center gap-8">
+              {['Google Search Console', 'SEMrush', 'Ahrefs', 'GA4', 'Bing Webmaster'].map((name, i) => (
+                <span key={i} className="text-black/40 dark:text-white/40 text-[11px] font-bold uppercase tracking-[0.15em] whitespace-nowrap">{name}</span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ─── Why SEO Looks Different in 2026 ─── */}
+      <section className="py-24 sm:py-28">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
+            {/* Left: label + heading + body paragraphs */}
+            <div className="lg:col-span-7 seo-fade">
+              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-8">
+                <span className="w-2 h-2 rounded-full bg-cyan-400" />
+                <span className="text-cyan-400">Our Approach</span>
+              </span>
+              <h2 className="text-3xl md:text-[2.75rem] font-black text-black dark:text-white  mb-8">
+                Why SEO Looks Different{' '}
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500">in 2026</span>
+              </h2>
+              <div className="space-y-6 text-[15px] leading-[1.85]">
+                <p className="text-black/50 dark:text-white/50">
+                  Search engine optimization used to mean one thing: rank higher in ten blue links. That world still exists, but it&apos;s no longer the whole picture. Google now answers a growing share of queries directly through AI Overviews, and a meaningful slice of research and purchase journeys now start inside ChatGPT, Gemini, or Perplexity instead of a search box.
+                </p>
+                <p className="text-black/40 dark:text-white/40">
+                  That shift doesn&apos;t replace traditional SEO — it raises the bar for it. The sites winning in 2026 are the ones with clean technical foundations, genuinely useful content, and clear topical authority, because that&apos;s exactly what both classic ranking algorithms and AI answer engines are trained to reward. Thin, keyword-stuffed pages lose ground on both fronts simultaneously.
+                </p>
+                <p className="text-black/40 dark:text-white/40">
+                  Our approach treats SEO as infrastructure, not a checklist. We fix the technical layer first — crawlability, site speed, structured data — because no amount of content will rank on a foundation Google can&apos;t read. From there, we build topical depth around the questions your customers are actually asking, and we structure that content so it&apos;s eligible for citation whether the result is a blue link or an AI-generated answer.
+                </p>
+              </div>
+            </div>
+
+            {/* Right: Old vs New comparison table */}
+            <div className="lg:col-span-5 seo-fade">
+              <div className="rounded-2xl border border-gray-200 dark:border-white/[0.08] overflow-hidden">
+                {/* Table header */}
+                <div className="grid grid-cols-2 divide-x divide-gray-200 dark:divide-white/[0.06]">
+                  <div className="px-6 py-4">
+                    <span className="text-black/70 dark:text-white/70 text-xs font-black uppercase tracking-[0.15em]">Old SEO Playbook</span>
+                  </div>
+                  <div className="px-6 py-4">
+                    <span className="text-cyan-400 text-xs font-black uppercase tracking-[0.15em]">2026 AI-Era SEO</span>
+                  </div>
+                </div>
+                {/* Table rows */}
+                {[
+                  ['Keyword density & exact-match phrasing', 'Search intent & entity-based topical depth'],
+                  ['Volume of backlinks over relevance', 'Authority signals & E-E-A-T credentialing'],
+                  ['Optimizing for the ten blue links only', 'Optimizing for SERPs and AI answer engines'],
+                  ['Generic, templated location pages', 'Genuinely differentiated, locally-relevant content'],
+                  ['One-time audit, infrequent updates', 'Continuous technical monitoring & iteration'],
+                ].map(([old, modern], i) => (
+                  <div key={i} className="grid grid-cols-2 divide-x divide-gray-200 dark:divide-white/[0.06] border-t border-gray-200 dark:border-white/[0.06]">
+                    <div className="px-6 py-4">
+                      <span className="text-black/35 dark:text-white/35 text-[13px] leading-snug">{old}</span>
+                    </div>
+                    <div className="px-6 py-4">
+                      <span className="text-black/60 dark:text-white/60 text-[13px] leading-snug">{modern}</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ─── Full-Stack SEO Engine ─── */}
+      <section className="py-24 sm:py-28 bg-gray-50 dark:bg-[#0d1225]/50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="seo-fade mb-14">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-8">
+              <span className="w-2 h-2 rounded-full bg-cyan-400" />
+              <span className="text-cyan-400">What&apos;s Included</span>
+            </span>
+            <h2 className="text-3xl md:text-[2.75rem] font-black text-black dark:text-white  mb-5">
+              A Full-Stack SEO Engine,{' '}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500 italic">Not Just Keywords</span>
+            </h2>
+            <p className="text-black/40 dark:text-white/40 max-w-2xl text-[15px] leading-relaxed">
+              Every engagement combines technical foundation, content authority, and off-page signals — the three pillars Google&apos;s current ranking systems weight most heavily.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            {[
+              { tag: 'SEO', title: 'Technical SEO Audit & Implementation', desc: 'Crawlability, indexability, Core Web Vitals, structured data, and rendering checks — fixed at the code level, not just flagged in a report.' },
+              { tag: 'KW', title: 'Keyword Research & Content Strategy', desc: 'Search-intent mapping across informational, commercial, and transactional queries, built into a content calendar your team can execute against.' },
+              { tag: 'ON', title: 'On-Page & Off-Page Optimization', desc: 'Title tags, internal linking architecture, topical clusters, and a white-hat backlink program that builds durable domain authority.' },
+              { tag: 'GBP', title: 'Local SEO & Google Business Setup', desc: 'Map-pack visibility, citation cleanup, and review velocity strategy for businesses competing on local and "near me" intent.' },
+              { tag: 'AI', title: 'AI Search & GEO Optimization', desc: 'Structuring content so it gets cited inside Google AI Overviews, ChatGPT, and Perplexity answers — the new front page of search.' },
+              { tag: 'RPT', title: 'Monthly Reporting & Performance Analysis', desc: 'Transparent ranking, traffic, and conversion reporting tied to revenue — not vanity metrics.' },
+            ].map((s, i) => (
+              <div key={i} className="seo-fade group p-7 rounded-2xl bg-white dark:bg-white/[0.02] shadow-sm dark:shadow-none border border-gray-200 dark:border-white/[0.06] hover:border-cyan-500/30 dark:hover:border-cyan-500/15 hover:bg-gray-50 dark:hover:bg-white/[0.04] transition-all duration-300">
+                <div className="w-10 h-10 rounded-xl bg-gray-100 dark:bg-[#1a1f35] border border-gray-200 dark:border-white/[0.08] flex items-center justify-center mb-5">
+                  <span className="text-cyan-400 text-[10px] font-black uppercase">{s.tag}</span>
+                </div>
+                <h3 className="text-black dark:text-white font-bold text-[15px] mb-2.5">{s.title}</h3>
+                <p className="text-black/40 dark:text-white/40 text-[13px] leading-[1.7]">{s.desc}</p>
+              </div>
             ))}
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+
+      {/* ─── SEO Built For Your Industry ─── */}
+      <section className="py-24 sm:py-28">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="seo-fade mb-14">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-8">
+              <span className="w-2 h-2 rounded-full bg-cyan-400" />
+              <span className="text-cyan-400">Industry-Specific SEO</span>
+            </span>
+            <h2 className="text-3xl md:text-[2.75rem] font-black text-black dark:text-white  mb-5">
+              SEO Built For{' '}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500 italic">Your Industry</span>
+            </h2>
+            <p className="text-black/40 dark:text-white/40 max-w-2xl text-[15px] leading-relaxed">
+              Generic SEO playbooks underperform. Each vertical has its own intent patterns, SERP features, and ranking factors — we build around them.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {[
+              {
+                tag: 'ECOMMERCE',
+                title: 'SEO for eCommerce',
+                desc: 'Product and category pages engineered to rank and convert, with merchant feed and schema fully aligned.',
+                bullets: ['Product schema & rich snippets', 'Category page architecture', 'Faceted navigation crawl control', 'Shopping feed optimization'],
+                stat: '+210%',
+                statLabel: 'organic revenue (avg.)',
+              },
+              {
+                tag: 'REAL ESTATE',
+                title: 'SEO for Real Estate',
+                desc: 'Hyperlocal visibility for listings, agents, and brokerages competing on neighborhood-level search intent.',
+                bullets: ['Neighborhood landing pages', 'IDX/MLS listing indexation', 'Local map-pack optimization', 'Agent & brokerage schema'],
+                stat: '+185%',
+                statLabel: 'qualified lead growth',
+              },
+              {
+                tag: 'HEALTHCARE',
+                title: 'SEO for Healthcare',
+                desc: 'YMYL-compliant content and E-E-A-T signals built for clinics, telehealth, and medical providers.',
+                bullets: ['E-E-A-T & author credentialing', 'HIPAA-aware content review', 'Provider & service schema', 'Local patient-intent targeting'],
+                stat: '+160%',
+                statLabel: 'patient inquiry growth',
+              },
+              {
+                tag: 'LOCAL BUSINESS',
+                title: 'Local SEO',
+                desc: 'Dominate the map pack and "near me" searches with citation, review, and on-site location strategy.',
+                bullets: ['Google Business Profile optimization', 'Citation building & cleanup', 'Review velocity strategy', 'Multi-location landing pages'],
+                stat: '+275%',
+                statLabel: 'map-pack impressions',
+              },
+            ].map((ind, i) => (
+              <div key={i} className="seo-fade group flex flex-col p-6 rounded-2xl bg-white dark:bg-white/[0.02] shadow-sm dark:shadow-none border border-gray-200 dark:border-white/[0.06] hover:border-cyan-500/30 dark:hover:border-cyan-500/15 transition-all">
+                <div className="text-[10px] text-cyan-400 uppercase tracking-[0.15em] font-bold mb-2">{ind.tag}</div>
+                <h3 className="text-black dark:text-white font-bold text-[15px] mb-3">{ind.title}</h3>
+                <p className="text-black/35 dark:text-white/35 text-[13px] leading-[1.7] mb-5">{ind.desc}</p>
+                <ul className="space-y-2 mb-auto">
+                  {ind.bullets.map((b, j) => (
+                    <li key={j} className="flex items-start gap-2 text-black/40 dark:text-white/40 text-[12px]">
+                      <span className="text-cyan-500/50 mt-px">→</span>
+                      <span>{b}</span>
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-6 pt-5 border-t border-gray-100 dark:border-white/[0.05]">
+                  <span className="text-cyan-400 text-lg font-black">{ind.stat}</span>
+                  <span className="text-black/30 dark:text-white/30 text-[11px] ml-1.5">{ind.statLabel}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ─── How We Take You to Page One ─── */}
+      <section className="py-24 sm:py-28 bg-gray-50 dark:bg-[#0d1225]/50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          {/* Header */}
+          <div className="seo-fade mb-14">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-8">
+              <span className="w-2 h-2 rounded-full bg-cyan-400" />
+              <span className="text-cyan-400">Our Process</span>
+            </span>
+            <h2 className="text-3xl md:text-[2.75rem] font-black text-black dark:text-white ">
+              How We Take You to{' '}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500 italic">Page One</span>
+            </h2>
+          </div>
+
+          {/* 4 Process Cards */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-20">
+            {[
+              { num: '01', label: 'AUDIT', title: 'Technical & Competitive Audit', desc: 'Full-site crawl, competitor gap analysis, and a prioritized fix list ranked by ranking impact.' },
+              { num: '02', label: 'STRATEGY', title: 'Keyword & Content Strategy', desc: 'Topical map built around real search intent and your highest-margin services.' },
+              { num: '03', label: 'EXECUTE', title: 'On-Page, Content & Links', desc: 'Continuous publishing, technical fixes, and authority-building link acquisition.' },
+              { num: '04', label: 'REPORT', title: 'Measure & Refine', desc: 'Monthly reporting tied to rankings, traffic, and revenue — with strategy adjusted every cycle.' },
+            ].map((step, i) => (
+              <div key={i} className="seo-fade p-6 rounded-2xl bg-white dark:bg-white/[0.02] shadow-sm dark:shadow-none border border-gray-200 dark:border-white/[0.06]">
+                <div className="text-cyan-400 text-[11px] font-black uppercase tracking-[0.12em] mb-5">
+                  {step.num} / {step.label}
+                </div>
+                <h3 className="text-black dark:text-white font-bold text-[15px] mb-3 leading-snug">{step.title}</h3>
+                <p className="text-black/35 dark:text-white/35 text-[13px] leading-[1.7]">{step.desc}</p>
+              </div>
+            ))}
+          </div>
+
+          {/* Stats Row */}
+          <div className="seo-fade border-t border-gray-200 dark:border-white/[0.06] pt-16">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+              {[
+                { value: '120+', label: 'SEO Campaigns Delivered' },
+                { value: '340%', label: 'Avg. Organic Traffic Growth' },
+                { value: '92%', label: 'Clients Reaching Page 1' },
+                { value: '4.9/5', label: 'Average Client Rating' },
+              ].map((s, i) => (
+                <div key={i} className="text-center">
+                  <div className="text-3xl md:text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-400">{s.value}</div>
+                  <div className="text-black/30 dark:text-white/30 text-[11px] mt-2">{s.label}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ─── Real Results, Real Revenue ─── */}
+      <section className="py-24 sm:py-28">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          {/* Header */}
+          <div className="seo-fade mb-14">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-8">
+              <span className="w-2 h-2 rounded-full bg-cyan-400" />
+              <span className="text-cyan-400">Performance Portfolio</span>
+            </span>
+            <h2 className="text-3xl md:text-[2.75rem] font-black text-black dark:text-white  mb-5">
+              Real Results,{' '}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500 italic">Real Revenue</span>
+            </h2>
+            <p className="text-black/40 dark:text-white/40 max-w-2xl text-[15px] leading-relaxed">
+              A sample of ranking and revenue outcomes delivered across eCommerce, real estate, and healthcare engagements.
+            </p>
+          </div>
+
+          {/* 3 Case Study Cards */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-12">
+            {[
+              {
+                tag: 'ECOMMERCE · SEO',
+                name: 'GlobalTech Retail Redesign',
+                desc: 'Full technical SEO overhaul plus category page rebuild for a multi-category online retailer.',
+                stats: [{ value: '+210%', label: 'Organic Revenue' }, { value: '+95', label: 'Page 1 Keywords' }],
+                quote: 'Our organic channel went from an afterthought to our top revenue driver in under six months.',
+                author: 'GlobalTech Retail Inc.',
+              },
+              {
+                tag: 'REAL ESTATE · LOCAL SEO',
+                name: 'Vanguard Realty Listings Portal',
+                desc: 'Neighborhood-level landing pages and local map-pack strategy across 12 metro markets.',
+                stats: [{ value: '+185%', label: 'Qualified Leads' }, { value: '+62', label: 'Map-Pack Rankings' }],
+                quote: 'We\'re now the top-ranked agency in three of our core neighborhoods.',
+                author: 'Vanguard Realty',
+              },
+              {
+                tag: 'HEALTHCARE · E-E-A-T',
+                name: 'CareSync Medical Platform',
+                desc: 'E-E-A-T content rebuild and provider schema rollout for a HIPAA-compliant telehealth platform.',
+                stats: [{ value: '+160%', label: 'Patient Inquiries' }, { value: '100K+', label: 'Monthly Sessions' }],
+                quote: 'VareWeb understood the compliance constraints and still delivered aggressive growth.',
+                author: 'CareSync Medical',
+              },
+            ].map((cs, i) => (
+              <div key={i} className="seo-fade flex flex-col p-7 rounded-2xl bg-white dark:bg-white/[0.02] shadow-sm dark:shadow-none border border-gray-200 dark:border-white/[0.06]">
+                {/* Tag */}
+                <div className="text-[10px] text-cyan-400 uppercase tracking-[0.15em] font-bold mb-3">{cs.tag}</div>
+                {/* Name */}
+                <h3 className="text-black dark:text-white font-bold text-[17px] mb-3">{cs.name}</h3>
+                {/* Description */}
+                <p className="text-black/35 dark:text-white/35 text-[13px] leading-[1.7] mb-6">{cs.desc}</p>
+                {/* Stats */}
+                <div className="flex items-end gap-6 mb-6">
+                  {cs.stats.map((s, j) => (
+                    <div key={j}>
+                      <div className="text-2xl font-black text-cyan-400 leading-none">{s.value}</div>
+                      <div className="text-black/25 dark:text-white/25 text-[10px] mt-1">{s.label}</div>
+                    </div>
+                  ))}
+                </div>
+                {/* Quote */}
+                <div className="mt-auto pt-5 border-t border-gray-100 dark:border-white/[0.05]">
+                  <p className="text-black/40 dark:text-white/40 text-[12px] leading-[1.7] italic mb-2">&ldquo;{cs.quote}&rdquo;</p>
+                  <p className="text-black/25 dark:text-white/25 text-[11px]">— {cs.author}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* CTA */}
+          <div className="seo-fade text-center">
+            <Link href="/portfolio" className="inline-flex items-center px-8 py-3.5 rounded-full border border-gray-200 dark:border-white/[0.1] text-black/80 dark:text-white/80 text-sm font-semibold hover:bg-gray-50 dark:hover:bg-white/[0.04] transition-all">
+              View All Case Studies
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* ─── Optimized for Google and the AI Engines ─── */}
+      <section className="py-24 sm:py-28 bg-gray-50 dark:bg-[#0d1225]/50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
+            {/* Left column */}
+            <div className="lg:col-span-7 seo-fade">
+              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-8">
+                <span className="w-2 h-2 rounded-full bg-cyan-400" />
+                <span className="text-cyan-400">Built For 2026</span>
+              </span>
+              <h2 className="text-3xl md:text-[2.75rem] font-black text-black dark:text-white  mb-6">
+                Optimized for Google{' '}
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500 italic">and the AI Engines</span>
+              </h2>
+              <p className="text-black/60 dark:text-white/45 text-[15px] leading-[1.8] mb-10 max-w-[540px]">
+                Search no longer ends at the ten blue links. We structure your content so it&apos;s eligible for citation inside AI Overviews, ChatGPT, Gemini, and Perplexity — while still winning the traditional SERP.
+              </p>
+              <ul className="space-y-4">
+                {[
+                  'Structured data & schema for AI parsing',
+                  'Answer-first content formatting for AI Overviews',
+                  'Entity & topical authority building',
+                  'Citation tracking across AI answer engines',
+                ].map((item, i) => (
+                  <li key={i} className="flex items-center gap-3 text-black/60 dark:text-white/45 text-[13px]">
+                    <CheckCircle className="w-4 h-4 text-emerald-400 flex-shrink-0" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Right column — status card */}
+            <div className="lg:col-span-5 seo-fade">
+              <div className="rounded-2xl border border-gray-200 dark:border-white/[0.08] overflow-hidden">
+                <div className="divide-y divide-gray-200 dark:divide-white/[0.06]">
+                  {[
+                    { label: 'Cited in Google AI Overview', value: 'Yes', color: 'text-emerald-400', dot: true },
+                    { label: 'Indexed in ChatGPT Search', value: 'Yes', color: 'text-emerald-400', dot: true },
+                    { label: 'Schema validation', value: 'Passed ✓', color: 'text-cyan-400', dot: false },
+                    { label: 'Core Web Vitals', value: 'All green ✓', color: 'text-emerald-400', dot: false },
+                    { label: 'E-E-A-T signal score', value: '94 / 100', color: 'text-cyan-400', dot: false },
+                  ].map((row, i) => (
+                    <div key={i} className="flex items-center justify-between px-6 py-4">
+                      <span className="text-black/60 dark:text-white/60 text-sm">{row.label}</span>
+                      <span className={`${row.color} text-sm font-bold flex items-center gap-1.5`}>
+                        {row.value}
+                        {row.dot && <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ─── Latest SEO Insights (Blog) ─── */}
+      <section className="py-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="seo-fade flex items-center justify-between mb-12">
+            <div>
+              <span className="text-cyan-400 text-[10px] font-bold uppercase tracking-widest mb-4 block">• From Our Blog</span>
+              <h2 className="text-3xl md:text-4xl font-black text-black dark:text-white leading-tight">
+                Latest SEO <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-400">Insights</span>
+              </h2>
+            </div>
+            <Link href="/blog" className="hidden sm:inline-flex items-center gap-2 text-cyan-400 text-sm font-bold hover:text-cyan-300 transition-colors">
+              View All Articles <ArrowUpRight className="w-4 h-4" />
+            </Link>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {blogPosts.map((post, i) => (
+              <Link key={i} href="/blog" className="seo-fade group p-6 rounded-2xl bg-white dark:bg-white/[0.02] shadow-sm dark:shadow-none border border-gray-200 dark:border-white/[0.06] hover:border-cyan-500/20 transition-all">
+                <div className="w-full h-40 rounded-xl bg-gradient-to-br from-cyan-500/10 to-blue-500/5 border border-gray-100 dark:border-white/[0.04] mb-5 flex items-center justify-center">
+                  <FileText className="w-8 h-8 text-cyan-400/30" />
+                </div>
+                <span className="text-cyan-400/60 text-[9px] font-bold uppercase tracking-widest">{post.category}</span>
+                <h3 className="text-black dark:text-white font-bold mt-2 leading-snug group-hover:text-cyan-400 transition-colors">{post.title}</h3>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ─── SEO FAQ ─── */}
+      <section className="py-24 sm:py-28 bg-gray-50 dark:bg-[#0d1225]/50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          {/* Header */}
+          <div className="seo-fade text-center mb-16">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-6">
+              <span className="w-2 h-2 rounded-full bg-cyan-400" />
+              <span className="text-cyan-400">Questions &amp; Answers</span>
+            </span>
+            <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-tight">
+              SEO{' '}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500">FAQ</span>
+            </h2>
+            <p className="text-black/40 dark:text-white/40 mt-4 text-[15px]">Straight answers to the questions we hear most often from new clients.</p>
+          </div>
+
+          {/* FAQ items — accordion open/close */}
+          <div className="space-y-0 divide-y divide-gray-200 dark:divide-white/[0.06]">
+            {[
+              {
+                q: 'How long does SEO take to show results?',
+                a: 'Most campaigns see measurable movement — improved rankings, indexation, and early traffic gains — within 60 to 90 days. Meaningful revenue impact typically builds over 4 to 6 months, since it depends on your starting domain authority, competition, and how quickly technical fixes get implemented.',
+              },
+              {
+                q: 'Do you guarantee page-1 rankings?',
+                a: 'No one can ethically guarantee specific rankings — Google\'s algorithm isn\'t something any agency controls. What we do guarantee is a transparent, data-driven process, full visibility into the work completed each month, and a track record of 92% of clients reaching page 1 for their priority keywords.',
+              },
+              {
+                q: 'How is AI-search optimization different from regular SEO?',
+                a: 'The technical foundation is the same — clean code, fast load times, structured data. What changes is content formatting. AI Overviews and chat-based engines favor clear, answer-first writing and well-marked-up entities. We build both into every engagement rather than treating AI visibility as a separate add-on.',
+              },
+              {
+                q: 'Will SEO work for my specific industry?',
+                a: 'SEO fundamentals apply across industries, but execution varies significantly — eCommerce lives or dies on category-page architecture, healthcare requires E-E-A-T and compliance-aware content, and local businesses depend on map-pack visibility. We tailor strategy to your vertical rather than running a one-size-fits-all playbook.',
+              },
+              {
+                q: 'What\'s included in monthly reporting?',
+                a: 'Keyword ranking movement, organic traffic and conversion trends, technical fixes completed, content published, and links acquired — all tied back to business impact rather than vanity metrics alone.',
+              },
+              {
+                q: 'Do I need a content budget separate from SEO?',
+                a: 'Content production is built into our SEO engagements rather than billed as a separate line item. If you need a significantly higher publishing volume than your plan covers, we\'ll scope that transparently before any extra work begins.',
+              },
+              {
+                q: 'Can you fix a previous SEO penalty or ranking drop?',
+                a: 'Yes. We start every recovery engagement with a full technical and backlink audit to identify the cause — whether that\'s a manual action, an algorithm update, or a technical regression — before building a remediation plan.',
+              },
+            ].map((faq, i) => (
+              <div key={i} className="seo-fade py-2">
+                <button
+                  onClick={() => setOpenFaq(openFaq === i ? null : i)}
+                  className="w-full flex items-center justify-between gap-4 py-5 text-left group"
+                >
+                  <h3 className={`font-bold text-[14px] transition-colors ${openFaq === i ? 'text-cyan-400' : 'text-black/80 dark:text-white/80 group-hover:text-cyan-400'}`}>{faq.q}</h3>
+                  <span className={`text-cyan-400 text-xl leading-none flex-shrink-0 transition-transform duration-300 ${openFaq === i ? 'rotate-45' : ''}`}>+</span>
+                </button>
+                <div className={`overflow-hidden transition-all duration-300 ease-in-out ${openFaq === i ? 'max-h-[300px] opacity-100 pb-5' : 'max-h-0 opacity-0'}`}>
+                  <p className="text-black/40 dark:text-white/40 text-[13px] leading-[1.8] max-w-2xl">{faq.a}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ─── CTA ─── */}
+      <section className="py-24">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <div className="seo-fade p-12 md:p-20 rounded-3xl bg-gradient-to-br from-gray-50 to-white dark:from-[#0d1225] dark:to-[#0a0e1a] border border-gray-200 dark:border-white/[0.06] relative overflow-hidden">
+            <div className="absolute top-0 right-0 w-[300px] h-[300px] bg-cyan-500/5 rounded-full blur-[120px]" />
+            <div className="relative z-10">
+              <h2 className="text-3xl md:text-5xl font-black text-black dark:text-white mb-6 leading-tight">
+                Ready to Own <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-400">Page One?</span>
+              </h2>
+              <p className="text-black/40 dark:text-white/40 max-w-xl mx-auto mb-10 leading-relaxed">
+                We&apos;ll show you the opportunities your competitors are missing with a complimentary SEO audit and strategic roadmap.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                <Link href="/contact" className="px-10 py-4 bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-bold text-sm rounded-xl hover:shadow-[0_10px_40px_rgba(6,182,212,0.3)] transition-all hover:-translate-y-0.5">
+                  Get Free SEO Audit
+                </Link>
+                <Link href="/pricing" className="px-10 py-4 bg-gray-100 dark:bg-white/5 text-black/80 dark:text-white/80 font-bold text-sm rounded-xl border border-gray-200 dark:border-white/10 hover:bg-gray-100 dark:hover:bg-white/10 transition-all flex items-center justify-center gap-2">
+                  View Our Plans <ArrowRight className="w-4 h-4" />
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
   );
 }

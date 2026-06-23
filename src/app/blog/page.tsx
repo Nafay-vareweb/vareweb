@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   description: 'Latest insights on web design, SEO, digital marketing, and technology from the VareWeb team.',
 };
 
-export default async function BlogListingPage() {
-  const blogs = await getPublishedBlogPosts(100);
+export default function BlogListingPage() {
+  const blogs = getPublishedBlogPosts(100);
   return <BlogListingClient blogs={blogs} />;
 }

@@ -7,7 +7,6 @@ import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 
 import Navigation from '@/components/Navigation';
-import ParticleBackground from '@/components/ParticleBackground';
 
 export default function NotFound() {
   const pageRef = useRef<HTMLDivElement>(null);
@@ -56,7 +55,6 @@ export default function NotFound() {
 
   return (
     <div ref={pageRef} className="min-h-screen bg-slate-50 dark:bg-[#0f0820] flex items-center justify-center px-4 py-12 relative overflow-hidden">
-      <ParticleBackground count={60} interactive={true} zIndex={5} theme="light" />
       {/* Subtle background decoration */}
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute top-20 left-10 w-72 h-72 bg-purple-400/[0.03] rounded-full blur-3xl" />

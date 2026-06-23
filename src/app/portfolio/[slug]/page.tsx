@@ -7,7 +7,6 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Navigation from '@/components/Navigation';
 import PageDecorations from '@/components/PageDecorations';
-import ParticleBackground from '@/components/ParticleBackground';
 import {
   ArrowLeft,
   ArrowRight,
@@ -93,7 +92,6 @@ export default function CaseStudyPage() {
             <div className="absolute bottom-10 right-10 w-96 h-96 bg-purple-400/10 rounded-full blur-3xl" />
           </div>
 
-          <ParticleBackground count={60} interactive={true} zIndex={5} />
 
           <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <Link

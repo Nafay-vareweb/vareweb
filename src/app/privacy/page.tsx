@@ -6,7 +6,6 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Navigation from '@/components/Navigation';
 import PageDecorations from '@/components/PageDecorations';
-import ParticleBackground from '@/components/ParticleBackground';
 import { Shield, ArrowRight, Mail, Phone, MapPin } from 'lucide-react';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -228,7 +227,6 @@ export default function PrivacyPage() {
             <div className="absolute top-20 left-10 w-72 h-72 bg-purple-500/10 rounded-full blur-3xl" />
             <div className="absolute bottom-10 right-10 w-96 h-96 bg-purple-400/10 rounded-full blur-3xl" />
           </div>
-          <ParticleBackground count={80} interactive={true} zIndex={5} />
           <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <span className="hero-anim inline-flex items-center px-3 py-1 rounded-full glass-effect text-white/90 text-sm font-medium mb-6 opacity-0">
               <Shield className="w-4 h-4 mr-1.5" /> Legal

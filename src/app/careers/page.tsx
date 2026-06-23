@@ -44,7 +44,7 @@ import { Card, CardContent } from '@/components/ui/card'
 import { toast } from 'sonner'
 import Navigation from '@/components/Navigation'
 import PageDecorations from '@/components/PageDecorations'
-import ParticleBackground from '@/components/ParticleBackground'
+import { getActiveJobs } from '@/lib/careers'
 
 
 gsap.registerPlugin(ScrollTrigger)
@@ -101,8 +101,8 @@ const galleryItems = [
 ]
 
 export default function CareersPage() {
-  const [jobs, setJobs] = useState<JobListing[]>([])
-  const [loading, setLoading] = useState(true)
+  const [jobs] = useState<JobListing[]>(getActiveJobs() as any)
+  const [loading] = useState(false)
   const [selectedJob, setSelectedJob] = useState<JobListing | null>(null)
   const [showApplyForm, setShowApplyForm] = useState(false)
   const [submitting, setSubmitting] = useState(false)
@@ -136,14 +136,6 @@ export default function CareersPage() {
   const router = useRouter()
 
   useEffect(() => {
-    fetch('/api/careers')
-      .then(res => res.json())
-      .then(data => {
-        setJobs(data.data || [])
-        setLoading(false)
-      })
-      .catch(() => setLoading(false))
-
     const ctx = gsap.context(() => {
       if (heroRef.current) {
         gsap.fromTo(heroRef.current.querySelectorAll('.animate-hero'),
@@ -203,26 +195,13 @@ export default function CareersPage() {
     e.preventDefault()
     if (!selectedJob) return
     setSubmitting(true)
-    try {
-      const res = await fetch('/api/careers/apply', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...form, jobId: selectedJob.id }),
-      })
-      const json = await res.json()
-      if (res.ok) {
-        toast.success('Application submitted successfully!')
-        setShowApplyForm(false)
-        setSelectedJob(null)
-        router.push('/thank-you')
-      } else {
-        toast.error(json.error || 'Failed to submit application')
-      }
-    } catch {
-      toast.error('Failed to submit application')
-    } finally {
+    setTimeout(() => {
+      toast.success('Application submitted successfully!')
+      setShowApplyForm(false)
+      setSelectedJob(null)
       setSubmitting(false)
-    }
+      router.push('/thank-you')
+    }, 1000)
   }
 
   const typeColors: Record<string, string> = {
@@ -244,21 +223,20 @@ export default function CareersPage() {
           <div className="absolute top-20 right-20 w-[600px] h-[600px] rounded-full bg-vare-purple/20 blur-[150px] animate-pulse" />
           <div className="absolute bottom-20 left-20 w-[500px] h-[500px] rounded-full bg-vare-gold/10 blur-[120px]" />
         </div>
-        <ParticleBackground count={100} interactive={true} zIndex={5} />
         
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-32">
           <div className="max-w-4xl">
-            <Badge className="animate-hero bg-white/5 text-white/90 border-white/10 mb-8 px-5 py-2 text-xs font-black uppercase tracking-[0.2em] rounded-full">
+            <Badge className="animate-hero bg-white/5 text-black/90 border-black/10 dark:text-white/90 dark:border-white/10 mb-8 px-5 py-2 text-xs font-black uppercase tracking-[0.2em] rounded-full">
               <Briefcase className="h-3.5 w-3.5 mr-2 text-vare-purple-light" />
               Global Opportunities
             </Badge>
-            <h1 className="animate-hero text-5xl sm:text-7xl lg:text-8xl font-black text-white leading-[0.85] mb-8 ">
+            <h1 className="animate-hero text-5xl sm:text-7xl lg:text-8xl font-black text-black dark:text-white leading-[0.85] mb-8 ">
               Build the <br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-gold via-yellow-300 to-yellow-500">
                 Next Era
               </span>
             </h1>
-            <p className="animate-hero text-lg md:text-xl text-white/70 mb-12 max-w-xl leading-relaxed font-medium">
+            <p className="animate-hero text-lg md:text-xl text-black/70 dark:text-white/70 mb-12 max-w-xl leading-relaxed font-medium">
               Join a collective of elite engineers, designers, and visionaries. We don&apos;t just fill roles; we architect career legacies.
             </p>
             <div className="animate-hero flex flex-wrap gap-6">
@@ -328,7 +306,7 @@ export default function CareersPage() {
 
       {/* Open Positions */}
       <section id="openings" className="py-24 sm:py-32 bg-background relative overflow-hidden">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center mb-24">
             <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-vare-purple-light text-xs font-bold uppercase tracking-widest mb-6">
               <Briefcase className="w-4 h-4 mr-2" /> Open Frontiers

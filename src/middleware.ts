@@ -1,12 +1,17 @@
 import { type NextRequest, NextResponse } from 'next/server'
-import { updateSession } from '@/utils/supabase/middleware'
 
 export async function middleware(request: NextRequest) {
-  const { supabase, response, user } = await updateSession(request)
-
   const { pathname } = request.nextUrl
-  
-  // Routes that require authentication
+
+  // Only run Supabase auth for admin routes
+  if (!pathname.startsWith('/admin')) {
+    return NextResponse.next()
+  }
+
+  // Lazy-load Supabase only for admin
+  const { updateSession } = await import('@/utils/supabase/middleware')
+  const { response, user } = await updateSession(request)
+
   const protectedRoutes = ['/admin/dashboard', '/admin/blogs', '/admin/resumes', '/admin/clients', '/admin/contact', '/admin/careers', '/admin/users', '/admin/profile']
   const isProtectedRoute = protectedRoutes.some(route => pathname.startsWith(route))
 
@@ -17,7 +22,6 @@ export async function middleware(request: NextRequest) {
       return NextResponse.redirect(loginUrl)
     }
 
-    // Role-based access
     const role = user.user_metadata?.role || 'ADMIN'
     const rolePermissions: Record<string, string[]> = {
       ADMIN: ['*'],
@@ -39,13 +43,6 @@ export async function middleware(request: NextRequest) {
 
 export const config = {
   matcher: [
-    /*
-     * Match all request paths except for the ones starting with:
-     * - _next/static (static files)
-     * - _next/image (image optimization files)
-     * - favicon.ico (favicon file)
-     * - Public assets
-     */
-    '/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
+    '/admin/:path*',
   ],
 }

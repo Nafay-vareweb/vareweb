@@ -3,7 +3,6 @@
 import Link from 'next/link';
 import { ArrowLeft, CheckCircle2, Home } from 'lucide-react';
 import Navigation from '@/components/Navigation';
-import ParticleBackground from '@/components/ParticleBackground';
 
 export default function ThankYouPage() {
   return (
@@ -17,7 +16,6 @@ export default function ThankYouPage() {
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-vare-gold/5 blur-[150px] rounded-full mix-blend-screen" />
         </div>
         
-        <ParticleBackground count={60} interactive={false} zIndex={1} />
 
         {/* Content */}
         <div className="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center mt-20">

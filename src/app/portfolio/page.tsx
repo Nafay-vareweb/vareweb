@@ -6,7 +6,6 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Navigation from '@/components/Navigation';
 import PageDecorations from '@/components/PageDecorations';
-import ParticleBackground from '@/components/ParticleBackground';
 import { portfolioItems, type PortfolioItem } from './data';
 import {
   ArrowRight,
@@ -339,7 +338,6 @@ function PortfolioContent() {
               }}
             />
           </div>
-          <ParticleBackground count={80} interactive={true} zIndex={5} />
 
           <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <span className="hero-anim inline-flex items-center px-4 py-2 rounded-full glass-effect text-white/90 text-sm font-medium mb-8 opacity-0">

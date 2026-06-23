@@ -7,7 +7,6 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Navigation from '@/components/Navigation';
 import PageDecorations from '@/components/PageDecorations';
-import ParticleBackground from '@/components/ParticleBackground';
 import {
   Mail, Phone, MapPin, Send, CheckCircle2,
   MessageCircle, Clock, ArrowRight, Calendar,
@@ -337,7 +336,6 @@ function ContactContent() {
             <div className="absolute top-20 left-10 w-72 h-72 bg-purple-500/10 rounded-full blur-3xl" />
             <div className="absolute bottom-20 right-10 w-96 h-96 bg-purple-400/10 rounded-full blur-3xl" />
           </div>
-          <ParticleBackground count={80} interactive={true} zIndex={5} />
           <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <span className="hero-anim inline-flex items-center px-3 py-1 rounded-full glass-effect text-white/90 text-sm font-medium mb-6 opacity-0">
               <MessageCircle className="w-4 h-4 mr-1.5" /> Get In Touch
@@ -709,7 +707,7 @@ function ContactContent() {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
               <div className="map-anim opacity-0">
                 <span className="text-vare-purple-light font-bold uppercase tracking-widest text-xs mb-4 block">Our Presence</span>
-                <h2 className="text-3xl md:text-5xl font-bold text-white mb-8">
+                <h2 className="text-3xl md:text-5xl font-bold text-black dark:text-white mb-8">
                   Visit Our <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple-light to-blue-400">Headquarters</span>
                 </h2>
 
@@ -719,8 +717,8 @@ function ContactContent() {
                       <MapPin className="w-6 h-6" />
                     </div>
                     <div>
-                      <h4 className="text-white font-bold text-lg mb-1">Global HQ</h4>
-                      <p className="text-white/60 leading-relaxed">5400 Preston Oaks Rd, Dallas, TX 75254, USA</p>
+                      <h4 className="text-black dark:text-white font-bold text-lg mb-1">Global HQ</h4>
+                      <p className="text-black/60 dark:text-white/60 leading-relaxed">5400 Preston Oaks Rd, Dallas, TX 75254, USA</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-6">
@@ -728,14 +726,14 @@ function ContactContent() {
                       <Clock className="w-6 h-6" />
                     </div>
                     <div>
-                      <h4 className="text-white font-bold text-lg mb-1">Business Hours</h4>
-                      <p className="text-white/60 leading-relaxed">Mon - Fri: 9:00 AM - 6:00 PM CST<br />Sat: 10:00 AM - 2:00 PM CST</p>
+                      <h4 className="text-black dark:text-white font-bold text-lg mb-1">Business Hours</h4>
+                      <p className="text-black/60 dark:text-white/60 leading-relaxed">Mon - Fri: 9:00 AM - 6:00 PM CST<br />Sat: 10:00 AM - 2:00 PM CST</p>
                     </div>
                   </div>
                 </div>
 
                 <div className="p-8 rounded-3xl glass-card border border-white/5 bg-gradient-to-br from-white/[0.03] to-transparent">
-                  <p className="text-white/80 italic text-lg leading-relaxed mb-6">
+                  <p className="text-black/80 dark:text-white/80  italic text-lg leading-relaxed mb-6">
                     &quot;Our doors are always open for visionary entrepreneurs looking to build something extraordinary.&quot;
                   </p>
                   <p className="text-vare-gold font-bold">— The VareWeb Team</p>

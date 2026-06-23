@@ -1,7 +1,6 @@
 "use client";
 import React, { useState } from "react";
 import PageDecorations from "@/components/PageDecorations";
-import ParticleBackground from "@/components/ParticleBackground";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -33,7 +32,6 @@ export default function NewsletterPage() {
   return (
     <div className="relative min-h-[70vh] flex flex-col justify-center items-center bg-background overflow-hidden">
       <PageDecorations />
-      <ParticleBackground className="absolute inset-0 z-0" />
       <div className="absolute inset-0 z-0 mesh-gradient-purple pointer-events-none" aria-hidden="true" />
       <main className="relative z-10 w-full flex flex-col items-center px-4 sm:px-6 lg:px-8 py-24 sm:py-32">
         <Badge className="glass-effect mb-6 px-5 py-2 text-base font-semibold tracking-wide flex items-center gap-2">

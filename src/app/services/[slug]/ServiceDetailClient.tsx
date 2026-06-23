@@ -5,7 +5,6 @@ import Link from 'next/link';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Navigation from '@/components/Navigation';
-import ParticleBackground from '@/components/ParticleBackground';
 import {
   Layers, ArrowRight, CheckCircle, Zap, Code, Search,
   BarChart3, BookOpen, ChevronDown, Target,
@@ -149,6 +148,20 @@ export default function ServiceDetailClient({ slug }: ServiceDetailClientProps) 
 
   const ServiceIcon = service.icon;
 
+  // Full-page layout variants replace the entire default template
+  const isFullPageLayout = service.layoutVariant === 'seo' || service.layoutVariant === 'webdesign';
+
+  if (isFullPageLayout && Variant) {
+    return (
+      <>
+        <Navigation />
+        <main>
+          <Variant service={service} />
+        </main>
+      </>
+    );
+  }
+
   return (
     <>
       <Navigation />
@@ -160,7 +173,6 @@ export default function ServiceDetailClient({ slug }: ServiceDetailClientProps) 
           <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-vare-purple/20 rounded-full blur-[120px] animate-pulse-slow" />
           <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-vare-gold/10 rounded-full blur-[100px] animate-pulse-slow" />
           
-          <ParticleBackground count={120} interactive={true} zIndex={5} />
           
           <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center mt-12">
             {/* Breadcrumb */}

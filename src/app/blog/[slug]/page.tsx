@@ -1,10 +1,16 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { getPublishedBlogBySlug } from '@/lib/blog';
+import { getPublishedBlogBySlug, getPublishedBlogPosts } from '@/lib/blog';
 import BlogPostClient from '@/app/blog/BlogPostClient';
 
-export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
-  const { blog } = await getPublishedBlogBySlug(params.slug);
+export function generateStaticParams() {
+  const posts = getPublishedBlogPosts(100);
+  return posts.map((p) => ({ slug: p.slug }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const { blog } = getPublishedBlogBySlug(slug);
 
   if (!blog) {
     return {
@@ -24,8 +30,9 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   };
 }
 
-export default async function BlogPostPage({ params }: { params: { slug: string } }) {
-  const { blog, recentBlogs } = await getPublishedBlogBySlug(params.slug);
+export default async function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const { blog, recentBlogs } = getPublishedBlogBySlug(slug);
   if (!blog) notFound();
 
   return <BlogPostClient blog={blog} recentBlogs={recentBlogs} />;

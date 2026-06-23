@@ -10,9 +10,6 @@ import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
 
 import { toast } from 'sonner'
-import dynamic from 'next/dynamic'
-
-const ParticleBackground = dynamic(() => import('./ParticleBackground'), { ssr: false })
 
 export default function Footer() {
   const pathname = usePathname()
@@ -82,14 +79,6 @@ export default function Footer() {
     <footer className="relative bg-gray-50 dark:bg-[#0a0612] text-black dark:text-white border-t border-gray-200 dark:border-white/[0.08] font-sans overflow-hidden">
       {/* Blinking White Particles */}
       <div className="absolute inset-0 w-full h-full pointer-events-none z-0">
-        <ParticleBackground
-          count={30}
-          opacity={{ min: 0.5 , max: 1 }}
-          connectLines={false}
-          theme="light"
-          color="#633585"
-          zIndex={0}
-        />
       </div>
       {/* Main Footer Content */}
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-12 lg:py-16">

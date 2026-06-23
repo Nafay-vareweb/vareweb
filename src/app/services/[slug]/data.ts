@@ -50,7 +50,7 @@ export const servicesData: ServiceData[] = [
   {
     slug: 'custom-web-design',
     title: 'Custom Web Design',
-    layoutVariant: 'portfolio',
+    layoutVariant: 'webdesign',
     badge: 'Bespoke Websites',
     icon: Monitor,
     color: 'from-purple-500 to-indigo-600',

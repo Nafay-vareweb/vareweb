@@ -102,7 +102,7 @@ function WebsiteTemplateScreen() {
       {/* Mini Hero */}
       <div className="px-4 py-10 text-center relative overflow-hidden">
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-32 bg-[#EC008C]/20 blur-2xl rounded-full" />
-        <h3 className="text-xl font-bold mb-3 leading-tight relative z-10">Future of Digital Innovation</h3>
+        <h3 className="text-xl font-bold mb-3 leading-tight relative z-10 text-white">Future of Digital Innovation</h3>
         <p className="text-[10px] text-white/50 mb-5 px-2 relative z-10">Creating high-end digital solutions for modern brands and startups.</p>
         <div className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#EC008C] to-[#633585] text-[9px] font-bold shadow-lg shadow-[#EC008C]/20 relative z-10">
           Get Started <ChevronRight className="w-3 h-3" />

@@ -190,6 +190,11 @@
   --sidebar-ring: #7c4dbb;
 }
 
+/* SSR: show content immediately before JS hydration, GSAP will override after mount */
+html:not(.js-ready) .opacity-0 {
+  opacity: 1 !important;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -720,8 +725,11 @@
   }
 }
 
-/* Smooth scroll */
+/* Smooth scroll only for anchor links, not page navigation */
 html {
+  scroll-behavior: auto;
+}
+html:has(:target) {
   scroll-behavior: smooth;
 }
 
