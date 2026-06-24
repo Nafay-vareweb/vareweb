@@ -310,7 +310,7 @@ export default function PhoneMockup() {
           <div className="absolute bottom-2 left-1/2 -translate-x-1/2 w-[100px] h-1 bg-white/30 rounded-full z-20" />
         </div>
         <div className="flex justify-center gap-2 mt-5">
-          {[0,1,2,3,4].map(i=><button key={i} onClick={()=>goTo(i)} className={`h-2 rounded-full transition-all duration-500 ${i===active?'w-8 bg-gradient-to-r from-[#EC008C] to-[#633585]':'w-2 bg-white/20 hover:bg-white/40'}`} aria-label={`Screen ${i+1}`} />)}
+          {[0,1,2,3,4].map(i=><button key={i} onClick={()=>goTo(i)} className={`h-2 rounded-full transition-all duration-500 ${i===active?'w-7 bg-gradient-to-r from-[#EC008C] to-[#633585]':'w-2 bg-white/20 hover:bg-white/40'}`} aria-label={`Screen ${i+1}`} />)}
         </div>
       </div>
     </div>
