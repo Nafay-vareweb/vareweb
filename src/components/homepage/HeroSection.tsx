@@ -89,7 +89,7 @@ export default function HeroSection() {
             <Sparkles className="relative z-10 w-4 h-4 text-amber-300 animate-pulse" />
           </button>
       </div>
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-2 mt-6 w-full pb-20 lg:pb-8">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-2 mt-6 w-full [@media(width:1024px)]:px-10 pb-20 lg:pb-8">
         <div className="grid grid-cols-1 xl:grid-cols-2 gap-10 xl:gap-16 items-center">
           {/* Left Column */}
           <div className="text-left">
@@ -107,7 +107,7 @@ export default function HeroSection() {
                 <button
                   type="button"
                   onClick={() => setModalOpen(true)}
-                  className="group relative inline-flex items-center gap-3 px-6 [@media(width:1024px)]:px-10 py-3.5 rounded-2xl bg-gradient-to-r from-[#EC008C] to-[#633585] text-white font-black cursor-pointer overflow-hidden border border-white/20 shadow-[0_0_30px_rgba(236,0,140,0.3)] transition-all hover:shadow-[0_0_50px_rgba(236,0,140,0.5)] hover:-translate-y-1 active:scale-95 lg:hidden"
+                  className="group relative inline-flex items-center gap-3 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-[#EC008C] to-[#633585] text-white font-black cursor-pointer overflow-hidden border border-white/20 shadow-[0_0_30px_rgba(236,0,140,0.3)] transition-all hover:shadow-[0_0_50px_rgba(236,0,140,0.5)] hover:-translate-y-1 active:scale-95 lg:hidden"
                 >
                   <div className="absolute inset-0 bg-white/20 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-in-out" />
                   <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-2xl bg-gradient-to-r from-[#EC008C] to-[#633585] -z-10" />
