@@ -84,7 +84,7 @@ export default function HowItWorksSection() {
         </div>
 
         {/* Accordion Layout */}
-        <div className="flex flex-col md:flex-row gap-4 h-[600px] md:h-[500px]">
+        <div className="flex flex-col md:flex-row gap-4 h-[800px] md:h-[500px]">
           {reasons.map((reason, i) => (
             <div
               key={i}
@@ -111,14 +111,14 @@ export default function HowItWorksSection() {
                     activeIndex === i ? 'opacity-0 pointer-events-none' : 'opacity-100'
                   }`}
                 >
-                  <h3 className="text-white dark:text-white font-black uppercase tracking-[0.2em] whitespace-nowrap -rotate-90 text-sm md:text-base opacity-40 group-hover:opacity-100 transition-opacity">
+                  <h3 className="text-white dark:text-white font-black uppercase tracking-[0.2em] whitespace-nowrap md:rotate-90 text-sm md:text-base opacity-40 group-hover:opacity-100 transition-opacity">
                     {reason.title}
                   </h3>
                 </div>
 
                 {/* Expanded State Content */}
                 <div className={`transition-all duration-700 delay-100 ${activeIndex === i ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
-                  <div className="w-12 h-12 rounded-xl bg-gray-100 dark:bg-white/10 backdrop-blur-md border border-gray-200 dark:border-white/20 flex items-center justify-center mb-6">
+                  <div className="w-14 h-14 rounded-xl bg-gray-100 dark:bg-white/10 backdrop-blur-md border border-gray-200 dark:border-white/20 flex items-center justify-center mb-6">
                     <reason.icon className="w-6 h-6 text-black dark:text-white" />
                   </div>
                   <h3 className="text-3xl font-black text-white dark:text-white mb-4 tracking-tight">{reason.title}</h3>

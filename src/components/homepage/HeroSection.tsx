@@ -27,19 +27,6 @@ export default function HeroSection() {
   const { resolvedTheme } = useTheme();
   const discountRef = useRef<HTMLDivElement>(null);
 
-  const particles = useMemo(
-    () =>
-      Array.from({ length: 50 }).map(() => ({
-        width: `${Math.random() * 4 + 2}px`,
-        height: `${Math.random() * 4 + 2}px`,
-        top: `${Math.random() * 100}%`,
-        left: `${Math.random() * 100}%`,
-        animationDelay: `${Math.random() * 5}s`,
-        animationDuration: `${Math.random() * 10 + 10}s`,
-        opacity: Math.random() * 1 + 1,
-      })),
-    []
-  );
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -89,36 +76,7 @@ export default function HeroSection() {
 
   return (
     <section id="hero" ref={sectionRef} className="relative min-h-screen flex items-center overflow-hidden pt-32 sm:pt-40" style={{ background: mounted && resolvedTheme === 'dark' ? 'linear-gradient(135deg, #1a0a2e 0%, #2d1252 40%, #633585 100%)' : 'linear-gradient(135deg, #f8f6ff 0%, #ede5ff 40%, #e0d4f5 100%)' }}>
-      {/* Background effects */}
-      <div className="absolute inset-0">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(236,0,140,0.15),transparent_50%)]" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,rgba(99,53,133,0.3),transparent_50%)]" />
-        <div className="absolute inset-0 opacity-[0.03]" style={{ backgroundImage: 'linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)', backgroundSize: '60px 60px' }} />
-        
-        {/* Floating Particles */}
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          {particles.map((particle, i) => (
-            <div key={i}
-              className="absolute rounded-full bg-black/10 dark:bg-white/20 blur-[1px] animate-float-particle"
-              style={{
-                width: particle.width,
-                height: particle.height,
-                top: particle.top,
-                left: particle.left,
-                animationDelay: particle.animationDelay,
-                animationDuration: particle.animationDuration,
-                opacity: particle.opacity,
-              }}
-            />
-          ))}
-        </div>
-
-        {/* Floating orbs */}
-        <div className="absolute top-[15%] left-[10%] w-[300px] h-[300px] rounded-full opacity-20 blur-[80px]" style={{ background: 'radial-gradient(circle, rgba(236,0,140,0.5), transparent 70%)', animation: 'float-slow 12s ease-in-out infinite' }} />
-        <div className="absolute top-[60%] right-[5%] w-[250px] h-[250px] rounded-full opacity-15 blur-[70px]" style={{ background: 'radial-gradient(circle, rgba(99,53,133,0.5), transparent 70%)', animation: 'float-slow 15s ease-in-out infinite 3s' }} />
-        <div className="absolute bottom-[20%] left-[40%] w-[200px] h-[200px] rounded-full opacity-10 blur-[60px]" style={{ background: 'radial-gradient(circle, rgba(236,0,140,0.4), transparent 70%)', animation: 'float-slow 18s ease-in-out infinite 6s' }} />
-      </div>
-
+    
       <div ref={discountRef} className="hidden lg:flex absolute top-1/2 -translate-y-1/2 opacity-0">
           <button
             type="button"
@@ -131,7 +89,7 @@ export default function HeroSection() {
             <Sparkles className="relative z-10 w-4 h-4 text-amber-300 animate-pulse" />
           </button>
       </div>
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-4 mt-6 w-full pb-20 lg:pb-8">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-2 mt-6 w-full pb-20 lg:pb-8">
         <div className="grid grid-cols-1 xl:grid-cols-2 gap-10 xl:gap-16 items-center">
           {/* Left Column */}
           <div className="text-left">
@@ -149,7 +107,7 @@ export default function HeroSection() {
                 <button
                   type="button"
                   onClick={() => setModalOpen(true)}
-                  className="group relative inline-flex items-center gap-3 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-[#EC008C] to-[#633585] text-white font-black cursor-pointer overflow-hidden border border-white/20 shadow-[0_0_30px_rgba(236,0,140,0.3)] transition-all hover:shadow-[0_0_50px_rgba(236,0,140,0.5)] hover:-translate-y-1 active:scale-95 lg:hidden"
+                  className="group relative inline-flex items-center gap-3 px-6 [@media(width:1024px)]:px-10 py-3.5 rounded-2xl bg-gradient-to-r from-[#EC008C] to-[#633585] text-white font-black cursor-pointer overflow-hidden border border-white/20 shadow-[0_0_30px_rgba(236,0,140,0.3)] transition-all hover:shadow-[0_0_50px_rgba(236,0,140,0.5)] hover:-translate-y-1 active:scale-95 lg:hidden"
                 >
                   <div className="absolute inset-0 bg-white/20 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-in-out" />
                   <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-2xl bg-gradient-to-r from-[#EC008C] to-[#633585] -z-10" />

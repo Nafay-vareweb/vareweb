@@ -69,15 +69,15 @@ export default function MobileAppLayout({ service }: { service: ServiceData }) {
               {/* Stats */}
               <div className="ma-fade flex items-end gap-12">
                 <div>
-                  <div className="text-[2rem] font-black text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light leading-none">90+</div>
+                  <div className="text-[1.4rem] md:text-[2rem] font-black text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light leading-none">90+</div>
                   <div className="text-black/30 dark:text-white/30 text-[11px] mt-1.5">Apps shipped to production</div>
                 </div>
                 <div>
-                  <div className="text-[2rem] font-black text-black dark:text-white leading-none">4.7★</div>
+                  <div className="text-[1.4rem] md:text-[2rem] font-black text-black dark:text-white leading-none">4.7★</div>
                   <div className="text-black/30 dark:text-white/30 text-[11px] mt-1.5">Avg. App Store rating</div>
                 </div>
                 <div>
-                  <div className="text-[2rem] font-black text-black dark:text-white leading-none">3–5mo</div>
+                  <div className="text-[1.4rem] md:text-[2rem] font-black text-black dark:text-white leading-none">3–5mo</div>
                   <div className="text-black/30 dark:text-white/30 text-[11px] mt-1.5">Avg. build to launch</div>
                 </div>
               </div>
@@ -87,7 +87,7 @@ export default function MobileAppLayout({ service }: { service: ServiceData }) {
             <div className="ma-fade flex justify-center">
               <div className="relative w-[240px] sm:w-[260px]">
                 {/* Build badge */}
-                <div className="absolute -left-4 sm:-left-28 top-6 z-10 inline-flex items-center gap-2 px-3 sm:px-4 py-2 rounded-full border border-gray-200 dark:border-white/[0.08] bg-white dark:bg-[#0d1225] shadow-lg dark:shadow-none text-[11px]">
+                <div className="absolute -left-20 md:-left-28 top-6 z-10 inline-flex items-center gap-2 px-3 sm:px-4 py-2 rounded-full border border-gray-200 dark:border-white/[0.08] bg-white dark:bg-[#0d1225] shadow-lg dark:shadow-none text-[11px]">
                   <span className="w-2 h-2 rounded-full bg-emerald-400" />
                   <span className="text-black dark:text-white font-bold">Build passing</span>
                 </div>
@@ -195,7 +195,7 @@ export default function MobileAppLayout({ service }: { service: ServiceData }) {
                 </div>
 
                 {/* Rating badge */}
-                <div className="absolute -right-4 sm:-right-24 bottom-8 z-10 inline-flex items-center gap-2 px-3 sm:px-4 py-2 rounded-full border border-gray-200 dark:border-white/[0.08] bg-white dark:bg-[#0d1225] shadow-lg dark:shadow-none text-[11px]">
+                <div className="absolute -right-20 md:-right-30 -bottom-4  md:bottom-8 z-10 inline-flex items-center gap-2 px-3 sm:px-4 py-2 rounded-full border border-gray-200 dark:border-white/[0.08] bg-white dark:bg-[#0d1225] shadow-lg dark:shadow-none text-[11px]">
                   <span className="w-2 h-2 rounded-full bg-emerald-400" />
                   <span className="text-black dark:text-white font-bold">4.8★ · 2.1K reviews</span>
                 </div>

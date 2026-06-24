@@ -1428,79 +1428,79 @@ section {
    Covers 25+ devices: 320px → 2560px
    ============================================================ */
 
-/* ---- Ultra-small phones: 320px (iPhone SE gen1, Galaxy A01, Moto E) ---- */
+/* ---- Ultra-small phones: 320px (iPhone SE gen1, Galaxy A01, Moto E) ----
 @media (max-width: 360px) {
-  html {
-    font-size: 14px;
-  }
+   font-size: 14px;
+  }  html {
+ 
   .text-5xl { font-size: clamp(1.75rem, 8vw, 2.5rem); }
   .text-6xl { font-size: clamp(2rem, 9vw, 3rem); }
   .text-7xl { font-size: clamp(2.25rem, 10vw, 3.5rem); }
   .text-8xl { font-size: clamp(2.5rem, 11vw, 4rem); }
-  /* Accordion / offer cards — allow natural height on tiny phones */
+  /* Accordion / offer cards — allow natural height on tiny phones 
   .flex.flex-col.md\:flex-row.gap-4 {
     flex-direction: column !important;
     height: auto !important;
     min-height: unset !important;
   }
-}
+} */
 
-/* ---- Small phones: 360px (Galaxy S20 FE, Pixel 4a, Redmi Note) ---- */
+/* ---- Small phones: 360px (Galaxy S20 FE, Pixel 4a, Redmi Note) ----
 @media (min-width: 361px) and (max-width: 390px) {
   .text-5xl { font-size: clamp(1.85rem, 7.5vw, 2.75rem); }
   .text-7xl { font-size: clamp(2.5rem, 9vw, 3.75rem); }
   .text-8xl { font-size: clamp(2.75rem, 10vw, 4.25rem); }
-}
+} */
 
-/* ---- Standard phones: 390–430px (iPhone 14, 15, Pro Max, Galaxy S22+) ---- */
+/* ---- Standard phones: 390–430px (iPhone 14, 15, Pro Max, Galaxy S22+) ----
 @media (min-width: 391px) and (max-width: 430px) {
   .text-7xl { font-size: clamp(2.75rem, 8.5vw, 4rem); }
   .text-8xl { font-size: clamp(3rem, 9.5vw, 4.5rem); }
-}
+} */
 
-/* ---- Large phones / mini-tablets: 430–540px (iPhone Plus, Galaxy Z Fold open) ---- */
+/* ---- Large phones / mini-tablets: 430–540px (iPhone Plus, Galaxy Z Fold open) ----
 @media (min-width: 431px) and (max-width: 540px) {
   .text-7xl { font-size: clamp(3rem, 8vw, 4.25rem); }
   .text-8xl { font-size: clamp(3.25rem, 9vw, 4.75rem); }
-}
+} */
 
-/* ---- Small tablets / large fold: 540–767px (Surface Duo, Galaxy Tab S FE) ---- */
+/* ---- Small tablets / large fold: 540–767px (Surface Duo, Galaxy Tab S FE) ----
 @media (min-width: 541px) and (max-width: 767px) {
   .text-7xl { font-size: clamp(3.5rem, 7vw, 5rem); }
   .text-8xl { font-size: clamp(3.75rem, 8vw, 5.5rem); }
-}
+} */
 
-/* ---- Tablets: 768–1023px (iPad Mini, iPad 10th gen, Galaxy Tab A8) ---- */
+/* ---- Tablets: 768–1023px (iPad Mini, iPad 10th gen, Galaxy Tab A8) ----
 @media (min-width: 768px) and (max-width: 1023px) {
   .text-8xl { font-size: clamp(4rem, 7.5vw, 6rem); }
-}
+} */
 
-/* ---- Large tablets / small laptops: 820px (iPad Air 11", Surface Pro) ---- */
+/* ---- Large tablets / small laptops: 820px (iPad Air 11", Surface Pro) ----
 @media (min-width: 820px) and (max-width: 1023px) {
   .text-8xl { font-size: clamp(4.5rem, 7vw, 6.5rem); }
-}
+} */
 
-/* ---- Laptops: 1024–1279px (iPad Pro 12.9, MacBook Air 11) ---- */
+/* ---- Laptops: 1024–1279px (iPad Pro 12.9, MacBook Air 11) ----
 @media (min-width: 1024px) and (max-width: 1279px) {
-  /* Services section preview — shrink for smaller laptop screens */
+  /* Services section preview — shrink for smaller laptop screens 
   .service-preview-pane {
     height: 550px !important;
   }
-}
+} */
 
-/* ---- Standard laptops: 1280–1439px (MacBook Air 13", Dell XPS 13) ---- */
+/* ---- Standard laptops: 1280–1439px (MacBook Air 13", Dell XPS 13) ----
 @media (min-width: 1280px) and (max-width: 1439px) {
-  /* Comfortable desktop scale — no overrides needed */
-}
+  /* Comfortable desktop scale — no overrides needed 
+} */
 
-/* ---- Large laptops / monitors: 1440–1919px (MacBook Pro 14/16, 1440p monitor) ---- */
+/* ---- Large laptops / monitors: 1440–1919px (MacBook Pro 14/16, 1440p monitor) ----
 @media (min-width: 1440px) and (max-width: 1919px) {
   .max-w-7xl {
     max-width: 1320px;
   }
-}
+} */
 
-/* ---- Full HD desktops: 1920px (1080p monitors) ---- */
+/* ---- Full HD desktops: 1920px (1080p monitors) ----
 @media (min-width: 1920px) and (max-width: 2559px) {
   body {
     font-size: 17px;
@@ -1508,9 +1508,9 @@ section {
   .max-w-7xl {
     max-width: 1600px;
   }
-}
+} */
 
-/* ---- 2K / 4K large screens: 2560px+ (Studio Display, LG 27UK850) ---- */
+/* ---- 2K / 4K large screens: 2560px+ (Studio Display, LG 27UK850) ----
 @media (min-width: 2560px) {
   body {
     font-size: 18px;
@@ -1521,9 +1521,9 @@ section {
   html {
     font-size: 18px;
   }
-}
+} */
 
-/* ---- Universal: prevent horizontal overflow at ANY width ---- */
+/* ---- Universal: prevent horizontal overflow at ANY width ----
 *,
 *::before,
 *::after {
@@ -1536,11 +1536,11 @@ svg,
 canvas {
   max-width: 100%;
   height: auto;
-}
+} */
 
-/* ---- Offers/Reason accordion: fix h-[600px] on small phones ---- */
+/* ---- Offers/Reason accordion: fix h-[600px] on small phones ----
 @media (max-width: 767px) {
-  /* The flex container with fixed height in OffersSection */
+  /* The flex container with fixed height in OffersSection 
   .flex.flex-col.md\:flex-row.h-\[600px\],
   .flex.flex-col.md\:flex-row {
     height: auto !important;
@@ -1552,23 +1552,23 @@ canvas {
     min-height: 80px;
     height: auto !important;
   }
-  /* When active, give it more room */
+  /* When active, give it more room 
   .reason-segment.flex-\[4\],
   .reason-segment.flex-\[5\] {
     min-height: 300px !important;
     flex: none !important;
   }
-}
+} */
 
-/* ---- Services preview panel: fix 700px height on small screens ---- */
+/* ---- Services preview panel: fix 700px height on small screens ----
 @media (max-width: 1023px) {
   .lg\:block.sticky.top-32 {
     position: relative !important;
     top: auto !important;
   }
-}
+} */
 
-/* ---- Safe area support for notched devices ---- */
+/* ---- Safe area support for notched devices ----
 @supports (padding: env(safe-area-inset-bottom)) {
   body {
     padding-left: env(safe-area-inset-left);
@@ -1578,9 +1578,9 @@ canvas {
   footer {
     padding-bottom: env(safe-area-inset-bottom);
   }
-}
+} */
 
-/* ---- Landscape phone fix ---- */
+/* ---- Landscape phone fix ----
 @media (max-height: 500px) and (orientation: landscape) {
   .min-h-screen {
     min-height: auto !important;
@@ -1588,21 +1588,21 @@ canvas {
   .pt-32 {
     padding-top: 5rem !important;
   }
-}
+} */
 
-/* ---- Foldable devices: Galaxy Z Fold, Duo ---- */
+/* ---- Foldable devices: Galaxy Z Fold, Duo ----
 @media (min-width: 280px) and (max-width: 320px) {
   html { font-size: 13px; }
   .text-5xl { font-size: 1.5rem; }
   .text-6xl { font-size: 1.75rem; }
   .text-7xl { font-size: 2rem; }
   .px-4 { padding-left: 0.75rem !important; padding-right: 0.75rem !important; }
-}
+} */
 
-/* ---- Touch device optimizations ---- */
+/* ---- Touch device optimizations ----
 @media (hover: none) and (pointer: coarse) {
   button, a, [role="button"] {
     min-height: 44px;
     min-width: 44px;
   }
-}
+} */

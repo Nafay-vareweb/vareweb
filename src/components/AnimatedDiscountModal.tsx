@@ -172,7 +172,7 @@ export default function AnimatedDiscountModal({
               </button>
 
               {/* Left Side: Image / Visuals */}
-              <div className="relative w-full lg:w-1/2 h-56 sm:h-64 lg:h-auto min-h-[220px] lg:min-h-0 bg-black overflow-hidden shrink-0">
+              <div className="relative w-full lg:w-1/2 h-56 sm:h-70 lg:h-auto min-h-[220px] lg:min-h-0 bg-black overflow-hidden shrink-0">
                 <Image 
                   src="/modal-discount.png"
                   alt="30% OFF Special Promotion"
@@ -196,7 +196,7 @@ export default function AnimatedDiscountModal({
                     initial={{ y: 20, opacity: 0 }}
                     animate={{ y: 0, opacity: 1 }}
                     transition={{ delay: 0.3 }}
-                    className="text-4xl lg:text-6xl font-black text-white mb-4 leading-[1.1]"
+                    className="text-3xl lg:text-5xl font-black text-white mb-2 leading-[1.1] mt-2" 
                   >
                     MIND <br className="hidden lg:block"/>
                     <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-[#EC008C]">BLOWING</span> <br className="hidden lg:block"/>
@@ -239,7 +239,7 @@ export default function AnimatedDiscountModal({
                   <button 
                     disabled={isSubmitting}
                     type="submit" 
-                    className={`w-full mt-6 text-white font-black text-lg py-5 rounded-2xl flex items-center justify-center gap-3 transition-all duration-300 relative overflow-hidden ${
+                    className={`w-full mt-6 text-white font-black text-sm py-5 rounded-2xl flex items-center justify-center gap-3 transition-all duration-300 relative overflow-hidden ${
                       isSubmitting 
                         ? 'bg-gray-100 border border-[#EC008C]/30 text-gray-400 scale-95'
                         : 'bg-gradient-to-r from-cyan-500 to-[#EC008C] hover:opacity-90 hover:scale-[1.02] shadow-[0_10px_30px_rgba(236,0,140,0.3)]'
