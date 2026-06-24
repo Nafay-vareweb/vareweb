@@ -25,6 +25,35 @@ export interface PortfolioItem {
 
 export const portfolioItems: PortfolioItem[] = [
   {
+    slug: 'aurelio-home',
+    title: 'Aurelio Home',
+    categories: ['Web Design'],
+    description: 'A dated storefront became Aurelio\'s best salesperson.',
+    gradient: 'from-amber-600 via-orange-700 to-rose-800',
+    pattern: 'radial-gradient(circle at 30% 70%, rgba(255,255,255,0.06) 0%, transparent 50%)',
+    challenge: 'Aurelio Home, a Dallas-based furniture and interior design brand, came to us with a five-year-old WordPress site that no longer matched the quality of their showroom — or their prices. Here\'s how we rebuilt it from the ground up.',
+    solution: 'We rebuilt the site from the ground up on Webflow with a custom CMS, focusing on visual storytelling, product photography integration, and a seamless quote-request flow.',
+    results: ['+210% organic traffic within 90 days', '+65% quote requests from the website', 'Page load time dropped from 8s to 1.4s', 'Bounce rate reduced by 48%'],
+    client: 'Aurelio Home',
+    techStack: ['Webflow', 'Custom CMS', 'GSAP', 'Figma', 'Google Analytics 4', 'Cloudflare'],
+    process: [
+      { step: '01', title: 'Discovery', description: 'Showroom visit, competitor audit, and customer journey mapping.' },
+      { step: '02', title: 'Design', description: 'High-fidelity Figma mockups with editorial-style layouts.' },
+      { step: '03', title: 'Development', description: 'Webflow build with custom CMS collections.' },
+      { step: '04', title: 'Launch', description: 'SEO migration, 301 redirects, and performance monitoring.' },
+    ],
+    gallery: [
+      'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&q=80&w=1200',
+      'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&q=80&w=1200',
+      'https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&q=80&w=1200',
+    ],
+    testimonial: {
+      quote: 'The new site finally feels like walking into our showroom. Customers tell us they already know what they want before they visit.',
+      author: 'Marco Aurelio',
+      role: 'Founder, Aurelio Home'
+    }
+  },
+  {
     slug: 'e-commerce-platform',
     title: 'E-Commerce Platform',
     categories: ['Web Design', 'eCommerce'],

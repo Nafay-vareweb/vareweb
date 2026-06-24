@@ -1,15 +1,18 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState, useMemo } from 'react';
 import Link from 'next/link';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Navigation from '@/components/Navigation';
-import PageDecorations from '@/components/PageDecorations';
-import { ArrowRight, FileText, Calendar, User, Mail, Send, Star, Target } from 'lucide-react';
+import { ArrowRight, FileText, Calendar, User, Mail, Send, Star, ChevronDown } from 'lucide-react';
 import { BlogPost } from '@/lib/blog';
+import { Sparkles } from 'lucide-react';
+import Magnetic from '@/components/homepage/Magnetic';
 
 gsap.registerPlugin(ScrollTrigger);
+
+const POSTS_PER_SECTION = 3;
 
 interface BlogListingClientProps {
   blogs: BlogPost[];
@@ -17,260 +20,287 @@ interface BlogListingClientProps {
 
 export default function BlogListingClient({ blogs }: BlogListingClientProps) {
   const heroRef = useRef<HTMLElement>(null);
-  const featuredRef = useRef<HTMLElement>(null);
-  const gridRef = useRef<HTMLElement>(null);
-  const newsletterRef = useRef<HTMLElement>(null);
+  const [activeFilter, setActiveFilter] = useState('All');
+  const [visibleCounts, setVisibleCounts] = useState<Record<string, number>>({});
+
+  const categories = useMemo(() => {
+    const cats = new Set<string>();
+    blogs.forEach((b) => {
+      (b.category || 'Uncategorized').split(',').forEach((c) => cats.add(c.trim()));
+    });
+    return ['All', ...Array.from(cats).sort()];
+  }, [blogs]);
+
+  const groupedByCategory = useMemo(() => {
+    const groups: Record<string, BlogPost[]> = {};
+    blogs.forEach((b) => {
+      const cat = (b.category || 'Uncategorized').split(',')[0].trim();
+      if (!groups[cat]) groups[cat] = [];
+      groups[cat].push(b);
+    });
+    return groups;
+  }, [blogs]);
+
+  const filteredBlogs = useMemo(() => {
+    if (activeFilter === 'All') return blogs;
+    return blogs.filter((b) => (b.category || '').includes(activeFilter));
+  }, [blogs, activeFilter]);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
       if (heroRef.current) {
-        gsap.fromTo(
-          heroRef.current.querySelectorAll('.hero-anim'),
-          { y: 40, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.7, stagger: 0.15, ease: 'power3.out' }
-        );
-      }
-
-      if (featuredRef.current) {
-        gsap.fromTo(
-          featuredRef.current.querySelectorAll('.featured-anim'),
-          { y: 50, opacity: 0, scale: 0.97 },
-          { y: 0, opacity: 1, scale: 1, duration: 0.8, stagger: 0.12, ease: 'power3.out', scrollTrigger: { trigger: featuredRef.current, start: 'top 75%' } }
-        );
-      }
-
-      if (gridRef.current) {
-        gsap.fromTo(
-          gridRef.current.querySelectorAll('.blog-card'),
-          { y: 50, opacity: 0, scale: 0.96 },
-          { y: 0, opacity: 1, scale: 1, duration: 0.5, stagger: 0.1, ease: 'power3.out', scrollTrigger: { trigger: gridRef.current.querySelector('.blog-grid'), start: 'top 80%' } }
-        );
-      }
-
-      if (newsletterRef.current) {
-        gsap.fromTo(
-          newsletterRef.current.querySelectorAll('.newsletter-anim'),
-          { y: 40, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.7, stagger: 0.15, ease: 'power3.out', scrollTrigger: { trigger: newsletterRef.current, start: 'top 75%' } }
-        );
+        gsap.fromTo(heroRef.current.querySelectorAll('.hero-anim'), { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, stagger: 0.15, ease: 'power3.out' });
       }
     });
     return () => ctx.revert();
-  }, [blogs]);
+  }, []);
 
   const formatDate = (dateStr?: string) => {
     if (!dateStr) return '';
-    const d = new Date(dateStr);
-    return d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+    return new Date(dateStr).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
   };
+
+  const loadMore = (cat: string) => {
+    setVisibleCounts((prev) => ({ ...prev, [cat]: (prev[cat] || POSTS_PER_SECTION) + POSTS_PER_SECTION }));
+  };
+
+  const featured = blogs[0];
+  const categoryKeys = Object.keys(groupedByCategory).sort();
 
   return (
     <>
       <Navigation />
-      <PageDecorations />
       <main>
-        <section ref={heroRef} className="relative min-h-[70vh] flex items-center mesh-gradient-purple overflow-hidden">
-          <div className="absolute inset-0 bg-background/60 backdrop-blur-[2px]" />
-          <div className="absolute inset-0">
-            <div className="absolute top-20 right-20 w-[600px] h-[600px] rounded-full bg-vare-purple/20 blur-[150px] animate-pulse" />
-            <div className="absolute bottom-20 left-20 w-[500px] h-[500px] rounded-full bg-vare-gold/10 blur-[120px]" />
-          </div>
-          <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-32 text-center">
-            <div className="hero-anim inline-flex items-center px-5 py-2 rounded-full bg-white/5 text-black/90 border border-black/10 dark:text-white/90 text-xs font-black uppercase tracking-[0.2em] mb-8 opacity-0">
-              <FileText className="h-3.5 w-3.5 mr-2 text-vare-purple-light" />
-              Intelligence & Insights
+        {/* Hero */}
+        <section ref={heroRef} className="relative pt-36 pb-20 overflow-hidden bg-gradient-to-b from-gray-50 via-white to-white dark:from-[#0a0e1a] dark:via-[#0d1225] dark:to-[#0a0e1a]">
+          <div className="absolute top-20 right-20 w-[500px] h-[500px] rounded-full bg-vare-purple/[0.04] dark:bg-vare-purple/[0.08] blur-[150px]" />
+          <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div className="hero-anim inline-flex items-center px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-6 opacity-0">
+              <span className="w-2 h-2 rounded-full bg-vare-purple mr-2" />
+              <span className="text-vare-purple">Blog</span>
             </div>
-            <h1 className="hero-anim text-5xl sm:text-7xl lg:text-8xl font-black text-black dark:text-white leading-[0.85] mb-8 opacity-0">
-              The <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-gold via-yellow-300 to-yellow-500">
-                VareWeb Journal
-              </span>
+            <h1 className="hero-anim text-4xl sm:text-5xl md:text-6xl font-black text-black dark:text-white leading-tight mb-6 opacity-0">
+              Insights &amp; <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Resources</span>
             </h1>
-            <p className="hero-anim text-lg md:text-xl text-black/70 dark:text-white/70 max-w-2xl mx-auto leading-relaxed font-medium opacity-0">
-              Exploring the frontiers of digital architecture, elite engineering, and high-impact design strategies.
+            <p className="hero-anim text-black/50 dark:text-white/50 text-lg max-w-xl mx-auto opacity-0">
+              Expert articles on web design, SEO, digital marketing, and technology.
             </p>
           </div>
         </section>
 
-        <section ref={featuredRef} className="py-24 sm:py-32 bg-background relative overflow-hidden">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div className="featured-anim glass-card-accent rounded-[3rem] border-gray-200 dark:border-white/5 overflow-hidden shadow-[0_32px_64px_rgba(0,0,0,0.6)] group">
-              <div className="absolute inset-0 bg-gradient-to-br from-vare-purple/10 via-transparent to-vare-gold/5 opacity-50 pointer-events-none" />
-              <div className="relative z-10 p-10 sm:p-16 lg:p-20">
-                <div className="flex flex-col lg:flex-row gap-16 items-center">
-                  <div className="flex-1">
-                    <span className="featured-anim inline-flex items-center px-4 py-1.5 rounded-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-vare-gold text-xs font-black uppercase tracking-[0.2em] mb-10 opacity-0">
-                      <Star className="w-3.5 h-3.5 mr-2" /> Featured Intel
-                    </span>
-                    <h2 className="featured-anim text-4xl md:text-5xl lg:text-6xl font-black text-black dark:text-white mb-8">
-                      The Future of Web Design: Trends to Watch in 2026
-                    </h2>
-                    <p className="featured-anim text-black/40 dark:text-white/40 text-lg md:text-xl leading-relaxed max-w-2xl mb-12 font-medium opacity-0">
-                      Explore the cutting-edge trends shaping the next era of web design — from AI-powered interfaces and immersive 3D experiences to hyper-personalization.
-                    </p>
-                    <Link
-                      href="/blog/the-future-of-web-design-2026"
-                      className="featured-anim group relative px-12 py-6 gradient-purple text-white font-black text-xs uppercase tracking-[0.2em] rounded-2xl hover:shadow-[0_20px_40px_rgba(124,77,187,0.3)] transition-all transform hover:-translate-y-1 overflow-hidden inline-flex items-center opacity-0"
-                    >
-                      <span className="relative z-10">Unlock Access</span>
-                      <ArrowRight className="ml-3 relative z-10 w-4 h-4 group-hover:translate-x-1.5 transition-transform" />
-                      <div className="absolute inset-0 bg-white/10 translate-y-full group-hover:translate-y-0 transition-transform duration-500" />
-                    </Link>
+        {/* Featured Post */}
+        {featured && (
+          <section className="py-12 bg-white dark:bg-[#0a0e1a]">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <Link href={`/blog/${featured.slug}`} className="group block rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02] overflow-hidden hover:border-vare-purple/20 transition-all">
+                <div className="grid grid-cols-1 lg:grid-cols-2">
+                  <div className="aspect-[16/10] lg:aspect-auto overflow-hidden">
+                    {featured.featuredImage ? (
+                      <img src={featured.featuredImage} alt={featured.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                    ) : (
+                      <div className="w-full h-full min-h-[250px] bg-gradient-to-br from-vare-purple/10 to-vare-purple-light/5 flex items-center justify-center">
+                        <FileText className="w-16 h-16 text-vare-purple/20" />
+                      </div>
+                    )}
                   </div>
-                  <div className="w-full lg:w-1/3 aspect-square glass-card rounded-[2.5rem] border-gray-200 dark:border-white/5 flex items-center justify-center relative overflow-hidden group/img">
-                    <div className="absolute inset-0 bg-gradient-to-br from-vare-purple/20 to-vare-gold/10 opacity-50 group-hover/img:scale-110 transition-transform duration-700" />
-                    <FileText className="w-32 h-32 text-black/5 dark:text-white/5 relative z-10 group-hover/img:scale-110 group-hover/img:text-white/10 transition-all duration-700" />
+                  <div className="p-8 lg:p-12 flex flex-col justify-center">
+                    <div className="flex items-center gap-3 mb-4">
+                      <span className="px-3 py-1 rounded-full bg-vare-purple/10 text-vare-purple text-[10px] font-bold uppercase tracking-wider">{featured.category?.split(',')[0] || 'Blog'}</span>
+                      <span className="text-black/30 dark:text-white/30 text-xs">{formatDate(featured.publishedAt)}</span>
+                    </div>
+                    <h2 className="text-2xl md:text-3xl font-black text-black dark:text-white mb-4 group-hover:text-vare-purple transition-colors leading-tight">{featured.title}</h2>
+                    <p className="text-black/50 dark:text-white/50 text-sm leading-relaxed mb-6 line-clamp-3">{featured.excerpt}</p>
+                    <span className="inline-flex items-center text-vare-purple text-sm font-bold group-hover:gap-3 gap-2 transition-all">
+                      Read Article <ArrowRight className="w-4 h-4" />
+                    </span>
                   </div>
                 </div>
-              </div>
+              </Link>
+            </div>
+          </section>
+        )}
+
+        {/* Filter Tabs */}
+        <section className="sticky top-16 z-30 bg-white/90 dark:bg-[#0a0e1a]/90 backdrop-blur-xl border-b border-gray-200 dark:border-white/[0.06]">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex items-center gap-2 py-3 overflow-x-auto hide-scrollbar">
+              {categories.map((cat) => (
+                <button
+                  key={cat}
+                  onClick={() => setActiveFilter(cat)}
+                  className={`flex-shrink-0 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all ${
+                    activeFilter === cat
+                      ? 'bg-vare-purple text-white'
+                      : 'bg-gray-100 dark:bg-white/[0.04] text-black/50 dark:text-white/50 border border-gray-200 dark:border-white/[0.06] hover:bg-gray-200 dark:hover:bg-white/[0.08]'
+                  }`}
+                >
+                  {cat}
+                </button>
+              ))}
             </div>
           </div>
         </section>
 
-        <section ref={gridRef} className="py-24 sm:py-32 mesh-gradient-dark relative overflow-hidden">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            {blogs.length === 0 ? (
-              <div className="text-center py-24 glass-card rounded-[3rem] border-gray-200 dark:border-white/5 border-dashed border-2">
-                <FileText className="w-20 h-20 text-black/5 dark:text-white/5 mx-auto mb-8" />
-                <h3 className="text-3xl font-black text-black dark:text-white mb-4 tracking-tight">Archives Empty</h3>
-                <p className="text-black/30 dark:text-white/30 text-lg mb-12 font-medium">We are currently drafting the next wave of insights. Check back soon.</p>
-                <Link
-                  href="/"
-                  className="inline-flex items-center text-vare-purple-light font-black text-xs uppercase tracking-widest hover:text-black dark:hover:text-white transition-colors"
-                >
-                  Return to Base <ArrowRight className="ml-2 w-4 h-4" />
-                </Link>
-              </div>
-            ) : (
-              <div className="blog-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-10">
-                {blogs.map((blog) => (
-                  <Link
-                    key={blog.id}
-                    href={`/blog/${blog.slug}`}
-                    className="blog-card group relative glass-card rounded-[2.5rem] border-gray-200 dark:border-white/5 hover:bg-gray-50 dark:hover:bg-white/[0.04] transition-all duration-700 overflow-hidden flex flex-col"
-                  >
-                    <div className="aspect-[16/10] overflow-hidden relative">
-                      {blog.featuredImage ? (
-                        <img
-                          src={blog.featuredImage}
-                          alt={blog.title}
-                          className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                          onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}
-                        />
-                      ) : (
-                        <div className="absolute inset-0 bg-gradient-to-br from-vare-purple/20 to-vare-gold/10 flex items-center justify-center">
-                          <FileText className="w-16 h-16 text-black/5 dark:text-white/5" />
+        {/* Content: "All" shows category sections, filter shows flat grid */}
+        <section className="py-16 bg-white dark:bg-[#0a0e1a]">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            {activeFilter === 'All' ? (
+              /* Category sections */
+              <div className="space-y-20">
+                {categoryKeys.map((cat) => {
+                  const posts = groupedByCategory[cat];
+                  const visible = visibleCounts[cat] || POSTS_PER_SECTION;
+                  const visiblePosts = posts.slice(0, visible);
+                  const hasMore = posts.length > visible;
+
+                  return (
+                    <div key={cat}>
+                      {/* Section header */}
+                      <div className="flex items-center justify-between mb-8">
+                        <div className="flex items-center gap-3">
+                          <div className="w-1 h-8 rounded-full bg-vare-purple" />
+                          <div>
+                            <h2 className="text-2xl font-black text-black dark:text-white">{cat}</h2>
+                            <p className="text-black/40 dark:text-white/40 text-xs mt-0.5">{posts.length} article{posts.length !== 1 ? 's' : ''}</p>
+                          </div>
+                        </div>
+                        <button
+                          onClick={() => setActiveFilter(cat)}
+                          className="text-vare-purple text-xs font-bold uppercase tracking-wider hover:text-vare-purple-light transition-colors flex items-center gap-1"
+                        >
+                          View all <ArrowRight className="w-3 h-3" />
+                        </button>
+                      </div>
+
+                      {/* Posts grid */}
+                      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                        {visiblePosts.map((blog) => (
+                          <BlogCard key={blog.id} blog={blog} formatDate={formatDate} />
+                        ))}
+                      </div>
+
+                      {/* Load more */}
+                      {hasMore && (
+                        <div className="text-center mt-8">
+                          <button
+                            onClick={() => loadMore(cat)}
+                            className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-gray-200 dark:border-white/[0.08] text-black/60 dark:text-white/60 text-sm font-semibold hover:bg-gray-50 dark:hover:bg-white/[0.04] transition-all"
+                          >
+                            Load More {cat} <ChevronDown className="w-4 h-4" />
+                          </button>
                         </div>
                       )}
-                      <div className="absolute inset-0 bg-background/20 group-hover:bg-transparent transition-colors duration-500" />
-                      <div className="absolute top-6 left-6">
-                        <span className="px-3 py-1 rounded-full bg-gray-50 dark:bg-white/10 backdrop-blur-md text-vare-purple-light text-[10px] font-black uppercase tracking-widest border-gray-200 dark:border-white/10">
-                          {blog.category || 'Intel'}
-                        </span>
-                      </div>
                     </div>
-                    <div className="p-8 flex-1 flex flex-col">
-                      <div className="flex items-center gap-4 mb-6 text-black/30 dark:text-white/30 text-[10px] font-black uppercase tracking-[0.2em]">
-                        {blog.authorName && (
-                          <span className="flex items-center gap-2">
-                            <div className="w-5 h-5 rounded-full bg-gray-50 dark:bg-white/5 flex items-center justify-center border border-gray-200 dark:border-white/10">
-                              <User className="w-3 h-3 text-black/40 dark:text-white/40" />
-                            </div>
-                            {blog.authorName}
-                          </span>
-                        )}
-                        <span className="flex items-center gap-2">
-                          <Calendar className="w-3.5 h-3.5" />
-                          {formatDate(blog.publishedAt || blog.createdAt)}
-                        </span>
-                      </div>
-                      <h3 className="text-xl md:text-2xl font-black text-black dark:text-white mb-4 tracking-tight group-hover:text-vare-purple-light transition-colors duration-500 line-clamp-2 leading-tight">
-                        {blog.title}
-                      </h3>
-                      <p className="text-black/40 dark:text-white/40 text-sm font-medium leading-relaxed line-clamp-3 mb-8">{blog.excerpt}</p>
-                      <div className="mt-auto flex items-center text-black/90 dark:text-white/90 font-black text-[10px] uppercase tracking-widest group-hover:translate-x-2 transition-transform duration-500">
-                        Read Investigation <ArrowRight className="ml-2 w-4 h-4 text-vare-purple-light" />
-                      </div>
-                    </div>
-                  </Link>
-                ))}
+                  );
+                })}
+              </div>
+            ) : (
+              /* Filtered flat grid */
+              <div>
+                <div className="flex items-center gap-3 mb-8">
+                  <div className="w-1 h-8 rounded-full bg-vare-purple" />
+                  <div>
+                    <h2 className="text-2xl font-black text-black dark:text-white">{activeFilter}</h2>
+                    <p className="text-black/40 dark:text-white/40 text-xs mt-0.5">{filteredBlogs.length} article{filteredBlogs.length !== 1 ? 's' : ''}</p>
+                  </div>
+                </div>
+
+                {filteredBlogs.length === 0 ? (
+                  <div className="text-center py-20 rounded-2xl border-2 border-dashed border-gray-200 dark:border-white/[0.08]">
+                    <FileText className="w-12 h-12 text-black/10 dark:text-white/10 mx-auto mb-4" />
+                    <p className="text-black/40 dark:text-white/40 text-sm">No articles in this category yet.</p>
+                  </div>
+                ) : (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {filteredBlogs.map((blog) => (
+                      <BlogCard key={blog.id} blog={blog} formatDate={formatDate} />
+                    ))}
+                  </div>
+                )}
               </div>
             )}
           </div>
         </section>
 
-        <section ref={newsletterRef} className="py-24 sm:py-32 relative overflow-hidden bg-background">
-          <div className="absolute inset-0 mesh-gradient-dark opacity-30" />
-          <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="newsletter-anim glass-card-accent rounded-[4rem] p-12 lg:p-24 border border-gray-200 dark:border-white/5 relative overflow-hidden group">
-              <div className="absolute -top-24 -right-24 w-96 h-96 bg-vare-purple/10 blur-[120px] rounded-full" />
-              <div className="absolute -bottom-24 -left-24 w-96 h-96 bg-vare-gold/5 blur-[120px] rounded-full" />
-              <div className="relative z-10 text-center">
-                <div className="w-20 h-20 rounded-3xl bg-gray-50 dark:bg-white/5 backdrop-blur-md flex items-center justify-center mx-auto mb-10 border border-gray-200 dark:border-white/10 group-hover:scale-110 transition-transform duration-500">
-                  <Mail className="w-10 h-10 text-vare-purple-light" />
-                </div>
-                <h2 className="newsletter-anim text-4xl md:text-5xl font-black text-black dark:text-white mb-6 opacity-0">
-                  Join the <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple-light to-blue-400">Inner Circle</span>
-                </h2>
-                <p className="newsletter-anim text-black/40 dark:text-white/40 text-lg md:text-xl leading-relaxed mb-16 max-w-2xl mx-auto font-medium opacity-0">
-                  Strategic intelligence and digital foresight delivered straight to your command center. No spam, only high-stakes insights.
-                </p>
-                <div className="newsletter-anim flex flex-col sm:flex-row gap-4 p-2 bg-gray-50 dark:bg-white/5 rounded-3xl border border-gray-200 dark:border-white/10 backdrop-blur-xl opacity-0">
-                  <div className="flex-1 relative">
-                    <Mail className="absolute left-6 top-1/2 -translate-y-1/2 w-5 h-5 text-black/20 dark:text-white/20" />
-                    <input
-                      type="email"
-                      placeholder="Enter your email address"
-                      className="w-full pl-16 pr-6 py-6 rounded-2xl bg-transparent text-black dark:text-white placeholder-black/20 dark:placeholder-white/20 text-sm font-bold focus:outline-none transition-all"
-                    />
-                  </div>
-                  <button className="group px-10 py-6 gradient-purple text-white font-black text-xs uppercase tracking-[0.2em] rounded-2xl hover:shadow-[0_20px_40px_rgba(124,77,187,0.3)] transition-all transform hover:-translate-y-1 flex items-center justify-center gap-3">
-                    <span>Subscribe</span>
-                    <Send className="w-4 h-4 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
-                  </button>
-                </div>
-                <p className="newsletter-anim text-black/20 dark:text-white/20 text-[10px] uppercase font-black tracking-[0.3em] mt-8 opacity-0">
-                  Join 5,000+ elite readers worldwide.
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
+        {/* Newsletter */}
+          <section className="py-24 sm:py-32 relative overflow-hidden" style={{ background: 'linear-gradient(135deg, #1a0a2e 0%, #633585 50%, #EC008C 100%)' }}>
+      <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute inset-0 opacity-[0.04]" style={{ backgroundImage: 'linear-gradient(rgba(255,255,255,0.15) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.15) 1px, transparent 1px)', backgroundSize: '40px 40px' }} />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full border border-white/[0.03] pointer-events-none" style={{ animation: 'spin 30s linear infinite' }} />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[350px] h-[350px] rounded-full border border-white/[0.04] pointer-events-none" style={{ animation: 'spin 20s linear infinite reverse' }} />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[200px] h-[200px] rounded-full border border-white/[0.05] pointer-events-none" style={{ animation: 'spin 15s linear infinite' }} />
+      </div>
 
-        <section className="py-24 sm:py-32 bg-background relative overflow-hidden">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
-            <div className="glass-card-accent rounded-[4rem] p-12 sm:p-24 border border-gray-200 dark:border-white/5 relative overflow-hidden group">
-              <div className="absolute inset-0 bg-gradient-to-br from-vare-purple/10 via-transparent to-vare-gold/5 pointer-events-none opacity-50 group-hover:opacity-100 transition-opacity duration-700" />
-              <div className="relative z-10">
-                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-black/90 dark:text-white/90 text-xs font-bold uppercase tracking-widest mb-10">
-                  <Target className="w-4 h-4 text-vare-gold" /> Initiate Your Project
-                </div>
-                <h2 className="text-5xl md:text-7xl lg:text-8xl font-black text-black dark:text-white mb-10">
-                  Ready to Build <br /><span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-gold via-yellow-300 to-yellow-500">The Future?</span>
-                </h2>
-                <p className="text-black/40 dark:text-white/40 text-lg md:text-xl max-w-3xl mx-auto mb-16 font-medium leading-relaxed">
-                  Our team of digital architects is ready to transform your vision into an elite digital ecosystem. Let&apos;s start the conversation.
-                </p>
-                <div className="flex flex-col sm:flex-row gap-8 justify-center items-center">
-                  <Link
-                    href="/contact"
-                    className="group relative px-14 py-7 gradient-purple text-white font-black text-sm uppercase tracking-[0.2em] rounded-2xl hover:shadow-[0_20px_60px_rgba(124,77,187,0.4)] transition-all transform hover:-translate-y-2 border border-white/10 overflow-hidden min-w-[280px]"
-                  >
-                    <span className="relative z-10">Start This Mission</span>
-                    <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-500" />
-                  </Link>
-                  <Link
-                    href="/services"
-                    className="px-14 py-7 bg-gray-50 dark:bg-white/5 text-black dark:text-white font-black text-sm uppercase tracking-[0.2em] rounded-2xl hover:bg-gray-100 dark:hover:bg-white/10 hover:border-gray-300 dark:hover:border-white/20 transition-all border border-gray-200 dark:border-white/5 flex items-center justify-center gap-4 group min-w-[280px]"
-                  >
-                    View Services <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
+      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-sm border border-white/10 text-white/90 text-sm font-medium mb-8">
+          <Sparkles className="w-4 h-4 text-yellow-300" />
+          Start Your Journey
+        </div>
+        <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight">
+          Ready to Build Something
+          <br />
+        <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#EC008C] via-pink-300 to-[#FF48A5] bg-[length:200%_auto]" style={{ animation: 'shimmer 3s linear infinite' }}>
+            Extraordinary?
+          </span>
+        </h2>
+        <p className="text-lg sm:text-xl text-white/60 mb-12 max-w-2xl mx-auto leading-relaxed">
+          Join hundreds of businesses that have transformed their digital presence with us. Your success story is just one conversation away.
+        </p>
+        <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+          <Magnetic strength={0.3}>
+            <Link href="/contact" className="group relative inline-flex items-center px-8 py-4 text-base font-semibold text-[#633585] bg-white rounded-xl hover:shadow-2xl hover:shadow-white/30 transform hover:-translate-y-1.5 transition-all duration-300">
+              Start Your Project
+              <ArrowRight className="ml-2 w-5 h-5 transform group-hover:translate-x-1 transition-transform" />
+            </Link>
+          </Magnetic>
+          <Magnetic strength={0.3}>
+            <Link href="/portfolio" className="inline-flex items-center px-8 py-4 text-base font-medium text-white border-2 border-white/20 rounded-xl hover:bg-white/10 hover:border-white/40 transition-all duration-300">
+              View Our Work <ArrowRight className="ml-2 w-5 h-5" />
+            </Link>
+          </Magnetic>
+        </div>
+      </div>
+    </section>
       </main>
     </>
+  );
+}
+
+function BlogCard({ blog, formatDate }: { blog: BlogPost; formatDate: (d?: string) => string }) {
+  return (
+    <Link
+      href={`/blog/${blog.slug}`}
+      className="group block rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-white dark:bg-white/[0.02] overflow-hidden hover:border-vare-purple/20 hover:shadow-lg dark:hover:shadow-none transition-all"
+    >
+      <div className="aspect-[16/10] overflow-hidden relative">
+        {blog.featuredImage ? (
+          <img src={blog.featuredImage} alt={blog.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+        ) : (
+          <div className="w-full h-full bg-gradient-to-br from-vare-purple/10 to-vare-purple-light/5 flex items-center justify-center">
+            <FileText className="w-10 h-10 text-vare-purple/20" />
+          </div>
+        )}
+        <div className="absolute top-3 left-3">
+          <span className="px-2.5 py-1 rounded-full bg-white/90 dark:bg-black/60 backdrop-blur-sm text-vare-purple text-[9px] font-bold uppercase tracking-wider">
+            {blog.category?.split(',')[0] || 'Blog'}
+          </span>
+        </div>
+      </div>
+      <div className="p-5">
+        <div className="flex items-center gap-3 mb-3 text-black/30 dark:text-white/30 text-[10px] font-bold uppercase tracking-wider">
+          {blog.authorName && (
+            <span className="flex items-center gap-1.5">
+              <User className="w-3 h-3" /> {blog.authorName}
+            </span>
+          )}
+          <span className="flex items-center gap-1.5">
+            <Calendar className="w-3 h-3" /> {formatDate(blog.publishedAt)}
+          </span>
+        </div>
+        <h3 className="text-base font-bold text-black dark:text-white mb-2 group-hover:text-vare-purple transition-colors line-clamp-2 leading-snug">{blog.title}</h3>
+        <p className="text-black/40 dark:text-white/40 text-xs leading-relaxed line-clamp-2">{blog.excerpt}</p>
+      </div>
+    </Link>
   );
 }

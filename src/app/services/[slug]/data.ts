@@ -380,6 +380,7 @@ export const servicesData: ServiceData[] = [
   {
     slug: 'mobile-app-development',
     title: 'Mobile App Development',
+    layoutVariant: 'mobileapp',
     badge: 'Native & Cross-Platform',
     icon: AppWindow,
     color: 'from-cyan-500 to-blue-500',

@@ -5,7 +5,8 @@ import UXLayout from './UXLayout';
 import AIChatBotLayout from './AIChatBotLayout';
 import SocialMediaLayout from './SocialMediaLayout';
 import WebDesignLayout from './WebDesignLayout';
-import PipelineStages from '../../app/services/[slug]/PipelineStages';
+import GHLLayout from './GHLLayout';
+import MobileAppLayout from './MobileAppLayout';
 
 const layouts: Record<string, any> = {
   portfolio: PortfolioLayout,
@@ -15,7 +16,8 @@ const layouts: Record<string, any> = {
   ai: AIChatBotLayout,
   social: SocialMediaLayout,
   webdesign: WebDesignLayout,
-  ghl: PipelineStages,
+  ghl: GHLLayout,
+  mobileapp: MobileAppLayout,
 };
 
 export default layouts;
