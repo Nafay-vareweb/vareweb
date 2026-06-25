@@ -95,12 +95,12 @@ export default function CongratulationsPage() {
         </div>
 
         <p className="text-white/60 text-base sm:text-lg leading-relaxed max-w-lg mb-10" style={{animation:'slideUp 0.7s ease both 0.4s'}}>
-          Our team has received your request and will reach out within 24 hours with your exclusive discount code. Get ready to launch your dream project at half the price!
+          Our team has received your request and will reach out within 24-48 hours with your exclusive discount code. Get ready to launch your dream project at half the price!
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 w-full mb-10" style={{animation:'slideUp 0.7s ease both 0.5s'}}>
           {[
-            {icon:Zap,color:'#f59e0b',bg:'rgba(245,158,11,0.1)',border:'rgba(245,158,11,0.25)',label:'Response in 24h',sub:'Fast turnaround'},
+            {icon:Zap,color:'#f59e0b',bg:'rgba(245,158,11,0.1)',border:'rgba(245,158,11,0.25)',label:'Response in 24-48h',sub:'Fast turnaround'},
             {icon:Rocket,color:'#a855f7',bg:'rgba(168,85,247,0.1)',border:'rgba(168,85,247,0.25)',label:'30% OFF Applied',sub:'All services'},
             {icon:Star,color:'#ec4899',bg:'rgba(236,72,153,0.1)',border:'rgba(236,72,153,0.25)',label:'Premium Quality',sub:'Award-winning team'},
           ].map(({icon:Icon,color,bg,border,label,sub})=>(

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, useCallback, Suspense } from 'react';
 import Link from 'next/link';
+import Script from 'next/script';
 import { useSearchParams, useRouter } from 'next/navigation';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -527,177 +528,31 @@ function ContactContent() {
           </div>
         </section>
 
-        {/* Calendar Booking Section */}
+        {/* Booking Section */}
         <section ref={calendarRef} className="py-24 sm:py-32 bg-background relative overflow-hidden">
           <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-black/10 dark:via-white/10 to-transparent" />
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="cal-anim text-center mb-16 opacity-0">
+            <div className="cal-anim text-center mb-12 opacity-0">
               <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-vare-gold/10 text-vare-gold text-xs font-bold uppercase tracking-widest mb-6 border border-vare-gold/20">
                 <Calendar className="w-4 h-4 mr-2" /> Booking System
               </span>
               <h2 className="text-3xl md:text-5xl font-bold text-black dark:text-white mb-6">
+                Schedule a Discovery Call
               </h2>
               <p className="text-black/60 dark:text-white/60 max-w-2xl mx-auto text-lg leading-relaxed">
                 Schedule a discovery call with our experts to discuss your project in detail. No obligation, just a conversation about your future.
               </p>
             </div>
-
-            {bookingSuccess ? (
-              <div className="cal-anim text-center py-20 glass-card rounded-3xl border border-emerald-500/20 shadow-[0_0_50px_rgba(16,185,129,0.05)] opacity-0">
-                <div className="w-24 h-24 rounded-full bg-emerald-500/10 flex items-center justify-center mx-auto mb-8">
-                  <CheckCircle2 className="w-12 h-12 text-emerald-400" />
-                </div>
-                <h3 className="text-3xl font-bold text-black dark:text-white mb-4">You&apos;re All Set!</h3>
-                <p className="text-black/60 dark:text-white/60 mb-8 max-w-md mx-auto">We&apos;ve added your consultation to our calendar for <span className="text-black dark:text-white font-bold">{selectedDate}</span> at <span className="text-black dark:text-white font-bold">{selectedTime}</span>.</p>
-                <button
-                  onClick={() => {
-                    setBookingSuccess(false);
-                    setSelectedDate(null);
-                    setSelectedTime(null);
-                  }}
-                  className="px-10 py-4 gradient-purple text-white font-bold rounded-2xl hover:shadow-xl hover:shadow-purple-500/30 transition-all"
-                >
-                  Book Another Call
-                </button>
-              </div>
-            ) : (
-              <div className="space-y-8">
-                {/* Calendar Grid Integration */}
-                <div className="cal-anim glass-card rounded-3xl p-8 border border-gray-200 dark:border-white/10 opacity-0">
-                  <div className="flex flex-col md:flex-row gap-12">
-                    {/* Left: Day Selection */}
-                    <div className="flex-1">
-                      <div className="flex items-center justify-between mb-8">
-                        <button onClick={prevMonth} className="w-10 h-10 rounded-xl bg-gray-100 dark:bg-white/5 flex items-center justify-center hover:bg-gray-200 dark:hover:bg-white/10 transition-colors text-black dark:text-white">
-                          <ChevronLeft className="w-5 h-5" />
-                        </button>
-                        <h3 className="text-xl font-bold text-black dark:text-white">{monthNames[currentMonth]} {currentYear}</h3>
-                        <button onClick={nextMonth} className="w-10 h-10 rounded-xl bg-gray-100 dark:bg-white/5 flex items-center justify-center hover:bg-gray-200 dark:hover:bg-white/10 transition-colors text-black dark:text-white">
-                          <ChevronRight className="w-5 h-5" />
-                        </button>
-                      </div>
-
-                      <div className="grid grid-cols-7 gap-2 mb-4">
-                        {dayNames.map(day => (
-                          <div key={day} className="text-center text-[10px] font-bold text-black/30 dark:text-white/30 uppercase tracking-widest py-2">{day}</div>
-                        ))}
-                      </div>
-
-                      <div className="grid grid-cols-7 gap-2">
-                        {Array.from({ length: getFirstDayOfMonth(currentMonth, currentYear) }).map((_, i) => <div key={`empty-${i}`} />)}
-                        {Array.from({ length: getDaysInMonth(currentMonth, currentYear) }).map((_, i) => {
-                          const day = i + 1;
-                          const dateStr = formatDateStr(day);
-                          const past = isPastDay(day);
-                          const selected = selectedDate === dateStr;
-                          return (
-                            <button
-                              key={day}
-                              disabled={past}
-                              onClick={() => { setSelectedDate(dateStr); setSelectedTime(null); }}
-                              className={`aspect-square flex items-center justify-center rounded-xl text-sm font-bold transition-all ${past ? 'text-black/10 dark:text-white/10 cursor-not-allowed' :
-                                selected ? 'bg-vare-purple text-white shadow-[0_0_20px_rgba(124,77,187,0.4)]' :
-                                  isToday(day) ? 'bg-gray-100 dark:bg-white/10 text-vare-purple-light ring-1 ring-vare-purple-light/50' :
-                                    'text-black/70 dark:text-white/70 hover:bg-gray-100 dark:hover:bg-white/10 hover:text-black dark:hover:text-white'
-                                }`}
-                            >
-                              {day}
-                            </button>
-                          );
-                        })}
-                      </div>
-                    </div>
-
-                    {/* Right: Time Selection */}
-                    <div className="w-full md:w-64 border-l border-gray-200 dark:border-white/5 md:pl-12">
-                      <h3 className="text-lg font-bold text-black dark:text-white mb-6">Available Times</h3>
-                      <div className="grid grid-cols-2 md:grid-cols-1 gap-3">
-                        {timeSlots.map(time => (
-                          <button
-                            key={time}
-                            disabled={!selectedDate}
-                            onClick={() => setSelectedTime(time)}
-                            className={`py-3 rounded-xl text-xs font-bold transition-all border ${!selectedDate ? 'border-transparent text-black/10 dark:text-white/10' :
-                              selectedTime === time ? 'bg-vare-purple text-white border-vare-purple shadow-md' :
-                                'bg-gray-100 dark:bg-white/5 text-black/60 dark:text-white/60 border-gray-200 dark:border-white/5 hover:border-gray-300 dark:hover:border-white/20 hover:text-black dark:hover:text-white'
-                              }`}
-                          >
-                            {time}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Confirm Booking Form */}
-                <div className="cal-anim glass-card rounded-3xl p-8 border border-gray-200 dark:border-white/10 opacity-0 relative overflow-hidden">
-                  {!selectedDate || !selectedTime ? (
-                    <div className="absolute inset-0 z-10 bg-background/80 backdrop-blur-sm flex items-center justify-center p-8 text-center">
-                      <p className="text-black/60 dark:text-white/60 font-medium">Select a date and time slot first to continue booking.</p>
-                    </div>
-                  ) : null}
-
-                  <h3 className="text-xl font-bold text-black dark:text-white mb-8">Confirm Your Details</h3>
-                  <form onSubmit={handleBookingSubmit} className="space-y-6">
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                      <input
-                        required
-                        className={bookingInputClass}
-                        placeholder="Full Name"
-                        value={formData.fullName}
-                        onChange={handleNameChange}
-                      />
-                      <input
-                        required
-                        type="email"
-                        className={bookingInputClass}
-                        placeholder="Email Address"
-                        value={formData.email}
-                        onChange={e => setFormData({ ...formData, email: e.target.value })}
-                      />
-                      <input
-                        required
-                        className={bookingInputClass}
-                        placeholder="Phone Number"
-                        value={formatPhone(formData.phone)}
-                        onChange={handlePhoneChange}
-                      />
-                      <div className="relative">
-                        <input
-                          required
-                          className={`${bookingInputClass} ${bookingCaptchaError ? 'border-red-500' : ''}`}
-                          placeholder={`Security Check: ${bookingCaptchaQuestion} = ?`}
-                          value={bookingUserCaptcha}
-                          onChange={(e) => {
-                            setBookingUserCaptcha(e.target.value.replace(/\D/g, ''));
-                            setBookingCaptchaError(false);
-                          }}
-                        />
-                        {bookingCaptchaError && <p className="text-red-400 text-xs ml-1 mt-1 absolute -bottom-5">Incorrect answer.</p>}
-                      </div>
-                    </div>
-                    <div className="flex flex-col sm:flex-row items-center gap-6">
-                      <div className="flex-1 w-full bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-2xl p-4 flex items-center gap-4">
-                        <Calendar className="w-5 h-5 text-vare-gold" />
-                        <div>
-                          <p className="text-[10px] uppercase font-bold text-black/40 dark:text-white/40 tracking-widest">Selected Appointment</p>
-                          <p className="text-black dark:text-white font-bold">{selectedDate} at {selectedTime}</p>
-                        </div>
-                      </div>
-                      <button
-                        type="submit"
-                        disabled={booking}
-                        className="w-full sm:w-auto px-10 py-5 gradient-purple text-white font-bold rounded-2xl hover:shadow-2xl hover:shadow-purple-500/30 transition-all flex items-center justify-center gap-3"
-                      >
-                        {booking ? <div className="w-5 h-5 border-3 border-white/30 border-t-white rounded-full animate-spin" /> : <Calendar className="w-5 h-5" />}
-                        <span>Confirm Appointment</span>
-                      </button>
-                    </div>
-                  </form>
-                </div>
-              </div>
-            )}
+            <div className="cal-anim rounded-3xl border border-gray-200 dark:border-white/[0.06] bg-white  dark:bg[#0A0612] overflow-hidden shadow-lg opacity-0">
+              <iframe
+                src="https://link.vareweb.com/widget/booking/LOGnrv1akYY0kI7qk4eY"
+                style={{ width: '100%', minHeight: '700px', border: 'none', overflow: 'hidden' }}
+                scrolling="no"
+                id="LOGnrv1akYY0kI7qk4eY_1782354360220"
+                title="Book a consultation with VareWeb"
+              />
+            </div>
+            <Script src="https://link.vareweb.com/js/form_embed.js" strategy="lazyOnload" />
           </div>
         </section>
 
@@ -827,10 +682,10 @@ function ContactContent() {
 
                   {/* Central Core Orb */}
                   <div className="relative w-48 h-48 rounded-full gradient-purple p-px shadow-[0_0_60px_rgba(124,77,187,0.3)] group-hover:scale-105 transition-transform duration-700">
-                    <div className="w-full h-full rounded-full bg-white flex items-center justify-center relative overflow-hidden">
+                    <div className="w-full h-full rounded-full bg-gray-50 dark:bg-[#0a0612] flex items-center justify-center relative overflow-hidden">
                       <div className="absolute inset-0 bg-gradient-to-br from-vare-purple/20 via-transparent to-vare-gold/20" />
-                      <div className="absolute inset-0 opacity-30 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.1)_1px,transparent_1px)] bg-[length:12px_12px]" />
-                      <div className="relative z-10 w-24 h-24 rounded-full border border-white/10 flex items-center justify-center shadow-inner">
+                      <div className="absolute inset-0 opacity-30 bg-[radial-gradient(circle_at_center,rgba(124,77,187,0.15)_1px,transparent_1px)] dark:bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.1)_1px,transparent_1px)] bg-[length:12px_12px]" />
+                      <div className="relative z-10 w-24 h-24 rounded-full border border-gray-200 dark:border-white/10 flex items-center justify-center shadow-inner">
                         <div className="w-16 h-16 rounded-full gradient-gold flex items-center justify-center animate-pulse">
                           <Zap className="w-8 h-8 text-white" />
                         </div>
@@ -871,8 +726,8 @@ function ContactContent() {
                     </div>
 
                     {/* Orbital Rings */}
-                    <div className="absolute inset-0 border border-white/5 rounded-full scale-125 rotate-12 opacity-20 pointer-events-none" />
-                    <div className="absolute inset-0 border border-white/5 rounded-full scale-110 -rotate-12 opacity-15 pointer-events-none" />
+                    <div className="absolute inset-0 border border-black/5 dark:border-white/5 rounded-full scale-125 rotate-12 opacity-20 pointer-events-none" />
+                    <div className="absolute inset-0 border border-black/5 dark:border-white/5 rounded-full scale-110 -rotate-12 opacity-15 pointer-events-none" />
                   </div>
                 </div>
               </div>
