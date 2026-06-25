@@ -731,7 +731,7 @@ ${plan.features.map((f: string) => `• ${f}`).join('\n')}`;
                   <ArrowRight className="ml-3 w-6 h-6 group-hover:translate-x-1.5 transition-transform" />
                 </Link>
                 <p className="mt-6 text-black/30 dark:text-white/30 text-xs font-bold uppercase tracking-widest flex items-center gap-2">
-                   <Phone className="w-4 h-4" /> Priority Line: +1 659 200 6383
+                   <Phone className="w-4 h-4" /> Priority Line: +1 (469) 466-6031
                 </p>
               </div>
             </div>

@@ -237,7 +237,7 @@ export default function EcommerceLayout({ service }: { service: ServiceData }) {
               <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-6">
                 <span className="w-2 h-2 rounded-full bg-vare-purple" /><span className="text-vare-purple">Our Approach</span>
               </span>
-              <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15] mb-6">Generic SEO Treats Every Page{' '}<span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light italic">the Same. Yours Aren&apos;t.</span></h2>
+              <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15] mb-6">Generic SEO Treats Every Page{' '}<span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light ">the Same. Yours Aren&apos;t.</span></h2>
               <p className="text-black/50 dark:text-white/45 text-[15px] leading-[1.75] mb-4">A blog post and a category page that needs to rank, filter correctly, and convert are not the same SEO problem — but most agencies run the same playbook on both. eCommerce SEO has its own failure modes: faceted navigation, stock status, feed health, and a content depth problem unique to pages built primarily to sell rather than inform.</p>
               <p className="text-black/50 dark:text-white/45 text-[15px] leading-[1.75]">We treat your product and category pages as the primary SEO asset they are, not an afterthought behind your blog. That means technical fixes first, content built for actual shopper intent second, and a Merchant Center feed that stays clean continuously instead of getting audited once a year.</p>
             </div>
@@ -272,7 +272,7 @@ export default function EcommerceLayout({ service }: { service: ServiceData }) {
               <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-6">
                 <span className="w-2 h-2 rounded-full bg-vare-purple" /><span className="text-vare-purple">Beyond Organic — Shopping Visibility</span>
               </span>
-              <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15] mb-6">Your Product Feed Is Also{' '}<span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light italic">an SEO Asset</span></h2>
+              <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15] mb-6">Your Product Feed Is Also{' '}<span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light ">an SEO Asset</span></h2>
               <p className="text-black/50 dark:text-white/45 text-[15px] leading-[1.75] mb-8">Google Shopping results and organic product listings increasingly pull from the same underlying data. A clean, well-structured Merchant Center feed doesn&apos;t just keep your Shopping ads running — it reinforces the same product data Google uses to understand your organic listings.</p>
               <div className="space-y-5">
                 {[
@@ -449,7 +449,7 @@ export default function EcommerceLayout({ service }: { service: ServiceData }) {
       {/* ─── Optimized for Google Shopping & AI ─── */}
       <section className="py-24 sm:py-28 bg-white dark:bg-[#0a0e1a]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div className="ec-fade">
               <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-6">
                 <span className="w-2 h-2 rounded-full bg-vare-purple" /><span className="text-vare-purple">Built for 2026</span>

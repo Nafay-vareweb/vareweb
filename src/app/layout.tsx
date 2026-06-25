@@ -96,7 +96,7 @@ const jsonLd = {
     postalCode: "75254",
     addressCountry: "US",
   },
-  telephone: "+16592006383",
+  telephone: "+14694666031",
   email: "contact@vareweb.com",
   sameAs: [
     "https://instagram.com/vareweb",

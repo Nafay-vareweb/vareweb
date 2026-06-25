@@ -242,7 +242,7 @@ export default function SEOLayout({ service }: { service: ServiceData }) {
       {/* ─── Why SEO Looks Different in 2026 ─── */}
       <section className="py-24 sm:py-28">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
             {/* Left: label + heading + body paragraphs */}
             <div className="lg:col-span-7 seo-fade">
               <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-8">
@@ -546,7 +546,7 @@ export default function SEOLayout({ service }: { service: ServiceData }) {
       {/* ─── Optimized for Google and the AI Engines ─── */}
       <section className="py-24 sm:py-28 bg-gray-50 dark:bg-[#0d1225]/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
             {/* Left column */}
             <div className="lg:col-span-7 seo-fade">
               <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-8">

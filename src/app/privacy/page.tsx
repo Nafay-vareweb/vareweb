@@ -324,8 +324,8 @@ export default function PrivacyPage() {
                         <Phone className="w-5 h-5 text-vare-purple-light flex-shrink-0 mt-0.5" />
                         <div>
                           <p className="text-sm font-semibold text-black dark:text-white">Phone</p>
-                          <a href="tel:+16592006383" className="text-sm text-gray-600 dark:text-white/60 hover:text-[#a78bfa] transition-colors">
-                            +1 659 200 6383
+                          <a href="tel:+14694666031" className="text-sm text-gray-600 dark:text-white/60 hover:text-[#a78bfa] transition-colors">
+                            +1 (469) 466-6031
                           </a>
                         </div>
                       </div>

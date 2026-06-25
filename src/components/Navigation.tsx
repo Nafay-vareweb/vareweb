@@ -237,8 +237,12 @@ export default function Navigation() {
             {/* Logo */}
             <Link href="/" className="flex-shrink-0">
               <Image
-                src={isDark ? "/white-logo.png" : "/vareweb-logo.png"}
-                alt="VareWeb" width={72} height={72} className="object-contain" priority
+                src="/vareweb-logo.png"
+                alt="VareWeb" width={72} height={72} className="object-contain dark:hidden" priority
+              />
+              <Image
+                src="/white-logo.png"
+                alt="VareWeb" width={72} height={72} className="object-contain hidden dark:block" priority
               />
             </Link>
 

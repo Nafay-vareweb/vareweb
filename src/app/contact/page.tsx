@@ -18,7 +18,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 const contactInfo = [
   { icon: Mail, label: 'Email Us', value: 'contact@vareweb.com', href: 'mailto:contact@vareweb.com', desc: 'We respond within 24 hours' },
-  { icon: Phone, label: 'Call Us', value: '+1 659 200 6383', href: 'tel:+16592006383', desc: 'Mon-Fri 9am-6pm CST' },
+  { icon: Phone, label: 'Call Us', value: '+1 (469) 466-6031', href: 'tel:+14694666031', desc: 'Mon-Fri 9am-6pm CST' },
   { icon: MapPin, label: 'Visit Us', value: '5400 Preston Oaks Rd, Dallas, TX 75254, USA', href: 'https://maps.app.goo.gl/VWgp48NrKJArhH6i7', desc: 'By appointment only' },
 ];
 
@@ -452,7 +452,7 @@ function ContactContent() {
                                 }}
                                 className={`${formInputClass} appearance-none pr-10`}
                               >
-                                {serviceOptions.map(opt => <option key={opt} value={opt} className="bg-white">{opt}</option>)}
+                                {serviceOptions.map(opt => <option key={opt} value={opt} className="bg-white dark:bg-[#1a1028] text-black dark:text-white">{opt}</option>)}
                               </select>
                               <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-white/40">
                                 <ArrowRight className="w-4 h-4 rotate-90" />
@@ -856,7 +856,7 @@ function ContactContent() {
                         <div className="w-8 h-8 rounded-lg bg-vare-gold/20 flex items-center justify-center">
                           <Phone className="w-4 h-4 text-vare-gold" />
                         </div>
-                        <span className="text-black dark:text-white font-bold text-sm tracking-tight text-glow">+1 659 200 6383</span>
+                        <span className="text-black dark:text-white font-bold text-sm tracking-tight text-glow">+1 (469) 466-6031</span>
                       </div>
                     </div>
 
