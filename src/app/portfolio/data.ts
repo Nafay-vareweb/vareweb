@@ -25,6 +25,60 @@ export interface PortfolioItem {
 
 export const portfolioItems: PortfolioItem[] = [
   {
+    slug: 'solstice-dental',
+    title: 'Solstice Dental',
+    categories: ['SEO'],
+    description: 'From page 3 to #1, in eight months.',
+    gradient: 'from-cyan-600 via-teal-600 to-emerald-600',
+    pattern: 'radial-gradient(circle at 30% 70%, rgba(255,255,255,0.06) 0%, transparent 50%)',
+    challenge: 'Solstice Dental had a strong practice and an invisible website. Here\'s the technical audit, content strategy, and link program that took their highest-value keywords from page three to the top of page one — and what it did to new patient bookings.',
+    solution: 'We built a topical authority map across every service Solstice offers, fixed the technical issues actively suppressing their existing pages, and ran a disciplined link-building program targeting genuine dental and local authority sites.',
+    results: ['312% organic traffic growth', '47 page-1 keyword rankings', '+185% new patient inquiries', '89 referring domains earned'],
+    client: 'Solstice Dental',
+    techStack: ['Technical SEO', 'Content Strategy', 'Link Building', 'Schema Markup', 'Google Search Console', 'Ahrefs'],
+    process: [
+      { step: '01', title: 'Technical & Competitive Audit', description: 'Full-site crawl, keyword cannibalization mapping, and a competitor gap analysis.' },
+      { step: '02', title: 'Technical Fixes & Site Restructure', description: '301 redirect mapping to resolve cannibalization, schema implementation, and a full site architecture rebuild.' },
+      { step: '03', title: 'Content Production & Internal Linking', description: 'Service and location pages rewritten around real search intent.' },
+      { step: '04', title: 'Link Building & Authority Growth', description: 'Ongoing outreach campaign building 89 referring domains from genuinely relevant dental, healthcare, and local Dallas sources.' },
+    ],
+    gallery: [],
+    testimonial: {
+      quote: 'We\'d spent years assuming patients just weren\'t searching for dentists in our area. The truth was they were searching constantly — they just couldn\'t find us. VareWeb didn\'t just fix our rankings, they fixed a blind spot in how we understood our own business.',
+      author: 'Dr. Priya Nair',
+      role: 'Owner, Solstice Dental'
+    }
+  },
+  {
+    slug: 'pulse-fit',
+    title: 'Pulse Fit',
+    categories: ['Mobile Apps'],
+    description: 'From a sketch on a napkin to 120,000 downloads.',
+    gradient: 'from-blue-600 via-cyan-600 to-teal-600',
+    pattern: 'radial-gradient(circle at 40% 60%, rgba(255,255,255,0.06) 0%, transparent 50%)',
+    challenge: 'Pulse Fit came to us with a business plan and a vision for a smarter way to track strength training — but no app, no backend, and no existing user base. Here\'s how we built it from a blank screen to a top-rated fitness app.',
+    solution: 'We started with clickable prototypes, not code — testing the core logging flow with real lifters before committing to a single screen of production work. We built Pulse Fit in React Native, sharing one codebase across iOS and Android while still hitting native performance on the screens that mattered most.',
+    results: ['120K+ downloads in 6 months', '4.8★ App Store rating', '41% Day-30 user retention', '99.8% crash-free sessions'],
+    client: 'Pulse Fit',
+    techStack: ['React Native', 'Firebase', 'TypeScript', 'Figma', 'TestFlight', 'Play Console'],
+    process: [
+      { step: '01', title: 'Discovery & Product Strategy', description: 'Founder workshops, competitor teardown, and technical feasibility scoping.' },
+      { step: '02', title: 'Prototyping & User Testing', description: 'Clickable prototypes tested with real gym-goers, refining the core logging flow three times.' },
+      { step: '03', title: 'UI Design & Design System', description: 'A full design system built for both platforms, with the live workout logger getting disproportionate design attention.' },
+      { step: '04', title: 'Development & Backend Build', description: 'React Native build alongside a Firebase backend, with weekly TestFlight and Play Console beta builds.' },
+    ],
+    gallery: [
+      'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&q=80&w=1200',
+      'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&q=80&w=1200',
+      'https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&q=80&w=1200',
+    ],
+    testimonial: {
+      quote: 'We came to VareWeb with a notebook full of ideas and no app at all. Six months later we had something that felt genuinely better than the apps we used to recommend to our own clients.',
+      author: 'Marcus Webb',
+      role: 'Co-Founder, Pulse Fit'
+    }
+  },
+  {
     slug: 'aurelio-home',
     title: 'Aurelio Home',
     categories: ['Web Design'],

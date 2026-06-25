@@ -129,7 +129,7 @@ export default function ServiceDetailClient({ slug }: ServiceDetailClientProps) 
   const ServiceIcon = service.icon;
 
   // Full-page layout variants replace the entire default template
-  const isFullPageLayout = service.layoutVariant === 'seo' || service.layoutVariant === 'webdesign' || service.layoutVariant === 'ghl' || service.layoutVariant === 'social' || service.layoutVariant === 'mobileapp';
+  const isFullPageLayout = service.layoutVariant === 'seo' || service.layoutVariant === 'webdesign' || service.layoutVariant === 'ghl' || service.layoutVariant === 'social' || service.layoutVariant === 'mobileapp' || service.layoutVariant === 'ecommerce';
 
   if (isFullPageLayout && Variant) {
     return (
