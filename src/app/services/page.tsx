@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -16,11 +16,14 @@ import {
 
 gsap.registerPlugin(ScrollTrigger);
 
+const serviceCategories = ['All', 'Design', 'Development', 'Marketing & SEO', 'AI & Automation'];
+
 const services = [
   {
     icon: Monitor,
     title: 'Custom Web Design',
     slug: 'custom-web-design',
+    category: 'Design',
     desc: 'Each website we create is meticulously crafted to deliver a 100% unique online experience tailored to your brand. Our expert designers transform your vision into a dynamic, custom design that enhances visibility and drives conversions.',
     desc2: 'We focus on creating pixel-perfect designs that not only look stunning but also function flawlessly across all platforms and devices.',
     color: 'from-purple-500 to-indigo-600',
@@ -36,6 +39,7 @@ const services = [
     icon: Smartphone,
     title: 'Responsive Web Design',
     slug: 'responsive-web-design',
+    category: 'Design',
     desc: 'We deliver seamless user experiences across all devices. Our responsive designs adapt flawlessly to any screen size, ensuring a consistent, engaging experience for every visitor, no matter how they access your site.',
     desc2: 'From smartphones to large desktop monitors, your website will look and perform beautifully everywhere.',
     color: 'from-blue-500 to-cyan-500',
@@ -51,6 +55,7 @@ const services = [
     icon: RefreshCw,
     title: 'Website Redesign',
     slug: 'website-redesign',
+    category: 'Design',
     desc: 'Breathe new life into your existing website with our comprehensive redesign services. We modernize outdated designs, improve user experience, and optimize for performance to keep your brand competitive.',
     desc2: 'Our redesign process preserves your SEO equity while dramatically improving visual appeal and user engagement.',
     color: 'from-emerald-500 to-teal-500',
@@ -66,6 +71,7 @@ const services = [
     icon: Palette,
     title: 'UX/UI Design',
     slug: 'ux-ui-design',
+    category: 'Design',
     desc: 'Our UX/UI design process is rooted in research and user psychology. We create intuitive interfaces that delight users, reduce friction, and guide visitors seamlessly toward conversion points.',
     desc2: 'We combine beautiful aesthetics with data-driven design decisions to maximize your digital impact.',
     color: 'from-orange-500 to-red-500',
@@ -81,6 +87,7 @@ const services = [
     icon: Search,
     title: 'Search Engine Optimization',
     slug: 'search-engine-optimization',
+    category: 'Marketing & SEO',
     desc: 'Dominate search results with our data-driven SEO strategies. From technical optimization to content marketing, we ensure your website ranks higher and attracts qualified organic traffic consistently.',
     desc2: 'Our proven SEO methodologies have helped hundreds of businesses achieve first-page rankings and sustained organic growth.',
     color: 'from-violet-500 to-purple-600',
@@ -96,6 +103,7 @@ const services = [
     icon: ShoppingCart,
     title: 'eCommerce Design & Development',
     slug: 'ecommerce-development',
+    category: 'Development',
     desc: 'Build powerful online stores that convert browsers into buyers. We create stunning eCommerce experiences with secure payment processing, inventory management, and seamless checkout flows.',
     desc2: 'From product catalogs to complex multi-vendor marketplaces, we have the expertise to build your ideal online store.',
     color: 'from-pink-500 to-rose-500',
@@ -111,6 +119,7 @@ const services = [
     icon: Wrench,
     title: 'Custom Software Development',
     slug: 'custom-software-development',
+    category: 'Development',
     desc: 'We build bespoke software solutions designed to solve your unique business challenges. From enterprise-level applications to specialized internal tools, our development team delivers robust, scalable software that streamlines your operations.',
     desc2: 'Every solution is architected with maintainability and future growth in mind, ensuring your investment pays dividends for years to come.',
     color: 'from-amber-500 to-orange-600',
@@ -126,6 +135,7 @@ const services = [
     icon: Workflow,
     title: 'GHL (GoHighLevel) Development & Automation',
     slug: 'ghl-development',
+    category: 'AI & Automation',
     desc: 'Unlock the full potential of GoHighLevel with our expert development and automation services. We build custom workflows, pipelines, and integrations that supercharge your lead generation, nurturing, and conversion processes.',
     desc2: 'From CRM customization to automated follow-up sequences, we help you leverage GHL to create a fully automated marketing machine that runs 24/7.',
     color: 'from-sky-500 to-blue-600',
@@ -141,6 +151,7 @@ const services = [
     icon: MessageSquare,
     title: 'AI Chat & Voice Bots',
     slug: 'ai-chat-bot',
+    category: 'AI & Automation',
     desc: 'Design and deploy conversational AI agents for chat and voice — from prototype demos to production-grade integrations with CRM and telephony.',
     desc2: 'Omnichannel conversational experiences with analytics, secure integrations, and automated workflows.',
     color: 'from-indigo-500 to-violet-600',
@@ -157,6 +168,7 @@ const services = [
     icon: Smartphone,
     title: 'Mobile App Development',
     slug: 'mobile-app-development',
+    category: 'Development',
     desc: 'We design and develop high-performance mobile applications for iOS and Android that your users will love. Our apps combine stunning interfaces with seamless functionality to deliver exceptional mobile experiences.',
     desc2: 'Using modern cross-platform frameworks and native development, we ensure your app performs flawlessly while minimizing development costs and time to market.',
     color: 'from-teal-500 to-emerald-600',
@@ -172,6 +184,7 @@ const services = [
     icon: TrendingUp,
     title: 'Digital Marketing & PPC',
     slug: 'digital-marketing',
+    category: 'Marketing & SEO',
     desc: 'Drive qualified traffic and maximize your return on ad spend with our data-driven digital marketing and pay-per-click campaigns. We craft targeted strategies across Google Ads, social media platforms, and display networks.',
     desc2: 'Our team continuously monitors, tests, and optimizes every campaign to ensure you get the highest possible conversion rates at the lowest cost per acquisition.',
     color: 'from-rose-500 to-pink-600',
@@ -187,6 +200,7 @@ const services = [
     icon: Share2,
     title: 'Social Media Management',
     slug: 'social-media-management',
+    category: 'Marketing & SEO',
     desc: 'Build a powerful social media presence that engages your audience and drives brand awareness. We create compelling content, manage your profiles, and foster meaningful interactions across all major platforms.',
     desc2: 'Our social strategies are designed to grow your following organically while amplifying reach through targeted campaigns and community engagement.',
     color: 'from-fuchsia-500 to-purple-600',
@@ -202,6 +216,7 @@ const services = [
     icon: Palette,
     title: 'Brand Identity & Logo Design',
     slug: 'brand-identity-design',
+    category: 'Design',
     desc: 'Establish a memorable and cohesive brand identity that sets you apart from the competition. Our designers craft stunning logos, color palettes, typography systems, and brand guidelines that resonate with your target audience.',
     desc2: 'We go beyond aesthetics to build brand strategies that communicate your values, evoke emotion, and create lasting connections with your customers.',
     color: 'from-red-500 to-rose-600',
@@ -217,6 +232,7 @@ const services = [
     icon: FileText,
     title: 'Content Writing & Strategy',
     slug: 'content-writing-strategy',
+    category: 'Marketing & SEO',
     desc: 'Engage your audience with compelling, SEO-optimized content that drives organic traffic and establishes your authority. Our experienced writers create blog posts, whitepapers, case studies, and website copy that convert.',
     desc2: 'We develop comprehensive content strategies aligned with your business goals, ensuring every piece of content serves a purpose in your marketing funnel.',
     color: 'from-lime-500 to-green-600',
@@ -232,6 +248,7 @@ const services = [
     icon: Cloud,
     title: 'Cloud Solutions & Hosting',
     slug: 'cloud-solutions-hosting',
+    category: 'Development',
     desc: 'Ensure your digital infrastructure is fast, secure, and scalable with our comprehensive cloud solutions and managed hosting services. We architect cloud environments that handle traffic spikes gracefully and keep your applications running 24/7.',
     desc2: 'From AWS and Google Cloud to specialized hosting configurations, we optimize your infrastructure for performance, security, and cost efficiency.',
     color: 'from-cyan-500 to-teal-600',
@@ -241,6 +258,54 @@ const services = [
       'SSL certificates and security hardening',
       'Automatic backups and disaster recovery',
       'CDN setup and global performance optimization',
+    ],
+  },
+  {
+    icon: Building2,
+    title: 'Real Estate SEO',
+    slug: 'real-estate-seo',
+    category: 'Marketing & SEO',
+    desc: 'SEO built for how agents actually lose visibility — listings that vanish, MLS duplication, map packs you\'re nowhere in. We fix the real estate-specific problems generic SEO agencies don\'t even know to look for.',
+    desc2: 'From neighborhood page architecture to Google Business Profile optimization, we build the local authority that drives qualified listing inquiries.',
+    color: 'from-emerald-500 to-teal-500',
+    features: [
+      'Neighborhood page architecture & schema',
+      'Google Business Profile & map-pack optimization',
+      'Sold-listing redirect strategy',
+      'Agent E-E-A-T authority building',
+      'Lead-tied reporting & local citations',
+    ],
+  },
+  {
+    icon: Stethoscope,
+    title: 'Healthcare & Clinics SEO',
+    slug: 'healthcare-seo',
+    category: 'Marketing & SEO',
+    desc: 'Thin provider bios Google won\'t trust. Department pages competing with each other. Reviews scattered across five platforms. We fix the healthcare-specific SEO problems generic agencies miss.',
+    desc2: 'From medical E-E-A-T compliance to multi-location architecture, we build the authority that drives patient bookings.',
+    color: 'from-cyan-500 to-blue-500',
+    features: [
+      'Medical E-E-A-T compliance & provider bios',
+      'Department page cannibalization fixes',
+      'Multi-location SEO architecture',
+      'Reputation & review management',
+      'Patient-tied reporting & schema',
+    ],
+  },
+  {
+    icon: Wrench,
+    title: 'Home Services SEO',
+    slug: 'home-services-seo',
+    category: 'Marketing & SEO',
+    desc: 'Local SEO for HVAC, plumbing, and roofing companies built around how homeowners actually search — "emergency plumber near me," not "plumbing services." We get the phone ringing.',
+    desc2: 'Map-pack visibility, service area pages, seasonal content calendars, and call-tied reporting that shows booked jobs, not just rankings.',
+    color: 'from-orange-500 to-amber-500',
+    features: [
+      'Google Business Profile & map-pack optimization',
+      'Service area page build-out per town',
+      'Emergency & urgent-intent pages',
+      'Seasonal content calendar',
+      'Call-tied reporting & review generation',
     ],
   },
 ];
@@ -327,6 +392,7 @@ const industries = [
 ];
 
 export default function ServicesPage() {
+  const [activeTab, setActiveTab] = useState('All');
   const heroRef = useRef<HTMLElement>(null);
   const servicesRef = useRef<HTMLElement>(null);
   const processRef = useRef<HTMLElement>(null);
@@ -444,6 +510,30 @@ export default function ServicesPage() {
           </div>
         </section>
 
+        {/* Filter Tabs */}
+        <section className="sticky top-16 z-30 bg-white/90 dark:bg-[#0a0e1a]/90 backdrop-blur-xl border-b border-gray-200 dark:border-white/[0.06]">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex items-center gap-2 py-3 overflow-x-auto hide-scrollbar">
+              {serviceCategories.map((cat) => (
+                <button
+                  key={cat}
+                  onClick={() => setActiveTab(cat)}
+                  className={`flex-shrink-0 px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all ${
+                    activeTab === cat
+                      ? 'bg-vare-purple text-white shadow-md shadow-vare-purple/20'
+                      : 'bg-gray-100 dark:bg-white/[0.04] text-black/50 dark:text-white/50 border border-gray-200 dark:border-white/[0.06] hover:bg-gray-200 dark:hover:bg-white/[0.08]'
+                  }`}
+                >
+                  {cat}
+                  <span className={`ml-2 text-[10px] ${activeTab === cat ? 'text-white/70' : 'text-black/25 dark:text-white/25'}`}>
+                    {cat === 'All' ? services.length : services.filter(s => s.category === cat).length}
+                  </span>
+                </button>
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* Services Grid */}
         <section ref={servicesRef} className="py-24 sm:py-32 bg-background relative overflow-hidden">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -458,9 +548,9 @@ export default function ServicesPage() {
                 We deliver a paradigm shift in digital execution, blending creative supremacy with Tier-1 technical performance.
               </p>
             </div>
-            
+
             <div className="services-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-10">
-              {services.map((service, i) => (
+              {services.filter(s => activeTab === 'All' || s.category === activeTab).map((service, i) => (
                 <div
                   key={i}
                   className="service-card group relative glass-card p-10 lg:p-12 border-gray-200 dark:border-white/5 hover:bg-gray-50 dark:hover:bg-white/[0.04] transition-all duration-700 flex flex-col"
