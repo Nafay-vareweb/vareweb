@@ -3,51 +3,159 @@
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { ServiceData } from '../../app/services/[slug]/data';
-import { CheckCircle, ChevronDown, ArrowRight, Search, AlertTriangle, ShieldCheck, TrendingUp, BarChart3, Zap } from 'lucide-react';
+import { CheckCircle, ShoppingCart, Zap, Layers, Package, Truck, Star, Heart, Minus, Plus } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
+const mockProducts = [
+  { id: 0, name: 'Minimal Desk Lamp', price: 79, rating: 4.8, reviews: 124,
+    variants: [
+      { dot: 'bg-amber-400', gradient: 'from-amber-400 to-orange-500', label: 'Warm Gold' },
+      { dot: 'bg-gray-700', gradient: 'from-gray-600 to-gray-800', label: 'Matte Black' },
+      { dot: 'bg-white border border-gray-300 dark:border-white/20', gradient: 'from-gray-100 to-gray-300', label: 'Cloud White' },
+    ]},
+  { id: 1, name: 'Ceramic Pour-Over Set', price: 45, rating: 4.9, reviews: 89,
+    variants: [
+      { dot: 'bg-white border border-gray-300 dark:border-white/20', gradient: 'from-stone-200 to-stone-400', label: 'Natural' },
+      { dot: 'bg-stone-500', gradient: 'from-stone-500 to-stone-700', label: 'Charcoal' },
+      { dot: 'bg-emerald-500', gradient: 'from-emerald-400 to-teal-500', label: 'Forest' },
+    ]},
+  { id: 2, name: 'Wool Travel Blanket', price: 120, rating: 4.7, reviews: 203,
+    variants: [
+      { dot: 'bg-blue-400', gradient: 'from-blue-400 to-indigo-500', label: 'Ocean' },
+      { dot: 'bg-rose-300', gradient: 'from-rose-300 to-pink-500', label: 'Blush' },
+      { dot: 'bg-gray-500', gradient: 'from-gray-400 to-gray-600', label: 'Slate' },
+    ]},
+];
+
+function HeroStoreMockup() {
+  const [activeProduct, setActiveProduct] = useState(0);
+  const [qty, setQty] = useState(1);
+  const [selectedColor, setSelectedColor] = useState(0);
+  const [wishlisted, setWishlisted] = useState(false);
+  const [addedToCart, setAddedToCart] = useState(false);
+  const [schemaVisible, setSchemaVisible] = useState(false);
+
+  const p = mockProducts[activeProduct];
+
+  const handleAddToCart = () => {
+    setAddedToCart(true);
+    setTimeout(() => setAddedToCart(false), 2000);
+  };
+
+  useEffect(() => {
+    setQty(1); setSelectedColor(0); setWishlisted(false); setAddedToCart(false);
+    setSchemaVisible(false);
+    const t = setTimeout(() => setSchemaVisible(true), 800);
+    return () => clearTimeout(t);
+  }, [activeProduct]);
+
+  return (
+    <div className="rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02] overflow-hidden shadow-xl">
+      {/* Browser bar */}
+      <div className="flex items-center gap-2 px-5 py-3 border-b border-gray-200 dark:border-white/[0.06] bg-gray-100/50 dark:bg-white/[0.02]">
+        <div className="flex gap-1.5"><div className="w-2.5 h-2.5 rounded-full bg-red-400/60" /><div className="w-2.5 h-2.5 rounded-full bg-amber-400/60" /><div className="w-2.5 h-2.5 rounded-full bg-emerald-400/60" /></div>
+        <span className="text-[11px] text-black/30 dark:text-white/25 ml-2 flex-1">yourstore.com/products/{p.name.toLowerCase().replace(/\s+/g, '-')}</span>
+      </div>
+
+      <div className="p-5">
+        {/* Product image area */}
+        <div className={`rounded-xl bg-gradient-to-br ${p.variants[selectedColor].gradient} h-[140px] flex items-center justify-center mb-4 transition-all duration-500 relative overflow-hidden`}>
+          <Package className="w-12 h-12 text-white/60" />
+          <button onClick={() => setWishlisted(!wishlisted)} className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center hover:bg-white/40 transition-all">
+            <Heart className={`w-4 h-4 transition-all ${wishlisted ? 'text-red-500 fill-red-500 scale-110' : 'text-white'}`} />
+          </button>
+        </div>
+
+        {/* Thumbnail selector */}
+        <div className="flex gap-2 mb-4">
+          {mockProducts.map((prod, i) => (
+            <button key={i} onClick={() => setActiveProduct(i)} className={`flex-1 h-[38px] rounded-lg bg-gradient-to-br ${prod.variants[0].gradient} transition-all duration-300 ${activeProduct === i ? 'ring-2 ring-vare-purple ring-offset-2 ring-offset-gray-50 dark:ring-offset-[#0d1225] scale-105' : 'opacity-40 hover:opacity-70'}`}>
+              <Package className="w-4 h-4 text-white/50 mx-auto" />
+            </button>
+          ))}
+        </div>
+
+        {/* Product info */}
+        <div className="flex items-start justify-between mb-1">
+          <h3 className="text-black dark:text-white font-bold text-[15px]">{p.name}</h3>
+          <span className="text-vare-purple font-black text-[15px]">${p.price}</span>
+        </div>
+        <div className="flex items-center gap-2 mb-4">
+          <div className="flex gap-0.5">{Array.from({length: 5}).map((_,i) => <Star key={i} className={`w-3 h-3 ${i < Math.floor(p.rating) ? 'text-amber-400 fill-amber-400' : 'text-gray-300 dark:text-white/10'}`} />)}</div>
+          <span className="text-[10px] text-black/30 dark:text-white/20">{p.rating} ({p.reviews} reviews)</span>
+        </div>
+
+        {/* Color selector */}
+        <div className="flex items-center gap-3 mb-4">
+          <div className="flex gap-1.5">
+            {p.variants.map((v, i) => (
+              <button key={i} onClick={() => setSelectedColor(i)} className={`w-5 h-5 rounded-full ${v.dot} transition-all ${selectedColor === i ? 'ring-2 ring-vare-purple ring-offset-1 ring-offset-gray-50 dark:ring-offset-[#0d1225] scale-110' : 'hover:scale-110'}`} />
+            ))}
+          </div>
+          <span className="text-[10px] text-black/40 dark:text-white/30 font-medium">{p.variants[selectedColor].label}</span>
+        </div>
+
+        {/* Qty + Add to cart */}
+        <div className="flex gap-2 mb-4">
+          <div className="flex items-center border border-gray-200 dark:border-white/[0.06] rounded-lg">
+            <button onClick={() => setQty(Math.max(1, qty - 1))} className="px-2 py-1.5 text-black/40 dark:text-white/30 hover:text-black dark:hover:text-white transition-colors"><Minus className="w-3 h-3" /></button>
+            <span className="px-2 text-xs font-bold text-black dark:text-white min-w-[24px] text-center">{qty}</span>
+            <button onClick={() => setQty(Math.min(10, qty + 1))} className="px-2 py-1.5 text-black/40 dark:text-white/30 hover:text-black dark:hover:text-white transition-colors"><Plus className="w-3 h-3" /></button>
+          </div>
+          <button onClick={handleAddToCart} className={`flex-1 py-2 rounded-lg text-xs font-bold transition-all duration-300 flex items-center justify-center gap-2 ${addedToCart ? 'bg-emerald-500 text-white' : 'bg-vare-purple text-white hover:bg-vare-purple-light'}`}>
+            {addedToCart ? <><CheckCircle className="w-3.5 h-3.5" /> Added!</> : <><ShoppingCart className="w-3.5 h-3.5" /> Add to Cart — ${(p.price * qty).toFixed(0)}</>}
+          </button>
+        </div>
+
+        {/* Live schema badges */}
+        <div className={`flex flex-wrap gap-1.5 transition-all duration-700 ${schemaVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2'}`}>
+          {['Product Schema ✓','Offer Schema ✓','Review Schema ✓','Core Web Vitals ✓'].map(t => (
+            <span key={t} className="px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-[9px] text-emerald-600 dark:text-emerald-400 font-bold">{t}</span>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+const cartItems = [
+  { name: 'Wireless Headphones', price: 89.99, schema: false, faq: false, speed: '4.1s' },
+  { name: 'Organic Face Serum', price: 34.00, schema: false, faq: false, speed: '3.8s' },
+  { name: 'Trail Running Shoes', price: 129.95, schema: false, faq: false, speed: '5.2s' },
+];
+
 export default function EcommerceLayout({ service }: { service: ServiceData }) {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
-  const [scanStep, setScanStep] = useState(0);
-  const [scanning, setScanning] = useState(false);
   const sectionRef = useRef<HTMLDivElement>(null);
+
+  // Interactive product optimizer state
+  const [optimizedItems, setOptimizedItems] = useState<boolean[]>([false, false, false]);
+  const [optimizing, setOptimizing] = useState<number | null>(null);
 
   useEffect(() => {
     if (!sectionRef.current) return;
     const ctx = gsap.context(() => {
       gsap.utils.toArray<HTMLElement>('.ec-fade').forEach((el) => {
-        gsap.fromTo(el, { y: 30, opacity: 0 }, {
-          y: 0, opacity: 1, duration: 0.7, ease: 'power3.out',
-          scrollTrigger: { trigger: el, start: 'top 85%' },
-        });
+        gsap.fromTo(el, { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 85%' } });
       });
     }, sectionRef.current);
     return () => ctx.revert();
   }, []);
 
-  const runScan = () => {
-    if (scanning) return;
-    setScanning(true);
-    setScanStep(0);
-    let step = 0;
-    const interval = setInterval(() => {
-      step++;
-      setScanStep(step);
-      if (step >= 6) { clearInterval(interval); setScanning(false); }
-    }, 800);
+  const optimizeProduct = (idx: number) => {
+    if (optimizing !== null || optimizedItems[idx]) return;
+    setOptimizing(idx);
+    setTimeout(() => {
+      setOptimizedItems(prev => { const n = [...prev]; n[idx] = true; return n; });
+      setOptimizing(null);
+    }, 1500);
   };
 
-  const scanIssues = [
-    { label: 'Checking duplicate category pages...', status: '3 found', color: 'text-red-400' },
-    { label: 'Scanning product schema markup...', status: 'Missing on 47 pages', color: 'text-amber-400' },
-    { label: 'Merchant Center feed health...', status: '12 disapprovals', color: 'text-red-400' },
-    { label: 'Faceted navigation crawl waste...', status: '2,400 junk URLs', color: 'text-amber-400' },
-    { label: 'Thin collection content...', status: '18 pages under 50 words', color: 'text-amber-400' },
-    { label: 'Internal linking structure...', status: 'Weak — 4 orphan clusters', color: 'text-red-400' },
-  ];
+  const resetAll = () => { setOptimizedItems([false, false, false]); setOptimizing(null); };
+  const allDone = optimizedItems.every(Boolean);
 
   return (
     <div ref={sectionRef} className="bg-white dark:bg-[#0a0e1a]">
@@ -59,82 +167,51 @@ export default function EcommerceLayout({ service }: { service: ServiceData }) {
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             <div>
-              <nav className="ec-fade flex items-center gap-2 text-[12px] text-black/40 dark:text-white/40 mb-4">
-                <Link href="/services" className="hover:text-vare-purple transition-colors">Services</Link><span>/</span>
-                <span>SEO</span><span>/</span>
-                <span className="text-black dark:text-white">eCommerce</span>
-              </nav>
               <div className="ec-fade mb-8">
                 <span className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em]">
                   <span className="w-2 h-2 rounded-full bg-vare-purple" />
-                  <span className="text-black/60 dark:text-white/60">SEO for eCommerce</span>
+                  <span className="text-black/60 dark:text-white/60">eCommerce Development</span>
                   <span className="text-black/20 dark:text-white/20 mx-1">&middot;</span>
                   <span className="text-black/40 dark:text-white/40">2026</span>
                 </span>
               </div>
               <h1 className="ec-fade text-[clamp(2.2rem,5vw,4rem)] font-black text-black dark:text-white leading-[1.08] mb-8">
-                SEO Built for<br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light ">How Online Stores Actually Lose Rankings</span>
+                Online Stores Built to<br /><span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light">Sell, Rank, and Get Cited by AI</span>
               </h1>
               <p className="ec-fade text-black/60 dark:text-white/45 text-[16px] leading-[1.75] mb-10 max-w-[520px]">
-                Category pages that cannibalize each other. Thin collection content Google won&apos;t rank. A Merchant Center feed full of silent disapprovals. We fix the eCommerce-specific problems generic SEO agencies don&apos;t even know to look for.
+                Custom Shopify and WordPress/WooCommerce development — fast, conversion-focused storefronts structured for traditional search, AI Overviews, and the answer engines shaping how people shop in 2026.
               </p>
               <div className="ec-fade flex flex-wrap gap-4 mb-14">
-                <Link href="/contact" className="px-8 py-4 bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light text-white font-bold text-sm rounded-full hover:shadow-[0_10px_40px_rgba(99,53,133,0.35)] transition-all hover:-translate-y-0.5">
-                  Get a Free Store Audit
-                </Link>
-                <Link href="/portfolio" className="px-8 py-4 bg-transparent text-black/80 dark:text-white/80 font-bold text-sm rounded-full border border-gray-300 dark:border-white/15 hover:bg-gray-100 dark:hover:bg-white/5 transition-all">
-                  See Case Studies
-                </Link>
+                <Link href="/contact" className="px-8 py-4 bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light text-white font-bold text-sm rounded-full hover:shadow-[0_10px_40px_rgba(99,53,133,0.35)] transition-all hover:-translate-y-0.5">Get a Free Store Consultation</Link>
+                <Link href="/portfolio" className="px-8 py-4 bg-transparent text-black/80 dark:text-white/80 font-bold text-sm rounded-full border border-gray-300 dark:border-white/15 hover:bg-gray-100 dark:hover:bg-white/5 transition-all">See Our Work</Link>
               </div>
               <div className="ec-fade flex items-end gap-12">
-                {[{v:'210%',l:'Avg. organic revenue lift'},{v:'60+',l:'Online stores ranked'},{v:'94%',l:'Merchant Center approval rate'}].map((s,i) => (
-                  <div key={i}>
-                    <div className="text-[1.4rem] md:text-[2rem] font-black text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light leading-none">{s.v}</div>
-                    <div className="text-black/30 dark:text-white/30 text-[11px] mt-1.5">{s.l}</div>
-                  </div>
+                {[{v:'130+',l:'Stores built & launched'},{v:'<1.5s',l:'Avg. page load time'},{v:'+165%',l:'Avg. conversion lift'}].map((s,i) => (
+                  <div key={i}><div className="text-[1.4rem] md:text-[2rem] font-black text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light leading-none">{s.v}</div><div className="text-black/30 dark:text-white/30 text-[11px] mt-1.5">{s.l}</div></div>
                 ))}
               </div>
             </div>
-            {/* Site Health Mockup */}
-            <div className="ec-fade hidden lg:block">
-              <div className="rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02] overflow-hidden shadow-xl">
-                <div className="flex items-center gap-2 px-5 py-3 border-b border-gray-200 dark:border-white/[0.06] bg-gray-100/50 dark:bg-white/[0.02]">
-                  <div className="flex gap-1.5"><div className="w-2.5 h-2.5 rounded-full bg-red-400/60" /><div className="w-2.5 h-2.5 rounded-full bg-amber-400/60" /><div className="w-2.5 h-2.5 rounded-full bg-emerald-400/60" /></div>
-                  <span className="text-[11px] text-black/30 dark:text-white/25 ml-2">Site Health — Category Pages</span>
-                </div>
-                <div className="p-5 space-y-0 divide-y divide-gray-100 dark:divide-white/[0.04]">
-                  {[
-                    {kw:"Women's Running Shoes",sub:'1,200 monthly searches',badge:'Ranking #2',bc:'bg-emerald-500/10 text-emerald-500'},
-                    {kw:"Men's Trail Sneakers",sub:'Was cannibalizing /shoes/trail',badge:'Fixed ✓',bc:'bg-emerald-500/10 text-emerald-500'},
-                    {kw:"Kids' Sandals",sub:'340 monthly searches',badge:'Ranking #4',bc:'bg-vare-purple/10 text-vare-purple'},
-                    {kw:'Clearance — Winter Boots',sub:'Thin content, 0 rankings',badge:'Rebuilding',bc:'bg-gray-200 dark:bg-white/[0.06] text-black/40 dark:text-white/30'},
-                  ].map((row,i) => (
-                    <div key={i} className="flex items-center justify-between py-4 first:pt-0 last:pb-0">
-                      <div><p className="text-black dark:text-white text-sm font-bold">{row.kw}</p><p className="text-black/30 dark:text-white/20 text-[11px]">{row.sub}</p></div>
-                      <span className={`px-3 py-1 rounded-full text-[10px] font-bold ${row.bc}`}>{row.badge}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
+            {/* Interactive Product Page Mockup */}
+            <div className="ec-fade lg:block">
+              <HeroStoreMockup />
             </div>
           </div>
         </div>
       </section>
 
       {/* Platform bar */}
-      <section className="py-6 border-y border-gray-200 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between">
-          <span className="text-[10px] font-bold text-black/30 dark:text-white/20 uppercase tracking-[0.15em]">Built for stores on</span>
-          <div className="flex flex-wrap items-center gap-6 sm:gap-10">
-            {['Shopify','WooCommerce','BigCommerce','Magento','Google Merchant Center'].map(p => (
-              <span key={p} className="text-black/60 dark:text-white/50 text-xs sm:text-sm font-bold uppercase tracking-wider">{p}</span>
+      <section className="py-5 sm:py-6 border-y border-gray-200 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-0 sm:justify-between">
+          <span className="text-[10px] font-bold text-black/30 dark:text-white/20 uppercase tracking-[0.15em] flex-shrink-0">Built &amp; Optimized For</span>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 sm:gap-x-8 lg:gap-x-10">
+            {['Shopify','WordPress','WooCommerce','Shopify Plus','Headless Commerce'].map(p => (
+              <span key={p} className="text-black/60 dark:text-white/50 text-[11px] sm:text-xs lg:text-sm font-bold uppercase tracking-wider">{p}</span>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ─── Interactive Store Health Scanner ─── */}
+      {/* ─── Interactive: Product Page Optimizer ─── */}
       <section className="py-24 sm:py-28 bg-white dark:bg-[#0a0e1a]">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="ec-fade text-center mb-12">
@@ -142,116 +219,87 @@ export default function EcommerceLayout({ service }: { service: ServiceData }) {
               <span className="w-2 h-2 rounded-full bg-vare-pink" /><span className="text-vare-pink">Interactive Demo</span>
             </span>
             <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">
-              See What a Store Audit{' '}<span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light ">Actually Finds</span>
+              Watch a Product Page Get{' '}<span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Store-Ready in Real Time</span>
             </h2>
-            <p className="text-black/40 dark:text-white/40 mt-4 max-w-xl mx-auto">Click the button to simulate a real eCommerce SEO audit. These are the kinds of issues we find on nearly every store we analyze.</p>
+            <p className="text-black/40 dark:text-white/40 mt-4 max-w-xl mx-auto">Click each product to optimize it. Watch schema, speed, and AI-readiness get fixed live — this is what we do for every page in your catalog.</p>
           </div>
           <div className="ec-fade rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02] overflow-hidden">
             <div className="flex items-center justify-between px-6 py-4 border-b border-gray-200 dark:border-white/[0.06] bg-gray-100/50 dark:bg-white/[0.02]">
+              <div className="flex items-center gap-3"><Package className="w-4 h-4 text-vare-purple" /><span className="text-sm font-bold text-black dark:text-white">Product Page Optimizer</span></div>
               <div className="flex items-center gap-3">
-                <Search className="w-4 h-4 text-vare-purple" />
-                <span className="text-sm font-bold text-black dark:text-white">eCommerce SEO Scanner</span>
+                <span className="text-[10px] text-black/30 dark:text-white/20">{optimizedItems.filter(Boolean).length}/3 optimized</span>
+                {allDone && <button onClick={resetAll} className="px-4 py-1.5 rounded-full text-[10px] font-bold bg-gray-200 dark:bg-white/[0.06] text-black/50 dark:text-white/30 hover:bg-gray-300 dark:hover:bg-white/10 transition-all">Reset</button>}
               </div>
-              <button onClick={runScan} disabled={scanning} className={`px-5 py-2 rounded-full text-xs font-bold transition-all ${scanning ? 'bg-gray-200 dark:bg-white/[0.06] text-black/30 dark:text-white/20 cursor-wait' : 'bg-gradient-to-r from-vare-purple to-vare-pink text-white hover:shadow-lg hover:-translate-y-0.5'}`}>
-                {scanning ? 'Scanning...' : scanStep > 0 ? 'Run Again' : 'Run Audit'}
-              </button>
             </div>
-            <div className="p-6 min-h-[320px]">
-              {scanStep === 0 && !scanning && (
-                <div className="flex flex-col items-center justify-center h-[280px] text-center">
-                  <div className="w-16 h-16 rounded-2xl bg-vare-purple/10 flex items-center justify-center mb-4"><Search className="w-7 h-7 text-vare-purple" /></div>
-                  <p className="text-black/40 dark:text-white/30 text-sm">Click &ldquo;Run Audit&rdquo; to see the most common issues we find on eCommerce stores</p>
-                </div>
-              )}
-              {(scanning || scanStep > 0) && (
-                <div className="space-y-3">
-                  {scanIssues.map((issue, i) => {
-                    const visible = i < scanStep;
-                    const isActive = i === scanStep - 1 && scanning;
-                    return (
-                      <div key={i} className={`flex items-center justify-between p-4 rounded-xl border transition-all duration-500 ${visible ? 'opacity-100 translate-y-0 border-gray-200 dark:border-white/[0.06] bg-white dark:bg-white/[0.02]' : 'opacity-0 translate-y-4 border-transparent'}`}>
-                        <div className="flex items-center gap-3">
-                          {isActive ? (
-                            <div className="w-5 h-5 rounded-full border-2 border-vare-purple border-t-transparent animate-spin" />
-                          ) : visible ? (
-                            <AlertTriangle className={`w-5 h-5 ${issue.color}`} />
-                          ) : null}
-                          <span className="text-black/70 dark:text-white/60 text-sm">{issue.label}</span>
-                        </div>
-                        {visible && !isActive && <span className={`text-xs font-bold ${issue.color}`}>{issue.status}</span>}
+            <div className="p-6 space-y-4">
+              {cartItems.map((item, i) => (
+                <div key={i} onClick={() => optimizeProduct(i)} className={`rounded-xl border p-5 transition-all duration-700 cursor-pointer ${optimizedItems[i] ? 'border-emerald-500/30 bg-emerald-500/5 dark:bg-emerald-500/10' : optimizing === i ? 'border-vare-purple/30 bg-vare-purple/5' : 'border-gray-200 dark:border-white/[0.06] bg-white dark:bg-white/[0.02] hover:border-vare-purple/20'}`}>
+                  <div className="flex items-center justify-between mb-3">
+                    <div className="flex items-center gap-3">
+                      <div className={`w-10 h-10 rounded-xl flex items-center justify-center transition-all ${optimizedItems[i] ? 'bg-emerald-500/10' : 'bg-gray-100 dark:bg-white/[0.04]'}`}>
+                        {optimizing === i ? <div className="w-5 h-5 rounded-full border-2 border-vare-purple border-t-transparent animate-spin" /> : optimizedItems[i] ? <CheckCircle className="w-5 h-5 text-emerald-500" /> : <ShoppingCart className="w-5 h-5 text-black/25 dark:text-white/20" />}
                       </div>
-                    );
-                  })}
-                  {scanStep >= 6 && (
-                    <div className="mt-6 p-5 rounded-xl bg-gradient-to-r from-vare-purple/5 to-vare-pink/5 dark:from-vare-purple/10 dark:to-vare-pink/10 border border-vare-purple/15 text-center">
-                      <p className="text-black dark:text-white font-bold text-sm mb-1">6 issues found across 3 categories</p>
-                      <p className="text-black/40 dark:text-white/35 text-xs mb-4">Technical · Content · Feed Health</p>
-                      <Link href="/contact" className="inline-flex px-6 py-2.5 bg-gradient-to-r from-vare-purple to-vare-pink text-white text-xs font-bold rounded-full hover:shadow-lg transition-all">Get Your Real Audit — Free</Link>
+                      <div>
+                        <p className="text-black dark:text-white text-sm font-bold">{item.name}</p>
+                        <p className="text-black/30 dark:text-white/20 text-[11px]">${item.price.toFixed(2)}</p>
+                      </div>
                     </div>
-                  )}
+                    {!optimizedItems[i] && optimizing !== i && <span className="text-[10px] text-vare-purple font-bold px-3 py-1 rounded-full border border-vare-purple/20">Click to optimize</span>}
+                  </div>
+                  <div className="grid grid-cols-3 gap-3">
+                    {[
+                      {l:'Schema',before:'Missing',after:'Product + Offer ✓'},
+                      {l:'Load Time',before:item.speed,after:'1.2s ✓'},
+                      {l:'AI Ready',before:'No',after:'Structured ✓'},
+                    ].map((m,j) => (
+                      <div key={j} className="rounded-lg bg-gray-50 dark:bg-white/[0.02] border border-gray-100 dark:border-white/[0.04] p-2.5 text-center">
+                        <p className="text-[8px] text-black/25 dark:text-white/15 uppercase tracking-wider mb-1">{m.l}</p>
+                        <p className={`text-[11px] font-bold transition-all duration-500 ${optimizedItems[i] ? 'text-emerald-500' : 'text-red-400'}`}>
+                          {optimizedItems[i] ? m.after : m.before}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ))}
+              {allDone && (
+                <div className="mt-4 p-5 rounded-xl bg-gradient-to-r from-vare-purple/5 to-vare-pink/5 dark:from-vare-purple/10 dark:to-vare-pink/10 border border-vare-purple/15 text-center">
+                  <p className="text-black dark:text-white font-bold text-sm mb-1">All 3 products optimized</p>
+                  <p className="text-black/40 dark:text-white/35 text-xs mb-4">Schema coverage 100% · Avg. load 1.2s · AI-ready across catalog</p>
+                  <Link href="/contact" className="inline-flex px-6 py-2.5 bg-gradient-to-r from-vare-purple to-vare-pink text-white text-xs font-bold rounded-full hover:shadow-lg transition-all">Get This for Your Store — Free Consultation</Link>
                 </div>
               )}
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ─── The Six Ways ─── */}
-      <section className="py-24 sm:py-28 bg-gray-50 dark:bg-[#0d1225]/50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="ec-fade mb-12 max-w-2xl">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-6">
-              <span className="w-2 h-2 rounded-full bg-vare-pink" /><span className="text-vare-pink">The Real Problems</span>
-            </span>
-            <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">The Six Ways{' '}<span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light ">Online Stores Lose Rankings</span></h2>
-            <p className="text-black/40 dark:text-white/40 mt-4">Not generic SEO advice — the specific, recurring technical and content problems we find on nearly every eCommerce audit.</p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {[
-              {n:'Pain Point 01',t:'Category Pages Cannibalizing Each Other',d:'"Men\'s Shoes," "Men\'s Sneakers," and "Men\'s Trainers" all targeting the same intent, splitting ranking signals across three weak pages instead of one strong one.',fix:'Consolidate and redirect',fixd:'overlapping category and filter pages into a single authoritative URL per search intent.'},
-              {n:'Pain Point 02',t:'Thin, Templated Collection Content',d:'A one-line auto-generated description above a product grid — nothing Google can use to understand or rank the page for real search intent.',fix:'Write genuine buying-guide content',fixd:'for top category pages, answering the questions shoppers actually have before they filter.'},
-              {n:'Pain Point 03',t:'Out-of-Stock Pages Tanking Rankings',d:'Discontinued or sold-out products left live as 404s or empty pages, quietly bleeding the link equity and rankings they\'d already earned.',fix:'Redirect or repurpose',fixd:'discontinued product URLs into relevant category pages instead of losing the equity entirely.'},
-              {n:'Pain Point 04',t:'Merchant Center Feed Disapprovals',d:'Products silently dropped from Google Shopping over missing GTINs, mismatched pricing, or policy violations — with zero visibility into why.',fix:'Audit and clean the product feed',fixd:'so every eligible SKU stays visible in Shopping results, not silently suppressed.'},
-              {n:'Pain Point 05',t:'Faceted Navigation Creating Crawl Chaos',d:'Size, color, and price filters generating thousands of near-duplicate URLs that waste crawl budget and confuse Google about which page to rank.',fix:'Implement crawl controls',fixd:'— canonical tags and parameter handling — so filters help shoppers without hurting SEO.'},
-              {n:'Pain Point 06',t:'Seasonal Traffic Crashing Every Off-Season',d:'Holiday and seasonal category pages left live and unoptimized year-round, then scrambled into existence every year right when it\'s already too late.',fix:'Build evergreen seasonal pages',fixd:'months in advance, so they\'re already ranking when seasonal demand actually hits.'},
-            ].map((p,i) => (
-              <div key={i} className="ec-fade rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-white dark:bg-white/[0.02] p-6">
-                <span className="inline-flex px-3 py-1 rounded-full bg-vare-purple/10 text-vare-purple text-[10px] font-bold uppercase tracking-wider mb-4">{p.n}</span>
-                <h3 className="text-black dark:text-white font-bold text-[15px] mb-2">{p.t}</h3>
-                <p className="text-black/45 dark:text-white/40 text-[13px] leading-[1.7] mb-5">{p.d}</p>
-                <div className="flex items-start gap-2.5 pt-4 border-t border-gray-100 dark:border-white/[0.04]">
-                  <div className="w-6 h-6 rounded-full bg-vare-purple/10 flex items-center justify-center flex-shrink-0 mt-0.5"><span className="text-[8px] font-black text-vare-purple">FIX</span></div>
-                  <p className="text-black/50 dark:text-white/40 text-[12px] leading-[1.6]"><strong className="text-vare-purple">{p.fix}</strong> {p.fixd}</p>
-                </div>
-              </div>
-            ))}
           </div>
         </div>
       </section>
 
       {/* ─── Our Approach ─── */}
-      <section className="py-24 sm:py-28 bg-white dark:bg-[#0a0e1a]">
+      <section className="py-24 sm:py-28 bg-gray-50 dark:bg-[#0d1225]/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div className="ec-fade">
               <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-6">
                 <span className="w-2 h-2 rounded-full bg-vare-purple" /><span className="text-vare-purple">Our Approach</span>
               </span>
-              <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15] mb-6">Generic SEO Treats Every Page{' '}<span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light ">the Same. Yours Aren&apos;t.</span></h2>
-              <p className="text-black/50 dark:text-white/45 text-[15px] leading-[1.75] mb-4">A blog post and a category page that needs to rank, filter correctly, and convert are not the same SEO problem — but most agencies run the same playbook on both. eCommerce SEO has its own failure modes: faceted navigation, stock status, feed health, and a content depth problem unique to pages built primarily to sell rather than inform.</p>
-              <p className="text-black/50 dark:text-white/45 text-[15px] leading-[1.75]">We treat your product and category pages as the primary SEO asset they are, not an afterthought behind your blog. That means technical fixes first, content built for actual shopper intent second, and a Merchant Center feed that stays clean continuously instead of getting audited once a year.</p>
+              <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15] mb-6">A Store Built for 2026 Has to Win <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Three Different Discovery Channels</span></h2>
+              <div className="rounded-xl border-l-2 border-vare-purple/30 bg-gray-100 dark:bg-white/[0.03] p-5 mb-6">
+                <p className="text-black/60 dark:text-white/50 text-[14px] leading-[1.7]">In 2026, an eCommerce store needs to be optimized for three discovery channels at once: traditional search (SEO), AI-generated answers and overviews (AEO), and generative AI shopping assistants that cite sources directly (GEO).</p>
+              </div>
+              <p className="text-black/50 dark:text-white/45 text-[15px] leading-[1.75] mb-4">Most store builds are still designed around 2018&apos;s playbook: a fast theme, decent product photos, and a checkout that works. That&apos;s necessary, but it&apos;s no longer sufficient. A growing share of product discovery now starts inside ChatGPT, Perplexity, or Google&apos;s AI Overviews — and those systems decide what to cite based on signals most store builds never structure correctly.</p>
+              <p className="text-black/50 dark:text-white/45 text-[15px] leading-[1.75]">We build the storefront and the underlying data layer together: clean code for speed and conversion, plus the structured product data, schema, and content architecture that makes a store legible to both a shopper and an AI system trying to answer a shopper&apos;s question.</p>
             </div>
             <div className="ec-fade">
-              <div className="rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02] overflow-hidden">
+              <div className="rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-white dark:bg-white/[0.02] overflow-hidden">
                 <div className="grid grid-cols-2">
-                  <div className="px-5 py-4 border-b border-r border-gray-200 dark:border-white/[0.06]"><span className="text-[10px] font-bold text-black/30 dark:text-white/25 uppercase tracking-widest">Generic SEO Agency</span></div>
-                  <div className="px-5 py-4 border-b border-gray-200 dark:border-white/[0.06]"><span className="text-[10px] font-bold text-vare-purple uppercase tracking-widest">VareWeb eCommerce SEO</span></div>
+                  <div className="px-5 py-4 border-b border-r border-gray-200 dark:border-white/[0.06]"><span className="text-[10px] font-bold text-black/30 dark:text-white/25 uppercase tracking-widest">2018-Era Store Build</span></div>
+                  <div className="px-5 py-4 border-b border-gray-200 dark:border-white/[0.06]"><span className="text-[10px] font-bold text-vare-purple uppercase tracking-widest">VareWeb 2026 Store Build</span></div>
                 </div>
                 {[
-                  ['Treats category pages like blog posts','Category pages treated as primary assets'],
-                  ['Ignores Merchant Center entirely','Merchant Center feed health monitored'],
-                  ['No faceted navigation strategy','Crawl budget protected by design'],
-                  ['Reactive to seasonal traffic drops','Seasonal pages built months ahead'],
+                  ['Built for one discovery channel','Built for SEO, AEO, and GEO together'],
+                  ['Theme-default product markup','Full Product & Offer schema from day one'],
+                  ['No structured FAQ or comparison data','Structured FAQ & comparison content'],
+                  ['SEO bolted on after launch','Search and AI visibility built in, not bolted on'],
                 ].map(([gen,vw],i) => (
                   <div key={i} className="grid grid-cols-2 border-b border-gray-100 dark:border-white/[0.04] last:border-0">
                     <div className="px-5 py-4 border-r border-gray-200 dark:border-white/[0.06]"><p className="text-black/40 dark:text-white/30 text-[12px] leading-[1.6]">{gen}</p></div>
@@ -264,22 +312,59 @@ export default function EcommerceLayout({ service }: { service: ServiceData }) {
         </div>
       </section>
 
-      {/* ─── Beyond Organic — Shopping Visibility ─── */}
+      {/* ─── Shopify or WordPress? ─── */}
+      <section className="py-24 sm:py-28 bg-white dark:bg-[#0a0e1a]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="ec-fade mb-6 max-w-2xl">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-6">
+              <span className="w-2 h-2 rounded-full bg-vare-pink" /><span className="text-vare-pink">Shopify or WordPress?</span>
+            </span>
+            <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">The Right Platform <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Depends on How You Sell</span></h2>
+          </div>
+          <div className="ec-fade rounded-xl border-l-2 border-vare-purple/30 bg-gray-50 dark:bg-white/[0.03] p-5 mb-10 max-w-2xl">
+            <p className="text-black/60 dark:text-white/50 text-[14px] leading-[1.7]">Shopify is generally the better fit for pure product-based retail that wants speed and low maintenance; WordPress with WooCommerce is generally the better fit for stores that need deep content, custom logic, or to combine a blog and store under one flexible system.</p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {[
+              {name:'Shopify',sub:'Best for fast-moving, product-first retail',strengths:['Best-in-class checkout conversion','Minimal ongoing maintenance burden','Massive app ecosystem for fast extension','Built-in scalability for traffic spikes'],tradeoffs:['Less flexible for highly custom logic','Monthly platform fees plus app costs','Content/blog capabilities are secondary'],best:'fashion, beauty, consumer goods, DTC brands scaling fast'},
+              {name:'WordPress + WooCommerce',sub:'Best for content-driven or highly custom stores',strengths:['Total control over design & functionality','Best-in-class for combining blog + store','No platform transaction fees','Deep customization via open-source plugins'],tradeoffs:['Requires more technical maintenance','Performance depends on hosting & setup quality','Plugin conflicts need careful management'],best:'content-heavy brands, B2B, niche/custom catalogs'},
+            ].map((p,i) => (
+              <div key={i} className="ec-fade rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02] overflow-hidden">
+                <div className="p-6 border-b border-gray-200 dark:border-white/[0.06] bg-gradient-to-r from-gray-100/50 to-transparent dark:from-white/[0.02]">
+                  <h3 className="text-black dark:text-white font-black text-lg">{p.name}</h3>
+                  <p className="text-black/40 dark:text-white/30 text-[12px] mt-1">{p.sub}</p>
+                </div>
+                <div className="p-6">
+                  <p className="text-vare-purple text-[10px] font-bold uppercase tracking-[0.15em] mb-3">Strengths</p>
+                  <ul className="space-y-2 mb-6">{p.strengths.map((s,j) => <li key={j} className="flex items-start gap-2 text-[12px] text-black/50 dark:text-white/40"><span className="mt-1 text-vare-purple">→</span>{s}</li>)}</ul>
+                  <p className="text-black/30 dark:text-white/20 text-[10px] font-bold uppercase tracking-[0.15em] mb-3">Tradeoffs</p>
+                  <ul className="space-y-2 mb-6">{p.tradeoffs.map((t,j) => <li key={j} className="flex items-start gap-2 text-[12px] text-black/40 dark:text-white/30"><span className="mt-1 text-black/20 dark:text-white/15">→</span>{t}</li>)}</ul>
+                  <div className="pt-4 border-t border-gray-100 dark:border-white/[0.04]"><p className="text-[11px] text-black/40 dark:text-white/30">Best for: <strong className="text-black dark:text-white">{p.best}</strong></p></div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ─── AEO & GEO for eCommerce ─── */}
       <section className="py-24 sm:py-28 bg-gray-50 dark:bg-[#0d1225]/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div className="ec-fade">
               <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-6">
-                <span className="w-2 h-2 rounded-full bg-vare-purple" /><span className="text-vare-purple">Beyond Organic — Shopping Visibility</span>
+                <span className="w-2 h-2 rounded-full bg-vare-purple" /><span className="text-vare-purple">AEO &amp; GEO for eCommerce</span>
               </span>
-              <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15] mb-6">Your Product Feed Is Also{' '}<span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light ">an SEO Asset</span></h2>
-              <p className="text-black/50 dark:text-white/45 text-[15px] leading-[1.75] mb-8">Google Shopping results and organic product listings increasingly pull from the same underlying data. A clean, well-structured Merchant Center feed doesn&apos;t just keep your Shopping ads running — it reinforces the same product data Google uses to understand your organic listings.</p>
+              <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15] mb-6">Your Product Pages Are Now <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Competing to Be Cited, Not Just Ranked</span></h2>
+              <div className="rounded-xl border-l-2 border-vare-purple/30 bg-gray-100 dark:bg-white/[0.03] p-5 mb-6">
+                <p className="text-black/60 dark:text-white/50 text-[14px] leading-[1.7]">AEO (Answer Engine Optimization) is the practice of structuring content so AI systems can extract a direct answer from it; GEO (Generative Engine Optimization) is the practice of structuring content so generative AI tools cite your site as a source. For eCommerce, both depend on the same foundation: clean structured data and genuinely useful, well-organized content.</p>
+              </div>
               <div className="space-y-5">
                 {[
-                  {code:'GTIN',t:'Product Identifier Accuracy',d:'Correct GTINs, MPNs, and brand fields so every eligible product stays visible instead of silently disapproved.'},
-                  {code:'PRC',t:'Price & Availability Sync',d:'Feed data matched exactly to live site pricing and stock, since mismatches are a leading cause of suspensions.'},
-                  {code:'SCH',t:'Structured Data Markup',d:'Product schema implemented on every page so price, availability, and reviews are eligible for rich results.'},
-                  {code:'CAT',t:'Category Taxonomy Mapping',d:'Products mapped to the correct Google product taxonomy, directly affecting Shopping placement quality.'},
+                  {code:'SCH',t:'Product & Offer Schema',d:'Structured data marking up price, availability, and reviews so both search engines and AI systems can parse your catalog accurately.'},
+                  {code:'FAQ',t:'Structured FAQ Content',d:'Direct, extractable question-and-answer content on product and category pages, the format AI answer engines pull from most reliably.'},
+                  {code:'CMP',t:'Comparison & Buying-Guide Pages',d:'Genuinely useful comparison content, since AI shopping assistants frequently cite sources that help users decide, not just sell.'},
+                  {code:'TXT',t:'llms.txt & Crawler Access',d:'Clear technical signals for AI crawlers about what they\'re allowed to access and how your content is structured.'},
                 ].map((item,i) => (
                   <div key={i} className="flex items-start gap-3">
                     <div className="w-8 h-8 rounded-full bg-vare-purple/10 flex items-center justify-center flex-shrink-0"><span className="text-[8px] font-black text-vare-purple">{item.code}</span></div>
@@ -289,15 +374,15 @@ export default function EcommerceLayout({ service }: { service: ServiceData }) {
               </div>
             </div>
             <div className="ec-fade">
-              <div className="rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02] p-6">
-                <p className="text-[10px] font-bold text-black/30 dark:text-white/25 uppercase tracking-widest mb-5">Feed Health Check</p>
+              <div className="rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-white dark:bg-white/[0.02] p-6">
+                <p className="text-[10px] font-bold text-black/30 dark:text-white/25 uppercase tracking-widest mb-5">Store AI-Readiness Check</p>
                 <div className="space-y-0 divide-y divide-gray-100 dark:divide-white/[0.04]">
                   {[
-                    {l:'Products approved',v:'94% ✓',c:'text-emerald-500'},
-                    {l:'GTIN coverage',v:'100%',c:'text-emerald-500'},
-                    {l:'Price mismatch errors',v:'0 ✓',c:'text-emerald-500'},
-                    {l:'Product schema implemented',v:'Yes •',c:'text-emerald-500'},
-                    {l:'Feed sync frequency',v:'Daily',c:'text-vare-purple'},
+                    {l:'Product schema coverage',v:'100%',c:'text-emerald-500'},
+                    {l:'FAQ schema implemented',v:'Yes •',c:'text-emerald-500'},
+                    {l:'Core Web Vitals',v:'All green ✓',c:'text-emerald-500'},
+                    {l:'AI crawler access configured',v:'Verified ✓',c:'text-emerald-500'},
+                    {l:'Structured comparison content',v:'Live ✓',c:'text-vare-purple'},
                   ].map((row,i) => (
                     <div key={i} className="flex items-center justify-between py-3.5 first:pt-0 last:pb-0">
                       <span className="text-black/60 dark:text-white/50 text-sm">{row.l}</span>
@@ -314,24 +399,26 @@ export default function EcommerceLayout({ service }: { service: ServiceData }) {
       {/* ─── What's Included ─── */}
       <section className="py-24 sm:py-28 bg-white dark:bg-[#0a0e1a]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="ec-fade mb-12 max-w-2xl">
+          <div className="ec-fade mb-6 max-w-2xl">
             <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-6">
               <span className="w-2 h-2 rounded-full bg-vare-pink" /><span className="text-vare-pink">What&apos;s Included</span>
             </span>
-            <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">A Complete{' '}<span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light ">eCommerce SEO Engagement</span></h2>
-            <p className="text-black/40 dark:text-white/40 mt-4">Technical fixes, content, and feed health — the three pillars that actually move rankings and revenue for online stores.</p>
+            <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">A Complete <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Store Build</span></h2>
+          </div>
+          <div className="ec-fade rounded-xl border-l-2 border-vare-purple/30 bg-gray-50 dark:bg-white/[0.03] p-5 mb-10 max-w-2xl">
+            <p className="text-black/60 dark:text-white/50 text-[14px] leading-[1.7]">A complete eCommerce development engagement includes UX design, theme or template development, product and checkout setup, performance optimization, and the structured data and content needed for search and AI visibility.</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {[
-              {code:'CAT',t:'Category & Collection Page Optimization',d:'Cannibalization fixes, buying-guide content, and internal linking that turns your category pages into your strongest organic asset.'},
-              {code:'TEC',t:'Technical & Crawl Audit',d:'Faceted navigation cleanup, canonical implementation, and crawl budget protection across stores with thousands of SKUs.'},
-              {code:'FED',t:'Merchant Center Feed Management',d:'Ongoing feed health monitoring and fixes, so disapprovals get caught and resolved before they cost you Shopping visibility.'},
-              {code:'PDP',t:'Product Page SEO',d:'Title, schema, and content optimization at the individual product level — the page closest to the actual sale.'},
-              {code:'LNK',t:'Link Building for Retail',d:'Authority-building outreach targeting genuine retail, review, and gift-guide placements relevant to your product category.'},
-              {code:'RPT',t:'Revenue-Tied Reporting',d:'Monthly reporting connecting rankings and traffic to actual organic revenue, not just impressions and clicks.'},
+              {code:'UX',t:'Store UX & Visual Design',d:'Custom design built around your brand and your customer\'s actual path to purchase — not a generic theme with your logo swapped in.'},
+              {code:'DEV',t:'Theme & Custom Development',d:'Clean, fast Shopify or WordPress/WooCommerce development, with custom functionality built where the platform\'s defaults fall short.'},
+              {code:'CHK',t:'Checkout & Conversion Optimization',d:'Checkout flows built to minimize abandonment, with payment, shipping, and tax configuration handled correctly from day one.'},
+              {code:'PRF',t:'Performance & Core Web Vitals',d:'Image optimization, lazy loading, and clean code that keeps load times fast even as your catalog and traffic grow.'},
+              {code:'AEO',t:'AEO/GEO Content Architecture',d:'Schema, structured FAQs, and comparison content built into the store from launch, not retrofitted months later.'},
+              {code:'MIG',t:'Migration & Platform Switching',d:'Full data, SEO, and content migration for stores moving between platforms, with redirect mapping to protect existing rankings.'},
             ].map((c,i) => (
               <div key={i} className="ec-fade rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02] p-6">
-                <div className="w-8 h-8 rounded-full bg-vare-purple/10 flex items-center justify-center mb-4"><span className="text-[8px] font-black text-vare-purple">{c.code}</span></div>
+                <div className="w-8 h-8 rounded-full bg-vare-purple/10 flex items-center justify-center mb-4"><span className="text-[7px] font-black text-vare-purple">{c.code}</span></div>
                 <h3 className="text-black dark:text-white font-bold text-[15px] mb-2">{c.t}</h3>
                 <p className="text-black/45 dark:text-white/40 text-[13px] leading-[1.7]">{c.d}</p>
               </div>
@@ -347,47 +434,43 @@ export default function EcommerceLayout({ service }: { service: ServiceData }) {
             <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-6">
               <span className="w-2 h-2 rounded-full bg-vare-purple" /><span className="text-vare-purple">Built for Your Catalog</span>
             </span>
-            <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">The Right Strategy{' '}<span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light ">For How You Sell</span></h2>
-            <p className="text-black/40 dark:text-white/40 mt-4">A 50-SKU boutique and a 5,000-SKU multi-category store have completely different SEO priorities. We scope around your actual catalog.</p>
+            <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">The Right Build <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">For How You Sell</span></h2>
+            <p className="text-black/40 dark:text-white/40 mt-4">A 50-SKU boutique brand and a B2B wholesale catalog need fundamentally different store architecture. We scope around your actual business.</p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
-              {tag:'Boutique Catalog',t:'Small Catalog Stores',d:'Fewer SKUs means every product and category page needs to work harder — depth over volume.',bullets:['Deep content on every category page','Strong internal linking structure','Brand & entity-building content','Founder-story & about-page SEO'],stat:'+185%',statl:'avg. organic revenue lift'},
-              {tag:'Large Catalog',t:'Multi-Category Stores',d:'Thousands of SKUs means crawl budget and faceted navigation become the primary technical battleground.',bullets:['Faceted navigation crawl control','Programmatic category page templates','Crawl budget prioritization','Bulk schema implementation'],stat:'+240%',statl:'avg. organic revenue lift'},
-              {tag:'Seasonal',t:'Seasonal & Gift Retailers',d:'Holiday-driven stores need ranking infrastructure built months before demand spikes, not scrambled together during them.',bullets:['Evergreen seasonal page architecture','Pre-season content & link building','Gift-guide placement outreach','Year-round vs. seasonal page strategy'],stat:'+95%',statl:'peak-season organic traffic'},
-              {tag:'Marketplace + DTC',t:'Hybrid Marketplace Sellers',d:'Stores selling on Amazon or Etsy alongside their own site need SEO that doesn\'t cannibalize their own marketplace listings.',bullets:['DTC vs. marketplace content differentiation','Canonical strategy across channels','Brand-controlled content on owned domain','Cross-channel keyword strategy'],stat:'+160%',statl:'owned-site organic growth'},
+              {tag:'DTC & Retail',t:'Direct-to-Consumer Brands',d:'Fast, conversion-optimized storefronts built for brands scaling through paid and organic channels at once.',bullets:['Shopify-first build & theme development','Subscription & loyalty integration','Influencer & UGC content modules','Conversion-rate-optimized checkout'],stat:'+165%',statl:'avg. conversion lift'},
+              {tag:'Content + Commerce',t:'Editorial & Niche Catalogs',d:'Stores where content and product depth matter as much as the cart — a natural fit for WordPress/WooCommerce.',bullets:['WordPress + WooCommerce build','Blog-to-product integration','Buying-guide & comparison content','Custom taxonomy & filtering'],stat:'+90%',statl:'avg. organic traffic lift'},
+              {tag:'B2B & Wholesale',t:'B2B & Wholesale Catalogs',d:'Custom pricing tiers, account-based access, and bulk ordering logic most off-the-shelf themes don\'t support.',bullets:['Tiered & account-based pricing','Bulk order & quote request flows','B2B-specific checkout logic','ERP & inventory system integration'],stat:'+120%',statl:'avg. wholesale order volume'},
+              {tag:'Enterprise',t:'High-Volume & Multi-Brand',d:'Large catalogs and multi-brand operations need headless or enterprise-tier architecture built for scale.',bullets:['Shopify Plus & headless builds','Multi-storefront architecture','Enterprise schema & feed management','Custom API & integration layer'],stat:'99.9%',statl:'avg. uptime at scale'},
             ].map((c,i) => (
               <div key={i} className="ec-fade rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-white dark:bg-white/[0.02] p-6 flex flex-col">
                 <span className="text-vare-purple text-[10px] font-bold uppercase tracking-[0.15em] mb-3">{c.tag}</span>
                 <h3 className="text-black dark:text-white font-bold text-[15px] mb-2">{c.t}</h3>
                 <p className="text-black/45 dark:text-white/40 text-[12px] leading-[1.6] mb-5">{c.d}</p>
-                <ul className="space-y-2 mb-6 flex-1">
-                  {c.bullets.map((b,j) => <li key={j} className="flex items-start gap-2 text-[11px] text-black/45 dark:text-white/35"><span className="mt-1 text-black/20 dark:text-white/15">—</span>{b}</li>)}
-                </ul>
-                <div className="mt-auto pt-4 border-t border-gray-100 dark:border-white/[0.04]">
-                  <span className="text-vare-purple text-lg font-black">{c.stat}</span><span className="text-black/30 dark:text-white/20 text-[10px] ml-1.5">{c.statl}</span>
-                </div>
+                <ul className="space-y-2 mb-6 flex-1">{c.bullets.map((b,j) => <li key={j} className="flex items-start gap-2 text-[11px] text-black/45 dark:text-white/35"><span className="mt-1 text-black/20 dark:text-white/15">→</span>{b}</li>)}</ul>
+                <div className="mt-auto pt-4 border-t border-gray-100 dark:border-white/[0.04]"><span className="text-vare-purple text-lg font-black">{c.stat}</span><span className="text-black/30 dark:text-white/20 text-[10px] ml-1.5">{c.statl}</span></div>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ─── Our Process ─── */}
+      {/* ─── Our Process + Stats ─── */}
       <section className="py-24 sm:py-28 bg-white dark:bg-[#0a0e1a]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="ec-fade text-center mb-12">
             <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-6">
               <span className="w-2 h-2 rounded-full bg-vare-purple" /><span className="text-vare-purple">Our Process</span>
             </span>
-            <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">From Audit{' '}<span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light ">to Organic Revenue</span></h2>
+            <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">From Strategy <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">to Launch</span></h2>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
             {[
-              {n:'01 / Audit',t:'Technical & Feed Audit',d:'Full crawl, cannibalization mapping, and a Merchant Center feed health check to find what\'s actively suppressing rankings today.'},
-              {n:'02 / Fix',t:'Technical Remediation',d:'Cannibalization consolidation, faceted navigation cleanup, and feed corrections implemented before any new content work begins.'},
-              {n:'03 / Build',t:'Content & Link Building',d:'Category and product page content built around real shopper intent, supported by ongoing retail-relevant link acquisition.'},
-              {n:'04 / Grow',t:'Monitor & Scale',d:'Monthly reporting tied to organic revenue, with strategy adjusted around seasonality and catalog changes.'},
+              {n:'01 / Strategy',t:'Platform & Strategy Scoping',d:'We assess your catalog, content needs, and growth plans to recommend Shopify or WordPress/WooCommerce — not the platform we happen to prefer.'},
+              {n:'02 / Design',t:'UX & Visual Design',d:'Wireframes and high-fidelity designs for every key template, reviewed and refined with you before development starts.'},
+              {n:'03 / Build',t:'Development & Content Architecture',d:'Theme and custom development alongside schema, FAQ, and comparison content built in from the start, not bolted on later.'},
+              {n:'04 / Launch',t:'QA, Launch & Optimization',d:'Cross-device QA, migration and redirect handling, and post-launch monitoring of performance, search, and AI visibility.'},
             ].map((s,i) => (
               <div key={i} className="ec-fade rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02] p-6">
                 <span className="text-vare-purple text-[10px] font-bold uppercase tracking-[0.15em] mb-3 block">{s.n}</span>
@@ -397,7 +480,7 @@ export default function EcommerceLayout({ service }: { service: ServiceData }) {
             ))}
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            {[{v:'60+',l:'Online Stores Ranked'},{v:'210%',l:'Avg. Organic Revenue Lift'},{v:'94%',l:'Merchant Center Approval Rate'},{v:'4.8/5',l:'Average Client Rating'}].map((s,i) => (
+            {[{v:'130+',l:'Stores Built & Launched'},{v:'<1.5s',l:'Avg. Page Load Time'},{v:'+165%',l:'Avg. Conversion Lift'},{v:'4.9/5',l:'Average Client Rating'}].map((s,i) => (
               <div key={i} className="ec-fade text-center"><div className="text-4xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">{s.v}</div><div className="text-black/30 dark:text-white/25 text-[10px] mt-2">{s.l}</div></div>
             ))}
           </div>
@@ -411,31 +494,28 @@ export default function EcommerceLayout({ service }: { service: ServiceData }) {
             <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-6">
               <span className="w-2 h-2 rounded-full bg-vare-pink" /><span className="text-vare-pink">Results In The Wild</span>
             </span>
-            <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">Real Catalogs,{' '}<span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light ">Real Organic Revenue</span></h2>
-            <p className="text-black/40 dark:text-white/40 mt-4">A sample of eCommerce SEO engagements across fashion, home goods, and specialty retail clients.</p>
+            <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">Real Stores, <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Real Revenue</span></h2>
+            <p className="text-black/40 dark:text-white/40 mt-4">A sample of eCommerce builds across fashion, home goods, and B2B clients on both Shopify and WordPress.</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
             {[
-              {mock:{kw:"Women's Activewear",sub:'Was #34',badge:'#3 ✓',bc:'bg-emerald-500/10 text-emerald-500'},tag:'Fashion · Shopify',name:'GlobalTech Retail',s1:'+210%',s1l:'Organic Revenue',s2:'+95',s2l:'Page 1 Keywords',q:'"We found cannibalization issues we didn\'t even know existed across 40+ category pages."',qa:'GlobalTech Retail Inc.'},
-              {mock:{kw:'Feed Approval Rate',sub:'Was 61%',badge:'96% ✓',bc:'bg-emerald-500/10 text-emerald-500'},tag:'Home Goods · BigCommerce',name:'Epicurean Group Home',s1:'+96%',s1l:'Feed Approval Rate',s2:'+140%',s2l:'Shopping Revenue',q:'"Half our catalog was invisible on Google Shopping and we had no idea."',qa:'Epicurean Group Home'},
-              {mock:{kw:'Holiday Category Traffic',sub:'Was flat YoY',badge:'+95% ✓',bc:'bg-emerald-500/10 text-emerald-500'},tag:'Seasonal Retail · WooCommerce',name:'JacketsHive',s1:'+95%',s1l:'Peak Season Traffic',s2:'+130%',s2l:'Holiday Revenue',q:'"For the first time, we were ranking before the season started instead of during it."',qa:'JacketsHive'},
+              {tag:'DTC Fashion · Shopify',client:'GlobalTech Retail',s1:'+210%',s1l:'Online Revenue',s2:'1.1s',s2l:'Avg. Load Time',q:'"The new store finally loads as fast as it converts."',qa:'GlobalTech Retail Inc.'},
+              {tag:'Home Goods · WooCommerce',client:'Egyptian Bedding Store',s1:'+140%',s1l:'Organic Revenue',s2:'+96',s2l:'Page 1 Keywords',q:'"Our buying guides now show up in AI answers, not just Google."',qa:'Egyptian Bedding Store'},
+              {tag:'Outerwear · Shopify',client:'JacketsHive',s1:'+95%',s1l:'Peak Season Revenue',s2:'4.8/5',s2l:'Customer Rating',q:'"Checkout abandonment dropped the moment the new flow went live."',qa:'JacketsHive'},
             ].map((cs,i) => (
               <div key={i} className="ec-fade rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-white dark:bg-white/[0.02] overflow-hidden">
-                <div className="p-5 border-b border-gray-200 dark:border-white/[0.06] bg-gradient-to-br from-gray-50 to-white dark:from-white/[0.02] dark:to-transparent">
-                  <div className="rounded-xl border border-gray-200 dark:border-white/[0.06] bg-white dark:bg-white/[0.02] p-4 flex items-center justify-between">
-                    <div><p className="text-black dark:text-white text-sm font-bold">{cs.mock.kw}</p><p className="text-black/25 dark:text-white/20 text-[10px]">{cs.mock.sub}</p></div>
-                    <span className={`px-3 py-1 rounded-full text-[10px] font-bold ${cs.mock.bc}`}>{cs.mock.badge}</span>
-                  </div>
+                <div className="p-5 border-b border-gray-200 dark:border-white/[0.06] bg-gradient-to-br from-gray-100 to-gray-50 dark:from-white/[0.03] dark:to-transparent">
+                  <div className="grid grid-cols-3 gap-2">{[1,2,3].map(n => <div key={n} className="aspect-[4/3] rounded-lg bg-gray-200 dark:bg-white/[0.04] border border-gray-300 dark:border-white/[0.06]" />)}</div>
                 </div>
                 <div className="p-5">
                   <span className="text-vare-purple text-[10px] font-bold uppercase tracking-[0.15em]">{cs.tag}</span>
-                  <h3 className="text-black dark:text-white font-bold text-[15px] mt-1 mb-4">{cs.name}</h3>
+                  <h3 className="text-black dark:text-white font-bold text-[15px] mt-1 mb-4">{cs.client}</h3>
                   <div className="flex gap-6 mb-4">
                     <div><span className="text-vare-purple text-xl font-black">{cs.s1}</span><p className="text-black/25 dark:text-white/20 text-[10px] mt-0.5">{cs.s1l}</p></div>
                     <div><span className="text-vare-purple text-xl font-black">{cs.s2}</span><p className="text-black/25 dark:text-white/20 text-[10px] mt-0.5">{cs.s2l}</p></div>
                   </div>
                   <div className="pt-4 border-t border-gray-100 dark:border-white/[0.04]">
-                    <p className="text-black/40 dark:text-white/30 text-[12px]  leading-[1.6]">&ldquo;{cs.q}&rdquo;</p>
+                    <p className="text-black/40 dark:text-white/30 text-[12px] italic leading-[1.6]">{cs.q}</p>
                     <p className="text-black/25 dark:text-white/15 text-[10px] mt-2">— {cs.qa}</p>
                   </div>
                 </div>
@@ -446,31 +526,31 @@ export default function EcommerceLayout({ service }: { service: ServiceData }) {
         </div>
       </section>
 
-      {/* ─── Optimized for Google Shopping & AI ─── */}
+      {/* ─── Connected to Growth ─── */}
       <section className="py-24 sm:py-28 bg-white dark:bg-[#0a0e1a]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div className="ec-fade">
               <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-6">
-                <span className="w-2 h-2 rounded-full bg-vare-purple" /><span className="text-vare-purple">Built for 2026</span>
+                <span className="w-2 h-2 rounded-full bg-vare-purple" /><span className="text-vare-purple">Connected to Growth</span>
               </span>
-              <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15] mb-6">Optimized for Google Shopping{' '}<span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light ">and AI Shopping Assistants</span></h2>
-              <p className="text-black/50 dark:text-white/45 text-[15px] leading-[1.75] mb-8">Product discovery is shifting toward AI-powered shopping assistants that pull directly from structured product data. The same clean feed and schema work that wins Google Shopping placement also makes your products eligible for citation in AI shopping experiences.</p>
+              <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15] mb-6">A Great Store Still Needs <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Traffic and a Following</span></h2>
+              <p className="text-black/50 dark:text-white/45 text-[15px] leading-[1.75] mb-8">A store built for search and AI visibility performs best when it&apos;s paired with the SEO, paid social, and organic social work that actually drives people to it. We coordinate eCommerce development directly with our SEO, paid media, and social teams, so the store and the marketing around it are built as one connected system.</p>
               <div className="space-y-3">
-                {['Structured product data for AI shopping agents','Review & rating schema for rich results','Real-time price & availability accuracy','Coordinated with our paid social & SEO teams'].map((item,i) => (
+                {['Built-in technical SEO foundation','Landing pages ready for paid traffic','Coordinated with our SEO & paid social teams','Shared analytics across every channel'].map((item,i) => (
                   <div key={i} className="flex items-center gap-3"><CheckCircle className="w-4 h-4 text-vare-purple flex-shrink-0" /><span className="text-black/50 dark:text-white/40 text-sm">{item}</span></div>
                 ))}
               </div>
             </div>
             <div className="ec-fade">
-              <div className="rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02] p-6">
+              <div className="rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-white dark:bg-white/[0.02] p-6">
                 <div className="space-y-0 divide-y divide-gray-100 dark:divide-white/[0.04]">
                   {[
+                    {l:'Core Web Vitals',v:'All green ✓',c:'text-emerald-500'},
                     {l:'Product schema coverage',v:'100%',c:'text-emerald-500'},
-                    {l:'Review schema implemented',v:'Yes •',c:'text-emerald-500'},
-                    {l:'Merchant Center health',v:'94% ✓',c:'text-emerald-500'},
-                    {l:'AI shopping eligibility',v:'Ready ✓',c:'text-emerald-500'},
-                    {l:'Reporting cadence',v:'Monthly',c:'text-vare-purple'},
+                    {l:'AI citation readiness',v:'Ready ✓',c:'text-emerald-500'},
+                    {l:'Mobile conversion rate',v:'Optimized ✓',c:'text-emerald-500'},
+                    {l:'Launch support window',v:'30 days',c:'text-vare-purple'},
                   ].map((row,i) => (
                     <div key={i} className="flex items-center justify-between py-3.5 first:pt-0 last:pb-0">
                       <span className="text-black/60 dark:text-white/50 text-sm">{row.l}</span>
@@ -491,17 +571,17 @@ export default function EcommerceLayout({ service }: { service: ServiceData }) {
             <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-6">
               <span className="w-2 h-2 rounded-full bg-vare-pink" /><span className="text-vare-pink">Questions &amp; Answers</span>
             </span>
-            <h2 className="text-2xl md:text-3xl font-black text-black dark:text-white">eCommerce SEO{' '}<span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light ">FAQ</span></h2>
-            <p className="text-black/40 dark:text-white/40 mt-3 text-sm">Straight answers to the questions we hear most often from online store owners.</p>
+            <h2 className="text-2xl md:text-3xl font-black text-black dark:text-white">eCommerce Development <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">FAQ</span></h2>
+            <p className="text-black/40 dark:text-white/40 mt-3 text-sm">Straight answers to the questions we hear most often from new clients.</p>
           </div>
           <div className="divide-y divide-gray-200 dark:divide-white/[0.06]">
             {[
-              {q:'How is eCommerce SEO different from regular SEO?',a:'Category and product pages have different ranking challenges than blog content — cannibalization, faceted navigation, stock status, and Merchant Center feed health all play a role. Generic SEO playbooks built around content marketing usually miss these almost entirely.'},
-              {q:'Do you work with our specific platform (Shopify, WooCommerce, etc.)?',a:'Yes — we work across Shopify, WooCommerce, BigCommerce, and Magento. Each platform has its own technical quirks and limitations, and we scope the engagement around your specific platform\'s constraints.'},
-              {q:'Can you fix our Google Merchant Center disapprovals?',a:'Yes. Feed audits and fixes are part of our standard eCommerce SEO engagement, since Merchant Center issues directly affect both Shopping ad performance and organic product visibility.'},
-              {q:'How long before we see ranking improvements?',a:'Technical fixes like cannibalization consolidation can show movement within 4 to 8 weeks. Content and link-building gains typically compound over 3 to 6 months, with the timeline depending on competition in your specific category.'},
-              {q:'We have thousands of SKUs — can you realistically optimize all of them?',a:'We prioritize by revenue and traffic potential rather than treating every SKU equally. Category-level fixes and templated improvements scale across large catalogs efficiently, while top-revenue products get individual attention.'},
-              {q:'Will this work alongside our paid ads or social campaigns?',a:'Yes, and it typically should. Clean product schema and feed health improve both organic visibility and paid Shopping performance, and our SEO and paid social teams coordinate directly when you run both engagements with us.'},
+              {q:'Should I build on Shopify or WordPress?',a:'Shopify is usually the better fit if you\'re primarily selling physical products and want low maintenance and fast scaling. WordPress with WooCommerce is usually the better fit if content, blogging, or highly custom logic are core to your business. We\'ll give you a specific recommendation after understanding your catalog and goals.'},
+              {q:'What is AEO and GEO, and why does my store need it?',a:'AEO (Answer Engine Optimization) and GEO (Generative Engine Optimization) are the practices of structuring content so AI systems can extract and cite it directly. As more product discovery starts inside AI tools rather than traditional search, stores without this structure become invisible to a growing share of potential customers.'},
+              {q:'Can you migrate our existing store to a new platform?',a:'Yes — we handle full product, customer, and content migration between platforms, along with redirect mapping to protect your existing search rankings through the transition.'},
+              {q:'How long does a typical store build take?',a:'Most builds take 6 to 10 weeks from kickoff to launch, depending on catalog size and custom functionality needs. Complex B2B or headless builds can take longer. You\'ll get a specific timeline after we scope your project.'},
+              {q:'Will the store be fast even with a large product catalog?',a:'Yes — performance optimization is built in from the start, not addressed after launch. Image optimization, lazy loading, and clean code keep load times fast regardless of catalog size, and we benchmark against Core Web Vitals throughout the build.'},
+              {q:'Do you provide ongoing support after launch?',a:'Yes. Every build includes a 30-day launch support window, and ongoing maintenance and feature development packages are available for ongoing updates, performance monitoring, and platform upgrades.'},
             ].map((faq,i) => (
               <div key={i} className="ec-fade">
                 <button onClick={() => setOpenFaq(openFaq === i ? null : i)} className="w-full flex items-center justify-between gap-4 py-6 text-left">
@@ -523,15 +603,15 @@ export default function EcommerceLayout({ service }: { service: ServiceData }) {
           <div className="rounded-[2rem] bg-gradient-to-br from-gray-100 via-gray-50 to-white dark:from-[#0d1225] dark:via-[#0a0e1a] dark:to-[#0a0e1a] border border-gray-200 dark:border-white/[0.06] relative overflow-hidden">
             <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-vare-purple/[0.06] dark:bg-vare-purple/[0.08] rounded-full blur-[150px]" />
             <div className="relative z-10 py-16 sm:py-20 px-8 sm:px-12 md:px-20 text-center">
-              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-8"><span className="w-2 h-2 rounded-full bg-vare-purple" /><span className="text-vare-purple">Start Ranking</span></span>
-              <h2 className="text-3xl md:text-[2.75rem] font-black text-black dark:text-white mb-6 leading-[1.15]">Find Out What&apos;s Actually{' '}<span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light ">Costing You Organic Revenue</span></h2>
-              <p className="text-black/40 dark:text-white/40 max-w-xl mx-auto mb-10 text-[15px] leading-relaxed">Get a free eCommerce SEO audit and see exactly which category pages, technical issues, and feed problems are holding your store back.</p>
+              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-8"><span className="w-2 h-2 rounded-full bg-vare-purple" /><span className="text-vare-purple">Start Building</span></span>
+              <h2 className="text-3xl md:text-[2.75rem] font-black text-black dark:text-white mb-6 leading-[1.15]">Ready for a Store Built <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light">for How People Shop in 2026?</span></h2>
+              <p className="text-black/40 dark:text-white/40 max-w-xl mx-auto mb-10 text-[15px] leading-relaxed">Get a free store consultation and find out which platform, architecture, and timeline actually fits your business.</p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Link href="/contact" className="px-10 py-4 bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light text-white font-bold text-sm rounded-full hover:shadow-[0_10px_40px_rgba(99,53,133,0.35)] transition-all hover:-translate-y-0.5">Get a Free Store Audit</Link>
+                <Link href="/contact" className="px-10 py-4 bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light text-white font-bold text-sm rounded-full hover:shadow-[0_10px_40px_rgba(99,53,133,0.35)] transition-all hover:-translate-y-0.5">Get a Free Store Consultation</Link>
                 <Link href="/contact" className="px-10 py-4 bg-transparent text-black/80 dark:text-white/80 font-bold text-sm rounded-full border border-gray-300 dark:border-white/15 hover:bg-gray-100 dark:hover:bg-white/5 transition-all">Talk to Our Team</Link>
               </div>
               <div className="flex items-center justify-center gap-6 mt-8">
-                {['Free Audit','Platform-Specific Strategy','No Long-Term Lock-In'].map((t,i) => (
+                {['Free Platform Assessment','Transparent Timeline','No Long-Term Lock-In'].map((t,i) => (
                   <span key={i} className="text-black/25 dark:text-white/20 text-[11px]">{t}</span>
                 ))}
               </div>

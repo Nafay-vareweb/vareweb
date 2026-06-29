@@ -98,8 +98,8 @@ export default function SEOLayout({ service }: { service: ServiceData }) {
       {/* ─── Hero ─── */}
       <section className="relative pt-40 pb-28 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-b from-white via-gray-50 to-white dark:from-[#0a0e1a] dark:via-[#0d1225] dark:to-[#0a0e1a]" />
-        <div className="absolute top-1/4 left-1/6 w-[600px] h-[600px] bg-cyan-500/[0.07] dark:bg-cyan-500/5 rounded-full blur-[150px]" />
-        <div className="absolute bottom-1/4 right-1/6 w-[500px] h-[500px] bg-blue-500/[0.06] dark:bg-blue-500/5 rounded-full blur-[120px]" />
+        <div className="absolute top-1/4 left-1/6 w-[600px] h-[600px] bg-vare-purple/[0.04] dark:bg-vare-purple/[0.05] rounded-full blur-[150px]" />
+        <div className="absolute bottom-1/4 right-1/6 w-[500px] h-[500px] bg-vare-pink/[0.04] dark:bg-vare-pink/[0.03] rounded-full blur-[120px]" />
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-violet-500/[0.03] dark:bg-violet-500/[0.03] rounded-full blur-[180px]" />
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -108,7 +108,7 @@ export default function SEOLayout({ service }: { service: ServiceData }) {
             <div>
               <div className="seo-fade mb-10">
                 <span className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em]">
-                  <span className="w-2 h-2 rounded-full bg-cyan-400" />
+                  <span className="w-2 h-2 rounded-full bg-vare-purple" />
                   <span className="text-black/60 dark:text-white/60">Search Engine Optimization</span>
                   <span className="text-black/20 dark:text-white/20 mx-1">&middot;</span>
                   <span className="text-black/40 dark:text-white/40">2026</span>
@@ -116,13 +116,13 @@ export default function SEOLayout({ service }: { service: ServiceData }) {
               </div>
               <h1 className="seo-fade text-[clamp(2.5rem,5vw,4.5rem)] font-black text-black dark:text-white leading-[1.08] mb-8">
                 Engineered to Rank in<br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-400 to-violet-500">Google &amp; AI Search</span>
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light">Google &amp; AI Search</span>
               </h1>
               <p className="seo-fade text-black/60 dark:text-white/45 text-[17px] leading-[1.75] mb-10 max-w-[540px]">
                 Technical SEO, content strategy, and authority building — re-architected for an AI-search world where Google, ChatGPT, Gemini, and Perplexity all compete for the same query. We optimize for both.
               </p>
               <div className="seo-fade flex flex-wrap gap-4 mb-14">
-                <Link href="/contact" className="px-8 py-4 bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-bold text-sm rounded-full hover:shadow-[0_10px_40px_rgba(6,182,212,0.35)] transition-all hover:-translate-y-0.5">
+                <Link href="/contact" className="px-8 py-4 bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light text-white font-bold text-sm rounded-full hover:shadow-[0_10px_40px_rgba(99,53,133,0.35)] transition-all hover:-translate-y-0.5">
                   Get a Free SEO Audit
                 </Link>
                 <Link href="/portfolio" className="px-8 py-4 bg-transparent text-black/80 dark:text-white/80 font-bold text-sm rounded-full border border-gray-300 dark:border-white/15 hover:bg-gray-100 dark:hover:bg-white/5 transition-all">
@@ -132,7 +132,7 @@ export default function SEOLayout({ service }: { service: ServiceData }) {
               {/* Stats row */}
               <div className="seo-fade flex items-end gap-12">
                 <div>
-                  <div className="text-[2rem] font-black text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-400 leading-none">340%</div>
+                  <div className="text-[2rem] font-black text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light leading-none">340%</div>
                   <div className="text-black/30 dark:text-white/30 text-[11px] mt-1.5">Avg. organic traffic lift</div>
                 </div>
                 <div>
@@ -153,7 +153,7 @@ export default function SEOLayout({ service }: { service: ServiceData }) {
                 {/* Dashboard header */}
                 <div className="flex items-center justify-between px-5 py-3 border-b border-gray-200 dark:border-white/[0.06] bg-gray-100/50 dark:bg-white/[0.02]">
                   <div className="flex items-center gap-2">
-                    <div className="w-6 h-6 rounded-lg bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center">
+                    <div className="w-6 h-6 rounded-lg bg-gradient-to-br from-vare-purple via-vare-pink to-vare-purple-light flex items-center justify-center">
                       <BarChart3 className="w-3.5 h-3.5 text-white" />
                     </div>
                     <span className="text-[10px] font-bold text-black/50 dark:text-white/40 uppercase tracking-widest">Live Rankings</span>
@@ -168,9 +168,9 @@ export default function SEOLayout({ service }: { service: ServiceData }) {
                 <div className="divide-y divide-gray-200 dark:divide-white/[0.06]">
                   {[
                     { keyword: '"best digital agency"', rank: '#1', change: '+3', color: 'text-emerald-400', barW: '95%' },
-                    { keyword: '"seo services near me"', rank: '#2', change: '+5', color: 'text-cyan-400', barW: '88%' },
+                    { keyword: '"seo services near me"', rank: '#2', change: '+5', color: 'text-vare-purple', barW: '88%' },
                     { keyword: '"ecommerce seo agency"', rank: '#1', change: '+7', color: 'text-emerald-400', barW: '97%' },
-                    { keyword: '"web design company"', rank: '#3', change: '+2', color: 'text-cyan-400', barW: '82%' },
+                    { keyword: '"web design company"', rank: '#3', change: '+2', color: 'text-vare-purple', barW: '82%' },
                   ].map((item, i) => (
                     <div key={i} className="px-5 py-3.5 group hover:bg-gray-100/50 dark:hover:bg-white/[0.02] transition-colors">
                       <div className="flex items-center justify-between mb-2">
@@ -183,7 +183,7 @@ export default function SEOLayout({ service }: { service: ServiceData }) {
                         </div>
                       </div>
                       <div className="h-1 bg-gray-200 dark:bg-white/[0.06] rounded-full overflow-hidden">
-                        <div className="h-full bg-gradient-to-r from-cyan-400 to-blue-500 rounded-full transition-all duration-1000" style={{ width: item.barW }} />
+                        <div className="h-full bg-gradient-to-r from-vare-purple to-vare-purple-light rounded-full transition-all duration-1000" style={{ width: item.barW }} />
                       </div>
                     </div>
                   ))}
@@ -246,12 +246,12 @@ export default function SEOLayout({ service }: { service: ServiceData }) {
             {/* Left: label + heading + body paragraphs */}
             <div className="lg:col-span-7 seo-fade">
               <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-8">
-                <span className="w-2 h-2 rounded-full bg-cyan-400" />
-                <span className="text-cyan-400">Our Approach</span>
+                <span className="w-2 h-2 rounded-full bg-vare-purple" />
+                <span className="text-vare-purple">Our Approach</span>
               </span>
               <h2 className="text-3xl md:text-[2.75rem] font-black text-black dark:text-white  mb-8">
                 Why SEO Looks Different{' '}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500">in 2026</span>
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">in 2026</span>
               </h2>
               <div className="space-y-6 text-[15px] leading-[1.85]">
                 <p className="text-black/50 dark:text-white/50">
@@ -275,7 +275,7 @@ export default function SEOLayout({ service }: { service: ServiceData }) {
                     <span className="text-black/70 dark:text-white/70 text-xs font-black uppercase tracking-[0.15em]">Old SEO Playbook</span>
                   </div>
                   <div className="px-6 py-4">
-                    <span className="text-cyan-400 text-xs font-black uppercase tracking-[0.15em]">2026 AI-Era SEO</span>
+                    <span className="text-vare-purple text-xs font-black uppercase tracking-[0.15em]">2026 AI-Era SEO</span>
                   </div>
                 </div>
                 {/* Table rows */}
@@ -306,12 +306,12 @@ export default function SEOLayout({ service }: { service: ServiceData }) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="seo-fade mb-14">
             <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-8">
-              <span className="w-2 h-2 rounded-full bg-cyan-400" />
-              <span className="text-cyan-400">What&apos;s Included</span>
+              <span className="w-2 h-2 rounded-full bg-vare-purple" />
+              <span className="text-vare-purple">What&apos;s Included</span>
             </span>
             <h2 className="text-3xl md:text-[2.75rem] font-black text-black dark:text-white  mb-5">
               A Full-Stack SEO Engine,{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500 ">Not Just Keywords</span>
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light ">Not Just Keywords</span>
             </h2>
             <p className="text-black/40 dark:text-white/40 max-w-2xl text-[15px] leading-relaxed">
               Every engagement combines technical foundation, content authority, and off-page signals — the three pillars Google&apos;s current ranking systems weight most heavily.
@@ -326,9 +326,9 @@ export default function SEOLayout({ service }: { service: ServiceData }) {
               { tag: 'AI', title: 'AI Search & GEO Optimization', desc: 'Structuring content so it gets cited inside Google AI Overviews, ChatGPT, and Perplexity answers — the new front page of search.' },
               { tag: 'RPT', title: 'Monthly Reporting & Performance Analysis', desc: 'Transparent ranking, traffic, and conversion reporting tied to revenue — not vanity metrics.' },
             ].map((s, i) => (
-              <div key={i} className="seo-fade group p-7 rounded-2xl bg-white dark:bg-white/[0.02] shadow-sm dark:shadow-none border border-gray-200 dark:border-white/[0.06] hover:border-cyan-500/30 dark:hover:border-cyan-500/15 hover:bg-gray-50 dark:hover:bg-white/[0.04] transition-all duration-300">
+              <div key={i} className="seo-fade group p-7 rounded-2xl bg-white dark:bg-white/[0.02] shadow-sm dark:shadow-none border border-gray-200 dark:border-white/[0.06] hover:border-vare-purple/30 dark:hover:border-vare-purple/15 hover:bg-gray-50 dark:hover:bg-white/[0.04] transition-all duration-300">
                 <div className="w-10 h-10 rounded-xl bg-gray-100 dark:bg-[#1a1f35] border border-gray-200 dark:border-white/[0.08] flex items-center justify-center mb-5">
-                  <span className="text-cyan-400 text-[10px] font-black uppercase">{s.tag}</span>
+                  <span className="text-vare-purple text-[10px] font-black uppercase">{s.tag}</span>
                 </div>
                 <h3 className="text-black dark:text-white font-bold text-[15px] mb-2.5">{s.title}</h3>
                 <p className="text-black/40 dark:text-white/40 text-[13px] leading-[1.7]">{s.desc}</p>
@@ -343,12 +343,12 @@ export default function SEOLayout({ service }: { service: ServiceData }) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="seo-fade mb-14">
             <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-8">
-              <span className="w-2 h-2 rounded-full bg-cyan-400" />
-              <span className="text-cyan-400">Industry-Specific SEO</span>
+              <span className="w-2 h-2 rounded-full bg-vare-purple" />
+              <span className="text-vare-purple">Industry-Specific SEO</span>
             </span>
             <h2 className="text-3xl md:text-[2.75rem] font-black text-black dark:text-white  mb-5">
               SEO Built For{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500 ">Your Industry</span>
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light ">Your Industry</span>
             </h2>
             <p className="text-black/40 dark:text-white/40 max-w-2xl text-[15px] leading-relaxed">
               Generic SEO playbooks underperform. Each vertical has its own intent patterns, SERP features, and ranking factors — we build around them.
@@ -389,20 +389,20 @@ export default function SEOLayout({ service }: { service: ServiceData }) {
                 statLabel: 'map-pack impressions',
               },
             ].map((ind, i) => (
-              <div key={i} className="seo-fade group flex flex-col p-6 rounded-2xl bg-white dark:bg-white/[0.02] shadow-sm dark:shadow-none border border-gray-200 dark:border-white/[0.06] hover:border-cyan-500/30 dark:hover:border-cyan-500/15 transition-all">
-                <div className="text-[10px] text-cyan-400 uppercase tracking-[0.15em] font-bold mb-2">{ind.tag}</div>
+              <div key={i} className="seo-fade group flex flex-col p-6 rounded-2xl bg-white dark:bg-white/[0.02] shadow-sm dark:shadow-none border border-gray-200 dark:border-white/[0.06] hover:border-vare-purple/30 dark:hover:border-vare-purple/15 transition-all">
+                <div className="text-[10px] text-vare-purple uppercase tracking-[0.15em] font-bold mb-2">{ind.tag}</div>
                 <h3 className="text-black dark:text-white font-bold text-[15px] mb-3">{ind.title}</h3>
                 <p className="text-black/35 dark:text-white/35 text-[13px] leading-[1.7] mb-5">{ind.desc}</p>
                 <ul className="space-y-2 mb-auto">
                   {ind.bullets.map((b, j) => (
                     <li key={j} className="flex items-start gap-2 text-black/40 dark:text-white/40 text-[12px]">
-                      <span className="text-cyan-500/50 mt-px">→</span>
+                      <span className="text-vare-purple/50 mt-px">→</span>
                       <span>{b}</span>
                     </li>
                   ))}
                 </ul>
                 <div className="mt-6 pt-5 border-t border-gray-100 dark:border-white/[0.05]">
-                  <span className="text-cyan-400 text-lg font-black">{ind.stat}</span>
+                  <span className="text-vare-purple text-lg font-black">{ind.stat}</span>
                   <span className="text-black/30 dark:text-white/30 text-[11px] ml-1.5">{ind.statLabel}</span>
                 </div>
               </div>
@@ -417,12 +417,12 @@ export default function SEOLayout({ service }: { service: ServiceData }) {
           {/* Header */}
           <div className="seo-fade mb-14">
             <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-8">
-              <span className="w-2 h-2 rounded-full bg-cyan-400" />
-              <span className="text-cyan-400">Our Process</span>
+              <span className="w-2 h-2 rounded-full bg-vare-purple" />
+              <span className="text-vare-purple">Our Process</span>
             </span>
             <h2 className="text-3xl md:text-[2.75rem] font-black text-black dark:text-white ">
               How We Take You to{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500 ">Page One</span>
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light ">Page One</span>
             </h2>
           </div>
 
@@ -435,7 +435,7 @@ export default function SEOLayout({ service }: { service: ServiceData }) {
               { num: '04', label: 'REPORT', title: 'Measure & Refine', desc: 'Monthly reporting tied to rankings, traffic, and revenue — with strategy adjusted every cycle.' },
             ].map((step, i) => (
               <div key={i} className="seo-fade p-6 rounded-2xl bg-white dark:bg-white/[0.02] shadow-sm dark:shadow-none border border-gray-200 dark:border-white/[0.06]">
-                <div className="text-cyan-400 text-[11px] font-black uppercase tracking-[0.12em] mb-5">
+                <div className="text-vare-purple text-[11px] font-black uppercase tracking-[0.12em] mb-5">
                   {step.num} / {step.label}
                 </div>
                 <h3 className="text-black dark:text-white font-bold text-[15px] mb-3 leading-snug">{step.title}</h3>
@@ -454,7 +454,7 @@ export default function SEOLayout({ service }: { service: ServiceData }) {
                 { value: '4.9/5', label: 'Average Client Rating' },
               ].map((s, i) => (
                 <div key={i} className="text-center">
-                  <div className="text-3xl md:text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-400">{s.value}</div>
+                  <div className="text-3xl md:text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">{s.value}</div>
                   <div className="text-black/30 dark:text-white/30 text-[11px] mt-2">{s.label}</div>
                 </div>
               ))}
@@ -469,12 +469,12 @@ export default function SEOLayout({ service }: { service: ServiceData }) {
           {/* Header */}
           <div className="seo-fade mb-14">
             <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-8">
-              <span className="w-2 h-2 rounded-full bg-cyan-400" />
-              <span className="text-cyan-400">Performance Portfolio</span>
+              <span className="w-2 h-2 rounded-full bg-vare-purple" />
+              <span className="text-vare-purple">Performance Portfolio</span>
             </span>
             <h2 className="text-3xl md:text-[2.75rem] font-black text-black dark:text-white  mb-5">
               Real Results,{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500 ">Real Revenue</span>
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light ">Real Revenue</span>
             </h2>
             <p className="text-black/40 dark:text-white/40 max-w-2xl text-[15px] leading-relaxed">
               A sample of ranking and revenue outcomes delivered across eCommerce, real estate, and healthcare engagements.
@@ -511,7 +511,7 @@ export default function SEOLayout({ service }: { service: ServiceData }) {
             ].map((cs, i) => (
               <div key={i} className="seo-fade flex flex-col p-7 rounded-2xl bg-white dark:bg-white/[0.02] shadow-sm dark:shadow-none border border-gray-200 dark:border-white/[0.06]">
                 {/* Tag */}
-                <div className="text-[10px] text-cyan-400 uppercase tracking-[0.15em] font-bold mb-3">{cs.tag}</div>
+                <div className="text-[10px] text-vare-purple uppercase tracking-[0.15em] font-bold mb-3">{cs.tag}</div>
                 {/* Name */}
                 <h3 className="text-black dark:text-white font-bold text-[17px] mb-3">{cs.name}</h3>
                 {/* Description */}
@@ -520,7 +520,7 @@ export default function SEOLayout({ service }: { service: ServiceData }) {
                 <div className="flex items-end gap-6 mb-6">
                   {cs.stats.map((s, j) => (
                     <div key={j}>
-                      <div className="text-2xl font-black text-cyan-400 leading-none">{s.value}</div>
+                      <div className="text-2xl font-black text-vare-purple leading-none">{s.value}</div>
                       <div className="text-black/25 dark:text-white/25 text-[10px] mt-1">{s.label}</div>
                     </div>
                   ))}
@@ -550,12 +550,12 @@ export default function SEOLayout({ service }: { service: ServiceData }) {
             {/* Left column */}
             <div className="lg:col-span-7 seo-fade">
               <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-8">
-                <span className="w-2 h-2 rounded-full bg-cyan-400" />
-                <span className="text-cyan-400">Built For 2026</span>
+                <span className="w-2 h-2 rounded-full bg-vare-purple" />
+                <span className="text-vare-purple">Built For 2026</span>
               </span>
               <h2 className="text-3xl md:text-[2.75rem] font-black text-black dark:text-white  mb-6">
                 Optimized for Google{' '}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500 ">and the AI Engines</span>
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light ">and the AI Engines</span>
               </h2>
               <p className="text-black/60 dark:text-white/45 text-[15px] leading-[1.8] mb-10 max-w-[540px]">
                 Search no longer ends at the ten blue links. We structure your content so it&apos;s eligible for citation inside AI Overviews, ChatGPT, Gemini, and Perplexity — while still winning the traditional SERP.
@@ -582,9 +582,9 @@ export default function SEOLayout({ service }: { service: ServiceData }) {
                   {[
                     { label: 'Cited in Google AI Overview', value: 'Yes', color: 'text-emerald-400', dot: true },
                     { label: 'Indexed in ChatGPT Search', value: 'Yes', color: 'text-emerald-400', dot: true },
-                    { label: 'Schema validation', value: 'Passed ✓', color: 'text-cyan-400', dot: false },
+                    { label: 'Schema validation', value: 'Passed ✓', color: 'text-vare-purple', dot: false },
                     { label: 'Core Web Vitals', value: 'All green ✓', color: 'text-emerald-400', dot: false },
-                    { label: 'E-E-A-T signal score', value: '94 / 100', color: 'text-cyan-400', dot: false },
+                    { label: 'E-E-A-T signal score', value: '94 / 100', color: 'text-vare-purple', dot: false },
                   ].map((row, i) => (
                     <div key={i} className="flex items-center justify-between px-6 py-4">
                       <span className="text-black/60 dark:text-white/60 text-sm">{row.label}</span>
@@ -606,23 +606,23 @@ export default function SEOLayout({ service }: { service: ServiceData }) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="seo-fade flex items-center justify-between mb-12">
             <div>
-              <span className="text-cyan-400 text-[10px] font-bold uppercase tracking-widest mb-4 block">• From Our Blog</span>
+              <span className="text-vare-purple text-[10px] font-bold uppercase tracking-widest mb-4 block">• From Our Blog</span>
               <h2 className="text-3xl md:text-4xl font-black text-black dark:text-white leading-tight">
-                Latest SEO <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-400">Insights</span>
+                Latest SEO <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Insights</span>
               </h2>
             </div>
-            <Link href="/blog" className="hidden sm:inline-flex items-center gap-2 text-cyan-400 text-sm font-bold hover:text-cyan-300 transition-colors">
+            <Link href="/blog" className="hidden sm:inline-flex items-center gap-2 text-vare-purple text-sm font-bold hover:text-vare-purple-light transition-colors">
               View All Articles <ArrowUpRight className="w-4 h-4" />
             </Link>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {blogPosts.map((post, i) => (
-              <Link key={i} href="/blog" className="seo-fade group p-6 rounded-2xl bg-white dark:bg-white/[0.02] shadow-sm dark:shadow-none border border-gray-200 dark:border-white/[0.06] hover:border-cyan-500/20 transition-all">
-                <div className="w-full h-40 rounded-xl bg-gradient-to-br from-cyan-500/10 to-blue-500/5 border border-gray-100 dark:border-white/[0.04] mb-5 flex items-center justify-center">
-                  <FileText className="w-8 h-8 text-cyan-400/30" />
+              <Link key={i} href="/blog" className="seo-fade group p-6 rounded-2xl bg-white dark:bg-white/[0.02] shadow-sm dark:shadow-none border border-gray-200 dark:border-white/[0.06] hover:border-vare-purple/20 transition-all">
+                <div className="w-full h-40 rounded-xl bg-gradient-to-br from-vare-purple/10 to-vare-pink/5 border border-gray-100 dark:border-white/[0.04] mb-5 flex items-center justify-center">
+                  <FileText className="w-8 h-8 text-vare-purple/30" />
                 </div>
-                <span className="text-cyan-400/60 text-[9px] font-bold uppercase tracking-widest">{post.category}</span>
-                <h3 className="text-black dark:text-white font-bold mt-2 leading-snug group-hover:text-cyan-400 transition-colors">{post.title}</h3>
+                <span className="text-vare-purple/60 text-[9px] font-bold uppercase tracking-widest">{post.category}</span>
+                <h3 className="text-black dark:text-white font-bold mt-2 leading-snug group-hover:text-vare-purple transition-colors">{post.title}</h3>
               </Link>
             ))}
           </div>
@@ -635,12 +635,12 @@ export default function SEOLayout({ service }: { service: ServiceData }) {
           {/* Header */}
           <div className="seo-fade text-center mb-16">
             <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-6">
-              <span className="w-2 h-2 rounded-full bg-cyan-400" />
-              <span className="text-cyan-400">Questions &amp; Answers</span>
+              <span className="w-2 h-2 rounded-full bg-vare-purple" />
+              <span className="text-vare-purple">Questions &amp; Answers</span>
             </span>
             <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-tight">
               SEO{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500">FAQ</span>
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">FAQ</span>
             </h2>
             <p className="text-black/40 dark:text-white/40 mt-4 text-[15px]">Straight answers to the questions we hear most often from new clients.</p>
           </div>
@@ -682,8 +682,8 @@ export default function SEOLayout({ service }: { service: ServiceData }) {
                   onClick={() => setOpenFaq(openFaq === i ? null : i)}
                   className="w-full flex items-center justify-between gap-4 py-5 text-left group"
                 >
-                  <h3 className={`font-bold text-[14px] transition-colors ${openFaq === i ? 'text-cyan-400' : 'text-black/80 dark:text-white/80 group-hover:text-cyan-400'}`}>{faq.q}</h3>
-                  <span className={`text-cyan-400 text-xl leading-none flex-shrink-0 transition-transform duration-300 ${openFaq === i ? 'rotate-45' : ''}`}>+</span>
+                  <h3 className={`font-bold text-[14px] transition-colors ${openFaq === i ? 'text-vare-purple' : 'text-black/80 dark:text-white/80 group-hover:text-vare-purple'}`}>{faq.q}</h3>
+                  <span className={`text-vare-purple text-xl leading-none flex-shrink-0 transition-transform duration-300 ${openFaq === i ? 'rotate-45' : ''}`}>+</span>
                 </button>
                 <div className={`overflow-hidden transition-all duration-300 ease-in-out ${openFaq === i ? 'max-h-[300px] opacity-100 pb-5' : 'max-h-0 opacity-0'}`}>
                   <p className="text-black/40 dark:text-white/40 text-[13px] leading-[1.8] max-w-2xl">{faq.a}</p>
@@ -698,16 +698,16 @@ export default function SEOLayout({ service }: { service: ServiceData }) {
       <section className="py-24">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <div className="seo-fade p-12 md:p-20 rounded-3xl bg-gradient-to-br from-gray-50 to-white dark:from-[#0d1225] dark:to-[#0a0e1a] border border-gray-200 dark:border-white/[0.06] relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-[300px] h-[300px] bg-cyan-500/5 rounded-full blur-[120px]" />
+            <div className="absolute top-0 right-0 w-[300px] h-[300px] bg-vare-purple/[0.05] rounded-full blur-[120px]" />
             <div className="relative z-10">
               <h2 className="text-3xl md:text-5xl font-black text-black dark:text-white mb-6 leading-tight">
-                Ready to Own <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-400">Page One?</span>
+                Ready to Own <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Page One?</span>
               </h2>
               <p className="text-black/40 dark:text-white/40 max-w-xl mx-auto mb-10 leading-relaxed">
                 We&apos;ll show you the opportunities your competitors are missing with a complimentary SEO audit and strategic roadmap.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Link href="/contact" className="px-10 py-4 bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-bold text-sm rounded-xl hover:shadow-[0_10px_40px_rgba(6,182,212,0.3)] transition-all hover:-translate-y-0.5">
+                <Link href="/contact" className="px-10 py-4 bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light text-white font-bold text-sm rounded-xl hover:shadow-[0_10px_40px_rgba(6,182,212,0.3)] transition-all hover:-translate-y-0.5">
                   Get Free SEO Audit
                 </Link>
                 <Link href="/pricing" className="px-10 py-4 bg-gray-100 dark:bg-white/5 text-black/80 dark:text-white/80 font-bold text-sm rounded-xl border border-gray-200 dark:border-white/10 hover:bg-gray-100 dark:hover:bg-white/10 transition-all flex items-center justify-center gap-2">

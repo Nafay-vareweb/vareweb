@@ -308,6 +308,54 @@ const services = [
       'Call-tied reporting & review generation',
     ],
   },
+  {
+    icon: ShoppingCart,
+    title: 'eCommerce SEO',
+    slug: 'ecommerce-seo',
+    category: 'Marketing & SEO',
+    desc: 'Category pages cannibalizing each other, thin collection content, Merchant Center feed disapprovals — we fix the eCommerce-specific SEO problems generic agencies miss.',
+    desc2: 'We treat your product and category pages as the primary SEO asset they are, with feed health monitoring and revenue-tied reporting.',
+    color: 'from-pink-500 to-rose-500',
+    features: [
+      'Category page cannibalization fixes',
+      'Merchant Center feed management',
+      'Product schema & structured data',
+      'Faceted navigation crawl control',
+      'Revenue-tied organic reporting',
+    ],
+  },
+  {
+    icon: Code,
+    title: 'WooCommerce Development',
+    slug: 'woocommerce-development',
+    category: 'Development',
+    desc: 'Custom WooCommerce stores with clean plugin architecture, proper hosting, and the content-plus-commerce flexibility WordPress does better than anything else — without the bloat.',
+    desc2: 'New builds, Shopify migrations, slow-site rescues, and ongoing maintenance — all built around plugin discipline and proper hosting.',
+    color: 'from-purple-600 to-indigo-600',
+    features: [
+      'Clean custom theme development',
+      'Plugin audit & consolidation',
+      'WooCommerce-optimized hosting setup',
+      'Content + commerce integration',
+      'Ongoing security & maintenance',
+    ],
+  },
+  {
+    icon: ShoppingCart,
+    title: 'Shopify Development',
+    slug: 'shopify-development',
+    category: 'Development',
+    desc: 'Custom Shopify and Shopify Plus development with clean Liquid theme architecture and a lean app stack — fast storefronts that work with the platform, not against it.',
+    desc2: 'New builds, WooCommerce migrations, slow-store rescues, and Shopify Plus / headless scale-ups.',
+    color: 'from-emerald-500 to-green-600',
+    features: [
+      'Clean Online Store 2.0 theme development',
+      'App audit & consolidation',
+      'Checkout optimization within platform limits',
+      'Metafield & content architecture',
+      'Shopify Plus & Hydrogen headless builds',
+    ],
+  },
 ];
 
 const steps = [
@@ -511,7 +559,7 @@ export default function ServicesPage() {
         </section>
 
         {/* Filter Tabs */}
-        <section className="sticky top-16 z-30 bg-white/90 dark:bg-[#0a0e1a]/90 backdrop-blur-xl border-b border-gray-200 dark:border-white/[0.06]">
+        <section className="sticky top-20 z-30 bg-white/90 dark:bg-[#0a0e1a]/90 backdrop-blur-xl border-b border-gray-200 dark:border-white/[0.06]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex items-center gap-2 py-3 overflow-x-auto hide-scrollbar">
               {serviceCategories.map((cat) => (

@@ -116,12 +116,12 @@ export default function HomeServicesLayout({ service }: { service: ServiceData }
       </section>
 
       {/* Platform bar */}
-      <section className="py-6 border-y border-gray-200 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between">
-          <span className="text-[10px] font-bold text-black/30 dark:text-white/20 uppercase tracking-[0.15em]">Built for</span>
-          <div className="flex flex-wrap items-center gap-6 sm:gap-10">
+      <section className="py-5 sm:py-6 border-y border-gray-200 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-0 sm:justify-between">
+          <span className="text-[10px] font-bold text-black/30 dark:text-white/20 uppercase tracking-[0.15em] flex-shrink-0">Built for</span>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 sm:gap-x-8 lg:gap-x-10">
             {['HVAC Contractors','Plumbing Companies','Roofing Contractors','Multi-Crew Operations','Franchise Locations'].map(p => (
-              <span key={p} className="text-black/60 dark:text-white/50 text-xs sm:text-sm font-bold uppercase tracking-wider">{p}</span>
+              <span key={p} className="text-black/60 dark:text-white/50 text-[11px] sm:text-xs lg:text-sm font-bold uppercase tracking-wider">{p}</span>
             ))}
           </div>
         </div>

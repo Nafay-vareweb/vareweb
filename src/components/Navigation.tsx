@@ -12,23 +12,39 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 
-const servicePages = [
-  { name: 'Custom Web Design', href: '/services/custom-web-design', icon: Monitor, desc: 'Bespoke, pixel-perfect websites', image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&q=80' },
-  { name: 'Responsive Design', href: '/services/responsive-web-design', icon: Smartphone, desc: 'Flawless on every device', image: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=600&q=80' },
-  { name: 'Website Redesign', href: '/services/website-redesign', icon: RefreshCw, desc: 'Modernize your digital presence', image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80' },
-  { name: 'UX/UI Design', href: '/services/ux-ui-design', icon: Palette, desc: 'Research-driven interfaces', image: 'https://images.unsplash.com/photo-1586717791821-3f44a563eb4c?auto=format&fit=crop&w=600&q=80' },
-  { name: 'SEO Optimization', href: '/services/search-engine-optimization', icon: Search, desc: 'Dominate search rankings', image: 'https://images.unsplash.com/photo-1562577309-4932fdd64cd1?auto=format&fit=crop&w=600&q=80' },
-  { name: 'eCommerce', href: '/services/ecommerce-development', icon: ShoppingCart, desc: 'Stores that convert', image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=600&q=80' },
-  { name: 'Custom Software', href: '/services/custom-software-development', icon: Code, desc: 'Tailored business solutions', image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80' },
-  { name: 'GHL Automation', href: '/services/ghl-development', icon: Zap, desc: 'GoHighLevel workflows', image: 'https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=600&q=80' },
-  { name: 'AI Chat & Voice Bots', href: '/services/ai-chat-bot', icon: MessageSquare, desc: 'Conversational AI agents', image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=600&q=80' },
-  { name: 'Mobile Apps', href: '/services/mobile-app-development', icon: Smartphone, desc: 'iOS & Android apps', image: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=600&q=80' },
-  { name: 'Digital Marketing', href: '/services/digital-marketing', icon: Megaphone, desc: 'PPC, social & email', image: 'https://images.unsplash.com/photo-1533750349088-cd871a92f312?auto=format&fit=crop&w=600&q=80' },
-  { name: 'Social Media', href: '/services/social-media-management', icon: Share2, desc: 'Grow your audience', image: 'https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=600&q=80' },
-  { name: 'Brand Identity', href: '/services/brand-identity-design', icon: Star, desc: 'Logos & brand systems', image: 'https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=600&q=80' },
-  { name: 'Content Strategy', href: '/services/content-writing-strategy', icon: BookOpen, desc: 'SEO-optimized content', image: 'https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=600&q=80' },
-  { name: 'Cloud & Hosting', href: '/services/cloud-solutions-hosting', icon: Cloud, desc: '99.99% uptime infra', image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80' },
+const serviceCategories = [
+  { label: 'Design', services: [
+    { name: 'Custom Web Design', href: '/services/custom-web-design', icon: Monitor, desc: 'Bespoke, pixel-perfect websites' },
+    { name: 'Responsive Design', href: '/services/responsive-web-design', icon: Smartphone, desc: 'Flawless on every device' },
+    { name: 'Website Redesign', href: '/services/website-redesign', icon: RefreshCw, desc: 'Modernize your digital presence' },
+    { name: 'UX/UI Design', href: '/services/ux-ui-design', icon: Palette, desc: 'Research-driven interfaces' },
+    { name: 'Brand Identity', href: '/services/brand-identity-design', icon: Star, desc: 'Logos & brand systems' },
+  ]},
+  { label: 'Development', services: [
+    { name: 'eCommerce Development', href: '/services/ecommerce-development', icon: ShoppingCart, desc: 'Stores built for 2026' },
+    { name: 'Shopify Development', href: '/services/shopify-development', icon: ShoppingCart, desc: 'Clean Liquid theme builds' },
+    { name: 'WooCommerce Development', href: '/services/woocommerce-development', icon: Code, desc: 'WordPress eCommerce done right' },
+    { name: 'Custom Software', href: '/services/custom-software-development', icon: Code, desc: 'Tailored business solutions' },
+    { name: 'Mobile Apps', href: '/services/mobile-app-development', icon: Smartphone, desc: 'iOS & Android apps' },
+    { name: 'Cloud & Hosting', href: '/services/cloud-solutions-hosting', icon: Cloud, desc: '99.99% uptime infra' },
+  ]},
+  { label: 'Marketing & SEO', services: [
+    { name: 'SEO Optimization', href: '/services/search-engine-optimization', icon: Search, desc: 'Dominate search rankings' },
+    { name: 'eCommerce SEO', href: '/services/ecommerce-seo', icon: Search, desc: 'Category & feed optimization' },
+    { name: 'Real Estate SEO', href: '/services/real-estate-seo', icon: Search, desc: 'Agents & brokerages ranked' },
+    { name: 'Healthcare SEO', href: '/services/healthcare-seo', icon: Search, desc: 'Medical E-E-A-T & map pack' },
+    { name: 'Home Services SEO', href: '/services/home-services-seo', icon: Search, desc: 'HVAC, plumbing & roofing' },
+    { name: 'Digital Marketing', href: '/services/digital-marketing', icon: Megaphone, desc: 'PPC, social & email' },
+    { name: 'Social Media', href: '/services/social-media-management', icon: Share2, desc: 'Grow your audience' },
+    { name: 'Content Strategy', href: '/services/content-writing-strategy', icon: BookOpen, desc: 'SEO-optimized content' },
+  ]},
+  { label: 'AI & Automation', services: [
+    { name: 'GHL Automation', href: '/services/ghl-development', icon: Zap, desc: 'GoHighLevel workflows' },
+    { name: 'AI Chat & Voice Bots', href: '/services/ai-chat-bot', icon: MessageSquare, desc: 'Conversational AI agents' },
+  ]},
 ];
+
+const servicePages = serviceCategories.flatMap(c => c.services);
 
 const portfolioPages = [
   { name: 'E-Commerce Platform', href: '/portfolio/e-commerce-platform', category: 'eCommerce', image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&q=80' },
@@ -52,63 +68,50 @@ const navLinks = [
 ];
 
 function MegaServices({ hoveredIdx, setHoveredIdx }: { hoveredIdx: number; setHoveredIdx: (i: number) => void }) {
-  const preview = servicePages[hoveredIdx];
   return (
-    <div className="grid grid-cols-12 gap-0 min-h-[420px]">
-      {/* Left: service links in 2 columns */}
-      <div className="col-span-8 p-6 grid grid-cols-2 gap-x-4 gap-y-1 content-start">
-        <div className="col-span-2 mb-3">
-          <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-gray-400 dark:text-white/30">Our Services</p>
-        </div>
-        {servicePages.map((s, i) => {
-          const Icon = s.icon;
-          return (
-            <Link
-              key={s.href}
-              href={s.href}
-              onMouseEnter={() => setHoveredIdx(i)}
-              className={`flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all duration-150 group ${
-                hoveredIdx === i
-                  ? 'bg-vare-purple/5 dark:bg-vare-purple/10'
-                  : 'hover:bg-gray-50 dark:hover:bg-white/[0.04]'
-              }`}
-            >
-              <div className={`w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 transition-colors ${
-                hoveredIdx === i
-                  ? 'bg-vare-purple text-white'
-                  : 'bg-gray-100 dark:bg-white/[0.06] text-gray-500 dark:text-white/50 group-hover:bg-vare-purple/10 group-hover:text-vare-purple'
-              }`}>
-                <Icon className="w-4 h-4" />
-              </div>
-              <div className="min-w-0">
-                <p className={`text-sm font-semibold leading-tight truncate ${hoveredIdx === i ? 'text-vare-purple dark:text-vare-purple-light' : 'text-black dark:text-white'}`}>{s.name}</p>
-                <p className="text-[11px] text-gray-400 dark:text-white/40 truncate">{s.desc}</p>
-              </div>
-            </Link>
-          );
-        })}
-        <div className="col-span-2 mt-3 pt-3 border-t border-gray-100 dark:border-white/[0.06]">
-          <Link href="/services" className="inline-flex items-center gap-1.5 text-xs font-bold text-vare-purple hover:text-vare-purple-light transition-colors uppercase tracking-wider">
-            View All Services <ChevronRight className="w-3.5 h-3.5" />
-          </Link>
-        </div>
-      </div>
-      {/* Right: preview image */}
-      <div className="col-span-4 bg-gray-50 dark:bg-white/[0.03] border-l border-gray-100 dark:border-white/[0.06] p-5 flex flex-col">
-        <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-gray-400 dark:text-white/30 mb-3">Preview</p>
-        <div className="flex-1 rounded-xl overflow-hidden relative bg-gray-200 dark:bg-white/[0.06]">
-          <img
-            key={preview.image}
-            src={preview.image}
-            alt={preview.name}
-            className="absolute inset-0 w-full h-full object-cover transition-opacity duration-300"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-          <div className="absolute bottom-0 left-0 right-0 p-4">
-            <p className="text-white text-sm font-bold">{preview.name}</p>
-            <p className="text-white/70 text-xs">{preview.desc}</p>
+    <div className="p-6 min-h-[380px]">
+      <div className="grid grid-cols-4 gap-6">
+        {serviceCategories.map((cat) => (
+          <div key={cat.label}>
+            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-vare-purple mb-3">{cat.label}</p>
+            <div className="space-y-0.5">
+              {cat.services.map((s) => {
+                const Icon = s.icon;
+                const globalIdx = servicePages.indexOf(s);
+                return (
+                  <Link
+                    key={s.href}
+                    href={s.href}
+                    onMouseEnter={() => setHoveredIdx(globalIdx)}
+                    className={`flex items-center gap-2.5 px-2.5 py-2 rounded-lg transition-all duration-150 group ${
+                      hoveredIdx === globalIdx
+                        ? 'bg-vare-purple/5 dark:bg-vare-purple/10'
+                        : 'hover:bg-gray-50 dark:hover:bg-white/[0.04]'
+                    }`}
+                  >
+                    <div className={`w-7 h-7 rounded-md flex items-center justify-center flex-shrink-0 transition-colors ${
+                      hoveredIdx === globalIdx
+                        ? 'bg-vare-purple text-white'
+                        : 'bg-gray-100 dark:bg-white/[0.06] text-gray-400 dark:text-white/40 group-hover:bg-vare-purple/10 group-hover:text-vare-purple'
+                    }`}>
+                      <Icon className="w-3.5 h-3.5" />
+                    </div>
+                    <div className="min-w-0">
+                      <p className={`text-[12px] font-semibold leading-tight truncate ${hoveredIdx === globalIdx ? 'text-vare-purple dark:text-vare-purple-light' : 'text-black dark:text-white'}`}>{s.name}</p>
+                      <p className="text-[10px] text-gray-400 dark:text-white/30 truncate">{s.desc}</p>
+                    </div>
+                  </Link>
+                );
+              })}
+            </div>
           </div>
-        </div>
+        ))}
+      </div>
+      <div className="mt-5 pt-4 border-t border-gray-100 dark:border-white/[0.06] flex items-center justify-between">
+        <Link href="/services" className="inline-flex items-center gap-1.5 text-xs font-bold text-vare-purple hover:text-vare-purple-light transition-colors uppercase tracking-wider">
+          View All Services <ChevronRight className="w-3.5 h-3.5" />
+        </Link>
+        <span className="text-[10px] text-gray-400 dark:text-white/20">{servicePages.length} services</span>
       </div>
     </div>
   );
@@ -354,13 +357,18 @@ export default function Navigation() {
                     </Link>
                   )}
                   {link.mega === 'services' && mobileAccordion === 'Services' && (
-                    <div className="ml-2 mt-1 space-y-0.5 border-l-2 border-vare-purple/20 pl-3">
-                      {servicePages.map((s) => (
-                        <Link key={s.href} href={s.href} onClick={() => setIsOpen(false)}
-                          className="flex items-center gap-2.5 px-3 py-2 text-sm text-gray-600 dark:text-white/60 hover:text-black dark:hover:text-white hover:bg-gray-50 dark:hover:bg-white/[0.06] rounded-lg transition-colors">
-                          <s.icon className="w-4 h-4 text-gray-400 dark:text-white/30 flex-shrink-0" />
-                          <span>{s.name}</span>
-                        </Link>
+                    <div className="ml-2 mt-1 space-y-3 border-l-2 border-vare-purple/20 pl-3">
+                      {serviceCategories.map((cat) => (
+                        <div key={cat.label}>
+                          <p className="px-3 py-1 text-[10px] font-bold uppercase tracking-[0.15em] text-vare-purple">{cat.label}</p>
+                          {cat.services.map((s) => (
+                            <Link key={s.href} href={s.href} onClick={() => setIsOpen(false)}
+                              className="flex items-center gap-2.5 px-3 py-2 text-sm text-gray-600 dark:text-white/60 hover:text-black dark:hover:text-white hover:bg-gray-50 dark:hover:bg-white/[0.06] rounded-lg transition-colors">
+                              <s.icon className="w-4 h-4 text-gray-400 dark:text-white/30 flex-shrink-0" />
+                              <span>{s.name}</span>
+                            </Link>
+                          ))}
+                        </div>
                       ))}
                       <Link href="/services" onClick={() => setIsOpen(false)}
                         className="block px-3 py-2 text-sm font-semibold text-vare-purple">

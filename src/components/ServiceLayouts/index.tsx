@@ -10,6 +10,9 @@ import MobileAppLayout from './MobileAppLayout';
 import RealEstateLayout from './RealEstateLayout';
 import HealthcareLayout from './HealthcareLayout';
 import HomeServicesLayout from './HomeServicesLayout';
+import EcommerceSEOLayout from './EcommerceSEOLayout';
+import WooCommerceLayout from './WooCommerceLayout';
+import ShopifyLayout from './ShopifyLayout';
 
 const layouts: Record<string, any> = {
   portfolio: PortfolioLayout,
@@ -24,6 +27,9 @@ const layouts: Record<string, any> = {
   realestate: RealEstateLayout,
   healthcare: HealthcareLayout,
   homeservices: HomeServicesLayout,
+  ecommerceseo: EcommerceSEOLayout,
+  woocommerce: WooCommerceLayout,
+  shopify: ShopifyLayout,
 };
 
 export default layouts;
