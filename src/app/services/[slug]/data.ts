@@ -3,7 +3,7 @@ import {
   Code, Zap, TrendingUp, Layers, CheckCircle2,
   BarChart3, Globe, Server, Cloud, Shield, Target, Users,
   FileText, Megaphone, Share2, PenTool, BookOpen, Database,
-  AppWindow, Rocket, Eye, Layout, Settings, Cpu, Star,
+  AppWindow, Rocket, Eye, Layout, Settings, Star,
   MessageSquare, Mic, Headphones,
   type LucideIcon,
 } from 'lucide-react';
@@ -91,6 +91,7 @@ export const servicesData: ServiceData[] = [
     badge: 'Device-Adaptive',
     icon: Smartphone,
     color: 'from-blue-500 to-cyan-500',
+    layoutVariant: 'responsivedesign',
     heroDesc: 'We create fluid, adaptive websites that deliver flawless experiences across every device and screen size — from smartphones to ultra-wide desktop monitors.',
     overviewP1: 'With over 60% of web traffic coming from mobile devices, responsive design is no longer optional — it is essential. Our mobile-first approach ensures your website performs brilliantly on the smallest screens first, then progressively enhances the experience for tablets, laptops, and large displays. We use fluid grids, flexible images, and CSS media queries to create layouts that adapt seamlessly to any viewport.',
     overviewP2: 'Our responsive design process includes extensive device testing across real iPhones, Android phones, iPads, and various desktop resolutions. We optimize touch targets for mobile interaction, ensure readable typography at every breakpoint, and implement performance-critical techniques like lazy loading and responsive images to deliver fast, engaging experiences regardless of the device being used.',
@@ -127,6 +128,7 @@ export const servicesData: ServiceData[] = [
     badge: 'Modernization',
     icon: RefreshCw,
     color: 'from-emerald-500 to-teal-500',
+    layoutVariant: 'websiteredesign',
     heroDesc: 'Transform your outdated website into a modern, high-converting digital asset. We preserve your SEO equity while dramatically improving design, performance, and user experience.',
     overviewP1: 'An outdated website damages credibility and loses customers. Our website redesign service modernizes your digital presence with contemporary design trends, improved user flows, and cutting-edge technology — while carefully preserving your existing SEO authority and brand recognition. We conduct thorough audits of your current site to identify pain points, technical debt, and missed conversion opportunities.',
     overviewP2: 'Our redesign methodology includes comprehensive content strategy, information architecture restructuring, and UX analysis to ensure the new site not only looks beautiful but performs significantly better. We implement proper 301 redirect mapping, migrate all valuable content, and set up analytics tracking from day one to measure the impact of every design decision on your key business metrics.',
@@ -268,42 +270,6 @@ export const servicesData: ServiceData[] = [
     metaDesc: 'Custom eCommerce design and development with secure payments, inventory management, and conversion optimization. Build online stores that drive sales.',
   },
 
-  // 7 ── Custom Software Development
-  {
-    slug: 'custom-software-development',
-    title: 'Custom Software Development',
-    badge: 'Tailored Solutions',
-    icon: Code,
-    color: 'from-indigo-500 to-blue-600',
-    heroDesc: 'From web applications to enterprise platforms, we build custom software solutions engineered to solve your unique business challenges and scale with your growth.',
-    overviewP1: 'Off-the-shelf software often forces you to adapt your processes to fit the tool. Our custom software development service takes the opposite approach — we build the tool to fit your processes. Whether you need a customer portal, workflow automation system, data analytics platform, or a completely new SaaS product, our full-stack development team delivers robust, scalable solutions tailored precisely to your requirements.',
-    overviewP2: 'We follow agile development methodologies with two-week sprints, continuous integration, and regular stakeholder demos. Our development process includes thorough requirements gathering, system architecture design, iterative development with QA testing at every stage, and comprehensive documentation. We use modern technology stacks and cloud-native architectures to ensure your software is performant, maintainable, and ready for future growth.',
-    highlights: ['Full-stack development expertise', 'Agile methodology with 2-week sprints', 'Cloud-native architecture', 'Comprehensive API development', 'Automated testing and CI/CD', 'Detailed technical documentation'],
-    features: [
-      { icon: Layers, title: 'Full-Stack Development', desc: 'End-to-end development covering frontend interfaces, backend APIs, database design, and infrastructure — all built with modern, battle-tested technology stacks.' },
-      { icon: Database, title: 'Database Architecture', desc: 'Expert database design and optimization for relational (PostgreSQL, MySQL) and NoSQL (MongoDB, Redis) databases with proper indexing, caching, and data migration strategies.' },
-      { icon: Shield, title: 'Security-First Approach', desc: 'OWASP top-10 security practices, encrypted data transmission, role-based access control, audit logging, and regular security assessments to protect your data and users.' },
-      { icon: Cloud, title: 'Cloud-Native Deployment', desc: 'Containerized applications with Docker, orchestrated with Kubernetes, deployed on AWS, GCP, or Azure with auto-scaling, load balancing, and high availability.' },
-      { icon: Settings, title: 'API Design & Integration', desc: 'RESTful and GraphQL API design with comprehensive documentation (OpenAPI/Swagger), versioning strategies, rate limiting, and third-party service integration.' },
-      { icon: Cpu, title: 'Automated Testing & CI/CD', desc: 'Unit tests, integration tests, and end-to-end tests with >80% code coverage, plus automated CI/CD pipelines for reliable, rapid deployments with zero downtime.' },
-    ],
-    process: [
-      { num: '01', title: 'Requirements & Architecture', desc: 'Detailed requirements gathering, stakeholder interviews, system architecture design, technology stack selection, and project roadmap creation with clear milestones.', icon: Search },
-      { num: '02', title: 'Agile Development', desc: 'Two-week sprint cycles with daily standups, iterative development, continuous integration, and regular demo sessions with your team for feedback and course correction.', icon: Code },
-      { num: '03', title: 'Testing & QA', desc: 'Comprehensive automated testing, performance benchmarking, security audits, and user acceptance testing to ensure the software meets all requirements and quality standards.', icon: Shield },
-      { num: '04', title: 'Deployment & Maintenance', desc: 'Production deployment with zero-downtime strategies, monitoring and alerting setup, documentation delivery, and ongoing maintenance and support packages.', icon: Server },
-    ],
-    technologies: ['Node.js', 'Python', 'React', 'Next.js', 'PostgreSQL', 'MongoDB', 'Docker', 'Kubernetes', 'AWS', 'GraphQL'],
-    faqs: [
-      { question: 'How do you handle project scope changes?', answer: 'We use agile methodology specifically because it embraces change. New requirements are added to the product backlog, prioritized by business value, and scheduled into upcoming sprints. We provide transparent effort estimates for any scope changes so you can make informed decisions.' },
-      { question: 'What kind of support do you provide after launch?', answer: 'We offer flexible post-launch support packages including bug fixes, security patches, performance monitoring, feature enhancements, and 24/7 emergency support. We can also train your in-house team to take over maintenance if preferred.' },
-      { question: 'Can you work with our existing tech stack?', answer: 'Yes. While we have preferred technologies, our developers are proficient across a wide range of platforms and languages. We can integrate with your existing systems, APIs, and infrastructure. We recommend the best stack for your specific project during the architecture phase.' },
-      { question: 'How do you ensure software quality?', answer: 'Quality is ensured through multiple layers: automated unit and integration testing with >80% code coverage, code reviews by senior developers, continuous integration pipelines, performance testing, security audits, and user acceptance testing. Every release goes through a rigorous QA checklist.' },
-    ],
-    metaTitle: 'Custom Software Development | VareWeb',
-    metaDesc: 'Full-stack custom software development with agile methodology, cloud-native architecture, and automated testing. Build tailored solutions for your business.',
-  },
-
   // 8 ── GHL Development
   {
     slug: 'ghl-development',
@@ -413,42 +379,6 @@ export const servicesData: ServiceData[] = [
     metaDesc: 'Native and cross-platform mobile app development for iOS and Android. From concept to App Store launch with stunning UI and robust backend systems.',
   },
 
-  // 10 ── Digital Marketing & PPC
-  {
-    slug: 'digital-marketing',
-    title: 'Digital Marketing & PPC',
-    badge: 'Revenue Growth',
-    icon: Megaphone,
-    color: 'from-rose-500 to-pink-600',
-    heroDesc: 'Drive qualified traffic and maximize ROI with data-driven digital marketing strategies spanning paid search, social advertising, email marketing, and comprehensive analytics.',
-    overviewP1: 'Digital marketing is most effective when every channel works together toward a unified goal. Our full-service digital marketing team creates integrated campaigns across Google Ads, Meta Ads, LinkedIn, and other platforms — all guided by deep data analysis and continuous optimization. We do not just manage ad campaigns; we build complete marketing ecosystems that attract, engage, and convert your ideal customers at every touchpoint.',
-    overviewP2: 'Our approach is fundamentally ROI-focused. Every dollar you invest is tracked, measured, and optimized for maximum return. We implement advanced tracking and attribution models, conduct A/B tests on every element of your campaigns, and provide transparent weekly reporting so you always know exactly how your marketing budget is performing. From strategy development to creative production to ongoing optimization, we handle every aspect of your digital marketing.',
-    highlights: ['Multi-platform ad management', 'Advanced conversion tracking', 'A/B testing on all campaigns', 'Weekly performance reporting', 'Landing page optimization', 'Retargeting and remarketing'],
-    features: [
-      { icon: Target, title: 'Paid Search (PPC)', desc: 'Strategic Google Ads and Bing Ads campaign management with advanced bidding strategies, negative keyword optimization, ad copy testing, and Quality Score improvement.' },
-      { icon: Share2, title: 'Social Media Advertising', desc: 'Targeted campaigns across Meta (Facebook/Instagram), LinkedIn, Twitter/X, and TikTok with precise audience segmentation, creative testing, and ROAS optimization.' },
-      { icon: Megaphone, title: 'Retargeting Campaigns', desc: 'Multi-channel retargeting strategies using pixel data, email lists, and CRM segments to re-engage visitors and guide prospects back through the conversion funnel.' },
-      { icon: FileText, title: 'Email Marketing Automation', desc: 'Sophisticated email sequences including welcome series, nurture campaigns, cart abandonment flows, and re-engagement campaigns with segmentation and personalization.' },
-      { icon: BarChart3, title: 'Analytics & Attribution', desc: 'Multi-touch attribution modeling, custom dashboard creation, conversion funnel analysis, and cross-channel reporting that reveals the true ROI of every marketing dollar.' },
-      { icon: Layout, title: 'Landing Page Optimization', desc: 'Dedicated landing pages designed for each campaign with A/B tested headlines, CTAs, and layouts that maximize conversion rates and improve Quality Scores across ad platforms.' },
-    ],
-    process: [
-      { num: '01', title: 'Strategy & Research', desc: 'We conduct market research, competitor analysis, audience profiling, and budget planning to create a comprehensive multi-channel marketing strategy aligned with your revenue goals.', icon: Search },
-      { num: '02', title: 'Campaign Build & Launch', desc: 'Campaign creation with compelling ad copy, eye-catching creative, precise audience targeting, conversion tracking setup, and landing page deployment across all selected platforms.', icon: Megaphone },
-      { num: '03', title: 'Optimize & Scale', desc: 'Continuous A/B testing of ads, audiences, and landing pages with daily bid management, Quality Score improvement, and budget reallocation toward top-performing campaigns.', icon: TrendingUp },
-      { num: '04', title: 'Report & Iterate', desc: 'Detailed weekly and monthly performance reports with actionable insights, strategic recommendations, and collaborative planning sessions to refine and expand your marketing approach.', icon: BarChart3 },
-    ],
-    technologies: ['Google Ads', 'Meta Business Suite', 'LinkedIn Ads', 'Google Analytics 4', 'Google Tag Manager', 'HubSpot', 'Mailchimp', 'Unbounce', 'Hotjar', 'Optimizely'],
-    faqs: [
-      { question: 'What is your minimum ad budget requirement?', answer: 'We recommend a minimum monthly ad spend of $3,000-$5,000 depending on your industry and goals. This allows sufficient budget for meaningful testing and optimization. Our management fee is separate and based on the scope of services and platforms managed.' },
-      { question: 'How quickly will I see results from paid advertising?', answer: 'Paid advertising can generate results within the first week of launch. However, optimal performance typically develops over 4-8 weeks as the algorithms gather data and we optimize based on performance signals. We set realistic expectations and focus on steady improvement of your key metrics.' },
-      { question: 'Do you create the ad creative and copy?', answer: 'Yes. Our creative team produces all ad creative including images, videos, carousel designs, and ad copy. We also build dedicated landing pages optimized for each campaign. All creative is A/B tested to identify the highest-performing variations.' },
-      { question: 'How do you track conversions and measure ROI?', answer: 'We implement comprehensive tracking using Google Tag Manager, conversion pixels, and server-side tracking to capture every conversion event. We use multi-touch attribution models to understand the full customer journey and calculate true ROI across all channels and touchpoints.' },
-    ],
-    metaTitle: 'Digital Marketing & PPC Services | VareWeb',
-    metaDesc: 'Data-driven digital marketing with paid search, social advertising, email automation, and conversion optimization. Maximize ROI across every channel.',
-  },
-
   // 11 ── Social Media Management
   {
     slug: 'social-media-management',
@@ -493,6 +423,7 @@ export const servicesData: ServiceData[] = [
     badge: 'Brand Creation',
     icon: Star,
     color: 'from-yellow-500 to-amber-500',
+    layoutVariant: 'brandidentity',
     heroDesc: 'Craft a memorable brand identity that resonates with your audience and sets you apart. From logo design to comprehensive brand guidelines, we build brands that last.',
     overviewP1: 'Your brand is more than a logo — it is the complete experience people have with your business. Our brand identity service creates a cohesive visual and verbal identity system that communicates your values, personality, and promise at every touchpoint. We start with strategic brand positioning workshops to define your brand archetype, voice, and market differentiation before any design work begins.',
     overviewP2: 'The deliverables include a custom logo with multiple variations, a comprehensive color palette, typography system, iconography, pattern library, and detailed brand guidelines documentation. We also create brand collateral such as business card designs, letterhead, social media templates, and presentation decks. Every element is designed to work harmoniously across both digital and print applications, ensuring your brand looks professional and consistent everywhere it appears.',
@@ -520,42 +451,6 @@ export const servicesData: ServiceData[] = [
     ],
     metaTitle: 'Brand Identity & Logo Design Services | VareWeb',
     metaDesc: 'Professional brand identity and logo design with strategic positioning, comprehensive brand guidelines, and complete collateral packages. Build a brand that lasts.',
-  },
-
-  // 13 ── Content Writing & Strategy
-  {
-    slug: 'content-writing-strategy',
-    title: 'Content Writing & Strategy',
-    badge: 'Storytelling',
-    icon: BookOpen,
-    color: 'from-teal-500 to-emerald-500',
-    heroDesc: 'Engage your audience and establish thought leadership with strategic content that educates, inspires, and converts. From blog posts to white papers, we create content that drives results.',
-    overviewP1: 'Content is the fuel that powers every digital marketing engine. Our content writing and strategy service goes beyond producing articles — we create comprehensive content ecosystems aligned with your business goals, SEO objectives, and audience needs. Our team of experienced writers, editors, and content strategists develop content that ranks well in search engines, genuinely helps your readers, and naturally guides them toward your products or services.',
-    overviewP2: 'We begin with a thorough content audit and gap analysis, then develop a detailed content calendar with topic clusters, pillar pages, and supporting blog articles designed to build topical authority. Every piece of content is research-backed, professionally written, optimized for search engines, and aligned with your brand voice. Our editorial process includes multiple review rounds, fact-checking, plagiarism verification, and SEO optimization to ensure every published piece meets the highest quality standards.',
-    highlights: ['SEO-optimized content production', 'Topic cluster and pillar strategy', 'Professional editorial process', 'Multi-format content creation', 'Content audit and gap analysis', 'Thought leadership positioning'],
-    features: [
-      { icon: Target, title: 'Content Strategy Development', desc: 'Data-driven content strategy including keyword research, topic mapping, competitive content analysis, and a comprehensive editorial calendar aligned with your business objectives.' },
-      { icon: FileText, title: 'Blog & Article Writing', desc: 'SEO-optimized, well-researched blog posts and articles (1,000-3,000+ words) that provide genuine value to readers while improving search engine rankings and organic traffic.' },
-      { icon: BookOpen, title: 'White Papers & E-Books', desc: 'In-depth, authoritative long-form content that establishes thought leadership, generates qualified leads, and provides substantive value to your target decision-makers.' },
-      { icon: Megaphone, title: 'Website Copywriting', desc: 'Compelling homepage copy, service descriptions, about pages, and case studies that communicate your value proposition clearly and persuade visitors to take action.' },
-      { icon: Share2, title: 'Email & Newsletter Content', desc: 'Engaging email sequences, newsletter content, and marketing copy designed to nurture leads, drive engagement, and convert subscribers into customers.' },
-      { icon: BarChart3, title: 'Content Performance Analytics', desc: 'Monthly content performance reporting tracking traffic, engagement, conversions, keyword rankings, and content ROI with strategic recommendations for optimization.' },
-    ],
-    process: [
-      { num: '01', title: 'Audit & Strategy', desc: 'We audit your existing content, analyze keyword opportunities, study your competitors, and develop a comprehensive content strategy with a prioritized editorial calendar.', icon: Search },
-      { num: '02', title: 'Research & Writing', desc: 'Our writers conduct thorough research, interview subject matter experts when needed, and craft compelling content optimized for both search engines and human readers.', icon: PenTool },
-      { num: '03', title: 'Edit & Optimize', desc: 'Every piece goes through professional editing for clarity, accuracy, and brand voice consistency, plus SEO optimization including meta descriptions, headers, and internal linking.', icon: FileText },
-      { num: '04', title: 'Publish & Analyze', desc: 'Content publication with on-page SEO implementation, social media promotion, and performance monitoring with monthly reporting and strategy refinement based on results.', icon: TrendingUp },
-    ],
-    technologies: ['Surfer SEO', 'Clearscope', 'Ahrefs', 'Google Analytics 4', 'Google Search Console', 'Grammarly Business', 'Hemingway Editor', 'WordPress', 'Contentful', 'BuzzSumo'],
-    faqs: [
-      { question: 'How do you ensure content quality?', answer: 'Every piece goes through a rigorous 4-stage editorial process: writer draft, editor review for structure and clarity, SEO optimization pass, and final proofread. We also run plagiarism checks, verify facts and statistics, and ensure brand voice consistency. Only content that meets all our quality benchmarks is published.' },
-      { question: 'How long are your typical blog posts?', answer: 'Our standard blog posts range from 1,500 to 2,500 words, which is the optimal length for SEO and reader engagement. Pillar pages and comprehensive guides can be 3,000-5,000+ words. We determine the ideal length based on the topic depth, search intent, and competitive landscape for each keyword.' },
-      { question: 'Can you write about technical or specialized topics?', answer: 'Yes. We have writers with expertise across various industries including technology, finance, healthcare, legal, manufacturing, and more. For highly specialized topics, we conduct expert interviews and work closely with your subject matter experts to ensure accuracy and depth.' },
-      { question: 'Do you also handle content distribution and promotion?', answer: 'Yes. Our service includes content promotion across social media channels, email newsletter inclusion, and outreach for backlink opportunities. We can also manage guest posting on relevant industry publications to expand your content reach and build domain authority.' },
-    ],
-    metaTitle: 'Content Writing & Strategy Services | VareWeb',
-    metaDesc: 'Strategic content writing and strategy with SEO optimization, editorial quality control, and performance analytics. Build topical authority and drive organic traffic.',
   },
 
   // 14 ── Cloud Solutions & Hosting
@@ -825,5 +720,44 @@ export const servicesData: ServiceData[] = [
     ],
     metaTitle: 'Shopify Development Services | VareWeb',
     metaDesc: 'Custom Shopify and Shopify Plus development with clean Liquid themes, app consolidation, and Online Store 2.0 architecture.',
+  },
+
+  // 21 ── Local SEO
+  {
+    slug: 'local-seo',
+    title: 'Local SEO',
+    badge: 'SEO',
+    icon: Search,
+    color: 'from-emerald-500 to-cyan-500',
+    layoutVariant: 'localseo',
+    heroDesc: 'Local SEO built around Google Business Profile optimization, consistent citations, and map-pack visibility — for single-location businesses and multi-location operations alike, in any industry.',
+    overviewP1: 'Local search ranking is driven primarily by three factors: relevance, distance, and prominence — and most local SEO work only addresses one of the three.',
+    overviewP2: 'We build around all three ranking factors directly: GBP optimization and content for relevance, accurate service-area data for distance, and a genuine review and citation strategy for prominence.',
+    highlights: ['240% avg. map-pack impression growth', '90+ local businesses ranked', '+95% avg. "near me" visibility lift', 'Google Business Profile management', 'Citation building & NAP consistency', 'Location page development'],
+    features: [
+      { icon: Search, title: 'Google Business Profile Management', desc: 'Full optimization and ongoing management of your GBP — categories, posts, photos, Q&A, and the services tab kept active.' },
+      { icon: Target, title: 'Citation Building & Cleanup', desc: 'An audit and correction pass across every major directory and data aggregator, plus new citation building where relevant.' },
+      { icon: FileText, title: 'Location Page Development', desc: 'A genuinely unique, locally-optimized page for every business location, not a templated city-name swap.' },
+      { icon: Star, title: 'Review Generation & Management', desc: 'A consistent review request system tied to customer touchpoints, with response management across platforms.' },
+      { icon: Globe, title: 'Local Schema Implementation', desc: 'LocalBusiness structured data on your website reinforcing the same information shown across citations and GBP.' },
+      { icon: BarChart3, title: 'Local Visibility Reporting', desc: 'Monthly reporting on map-pack rankings, GBP insights, and review growth — tied to calls and direction requests.' },
+    ],
+    process: [
+      { num: '01', title: 'GBP & Citation Audit', desc: 'Full review of your Google Business Profile, NAP consistency across directories, and current map-pack visibility.', icon: Search },
+      { num: '02', title: 'Profile & Citation Cleanup', desc: 'Category corrections, citation fixes, and full GBP completion implemented across every relevant location.', icon: Settings },
+      { num: '03', title: 'Content & Reviews', desc: 'Location page content built or refreshed, with a review generation system put in place and running.', icon: TrendingUp },
+      { num: '04', title: 'Monitor & Scale', desc: 'Monthly reporting on map-pack visibility and local leads, with strategy refined every cycle.', icon: BarChart3 },
+    ],
+    technologies: ['Google Business Profile', 'BrightLocal', 'Moz Local', 'Schema.org', 'Google Search Console', 'CallRail'],
+    faqs: [
+      { question: 'What\'s the difference between local SEO and regular SEO?', answer: 'Local SEO focuses specifically on visibility in location-based searches and the map pack, driven by factors like Google Business Profile optimization, citation consistency, and proximity — which barely factor into general organic SEO at all. Most businesses need both, but they\'re genuinely different disciplines.' },
+      { question: 'How important is Google Business Profile, really?', answer: 'For most local businesses, it\'s the single highest-leverage local SEO asset available — often outperforming website changes alone, especially in the short term. A fully optimized, actively managed GBP is foundational, not optional.' },
+      { question: 'How long before we see map-pack improvements?', answer: 'GBP optimization and citation fixes can show movement within 3 to 6 weeks. Sustained map-pack improvement and broader local ranking gains typically compound over 2 to 4 months, depending on competition in your market.' },
+      { question: 'We have multiple locations — do you manage each GBP separately?', answer: 'Yes. Each location gets its own properly optimized GBP and dedicated page, with a strategy that prevents locations from cannibalizing each other\'s rankings — a common problem we see in multi-location audits.' },
+      { question: 'Can you help with reviews, or just rankings?', answer: 'Both — we build a consistent review generation system and help with response management, since review volume and recency are direct local ranking factors, not just a reputation nice-to-have. We never generate fake reviews or pay for them.' },
+      { question: 'Does this work for any industry?', answer: 'Yes — local SEO fundamentals apply across industries, though execution details vary. We tailor category selection, content, and citation strategy to your specific business type rather than running an identical playbook for every client.' },
+    ],
+    metaTitle: 'Local SEO Services | VareWeb',
+    metaDesc: 'Local SEO with Google Business Profile management, citation building, location pages, and map-pack visibility for single and multi-location businesses.',
   },
 ];

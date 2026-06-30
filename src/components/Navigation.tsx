@@ -7,36 +7,34 @@ import gsap from 'gsap';
 import { useTheme } from 'next-themes';
 import {
   Menu, X, ChevronDown, ChevronRight, Home, User, Layers, Grid, Tag, FileText, Briefcase,
-  Monitor, Smartphone, Search, Zap, ShoppingCart, Megaphone, Globe, PenTool,
-  Sun, Moon, RefreshCw, Palette, Code, Share2, BookOpen, Cloud, Star, MessageSquare,
+  Monitor, Smartphone, Search, Zap, ShoppingCart, Globe, PenTool,
+  Sun, Moon, RefreshCw, Palette, Code, Share2, Cloud, Star, MessageSquare,
   type LucideIcon,
 } from 'lucide-react';
 
 const serviceCategories = [
-  { label: 'Design', services: [
+  { label: 'Web Design', services: [
     { name: 'Custom Web Design', href: '/services/custom-web-design', icon: Monitor, desc: 'Bespoke, pixel-perfect websites', image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&q=80' },
     { name: 'Responsive Design', href: '/services/responsive-web-design', icon: Smartphone, desc: 'Flawless on every device', image: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=600&q=80' },
     { name: 'Website Redesign', href: '/services/website-redesign', icon: RefreshCw, desc: 'Modernize your digital presence', image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80' },
     { name: 'UX/UI Design', href: '/services/ux-ui-design', icon: Palette, desc: 'Research-driven interfaces', image: 'https://images.unsplash.com/photo-1586717791821-3f44a563eb4c?auto=format&fit=crop&w=600&q=80' },
     { name: 'Brand Identity', href: '/services/brand-identity-design', icon: Star, desc: 'Logos & brand systems', image: 'https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=600&q=80' },
   ]},
-  { label: 'Development', services: [
+  { label: 'Web Development', services: [
     { name: 'eCommerce Development', href: '/services/ecommerce-development', icon: ShoppingCart, desc: 'Stores built for 2026', image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=600&q=80' },
     { name: 'Shopify Development', href: '/services/shopify-development', icon: ShoppingCart, desc: 'Clean Liquid theme builds', image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=600&q=80' },
     { name: 'WooCommerce Development', href: '/services/woocommerce-development', icon: Code, desc: 'WordPress eCommerce done right', image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80' },
-    { name: 'Custom Software', href: '/services/custom-software-development', icon: Code, desc: 'Tailored business solutions', image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80' },
     { name: 'Mobile Apps', href: '/services/mobile-app-development', icon: Smartphone, desc: 'iOS & Android apps', image: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=600&q=80' },
-    { name: 'Cloud & Hosting', href: '/services/cloud-solutions-hosting', icon: Cloud, desc: '99.99% uptime infra', image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80' },
+    { name: 'Hosting', href: '/services/hosting-solutions', icon: Cloud, desc: '99.99% uptime infra', image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80' },
   ]},
-  { label: 'Marketing & SEO', services: [
+  { label: 'Digital Marketing', services: [
     { name: 'SEO Optimization', href: '/services/search-engine-optimization', icon: Search, desc: 'Dominate search rankings', image: 'https://images.unsplash.com/photo-1562577309-4932fdd64cd1?auto=format&fit=crop&w=600&q=80' },
+    { name: 'Local SEO', href: '/services/local-seo', icon: Search, desc: 'Map-pack & GBP visibility', image: 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=600&q=80' },
     { name: 'eCommerce SEO', href: '/services/ecommerce-seo', icon: Search, desc: 'Category & feed optimization', image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=600&q=80' },
     { name: 'Real Estate SEO', href: '/services/real-estate-seo', icon: Search, desc: 'Agents & brokerages ranked', image: 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=600&q=80' },
     { name: 'Healthcare SEO', href: '/services/healthcare-seo', icon: Search, desc: 'Medical E-E-A-T & map pack', image: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=600&q=80' },
     { name: 'Home Services SEO', href: '/services/home-services-seo', icon: Search, desc: 'HVAC, plumbing & roofing', image: 'https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=600&q=80' },
-    { name: 'Digital Marketing', href: '/services/digital-marketing', icon: Megaphone, desc: 'PPC, social & email', image: 'https://images.unsplash.com/photo-1533750349088-cd871a92f312?auto=format&fit=crop&w=600&q=80' },
     { name: 'Social Media', href: '/services/social-media-management', icon: Share2, desc: 'Grow your audience', image: 'https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=600&q=80' },
-    { name: 'Content Strategy', href: '/services/content-writing-strategy', icon: BookOpen, desc: 'SEO-optimized content', image: 'https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=600&q=80' },
   ]},
   { label: 'AI & Automation', services: [
     { name: 'GHL Automation', href: '/services/ghl-development', icon: Zap, desc: 'GoHighLevel workflows', image: 'https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=600&q=80' },
@@ -73,7 +71,7 @@ function MegaServices({ hoveredIdx, setHoveredIdx }: { hoveredIdx: number; setHo
     <div className="flex flex-col xl:flex-row min-h-[380px]">
       {/* Left: categorized service links */}
       <div className="flex-1 p-6">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+        <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-x-5 gap-y-6">
           {serviceCategories.map((cat) => (
             <div key={cat.label}>
               <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-vare-purple mb-3">{cat.label}</p>

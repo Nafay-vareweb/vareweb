@@ -13,6 +13,10 @@ import HomeServicesLayout from './HomeServicesLayout';
 import EcommerceSEOLayout from './EcommerceSEOLayout';
 import WooCommerceLayout from './WooCommerceLayout';
 import ShopifyLayout from './ShopifyLayout';
+import WebsiteRedesignLayout from './WebsiteRedesignLayout';
+import LocalSEOLayout from './LocalSEOLayout';
+import ResponsiveDesignLayout from './ResponsiveDesignLayout';
+import BrandIdentityLayout from './BrandIdentityLayout';
 
 const layouts: Record<string, any> = {
   portfolio: PortfolioLayout,
@@ -30,6 +34,10 @@ const layouts: Record<string, any> = {
   ecommerceseo: EcommerceSEOLayout,
   woocommerce: WooCommerceLayout,
   shopify: ShopifyLayout,
+  websiteredesign: WebsiteRedesignLayout,
+  localseo: LocalSEOLayout,
+  responsivedesign: ResponsiveDesignLayout,
+  brandidentity: BrandIdentityLayout,
 };
 
 export default layouts;

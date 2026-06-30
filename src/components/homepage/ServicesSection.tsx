@@ -4,7 +4,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Monitor, Palette, Search, Zap, Layers, Users, ShoppingCart, ArrowRight, Smartphone, RefreshCw, Code, Shield, TrendingUp, ShoppingBag, Heart, MessageSquare, Target, ChevronDown, Settings } from 'lucide-react';
+import { Monitor, Palette, Search, Layers, Users, ShoppingCart, ArrowRight, Smartphone, RefreshCw, ShoppingBag, Heart, MessageSquare, Target, ChevronDown, Settings } from 'lucide-react';
 gsap.registerPlugin(ScrollTrigger);
 
 const services = [
@@ -22,7 +22,7 @@ const services = [
   {
     icon: Smartphone,
     title: 'Mobile App Development',
-    slug: 'responsive-web-design',
+    slug: 'mobile-app-development',
     desc: 'Seamless iOS & Android apps with native-quality performance.',
     color: 'from-blue-500 to-cyan-500',
     tag: 'IOS • ANDROID',
@@ -70,16 +70,6 @@ const services = [
     catNum: '06',
   },
   {
-    icon: Code,
-    title: 'Custom Software',
-    slug: 'custom-software-development',
-    desc: 'Bespoke software solutions built for your unique business needs.',
-    color: 'from-amber-500 to-yellow-500',
-    tag: 'SAAS • API • CLOUD',
-    category: 'DEVELOPMENT',
-    catNum: '07',
-  },
-  {
     icon: Layers,
     title: 'Brand Identity',
     slug: 'brand-identity-design',
@@ -87,27 +77,7 @@ const services = [
     color: 'from-fuchsia-500 to-pink-600',
     tag: 'LOGO • GUIDELINES',
     category: 'BRANDING',
-    catNum: '08',
-  },
-  {
-    icon: Zap,
-    title: 'Performance Optimization',
-    slug: 'performance-optimization',
-    desc: 'Lightning-fast load times with advanced speed optimization.',
-    color: 'from-lime-500 to-green-500',
-    tag: 'SPEED • CORE WEB',
-    category: 'OPTIMIZATION',
-    catNum: '09',
-  },
-  {
-    icon: TrendingUp,
-    title: 'Digital Marketing',
-    slug: 'digital-marketing',
-    desc: 'Strategic campaigns that drive traffic and boost conversions.',
-    color: 'from-cyan-500 to-blue-600',
-    tag: 'PPC • SOCIAL • EMAIL',
-    category: 'MARKETING',
-    catNum: '10',
+    catNum: '07',
   },
   {
     icon: Users,
@@ -117,27 +87,17 @@ const services = [
     color: 'from-indigo-500 to-violet-600',
     tag: 'CONTENT • STRATEGY',
     category: 'SOCIAL',
-    catNum: '12',
+    catNum: '08',
   },
   {
     icon: Target,
     title: 'GHL Implementation',
-    slug: 'ghl-implementation',
+    slug: 'ghl-development',
     desc: 'Set up and optimize GoHighLevel systems for client acquisition, lead nurturing, and automated follow-up.',
     color: 'from-blue-500 to-cyan-500',
     tag: 'CRM • WORKFLOWS',
     category: 'AUTOMATION',
-    catNum: '13',
-  },
-  {
-    icon: Settings,
-    title: 'Automatication',
-    slug: 'automatication',
-    desc: 'Automate sales, support, and marketing processes with intelligent triggers and seamless integrations.',
-    color: 'from-lime-500 to-emerald-500',
-    tag: 'TRIGGERS • PIPELINES',
-    category: 'SYSTEMS',
-    catNum: '14',
+    catNum: '09',
   },
 ];
 
@@ -155,7 +115,7 @@ export default function ServicesSection() {
         return (
           <div className="w-full max-w-[320px] aspect-[16/10] relative" style={{ perspective: '1200px' }}>
             <div className="w-full h-full relative" style={{ transformStyle: 'preserve-3d', transform: 'rotateX(5deg) rotateY(-5deg)' }}>
-              <div className="absolute inset-0 bg-white/5 border border-white/20 rounded-xl overflow-hidden shadow-2xl backdrop-blur-sm">
+              <div className="absolute inset-0 bg-[#0f0820] border border-white/10 rounded-xl overflow-hidden shadow-2xl">
                 <div className="bg-white/8 border-b border-white/10 px-4 py-3 flex items-center gap-2">
                   <div className="flex gap-2">
                     <div className="w-3 h-3 rounded-full bg-red-500/60" />
@@ -208,7 +168,7 @@ export default function ServicesSection() {
       case 2:
         return (
           <div className="w-72 h-64 relative" style={{ perspective: '1200px' }}>
-            <div className="absolute inset-0 bg-white/5 border border-white/20 rounded-3xl overflow-hidden shadow-2xl flex flex-col" style={{ transformStyle: 'preserve-3d', transform: 'rotateX(-10deg) rotateY(10deg)' }}>
+            <div className="absolute inset-0 bg-[#0f0820] border border-white/10 rounded-3xl overflow-hidden shadow-2xl flex flex-col" style={{ transformStyle: 'preserve-3d', transform: 'rotateX(-10deg) rotateY(10deg)' }}>
               <div className="h-36 bg-gradient-to-br from-emerald-500/20 to-teal-500/10 flex items-center justify-center p-6">
                 <div className="w-24 h-24 rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-600 shadow-2xl flex items-center justify-center" style={{ transform: 'rotateZ(-10deg)' }}>
                    <ShoppingBag className="w-10 h-10 text-white" />
@@ -230,7 +190,7 @@ export default function ServicesSection() {
       case 3:
         return (
           <div className="w-full max-w-[320px] aspect-[16/10] relative" style={{ perspective: '1200px' }}>
-            <div className="absolute inset-0 bg-[#0a0a0a]/80 border border-white/10 rounded-2xl overflow-hidden shadow-2xl p-5 flex flex-col" style={{ transformStyle: 'preserve-3d', transform: 'rotateX(8deg) rotateY(-8deg)' }}>
+            <div className="absolute inset-0 bg-[#0a0a0a] border border-white/10 rounded-2xl overflow-hidden shadow-2xl p-5 flex flex-col" style={{ transformStyle: 'preserve-3d', transform: 'rotateX(8deg) rotateY(-8deg)' }}>
               <div className="flex justify-between items-center mb-6">
                  <div className="h-3 bg-white/20 rounded w-24" />
                  <div className="flex gap-1">
@@ -262,7 +222,7 @@ export default function ServicesSection() {
               <div className="absolute inset-4 border border-white/10 rounded-xl flex items-center justify-center" style={{ transform: 'translateZ(0px) rotateX(15deg) rotateY(-15deg)', background: 'radial-gradient(circle, rgba(255,255,255,0.05) 1px, transparent 1px)', backgroundSize: '10px 10px' }}>
                  <div className="w-20 h-20 rounded-full border border-white/20 animate-ping" />
               </div>
-              <div className="absolute -top-6 left-8 w-full h-full bg-white/5 border border-white/30 rounded-2xl shadow-2xl p-4 backdrop-blur-md" style={{ transform: 'translateZ(40px) rotateX(15deg) rotateY(-15deg)' }}>
+              <div className="absolute -top-6 left-8 w-full h-full bg-[#0f0820] border border-white/20 rounded-2xl shadow-2xl p-4" style={{ transform: 'translateZ(40px) rotateX(15deg) rotateY(-15deg)' }}>
                  <div className="flex items-center gap-3 mb-4">
                     <div className="w-10 h-10 rounded-full bg-gradient-to-br from-orange-400 to-red-500" />
                     <div className="space-y-2">
@@ -309,29 +269,8 @@ export default function ServicesSection() {
         );
       case 6:
         return (
-          <div className="w-full max-w-[320px] aspect-[16/10] relative" style={{ perspective: '1200px' }}>
-            <div className="absolute inset-0 bg-[#0d1117] border border-white/20 rounded-xl overflow-hidden shadow-2xl flex" style={{ transformStyle: 'preserve-3d', transform: 'rotateX(8deg) rotateY(-5deg)' }}>
-              <div className="w-12 h-full bg-[#161b22] border-r border-white/10 flex flex-col items-center py-4 gap-4">
-                 <div className="w-6 h-6 rounded bg-vare-gold/20 flex items-center justify-center"><Code className="w-3 h-3 text-vare-gold" /></div>
-                 <div className="w-6 h-6 rounded bg-white/5" />
-                 <div className="w-6 h-6 rounded bg-white/5" />
-              </div>
-              <div className="flex-1 p-4 font-mono text-[10px] leading-relaxed">
-                <div className="flex gap-2 mb-2"><span className="text-pink-400">import</span><span className="text-blue-300">Software</span><span className="text-pink-400">from</span><span className="text-vare-gold">'@vare/core'</span></div>
-                <div className="flex gap-2 mb-2"><span className="text-purple-400">const</span><span className="text-blue-300">engine</span><span className="text-white">=</span><span className="text-yellow-300">new</span><span className="text-blue-400">Engine</span>()</div>
-                <div className="flex gap-2 mb-2"><span className="text-blue-300">engine</span>.<span className="text-yellow-400">deploy</span>({`{`}</div>
-                <div className="pl-4 text-vare-gold">'scalable': true,</div>
-                <div className="pl-4 text-vare-gold">'performance': 100</div>
-                <div className="text-white">{`})`}</div>
-                <div className="mt-4 h-1 w-2/3 bg-white/10 rounded animate-pulse" />
-              </div>
-            </div>
-          </div>
-        );
-      case 7:
-        return (
           <div className="w-72 h-64 relative" style={{ perspective: '1200px' }}>
-            <div className="absolute inset-0 bg-white/5 border border-white/10 rounded-3xl overflow-hidden shadow-2xl p-6 flex flex-col gap-6" style={{ transformStyle: 'preserve-3d', transform: 'rotateX(-5deg) rotateY(12deg)' }}>
+            <div className="absolute inset-0 bg-[#0f0820] border border-white/10 rounded-3xl overflow-hidden shadow-2xl p-6 flex flex-col gap-6" style={{ transformStyle: 'preserve-3d', transform: 'rotateX(-5deg) rotateY(12deg)' }}>
                <div className="flex items-center justify-center p-8 bg-gradient-to-br from-fuchsia-500/20 to-pink-600/10 rounded-2xl border border-white/5">
                   <div className="relative">
                      <div className="w-16 h-16 border-2 border-fuchsia-500 rotate-45 flex items-center justify-center">
@@ -350,57 +289,10 @@ export default function ServicesSection() {
             </div>
           </div>
         );
-      case 8:
-        return (
-          <div className="w-72 h-56 relative" style={{ perspective: '1200px' }}>
-            <div className="absolute inset-0 bg-gradient-to-br from-lime-500/10 to-green-600/5 border border-white/20 rounded-[2.5rem] overflow-hidden shadow-2xl flex flex-col items-center justify-center p-8" style={{ transformStyle: 'preserve-3d', transform: 'rotateX(10deg) rotateY(-10deg)' }}>
-               <div className="relative w-32 h-32 flex items-center justify-center">
-                  <svg className="w-full h-full -rotate-90">
-                     <circle cx="64" cy="64" r="56" fill="transparent" stroke="rgba(255,255,255,0.05)" strokeWidth="8" />
-                     <circle cx="64" cy="64" r="56" fill="transparent" stroke="url(#speed-gradient-mobile)" strokeWidth="8" strokeDasharray="351" strokeDashoffset="35" strokeLinecap="round" />
-                     <defs>
-                        <linearGradient id="speed-gradient-mobile" x1="0%" y1="0%" x2="100%" y2="0%">
-                           <stop offset="0%" stopColor="#84cc16" />
-                           <stop offset="100%" stopColor="#10b981" />
-                        </linearGradient>
-                     </defs>
-                  </svg>
-                  <div className="absolute flex flex-col items-center">
-                     <span className="text-4xl font-black text-white">100</span>
-                     <span className="text-[10px] text-green-400 font-bold uppercase tracking-widest">Score</span>
-                  </div>
-               </div>
-               <div className="mt-6 flex gap-3">
-                  <div className="px-3 py-1 bg-green-500/20 border border-green-500/40 rounded-full text-[9px] text-green-300 font-bold tracking-widest">0.4s LCP</div>
-               </div>
-            </div>
-          </div>
-        );
-      case 9:
-        return (
-          <div className="w-full max-w-[320px] aspect-[16/11] relative" style={{ perspective: '1200px' }}>
-            <div className="absolute inset-0 bg-white/5 border border-white/20 rounded-2xl overflow-hidden shadow-2xl p-5 flex flex-col" style={{ transformStyle: 'preserve-3d', transform: 'rotateX(8deg) rotateY(-8deg)' }}>
-               <div className="flex items-center gap-3 mb-6">
-                  <div className="w-8 h-8 rounded-lg bg-cyan-500 flex items-center justify-center text-white"><Target className="w-4 h-4" /></div>
-                  <div className="h-3 bg-white/20 rounded w-32" />
-               </div>
-               <div className="grid grid-cols-2 gap-4 flex-1">
-                  <div className="bg-white/5 rounded-xl border border-white/10 p-3 space-y-2">
-                     <div className="text-xl font-bold text-white">4.2x</div>
-                     <div className="text-[10px] text-white/40 uppercase tracking-widest font-bold">ROAS</div>
-                  </div>
-                  <div className="bg-white/5 rounded-xl border border-white/10 p-3 space-y-2">
-                     <div className="text-xl font-bold text-white">12.5k</div>
-                     <div className="text-[10px] text-white/40 uppercase tracking-widest font-bold">Conversions</div>
-                  </div>
-               </div>
-            </div>
-          </div>
-        );
-      case 10:
+      case 7:
         return (
           <div className="w-64 h-80 relative" style={{ perspective: '1200px' }}>
-            <div className="absolute inset-0 bg-white/5 border border-white/20 rounded-[2rem] overflow-hidden shadow-2xl flex flex-col" style={{ transformStyle: 'preserve-3d', transform: 'rotateX(-5deg) rotateY(15deg)' }}>
+            <div className="absolute inset-0 bg-[#0f0820] border border-white/10 rounded-[2rem] overflow-hidden shadow-2xl flex flex-col" style={{ transformStyle: 'preserve-3d', transform: 'rotateX(-5deg) rotateY(15deg)' }}>
                <div className="p-3 flex items-center gap-2 border-b border-white/5">
                   <div className="w-6 h-6 rounded-full bg-gradient-to-tr from-yellow-400 via-red-500 to-purple-600 p-[1px]" />
                   <div className="h-2 bg-white/30 rounded w-16" />
@@ -420,7 +312,7 @@ export default function ServicesSection() {
             </div>
           </div>
         );
-      case 11:
+      case 8:
         return (
           <div className="w-full max-w-[320px] aspect-[16/11] relative" style={{ perspective: '1200px' }}>
             <div className="absolute inset-0 bg-[#05070c] border border-white/10 rounded-[2rem] overflow-hidden shadow-2xl flex flex-col" style={{ transformStyle: 'preserve-3d', transform: 'rotateX(8deg) rotateY(-6deg)' }}>
@@ -474,59 +366,6 @@ export default function ServicesSection() {
                   </div>
                 </div>
                 <div className="px-4 py-2 rounded-full bg-white/5 border border-white/10 text-[10px] uppercase tracking-[0.3em] text-white/70">Sync</div>
-              </div>
-            </div>
-          </div>
-        );
-      case 12:
-        return (
-          <div className="w-full max-w-[320px] aspect-[16/11] relative" style={{ perspective: '1200px' }}>
-            <div className="absolute inset-0 bg-[#051107] border border-white/10 rounded-[2rem] overflow-hidden shadow-2xl flex flex-col" style={{ transformStyle: 'preserve-3d', transform: 'rotateX(8deg) rotateY(-6deg)' }}>
-              <div className="p-6 flex items-center justify-between border-b border-white/10">
-                <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 rounded-2xl bg-lime-500/15 border border-lime-500/20 flex items-center justify-center">
-                    <Settings className="w-5 h-5 text-lime-300" />
-                  </div>
-                  <div>
-                    <p className="text-white/70 text-sm uppercase tracking-[0.2em]">Automatication</p>
-                    <p className="text-white font-black text-xl">Smart Workflows</p>
-                  </div>
-                </div>
-                <span className="text-lime-300 text-[10px] uppercase tracking-[0.3em]">Live</span>
-              </div>
-
-              <div className="p-6 flex-1 grid gap-4">
-                <div className="rounded-3xl bg-white/5 border border-white/10 p-4 space-y-4">
-                  <div className="h-3 bg-gradient-to-r from-lime-400 to-emerald-400 rounded w-2/3" />
-                  <div className="h-2 bg-white/10 rounded w-full" />
-                  <div className="h-2 bg-white/10 rounded w-5/6" />
-                  <div className="flex items-center gap-2 text-[10px] text-white/50 uppercase tracking-[0.3em]">
-                    <span className="w-2 h-2 rounded-full bg-lime-300" />
-                    <span>Trigger Chain</span>
-                  </div>
-                </div>
-                <div className="rounded-3xl bg-[#0b1408] border border-white/10 p-4">
-                  <div className="flex justify-between items-center mb-4">
-                    <span className="text-white/70 text-[10px] uppercase tracking-[0.3em]">Automations</span>
-                    <span className="text-emerald-300 text-[10px] font-bold">4 Active</span>
-                  </div>
-                  <div className="space-y-3">
-                    {['Lead capture', 'Follow-up', 'Billing', 'Support'].map((label, idx) => (
-                      <div key={idx} className="flex items-center justify-between gap-3 text-[10px] text-white/70">
-                        <div className="flex items-center gap-2">
-                          <div className="w-2 h-2 rounded-full bg-emerald-300" />
-                          <span>{label}</span>
-                        </div>
-                        <span className="text-white/40">OK</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
-              <div className="p-6 border-t border-white/10 flex items-center justify-between">
-                <div className="text-white/60 text-sm">Integrated with 12 apps</div>
-                <div className="px-4 py-2 rounded-full bg-lime-500/10 border border-lime-500/20 text-[10px] uppercase tracking-[0.3em] text-lime-200">Auto Sync</div>
               </div>
             </div>
           </div>
@@ -644,7 +483,7 @@ export default function ServicesSection() {
           <h2 className="text-5xl md:text-7xl lg:text-8xl font-black text-black dark:text-white mb-8 leading-tight">
             Innovative <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#EC008C] to-[#FF48A5]">Solutions</span>
           </h2>
-          <p className="text-gray-400 dark:text-white/40 max-w-2xl mx-auto text-lg md:text-xl font-medium">
+          <p className="text-gray-600 dark:text-white/40 max-w-2xl mx-auto text-lg md:text-xl font-medium">
             Propelling brands into the future through elite technical architecture and visionary design.
           </p>
         </div>
@@ -700,7 +539,7 @@ export default function ServicesSection() {
                           </h3>
                         </div>
                         <p className={`text-sm font-medium leading-relaxed transition-all duration-500 ${
-                          activeIndex === i ? 'text-gray-600 dark:text-white/60 line-clamp-none' : 'text-gray-500 dark:text-white/50 group-hover:text-gray-600 dark:group-hover:text-white/60 line-clamp-2'
+                          activeIndex === i ? 'text-gray-600 dark:text-white/60 line-clamp-none' : 'text-gray-600 dark:text-white/50 group-hover:text-gray-600 dark:group-hover:text-white/60 line-clamp-2'
                         }`}>
                           {service.desc}
                         </p>
@@ -712,7 +551,7 @@ export default function ServicesSection() {
                         <ArrowRight className={`hidden lg:block w-5 h-5 flex-shrink-0 transition-all duration-500 ${
                           activeIndex === i
                             ? 'text-vare-gold translate-x-1 opacity-100'
-                            : 'text-gray-400 dark:text-white/40 -translate-x-2 opacity-0 group-hover:opacity-60 group-hover:translate-x-0'
+                            : 'text-gray-600 dark:text-white/40 -translate-x-2 opacity-0 group-hover:opacity-60 group-hover:translate-x-0'
                         }`} onClick={(e) => {
                           e.stopPropagation();
                           router.push(`/services/${service.slug || ''}`);
@@ -720,7 +559,7 @@ export default function ServicesSection() {
                         
                         {/* Mobile Toggle Arrow */}
                         <div className="lg:hidden w-8 h-8 rounded-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/[0.08] flex items-center justify-center transition-all duration-500">
-                          <ChevronDown className={`w-5 h-5 text-gray-400 dark:text-white/40 transition-transform duration-500 ${activeIndex === i ? 'rotate-180 text-vare-gold' : ''}`} />
+                          <ChevronDown className={`w-5 h-5 text-gray-600 dark:text-white/40 transition-transform duration-500 ${activeIndex === i ? 'rotate-180 text-vare-gold' : ''}`} />
                         </div>
                       </div>
                     </div>
@@ -749,14 +588,14 @@ export default function ServicesSection() {
                         {/* Tags for Mobile */}
                         <div className="flex flex-wrap gap-2 mt-12 justify-center">
                           {service.tag.split(' • ').map((tag, j) => (
-                            <span key={j} className="px-3 py-1.5 rounded-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/[0.08] text-gray-400 dark:text-white/40 text-[10px] font-bold uppercase tracking-wider">
+                            <span key={j} className="px-3 py-1.5 rounded-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/[0.08] text-gray-600 dark:text-white/40 text-[10px] font-bold uppercase tracking-wider">
                               {tag}
                             </span>
                           ))}
                         </div>
                         
                         <button
-                          className="mt-8 w-full py-4 rounded-xl bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/[0.08] text-gray-500 dark:text-white/50 text-xs font-black uppercase tracking-widest hover:bg-gray-100 dark:hover:bg-white/[0.08] transition-colors"
+                          className="mt-8 w-full py-4 rounded-xl bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/[0.08] text-gray-600 dark:text-white/50 text-xs font-black uppercase tracking-widest hover:bg-gray-100 dark:hover:bg-white/[0.08] transition-colors"
                           onClick={(e) => {
                             e.stopPropagation();
                             router.push(`/services/${service.slug || ''}`);
@@ -776,7 +615,7 @@ export default function ServicesSection() {
           </div>
 
           {/* Right: Preview Image */}
-          <div ref={previewRef} className="hidden lg:block sticky top-32 z-[50]" style={{ height: 'fit-content' }}>
+          <div ref={previewRef} className="hidden lg:block sticky top-24 z-[50]" style={{ height: 'fit-content' }}>
             <div className="relative rounded-3xl overflow-hidden border border-gray-200 dark:border-white/[0.08] h-[700px] bg-gradient-to-br from-gray-50 dark:from-[#0f0820] to-white dark:to-[#0a0612]">
               {/* Animated Background */}
               <div className="absolute inset-0 bg-gradient-to-br from-vare-purple/20 via-transparent to-blue-500/10" />
@@ -792,7 +631,7 @@ export default function ServicesSection() {
                       <h3 className="text-3xl font-black text-black dark:text-white text-center mb-4 tracking-tight">
                         {services[activeIndex].title}
                       </h3>
-                      <p className="text-gray-500 dark:text-white/50 text-center text-lg leading-relaxed mb-8 max-w-sm">
+                      <p className="text-gray-600 dark:text-white/50 text-center text-lg leading-relaxed mb-8 max-w-sm">
                         {services[activeIndex].desc}
                       </p>
 

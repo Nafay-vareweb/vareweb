@@ -3,31 +3,18 @@ import Link from 'next/link';
 import { useMemo, useState } from 'react';
 import { portfolioItems } from '@/app/portfolio/data';
 
-const FILTERS = ['All', 'Websites', 'Logos', 'Automation', 'CRM', 'CMS', 'Branding', 'Mobile Apps'];
+const FILTERS = ['All', 'Web Design', 'eCommerce', 'UI/UX Design', 'Branding', 'Mobile Apps', 'SEO'];
 
 function matchesFilter(item: any, filter: string) {
   if (filter === 'All') return true;
-  const f = filter.toLowerCase();
-  const cats = (item.categories || []).join(' ').toLowerCase();
-  const title = (item.title || '').toLowerCase();
-  const desc = (item.description || '').toLowerCase();
-  const tech = (item.techStack || []).join(' ').toLowerCase();
-
-  if (f === 'websites') return cats.includes('web') || title.includes('web') || desc.includes('website');
-  if (f === 'logos') return cats.includes('brand') || desc.includes('logo') || title.includes('brand');
-  if (f === 'automation') return tech.includes('automation') || tech.includes('ai') || desc.includes('automation') || title.includes('automation');
-  if (f === 'crm') return title.includes('crm') || desc.includes('crm') || tech.includes('crm');
-  if (f === 'cms') return tech.includes('cms') || desc.includes('cms') || cats.includes('cms') || tech.includes('strapi') || tech.includes('contentful');
-  if (f === 'branding') return cats.includes('brand') || cats.includes('branding') || desc.includes('brand');
-  if (f === 'mobile apps') return cats.includes('mobile') || cats.includes('apps') || tech.includes('react native') || tech.includes('flutter');
-
-  return false;
+  return (item.categories || []).includes(filter);
 }
 
 export default function ProjectsSection() {
   const [activeFilter, setActiveFilter] = useState('All');
 
   const filtered = useMemo(() => {
+    if (activeFilter === 'All') return portfolioItems.filter((p) => p.featured);
     return portfolioItems.filter((p) => matchesFilter(p, activeFilter));
   }, [activeFilter]);
 

@@ -129,7 +129,7 @@ export default function ServiceDetailClient({ slug }: ServiceDetailClientProps) 
   const ServiceIcon = service.icon;
 
   // Full-page layout variants replace the entire default template
-  const isFullPageLayout = service.layoutVariant === 'seo' || service.layoutVariant === 'webdesign' || service.layoutVariant === 'ghl' || service.layoutVariant === 'social' || service.layoutVariant === 'mobileapp' || service.layoutVariant === 'ecommerce' || service.layoutVariant === 'realestate' || service.layoutVariant === 'healthcare' || service.layoutVariant === 'homeservices' || service.layoutVariant === 'ecommerceseo' || service.layoutVariant === 'woocommerce' || service.layoutVariant === 'shopify';
+  const isFullPageLayout = service.layoutVariant === 'seo' || service.layoutVariant === 'webdesign' || service.layoutVariant === 'ghl' || service.layoutVariant === 'social' || service.layoutVariant === 'mobileapp' || service.layoutVariant === 'ecommerce' || service.layoutVariant === 'realestate' || service.layoutVariant === 'healthcare' || service.layoutVariant === 'homeservices' || service.layoutVariant === 'ecommerceseo' || service.layoutVariant === 'woocommerce' || service.layoutVariant === 'shopify' || service.layoutVariant === 'websiteredesign' || service.layoutVariant === 'localseo' || service.layoutVariant === 'responsivedesign' || service.layoutVariant === 'ux' || service.layoutVariant === 'brandidentity';
 
   if (isFullPageLayout && Variant) {
     return (
@@ -148,32 +148,31 @@ export default function ServiceDetailClient({ slug }: ServiceDetailClientProps) 
       <main>
 
         {/* ─── Hero Section ─── */}
-        <section ref={heroRef} className="relative pt-40 pb-24 overflow-hidden mesh-gradient-purple">
-          <div className="absolute inset-0 bg-[#0a0612]/40" />
-          <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-vare-purple/20 rounded-full blur-[120px] animate-pulse-slow" />
-          <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-vare-gold/10 rounded-full blur-[100px] animate-pulse-slow" />
-          
-          
+        <section ref={heroRef} className="relative pt-40 pb-24 overflow-hidden bg-gradient-to-b from-white via-gray-50 to-white dark:from-[#0a0612] dark:via-[#0f0820] dark:to-[#0a0612]">
+          <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-vare-purple/10 dark:bg-vare-purple/20 rounded-full blur-[120px] animate-pulse-slow" />
+          <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-vare-gold/5 dark:bg-vare-gold/10 rounded-full blur-[100px] animate-pulse-slow" />
+
+
           <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center mt-12">
             {/* Breadcrumb */}
-            <nav className="hero-anim flex items-center justify-center gap-2 text-[10px] uppercase font-black tracking-widest text-white/30 mb-12 opacity-0" aria-label="Breadcrumb">
+            <nav className="hero-anim flex items-center justify-center gap-2 text-[10px] uppercase font-black tracking-widest text-black/30 dark:text-white/30 mb-12 opacity-0" aria-label="Breadcrumb">
               <Link href="/" className="hover:text-vare-purple-light transition-colors">Home</Link>
-              <ArrowRight className="w-3 h-3 text-white/10" />
+              <ArrowRight className="w-3 h-3 text-black/15 dark:text-white/10" />
               <Link href="/services" className="hover:text-vare-purple-light transition-colors">Solutions</Link>
-              <ArrowRight className="w-3 h-3 text-white/10" />
-              <span className="text-white/60">{service.title}</span>
+              <ArrowRight className="w-3 h-3 text-black/15 dark:text-white/10" />
+              <span className="text-black/60 dark:text-white/60">{service.title}</span>
             </nav>
 
             {/* Badge */}
             <div className="hero-anim flex justify-center mb-10 opacity-0">
-              <span className="inline-flex items-center px-4 py-2 rounded-full bg-white/5 border border-white/10 text-vare-purple-light text-xs font-bold uppercase tracking-widest leading-none">
+              <span className="inline-flex items-center px-4 py-2 rounded-full bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-vare-purple-light text-xs font-bold uppercase tracking-widest leading-none">
                 <ServiceIcon className="w-4 h-4 mr-2.5" />
                 {service.badge}
               </span>
             </div>
 
             {/* Title */}
-            <h1 className="hero-anim text-5xl md:text-8xl lg:text-9xl font-black text-white mb-10  leading-[0.85] opacity-0">
+            <h1 className="hero-anim text-5xl md:text-8xl lg:text-9xl font-black text-black dark:text-white mb-10  leading-[0.85] opacity-0">
               {service.title.split(' ').map((word, i) => (
                 <span key={i} className={i === 0 ? "text-transparent bg-clip-text bg-gradient-to-r from-vare-gold via-yellow-300 to-yellow-500" : ""}>
                    {word}{' '}
@@ -183,7 +182,7 @@ export default function ServiceDetailClient({ slug }: ServiceDetailClientProps) 
 
             {/* Description */}
             <div className="hero-anim flex justify-center opacity-0">
-              <p className="max-w-3xl text-lg md:text-xl text-white/40 font-medium leading-relaxed mb-16">
+              <p className="max-w-3xl text-lg md:text-xl text-black/50 dark:text-white/40 font-medium leading-relaxed mb-16">
                 {service.heroDesc}
               </p>
             </div>
@@ -192,20 +191,20 @@ export default function ServiceDetailClient({ slug }: ServiceDetailClientProps) 
             <div className="hero-anim flex flex-col sm:flex-row gap-8 justify-center items-center opacity-0">
               <Link
                 href="/contact"
-                className="group relative px-12 py-6 gradient-purple text-white font-black text-sm uppercase tracking-[0.2em] rounded-2xl hover:shadow-[0_20px_60px_rgba(124,77,187,0.4)] transition-all transform hover:-translate-y-2 border border-white/10 overflow-hidden min-w-[240px]"
+                className="group relative px-12 py-6 gradient-purple text-white font-black text-sm uppercase tracking-[0.2em] rounded-2xl hover:shadow-[0_20px_60px_rgba(124,77,187,0.4)] transition-all transform hover:-translate-y-2 border border-black/10 dark:border-white/10 overflow-hidden min-w-[240px]"
               >
                 <span className="relative z-10">Initiate Mission</span>
                 <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-500" />
               </Link>
               <Link
                 href="/pricing"
-                className="px-12 py-6 bg-white/5 text-white font-black text-sm uppercase tracking-[0.2em] rounded-2xl hover:bg-white/10 hover:border-white/20 transition-all border border-white/5 flex items-center justify-center gap-4 group min-w-[240px]"
+                className="px-12 py-6 bg-black/5 dark:bg-white/5 text-black dark:text-white font-black text-sm uppercase tracking-[0.2em] rounded-2xl hover:bg-black/10 dark:hover:bg-white/10 hover:border-black/20 dark:hover:border-white/20 transition-all border border-black/5 dark:border-white/5 flex items-center justify-center gap-4 group min-w-[240px]"
               >
                 View Packages <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
               </Link>
             </div>
-            
-            <div className="hero-anim mt-20 flex flex-wrap justify-center gap-10 text-white/20 text-[10px] uppercase font-black tracking-widest opacity-0">
+
+            <div className="hero-anim mt-20 flex flex-wrap justify-center gap-10 text-black/30 dark:text-white/20 text-[10px] uppercase font-black tracking-widest opacity-0">
               <span className="flex items-center gap-2"><CheckCircle className="w-4 h-4 text-emerald-500" /> Enterprise Scale</span>
               <span className="flex items-center gap-2"><CheckCircle className="w-4 h-4 text-emerald-500" /> Rapid Deployment</span>
               <span className="flex items-center gap-2"><CheckCircle className="w-4 h-4 text-emerald-500" /> 24/7 Intel</span>
@@ -330,17 +329,16 @@ export default function ServiceDetailClient({ slug }: ServiceDetailClientProps) 
         </section>
 
         {/* ─── Technologies Section ─── */}
-        <section ref={techRef} className="py-24 sm:py-32 mesh-gradient-purple relative overflow-hidden">
-          <div className="absolute inset-0 bg-[#0a0612]/30" />
+        <section ref={techRef} className="py-24 sm:py-32 bg-gradient-to-b from-white via-gray-50 to-white dark:from-[#0a0612] dark:via-[#0f0820] dark:to-[#0a0612] relative overflow-hidden">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div className="section-header text-center mb-24 px-4">
-              <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-vare-purple-light text-xs font-bold uppercase tracking-widest mb-8">
+              <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-vare-purple-light text-xs font-bold uppercase tracking-widest mb-8">
                 The Engine
               </span>
-              <h2 className="text-4xl md:text-5xl lg:text-7xl font-black text-white mb-8 ">
+              <h2 className="text-4xl md:text-5xl lg:text-7xl font-black text-black dark:text-white mb-8 ">
                 Technical <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-gold to-yellow-300">Stack</span>
               </h2>
-              <p className="text-white/40 max-w-2xl mx-auto text-lg md:text-xl font-medium">
+              <p className="text-black/50 dark:text-white/40 max-w-2xl mx-auto text-lg md:text-xl font-medium">
                 The elite technologies powering our {service.title} architecture.
               </p>
             </div>
@@ -348,9 +346,9 @@ export default function ServiceDetailClient({ slug }: ServiceDetailClientProps) 
               {service.technologies.map((tech, i) => (
                 <div
                   key={i}
-                  className="tech-pill group glass-card px-8 py-4 border-white/5 hover:bg-white/[0.04] transition-all duration-300 cursor-default rounded-2xl"
+                  className="tech-pill group glass-card px-8 py-4 border-black/5 dark:border-white/5 hover:bg-black/[0.03] dark:hover:bg-white/[0.04] transition-all duration-300 cursor-default rounded-2xl"
                 >
-                  <span className="text-white/60 font-black uppercase text-xs tracking-widest group-hover:text-vare-purple-light transition-colors">
+                  <span className="text-black/60 dark:text-white/60 font-black uppercase text-xs tracking-widest group-hover:text-vare-purple-light transition-colors">
                     {tech}
                   </span>
                 </div>

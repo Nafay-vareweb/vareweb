@@ -2,6 +2,7 @@ export interface PortfolioItem {
   slug: string;
   title: string;
   categories: string[];
+  featured?: boolean;
   description: string;
   gradient: string;
   pattern: string;
@@ -28,6 +29,7 @@ export const portfolioItems: PortfolioItem[] = [
     slug: 'solstice-dental',
     title: 'Solstice Dental',
     categories: ['SEO'],
+    featured: true,
     description: 'From page 3 to #1, in eight months.',
     gradient: 'from-cyan-600 via-teal-600 to-emerald-600',
     pattern: 'radial-gradient(circle at 30% 70%, rgba(255,255,255,0.06) 0%, transparent 50%)',
@@ -53,6 +55,7 @@ export const portfolioItems: PortfolioItem[] = [
     slug: 'pulse-fit',
     title: 'Pulse Fit',
     categories: ['Mobile Apps'],
+    featured: true,
     description: 'From a sketch on a napkin to 120,000 downloads.',
     gradient: 'from-blue-600 via-cyan-600 to-teal-600',
     pattern: 'radial-gradient(circle at 40% 60%, rgba(255,255,255,0.06) 0%, transparent 50%)',
@@ -82,6 +85,7 @@ export const portfolioItems: PortfolioItem[] = [
     slug: 'aurelio-home',
     title: 'Aurelio Home',
     categories: ['Web Design'],
+    featured: true,
     description: 'A dated storefront became Aurelio\'s best salesperson.',
     gradient: 'from-amber-600 via-orange-700 to-rose-800',
     pattern: 'radial-gradient(circle at 30% 70%, rgba(255,255,255,0.06) 0%, transparent 50%)',
@@ -111,6 +115,7 @@ export const portfolioItems: PortfolioItem[] = [
     slug: 'e-commerce-platform',
     title: 'E-Commerce Platform',
     categories: ['Web Design', 'eCommerce'],
+    featured: true,
     description: 'Full-featured online store with seamless checkout and inventory management.',
     gradient: 'from-vare-purple via-purple-700 to-indigo-800',
     pattern: 'radial-gradient(circle at 20% 80%, rgba(255,255,255,0.08) 0%, transparent 50%), radial-gradient(circle at 80% 20%, rgba(255,255,255,0.05) 0%, transparent 50%)',
@@ -144,6 +149,7 @@ export const portfolioItems: PortfolioItem[] = [
     slug: 'brand-identity-system',
     title: 'Brand Identity System',
     categories: ['Branding'],
+    featured: true,
     description: 'Complete brand overhaul including logo, typography, and visual guidelines.',
     gradient: 'from-sky-500 via-blue-600 to-cyan-600',
     pattern: 'radial-gradient(circle at 30% 70%, rgba(255,255,255,0.1) 0%, transparent 50%)',
@@ -176,6 +182,7 @@ export const portfolioItems: PortfolioItem[] = [
     slug: 'saas-dashboard',
     title: 'SaaS Dashboard',
     categories: ['Web Design', 'UI/UX Design'],
+    featured: true,
     description: 'Intuitive analytics dashboard for a leading SaaS company with real-time data.',
     gradient: 'from-emerald-500 via-teal-600 to-cyan-700',
     pattern: 'radial-gradient(circle at 60% 40%, rgba(255,255,255,0.08) 0%, transparent 50%)',
@@ -255,6 +262,7 @@ export const portfolioItems: PortfolioItem[] = [
     slug: 'real-estate-portal',
     title: 'Real Estate Portal',
     categories: ['Web Design', 'eCommerce'],
+    featured: true,
     description: 'Property listing platform with advanced search and virtual tour capabilities.',
     gradient: 'from-indigo-600 via-violet-600 to-purple-700',
     pattern: 'radial-gradient(circle at 25% 75%, rgba(255,255,255,0.08) 0%, transparent 50%)',

@@ -8,7 +8,7 @@ export async function middleware(request: NextRequest) {
     return NextResponse.next()
   }
 
-  // Lazy-load Supabase only for admin
+ // Lazy-load Supabase only for admin
   const { updateSession } = await import('@/utils/supabase/middleware')
   const { response, user } = await updateSession(request)
 
