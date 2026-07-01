@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
@@ -433,7 +433,7 @@ ${plan.features.map((f: string) => `• ${f}`).join('\n')}`;
                           {isEnterprise && <ShieldCheck className="w-6 h-6 text-blue-400 opacity-50" />}
                           {plan.popular && <Sparkles className="w-5 h-5 text-vare-gold opacity-50" />}
                         </div>
-                        <p className="text-black/40 dark:text-white/40 text-sm font-medium leading-relaxed">{plan.desc}</p>
+                        <p className="text-black/75 dark:text-white/70 text-base font-medium leading-relaxed">{plan.desc}</p>
                       </div>
 
                       <div className="mb-10">
@@ -500,10 +500,10 @@ ${plan.features.map((f: string) => `• ${f}`).join('\n')}`;
                 <table className="w-full border-collapse">
                   <thead>
                     <tr className="bg-gray-50 dark:bg-white/[0.03] border-b border-gray-200 dark:border-white/5">
-                      <th className="py-8 px-10 text-left text-xs font-black uppercase tracking-[0.3em] text-black/30 dark:text-white/30 w-1/3">Feature</th>
+                      <th className="py-8 px-10 text-left text-xs font-black uppercase tracking-[0.3em] text-black/60 dark:text-white/55 w-1/3">Feature</th>
                       <th
                         onClick={() => handleCopy(pricingData[activeCategory][0])}
-                        className="py-8 px-6 text-center text-xs font-black uppercase tracking-[0.3em] text-black/50 dark:text-white/50 cursor-pointer hover:text-black dark:hover:text-white transition-colors"
+                        className="py-8 px-6 text-center text-xs font-black uppercase tracking-[0.3em] text-black/70 dark:text-white/65 cursor-pointer hover:text-black dark:hover:text-white transition-colors"
                       >
                         Starter
                       </th>
@@ -554,7 +554,7 @@ ${plan.features.map((f: string) => `• ${f}`).join('\n')}`;
                        <div className="max-h-[300px] overflow-y-auto pr-2 custom-scrollbar space-y-4">
                           {comparisonData[activeCategory].map(row => (
                             <div key={row.feature} className="flex items-center justify-between py-2 border-b border-gray-100 dark:border-white/5 last:border-0">
-                               <span className="text-xs text-black/40 dark:text-white/40 font-bold uppercase">{row.feature}</span>
+                               <span className="text-xs text-black/60 dark:text-white/60 font-bold uppercase">{row.feature}</span>
                                <span>{renderCellValue(plan.name.includes('Starter') || plan.name.includes('Basic') || plan.name.includes('Foundation') || plan.name.includes('Local') || plan.name.includes('Lite') || plan.name.includes('Stationery') ? row.starter : plan.name.includes('Professional') || plan.name.includes('Pro') || plan.name.includes('Business') || plan.name.includes('Identity') || plan.name.includes('Organic') || plan.name.includes('Growth') || plan.name.includes('Promo') ? row.professional : row.enterprise)}</span>
                             </div>
                           ))}
@@ -580,7 +580,7 @@ ${plan.features.map((f: string) => `• ${f}`).join('\n')}`;
                    <h2 className="guarantee-anim text-4xl md:text-6xl font-black text-black dark:text-white mb-8  leading-none">
                      Your Success <br /> <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-emerald-600">Guaranteed.</span>
                    </h2>
-                   <p className="guarantee-anim text-black/50 dark:text-white/50 text-lg md:text-xl leading-relaxed mb-10 max-w-xl">
+                   <p className="guarantee-anim text-black/70 dark:text-white/65 text-lg md:text-xl leading-relaxed mb-10 max-w-xl">
                      We don&apos;t just build websites; we build partnerships. If you&apos;re not thrilled with your launch within 30 days, we issue a full refund. No questions, no friction.
                    </p>
                 </div>
@@ -597,7 +597,7 @@ ${plan.features.map((f: string) => `• ${f}`).join('\n')}`;
                             <item.icon className="w-6 h-6 text-black/80 dark:text-white/80" />
                          </div>
                          <h4 className="text-black dark:text-white font-black text-base mb-2 tracking-tight">{item.title}</h4>
-                         <p className="text-black/40 dark:text-white/40 text-sm leading-relaxed">{item.desc}</p>
+                         <p className="text-black/75 dark:text-white/70 text-base leading-relaxed">{item.desc}</p>
                       </div>
                     ))}
                 </div>
@@ -638,14 +638,14 @@ ${plan.features.map((f: string) => `• ${f}`).join('\n')}`;
                       <p className="text-vare-gold/60 text-xs font-bold uppercase tracking-widest">Architectural Engineering</p>
                     </div>
                   </div>
-                  <p className="text-black/50 dark:text-white/50 text-base lg:text-lg leading-relaxed mb-8 max-w-2xl">
+                  <p className="text-black/70 dark:text-white/65 text-base lg:text-lg leading-relaxed mb-8 max-w-2xl">
                     Tailored third-party integrations with your existing enterprise ecosystem — from complex CRMs 
                     and ERPs to proprietary payment gateways and custom API layers. We build the bridge 
                     between your data and your vision.
                   </p>
                   <div className="flex flex-wrap gap-3">
                     {['ERP Sync', 'Custom APIs', 'Legacy Migration', 'Security Layer'].map((tag) => (
-                      <span key={tag} className="px-4 py-1.5 rounded-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-black/40 dark:text-white/40 text-xs font-bold uppercase tracking-tight">
+                      <span key={tag} className="px-4 py-1.5 rounded-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-black/60 dark:text-white/60 text-xs font-bold uppercase tracking-tight">
                         {tag}
                       </span>
                     ))}
@@ -660,7 +660,7 @@ ${plan.features.map((f: string) => `• ${f}`).join('\n')}`;
                     <UserCog className="w-7 h-7" />
                   </div>
                   <h3 className="text-2xl font-bold text-black dark:text-white mb-4">Dedicated Manager</h3>
-                  <p className="text-black/60 dark:text-white/60 text-sm leading-relaxed mb-6">
+                  <p className="text-black/75 dark:text-white/70 text-base leading-relaxed mb-6">
                     A personal strategist who coordinates your roadmap, ensuring every milestone aligns with your corporate objectives.
                   </p>
                 </div>
@@ -669,7 +669,7 @@ ${plan.features.map((f: string) => `• ${f}`).join('\n')}`;
                       {[1,2,3].map(i => <div key={i} className="w-10 h-10 rounded-full border-2 border-[#0a0612] bg-gray-800" />)}
                       <div className="w-10 h-10 rounded-full border-2 border-[#0a0612] bg-vare-purple flex items-center justify-center text-[10px] font-bold">+5</div>
                    </div>
-                   <p className="text-black/30 dark:text-white/30 text-[10px] uppercase font-bold tracking-widest">Available 24/7 Priority</p>
+                   <p className="text-black/60 dark:text-white/60 text-xs uppercase font-bold tracking-widest">Available 24/7 Priority</p>
                 </div>
               </div>
 
@@ -679,12 +679,12 @@ ${plan.features.map((f: string) => `• ${f}`).join('\n')}`;
                   <FileCheck className="w-7 h-7" />
                 </div>
                 <h3 className="text-2xl font-bold text-black dark:text-white mb-4">SLA Guarantee</h3>
-                <p className="text-black/60 dark:text-white/60 text-sm leading-relaxed mb-6">
+                <p className="text-black/75 dark:text-white/70 text-base leading-relaxed mb-6">
                   Iron-clad Service Level Agreements guaranteeing 99.9% uptime and rigorous performance benchmarks.
                 </p>
                 <div className="p-4 rounded-xl bg-gray-50 dark:bg-white/[0.03] border border-gray-200 dark:border-white/5 flex items-center gap-3">
                    <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                   <span className="text-black/40 dark:text-white/40 text-xs font-bold">100% Performance Audit</span>
+                   <span className="text-black/60 dark:text-white/60 text-xs font-bold">100% Performance Audit</span>
                 </div>
               </div>
 
@@ -697,7 +697,7 @@ ${plan.features.map((f: string) => `• ${f}`).join('\n')}`;
                       <Headphones className="w-8 h-8" />
                     </div>
                     <h3 className="text-3xl font-black text-black dark:text-white mb-4 tracking-tight">VIP Priority Support</h3>
-                    <p className="text-black/50 dark:text-white/50 text-base leading-relaxed mb-8">
+                    <p className="text-black/70 dark:text-white/65 text-base leading-relaxed mb-8">
                        Skip the queue with a direct hotline to our senior engineering team. 
                        Enterprise-exclusive response windows and dedicated emergency protocols.
                     </p>
@@ -705,14 +705,14 @@ ${plan.features.map((f: string) => `• ${f}`).join('\n')}`;
                   <div className="lg:w-72">
                     <div className="p-6 rounded-2xl bg-gray-50 dark:bg-white/[0.03] border border-gray-200 dark:border-white/5 space-y-4">
                        <div className="flex items-center justify-between text-xs">
-                          <span className="text-black/40 dark:text-white/40 font-bold uppercase">Response Time</span>
+                          <span className="text-black/60 dark:text-white/60 font-bold uppercase">Response Time</span>
                           <span className="text-vare-purple-light font-bold">{'<'} 30 Mins</span>
                        </div>
                        <div className="w-full bg-gray-50 dark:bg-white/5 h-1.5 rounded-full overflow-hidden">
                           <div className="bg-vare-purple-light h-full w-[95%]" />
                        </div>
                        <div className="flex items-center justify-between text-xs pt-2">
-                          <span className="text-black/40 dark:text-white/40 font-bold uppercase">Up-time</span>
+                          <span className="text-black/60 dark:text-white/60 font-bold uppercase">Up-time</span>
                           <span className="text-emerald-400 font-bold">99.99%</span>
                        </div>
                     </div>
@@ -730,7 +730,7 @@ ${plan.features.map((f: string) => `• ${f}`).join('\n')}`;
                   <span className="relative z-10">Consult with Architects</span>
                   <ArrowRight className="ml-3 w-6 h-6 group-hover:translate-x-1.5 transition-transform" />
                 </Link>
-                <p className="mt-6 text-black/30 dark:text-white/30 text-xs font-bold uppercase tracking-widest flex items-center gap-2">
+                <p className="mt-6 text-black/65 dark:text-white/65 text-sm font-bold uppercase tracking-widest flex items-center gap-2">
                    <Phone className="w-4 h-4" /> Priority Line: +1 (469) 466-6031
                 </p>
               </div>
@@ -756,7 +756,7 @@ ${plan.features.map((f: string) => `• ${f}`).join('\n')}`;
                     <AccordionTrigger className="text-left text-black/80 dark:text-white/80 font-bold hover:text-black dark:hover:text-white hover:no-underline py-8 text-lg">
                       {faq.question}
                     </AccordionTrigger>
-                    <AccordionContent className="text-black/40 dark:text-white/40 text-base leading-relaxed pb-8">
+                    <AccordionContent className="text-black/60 dark:text-white/60 text-base leading-relaxed pb-8">
                       {faq.answer}
                     </AccordionContent>
                   </AccordionItem>
@@ -771,7 +771,7 @@ ${plan.features.map((f: string) => `• ${f}`).join('\n')}`;
               <div className="glass-card rounded-[3rem] p-10 sm:p-20 border border-gray-200 dark:border-white/5 relative overflow-hidden">
                  <div className="absolute inset-0 bg-gradient-to-br from-vare-purple/5 to-transparent pointer-events-none" />
                  <h2 className="text-4xl md:text-6xl font-black text-black dark:text-white mb-8 ">Ready to <span className="text-vare-purple-light">Launch?</span></h2>
-                 <p className="text-black/40 dark:text-white/40 text-lg md:text-xl max-w-2xl mx-auto mb-12 font-medium leading-relaxed">
+                 <p className="text-black/60 dark:text-white/60 text-lg md:text-xl max-w-2xl mx-auto mb-12 font-medium leading-relaxed">
                    Every project starts with a single conversation. Whether you need a simple landing page or a complex digital ecosystem, we have the expertise to bring it to life.
                  </p>
                  <div className="flex flex-col sm:flex-row gap-6 justify-center items-center">

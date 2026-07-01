@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
@@ -33,7 +33,7 @@ function HeroWireframeSlider() {
     <div className="rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02] overflow-hidden shadow-xl">
       <div className="flex items-center gap-2 px-5 py-3 border-b border-gray-200 dark:border-white/[0.06] bg-gray-100/50 dark:bg-white/[0.02]">
         <div className="flex gap-1.5"><div className="w-2.5 h-2.5 rounded-full bg-red-400/60" /><div className="w-2.5 h-2.5 rounded-full bg-amber-400/60" /><div className="w-2.5 h-2.5 rounded-full bg-emerald-400/60" /></div>
-        <span className="text-[11px] text-black/30 dark:text-white/25 ml-2">Wireframe → Final UI</span>
+        <span className="text-xs text-black/55 dark:text-white/50 ml-2">Wireframe → Final UI</span>
       </div>
       <div
         ref={trackRef}
@@ -57,7 +57,7 @@ function HeroWireframeSlider() {
           className="absolute inset-0 p-5 bg-gray-100 dark:bg-[#0d1225]"
           style={{ clipPath: `inset(0 ${100 - reveal}% 0 0)` }}
         >
-          <span className="text-[9px] font-bold text-black/40 dark:text-white/30 uppercase tracking-widest mb-3 block whitespace-nowrap">UX — Wireframe</span>
+          <span className="text-[9px] font-bold text-black/60 dark:text-white/55 uppercase tracking-widest mb-3 block whitespace-nowrap">UX — Wireframe</span>
           <div className="space-y-2.5">
             <div className="h-2.5 w-1/3 rounded-full border border-dashed border-black/25 dark:border-white/25" />
             <div className="h-2 w-1/4 rounded border border-dashed border-black/15 dark:border-white/15" />
@@ -74,7 +74,7 @@ function HeroWireframeSlider() {
         </div>
       </div>
       <div className="px-5 py-3 border-t border-gray-200 dark:border-white/[0.06] text-center">
-        <p className="text-[11px] text-black/30 dark:text-white/25">Drag the divider to compare wireframe vs. final UI</p>
+        <p className="text-xs text-black/55 dark:text-white/50">Drag the divider to compare wireframe vs. final UI</p>
       </div>
     </div>
   );
@@ -104,7 +104,7 @@ function ResearchMethodExplorer() {
       <div className="flex items-center justify-between px-6 py-4 border-b border-gray-200 dark:border-white/[0.06] bg-gray-100/50 dark:bg-white/[0.02]">
         <div className="flex items-center gap-3"><Activity className="w-4 h-4 text-vare-purple" /><span className="text-sm font-bold text-black dark:text-white">UX Research Method Explorer</span></div>
         <div className="flex items-center gap-3">
-          <span className="text-[10px] text-black/30 dark:text-white/20">{revealed.length}/{researchMethods.length} explored</span>
+          <span className="text-xs text-black/55 dark:text-white/50">{revealed.length}/{researchMethods.length} explored</span>
           {revealed.length > 0 && <button onClick={resetAll} className="text-[10px] text-vare-purple font-bold hover:underline">Reset</button>}
         </div>
       </div>
@@ -125,7 +125,7 @@ function ResearchMethodExplorer() {
                 {!isRevealed && !isActive && <span className="text-[9px] text-vare-purple font-bold">Click</span>}
               </div>
               <div className={`overflow-hidden transition-all duration-500 ${isRevealed ? 'max-h-32 opacity-100' : 'max-h-0 opacity-0'}`}>
-                <p className="text-black/60 dark:text-white/50 text-[12px] italic leading-[1.6] mb-2">{m.finding}</p>
+                <p className="text-black/60 dark:text-white/50 text-[13px] italic leading-[1.6] mb-2">{m.finding}</p>
                 <p className="text-vare-purple text-[11px] font-bold leading-[1.5]">→ {m.insight}</p>
               </div>
             </div>
@@ -136,7 +136,7 @@ function ResearchMethodExplorer() {
         <div className="px-6 pb-6">
           <div className="p-5 rounded-xl bg-gradient-to-r from-vare-purple/5 to-vare-pink/5 dark:from-vare-purple/10 dark:to-vare-pink/10 border border-vare-purple/15 text-center">
             <p className="text-black dark:text-white font-bold text-sm mb-1">4 research methods, 4 real findings</p>
-            <p className="text-black/40 dark:text-white/35 text-xs mb-4">This is what gets discovered before a single pixel of final UI gets designed</p>
+            <p className="text-black/60 dark:text-white/55 text-xs mb-4">This is what gets discovered before a single pixel of final UI gets designed</p>
             <Link href="/contact" className="inline-flex px-6 py-2.5 bg-gradient-to-r from-vare-purple to-vare-pink text-white text-xs font-bold rounded-full hover:shadow-lg transition-all">Get a Free UX Audit</Link>
           </div>
         </div>
@@ -169,22 +169,22 @@ export default function UXLayout({ service }: { service: ServiceData }) {
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             <div>
-              <nav className="ux-fade flex items-center gap-2 text-[12px] text-black/40 dark:text-white/40 mb-4">
+              <nav className="ux-fade flex items-center gap-2 text-[13px] text-black/60 dark:text-white/60 mb-4">
                 <Link href="/services" className="hover:text-vare-purple transition-colors">Services</Link><span>/</span><span>Web Design</span><span>/</span>
                 <span className="text-black dark:text-white">UI/UX Design</span>
               </nav>
               <div className="ux-fade mb-8">
-                <span className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em]">
+                <span className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em]">
                   <span className="w-2 h-2 rounded-full bg-vare-purple" />
                   <span className="text-black/60 dark:text-white/60">UI/UX Design</span>
                   <span className="text-black/20 dark:text-white/20 mx-1">&middot;</span>
-                  <span className="text-black/40 dark:text-white/40">2026</span>
+                  <span className="text-black/60 dark:text-white/60">2026</span>
                 </span>
               </div>
               <h1 className="ux-fade text-[clamp(2.2rem,5vw,4rem)] font-black text-black dark:text-white leading-[1.08] mb-8">
                 Designed to Be Used.<br /><span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light">Not Just Looked At.</span>
               </h1>
-              <p className="ux-fade text-black/60 dark:text-white/45 text-[16px] leading-[1.75] mb-10 max-w-[520px]">
+              <p className="ux-fade text-black/60 dark:text-white/45 text-lg leading-[1.75] mb-10 max-w-[520px]">
                 UI/UX design grounded in real user research and tested flows — because a site that looks great in a portfolio screenshot and a site that&apos;s actually easy to use are not automatically the same thing.
               </p>
               <div className="ux-fade flex flex-wrap gap-4 mb-14">
@@ -193,7 +193,7 @@ export default function UXLayout({ service }: { service: ServiceData }) {
               </div>
               <div className="ux-fade flex flex-wrap items-end gap-8 sm:gap-12">
                 {[{v:'120+',l:'UX engagements delivered'},{v:'+68%',l:'Avg. task completion lift'},{v:'5+',l:'Usability tests per project'}].map((s,i) => (
-                  <div key={i}><div className="text-[1.4rem] md:text-[2rem] font-black text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light leading-none">{s.v}</div><div className="text-black/30 dark:text-white/30 text-[11px] mt-1.5">{s.l}</div></div>
+                  <div key={i}><div className="text-[1.4rem] md:text-[2rem] font-black text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light leading-none">{s.v}</div><div className="text-black/60 dark:text-white/55 text-xs mt-1.5">{s.l}</div></div>
                 ))}
               </div>
             </div>
@@ -208,10 +208,10 @@ export default function UXLayout({ service }: { service: ServiceData }) {
       {/* Platform bar */}
       <section className="py-5 sm:py-6 border-y border-gray-200 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-0 sm:justify-between">
-          <span className="text-[10px] font-bold text-black/30 dark:text-white/20 uppercase tracking-[0.15em] flex-shrink-0">UX Research Methods We Use</span>
+          <span className="text-xs font-bold text-black/75 dark:text-white/75 uppercase tracking-[0.15em] flex-shrink-0">UX Research Methods We Use</span>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 sm:gap-x-8 lg:gap-x-10">
             {['User Interviews','Usability Testing','Card Sorting','Heatmap Analysis','A/B Testing'].map(p => (
-              <span key={p} className="text-black/60 dark:text-white/50 text-[11px] sm:text-xs lg:text-sm font-bold uppercase tracking-wider">{p}</span>
+              <span key={p} className="text-black/65 dark:text-white/65 text-xs font-bold uppercase tracking-wider">{p}</span>
             ))}
           </div>
         </div>
@@ -221,13 +221,13 @@ export default function UXLayout({ service }: { service: ServiceData }) {
       <section className="py-24 sm:py-28 bg-white dark:bg-[#0a0e1a]">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="ux-fade text-center mb-12">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-6">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
               <span className="w-2 h-2 rounded-full bg-vare-pink" /><span className="text-vare-pink">Interactive Demo</span>
             </span>
             <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">
               See What Each Research Method <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Actually Uncovers</span>
             </h2>
-            <p className="text-black/40 dark:text-white/40 mt-4 max-w-xl mx-auto">Click each method to reveal a real type of finding it surfaces. This is the research layer most sites skip entirely.</p>
+            <p className="text-black/60 dark:text-white/60 mt-4 max-w-xl mx-auto">Click each method to reveal a real type of finding it surfaces. This is the research layer most sites skip entirely.</p>
           </div>
           <div className="ux-fade"><ResearchMethodExplorer /></div>
         </div>
@@ -237,13 +237,13 @@ export default function UXLayout({ service }: { service: ServiceData }) {
       <section className="py-24 sm:py-28 bg-gray-50 dark:bg-[#0d1225]/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="ux-fade mb-6 max-w-2xl">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-6">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
               <span className="w-2 h-2 rounded-full bg-vare-pink" /><span className="text-vare-pink">The Real Problems</span>
             </span>
             <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">The Six Ways <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Good-Looking Sites Still Frustrate Users</span></h2>
           </div>
           <div className="ux-fade rounded-xl border-l-2 border-vare-purple/30 bg-gray-100 dark:bg-white/[0.03] p-5 mb-10 max-w-2xl">
-            <p className="text-black/60 dark:text-white/50 text-[14px] leading-[1.7]">A site can be visually polished and still fail at its actual job, because visual design and usability are different disciplines — one is about how a screen looks, the other is about whether someone can accomplish what they came to do.</p>
+            <p className="text-black/75 dark:text-white/65 text-base leading-[1.7]">A site can be visually polished and still fail at its actual job, because visual design and usability are different disciplines — one is about how a screen looks, the other is about whether someone can accomplish what they came to do.</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {[
@@ -256,11 +256,11 @@ export default function UXLayout({ service }: { service: ServiceData }) {
             ].map((p,i) => (
               <div key={i} className="ux-fade rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-white dark:bg-white/[0.02] p-6">
                 <span className="inline-flex px-3 py-1 rounded-full bg-vare-purple/10 text-vare-purple text-[10px] font-bold uppercase tracking-wider mb-4">{p.n}</span>
-                <h3 className="text-black dark:text-white font-bold text-[15px] mb-2">{p.t}</h3>
-                <p className="text-black/45 dark:text-white/40 text-[13px] leading-[1.7] mb-5">{p.d}</p>
+                <h3 className="text-black dark:text-white font-bold text-base mb-2">{p.t}</h3>
+                <p className="text-black/60 dark:text-white/60 text-base leading-[1.7] mb-5">{p.d}</p>
                 <div className="flex items-start gap-2.5 pt-4 border-t border-gray-100 dark:border-white/[0.04]">
                   <div className="w-6 h-6 rounded-full bg-vare-purple/10 flex items-center justify-center flex-shrink-0 mt-0.5"><span className="text-[8px] font-black text-vare-purple">FIX</span></div>
-                  <p className="text-black/50 dark:text-white/40 text-[12px] leading-[1.6]"><strong className="text-vare-purple">{p.fix}</strong>{p.fixd}</p>
+                  <p className="text-black/65 dark:text-white/55 text-[13px] leading-[1.6]"><strong className="text-vare-purple">{p.fix}</strong>{p.fixd}</p>
                 </div>
               </div>
             ))}
@@ -272,15 +272,15 @@ export default function UXLayout({ service }: { service: ServiceData }) {
       <section className="py-24 sm:py-28 bg-white dark:bg-[#0a0e1a]">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="ux-fade">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-6">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
               <span className="w-2 h-2 rounded-full bg-vare-purple" /><span className="text-vare-purple">Our Approach</span>
             </span>
             <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15] mb-6">Good Design Is a Hypothesis <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Until It&apos;s Actually Tested</span></h2>
             <div className="rounded-xl border-l-2 border-vare-purple/30 bg-gray-100 dark:bg-white/[0.03] p-5 mb-6">
-              <p className="text-black/60 dark:text-white/50 text-[14px] leading-[1.7]">Every design decision is implicitly a bet about how users will behave; the difference between good and bad UX design is mostly about how many of those bets get validated with real users before launch, rather than discovered to be wrong after.</p>
+              <p className="text-black/75 dark:text-white/65 text-base leading-[1.7]">Every design decision is implicitly a bet about how users will behave; the difference between good and bad UX design is mostly about how many of those bets get validated with real users before launch, rather than discovered to be wrong after.</p>
             </div>
-            <p className="text-black/50 dark:text-white/45 text-[15px] leading-[1.75] mb-4">A lot of &ldquo;UX design&rdquo; in practice is really just visual design with a different label — wireframes that go straight from a single designer&apos;s intuition to final mockups, with no research in between and no testing afterward. That&apos;s not wrong because it looks bad; it&apos;s risky because nobody checked whether real users actually understand and can use what got built.</p>
-            <p className="text-black/50 dark:text-white/45 text-[15px] leading-[1.75]">We treat research and testing as core to the process, not optional extras that get cut when the timeline gets tight. That&apos;s what actually separates design that performs from design that just looks finished.</p>
+            <p className="text-black/65 dark:text-white/60 text-base leading-[1.75] mb-4">A lot of &ldquo;UX design&rdquo; in practice is really just visual design with a different label — wireframes that go straight from a single designer&apos;s intuition to final mockups, with no research in between and no testing afterward. That&apos;s not wrong because it looks bad; it&apos;s risky because nobody checked whether real users actually understand and can use what got built.</p>
+            <p className="text-black/65 dark:text-white/60 text-base leading-[1.75]">We treat research and testing as core to the process, not optional extras that get cut when the timeline gets tight. That&apos;s what actually separates design that performs from design that just looks finished.</p>
           </div>
         </div>
       </section>
@@ -289,13 +289,13 @@ export default function UXLayout({ service }: { service: ServiceData }) {
       <section className="py-24 sm:py-28 bg-gray-50 dark:bg-[#0d1225]/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="ux-fade mb-6 max-w-2xl">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-6">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
               <span className="w-2 h-2 rounded-full bg-vare-pink" /><span className="text-vare-pink">Clearing Up the Confusion</span>
             </span>
             <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">UX and UI Are Related. <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">They&apos;re Not the Same Thing.</span></h2>
           </div>
           <div className="ux-fade rounded-xl border-l-2 border-vare-purple/30 bg-white dark:bg-white/[0.03] p-5 mb-10 max-w-3xl">
-            <p className="text-black/60 dark:text-white/50 text-[14px] leading-[1.7]">UX (user experience) is the structure, flow, and logic of a product — how someone moves through it and accomplishes a task. UI (user interface) is the visual layer on top of that structure — color, typography, spacing, and component design. Good UI on bad UX is still a frustrating product.</p>
+            <p className="text-black/75 dark:text-white/65 text-base leading-[1.7]">UX (user experience) is the structure, flow, and logic of a product — how someone moves through it and accomplishes a task. UI (user interface) is the visual layer on top of that structure — color, typography, spacing, and component design. Good UI on bad UX is still a frustrating product.</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {[
@@ -305,10 +305,10 @@ export default function UXLayout({ service }: { service: ServiceData }) {
               <div key={i} className="ux-fade rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-white dark:bg-white/[0.02] overflow-hidden">
                 <div className="p-6 border-b border-gray-200 dark:border-white/[0.06] bg-gradient-to-r from-gray-100/50 to-transparent dark:from-white/[0.02]">
                   <h3 className="text-black dark:text-white font-black text-lg">{c.name}</h3>
-                  <p className="text-black/40 dark:text-white/30 text-[12px] mt-1">{c.sub}</p>
+                  <p className="text-black/60 dark:text-white/55 text-[13px] mt-1">{c.sub}</p>
                 </div>
                 <div className="p-6">
-                  <ul className="space-y-2">{c.items.map((it,j) => <li key={j} className="flex items-start gap-2 text-[13px] text-black/50 dark:text-white/40"><span className="mt-1 text-vare-purple">→</span>{it}</li>)}</ul>
+                  <ul className="space-y-2">{c.items.map((it,j) => <li key={j} className="flex items-start gap-2 text-sm text-black/65 dark:text-white/55"><span className="mt-1 text-vare-purple">→</span>{it}</li>)}</ul>
                 </div>
               </div>
             ))}
@@ -320,11 +320,11 @@ export default function UXLayout({ service }: { service: ServiceData }) {
       <section className="py-24 sm:py-28 bg-white dark:bg-[#0a0e1a]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="ux-fade mb-6 max-w-2xl">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-6">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
               <span className="w-2 h-2 rounded-full bg-vare-pink" /><span className="text-vare-pink">What&apos;s Included</span>
             </span>
             <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">A Complete <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">UI/UX Engagement</span></h2>
-            <p className="text-black/40 dark:text-white/40 mt-4">Research, structure, visual design, and validation — the full discipline, not just the visual layer.</p>
+            <p className="text-black/60 dark:text-white/60 mt-4">Research, structure, visual design, and validation — the full discipline, not just the visual layer.</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {[
@@ -337,8 +337,8 @@ export default function UXLayout({ service }: { service: ServiceData }) {
             ].map((c,i) => (
               <div key={i} className="ux-fade rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02] p-6">
                 <div className="w-8 h-8 rounded-full bg-vare-purple/10 flex items-center justify-center mb-4"><span className="text-[7px] font-black text-vare-purple">{c.code}</span></div>
-                <h3 className="text-black dark:text-white font-bold text-[15px] mb-2">{c.t}</h3>
-                <p className="text-black/45 dark:text-white/40 text-[13px] leading-[1.7]">{c.d}</p>
+                <h3 className="text-black dark:text-white font-bold text-base mb-2">{c.t}</h3>
+                <p className="text-black/60 dark:text-white/60 text-base leading-[1.7]">{c.d}</p>
               </div>
             ))}
           </div>
@@ -349,7 +349,7 @@ export default function UXLayout({ service }: { service: ServiceData }) {
       <section className="py-24 sm:py-28 bg-gray-50 dark:bg-[#0d1225]/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="ux-fade text-center mb-12">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-6">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
               <span className="w-2 h-2 rounded-full bg-vare-purple" /><span className="text-vare-purple">Our Process</span>
             </span>
             <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">From Research <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">to a Tested Experience</span></h2>
@@ -362,15 +362,15 @@ export default function UXLayout({ service }: { service: ServiceData }) {
               {n:'04 / Test',t:'Usability Testing & Refinement',d:'Real users test real flows before launch, with findings folded back into the design before anything ships.'},
             ].map((s,i) => (
               <div key={i} className="ux-fade rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-white dark:bg-white/[0.02] p-6">
-                <span className="text-vare-purple text-[10px] font-bold uppercase tracking-[0.15em] mb-3 block">{s.n}</span>
-                <h3 className="text-black dark:text-white font-bold text-[15px] mb-2">{s.t}</h3>
-                <p className="text-black/45 dark:text-white/40 text-[12px] leading-[1.6]">{s.d}</p>
+                <span className="text-vare-purple text-xs font-bold uppercase tracking-[0.15em] mb-3 block">{s.n}</span>
+                <h3 className="text-black dark:text-white font-bold text-base mb-2">{s.t}</h3>
+                <p className="text-black/60 dark:text-white/60 text-[13px] leading-[1.6]">{s.d}</p>
               </div>
             ))}
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             {[{v:'120+',l:'UX Engagements Delivered'},{v:'+68%',l:'Avg. Task Completion Lift'},{v:'5+',l:'Usability Tests Per Project'},{v:'4.9/5',l:'Average Client Rating'}].map((s,i) => (
-              <div key={i} className="ux-fade text-center"><div className="text-4xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">{s.v}</div><div className="text-black/30 dark:text-white/25 text-[10px] mt-2">{s.l}</div></div>
+              <div key={i} className="ux-fade text-center"><div className="text-4xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">{s.v}</div><div className="text-black/55 dark:text-white/50 text-xs mt-2">{s.l}</div></div>
             ))}
           </div>
         </div>
@@ -380,11 +380,11 @@ export default function UXLayout({ service }: { service: ServiceData }) {
       <section className="py-24 sm:py-28 bg-white dark:bg-[#0a0e1a]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="ux-fade mb-12 max-w-2xl">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-6">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
               <span className="w-2 h-2 rounded-full bg-vare-pink" /><span className="text-vare-pink">Results In The Wild</span>
             </span>
             <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">Real Research, <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Real Usability Gains</span></h2>
-            <p className="text-black/40 dark:text-white/40 mt-4">A sample of UI/UX engagements across retail, healthcare, and SaaS clients.</p>
+            <p className="text-black/60 dark:text-white/60 mt-4">A sample of UI/UX engagements across retail, healthcare, and SaaS clients.</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
             {[
@@ -400,15 +400,15 @@ export default function UXLayout({ service }: { service: ServiceData }) {
                   </div>
                 </div>
                 <div className="p-5">
-                  <span className="text-vare-purple text-[10px] font-bold uppercase tracking-[0.15em]">{cs.tag}</span>
-                  <h3 className="text-black dark:text-white font-bold text-[15px] mt-1 mb-4">{cs.client}</h3>
+                  <span className="text-vare-purple text-xs font-bold uppercase tracking-[0.15em]">{cs.tag}</span>
+                  <h3 className="text-black dark:text-white font-bold text-base mt-1 mb-4">{cs.client}</h3>
                   <div className="flex gap-6 mb-4">
-                    <div><span className="text-vare-purple text-xl font-black">{cs.s1}</span><p className="text-black/25 dark:text-white/20 text-[10px] mt-0.5">{cs.s1l}</p></div>
-                    <div><span className="text-vare-purple text-xl font-black">{cs.s2}</span><p className="text-black/25 dark:text-white/20 text-[10px] mt-0.5">{cs.s2l}</p></div>
+                    <div><span className="text-vare-purple text-xl font-black">{cs.s1}</span><p className="text-black/55 dark:text-white/50 text-xs mt-0.5">{cs.s1l}</p></div>
+                    <div><span className="text-vare-purple text-xl font-black">{cs.s2}</span><p className="text-black/55 dark:text-white/50 text-xs mt-0.5">{cs.s2l}</p></div>
                   </div>
                   <div className="pt-4 border-t border-gray-100 dark:border-white/[0.04]">
-                    <p className="text-black/40 dark:text-white/30 text-[12px] italic leading-[1.6]">{cs.q}</p>
-                    <p className="text-black/25 dark:text-white/15 text-[10px] mt-2">— {cs.qa}</p>
+                    <p className="text-black/60 dark:text-white/55 text-[13px] italic leading-[1.6]">{cs.q}</p>
+                    <p className="text-black/55 dark:text-white/45 text-xs mt-2">— {cs.qa}</p>
                   </div>
                 </div>
               </div>
@@ -422,11 +422,11 @@ export default function UXLayout({ service }: { service: ServiceData }) {
       <section className="py-24 sm:py-28 bg-gray-50 dark:bg-[#0d1225]/50">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="ux-fade text-center mb-12">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-6">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
               <span className="w-2 h-2 rounded-full bg-vare-pink" /><span className="text-vare-pink">Questions &amp; Answers</span>
             </span>
             <h2 className="text-2xl md:text-3xl font-black text-black dark:text-white">UI/UX Design <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">FAQ</span></h2>
-            <p className="text-black/40 dark:text-white/40 mt-3 text-sm">Straight answers to the questions we hear most often from new clients.</p>
+            <p className="text-black/60 dark:text-white/60 mt-3 text-sm">Straight answers to the questions we hear most often from new clients.</p>
           </div>
           <div className="divide-y divide-gray-200 dark:divide-white/[0.06]">
             {[
@@ -439,11 +439,11 @@ export default function UXLayout({ service }: { service: ServiceData }) {
             ].map((faq,i) => (
               <div key={i} className="ux-fade">
                 <button onClick={() => setOpenFaq(openFaq === i ? null : i)} className="w-full flex items-center justify-between gap-4 py-6 text-left">
-                  <span className={`text-sm font-bold transition-colors ${openFaq === i ? 'text-vare-purple' : 'text-black dark:text-white'}`}>{faq.q}</span>
+                  <span className={`text-base font-bold transition-colors ${openFaq === i ? 'text-vare-purple' : 'text-black dark:text-white'}`}>{faq.q}</span>
                   <span className={`text-vare-purple transition-transform duration-300 flex-shrink-0 ${openFaq === i ? 'rotate-45' : ''}`}>+</span>
                 </button>
                 <div className={`overflow-hidden transition-all duration-500 ${openFaq === i ? 'max-h-96 opacity-100 pb-6' : 'max-h-0 opacity-0'}`}>
-                  <p className="text-black/45 dark:text-white/40 text-[13px] leading-[1.7]">{faq.a}</p>
+                  <p className="text-black/60 dark:text-white/60 text-base leading-[1.7]">{faq.a}</p>
                 </div>
               </div>
             ))}
@@ -457,16 +457,16 @@ export default function UXLayout({ service }: { service: ServiceData }) {
           <div className="rounded-[2rem] bg-gradient-to-br from-gray-100 via-gray-50 to-white dark:from-[#0d1225] dark:via-[#0a0e1a] dark:to-[#0a0e1a] border border-gray-200 dark:border-white/[0.06] relative overflow-hidden">
             <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-vare-purple/[0.06] dark:bg-vare-purple/[0.08] rounded-full blur-[150px]" />
             <div className="relative z-10 py-16 sm:py-20 px-8 sm:px-12 md:px-20 text-center">
-              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-8"><span className="w-2 h-2 rounded-full bg-vare-purple" /><span className="text-vare-purple">Start Your Project</span></span>
-              <h2 className="text-3xl md:text-[2.75rem] font-black text-black dark:text-white mb-6 leading-[1.15]">Find Out Where Users Are <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light">Actually Getting Stuck</span></h2>
-              <p className="text-black/40 dark:text-white/40 max-w-xl mx-auto mb-10 text-[15px] leading-relaxed">Get a free UX audit and see exactly where real users hesitate, get confused, or give up on your site.</p>
+              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-8"><span className="w-2 h-2 rounded-full bg-vare-purple" /><span className="text-vare-purple">Start Your Project</span></span>
+              <h2 className="text-4xl md:text-5xl font-black text-black dark:text-white mb-6 leading-[1.15]">Find Out Where Users Are <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light">Actually Getting Stuck</span></h2>
+              <p className="text-black/60 dark:text-white/60 max-w-xl mx-auto mb-10 text-base leading-relaxed">Get a free UX audit and see exactly where real users hesitate, get confused, or give up on your site.</p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Link href="/contact" className="px-10 py-4 bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light text-white font-bold text-sm rounded-full hover:shadow-[0_10px_40px_rgba(99,53,133,0.35)] transition-all hover:-translate-y-0.5">Get a Free UX Audit</Link>
                 <Link href="/contact" className="px-10 py-4 bg-transparent text-black/80 dark:text-white/80 font-bold text-sm rounded-full border border-gray-300 dark:border-white/15 hover:bg-gray-100 dark:hover:bg-white/5 transition-all">Talk to Our Team</Link>
               </div>
               <div className="flex items-center justify-center gap-6 mt-8">
                 {['Free UX Audit','Real User Testing','No Long-Term Lock-In'].map((t,i) => (
-                  <span key={i} className="text-black/25 dark:text-white/20 text-[11px]">{t}</span>
+                  <span key={i} className="text-black/50 dark:text-white/45 text-xs">{t}</span>
                 ))}
               </div>
             </div>

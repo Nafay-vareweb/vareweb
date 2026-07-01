@@ -261,7 +261,7 @@ export default function AnimatedDiscountModal({
                     </span>
                   </button>
                 </form>
-                <p className="text-xs text-gray-400 dark:text-white/40 text-center mt-8 px-4 leading-relaxed">
+                <p className="text-xs text-gray-600 dark:text-white/60 text-center mt-8 px-4 leading-relaxed">
                   By submitting, you agree to our Terms of Service and Privacy Policy. Your data is strictly confidential.
                 </p>
               </div>

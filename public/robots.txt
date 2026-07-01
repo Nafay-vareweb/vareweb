@@ -2,11 +2,15 @@ User-agent: Googlebot
 Allow: /
 Disallow: /admin/
 Disallow: /api/
+Disallow: /thank-you
+Disallow: /congratulations
 
 User-agent: Bingbot
 Allow: /
 Disallow: /admin/
 Disallow: /api/
+Disallow: /thank-you
+Disallow: /congratulations
 
 User-agent: Twitterbot
 Allow: /
@@ -33,5 +37,7 @@ User-agent: *
 Allow: /
 Disallow: /admin/
 Disallow: /api/
+Disallow: /thank-you
+Disallow: /congratulations
 
 Sitemap: https://vareweb.com/sitemap.xml

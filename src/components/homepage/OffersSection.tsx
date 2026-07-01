@@ -77,7 +77,7 @@ export default function HowItWorksSection() {
             </h2>
           </div>
           <div className="lg:w-1/2 lg:pt-12">
-            <p className="text-gray-500 dark:text-white/50 text-lg md:text-xl font-medium max-w-xl leading-relaxed">
+            <p className="text-gray-700 dark:text-white/60 text-lg md:text-xl font-medium max-w-xl leading-relaxed">
               VareWeb offers technical ecosystems tailored to the future demands of your industry — from high-performance web architecture to brand scaling — helping you optimize reach, reduce friction, and meet visionary goals.
             </p>
           </div>

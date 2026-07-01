@@ -162,7 +162,7 @@ export default function AnimatedMockupPopup() {
             </div>
 
             {/* Footer text */}
-            <p className="text-gray-400 dark:text-white/40 text-xs text-center mt-4">
+            <p className="text-gray-600 dark:text-white/60 text-xs text-center mt-4">
               🎨 Limited time offer - Get your mockup in 48 hours!
             </p>
           </div>

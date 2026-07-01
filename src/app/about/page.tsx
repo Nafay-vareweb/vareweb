@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useEffect, useRef } from 'react';
 import Link from 'next/link';
@@ -289,14 +289,14 @@ export default function AboutPage() {
                   <p className="story-anim text-gray-500 dark:text-white/50 text-lg leading-relaxed font-medium">
                     Founded with a singular mission to elevate the standard of the web, VareWeb has evolved from a boutique design house into a global powerhouse of technical innovation.
                   </p>
-                  <p className="story-anim text-gray-400 dark:text-white/40 text-base leading-relaxed">
+                  <p className="story-anim text-gray-600 dark:text-white/60 text-base leading-relaxed">
                     Over the years, we have mastered the art of balancing complex engineering with seamless user experiences. Our journey is defined by the 15,000+ success stories we&apos;ve built alongside our partners.
                   </p>
                   <div className="story-anim pt-8 flex items-center gap-6">
                      <div className="flex -space-x-4">
                         {[1,2,3,4].map(i => <div key={i} className="w-12 h-12 rounded-full border-2 border-white bg-zinc-800" />)}
                      </div>
-                     <p className="text-gray-400 dark:text-white/40 text-sm font-bold uppercase tracking-widest">Join 15K+ Success Stories</p>
+                     <p className="text-gray-600 dark:text-white/60 text-sm font-bold uppercase tracking-widest">Join 15K+ Success Stories</p>
                   </div>
                 </div>
               </div>
@@ -358,7 +358,7 @@ export default function AboutPage() {
               <h2 className="text-4xl md:text-6xl font-black text-black dark:text-white mb-8 ">
                 Our Core <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple-light to-blue-400">Values</span>
               </h2>
-              <p className="text-black/40 dark:text-white/40 max-w-2xl mx-auto text-lg md:text-xl font-medium">
+              <p className="text-black/60 dark:text-white/60 max-w-2xl mx-auto text-lg md:text-xl font-medium">
                 These principles guide every strategic pivot and every line of code we ship.
               </p>
             </div>
@@ -371,7 +371,7 @@ export default function AboutPage() {
                       <value.icon className="w-8 h-8 text-vare-purple-light group-hover:text-white transition-colors duration-500" />
                     </div>
                     <h3 className="text-2xl font-black text-black dark:text-white mb-4 tracking-tight">{value.title}</h3>
-                    <p className="text-black/50 dark:text-white/50 text-base leading-relaxed font-medium">{value.desc}</p>
+                    <p className="text-black/70 dark:text-white/70 text-base leading-relaxed font-medium">{value.desc}</p>
                   </div>
                 </div>
               ))}
@@ -404,7 +404,7 @@ export default function AboutPage() {
                           <div className="timeline-content">
                             <div className="text-vare-purple-light font-black text-xs uppercase tracking-[0.3em] mb-3">{m.year}</div>
                             <h3 className="text-xl font-black text-black dark:text-white mb-3 tracking-tight">{m.title}</h3>
-                            <p className="text-black/40 dark:text-white/40 text-sm leading-relaxed font-medium">{m.desc}</p>
+                            <p className="text-black/75 dark:text-white/70 text-base leading-relaxed font-medium">{m.desc}</p>
                           </div>
                         </div>
                       </div>
@@ -428,7 +428,7 @@ export default function AboutPage() {
               <h2 className="text-4xl md:text-6xl font-black text-black dark:text-white mb-8 ">
                 Awards & <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-gold to-yellow-300">Recognition</span>
               </h2>
-              <p className="text-black/40 dark:text-white/40 max-w-xl mx-auto text-lg font-medium">
+              <p className="text-black/60 dark:text-white/60 max-w-xl mx-auto text-lg font-medium">
                 Our relentless pursuit of excellence has been recognized by the most prestigious institutions in the global digital ecosystem.
               </p>
             </div>
@@ -458,7 +458,7 @@ export default function AboutPage() {
                       <h3 className={`${(isFirst || isLast) ? 'text-2xl md:text-3xl' : 'text-xl'} font-black text-black dark:text-white mb-3 tracking-tight leading-tight max-w-sm mx-auto`}>
                         {award.title}
                       </h3>
-                      <p className="text-black/40 dark:text-white/40 text-sm font-bold uppercase tracking-[0.2em]">{award.org}</p>
+                      <p className="text-black/60 dark:text-white/60 text-sm font-bold uppercase tracking-[0.2em]">{award.org}</p>
                     </div>
                     {(isFirst || isLast) && (
                        <div className="pt-6 border-t border-white/5 mt-6 w-full max-w-xs transition-opacity duration-500">
@@ -543,7 +543,7 @@ export default function AboutPage() {
               <h2 className="text-4xl md:text-6xl font-black text-black dark:text-white mb-8  leading-none">
                 Life at <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple-light to-blue-400">VareWeb</span>
               </h2>
-              <p className="text-black/40 dark:text-white/40 max-w-2xl mx-auto text-lg md:text-xl font-medium">
+              <p className="text-black/60 dark:text-white/60 max-w-2xl mx-auto text-lg md:text-xl font-medium">
                 Where unbridled creativity meets relentless technical discipline.
               </p>
             </div>
@@ -556,7 +556,7 @@ export default function AboutPage() {
                       <card.icon className="w-8 h-8 text-vare-purple-light group-hover:text-white transition-colors duration-500" />
                     </div>
                     <h3 className="text-2xl font-black text-black dark:text-white mb-4 tracking-tight">{card.title}</h3>
-                    <p className="text-black/50 dark:text-white/50 text-base leading-relaxed font-medium">{card.desc}</p>
+                    <p className="text-black/70 dark:text-white/70 text-base leading-relaxed font-medium">{card.desc}</p>
                   </div>
                 </div>
               ))}
@@ -579,7 +579,7 @@ export default function AboutPage() {
                     <h2 className="text-5xl md:text-7xl lg:text-8xl font-black text-black dark:text-white mb-10  leading-[0.85]">
                       Ready to Build <br /><span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-gold via-yellow-300 to-yellow-500">Something Epic?</span>
                     </h2>
-                    <p className="text-black/40 dark:text-white/40 text-lg md:text-xl max-w-3xl mx-auto mb-16 font-medium leading-relaxed">
+                    <p className="text-black/60 dark:text-white/60 text-lg md:text-xl max-w-3xl mx-auto mb-16 font-medium leading-relaxed">
                        From conceptual strategy to elite-tier engineering — we are the team that turns high-stakes digital ambitions into market-leading realities.
                     </p>
                     <div className="flex flex-col sm:flex-row gap-6 lg:gap-8 justify-center items-center">
@@ -663,7 +663,7 @@ function GlobalFootprintSection() {
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-black text-black dark:text-white  mb-6">
             A Multi-National <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple-light to-blue-400">Powerhouse</span>
           </h2>
-          <p className="max-w-2xl mx-auto text-black/50 dark:text-white/50 text-lg">
+          <p className="max-w-2xl mx-auto text-black/70 dark:text-white/70 text-lg">
             Strategically positioned across the globe to combine high-level business strategy with world-class engineering.
           </p>
         </div>
@@ -698,7 +698,7 @@ function GlobalFootprintSection() {
                   </div>
                   <div>
                     <h4 className="text-black dark:text-white text-lg font-black tracking-tight">{item.title}</h4>
-                    <p className="text-black/40 dark:text-white/40 text-sm leading-relaxed">{item.desc}</p>
+                    <p className="text-black/75 dark:text-white/70 text-base leading-relaxed">{item.desc}</p>
                   </div>
                 </div>
               ))}
@@ -734,7 +734,7 @@ function GlobalFootprintSection() {
                   </div>
                   <div>
                     <h4 className="text-black dark:text-white text-lg font-black tracking-tight">{item.title}</h4>
-                    <p className="text-black/40 dark:text-white/40 text-sm leading-relaxed">{item.desc}</p>
+                    <p className="text-black/75 dark:text-white/70 text-base leading-relaxed">{item.desc}</p>
                   </div>
                 </div>
               ))}

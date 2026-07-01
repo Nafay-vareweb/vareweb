@@ -1,4 +1,4 @@
-import {
+﻿import {
   Monitor, Smartphone, RefreshCw, Palette, Search, ShoppingCart,
   Code, Zap, TrendingUp, Layers, CheckCircle2,
   BarChart3, Globe, Server, Cloud, Shield, Target, Users,
@@ -455,7 +455,7 @@ export const servicesData: ServiceData[] = [
 
   // 14 ── Cloud Solutions & Hosting
   {
-    slug: 'cloud-solutions-hosting',
+    slug: 'hosting-solutions',
     title: 'Cloud Solutions & Hosting',
     badge: 'Infrastructure',
     icon: Cloud,

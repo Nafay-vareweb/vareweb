@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useEffect, useRef } from 'react';
 import Link from 'next/link';
@@ -303,7 +303,7 @@ export default function TermsPage() {
 
             {/* Bottom Note */}
             <div className="glass-card rounded-2xl p-6 sm:p-8 text-center">
-              <p className="text-gray-600 dark:text-white/60 text-sm leading-relaxed mb-4">
+              <p className="text-gray-800 dark:text-white/75 text-base leading-relaxed mb-4">
                 These Terms of Service are effective as of July 1, 2025. By using our services, you acknowledge that you have read, understood, and agree to be bound by these Terms.
               </p>
               <Link

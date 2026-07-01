@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
@@ -59,22 +59,22 @@ export default function HealthcareLayout({ service }: { service: ServiceData }) 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             <div>
-              <nav className="hc-fade flex items-center gap-2 text-[12px] text-black/40 dark:text-white/40 mb-4">
+              <nav className="hc-fade flex items-center gap-2 text-[13px] text-black/60 dark:text-white/60 mb-4">
                 <Link href="/services" className="hover:text-vare-purple transition-colors">Services</Link><span>/</span><span>SEO</span><span>/</span>
                 <span className="text-black dark:text-white">Healthcare &amp; Clinics</span>
               </nav>
               <div className="hc-fade mb-8">
-                <span className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em]">
+                <span className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em]">
                   <span className="w-2 h-2 rounded-full bg-vare-purple" />
                   <span className="text-black/60 dark:text-white/60">SEO for Healthcare &amp; Clinics</span>
                   <span className="text-black/20 dark:text-white/20 mx-1">&middot;</span>
-                  <span className="text-black/40 dark:text-white/40">2026</span>
+                  <span className="text-black/60 dark:text-white/60">2026</span>
                 </span>
               </div>
               <h1 className="hc-fade text-[clamp(2.2rem,5vw,4rem)] font-black text-black dark:text-white leading-[1.08] mb-8">
                 SEO Built for<br /><span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light ">How Patients Actually Search</span>
               </h1>
-              <p className="hc-fade text-black/60 dark:text-white/45 text-[16px] leading-[1.75] mb-10 max-w-[520px]">
+              <p className="hc-fade text-black/60 dark:text-white/45 text-lg leading-[1.75] mb-10 max-w-[520px]">
                 Thin provider bios Google won&apos;t trust. Department pages competing with each other. Reviews scattered across five platforms. We fix the healthcare-specific problems generic SEO agencies don&apos;t know to look for — for solo practices, specialty clinics, and hospital systems alike.
               </p>
               <div className="hc-fade flex flex-wrap gap-4 mb-14">
@@ -83,7 +83,7 @@ export default function HealthcareLayout({ service }: { service: ServiceData }) 
               </div>
               <div className="hc-fade flex items-end gap-12">
                 {[{v:'160%',l:'Avg. patient inquiry growth'},{v:'45+',l:'Practices & clinics ranked'},{v:'92%',l:'Pass medical E-E-A-T review'}].map((s,i) => (
-                  <div key={i}><div className="text-[1.4rem] md:text-[2rem] font-black text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light leading-none">{s.v}</div><div className="text-black/30 dark:text-white/30 text-[11px] mt-1.5">{s.l}</div></div>
+                  <div key={i}><div className="text-[1.4rem] md:text-[2rem] font-black text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light leading-none">{s.v}</div><div className="text-black/60 dark:text-white/55 text-xs mt-1.5">{s.l}</div></div>
                 ))}
               </div>
             </div>
@@ -92,7 +92,7 @@ export default function HealthcareLayout({ service }: { service: ServiceData }) 
               <div className="rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02] overflow-hidden shadow-xl">
                 <div className="flex items-center gap-2 px-5 py-3 border-b border-gray-200 dark:border-white/[0.06] bg-gray-100/50 dark:bg-white/[0.02]">
                   <div className="flex gap-1.5"><div className="w-2.5 h-2.5 rounded-full bg-red-400/60" /><div className="w-2.5 h-2.5 rounded-full bg-amber-400/60" /><div className="w-2.5 h-2.5 rounded-full bg-emerald-400/60" /></div>
-                  <span className="text-[11px] text-black/30 dark:text-white/25 ml-2">Provider Authority Score</span>
+                  <span className="text-xs text-black/55 dark:text-white/50 ml-2">Provider Authority Score</span>
                 </div>
                 <div className="p-5 space-y-4">
                   {[
@@ -106,7 +106,7 @@ export default function HealthcareLayout({ service }: { service: ServiceData }) 
                         <div><p className="text-black dark:text-white text-sm font-bold">{doc.name}</p><p className="text-vare-purple text-[11px] font-medium">{doc.spec}</p></div>
                       </div>
                       <div className="flex flex-wrap gap-1.5">
-                        {doc.tags.map((t,j) => <span key={j} className="px-2.5 py-1 rounded-full bg-gray-100 dark:bg-white/[0.04] border border-gray-200 dark:border-white/[0.06] text-black/50 dark:text-white/40 text-[10px]">{t}</span>)}
+                        {doc.tags.map((t,j) => <span key={j} className="px-2.5 py-1 rounded-full bg-gray-100 dark:bg-white/[0.04] border border-gray-200 dark:border-white/[0.06] text-black/65 dark:text-white/55 text-[10px]">{t}</span>)}
                       </div>
                     </div>
                   ))}
@@ -120,10 +120,10 @@ export default function HealthcareLayout({ service }: { service: ServiceData }) 
       {/* Platform bar */}
       <section className="py-5 sm:py-6 border-y border-gray-200 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-0 sm:justify-between">
-          <span className="text-[10px] font-bold text-black/30 dark:text-white/20 uppercase tracking-[0.15em] flex-shrink-0">Built for</span>
+          <span className="text-xs font-bold text-black/75 dark:text-white/75 uppercase tracking-[0.15em] flex-shrink-0">Built for</span>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 sm:gap-x-8 lg:gap-x-10">
             {['Solo Physicians','Dental & Specialty Clinics','Dermatology & Skincare','Hospital Systems','Telehealth'].map(p => (
-              <span key={p} className="text-black/60 dark:text-white/50 text-[11px] sm:text-xs lg:text-sm font-bold uppercase tracking-wider">{p}</span>
+              <span key={p} className="text-black/65 dark:text-white/65 text-xs font-bold uppercase tracking-wider">{p}</span>
             ))}
           </div>
         </div>
@@ -133,11 +133,11 @@ export default function HealthcareLayout({ service }: { service: ServiceData }) 
       <section className="py-24 sm:py-28 bg-white dark:bg-[#0a0e1a]">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="hc-fade text-center mb-12">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-6">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
               <span className="w-2 h-2 rounded-full bg-vare-pink" /><span className="text-vare-pink">Interactive Demo</span>
             </span>
             <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">See What a Practice Audit{' '}<span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light ">Actually Finds</span></h2>
-            <p className="text-black/40 dark:text-white/40 mt-4 max-w-xl mx-auto">Click to simulate a real healthcare SEO audit. These are the issues we find on nearly every practice we analyze.</p>
+            <p className="text-black/60 dark:text-white/60 mt-4 max-w-xl mx-auto">Click to simulate a real healthcare SEO audit. These are the issues we find on nearly every practice we analyze.</p>
           </div>
           <div className="hc-fade rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02] overflow-hidden">
             <div className="flex items-center justify-between px-6 py-4 border-b border-gray-200 dark:border-white/[0.06] bg-gray-100/50 dark:bg-white/[0.02]">
@@ -150,7 +150,7 @@ export default function HealthcareLayout({ service }: { service: ServiceData }) 
               {scanStep === 0 && !scanning && (
                 <div className="flex flex-col items-center justify-center h-[280px] text-center">
                   <div className="w-16 h-16 rounded-2xl bg-vare-purple/10 flex items-center justify-center mb-4"><Shield className="w-7 h-7 text-vare-purple" /></div>
-                  <p className="text-black/40 dark:text-white/30 text-sm">Click &ldquo;Run Audit&rdquo; to see the most common healthcare SEO issues we find</p>
+                  <p className="text-black/60 dark:text-white/55 text-sm">Click &ldquo;Run Audit&rdquo; to see the most common healthcare SEO issues we find</p>
                 </div>
               )}
               {(scanning || scanStep > 0) && (
@@ -171,7 +171,7 @@ export default function HealthcareLayout({ service }: { service: ServiceData }) 
                   {scanStep >= 6 && (
                     <div className="mt-6 p-5 rounded-xl bg-gradient-to-r from-vare-purple/5 to-vare-pink/5 dark:from-vare-purple/10 dark:to-vare-pink/10 border border-vare-purple/15 text-center">
                       <p className="text-black dark:text-white font-bold text-sm mb-1">6 issues found across 3 categories</p>
-                      <p className="text-black/40 dark:text-white/35 text-xs mb-4">E-E-A-T · Architecture · Reputation</p>
+                      <p className="text-black/60 dark:text-white/55 text-xs mb-4">E-E-A-T · Architecture · Reputation</p>
                       <Link href="/contact" className="inline-flex px-6 py-2.5 bg-gradient-to-r from-vare-purple to-vare-pink text-white text-xs font-bold rounded-full hover:shadow-lg transition-all">Get Your Real Audit — Free</Link>
                     </div>
                   )}
@@ -186,11 +186,11 @@ export default function HealthcareLayout({ service }: { service: ServiceData }) 
       <section className="py-24 sm:py-28 bg-gray-50 dark:bg-[#0d1225]/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="hc-fade mb-12 max-w-2xl">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-6">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
               <span className="w-2 h-2 rounded-full bg-vare-pink" /><span className="text-vare-pink">The Real Problems</span>
             </span>
             <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">The Six Ways{' '}<span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light ">Healthcare Providers Lose Search Visibility</span></h2>
-            <p className="text-black/40 dark:text-white/40 mt-4">Not generic SEO advice — the specific, recurring problems we find across solo practices, specialty clinics, and hospital systems alike.</p>
+            <p className="text-black/60 dark:text-white/60 mt-4">Not generic SEO advice — the specific, recurring problems we find across solo practices, specialty clinics, and hospital systems alike.</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {[
@@ -203,11 +203,11 @@ export default function HealthcareLayout({ service }: { service: ServiceData }) 
             ].map((p,i) => (
               <div key={i} className="hc-fade rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-white dark:bg-white/[0.02] p-6">
                 <span className="inline-flex px-3 py-1 rounded-full bg-vare-purple/10 text-vare-purple text-[10px] font-bold uppercase tracking-wider mb-4">{p.n}</span>
-                <h3 className="text-black dark:text-white font-bold text-[15px] mb-2">{p.t}</h3>
-                <p className="text-black/45 dark:text-white/40 text-[13px] leading-[1.7] mb-5">{p.d}</p>
+                <h3 className="text-black dark:text-white font-bold text-base mb-2">{p.t}</h3>
+                <p className="text-black/60 dark:text-white/60 text-base leading-[1.7] mb-5">{p.d}</p>
                 <div className="flex items-start gap-2.5 pt-4 border-t border-gray-100 dark:border-white/[0.04]">
                   <div className="w-6 h-6 rounded-full bg-vare-purple/10 flex items-center justify-center flex-shrink-0 mt-0.5"><span className="text-[8px] font-black text-vare-purple">FIX</span></div>
-                  <p className="text-black/50 dark:text-white/40 text-[12px] leading-[1.6]"><strong className="text-vare-purple">{p.fix}</strong> {p.fixd}</p>
+                  <p className="text-black/65 dark:text-white/55 text-[13px] leading-[1.6]"><strong className="text-vare-purple">{p.fix}</strong> {p.fixd}</p>
                 </div>
               </div>
             ))}
@@ -220,17 +220,17 @@ export default function HealthcareLayout({ service }: { service: ServiceData }) 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div className="hc-fade">
-              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-6">
+              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
                 <span className="w-2 h-2 rounded-full bg-vare-purple" /><span className="text-vare-purple">Our Approach</span>
               </span>
               <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15] mb-6">Google Holds Medical Content{' '}<span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light ">to a Different Standard — On Purpose</span></h2>
-              <p className="text-black/50 dark:text-white/45 text-[15px] leading-[1.75] mb-4">Health content sits in Google&apos;s &ldquo;Your Money or Your Life&rdquo; category, meaning it&apos;s evaluated more strictly than almost any other type of content. That&apos;s a feature, not a bug — it exists because bad medical information online has real consequences. But it means SEO tactics that work for a retail store or a local restaurant simply don&apos;t transfer to healthcare.</p>
-              <p className="text-black/50 dark:text-white/45 text-[15px] leading-[1.75]">Ranking well as a healthcare provider means demonstrating genuine expertise, authoritativeness, and trust — not just keyword density. We build content with real provider input, structure credentials so Google can actually verify them, and treat reputation management as core SEO infrastructure, not an afterthought.</p>
+              <p className="text-black/65 dark:text-white/60 text-base leading-[1.75] mb-4">Health content sits in Google&apos;s &ldquo;Your Money or Your Life&rdquo; category, meaning it&apos;s evaluated more strictly than almost any other type of content. That&apos;s a feature, not a bug — it exists because bad medical information online has real consequences. But it means SEO tactics that work for a retail store or a local restaurant simply don&apos;t transfer to healthcare.</p>
+              <p className="text-black/65 dark:text-white/60 text-base leading-[1.75]">Ranking well as a healthcare provider means demonstrating genuine expertise, authoritativeness, and trust — not just keyword density. We build content with real provider input, structure credentials so Google can actually verify them, and treat reputation management as core SEO infrastructure, not an afterthought.</p>
             </div>
             <div className="hc-fade">
               <div className="rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02] overflow-hidden">
                 <div className="grid grid-cols-2">
-                  <div className="px-5 py-4 border-b border-r border-gray-200 dark:border-white/[0.06]"><span className="text-[10px] font-bold text-black/30 dark:text-white/25 uppercase tracking-widest">Generic SEO Agency</span></div>
+                  <div className="px-5 py-4 border-b border-r border-gray-200 dark:border-white/[0.06]"><span className="text-xs font-bold text-black/55 dark:text-white/50 uppercase tracking-widest">Generic SEO Agency</span></div>
                   <div className="px-5 py-4 border-b border-gray-200 dark:border-white/[0.06]"><span className="text-[10px] font-bold text-vare-purple uppercase tracking-widest">VareWeb Healthcare SEO</span></div>
                 </div>
                 {[
@@ -240,8 +240,8 @@ export default function HealthcareLayout({ service }: { service: ServiceData }) 
                   ['Reviews left unmanaged','Consolidated reputation strategy'],
                 ].map(([gen,vw],i) => (
                   <div key={i} className="grid grid-cols-2 border-b border-gray-100 dark:border-white/[0.04] last:border-0">
-                    <div className="px-5 py-4 border-r border-gray-200 dark:border-white/[0.06]"><p className="text-black/40 dark:text-white/30 text-[12px] leading-[1.6]">{gen}</p></div>
-                    <div className="px-5 py-4"><p className="text-black/60 dark:text-white/50 text-[12px] leading-[1.6]">{vw}</p></div>
+                    <div className="px-5 py-4 border-r border-gray-200 dark:border-white/[0.06]"><p className="text-black/60 dark:text-white/55 text-[13px] leading-[1.6]">{gen}</p></div>
+                    <div className="px-5 py-4"><p className="text-black/60 dark:text-white/50 text-[13px] leading-[1.6]">{vw}</p></div>
                   </div>
                 ))}
               </div>
@@ -255,11 +255,11 @@ export default function HealthcareLayout({ service }: { service: ServiceData }) 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div className="hc-fade">
-              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-6">
+              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
                 <span className="w-2 h-2 rounded-full bg-vare-purple" /><span className="text-vare-purple">Medical E-E-A-T</span>
               </span>
               <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15] mb-6">In Healthcare, Authority{' '}<span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light ">Isn&apos;t Optional — It&apos;s the Algorithm</span></h2>
-              <p className="text-black/50 dark:text-white/45 text-[15px] leading-[1.75] mb-8">Google&apos;s quality guidelines explicitly call out medical content as needing higher Experience, Expertise, Authoritativeness, and Trust signals than almost any other category. Pages that can&apos;t demonstrate this clearly and verifiably get suppressed, regardless of how well-written they are.</p>
+              <p className="text-black/65 dark:text-white/60 text-base leading-[1.75] mb-8">Google&apos;s quality guidelines explicitly call out medical content as needing higher Experience, Expertise, Authoritativeness, and Trust signals than almost any other category. Pages that can&apos;t demonstrate this clearly and verifiably get suppressed, regardless of how well-written they are.</p>
               <div className="space-y-5">
                 {[
                   {code:'NPI',t:'Provider Credential Verification',d:'Board certifications and NPI numbers structured so both patients and Google can verify them.'},
@@ -269,14 +269,14 @@ export default function HealthcareLayout({ service }: { service: ServiceData }) 
                 ].map((item,i) => (
                   <div key={i} className="flex items-start gap-3">
                     <div className="w-8 h-8 rounded-full bg-vare-purple/10 flex items-center justify-center flex-shrink-0"><span className="text-[8px] font-black text-vare-purple">{item.code}</span></div>
-                    <div><p className="text-black dark:text-white text-sm font-bold">{item.t}</p><p className="text-black/40 dark:text-white/35 text-[12px] leading-[1.6] mt-0.5">{item.d}</p></div>
+                    <div><p className="text-black dark:text-white text-sm font-bold">{item.t}</p><p className="text-black/60 dark:text-white/55 text-[13px] leading-[1.6] mt-0.5">{item.d}</p></div>
                   </div>
                 ))}
               </div>
             </div>
             <div className="hc-fade">
               <div className="rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02] p-6">
-                <p className="text-[10px] font-bold text-black/30 dark:text-white/25 uppercase tracking-widest mb-5">Practice Authority Health Check</p>
+                <p className="text-xs font-bold text-black/55 dark:text-white/50 uppercase tracking-widest mb-5">Practice Authority Health Check</p>
                 <div className="space-y-0 divide-y divide-gray-100 dark:divide-white/[0.04]">
                   {[
                     {l:'Provider credentials verified',v:'100%',c:'text-emerald-500'},
@@ -301,11 +301,11 @@ export default function HealthcareLayout({ service }: { service: ServiceData }) 
       <section className="py-24 sm:py-28 bg-white dark:bg-[#0a0e1a]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="hc-fade mb-12 max-w-2xl">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-6">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
               <span className="w-2 h-2 rounded-full bg-vare-pink" /><span className="text-vare-pink">What&apos;s Included</span>
             </span>
             <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">A Complete{' '}<span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light ">Healthcare SEO Engagement</span></h2>
-            <p className="text-black/40 dark:text-white/40 mt-4">Technical fixes, medical authority, and patient-focused content — the three pillars that actually move rankings and bookings.</p>
+            <p className="text-black/60 dark:text-white/60 mt-4">Technical fixes, medical authority, and patient-focused content — the three pillars that actually move rankings and bookings.</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {[
@@ -318,8 +318,8 @@ export default function HealthcareLayout({ service }: { service: ServiceData }) 
             ].map((c,i) => (
               <div key={i} className="hc-fade rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02] p-6">
                 <div className="w-8 h-8 rounded-full bg-vare-purple/10 flex items-center justify-center mb-4"><span className="text-[7px] font-black text-vare-purple">{c.code}</span></div>
-                <h3 className="text-black dark:text-white font-bold text-[15px] mb-2">{c.t}</h3>
-                <p className="text-black/45 dark:text-white/40 text-[13px] leading-[1.7]">{c.d}</p>
+                <h3 className="text-black dark:text-white font-bold text-base mb-2">{c.t}</h3>
+                <p className="text-black/60 dark:text-white/60 text-base leading-[1.7]">{c.d}</p>
               </div>
             ))}
           </div>
@@ -330,11 +330,11 @@ export default function HealthcareLayout({ service }: { service: ServiceData }) 
       <section className="py-24 sm:py-28 bg-gray-50 dark:bg-[#0d1225]/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="hc-fade mb-12 max-w-2xl">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-6">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
               <span className="w-2 h-2 rounded-full bg-vare-purple" /><span className="text-vare-purple">Built for Your Practice</span>
             </span>
             <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">The Right Strategy{' '}<span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light ">For How You Practice</span></h2>
-            <p className="text-black/40 dark:text-white/40 mt-4">A solo physician, a dermatology clinic, and a hospital system have completely different SEO priorities. We scope around your actual practice type.</p>
+            <p className="text-black/60 dark:text-white/60 mt-4">A solo physician, a dermatology clinic, and a hospital system have completely different SEO priorities. We scope around your actual practice type.</p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
@@ -344,11 +344,11 @@ export default function HealthcareLayout({ service }: { service: ServiceData }) 
               {tag:'Enterprise',t:'Hospitals & Health Systems',d:'Large-scale department and specialty architecture requires enterprise-level technical and content coordination.',bullets:['Department & service line architecture','Hundreds-of-provider directory SEO','Enterprise schema implementation','System-wide reputation strategy'],stat:'+120%',statl:'avg. organic appointment requests'},
             ].map((c,i) => (
               <div key={i} className="hc-fade rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-white dark:bg-white/[0.02] p-6 flex flex-col">
-                <span className="text-vare-purple text-[10px] font-bold uppercase tracking-[0.15em] mb-3">{c.tag}</span>
-                <h3 className="text-black dark:text-white font-bold text-[15px] mb-2">{c.t}</h3>
-                <p className="text-black/45 dark:text-white/40 text-[12px] leading-[1.6] mb-5">{c.d}</p>
-                <ul className="space-y-2 mb-6 flex-1">{c.bullets.map((b,j) => <li key={j} className="flex items-start gap-2 text-[11px] text-black/45 dark:text-white/35"><span className="mt-1 text-black/20 dark:text-white/15">—</span>{b}</li>)}</ul>
-                <div className="mt-auto pt-4 border-t border-gray-100 dark:border-white/[0.04]"><span className="text-vare-purple text-lg font-black">{c.stat}</span><span className="text-black/30 dark:text-white/20 text-[10px] ml-1.5">{c.statl}</span></div>
+                <span className="text-vare-purple text-xs font-bold uppercase tracking-[0.15em] mb-3">{c.tag}</span>
+                <h3 className="text-black dark:text-white font-bold text-base mb-2">{c.t}</h3>
+                <p className="text-black/60 dark:text-white/60 text-[13px] leading-[1.6] mb-5">{c.d}</p>
+                <ul className="space-y-2 mb-6 flex-1">{c.bullets.map((b,j) => <li key={j} className="flex items-start gap-2 text-xs text-black/70 dark:text-white/60"><span className="mt-1 text-black/20 dark:text-white/15">—</span>{b}</li>)}</ul>
+                <div className="mt-auto pt-4 border-t border-gray-100 dark:border-white/[0.04]"><span className="text-vare-purple text-lg font-black">{c.stat}</span><span className="text-black/55 dark:text-white/50 text-xs ml-1.5">{c.statl}</span></div>
               </div>
             ))}
           </div>
@@ -359,7 +359,7 @@ export default function HealthcareLayout({ service }: { service: ServiceData }) 
       <section className="py-24 sm:py-28 bg-white dark:bg-[#0a0e1a]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="hc-fade text-center mb-12">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-6">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
               <span className="w-2 h-2 rounded-full bg-vare-purple" /><span className="text-vare-purple">Our Process</span>
             </span>
             <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">From Audit{' '}<span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light ">to Patient Bookings</span></h2>
@@ -372,15 +372,15 @@ export default function HealthcareLayout({ service }: { service: ServiceData }) 
               {n:'04 / Grow',t:'Monitor & Scale',d:'Monthly reporting tied to appointment requests and call volume, with strategy refined every cycle.'},
             ].map((s,i) => (
               <div key={i} className="hc-fade rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02] p-6">
-                <span className="text-vare-purple text-[10px] font-bold uppercase tracking-[0.15em] mb-3 block">{s.n}</span>
-                <h3 className="text-black dark:text-white font-bold text-[15px] mb-2">{s.t}</h3>
-                <p className="text-black/45 dark:text-white/40 text-[12px] leading-[1.6]">{s.d}</p>
+                <span className="text-vare-purple text-xs font-bold uppercase tracking-[0.15em] mb-3 block">{s.n}</span>
+                <h3 className="text-black dark:text-white font-bold text-base mb-2">{s.t}</h3>
+                <p className="text-black/60 dark:text-white/60 text-[13px] leading-[1.6]">{s.d}</p>
               </div>
             ))}
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             {[{v:'45+',l:'Practices & Clinics Ranked'},{v:'160%',l:'Avg. Patient Inquiry Growth'},{v:'92%',l:'Pass Medical E-E-A-T Review'},{v:'4.8/5',l:'Average Client Rating'}].map((s,i) => (
-              <div key={i} className="hc-fade text-center"><div className="text-4xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">{s.v}</div><div className="text-black/30 dark:text-white/25 text-[10px] mt-2">{s.l}</div></div>
+              <div key={i} className="hc-fade text-center"><div className="text-4xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">{s.v}</div><div className="text-black/55 dark:text-white/50 text-xs mt-2">{s.l}</div></div>
             ))}
           </div>
         </div>
@@ -390,11 +390,11 @@ export default function HealthcareLayout({ service }: { service: ServiceData }) 
       <section className="py-24 sm:py-28 bg-gray-50 dark:bg-[#0d1225]/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="hc-fade mb-12 max-w-2xl">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-6">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
               <span className="w-2 h-2 rounded-full bg-vare-pink" /><span className="text-vare-pink">Results In The Wild</span>
             </span>
             <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">Real Practices,{' '}<span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light ">Real Patient Growth</span></h2>
-            <p className="text-black/40 dark:text-white/40 mt-4">A sample of healthcare SEO engagements across dental, telehealth, and medical spa clients.</p>
+            <p className="text-black/60 dark:text-white/60 mt-4">A sample of healthcare SEO engagements across dental, telehealth, and medical spa clients.</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
             {[
@@ -406,19 +406,19 @@ export default function HealthcareLayout({ service }: { service: ServiceData }) 
                 <div className="p-5 border-b border-gray-200 dark:border-white/[0.06] bg-gradient-to-br from-gray-100 to-gray-50 dark:from-white/[0.03] dark:to-transparent">
                   <div className="rounded-xl border border-gray-200 dark:border-white/[0.06] bg-white dark:bg-white/[0.02] p-4 flex items-center gap-3">
                     <div className="w-9 h-9 rounded-full bg-gradient-to-br from-cyan-400 to-blue-500 flex-shrink-0" />
-                    <div><p className="text-black dark:text-white text-sm font-bold">{cs.mock.name}</p><p className="text-black/25 dark:text-white/20 text-[10px]">{cs.mock.sub}</p></div>
+                    <div><p className="text-black dark:text-white text-sm font-bold">{cs.mock.name}</p><p className="text-black/55 dark:text-white/50 text-xs">{cs.mock.sub}</p></div>
                   </div>
                 </div>
                 <div className="p-5">
-                  <span className="text-vare-purple text-[10px] font-bold uppercase tracking-[0.15em]">{cs.tag}</span>
-                  <h3 className="text-black dark:text-white font-bold text-[15px] mt-1 mb-4">{cs.client}</h3>
+                  <span className="text-vare-purple text-xs font-bold uppercase tracking-[0.15em]">{cs.tag}</span>
+                  <h3 className="text-black dark:text-white font-bold text-base mt-1 mb-4">{cs.client}</h3>
                   <div className="flex gap-6 mb-4">
-                    <div><span className="text-vare-purple text-xl font-black">{cs.s1}</span><p className="text-black/25 dark:text-white/20 text-[10px] mt-0.5">{cs.s1l}</p></div>
-                    <div><span className="text-vare-purple text-xl font-black">{cs.s2}</span><p className="text-black/25 dark:text-white/20 text-[10px] mt-0.5">{cs.s2l}</p></div>
+                    <div><span className="text-vare-purple text-xl font-black">{cs.s1}</span><p className="text-black/55 dark:text-white/50 text-xs mt-0.5">{cs.s1l}</p></div>
+                    <div><span className="text-vare-purple text-xl font-black">{cs.s2}</span><p className="text-black/55 dark:text-white/50 text-xs mt-0.5">{cs.s2l}</p></div>
                   </div>
                   <div className="pt-4 border-t border-gray-100 dark:border-white/[0.04]">
-                    <p className="text-black/40 dark:text-white/30 text-[12px]  leading-[1.6]">{cs.q}</p>
-                    <p className="text-black/25 dark:text-white/15 text-[10px] mt-2">— {cs.qa}</p>
+                    <p className="text-black/60 dark:text-white/55 text-[13px]  leading-[1.6]">{cs.q}</p>
+                    <p className="text-black/55 dark:text-white/45 text-xs mt-2">— {cs.qa}</p>
                   </div>
                 </div>
               </div>
@@ -433,14 +433,14 @@ export default function HealthcareLayout({ service }: { service: ServiceData }) 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div className="hc-fade">
-              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-6">
+              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
                 <span className="w-2 h-2 rounded-full bg-vare-purple" /><span className="text-vare-purple">Built for 2026</span>
               </span>
               <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15] mb-6">Optimized for Search{' '}<span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light ">and AI Health Assistants</span></h2>
-              <p className="text-black/50 dark:text-white/45 text-[15px] leading-[1.75] mb-8">Patients increasingly ask AI tools health questions before searching Google directly. AI systems are especially cautious about which medical sources they cite — favoring providers with strong, verifiable E-E-A-T signals. The same credential structuring and content review process that satisfies Google&apos;s medical standards is what makes a practice eligible for AI citation too.</p>
+              <p className="text-black/65 dark:text-white/60 text-base leading-[1.75] mb-8">Patients increasingly ask AI tools health questions before searching Google directly. AI systems are especially cautious about which medical sources they cite — favoring providers with strong, verifiable E-E-A-T signals. The same credential structuring and content review process that satisfies Google&apos;s medical standards is what makes a practice eligible for AI citation too.</p>
               <div className="space-y-3">
                 {['Verifiable provider credentials for AI citation','Medically reviewed, attributed content','Structured data AI systems can parse confidently','Coordinated with our web design & social teams'].map((item,i) => (
-                  <div key={i} className="flex items-center gap-3"><CheckCircle className="w-4 h-4 text-vare-purple flex-shrink-0" /><span className="text-black/50 dark:text-white/40 text-sm">{item}</span></div>
+                  <div key={i} className="flex items-center gap-3"><CheckCircle className="w-4 h-4 text-vare-purple flex-shrink-0" /><span className="text-black/65 dark:text-white/55 text-sm">{item}</span></div>
                 ))}
               </div>
             </div>
@@ -470,11 +470,11 @@ export default function HealthcareLayout({ service }: { service: ServiceData }) 
       <section className="py-24 sm:py-28 bg-gray-50 dark:bg-[#0d1225]/50">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="hc-fade text-center mb-12">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-6">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
               <span className="w-2 h-2 rounded-full bg-vare-pink" /><span className="text-vare-pink">Questions &amp; Answers</span>
             </span>
             <h2 className="text-2xl md:text-3xl font-black text-black dark:text-white">Healthcare SEO{' '}<span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light ">FAQ</span></h2>
-            <p className="text-black/40 dark:text-white/40 mt-3 text-sm">Straight answers to the questions we hear most often from providers and practice administrators.</p>
+            <p className="text-black/60 dark:text-white/60 mt-3 text-sm">Straight answers to the questions we hear most often from providers and practice administrators.</p>
           </div>
           <div className="divide-y divide-gray-200 dark:divide-white/[0.06]">
             {[
@@ -487,11 +487,11 @@ export default function HealthcareLayout({ service }: { service: ServiceData }) 
             ].map((faq,i) => (
               <div key={i} className="hc-fade">
                 <button onClick={() => setOpenFaq(openFaq === i ? null : i)} className="w-full flex items-center justify-between gap-4 py-6 text-left">
-                  <span className={`text-sm font-bold transition-colors ${openFaq === i ? 'text-vare-purple' : 'text-black dark:text-white'}`}>{faq.q}</span>
+                  <span className={`text-base font-bold transition-colors ${openFaq === i ? 'text-vare-purple' : 'text-black dark:text-white'}`}>{faq.q}</span>
                   <span className={`text-vare-purple transition-transform duration-300 flex-shrink-0 ${openFaq === i ? 'rotate-45' : ''}`}>+</span>
                 </button>
                 <div className={`overflow-hidden transition-all duration-500 ${openFaq === i ? 'max-h-96 opacity-100 pb-6' : 'max-h-0 opacity-0'}`}>
-                  <p className="text-black/45 dark:text-white/40 text-[13px] leading-[1.7]">{faq.a}</p>
+                  <p className="text-black/60 dark:text-white/60 text-base leading-[1.7]">{faq.a}</p>
                 </div>
               </div>
             ))}
@@ -505,16 +505,16 @@ export default function HealthcareLayout({ service }: { service: ServiceData }) 
           <div className="rounded-[2rem] bg-gradient-to-br from-gray-100 via-gray-50 to-white dark:from-[#0d1225] dark:via-[#0a0e1a] dark:to-[#0a0e1a] border border-gray-200 dark:border-white/[0.06] relative overflow-hidden">
             <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-vare-purple/[0.06] dark:bg-vare-purple/[0.08] rounded-full blur-[150px]" />
             <div className="relative z-10 py-16 sm:py-20 px-8 sm:px-12 md:px-20 text-center">
-              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-8"><span className="w-2 h-2 rounded-full bg-vare-purple" /><span className="text-vare-purple">Start Ranking</span></span>
-              <h2 className="text-3xl md:text-[2.75rem] font-black text-black dark:text-white mb-6 leading-[1.15]">Find Out What&apos;s Actually{' '}<span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light ">Costing You Patient Inquiries</span></h2>
-              <p className="text-black/40 dark:text-white/40 max-w-xl mx-auto mb-10 text-[15px] leading-relaxed">Get a free healthcare SEO audit and see exactly which pages, credentials, and technical issues are holding your rankings back.</p>
+              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-8"><span className="w-2 h-2 rounded-full bg-vare-purple" /><span className="text-vare-purple">Start Ranking</span></span>
+              <h2 className="text-4xl md:text-5xl font-black text-black dark:text-white mb-6 leading-[1.15]">Find Out What&apos;s Actually{' '}<span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light ">Costing You Patient Inquiries</span></h2>
+              <p className="text-black/60 dark:text-white/60 max-w-xl mx-auto mb-10 text-base leading-relaxed">Get a free healthcare SEO audit and see exactly which pages, credentials, and technical issues are holding your rankings back.</p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Link href="/contact" className="px-10 py-4 bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light text-white font-bold text-sm rounded-full hover:shadow-[0_10px_40px_rgba(99,53,133,0.35)] transition-all hover:-translate-y-0.5">Get a Free Practice SEO Audit</Link>
                 <Link href="/contact" className="px-10 py-4 bg-transparent text-black/80 dark:text-white/80 font-bold text-sm rounded-full border border-gray-300 dark:border-white/15 hover:bg-gray-100 dark:hover:bg-white/5 transition-all">Talk to Our Team</Link>
               </div>
               <div className="flex items-center justify-center gap-6 mt-8">
                 {['Free Audit','Specialty-Specific Strategy','No Long-Term Lock-In'].map((t,i) => (
-                  <span key={i} className="text-black/25 dark:text-white/20 text-[11px]">{t}</span>
+                  <span key={i} className="text-black/50 dark:text-white/45 text-xs">{t}</span>
                 ))}
               </div>
             </div>

@@ -47,7 +47,7 @@ export default function FAQTestimonialsSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="text-center mb-16">
           <div className="w-12 h-px bg-gradient-to-r from-transparent via-[#EC008C] to-transparent mx-auto mb-6" />
-          <h2 className="text-sm font-black text-gray-400 dark:text-white/40 uppercase tracking-[0.4em] mb-4">FAQ & Reviews</h2>
+          <h2 className="text-sm font-black text-gray-600 dark:text-white/50 uppercase tracking-[0.4em] mb-4">FAQ & Reviews</h2>
           <p className="text-3xl sm:text-4xl lg:text-5xl font-black text-black dark:text-white">
             Questions & <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#EC008C] to-[#633585]">Answers</span>
           </p>
@@ -59,11 +59,11 @@ export default function FAQTestimonialsSection() {
             {faqs.map((faq, i) => (
               <div key={i} className={`rounded-[2rem] border transition-all duration-500 ${openIdx === i ? 'bg-white dark:bg-white/[0.04] border-[#EC008C]/20 shadow-[0_14px_50px_rgba(236,0,140,0.08)]' : 'bg-white dark:bg-white/[0.04] border-gray-200 dark:border-white/[0.08] hover:border-gray-300 dark:hover:border-white/10'}`}>
                 <button onClick={() => setOpenIdx(openIdx === i ? null : i)} className="w-full flex items-center justify-between gap-4 p-5 text-left sm:p-6">
-                  <span className={`text-sm font-semibold transition-colors ${openIdx === i ? 'text-black dark:text-white' : 'text-gray-700 dark:text-white/80'}`}>{faq.q}</span>
+                  <span className={`text-base font-semibold transition-colors ${openIdx === i ? 'text-black dark:text-white' : 'text-gray-700 dark:text-white/80'}`}>{faq.q}</span>
                   <ChevronDown className={`w-4 h-4 text-[#EC008C] transition-transform duration-300 flex-shrink-0 ${openIdx === i ? 'rotate-180' : ''}`} />
                 </button>
                 <div className={`overflow-hidden transition-all duration-500 ${openIdx === i ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'}`}>
-                  <p className="px-5 pb-6 text-gray-500 dark:text-white/50 text-sm leading-relaxed sm:px-6">{faq.a}</p>
+                  <p className="px-5 pb-6 text-gray-800 dark:text-white/75 text-base leading-relaxed sm:px-6">{faq.a}</p>
                 </div>
               </div>
             ))}
@@ -85,7 +85,7 @@ export default function FAQTestimonialsSection() {
                       </div>
                       <div>
                         <p className="text-black dark:text-white text-sm font-bold">{t.name}</p>
-                        <p className="text-gray-500 dark:text-white/50 text-xs">{t.role}</p>
+                        <p className="text-gray-600 dark:text-white/50 text-xs">{t.role}</p>
                       </div>
                       <div className="flex gap-1 ml-auto">
                         {Array.from({ length: t.rating }).map((_, j) => (

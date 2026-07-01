@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
@@ -39,7 +39,7 @@ function HeroSpeedDashboard() {
     <div className="rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02] overflow-hidden shadow-xl">
       <div className="flex items-center gap-2 px-5 py-3 border-b border-gray-200 dark:border-white/[0.06] bg-gray-100/50 dark:bg-white/[0.02]">
         <div className="flex gap-1.5"><div className="w-2.5 h-2.5 rounded-full bg-red-400/60" /><div className="w-2.5 h-2.5 rounded-full bg-amber-400/60" /><div className="w-2.5 h-2.5 rounded-full bg-emerald-400/60" /></div>
-        <span className="text-[11px] text-black/30 dark:text-white/25 ml-2">Performance Score — Live</span>
+        <span className="text-xs text-black/55 dark:text-white/50 ml-2">Performance Score — Live</span>
       </div>
       <div className="p-5">
         <div className="flex items-center justify-center mb-5">
@@ -62,7 +62,7 @@ function HeroSpeedDashboard() {
                   <div className={`absolute top-0.5 w-3 h-3 rounded-full bg-white shadow-sm transition-all duration-300 ${toggles[i] ? 'left-[18px]' : 'left-0.5'}`} />
                 </div>
                 <div className="text-left">
-                  <p className={`text-[12px] font-bold ${toggles[i] ? 'text-emerald-600 dark:text-emerald-400' : 'text-black dark:text-white'}`}>{t.label}</p>
+                  <p className={`text-[13px] font-bold ${toggles[i] ? 'text-emerald-600 dark:text-emerald-400' : 'text-black dark:text-white'}`}>{t.label}</p>
                   <p className="text-[9px] text-black/25 dark:text-white/15">{t.detail}</p>
                 </div>
               </div>
@@ -101,7 +101,7 @@ function ThemeSectionBuilder() {
     <div className="rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02] overflow-hidden">
       <div className="flex items-center justify-between px-6 py-4 border-b border-gray-200 dark:border-white/[0.06] bg-gray-100/50 dark:bg-white/[0.02]">
         <div className="flex items-center gap-3"><Package className="w-4 h-4 text-vare-purple" /><span className="text-sm font-bold text-black dark:text-white">Product Page Section Builder</span></div>
-        <div className="flex items-center gap-3"><span className="text-[10px] text-black/30 dark:text-white/20">{added.length}/{themeSections.length} sections</span>{added.length > 0 && <button onClick={resetAll} className="text-[10px] text-vare-purple font-bold hover:underline">Reset</button>}</div>
+        <div className="flex items-center gap-3"><span className="text-xs text-black/55 dark:text-white/50">{added.length}/{themeSections.length} sections</span>{added.length > 0 && <button onClick={resetAll} className="text-[10px] text-vare-purple font-bold hover:underline">Reset</button>}</div>
       </div>
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-0">
         {/* Section palette */}
@@ -113,7 +113,7 @@ function ThemeSectionBuilder() {
             return (
               <button key={sec.id} onClick={() => addSection(sec.id)} disabled={isAdded || adding !== null} className={`w-full flex items-center justify-between p-3 rounded-xl border transition-all duration-300 text-left ${isAdded ? 'border-emerald-500/20 bg-emerald-500/5 dark:bg-emerald-500/10' : isAdding ? 'border-vare-purple/30 bg-vare-purple/5' : 'border-gray-200 dark:border-white/[0.06] bg-white dark:bg-white/[0.02] hover:border-vare-purple/20 cursor-pointer'}`}>
                 <div>
-                  <p className={`text-[12px] font-bold ${isAdded ? 'text-emerald-600 dark:text-emerald-400' : 'text-black dark:text-white'}`}>{sec.label}</p>
+                  <p className={`text-[13px] font-bold ${isAdded ? 'text-emerald-600 dark:text-emerald-400' : 'text-black dark:text-white'}`}>{sec.label}</p>
                   <p className="text-[9px] text-black/25 dark:text-white/15">{sec.desc}</p>
                 </div>
                 {isAdding ? <div className="w-4 h-4 rounded-full border-2 border-vare-purple border-t-transparent animate-spin" /> : isAdded ? <CheckCircle className="w-4 h-4 text-emerald-500" /> : <span className="text-[9px] text-vare-purple font-bold">+ Add</span>}
@@ -128,10 +128,10 @@ function ThemeSectionBuilder() {
             {added.length === 0 && <div className="flex items-center justify-center h-[280px] text-[11px] text-black/20 dark:text-white/10">Add sections to build your page</div>}
             {added.map((id) => {
               const sec = themeSections.find(s => s.id === id)!;
-              return (<div key={id} className={`${sec.h} ${sec.color} rounded-lg border border-gray-100 dark:border-white/[0.04] flex items-center px-4 transition-all duration-500`}><span className="text-[10px] font-bold text-black/40 dark:text-white/30">{sec.label}</span></div>);
+              return (<div key={id} className={`${sec.h} ${sec.color} rounded-lg border border-gray-100 dark:border-white/[0.04] flex items-center px-4 transition-all duration-500`}><span className="text-[10px] font-bold text-black/60 dark:text-white/55">{sec.label}</span></div>);
             })}
           </div>
-          {allAdded && (<div className="mt-4 p-4 rounded-xl bg-gradient-to-r from-vare-purple/5 to-vare-pink/5 dark:from-vare-purple/10 dark:to-vare-pink/10 border border-vare-purple/15 text-center"><p className="text-black dark:text-white font-bold text-xs mb-1">Product page complete — 6 custom sections</p><p className="text-black/40 dark:text-white/35 text-[10px] mb-3">Schema-ready · Merchant-editable · OS 2.0</p><Link href="/contact" className="inline-flex px-5 py-2 bg-gradient-to-r from-vare-purple to-vare-pink text-white text-[10px] font-bold rounded-full hover:shadow-lg transition-all">Build This for Your Store</Link></div>)}
+          {allAdded && (<div className="mt-4 p-4 rounded-xl bg-gradient-to-r from-vare-purple/5 to-vare-pink/5 dark:from-vare-purple/10 dark:to-vare-pink/10 border border-vare-purple/15 text-center"><p className="text-black dark:text-white font-bold text-xs mb-1">Product page complete — 6 custom sections</p><p className="text-black/65 dark:text-white/60 text-xs mb-3">Schema-ready · Merchant-editable · OS 2.0</p><Link href="/contact" className="inline-flex px-5 py-2 bg-gradient-to-r from-vare-purple to-vare-pink text-white text-[10px] font-bold rounded-full hover:shadow-lg transition-all">Build This for Your Store</Link></div>)}
         </div>
       </div>
     </div>
@@ -162,23 +162,23 @@ export default function ShopifyLayout({ service }: { service: ServiceData }) {
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             <div>
-              <nav className="sp-fade flex items-center gap-2 text-[12px] text-black/40 dark:text-white/40 mb-4">
+              <nav className="sp-fade flex items-center gap-2 text-[13px] text-black/60 dark:text-white/60 mb-4">
                 <Link href="/services" className="hover:text-vare-purple transition-colors">Services</Link><span>/</span>
                 <span>eCommerce Development</span><span>/</span>
                 <span className="text-black dark:text-white">Shopify</span>
               </nav>
               <div className="sp-fade mb-8">
-                <span className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em]">
+                <span className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em]">
                   <span className="w-2 h-2 rounded-full bg-vare-purple" />
                   <span className="text-black/60 dark:text-white/60">Shopify Development</span>
                   <span className="text-black/20 dark:text-white/20 mx-1">&middot;</span>
-                  <span className="text-black/40 dark:text-white/40">2026</span>
+                  <span className="text-black/60 dark:text-white/60">2026</span>
                 </span>
               </div>
               <h1 className="sp-fade text-[clamp(2.2rem,5vw,4rem)] font-black text-black dark:text-white leading-[1.08] mb-8">
                 Shopify, Built<br /><span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light">to Actually Use What Shopify Is Good At</span>
               </h1>
-              <p className="sp-fade text-black/60 dark:text-white/45 text-[16px] leading-[1.75] mb-10 max-w-[520px]">
+              <p className="sp-fade text-black/60 dark:text-white/45 text-lg leading-[1.75] mb-10 max-w-[520px]">
                 Custom Shopify and Shopify Plus development with clean Liquid theme architecture and a deliberately lean app stack — fast, conversion-focused storefronts that don&apos;t fight the platform&apos;s own strengths.
               </p>
               <div className="sp-fade flex flex-wrap gap-4 mb-14">
@@ -187,7 +187,7 @@ export default function ShopifyLayout({ service }: { service: ServiceData }) {
               </div>
               <div className="sp-fade flex flex-wrap items-end gap-8 sm:gap-12">
                 {[{v:'95+',l:'Shopify stores built'},{v:'<1.3s',l:'Avg. page load time'},{v:'-55%',l:'Avg. app count reduction'}].map((s,i) => (
-                  <div key={i}><div className="text-[1.4rem] md:text-[2rem] font-black text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light leading-none">{s.v}</div><div className="text-black/30 dark:text-white/30 text-[11px] mt-1.5">{s.l}</div></div>
+                  <div key={i}><div className="text-[1.4rem] md:text-[2rem] font-black text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light leading-none">{s.v}</div><div className="text-black/60 dark:text-white/55 text-xs mt-1.5">{s.l}</div></div>
                 ))}
               </div>
             </div>
@@ -199,10 +199,10 @@ export default function ShopifyLayout({ service }: { service: ServiceData }) {
       {/* Platform bar */}
       <section className="py-5 sm:py-6 border-y border-gray-200 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-0 sm:justify-between">
-          <span className="text-[10px] font-bold text-black/30 dark:text-white/20 uppercase tracking-[0.15em] flex-shrink-0">Built With</span>
+          <span className="text-xs font-bold text-black/75 dark:text-white/75 uppercase tracking-[0.15em] flex-shrink-0">Built With</span>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 sm:gap-x-8 lg:gap-x-10">
             {['Shopify','Shopify Plus','Liquid','Online Store 2.0','Hydrogen / Headless'].map(p => (
-              <span key={p} className="text-black/60 dark:text-white/50 text-[11px] sm:text-xs lg:text-sm font-bold uppercase tracking-wider">{p}</span>
+              <span key={p} className="text-black/65 dark:text-white/65 text-xs font-bold uppercase tracking-wider">{p}</span>
             ))}
           </div>
         </div>
@@ -212,13 +212,13 @@ export default function ShopifyLayout({ service }: { service: ServiceData }) {
       <section className="py-24 sm:py-28 bg-white dark:bg-[#0a0e1a]">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="sp-fade text-center mb-12">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-6">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
               <span className="w-2 h-2 rounded-full bg-vare-pink" /><span className="text-vare-pink">Interactive Demo</span>
             </span>
             <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">
               Build a Product Page <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Section by Section</span>
             </h2>
-            <p className="text-black/40 dark:text-white/40 mt-4 max-w-xl mx-auto">Click each section to add it to a live product page. This is how we build Online Store 2.0 themes — modular, merchant-editable, and schema-ready from launch.</p>
+            <p className="text-black/60 dark:text-white/60 mt-4 max-w-xl mx-auto">Click each section to add it to a live product page. This is how we build Online Store 2.0 themes — modular, merchant-editable, and schema-ready from launch.</p>
           </div>
           <div className="sp-fade"><ThemeSectionBuilder /></div>
         </div>
@@ -228,13 +228,13 @@ export default function ShopifyLayout({ service }: { service: ServiceData }) {
       <section className="py-24 sm:py-28 bg-gray-50 dark:bg-[#0d1225]/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="sp-fade mb-6 max-w-2xl">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-6">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
               <span className="w-2 h-2 rounded-full bg-vare-pink" /><span className="text-vare-pink">The Real Problems</span>
             </span>
             <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">Six Ways <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Shopify Stores Go Wrong</span></h2>
           </div>
           <div className="sp-fade rounded-xl border-l-2 border-vare-purple/30 bg-gray-100 dark:bg-white/[0.03] p-5 mb-10 max-w-2xl">
-            <p className="text-black/60 dark:text-white/50 text-[14px] leading-[1.7]">Most underperforming Shopify stores aren&apos;t failing because of the platform — they&apos;re failing because of app bloat, a stock theme stretched past its limits, and checkout decisions made without understanding what Shopify actually allows you to customize.</p>
+            <p className="text-black/75 dark:text-white/65 text-base leading-[1.7]">Most underperforming Shopify stores aren&apos;t failing because of the platform — they&apos;re failing because of app bloat, a stock theme stretched past its limits, and checkout decisions made without understanding what Shopify actually allows you to customize.</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {[
@@ -247,11 +247,11 @@ export default function ShopifyLayout({ service }: { service: ServiceData }) {
             ].map((p,i) => (
               <div key={i} className="sp-fade rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-white dark:bg-white/[0.02] p-6">
                 <span className="inline-flex px-3 py-1 rounded-full bg-vare-purple/10 text-vare-purple text-[10px] font-bold uppercase tracking-wider mb-4">{p.n}</span>
-                <h3 className="text-black dark:text-white font-bold text-[15px] mb-2">{p.t}</h3>
-                <p className="text-black/45 dark:text-white/40 text-[13px] leading-[1.7] mb-5">{p.d}</p>
+                <h3 className="text-black dark:text-white font-bold text-base mb-2">{p.t}</h3>
+                <p className="text-black/60 dark:text-white/60 text-base leading-[1.7] mb-5">{p.d}</p>
                 <div className="flex items-start gap-2.5 pt-4 border-t border-gray-100 dark:border-white/[0.04]">
                   <div className="w-6 h-6 rounded-full bg-vare-purple/10 flex items-center justify-center flex-shrink-0 mt-0.5"><span className="text-[8px] font-black text-vare-purple">FIX</span></div>
-                  <p className="text-black/50 dark:text-white/40 text-[12px] leading-[1.6]"><strong className="text-vare-purple">{p.fix}</strong>{p.fixd}</p>
+                  <p className="text-black/65 dark:text-white/55 text-[13px] leading-[1.6]"><strong className="text-vare-purple">{p.fix}</strong>{p.fixd}</p>
                 </div>
               </div>
             ))}
@@ -264,20 +264,20 @@ export default function ShopifyLayout({ service }: { service: ServiceData }) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div className="sp-fade">
-              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-6">
+              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
                 <span className="w-2 h-2 rounded-full bg-vare-purple" /><span className="text-vare-purple">Our Approach</span>
               </span>
               <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15] mb-6">Shopify Is Opinionated <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">On Purpose. Work With It, Not Against It.</span></h2>
               <div className="rounded-xl border-l-2 border-vare-purple/30 bg-gray-50 dark:bg-white/[0.03] p-5 mb-6">
-                <p className="text-black/60 dark:text-white/50 text-[14px] leading-[1.7]">Shopify deliberately limits certain customizations — especially checkout — in exchange for reliability, security, and PCI compliance handled automatically; the stores that perform best accept those constraints and focus customization where Shopify actually allows it.</p>
+                <p className="text-black/75 dark:text-white/65 text-base leading-[1.7]">Shopify deliberately limits certain customizations — especially checkout — in exchange for reliability, security, and PCI compliance handled automatically; the stores that perform best accept those constraints and focus customization where Shopify actually allows it.</p>
               </div>
-              <p className="text-black/50 dark:text-white/45 text-[15px] leading-[1.75] mb-4">A lot of wasted Shopify development time goes into fighting the platform&apos;s guardrails instead of building inside them. The better path is understanding exactly where Shopify is flexible — theme architecture, app logic, metafields, custom sections — and where it isn&apos;t, then building a store that&apos;s fast and distinctive within those real boundaries.</p>
-              <p className="text-black/50 dark:text-white/45 text-[15px] leading-[1.75]">That&apos;s a fundamentally different approach than WooCommerce, where almost everything is customizable but nothing is guaranteed to work well together. Shopify trades some flexibility for reliability — and a build that respects that trade performs better than one that resents it.</p>
+              <p className="text-black/65 dark:text-white/60 text-base leading-[1.75] mb-4">A lot of wasted Shopify development time goes into fighting the platform&apos;s guardrails instead of building inside them. The better path is understanding exactly where Shopify is flexible — theme architecture, app logic, metafields, custom sections — and where it isn&apos;t, then building a store that&apos;s fast and distinctive within those real boundaries.</p>
+              <p className="text-black/65 dark:text-white/60 text-base leading-[1.75]">That&apos;s a fundamentally different approach than WooCommerce, where almost everything is customizable but nothing is guaranteed to work well together. Shopify trades some flexibility for reliability — and a build that respects that trade performs better than one that resents it.</p>
             </div>
             <div className="sp-fade">
               <div className="rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02] overflow-hidden">
                 <div className="grid grid-cols-2">
-                  <div className="px-5 py-4 border-b border-r border-gray-200 dark:border-white/[0.06]"><span className="text-[10px] font-bold text-black/30 dark:text-white/25 uppercase tracking-widest">Typical Shopify Build</span></div>
+                  <div className="px-5 py-4 border-b border-r border-gray-200 dark:border-white/[0.06]"><span className="text-xs font-bold text-black/55 dark:text-white/50 uppercase tracking-widest">Typical Shopify Build</span></div>
                   <div className="px-5 py-4 border-b border-gray-200 dark:border-white/[0.06]"><span className="text-[10px] font-bold text-vare-purple uppercase tracking-widest">VareWeb Shopify Build</span></div>
                 </div>
                 {[
@@ -287,8 +287,8 @@ export default function ShopifyLayout({ service }: { service: ServiceData }) {
                   ['Thin, unused content tools','Genuine content & metafield strategy'],
                 ].map(([gen,vw],i) => (
                   <div key={i} className="grid grid-cols-2 border-b border-gray-100 dark:border-white/[0.04] last:border-0">
-                    <div className="px-5 py-4 border-r border-gray-200 dark:border-white/[0.06]"><p className="text-black/40 dark:text-white/30 text-[12px] leading-[1.6]">{gen}</p></div>
-                    <div className="px-5 py-4"><p className="text-black/60 dark:text-white/50 text-[12px] leading-[1.6]">{vw}</p></div>
+                    <div className="px-5 py-4 border-r border-gray-200 dark:border-white/[0.06]"><p className="text-black/60 dark:text-white/55 text-[13px] leading-[1.6]">{gen}</p></div>
+                    <div className="px-5 py-4"><p className="text-black/60 dark:text-white/50 text-[13px] leading-[1.6]">{vw}</p></div>
                   </div>
                 ))}
               </div>
@@ -301,12 +301,12 @@ export default function ShopifyLayout({ service }: { service: ServiceData }) {
       <section className="py-24 sm:py-28 bg-gray-50 dark:bg-[#0d1225]/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="sp-fade mb-12 max-w-2xl">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-6">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
               <span className="w-2 h-2 rounded-full bg-vare-purple" /><span className="text-vare-purple">Shopify or Shopify Plus?</span>
             </span>
             <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15] mb-6">Knowing When You&apos;ve <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Actually Outgrown Standard Shopify</span></h2>
             <div className="rounded-xl border-l-2 border-vare-purple/30 bg-gray-100 dark:bg-white/[0.03] p-5">
-              <p className="text-black/60 dark:text-white/50 text-[14px] leading-[1.7]">Standard Shopify is the right fit for most single-brand stores; Shopify Plus becomes worth the cost specifically when you need checkout customization, multi-storefront management, or volume-based API limits that standard Shopify doesn&apos;t support.</p>
+              <p className="text-black/75 dark:text-white/65 text-base leading-[1.7]">Standard Shopify is the right fit for most single-brand stores; Shopify Plus becomes worth the cost specifically when you need checkout customization, multi-storefront management, or volume-based API limits that standard Shopify doesn&apos;t support.</p>
             </div>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -314,13 +314,13 @@ export default function ShopifyLayout({ service }: { service: ServiceData }) {
             <div className="sp-fade rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-white dark:bg-white/[0.02] p-6">
               <div className="mb-5">
                 <h3 className="text-black dark:text-white font-bold text-lg mb-1">Shopify (Standard)</h3>
-                <p className="text-black/40 dark:text-white/35 text-[12px]">Right for the large majority of single-brand stores</p>
+                <p className="text-black/60 dark:text-white/55 text-[13px]">Right for the large majority of single-brand stores</p>
               </div>
               <div className="mb-5">
                 <p className="text-[10px] font-bold text-emerald-500 uppercase tracking-[0.15em] mb-3">What You Get</p>
                 <ul className="space-y-2">
                   {['Full theme & app customization','Reliable secure PCI-compliant checkout','Lower monthly cost than Plus','Massive app & theme ecosystem'].map((item,i) => (
-                    <li key={i} className="flex items-start gap-2 text-[12px] text-black/50 dark:text-white/40"><CheckCircle className="w-3.5 h-3.5 text-emerald-500 flex-shrink-0 mt-0.5" />{item}</li>
+                    <li key={i} className="flex items-start gap-2 text-[13px] text-black/65 dark:text-white/55"><CheckCircle className="w-3.5 h-3.5 text-emerald-500 flex-shrink-0 mt-0.5" />{item}</li>
                   ))}
                 </ul>
               </div>
@@ -328,25 +328,25 @@ export default function ShopifyLayout({ service }: { service: ServiceData }) {
                 <p className="text-[10px] font-bold text-red-400 uppercase tracking-[0.15em] mb-3">What You Don&apos;t Get</p>
                 <ul className="space-y-2">
                   {['Custom checkout page logic','Native multi-storefront management','Highest-tier API rate limits'].map((item,i) => (
-                    <li key={i} className="flex items-start gap-2 text-[12px] text-black/40 dark:text-white/30"><span className="mt-1 text-red-400/60">×</span>{item}</li>
+                    <li key={i} className="flex items-start gap-2 text-[13px] text-black/60 dark:text-white/55"><span className="mt-1 text-red-400/60">×</span>{item}</li>
                   ))}
                 </ul>
               </div>
               <div className="pt-4 border-t border-gray-100 dark:border-white/[0.04]">
-                <p className="text-[10px] text-black/30 dark:text-white/20">Best for: <span className="text-black/50 dark:text-white/40 font-bold">single-brand DTC, most growing retailers</span></p>
+                <p className="text-xs text-black/55 dark:text-white/50">Best for: <span className="text-black/65 dark:text-white/55 font-bold">single-brand DTC, most growing retailers</span></p>
               </div>
             </div>
             {/* Shopify Plus */}
             <div className="sp-fade rounded-2xl border border-vare-purple/20 bg-white dark:bg-white/[0.02] p-6">
               <div className="mb-5">
                 <h3 className="text-black dark:text-white font-bold text-lg mb-1">Shopify Plus</h3>
-                <p className="text-black/40 dark:text-white/35 text-[12px]">Right when you need enterprise-tier control</p>
+                <p className="text-black/60 dark:text-white/55 text-[13px]">Right when you need enterprise-tier control</p>
               </div>
               <div className="mb-5">
                 <p className="text-[10px] font-bold text-emerald-500 uppercase tracking-[0.15em] mb-3">What You Get</p>
                 <ul className="space-y-2">
                   {['Checkout.liquid & checkout extensibility','Multi-storefront (Organization) management','Higher API limits for custom integrations','Dedicated platform support'].map((item,i) => (
-                    <li key={i} className="flex items-start gap-2 text-[12px] text-black/50 dark:text-white/40"><CheckCircle className="w-3.5 h-3.5 text-emerald-500 flex-shrink-0 mt-0.5" />{item}</li>
+                    <li key={i} className="flex items-start gap-2 text-[13px] text-black/65 dark:text-white/55"><CheckCircle className="w-3.5 h-3.5 text-emerald-500 flex-shrink-0 mt-0.5" />{item}</li>
                   ))}
                 </ul>
               </div>
@@ -354,12 +354,12 @@ export default function ShopifyLayout({ service }: { service: ServiceData }) {
                 <p className="text-[10px] font-bold text-amber-400 uppercase tracking-[0.15em] mb-3">What It Costs You</p>
                 <ul className="space-y-2">
                   {['Significantly higher monthly platform cost','Often requires more complex agency support'].map((item,i) => (
-                    <li key={i} className="flex items-start gap-2 text-[12px] text-black/40 dark:text-white/30"><span className="mt-1 text-amber-400/60">!</span>{item}</li>
+                    <li key={i} className="flex items-start gap-2 text-[13px] text-black/60 dark:text-white/55"><span className="mt-1 text-amber-400/60">!</span>{item}</li>
                   ))}
                 </ul>
               </div>
               <div className="pt-4 border-t border-gray-100 dark:border-white/[0.04]">
-                <p className="text-[10px] text-black/30 dark:text-white/20">Best for: <span className="text-black/50 dark:text-white/40 font-bold">multi-brand operations, high-volume enterprise retail</span></p>
+                <p className="text-xs text-black/55 dark:text-white/50">Best for: <span className="text-black/65 dark:text-white/55 font-bold">multi-brand operations, high-volume enterprise retail</span></p>
               </div>
             </div>
           </div>
@@ -371,11 +371,11 @@ export default function ShopifyLayout({ service }: { service: ServiceData }) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div className="sp-fade">
-              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-6">
+              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
                 <span className="w-2 h-2 rounded-full bg-vare-purple" /><span className="text-vare-purple">Theme Architecture</span>
               </span>
               <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15] mb-6">Online Store 2.0 Changed What <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">a &apos;Custom&apos; Shopify Theme Actually Means</span></h2>
-              <p className="text-black/50 dark:text-white/45 text-[15px] leading-[1.75] mb-8">Shopify&apos;s Online Store 2.0 architecture introduced flexible sections and blocks on every template, not just the homepage — meaning a well-built theme today should be editable by your team without a developer for most day-to-day changes, while staying genuinely custom where it counts.</p>
+              <p className="text-black/65 dark:text-white/60 text-base leading-[1.75] mb-8">Shopify&apos;s Online Store 2.0 architecture introduced flexible sections and blocks on every template, not just the homepage — meaning a well-built theme today should be editable by your team without a developer for most day-to-day changes, while staying genuinely custom where it counts.</p>
               <div className="space-y-5">
                 {[
                   {code:'LIQ',t:'Clean Liquid Architecture',d:'Well-structured Liquid templates with logical partials, minimal inline scripts, and a predictable file organization.'},
@@ -385,14 +385,14 @@ export default function ShopifyLayout({ service }: { service: ServiceData }) {
                 ].map((item,i) => (
                   <div key={i} className="flex items-start gap-3">
                     <div className="w-8 h-8 rounded-full bg-vare-purple/10 flex items-center justify-center flex-shrink-0"><span className="text-[8px] font-black text-vare-purple">{item.code}</span></div>
-                    <div><p className="text-black dark:text-white text-sm font-bold">{item.t}</p><p className="text-black/40 dark:text-white/35 text-[12px] leading-[1.6] mt-0.5">{item.d}</p></div>
+                    <div><p className="text-black dark:text-white text-sm font-bold">{item.t}</p><p className="text-black/60 dark:text-white/55 text-[13px] leading-[1.6] mt-0.5">{item.d}</p></div>
                   </div>
                 ))}
               </div>
             </div>
             <div className="sp-fade">
               <div className="rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02] p-6">
-                <p className="text-[10px] font-bold text-black/30 dark:text-white/25 uppercase tracking-widest mb-5">Theme &amp; App Health Check</p>
+                <p className="text-xs font-bold text-black/55 dark:text-white/50 uppercase tracking-widest mb-5">Theme &amp; App Health Check</p>
                 <div className="space-y-0 divide-y divide-gray-100 dark:divide-white/[0.04]">
                   {[
                     {l:'Active app count',v:'7 (was 16)',c:'text-emerald-500'},
@@ -417,11 +417,11 @@ export default function ShopifyLayout({ service }: { service: ServiceData }) {
       <section className="py-24 sm:py-28 bg-gray-50 dark:bg-[#0d1225]/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="sp-fade mb-12 max-w-2xl">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-6">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
               <span className="w-2 h-2 rounded-full bg-vare-pink" /><span className="text-vare-pink">What&apos;s Included</span>
             </span>
             <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">A Complete <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Shopify Build</span></h2>
-            <p className="text-black/40 dark:text-white/40 mt-4">Theme development, app strategy, checkout optimization, and the content architecture that makes a Shopify store genuinely perform.</p>
+            <p className="text-black/60 dark:text-white/60 mt-4">Theme development, app strategy, checkout optimization, and the content architecture that makes a Shopify store genuinely perform.</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {[
@@ -434,8 +434,8 @@ export default function ShopifyLayout({ service }: { service: ServiceData }) {
             ].map((c,i) => (
               <div key={i} className="sp-fade rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-white dark:bg-white/[0.02] p-6">
                 <div className="w-8 h-8 rounded-full bg-vare-purple/10 flex items-center justify-center mb-4"><span className="text-[7px] font-black text-vare-purple">{c.code}</span></div>
-                <h3 className="text-black dark:text-white font-bold text-[15px] mb-2">{c.t}</h3>
-                <p className="text-black/45 dark:text-white/40 text-[13px] leading-[1.7]">{c.d}</p>
+                <h3 className="text-black dark:text-white font-bold text-base mb-2">{c.t}</h3>
+                <p className="text-black/60 dark:text-white/60 text-base leading-[1.7]">{c.d}</p>
               </div>
             ))}
           </div>
@@ -446,11 +446,11 @@ export default function ShopifyLayout({ service }: { service: ServiceData }) {
       <section className="py-24 sm:py-28 bg-white dark:bg-[#0a0e1a]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="sp-fade mb-12 max-w-2xl">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-6">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
               <span className="w-2 h-2 rounded-full bg-vare-purple" /><span className="text-vare-purple">Built for Your Situation</span>
             </span>
             <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">The Right Engagement <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">For Where You&apos;re Starting</span></h2>
-            <p className="text-black/40 dark:text-white/40 mt-4">A brand-new build, a platform migration, and a rescue of an existing slow store all need a different starting point.</p>
+            <p className="text-black/60 dark:text-white/60 mt-4">A brand-new build, a platform migration, and a rescue of an existing slow store all need a different starting point.</p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
@@ -460,11 +460,11 @@ export default function ShopifyLayout({ service }: { service: ServiceData }) {
               {tag:'Enterprise',t:'Shopify Plus & Headless Scale-Up',d:'Stores that have genuinely outgrown standard Shopify and need Plus-tier or headless capabilities.',bullets:['Checkout extensibility setup','Multi-storefront management','Hydrogen headless builds','Custom API & integration work'],stat:'99.9%',statl:'avg. uptime at scale'},
             ].map((c,i) => (
               <div key={i} className="sp-fade rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02] p-6 flex flex-col">
-                <span className="text-vare-purple text-[10px] font-bold uppercase tracking-[0.15em] mb-3">{c.tag}</span>
-                <h3 className="text-black dark:text-white font-bold text-[15px] mb-2">{c.t}</h3>
-                <p className="text-black/45 dark:text-white/40 text-[12px] leading-[1.6] mb-5">{c.d}</p>
-                <ul className="space-y-2 mb-6 flex-1">{c.bullets.map((b,j) => <li key={j} className="flex items-start gap-2 text-[11px] text-black/45 dark:text-white/35"><span className="mt-1 text-black/20 dark:text-white/15">→</span>{b}</li>)}</ul>
-                <div className="mt-auto pt-4 border-t border-gray-100 dark:border-white/[0.04]"><span className="text-vare-purple text-lg font-black">{c.stat}</span><span className="text-black/30 dark:text-white/20 text-[10px] ml-1.5">{c.statl}</span></div>
+                <span className="text-vare-purple text-xs font-bold uppercase tracking-[0.15em] mb-3">{c.tag}</span>
+                <h3 className="text-black dark:text-white font-bold text-base mb-2">{c.t}</h3>
+                <p className="text-black/60 dark:text-white/60 text-[13px] leading-[1.6] mb-5">{c.d}</p>
+                <ul className="space-y-2 mb-6 flex-1">{c.bullets.map((b,j) => <li key={j} className="flex items-start gap-2 text-xs text-black/70 dark:text-white/60"><span className="mt-1 text-black/20 dark:text-white/15">→</span>{b}</li>)}</ul>
+                <div className="mt-auto pt-4 border-t border-gray-100 dark:border-white/[0.04]"><span className="text-vare-purple text-lg font-black">{c.stat}</span><span className="text-black/55 dark:text-white/50 text-xs ml-1.5">{c.statl}</span></div>
               </div>
             ))}
           </div>
@@ -475,7 +475,7 @@ export default function ShopifyLayout({ service }: { service: ServiceData }) {
       <section className="py-24 sm:py-28 bg-gray-50 dark:bg-[#0d1225]/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="sp-fade text-center mb-12">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-6">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
               <span className="w-2 h-2 rounded-full bg-vare-purple" /><span className="text-vare-purple">Our Process</span>
             </span>
             <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">From Audit <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">to a Fast, Clean Store</span></h2>
@@ -488,15 +488,15 @@ export default function ShopifyLayout({ service }: { service: ServiceData }) {
               {n:'04 / Launch',t:'Launch & Ongoing Care',d:'Coordinated launch followed by app monitoring, theme updates, and performance checks on an ongoing basis.'},
             ].map((s,i) => (
               <div key={i} className="sp-fade rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-white dark:bg-white/[0.02] p-6">
-                <span className="text-vare-purple text-[10px] font-bold uppercase tracking-[0.15em] mb-3 block">{s.n}</span>
-                <h3 className="text-black dark:text-white font-bold text-[15px] mb-2">{s.t}</h3>
-                <p className="text-black/45 dark:text-white/40 text-[12px] leading-[1.6]">{s.d}</p>
+                <span className="text-vare-purple text-xs font-bold uppercase tracking-[0.15em] mb-3 block">{s.n}</span>
+                <h3 className="text-black dark:text-white font-bold text-base mb-2">{s.t}</h3>
+                <p className="text-black/60 dark:text-white/60 text-[13px] leading-[1.6]">{s.d}</p>
               </div>
             ))}
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             {[{v:'95+',l:'Shopify Stores Built'},{v:'<1.3s',l:'Avg. Page Load Time'},{v:'-55%',l:'Avg. App Count Reduction'},{v:'4.9/5',l:'Average Client Rating'}].map((s,i) => (
-              <div key={i} className="sp-fade text-center"><div className="text-4xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">{s.v}</div><div className="text-black/30 dark:text-white/25 text-[10px] mt-2">{s.l}</div></div>
+              <div key={i} className="sp-fade text-center"><div className="text-4xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">{s.v}</div><div className="text-black/55 dark:text-white/50 text-xs mt-2">{s.l}</div></div>
             ))}
           </div>
         </div>
@@ -506,11 +506,11 @@ export default function ShopifyLayout({ service }: { service: ServiceData }) {
       <section className="py-24 sm:py-28 bg-white dark:bg-[#0a0e1a]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="sp-fade mb-12 max-w-2xl">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-6">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
               <span className="w-2 h-2 rounded-full bg-vare-pink" /><span className="text-vare-pink">Results In The Wild</span>
             </span>
             <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">Real Stores, <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Real Speed</span></h2>
-            <p className="text-black/40 dark:text-white/40 mt-4">A sample of Shopify builds, rescues, and custom storefronts across outerwear, fashion, and fragrance clients.</p>
+            <p className="text-black/60 dark:text-white/60 mt-4">A sample of Shopify builds, rescues, and custom storefronts across outerwear, fashion, and fragrance clients.</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
             {[
@@ -521,20 +521,20 @@ export default function ShopifyLayout({ service }: { service: ServiceData }) {
               <div key={i} className="sp-fade rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02] overflow-hidden">
                 <div className="p-5 border-b border-gray-200 dark:border-white/[0.06] bg-gradient-to-br from-gray-100 to-gray-50 dark:from-white/[0.03] dark:to-transparent">
                   <div className="rounded-xl border border-gray-200 dark:border-white/[0.06] bg-white dark:bg-white/[0.02] p-4 flex items-center justify-between">
-                    <div><p className="text-black dark:text-white text-sm font-bold">{cs.mock.name}</p><p className="text-black/25 dark:text-white/20 text-[10px]">{cs.mock.sub}</p></div>
+                    <div><p className="text-black dark:text-white text-sm font-bold">{cs.mock.name}</p><p className="text-black/55 dark:text-white/50 text-xs">{cs.mock.sub}</p></div>
                     <span className={`px-3 py-1 rounded-full text-[10px] font-bold ${cs.mock.bc}`}>{cs.mock.badge}</span>
                   </div>
                 </div>
                 <div className="p-5">
-                  <span className="text-vare-purple text-[10px] font-bold uppercase tracking-[0.15em]">{cs.tag}</span>
-                  <h3 className="text-black dark:text-white font-bold text-[15px] mt-1 mb-4">{cs.client}</h3>
+                  <span className="text-vare-purple text-xs font-bold uppercase tracking-[0.15em]">{cs.tag}</span>
+                  <h3 className="text-black dark:text-white font-bold text-base mt-1 mb-4">{cs.client}</h3>
                   <div className="flex gap-6 mb-4">
-                    <div><span className="text-vare-purple text-xl font-black">{cs.s1}</span><p className="text-black/25 dark:text-white/20 text-[10px] mt-0.5">{cs.s1l}</p></div>
-                    <div><span className="text-vare-purple text-xl font-black">{cs.s2}</span><p className="text-black/25 dark:text-white/20 text-[10px] mt-0.5">{cs.s2l}</p></div>
+                    <div><span className="text-vare-purple text-xl font-black">{cs.s1}</span><p className="text-black/55 dark:text-white/50 text-xs mt-0.5">{cs.s1l}</p></div>
+                    <div><span className="text-vare-purple text-xl font-black">{cs.s2}</span><p className="text-black/55 dark:text-white/50 text-xs mt-0.5">{cs.s2l}</p></div>
                   </div>
                   <div className="pt-4 border-t border-gray-100 dark:border-white/[0.04]">
-                    <p className="text-black/40 dark:text-white/30 text-[12px] italic leading-[1.6]">{cs.q}</p>
-                    <p className="text-black/25 dark:text-white/15 text-[10px] mt-2">— {cs.qa}</p>
+                    <p className="text-black/60 dark:text-white/55 text-[13px] italic leading-[1.6]">{cs.q}</p>
+                    <p className="text-black/55 dark:text-white/45 text-xs mt-2">— {cs.qa}</p>
                   </div>
                 </div>
               </div>
@@ -549,14 +549,14 @@ export default function ShopifyLayout({ service }: { service: ServiceData }) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div className="sp-fade">
-              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-6">
+              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
                 <span className="w-2 h-2 rounded-full bg-vare-purple" /><span className="text-vare-purple">Built for Search and AI</span>
               </span>
               <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15] mb-6">A Fast Shopify Store <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Is Also a More Visible One</span></h2>
-              <p className="text-black/50 dark:text-white/45 text-[15px] leading-[1.75] mb-8">Page speed, clean markup, and structured content aren&apos;t just user-experience concerns — they&apos;re direct inputs into how well a store ranks and whether AI shopping assistants can parse it accurately. A Shopify build done right gives our SEO team a foundation to build on instead of technical debt to work around.</p>
+              <p className="text-black/65 dark:text-white/60 text-base leading-[1.75] mb-8">Page speed, clean markup, and structured content aren&apos;t just user-experience concerns — they&apos;re direct inputs into how well a store ranks and whether AI shopping assistants can parse it accurately. A Shopify build done right gives our SEO team a foundation to build on instead of technical debt to work around.</p>
               <div className="space-y-3">
                 {['Clean, semantic markup from the theme up','Product & FAQ schema implemented by default','Coordinated with our SEO & content teams','Core Web Vitals benchmarked at launch'].map((item,i) => (
-                  <div key={i} className="flex items-center gap-3"><CheckCircle className="w-4 h-4 text-vare-purple flex-shrink-0" /><span className="text-black/50 dark:text-white/40 text-sm">{item}</span></div>
+                  <div key={i} className="flex items-center gap-3"><CheckCircle className="w-4 h-4 text-vare-purple flex-shrink-0" /><span className="text-black/65 dark:text-white/55 text-sm">{item}</span></div>
                 ))}
               </div>
             </div>
@@ -586,11 +586,11 @@ export default function ShopifyLayout({ service }: { service: ServiceData }) {
       <section className="py-24 sm:py-28 bg-white dark:bg-[#0a0e1a]">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="sp-fade text-center mb-12">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-6">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
               <span className="w-2 h-2 rounded-full bg-vare-pink" /><span className="text-vare-pink">Questions &amp; Answers</span>
             </span>
             <h2 className="text-2xl md:text-3xl font-black text-black dark:text-white">Shopify Development <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">FAQ</span></h2>
-            <p className="text-black/40 dark:text-white/40 mt-3 text-sm">Straight answers to the questions we hear most often from new clients.</p>
+            <p className="text-black/60 dark:text-white/60 mt-3 text-sm">Straight answers to the questions we hear most often from new clients.</p>
           </div>
           <div className="divide-y divide-gray-200 dark:divide-white/[0.06]">
             {[
@@ -603,11 +603,11 @@ export default function ShopifyLayout({ service }: { service: ServiceData }) {
             ].map((faq,i) => (
               <div key={i} className="sp-fade">
                 <button onClick={() => setOpenFaq(openFaq === i ? null : i)} className="w-full flex items-center justify-between gap-4 py-6 text-left">
-                  <span className={`text-sm font-bold transition-colors ${openFaq === i ? 'text-vare-purple' : 'text-black dark:text-white'}`}>{faq.q}</span>
+                  <span className={`text-base font-bold transition-colors ${openFaq === i ? 'text-vare-purple' : 'text-black dark:text-white'}`}>{faq.q}</span>
                   <span className={`text-vare-purple transition-transform duration-300 flex-shrink-0 ${openFaq === i ? 'rotate-45' : ''}`}>+</span>
                 </button>
                 <div className={`overflow-hidden transition-all duration-500 ${openFaq === i ? 'max-h-96 opacity-100 pb-6' : 'max-h-0 opacity-0'}`}>
-                  <p className="text-black/45 dark:text-white/40 text-[13px] leading-[1.7]">{faq.a}</p>
+                  <p className="text-black/60 dark:text-white/60 text-base leading-[1.7]">{faq.a}</p>
                 </div>
               </div>
             ))}
@@ -621,16 +621,16 @@ export default function ShopifyLayout({ service }: { service: ServiceData }) {
           <div className="rounded-[2rem] bg-gradient-to-br from-gray-100 via-gray-50 to-white dark:from-[#0d1225] dark:via-[#0a0e1a] dark:to-[#0a0e1a] border border-gray-200 dark:border-white/[0.06] relative overflow-hidden">
             <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-vare-purple/[0.06] dark:bg-vare-purple/[0.08] rounded-full blur-[150px]" />
             <div className="relative z-10 py-16 sm:py-20 px-8 sm:px-12 md:px-20 text-center">
-              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-8"><span className="w-2 h-2 rounded-full bg-vare-purple" /><span className="text-vare-purple">Start Building</span></span>
-              <h2 className="text-3xl md:text-[2.75rem] font-black text-black dark:text-white mb-6 leading-[1.15]">Find Out What&apos;s Actually <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light">Slowing Your Shopify Store Down</span></h2>
-              <p className="text-black/40 dark:text-white/40 max-w-xl mx-auto mb-10 text-[15px] leading-relaxed">Get a free theme and app audit and see exactly which apps, theme issues, and configuration problems are costing you speed and sales.</p>
+              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-8"><span className="w-2 h-2 rounded-full bg-vare-purple" /><span className="text-vare-purple">Start Building</span></span>
+              <h2 className="text-4xl md:text-5xl font-black text-black dark:text-white mb-6 leading-[1.15]">Find Out What&apos;s Actually <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light">Slowing Your Shopify Store Down</span></h2>
+              <p className="text-black/60 dark:text-white/60 max-w-xl mx-auto mb-10 text-base leading-relaxed">Get a free theme and app audit and see exactly which apps, theme issues, and configuration problems are costing you speed and sales.</p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Link href="/contact" className="px-10 py-4 bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light text-white font-bold text-sm rounded-full hover:shadow-[0_10px_40px_rgba(99,53,133,0.35)] transition-all hover:-translate-y-0.5">Get a Free Shopify Audit</Link>
                 <Link href="/contact" className="px-10 py-4 bg-transparent text-black/80 dark:text-white/80 font-bold text-sm rounded-full border border-gray-300 dark:border-white/15 hover:bg-gray-100 dark:hover:bg-white/5 transition-all">Talk to Our Team</Link>
               </div>
               <div className="flex items-center justify-center gap-6 mt-8">
                 {['Free Theme & App Audit','Transparent Timeline','No Long-Term Lock-In'].map((t,i) => (
-                  <span key={i} className="text-black/25 dark:text-white/20 text-[11px]">{t}</span>
+                  <span key={i} className="text-black/50 dark:text-white/45 text-xs">{t}</span>
                 ))}
               </div>
             </div>

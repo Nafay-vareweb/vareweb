@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useEffect, useRef, useState, useMemo } from 'react';
 import Link from 'next/link';
@@ -82,7 +82,7 @@ export default function BlogListingClient({ blogs }: BlogListingClientProps) {
             <h1 className="hero-anim text-4xl sm:text-5xl md:text-6xl font-black text-black dark:text-white leading-tight mb-6 opacity-0">
               Insights &amp; <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Resources</span>
             </h1>
-            <p className="hero-anim text-black/50 dark:text-white/50 text-lg max-w-xl mx-auto opacity-0">
+            <p className="hero-anim text-black/70 dark:text-white/65 text-lg max-w-xl mx-auto opacity-0">
               Expert articles on web design, SEO, digital marketing, and technology.
             </p>
           </div>
@@ -109,7 +109,7 @@ export default function BlogListingClient({ blogs }: BlogListingClientProps) {
                       <span className="text-black/30 dark:text-white/30 text-xs">{formatDate(featured.publishedAt)}</span>
                     </div>
                     <h2 className="text-2xl md:text-3xl font-black text-black dark:text-white mb-4 group-hover:text-vare-purple transition-colors leading-tight">{featured.title}</h2>
-                    <p className="text-black/50 dark:text-white/50 text-sm leading-relaxed mb-6 line-clamp-3">{featured.excerpt}</p>
+                    <p className="text-black/75 dark:text-white/70 text-base leading-relaxed mb-6 line-clamp-3">{featured.excerpt}</p>
                     <span className="inline-flex items-center text-vare-purple text-sm font-bold group-hover:gap-3 gap-2 transition-all">
                       Read Article <ArrowRight className="w-4 h-4" />
                     </span>
@@ -131,7 +131,7 @@ export default function BlogListingClient({ blogs }: BlogListingClientProps) {
                   className={`flex-shrink-0 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all ${
                     activeFilter === cat
                       ? 'bg-vare-purple text-white'
-                      : 'bg-gray-100 dark:bg-white/[0.04] text-black/50 dark:text-white/50 border border-gray-200 dark:border-white/[0.06] hover:bg-gray-200 dark:hover:bg-white/[0.08]'
+                      : 'bg-gray-100 dark:bg-white/[0.04] text-black/70 dark:text-white/65 border border-gray-200 dark:border-white/[0.06] hover:bg-gray-200 dark:hover:bg-white/[0.08]'
                   }`}
                 >
                   {cat}
@@ -162,7 +162,7 @@ export default function BlogListingClient({ blogs }: BlogListingClientProps) {
                           <div className="w-1 h-8 rounded-full bg-vare-purple" />
                           <div>
                             <h2 className="text-2xl font-black text-black dark:text-white">{cat}</h2>
-                            <p className="text-black/40 dark:text-white/40 text-xs mt-0.5">{posts.length} article{posts.length !== 1 ? 's' : ''}</p>
+                            <p className="text-black/60 dark:text-white/60 text-xs mt-0.5">{posts.length} article{posts.length !== 1 ? 's' : ''}</p>
                           </div>
                         </div>
                         <button
@@ -202,14 +202,14 @@ export default function BlogListingClient({ blogs }: BlogListingClientProps) {
                   <div className="w-1 h-8 rounded-full bg-vare-purple" />
                   <div>
                     <h2 className="text-2xl font-black text-black dark:text-white">{activeFilter}</h2>
-                    <p className="text-black/40 dark:text-white/40 text-xs mt-0.5">{filteredBlogs.length} article{filteredBlogs.length !== 1 ? 's' : ''}</p>
+                    <p className="text-black/60 dark:text-white/60 text-xs mt-0.5">{filteredBlogs.length} article{filteredBlogs.length !== 1 ? 's' : ''}</p>
                   </div>
                 </div>
 
                 {filteredBlogs.length === 0 ? (
                   <div className="text-center py-20 rounded-2xl border-2 border-dashed border-gray-200 dark:border-white/[0.08]">
                     <FileText className="w-12 h-12 text-black/10 dark:text-white/10 mx-auto mb-4" />
-                    <p className="text-black/40 dark:text-white/40 text-sm">No articles in this category yet.</p>
+                    <p className="text-black/60 dark:text-white/60 text-sm">No articles in this category yet.</p>
                   </div>
                 ) : (
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -299,7 +299,7 @@ function BlogCard({ blog, formatDate }: { blog: BlogPost; formatDate: (d?: strin
           </span>
         </div>
         <h3 className="text-base font-bold text-black dark:text-white mb-2 group-hover:text-vare-purple transition-colors line-clamp-2 leading-snug">{blog.title}</h3>
-        <p className="text-black/40 dark:text-white/40 text-xs leading-relaxed line-clamp-2">{blog.excerpt}</p>
+        <p className="text-black/60 dark:text-white/60 text-xs leading-relaxed line-clamp-2">{blog.excerpt}</p>
       </div>
     </Link>
   );

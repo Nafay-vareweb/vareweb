@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
@@ -198,8 +198,8 @@ const services = [
   },
   {
     icon: Cloud,
-    title: 'Cloud Solutions & Hosting',
-    slug: 'cloud-solutions-hosting',
+    title: 'Hosting Solutions',
+    slug: 'hosting-solutions',
     category: 'Web Development',
     desc: 'Ensure your digital infrastructure is fast, secure, and scalable with our comprehensive cloud solutions and managed hosting services. We architect cloud environments that handle traffic spikes gracefully and keep your applications running 24/7.',
     desc2: 'From AWS and Google Cloud to specialized hosting configurations, we optimize your infrastructure for performance, security, and cost efficiency.',
@@ -537,7 +537,7 @@ export default function ServicesPage() {
                   className={`flex-shrink-0 px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all ${
                     activeTab === cat
                       ? 'bg-vare-purple text-white shadow-md shadow-vare-purple/20'
-                      : 'bg-gray-100 dark:bg-white/[0.04] text-black/50 dark:text-white/50 border border-gray-200 dark:border-white/[0.06] hover:bg-gray-200 dark:hover:bg-white/[0.08]'
+                      : 'bg-gray-100 dark:bg-white/[0.04] text-black/70 dark:text-white/65 border border-gray-200 dark:border-white/[0.06] hover:bg-gray-200 dark:hover:bg-white/[0.08]'
                   }`}
                 >
                   {cat}
@@ -560,7 +560,7 @@ export default function ServicesPage() {
               <h2 className="text-4xl md:text-5xl lg:text-6xl font-black text-black dark:text-white mb-8 tracking-tighter">
                 Comprehensive <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple-light to-blue-400">Digital Architecture</span>
               </h2>
-              <p className="text-black/40 dark:text-white/40 max-w-2xl mx-auto text-lg md:text-xl font-medium leading-relaxed">
+              <p className="text-black/60 dark:text-white/60 max-w-2xl mx-auto text-lg md:text-xl font-medium leading-relaxed">
                 We deliver a paradigm shift in digital execution, blending creative supremacy with Tier-1 technical performance.
               </p>
             </div>
@@ -577,13 +577,13 @@ export default function ServicesPage() {
                   <h3 className="text-2xl font-black text-black dark:text-white mb-5 tracking-tight group-hover:text-vare-purple-light transition-colors duration-500 leading-tight">
                     {service.title}
                   </h3>
-                  <p className="text-black/40 dark:text-white/40 text-sm font-medium leading-relaxed mb-8 line-clamp-3">
+                  <p className="text-black/60 dark:text-white/60 text-base font-medium leading-relaxed mb-8 line-clamp-3">
                     {service.desc}
                   </p>
                   
                   <ul className="space-y-4 mb-10 flex-1">
                     {service.features.map((feature, j) => (
-                      <li key={j} className="flex items-start text-sm text-black/50 dark:text-white/50 group/item">
+                      <li key={j} className="flex items-start text-base text-black/70 dark:text-white/65 group/item">
                         <div className="w-5 h-5 rounded-full bg-vare-purple/10 flex items-center justify-center mr-3 mt-0.5 flex-shrink-0 group-hover/item:scale-110 transition-transform">
                           <CheckCircle className="w-3 h-3 text-vare-purple-light" />
                         </div>
@@ -615,7 +615,7 @@ export default function ServicesPage() {
               <h2 className="text-4xl md:text-5xl lg:text-7xl font-black text-black dark:text-white mb-8 tracking-tighter">
                 Strategic <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-gold to-yellow-300">Methodology</span>
               </h2>
-              <p className="text-black/40 dark:text-white/40 max-w-2xl mx-auto text-lg md:text-xl font-medium">
+              <p className="text-black/60 dark:text-white/60 max-w-2xl mx-auto text-lg md:text-xl font-medium">
                 Our elite operational cycle guarantees precision delivery across every engagement vector.
               </p>
             </div>
@@ -630,7 +630,7 @@ export default function ServicesPage() {
                     <step.icon className="w-7 h-7 text-white" />
                   </div>
                   <h3 className="text-2xl font-black text-black dark:text-white mb-4 tracking-tight leading-tight">{step.title}</h3>
-                  <p className="text-black/40 dark:text-white/40 text-sm font-medium leading-relaxed">{step.desc}</p>
+                  <p className="text-black/60 dark:text-white/60 text-base font-medium leading-relaxed">{step.desc}</p>
                 </div>
               ))}
             </div>
@@ -648,7 +648,7 @@ export default function ServicesPage() {
               <h2 className="text-4xl md:text-5xl lg:text-6xl font-black text-black dark:text-white mb-8 tracking-tighter">
                 Our <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple-light to-blue-400">Technology Stack</span>
               </h2>
-              <p className="text-black/40 dark:text-white/40 max-w-2xl mx-auto text-lg md:text-xl font-medium">
+              <p className="text-black/60 dark:text-white/60 max-w-2xl mx-auto text-lg md:text-xl font-medium">
                 We leverage a Tier-1 modular tech stack designed for peak performance and infinite scalability.
               </p>
             </div>
@@ -671,7 +671,7 @@ export default function ServicesPage() {
                       {category.technologies.map((tech, j) => (
                         <span
                           key={j}
-                          className="px-4 py-2 rounded-xl bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-black/50 dark:text-white/50 text-xs font-bold uppercase tracking-widest hover:border-vare-purple-light/40 hover:text-vare-purple-light dark:hover:text-white transition-all duration-300"
+                          className="px-4 py-2 rounded-xl bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-black/70 dark:text-white/65 text-xs font-bold uppercase tracking-widest hover:border-vare-purple-light/40 hover:text-vare-purple-light dark:hover:text-white transition-all duration-300"
                         >
                           {tech}
                         </span>
@@ -697,7 +697,7 @@ export default function ServicesPage() {
               <h2 className="text-3xl md:text-4xl lg:text-5xl font-black text-black dark:text-white mb-6">
                 Proven <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Impact</span>
               </h2>
-              <p className="text-black/40 dark:text-white/40 max-w-xl mx-auto text-base sm:text-lg">
+              <p className="text-black/60 dark:text-white/60 max-w-xl mx-auto text-base sm:text-lg">
                 Real metrics from recent client engagements.
               </p>
             </div>
@@ -722,11 +722,11 @@ export default function ServicesPage() {
                   <div className="p-8 sm:p-10 flex flex-col justify-center">
                     <div className="flex flex-wrap gap-1.5 mb-4">
                       {caseStudies[0].tags.map((tag, j) => (
-                        <span key={j} className="px-2.5 py-1 rounded-full bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/[0.08] text-black/40 dark:text-white/40 text-[9px] font-bold uppercase tracking-wider">{tag}</span>
+                        <span key={j} className="px-2.5 py-1 rounded-full bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/[0.08] text-black/60 dark:text-white/60 text-[9px] font-bold uppercase tracking-wider">{tag}</span>
                       ))}
                     </div>
                     <h3 className="text-xl sm:text-2xl font-black text-black dark:text-white mb-3 tracking-tight">{caseStudies[0].title}</h3>
-                    <p className="text-black/40 dark:text-white/40 text-sm leading-relaxed mb-6">{caseStudies[0].description}</p>
+                    <p className="text-black/60 dark:text-white/60 text-base leading-relaxed mb-6">{caseStudies[0].description}</p>
                     <Link href="/portfolio" className="inline-flex items-center gap-2 text-vare-purple text-sm font-bold hover:text-vare-purple-light transition-colors">
                       View case study <ArrowRight className="w-4 h-4" />
                     </Link>
@@ -741,11 +741,11 @@ export default function ServicesPage() {
                 <div key={i} className="case-card group rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-white dark:bg-white/[0.02] shadow-sm dark:shadow-none p-6 sm:p-8 hover:border-vare-purple/20 dark:hover:border-white/10 transition-all flex flex-col">
                   <div className="flex flex-wrap gap-1.5 mb-4">
                     {study.tags.map((tag, j) => (
-                      <span key={j} className="px-2.5 py-1 rounded-full bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/[0.08] text-black/40 dark:text-white/40 text-[9px] font-bold uppercase tracking-wider">{tag}</span>
+                      <span key={j} className="px-2.5 py-1 rounded-full bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/[0.08] text-black/60 dark:text-white/60 text-[9px] font-bold uppercase tracking-wider">{tag}</span>
                     ))}
                   </div>
                   <h3 className="text-lg sm:text-xl font-black text-black dark:text-white mb-2 tracking-tight">{study.title}</h3>
-                  <p className="text-black/40 dark:text-white/40 text-sm leading-relaxed mb-6">{study.description}</p>
+                  <p className="text-black/60 dark:text-white/60 text-base leading-relaxed mb-6">{study.description}</p>
                   <div className="mt-auto">
                     <div className="flex items-baseline gap-5 sm:gap-8 pt-5 border-t border-gray-100 dark:border-white/[0.05]">
                       {study.stats.map((stat, j) => (
@@ -779,7 +779,7 @@ export default function ServicesPage() {
               <h2 className="text-4xl md:text-5xl lg:text-6xl font-black text-black dark:text-white mb-8 tracking-tighter">
                 Industries <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple-light to-blue-400">We Serve</span>
               </h2>
-              <p className="text-black/40 dark:text-white/40 max-w-2xl mx-auto text-lg md:text-xl font-medium">
+              <p className="text-black/60 dark:text-white/60 max-w-2xl mx-auto text-lg md:text-xl font-medium">
                 Deep-domain intelligence across the world's most critical sectors.
               </p>
             </div>
@@ -796,7 +796,7 @@ export default function ServicesPage() {
                   <h3 className="text-lg font-black text-black dark:text-white mb-3 group-hover:text-vare-purple-light transition-colors duration-500 leading-tight">
                     {industry.name}
                   </h3>
-                  <p className="text-black/40 dark:text-white/40 text-sm font-medium leading-relaxed">{industry.description}</p>
+                  <p className="text-black/60 dark:text-white/60 text-base font-medium leading-relaxed">{industry.description}</p>
                 </div>
               ))}
             </div>
@@ -816,7 +816,7 @@ export default function ServicesPage() {
                 <h2 className="text-5xl md:text-7xl lg:text-8xl font-black text-black dark:text-white mb-10 tracking-tighter leading-[0.85]">
                   Ready to Build <br /><span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-gold via-yellow-300 to-yellow-500">The Future?</span>
                 </h2>
-                <p className="text-black/40 dark:text-white/40 text-lg md:text-xl max-w-3xl mx-auto mb-16 font-medium leading-relaxed">
+                <p className="text-black/60 dark:text-white/60 text-lg md:text-xl max-w-3xl mx-auto mb-16 font-medium leading-relaxed">
                   Our team of digital architects is ready to transform your vision into an elite digital ecosystem. Let&apos;s start the conversation.
                 </p>
                 <div className="flex flex-col sm:flex-row gap-8 justify-center items-center">

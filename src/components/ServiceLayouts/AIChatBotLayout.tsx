@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useEffect, useRef, useState } from 'react';
 import { ServiceData } from '../../app/services/[slug]/data';
@@ -638,11 +638,11 @@ export default function AIChatBotLayout({ service }: { service: ServiceData }) {
                       <div className="flex flex-wrap items-center gap-2">
                         <button onClick={togglePlayPause} className="px-3 py-2 rounded-lg bg-white/6 text-white flex items-center gap-2">
                           {isPlaying && !isPaused ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
-                          <span className="text-[12px]">{isPlaying && !isPaused ? 'Pause' : 'Play'}</span>
+                          <span className="text-[13px]">{isPlaying && !isPaused ? 'Pause' : 'Play'}</span>
                         </button>
                         <button onClick={stopSpeech} className="px-3 py-2 rounded-lg bg-white/6 text-white flex items-center gap-2">
                           <Square className="w-4 h-4" />
-                          <span className="text-[12px]">Stop</span>
+                          <span className="text-[13px]">Stop</span>
                         </button>
                         {recognitionSupported ? (
                           <button
@@ -650,7 +650,7 @@ export default function AIChatBotLayout({ service }: { service: ServiceData }) {
                             className={`px-3 py-2 rounded-lg bg-white/6 text-white flex items-center gap-2`}
                           >
                             <Mic className="w-4 h-4" />
-                            <span className="text-[12px]">{isRecording ? 'Listening' : 'Speak'}</span>
+                            <span className="text-[13px]">{isRecording ? 'Listening' : 'Speak'}</span>
                           </button>
                         ) : mediaSupported ? (
                           <button
@@ -658,7 +658,7 @@ export default function AIChatBotLayout({ service }: { service: ServiceData }) {
                             className={`px-3 py-2 rounded-lg bg-white/6 text-white flex items-center gap-2`}
                           >
                             <Mic className="w-4 h-4" />
-                            <span className="text-[12px]">{isAudioRecording ? 'Recording' : 'Record'}</span>
+                            <span className="text-[13px]">{isAudioRecording ? 'Recording' : 'Record'}</span>
                           </button>
                         ) : (
                           <div className="text-xs text-white/40">Mic unsupported</div>

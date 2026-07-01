@@ -224,10 +224,10 @@ export default function ServiceDetailClient({ slug }: ServiceDetailClientProps) 
                   Service <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple-light to-blue-400">Architecture</span>
                 </h2>
                 <div className="space-y-8">
-                  <p className="ov-anim text-gray-500 dark:text-white/50 text-lg md:text-xl font-medium leading-relaxed opacity-0">
+                  <p className="ov-anim text-gray-700 dark:text-white/70 text-lg md:text-xl font-medium leading-relaxed opacity-0">
                     {service.overviewP1}
                   </p>
-                  <p className="ov-anim text-gray-400 dark:text-white/40 text-base md:text-lg font-medium leading-relaxed opacity-0">
+                  <p className="ov-anim text-gray-600 dark:text-white/60 text-base md:text-lg font-medium leading-relaxed opacity-0">
                     {service.overviewP2}
                   </p>
                 </div>
@@ -286,7 +286,7 @@ export default function ServiceDetailClient({ slug }: ServiceDetailClientProps) 
                   <h3 className="text-xl font-black text-black dark:text-white mb-4 group-hover:text-vare-purple-light transition-colors duration-500 tracking-tight leading-tight">
                     {feat.title}
                   </h3>
-                  <p className="text-gray-500 dark:text-white/50 text-sm md:text-base font-medium leading-relaxed">{feat.desc}</p>
+                  <p className="text-gray-700 dark:text-white/70 text-base font-medium leading-relaxed">{feat.desc}</p>
                 </div>
               ))}
             </div>
@@ -320,7 +320,7 @@ export default function ServiceDetailClient({ slug }: ServiceDetailClientProps) 
                       <step.icon className="w-6 h-6 text-white" />
                     </div>
                     <h3 className="text-xl font-black text-black dark:text-white mb-4 tracking-tight leading-tight">{step.title}</h3>
-                    <p className="text-gray-500 dark:text-white/50 text-sm md:text-base font-medium leading-relaxed">{step.desc}</p>
+                    <p className="text-gray-700 dark:text-white/70 text-base font-medium leading-relaxed">{step.desc}</p>
                   </div>
                 </div>
               ))}

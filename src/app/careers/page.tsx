@@ -1,4 +1,4 @@
-'use client'
+﻿'use client'
 
 import { useState, useEffect, useRef } from 'react'
 import gsap from 'gsap'
@@ -284,7 +284,7 @@ export default function CareersPage() {
             <h2 className="text-4xl md:text-6xl font-black text-black dark:text-white mb-8 ">
               Why You&apos;ll <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple-light to-blue-400">Excel Here</span>
             </h2>
-            <p className="text-black/40 dark:text-white/40 max-w-2xl mx-auto text-lg md:text-xl font-medium">
+            <p className="text-black/60 dark:text-white/60 max-w-2xl mx-auto text-lg md:text-xl font-medium">
               We provide the tools, the trust, and the trajectory for you to do the best work of your life.
             </p>
           </div>
@@ -296,7 +296,7 @@ export default function CareersPage() {
                   <perk.icon className="h-8 w-8 text-vare-purple-light group-hover:text-white transition-colors" />
                 </div>
                 <h3 className="text-2xl font-black text-black dark:text-white mb-4 tracking-tight">{perk.title}</h3>
-                <p className="text-black/40 dark:text-white/40 text-base leading-relaxed font-medium">{perk.description}</p>
+                <p className="text-black/60 dark:text-white/60 text-base leading-relaxed font-medium">{perk.description}</p>
               </div>
             ))}
           </div>
@@ -322,7 +322,7 @@ export default function CareersPage() {
               <p className="text-black/30 dark:text-white/30 max-w-md mx-auto mb-12 font-medium uppercase text-xs tracking-widest">Register for the talent pool below</p>
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 max-w-4xl mx-auto px-10">
                 {['Engineering', 'Design', 'Marketing', 'Systems'].map((dept) => (
-                  <div key={dept} className="flex items-center justify-center gap-3 px-6 py-4 rounded-2xl bg-gray-50 dark:bg-white/5 text-sm font-black text-black/40 dark:text-white/40 uppercase  border border-gray-200 dark:border-white/5">
+                  <div key={dept} className="flex items-center justify-center gap-3 px-6 py-4 rounded-2xl bg-gray-50 dark:bg-white/5 text-sm font-black text-black/60 dark:text-white/60 uppercase  border border-gray-200 dark:border-white/5">
                     <Sparkles className="w-4 h-4 text-vare-purple-light opacity-30" />
                     {dept}
                   </div>
@@ -338,7 +338,7 @@ export default function CareersPage() {
                       <div className="flex-1">
                         <div className="flex items-center gap-4 mb-4 flex-wrap">
                           <h3 className="text-2xl md:text-3xl font-black text-black dark:text-white tracking-tight">{job.title}</h3>
-                          <Badge className={`${typeColors[job.type] || 'bg-gray-100 dark:bg-white/5 text-black/40 dark:text-white/40'} text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full`}>
+                          <Badge className={`${typeColors[job.type] || 'bg-gray-100 dark:bg-white/5 text-black/60 dark:text-white/60'} text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full`}>
                             {job.type}
                           </Badge>
                         </div>
@@ -353,7 +353,7 @@ export default function CareersPage() {
                           onClick={() => setExpandedJob(expandedJob === job.id ? null : job.id)} 
                           variant="ghost" 
                           size="lg" 
-                          className="h-16 w-16 rounded-2xl bg-gray-100 dark:bg-white/5 text-black/50 dark:text-white/50 hover:text-black dark:hover:text-white hover:bg-gray-200 dark:hover:bg-white/10"
+                          className="h-16 w-16 rounded-2xl bg-gray-100 dark:bg-white/5 text-black/70 dark:text-white/65 hover:text-black dark:hover:text-white hover:bg-gray-200 dark:hover:bg-white/10"
                         >
                           {expandedJob === job.id ? <ChevronUp className="h-6 w-6" /> : <ChevronDown className="h-6 w-6" />}
                         </Button>
@@ -371,11 +371,11 @@ export default function CareersPage() {
                       <div className="grid md:grid-cols-2 gap-10">
                         <div>
                           <h4 className="font-black text-black/80 dark:text-white/80 uppercase text-xs tracking-[0.3em] mb-6">Mission Description</h4>
-                          <div className="text-base text-black/50 dark:text-white/50 whitespace-pre-wrap leading-relaxed font-medium bg-gray-50 dark:bg-white/[0.03] rounded-3xl p-8 border border-gray-200 dark:border-white/5">{job.description}</div>
+                          <div className="text-base text-black/70 dark:text-white/65 whitespace-pre-wrap leading-relaxed font-medium bg-gray-50 dark:bg-white/[0.03] rounded-3xl p-8 border border-gray-200 dark:border-white/5">{job.description}</div>
                         </div>
                         <div>
                           <h4 className="font-black text-black/80 dark:text-white/80 uppercase text-xs tracking-[0.3em] mb-6">Requirements</h4>
-                          <div className="text-base text-black/50 dark:text-white/50 whitespace-pre-wrap leading-relaxed font-medium bg-gray-50 dark:bg-white/[0.03] rounded-3xl p-8 border border-gray-200 dark:border-white/5">{job.requirements}</div>
+                          <div className="text-base text-black/70 dark:text-white/65 whitespace-pre-wrap leading-relaxed font-medium bg-gray-50 dark:bg-white/[0.03] rounded-3xl p-8 border border-gray-200 dark:border-white/5">{job.requirements}</div>
                         </div>
                       </div>
                     </div>
@@ -397,7 +397,7 @@ export default function CareersPage() {
             <h2 className="text-4xl md:text-6xl font-black text-black dark:text-white mb-8 ">
               Inside the <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple-light to-blue-400">VareWeb Squad</span>
             </h2>
-            <p className="text-black/40 dark:text-white/40 max-w-2xl mx-auto text-lg md:text-xl font-medium">
+            <p className="text-black/60 dark:text-white/60 max-w-2xl mx-auto text-lg md:text-xl font-medium">
               Real stories from the architects of our digital future.
             </p>
           </div>
@@ -421,7 +421,7 @@ export default function CareersPage() {
                 </blockquote>
                 <div className="border-t border-gray-200 dark:border-white/5 pt-8">
                   <p className="font-black text-xl text-black dark:text-white tracking-tight">{testimonial.name}</p>
-                  <p className="text-black/40 dark:text-white/40 text-[10px] font-black uppercase tracking-widest mt-1">{testimonial.role}</p>
+                  <p className="text-black/60 dark:text-white/60 text-[10px] font-black uppercase tracking-widest mt-1">{testimonial.role}</p>
                   <p className="text-vare-purple-light text-[10px] font-black uppercase tracking-[0.2em] mt-2">{testimonial.tenure}</p>
                 </div>
               </div>
@@ -440,7 +440,7 @@ export default function CareersPage() {
             <h2 className="text-4xl md:text-6xl font-black text-black dark:text-white mb-8  leading-none">
               Life at <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple-light to-blue-400">VareWeb</span>
             </h2>
-            <p className="text-black/40 dark:text-white/40 max-w-2xl mx-auto text-lg md:text-xl font-medium">
+            <p className="text-black/60 dark:text-white/60 max-w-2xl mx-auto text-lg md:text-xl font-medium">
               Beyond the code — building culture one moment at a time.
             </p>
           </div>
@@ -483,7 +483,7 @@ export default function CareersPage() {
               <h2 className="text-5xl md:text-7xl lg:text-8xl font-black text-black dark:text-white mb-10  leading-[0.85]">
                 Ready to Join <br /><span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-gold via-yellow-300 to-yellow-500">The Frontier?</span>
               </h2>
-              <p className="text-black/40 dark:text-white/40 text-lg md:text-xl max-w-3xl mx-auto mb-16 font-medium leading-relaxed">
+              <p className="text-black/60 dark:text-white/60 text-lg md:text-xl max-w-3xl mx-auto mb-16 font-medium leading-relaxed">
                 We are always looking for outlier talent. If you don&apos;t see a perfect match, join our pool for priority notification on future mission-critical roles.
               </p>
               <div className="flex flex-col sm:flex-row gap-8 justify-center items-center">
@@ -553,7 +553,7 @@ export default function CareersPage() {
             <div className="space-y-2">
               <Label htmlFor="skills" className="text-gray-700 dark:text-white/80">Skills *</Label>
               <Input id="skills" required value={form.skills} onChange={(e) => setForm(p => ({ ...p, skills: e.target.value }))} placeholder="React, Node.js, TypeScript, UI/UX, etc." className="bg-gray-50 dark:bg-white/5 border-gray-200 dark:border-white/[0.08] text-black dark:text-white placeholder:text-gray-400 dark:placeholder:text-white/30 focus:border-vare-purple-light focus:ring-vare-purple-light/20" />
-              <p className="text-xs text-gray-400 dark:text-white/40">Separate skills with commas</p>
+              <p className="text-xs text-gray-600 dark:text-white/60">Separate skills with commas</p>
             </div>
             <div className="space-y-2">
               <Label htmlFor="coverLetter" className="text-gray-700 dark:text-white/80">Cover Letter</Label>

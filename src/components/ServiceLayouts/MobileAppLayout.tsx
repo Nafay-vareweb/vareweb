@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
@@ -44,18 +44,18 @@ export default function MobileAppLayout({ service }: { service: ServiceData }) {
             {/* Left */}
             <div>
               <div className="ma-fade mb-10">
-                <span className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em]">
+                <span className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em]">
                   <span className="w-2 h-2 rounded-full bg-vare-purple" />
                   <span className="text-black/60 dark:text-white/60">Mobile App Development</span>
                   <span className="text-black/20 dark:text-white/20 mx-1">&middot;</span>
-                  <span className="text-black/40 dark:text-white/40">2026</span>
+                  <span className="text-black/60 dark:text-white/60">2026</span>
                 </span>
               </div>
               <h1 className="ma-fade text-[clamp(2.5rem,5vw,4.5rem)] font-black text-black dark:text-white leading-[1.08] mb-8">
                 Apps Built to<br />
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light ">Launch, Rank, and Last</span>
               </h1>
-              <p className="ma-fade text-black/60 dark:text-white/45 text-[17px] leading-[1.75] mb-10 max-w-[540px]">
+              <p className="ma-fade text-black/60 dark:text-white/45 text-lg leading-[1.75] mb-10 max-w-[540px]">
                 Native iOS and Android development, or a single cross-platform codebase — built from product strategy through App Store and Play Store launch, with the backend and post-launch support to keep it running.
               </p>
               <div className="ma-fade flex flex-wrap gap-4 mb-14">
@@ -70,15 +70,15 @@ export default function MobileAppLayout({ service }: { service: ServiceData }) {
               <div className="ma-fade flex items-end gap-12">
                 <div>
                   <div className="text-[1.4rem] md:text-[2rem] font-black text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light leading-none">90+</div>
-                  <div className="text-black/30 dark:text-white/30 text-[11px] mt-1.5">Apps shipped to production</div>
+                  <div className="text-black/60 dark:text-white/55 text-xs mt-1.5">Apps shipped to production</div>
                 </div>
                 <div>
                   <div className="text-[1.4rem] md:text-[2rem] font-black text-black dark:text-white leading-none">4.7★</div>
-                  <div className="text-black/30 dark:text-white/30 text-[11px] mt-1.5">Avg. App Store rating</div>
+                  <div className="text-black/60 dark:text-white/55 text-xs mt-1.5">Avg. App Store rating</div>
                 </div>
                 <div>
                   <div className="text-[1.4rem] md:text-[2rem] font-black text-black dark:text-white leading-none">3–5mo</div>
-                  <div className="text-black/30 dark:text-white/30 text-[11px] mt-1.5">Avg. build to launch</div>
+                  <div className="text-black/60 dark:text-white/55 text-xs mt-1.5">Avg. build to launch</div>
                 </div>
               </div>
             </div>
@@ -96,7 +96,7 @@ export default function MobileAppLayout({ service }: { service: ServiceData }) {
                 <div className="rounded-[2.5rem] border-[3px] border-gray-300 dark:border-white/[0.1] bg-gray-50 dark:bg-[#0d1225] overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.12)] dark:shadow-[0_20px_60px_rgba(0,0,0,0.5)]">
                   {/* Notch + status bar */}
                   <div className="relative flex items-center justify-between px-6 pt-3 pb-1.5 bg-gray-100/50 dark:bg-white/[0.02]">
-                    <span className="text-[9px] font-semibold text-black/40 dark:text-white/30">9:41</span>
+                    <span className="text-[9px] font-semibold text-black/60 dark:text-white/55">9:41</span>
                     <div className="absolute left-1/2 -translate-x-1/2 top-1.5 w-24 h-[22px] bg-black dark:bg-white/10 rounded-full" />
                     <span className="text-[9px] text-black/30 dark:text-white/25">••• 100%</span>
                   </div>
@@ -117,7 +117,7 @@ export default function MobileAppLayout({ service }: { service: ServiceData }) {
                         </div>
                         <div className="rounded-2xl bg-gradient-to-r from-vare-purple/10 to-vare-pink/5 dark:from-vare-purple/15 dark:to-vare-pink/10 border border-vare-purple/15 dark:border-vare-purple/20 p-3 flex items-center gap-2.5">
                           <div className="w-8 h-8 rounded-full bg-vare-purple flex items-center justify-center flex-shrink-0"><Zap className="w-4 h-4 text-white" /></div>
-                          <div className="flex-1 min-w-0"><div className="text-[10px] font-bold text-black dark:text-white">Push notification</div><div className="text-[9px] text-black/40 dark:text-white/35">New update available</div></div>
+                          <div className="flex-1 min-w-0"><div className="text-[10px] font-bold text-black dark:text-white">Push notification</div><div className="text-[9px] text-black/60 dark:text-white/55">New update available</div></div>
                         </div>
                       </>)}
 
@@ -134,7 +134,7 @@ export default function MobileAppLayout({ service }: { service: ServiceData }) {
                               <span className="text-[10px] font-bold text-black dark:text-white">{r.name}</span>
                               <div className="flex gap-0.5">{Array.from({length: r.stars}).map((_, j) => <span key={j} className="text-amber-400 text-[8px]">★</span>)}</div>
                             </div>
-                            <p className="text-[9px] text-black/40 dark:text-white/35 ">&ldquo;{r.text}&rdquo;</p>
+                            <p className="text-[9px] text-black/60 dark:text-white/55 ">&ldquo;{r.text}&rdquo;</p>
                           </div>
                         ))}
                       </>)}
@@ -209,10 +209,10 @@ export default function MobileAppLayout({ service }: { service: ServiceData }) {
       <section className="py-5 border-y border-gray-200 dark:border-white/[0.04]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between">
-            <span className="text-black/20 dark:text-white/20 text-[11px] font-bold uppercase tracking-[0.2em]">Built With</span>
+            <span className="text-black/75 dark:text-white/75 text-xs font-bold uppercase tracking-[0.15em]">Built With</span>
             <div className="hidden sm:flex items-center gap-8">
               {['React Native', 'Swift', 'Kotlin', 'Flutter', 'Firebase', 'AWS'].map((name, i) => (
-                <span key={i} className="text-black/40 dark:text-white/40 text-[11px] font-bold uppercase tracking-[0.15em]">{name}</span>
+                <span key={i} className="text-black/65 dark:text-white/65 text-xs font-bold uppercase tracking-[0.15em]">{name}</span>
               ))}
             </div>
           </div>
@@ -224,22 +224,22 @@ export default function MobileAppLayout({ service }: { service: ServiceData }) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
             <div className="lg:col-span-7 ma-fade">
-              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-8">
+              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-8">
                 <span className="w-2 h-2 rounded-full bg-vare-purple" />
                 <span className="text-vare-purple">Our Approach</span>
               </span>
-              <h2 className="text-3xl md:text-[2.75rem] font-black text-black dark:text-white leading-[1.15] mb-8">
+              <h2 className="text-4xl md:text-5xl font-black text-black dark:text-white leading-[1.15] mb-8">
                 Native vs. Cross-Platform Is the First{' '}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light ">Decision That Actually Matters</span>
               </h2>
-              <div className="space-y-6 text-[15px] leading-[1.85]">
-                <p className="text-black/50 dark:text-white/50">
+              <div className="space-y-6 text-base leading-[1.85]">
+                <p className="text-black/70 dark:text-white/65">
                   Nearly every app project starts with the same fork in the road: build natively for iOS and Android separately, or build once with a cross-platform framework like Flutter or React Native. Agencies that only offer one approach will tell you it&apos;s always the right answer — it usually isn&apos;t.
                 </p>
-                <p className="text-black/40 dark:text-white/40">
+                <p className="text-black/60 dark:text-white/60">
                   Native development gives you the best performance and the deepest access to platform-specific features, and it&apos;s the right call for graphics-heavy, hardware-intensive, or platform-exclusive apps. Cross-platform gets you to both app stores faster and cheaper from a single codebase, and for most consumer and business apps, the user can&apos;t tell the difference.
                 </p>
-                <p className="text-black/40 dark:text-white/40">
+                <p className="text-black/60 dark:text-white/60">
                   We build both, which means our recommendation is based on your actual product and budget, not on which stack happens to be the only one we know.
                 </p>
               </div>
@@ -257,8 +257,8 @@ export default function MobileAppLayout({ service }: { service: ServiceData }) {
                   ['Higher cost, longer timeline', 'Lower cost, faster to ship'],
                 ].map(([native, cross], i) => (
                   <div key={i} className="grid grid-cols-2 divide-x divide-gray-200 dark:divide-white/[0.06] border-t border-gray-200 dark:border-white/[0.06]">
-                    <div className="px-6 py-4"><span className="text-black/35 dark:text-white/35 text-[13px] leading-snug">{native}</span></div>
-                    <div className="px-6 py-4"><span className="text-black/60 dark:text-white/60 text-[13px] leading-snug">{cross}</span></div>
+                    <div className="px-6 py-4"><span className="text-black/55 dark:text-white/50 text-sm leading-snug">{native}</span></div>
+                    <div className="px-6 py-4"><span className="text-black/60 dark:text-white/60 text-sm leading-snug">{cross}</span></div>
                   </div>
                 ))}
               </div>
@@ -272,15 +272,15 @@ export default function MobileAppLayout({ service }: { service: ServiceData }) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
             <div className="lg:col-span-7 ma-fade">
-              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-8">
+              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-8">
                 <span className="w-2 h-2 rounded-full bg-vare-purple" />
                 <span className="text-vare-purple">App Store Optimization</span>
               </span>
-              <h2 className="text-3xl md:text-[2.75rem] font-black text-black dark:text-white leading-[1.15] mb-6">
+              <h2 className="text-4xl md:text-5xl font-black text-black dark:text-white leading-[1.15] mb-6">
                 A Great App Nobody Finds{' '}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light ">Is a Great App That Fails</span>
               </h2>
-              <p className="text-black/50 dark:text-white/45 text-[15px] leading-[1.8] mb-10 max-w-[520px]">
+              <p className="text-black/65 dark:text-white/60 text-base leading-[1.8] mb-10 max-w-[520px]">
                 The App Store and Google Play are search engines in their own right — most downloads come from someone searching, not stumbling onto your app by chance. ASO is how your app gets found inside that search, and it&apos;s a discipline most development shops skip entirely, treating launch as the finish line instead of the start.
               </p>
               <div className="space-y-6">
@@ -295,8 +295,8 @@ export default function MobileAppLayout({ service }: { service: ServiceData }) {
                       <span className="text-vare-purple text-[8px] font-black">{item.tag}</span>
                     </div>
                     <div>
-                      <h3 className="text-black dark:text-white font-bold text-[15px]">{item.title}</h3>
-                      <p className="text-black/40 dark:text-white/40 text-[13px] mt-1">{item.desc}</p>
+                      <h3 className="text-black dark:text-white font-bold text-base">{item.title}</h3>
+                      <p className="text-black/60 dark:text-white/60 text-sm mt-1">{item.desc}</p>
                     </div>
                   </div>
                 ))}
@@ -305,7 +305,7 @@ export default function MobileAppLayout({ service }: { service: ServiceData }) {
             <div className="lg:col-span-5 ma-fade">
               <div className="rounded-2xl border border-gray-200 dark:border-white/[0.08] overflow-hidden">
                 <div className="px-6 py-4 border-b border-gray-200 dark:border-white/[0.06]">
-                  <span className="text-black/50 dark:text-white/40 text-[10px] font-bold uppercase tracking-[0.15em]">Store Listing Health</span>
+                  <span className="text-black/65 dark:text-white/55 text-[10px] font-bold uppercase tracking-[0.15em]">Store Listing Health</span>
                 </div>
                 <div className="divide-y divide-gray-200 dark:divide-white/[0.06]">
                   {[
@@ -331,15 +331,15 @@ export default function MobileAppLayout({ service }: { service: ServiceData }) {
       <section className="py-24 sm:py-28 bg-gray-50 dark:bg-[#0d1225]/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="ma-fade mb-14">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-8">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-8">
               <span className="w-2 h-2 rounded-full bg-vare-purple" />
               <span className="text-vare-purple">Platform Specialties</span>
             </span>
-            <h2 className="text-3xl md:text-[2.75rem] font-black text-black dark:text-white leading-[1.15] mb-5">
+            <h2 className="text-4xl md:text-5xl font-black text-black dark:text-white leading-[1.15] mb-5">
               The Right Stack{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light ">For Your Product</span>
             </h2>
-            <p className="text-black/40 dark:text-white/40 max-w-2xl text-[15px]">Platform choice shapes cost, timeline, and performance ceiling. We scope the right one for your specific app, not our specialty.</p>
+            <p className="text-black/60 dark:text-white/60 max-w-2xl text-base">Platform choice shapes cost, timeline, and performance ceiling. We scope the right one for your specific app, not our specialty.</p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {[
@@ -377,19 +377,19 @@ export default function MobileAppLayout({ service }: { service: ServiceData }) {
               },
             ].map((item, i) => (
               <div key={i} className="ma-fade group flex flex-col p-6 rounded-2xl bg-white dark:bg-white/[0.02] shadow-sm dark:shadow-none border border-gray-200 dark:border-white/[0.06] hover:border-vare-purple/30 dark:hover:border-vare-purple/15 transition-all">
-                <div className="text-[10px] text-vare-purple uppercase tracking-[0.15em] font-bold mb-2">{item.tag}</div>
-                <h3 className="text-black dark:text-white font-bold text-[15px] mb-3">{item.title}</h3>
-                <p className="text-black/35 dark:text-white/35 text-[13px] leading-[1.7] mb-5">{item.desc}</p>
+                <div className="text-xs text-vare-purple uppercase tracking-[0.15em] font-bold mb-2">{item.tag}</div>
+                <h3 className="text-black dark:text-white font-bold text-base mb-3">{item.title}</h3>
+                <p className="text-black/65 dark:text-white/60 text-base leading-[1.7] mb-5">{item.desc}</p>
                 <ul className="space-y-2 mb-auto">
                   {item.bullets.map((b, j) => (
-                    <li key={j} className="flex items-start gap-2 text-black/40 dark:text-white/40 text-[12px]">
+                    <li key={j} className="flex items-start gap-2 text-black/60 dark:text-white/60 text-[13px]">
                       <span className="text-vare-purple/60 mt-px">→</span><span>{b}</span>
                     </li>
                   ))}
                 </ul>
                 <div className="mt-6 pt-5 border-t border-gray-100 dark:border-white/[0.05]">
                   <span className="text-vare-purple text-lg font-black">{item.stat}</span>
-                  <span className="text-black/30 dark:text-white/30 text-[11px] ml-1.5">{item.statLabel}</span>
+                  <span className="text-black/55 dark:text-white/50 text-xs ml-1.5">{item.statLabel}</span>
                 </div>
               </div>
             ))}
@@ -401,15 +401,15 @@ export default function MobileAppLayout({ service }: { service: ServiceData }) {
       <section className="py-24 sm:py-28">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="ma-fade mb-14">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-8">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-8">
               <span className="w-2 h-2 rounded-full bg-vare-purple" />
               <span className="text-vare-purple">Results In The Wild</span>
             </span>
-            <h2 className="text-3xl md:text-[2.75rem] font-black text-black dark:text-white leading-[1.15] mb-5">
+            <h2 className="text-4xl md:text-5xl font-black text-black dark:text-white leading-[1.15] mb-5">
               Built, Shipped,{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light ">and Downloaded</span>
             </h2>
-            <p className="text-black/40 dark:text-white/40 max-w-2xl text-[15px]">A sample of mobile app engagements across eCommerce, healthcare, and hospitality clients.</p>
+            <p className="text-black/60 dark:text-white/60 max-w-2xl text-base">A sample of mobile app engagements across eCommerce, healthcare, and hospitality clients.</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-12">
             {[
@@ -442,8 +442,8 @@ export default function MobileAppLayout({ service }: { service: ServiceData }) {
                   </div>
                 </div>
                 <div className="p-6 flex flex-col flex-1">
-                  <div className="text-[10px] text-vare-purple uppercase tracking-[0.15em] font-bold mb-2">{cs.cat}</div>
-                  <h3 className="text-black dark:text-white font-bold text-[17px] mb-6">{cs.name}</h3>
+                  <div className="text-xs text-vare-purple uppercase tracking-[0.15em] font-bold mb-2">{cs.cat}</div>
+                  <h3 className="text-black dark:text-white font-bold text-xl mb-6">{cs.name}</h3>
                   <div className="flex items-end gap-6 mb-6">
                     {cs.stats.map((s, j) => (
                       <div key={j}>
@@ -453,8 +453,8 @@ export default function MobileAppLayout({ service }: { service: ServiceData }) {
                     ))}
                   </div>
                   <div className="mt-auto pt-5 border-t border-gray-100 dark:border-white/[0.05]">
-                    <p className="text-black/40 dark:text-white/40 text-[12px] leading-[1.7]  mb-2">&ldquo;{cs.quote}&rdquo;</p>
-                    <p className="text-black/25 dark:text-white/25 text-[11px]">— {cs.author}</p>
+                    <p className="text-black/60 dark:text-white/60 text-[13px] leading-[1.7]  mb-2">&ldquo;{cs.quote}&rdquo;</p>
+                    <p className="text-black/55 dark:text-white/50 text-xs">— {cs.author}</p>
                   </div>
                 </div>
               </div>
@@ -471,20 +471,20 @@ export default function MobileAppLayout({ service }: { service: ServiceData }) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
             <div className="lg:col-span-7 ma-fade">
-              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-8">
+              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-8">
                 <span className="w-2 h-2 rounded-full bg-vare-purple" />
                 <span className="text-vare-purple">Connected To Growth</span>
               </span>
-              <h2 className="text-3xl md:text-[2.75rem] font-black text-black dark:text-white leading-[1.15] mb-6">
+              <h2 className="text-4xl md:text-5xl font-black text-black dark:text-white leading-[1.15] mb-6">
                 An App Is Stronger{' '}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light ">With a Web Presence Behind It</span>
               </h2>
-              <p className="text-black/50 dark:text-white/45 text-[15px] leading-[1.8] mb-10 max-w-[520px]">
+              <p className="text-black/65 dark:text-white/60 text-base leading-[1.8] mb-10 max-w-[520px]">
                 A great app still needs a website that explains it, ranks for it, and converts visitors who aren&apos;t ready to download yet. We coordinate app development directly with our web design and SEO teams, so your app&apos;s landing page, deep links, and SEO presence are built as one connected system.
               </p>
               <ul className="space-y-4">
                 {['App landing page with deep linking', 'SEO-optimized app marketing pages', 'Coordinated with our web & social teams', 'Shared analytics across web and app'].map((item, i) => (
-                  <li key={i} className="flex items-center gap-3 text-black/45 dark:text-white/45 text-[13px]">
+                  <li key={i} className="flex items-center gap-3 text-black/60 dark:text-white/60 text-sm">
                     <CheckCircle className="w-4 h-4 text-vare-purple flex-shrink-0" /><span>{item}</span>
                   </li>
                 ))}
@@ -516,15 +516,15 @@ export default function MobileAppLayout({ service }: { service: ServiceData }) {
       <section className="py-24 sm:py-28 bg-gray-50 dark:bg-[#0d1225]/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="ma-fade mb-14">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-8">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-8">
               <span className="w-2 h-2 rounded-full bg-vare-purple" />
               <span className="text-vare-purple">What We Build</span>
             </span>
-            <h2 className="text-3xl md:text-[2.75rem] font-black text-black dark:text-white leading-[1.15] mb-5">
+            <h2 className="text-4xl md:text-5xl font-black text-black dark:text-white leading-[1.15] mb-5">
               Full-Stack Mobile Development,{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light ">End to End</span>
             </h2>
-            <p className="text-black/40 dark:text-white/40 max-w-2xl text-[15px]">Every engagement covers product strategy, UI/UX design, native or cross-platform development, testing, and App Store launch.</p>
+            <p className="text-black/60 dark:text-white/60 max-w-2xl text-base">Every engagement covers product strategy, UI/UX design, native or cross-platform development, testing, and App Store launch.</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             {service.features.map((f, i) => (
@@ -532,8 +532,8 @@ export default function MobileAppLayout({ service }: { service: ServiceData }) {
                 <div className="w-10 h-10 rounded-xl bg-gray-100 dark:bg-[#1a1f35] border border-gray-200 dark:border-white/[0.08] flex items-center justify-center mb-5 group-hover:bg-vare-purple group-hover:border-vare-purple transition-colors">
                   <f.icon className="w-5 h-5 text-vare-purple group-hover:text-white transition-colors" />
                 </div>
-                <h3 className="text-black dark:text-white font-bold text-[15px] mb-2.5">{f.title}</h3>
-                <p className="text-black/40 dark:text-white/40 text-[13px] leading-[1.7]">{f.desc}</p>
+                <h3 className="text-black dark:text-white font-bold text-base mb-2.5">{f.title}</h3>
+                <p className="text-black/60 dark:text-white/60 text-base leading-[1.7]">{f.desc}</p>
               </div>
             ))}
           </div>
@@ -544,11 +544,11 @@ export default function MobileAppLayout({ service }: { service: ServiceData }) {
       <section className="py-24 sm:py-28">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="ma-fade mb-14">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-8">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-8">
               <span className="w-2 h-2 rounded-full bg-vare-purple" />
               <span className="text-vare-purple">Our Process</span>
             </span>
-            <h2 className="text-3xl md:text-[2.75rem] font-black text-black dark:text-white leading-[1.15]">
+            <h2 className="text-4xl md:text-5xl font-black text-black dark:text-white leading-[1.15]">
               From Concept to{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light ">App Store</span>
             </h2>
@@ -557,8 +557,8 @@ export default function MobileAppLayout({ service }: { service: ServiceData }) {
             {service.process.map((step, i) => (
               <div key={i} className="ma-fade p-6 rounded-2xl bg-white dark:bg-white/[0.02] shadow-sm dark:shadow-none border border-gray-200 dark:border-white/[0.06]">
                 <div className="text-vare-purple text-[11px] font-black uppercase tracking-[0.12em] mb-5">{step.num} / {step.title.split(' ')[0].toUpperCase()}</div>
-                <h3 className="text-black dark:text-white font-bold text-[15px] mb-3 leading-snug">{step.title}</h3>
-                <p className="text-black/35 dark:text-white/35 text-[13px] leading-[1.7]">{step.desc}</p>
+                <h3 className="text-black dark:text-white font-bold text-base mb-3 leading-snug">{step.title}</h3>
+                <p className="text-black/65 dark:text-white/60 text-base leading-[1.7]">{step.desc}</p>
               </div>
             ))}
           </div>
@@ -571,7 +571,7 @@ export default function MobileAppLayout({ service }: { service: ServiceData }) {
                 { value: '99.9%', label: 'Uptime Post-Launch' },
               ].map((s, i) => (
                 <div key={i} className="text-center">
-                  <div className="text-3xl md:text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">{s.value}</div>
+                  <div className="text-4xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">{s.value}</div>
                   <div className="text-black/30 dark:text-white/30 text-[11px] mt-2">{s.label}</div>
                 </div>
               ))}
@@ -584,15 +584,15 @@ export default function MobileAppLayout({ service }: { service: ServiceData }) {
       <section className="py-24 sm:py-28 bg-gray-50 dark:bg-[#0d1225]/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="ma-fade mb-14">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-8">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-8">
               <span className="w-2 h-2 rounded-full bg-vare-purple" />
               <span className="text-vare-purple">Our Tech Stack</span>
             </span>
-            <h2 className="text-3xl md:text-[2.75rem] font-black text-black dark:text-white leading-[1.15] mb-5">
+            <h2 className="text-4xl md:text-5xl font-black text-black dark:text-white leading-[1.15] mb-5">
               Built On Tools{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light ">That Scale With You</span>
             </h2>
-            <p className="text-black/40 dark:text-white/40 max-w-2xl text-[15px]">We pick the stack based on your product&apos;s needs, not what&apos;s trendy — every tool below is chosen for long-term maintainability.</p>
+            <p className="text-black/60 dark:text-white/60 max-w-2xl text-base">We pick the stack based on your product&apos;s needs, not what&apos;s trendy — every tool below is chosen for long-term maintainability.</p>
           </div>
           <div className="ma-fade grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
             {[
@@ -605,8 +605,8 @@ export default function MobileAppLayout({ service }: { service: ServiceData }) {
                 <div className="w-10 h-10 rounded-xl bg-vare-purple/10 border border-vare-purple/20 flex items-center justify-center mx-auto mb-3 group-hover:bg-vare-purple group-hover:border-vare-purple transition-colors">
                   <span className="text-vare-purple group-hover:text-white text-[9px] font-black transition-colors">{t.tag}</span>
                 </div>
-                <h3 className="text-black dark:text-white font-bold text-[14px] mb-1">{t.name}</h3>
-                <p className="text-black/35 dark:text-white/35 text-[11px]">{t.desc}</p>
+                <h3 className="text-black dark:text-white font-bold text-base mb-1">{t.name}</h3>
+                <p className="text-black/60 dark:text-white/60 text-sm">{t.desc}</p>
               </div>
             ))}
           </div>
@@ -621,8 +621,8 @@ export default function MobileAppLayout({ service }: { service: ServiceData }) {
                 <div className="w-10 h-10 rounded-xl bg-vare-purple/10 border border-vare-purple/20 flex items-center justify-center mx-auto mb-3 group-hover:bg-vare-purple group-hover:border-vare-purple transition-colors">
                   <span className="text-vare-purple group-hover:text-white text-[9px] font-black transition-colors">{t.tag}</span>
                 </div>
-                <h3 className="text-black dark:text-white font-bold text-[14px] mb-1">{t.name}</h3>
-                <p className="text-black/35 dark:text-white/35 text-[11px]">{t.desc}</p>
+                <h3 className="text-black dark:text-white font-bold text-base mb-1">{t.name}</h3>
+                <p className="text-black/60 dark:text-white/60 text-sm">{t.desc}</p>
               </div>
             ))}
           </div>
@@ -633,36 +633,36 @@ export default function MobileAppLayout({ service }: { service: ServiceData }) {
       <section className="py-24 sm:py-28">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="ma-fade mb-14">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-8">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-8">
               <span className="w-2 h-2 rounded-full bg-vare-purple" />
               <span className="text-vare-purple">Launch Performance</span>
             </span>
-            <h2 className="text-3xl md:text-[2.75rem] font-black text-black dark:text-white leading-[1.15] mb-5">
+            <h2 className="text-4xl md:text-5xl font-black text-black dark:text-white leading-[1.15] mb-5">
               What Launch Week{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light ">Actually Looks Like</span>
             </h2>
-            <p className="text-black/40 dark:text-white/40 max-w-2xl text-[15px]">A sample of first-30-day performance across recent app launches, before and after ASO optimization kicked in.</p>
+            <p className="text-black/60 dark:text-white/60 max-w-2xl text-base">A sample of first-30-day performance across recent app launches, before and after ASO optimization kicked in.</p>
           </div>
           <div className="ma-fade rounded-2xl border border-gray-200 dark:border-white/[0.06] overflow-hidden">
-            <div className="grid grid-cols-[1fr_120px_100px_100px] sm:grid-cols-[1fr_140px_120px_120px] text-[10px] text-black/40 dark:text-white/30 uppercase tracking-widest font-bold px-5 py-3 border-b border-gray-200 dark:border-white/[0.06]">
+            <div className="grid grid-cols-[1fr_120px_100px_100px] sm:grid-cols-[1fr_140px_120px_120px] text-[10px] text-black/60 dark:text-white/55 uppercase tracking-widest font-bold px-5 py-3 border-b border-gray-200 dark:border-white/[0.06]">
               <span>App</span><span className="text-center">Downloads (30D)</span><span className="text-center">Store Rating</span><span className="text-center">Keyword Rank</span>
             </div>
             {[
               { name: 'GlobalTech Retail', sub: 'eCommerce · iOS + Android', downloads: '42,800', dlColor: 'text-vare-purple', rating: '4.8★', rColor: 'text-vare-purple', rank: '#3', rkColor: 'text-vare-purple' },
-              { name: 'CareSync Medical', sub: 'Healthcare · Cross-Platform', downloads: '18,400', dlColor: 'text-black/60 dark:text-white/50', rating: '4.6★', rColor: 'text-vare-purple', rank: '#11', rkColor: 'text-black/40 dark:text-white/30' },
+              { name: 'CareSync Medical', sub: 'Healthcare · Cross-Platform', downloads: '18,400', dlColor: 'text-black/60 dark:text-white/50', rating: '4.6★', rColor: 'text-vare-purple', rank: '#11', rkColor: 'text-black/60 dark:text-white/55' },
               { name: 'Epicurean Group', sub: 'Hospitality · iOS Native', downloads: '9,200', dlColor: 'text-black/60 dark:text-white/50', rating: '4.9★', rColor: 'text-vare-purple', rank: '#5', rkColor: 'text-vare-purple' },
             ].map((row, i) => (
               <div key={i} className="grid grid-cols-[1fr_120px_100px_100px] sm:grid-cols-[1fr_140px_120px_120px] items-center px-5 py-4 border-b border-gray-200 dark:border-white/[0.06] last:border-0">
                 <div className="flex items-center gap-3">
                   <div className="w-8 h-8 rounded-lg bg-gray-100 dark:bg-white/[0.04] border border-gray-200 dark:border-white/[0.06] flex-shrink-0" />
                   <div>
-                    <p className="text-black dark:text-white text-[13px] font-bold">{row.name}</p>
+                    <p className="text-black dark:text-white text-sm font-bold">{row.name}</p>
                     <p className="text-black/30 dark:text-white/25 text-[10px]">{row.sub}</p>
                   </div>
                 </div>
-                <span className={`text-center text-[13px] font-bold ${row.dlColor}`}>{row.downloads}</span>
-                <span className={`text-center text-[13px] font-bold ${row.rColor}`}>{row.rating}</span>
-                <span className={`text-center text-[13px] font-bold ${row.rkColor}`}>{row.rank}</span>
+                <span className={`text-center text-sm font-bold ${row.dlColor}`}>{row.downloads}</span>
+                <span className={`text-center text-sm font-bold ${row.rColor}`}>{row.rating}</span>
+                <span className={`text-center text-sm font-bold ${row.rkColor}`}>{row.rank}</span>
               </div>
             ))}
           </div>
@@ -674,11 +674,11 @@ export default function MobileAppLayout({ service }: { service: ServiceData }) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="ma-fade flex items-center justify-between mb-12">
             <div>
-              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-6">
+              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
                 <span className="w-2 h-2 rounded-full bg-vare-purple" />
                 <span className="text-vare-purple">From The Blog</span>
               </span>
-              <h2 className="text-3xl md:text-[2.75rem] font-black text-black dark:text-white leading-[1.15]">
+              <h2 className="text-4xl md:text-5xl font-black text-black dark:text-white leading-[1.15]">
                 App Development{' '}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light ">Insights</span>
               </h2>
@@ -697,8 +697,8 @@ export default function MobileAppLayout({ service }: { service: ServiceData }) {
                 </div>
                 <div className="p-5">
                   <span className="text-[9px] font-bold text-black/30 dark:text-white/30 uppercase tracking-widest">{post.category}</span>
-                  <h3 className="text-black dark:text-white font-bold text-[15px] mt-1.5 mb-3 leading-snug group-hover:text-vare-purple transition-colors line-clamp-2">{post.title}</h3>
-                  <p className="text-black/40 dark:text-white/40 text-[12px] leading-[1.7] line-clamp-3 mb-4">{post.desc}</p>
+                  <h3 className="text-black dark:text-white font-bold text-base mt-1.5 mb-3 leading-snug group-hover:text-vare-purple transition-colors line-clamp-2">{post.title}</h3>
+                  <p className="text-black/60 dark:text-white/60 text-[13px] leading-[1.7] line-clamp-3 mb-4">{post.desc}</p>
                   <div className="flex items-center gap-3 text-[10px] text-black/25 dark:text-white/25"><span>{post.time}</span><span>Mobile Team</span></div>
                 </div>
               </Link>
@@ -711,7 +711,7 @@ export default function MobileAppLayout({ service }: { service: ServiceData }) {
       <section className="py-24 sm:py-28">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="ma-fade text-center mb-16">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-6">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
               <span className="w-2 h-2 rounded-full bg-vare-purple" />
               <span className="text-vare-purple">Questions &amp; Answers</span>
             </span>
@@ -719,7 +719,7 @@ export default function MobileAppLayout({ service }: { service: ServiceData }) {
               Mobile App Development{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">FAQ</span>
             </h2>
-            <p className="text-black/40 dark:text-white/40 mt-4 text-[15px]">Straight answers to the questions we hear most often from new clients.</p>
+            <p className="text-black/60 dark:text-white/60 mt-4 text-base">Straight answers to the questions we hear most often from new clients.</p>
           </div>
           <div className="space-y-0 divide-y divide-gray-200 dark:divide-white/[0.06]">
             {[
@@ -733,11 +733,11 @@ export default function MobileAppLayout({ service }: { service: ServiceData }) {
             ].map((faq, i) => (
               <div key={i} className="ma-fade py-2">
                 <button onClick={() => setOpenFaq(openFaq === i ? null : i)} className="w-full flex items-center justify-between gap-4 py-5 text-left group">
-                  <h3 className={`font-bold text-[14px] transition-colors ${openFaq === i ? 'text-vare-purple' : 'text-black/80 dark:text-white/80 group-hover:text-vare-purple'}`}>{faq.q}</h3>
+                  <h3 className={`font-bold text-base transition-colors ${openFaq === i ? 'text-vare-purple' : 'text-black/80 dark:text-white/80 group-hover:text-vare-purple'}`}>{faq.q}</h3>
                   <span className={`text-vare-purple text-xl leading-none flex-shrink-0 transition-transform duration-300 ${openFaq === i ? 'rotate-45' : ''}`}>+</span>
                 </button>
                 <div className={`overflow-hidden transition-all duration-300 ease-in-out ${openFaq === i ? 'max-h-[400px] opacity-100 pb-5' : 'max-h-0 opacity-0'}`}>
-                  <p className="text-black/40 dark:text-white/40 text-[13px] leading-[1.8]">{faq.a}</p>
+                  <p className="text-black/60 dark:text-white/60 text-base leading-[1.8]">{faq.a}</p>
                 </div>
               </div>
             ))}
@@ -751,15 +751,15 @@ export default function MobileAppLayout({ service }: { service: ServiceData }) {
           <div className="ma-fade rounded-[2rem] bg-gradient-to-br from-gray-100 via-gray-50 to-white dark:from-[#0d1225] dark:via-[#0a0e1a] dark:to-[#0a0e1a] border border-gray-200 dark:border-white/[0.06] relative overflow-hidden">
             <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-vare-purple/[0.06] dark:bg-vare-purple/[0.08] rounded-full blur-[150px]" />
             <div className="relative z-10 py-16 sm:py-20 px-8 sm:px-12 md:px-20 text-center">
-              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-8">
+              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-8">
                 <span className="w-2 h-2 rounded-full bg-vare-purple" />
                 <span className="text-vare-purple">Start Building</span>
               </span>
-              <h2 className="text-3xl md:text-[2.75rem] font-black text-black dark:text-white mb-6 leading-[1.15]">
+              <h2 className="text-4xl md:text-5xl font-black text-black dark:text-white mb-6 leading-[1.15]">
                 Ready to Build an App{' '}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light ">People Actually Use?</span>
               </h2>
-              <p className="text-black/40 dark:text-white/40 max-w-xl mx-auto mb-10 text-[15px] leading-relaxed">
+              <p className="text-black/60 dark:text-white/60 max-w-xl mx-auto mb-10 text-base leading-relaxed">
                 Get a free consultation and find out how to turn your app idea into a product users love — and stores approve.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center mb-10">
@@ -770,7 +770,7 @@ export default function MobileAppLayout({ service }: { service: ServiceData }) {
                   Talk to Our Team
                 </Link>
               </div>
-              <div className="flex items-center justify-center gap-6 sm:gap-10 text-black/30 dark:text-white/25 text-[12px]">
+              <div className="flex items-center justify-center gap-6 sm:gap-10 text-black/30 dark:text-white/25 text-[13px]">
                 <span>Free Consultation</span>
                 <span>Full App Roadmap</span>
                 <span>No Long-Term Lock-In</span>

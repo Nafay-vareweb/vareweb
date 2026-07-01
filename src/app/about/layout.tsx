@@ -1,9 +1,35 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'About Us',
+  title: 'About Us — Award-Winning Digital Agency | VareWeb Dallas, TX',
   description:
-    'Learn about VareWeb - an award-winning digital agency in Dallas, TX delivering creative branding, stunning websites, and automated growth solutions.',
+    'Meet VareWeb — a Dallas-based digital agency with 200+ projects delivered, 98% client satisfaction, and clients in 15+ countries. Learn our story, values, and mission.',
+  alternates: {
+    canonical: 'https://vareweb.com/about',
+  },
+  openGraph: {
+    title: 'About VareWeb — Award-Winning Digital Agency in Dallas, TX',
+    description:
+      'Dallas-based digital agency delivering creative branding, stunning websites, SEO, and automation. 200+ projects, 98% satisfaction, 15+ countries served.',
+    url: 'https://vareweb.com/about',
+    type: 'website',
+    locale: 'en_US',
+    siteName: 'VareWeb',
+    images: [
+      {
+        url: '/vareweb-logo.png',
+        width: 1200,
+        height: 630,
+        alt: 'About VareWeb — Premium Digital Agency',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'About VareWeb — Award-Winning Digital Agency in Dallas, TX',
+    description:
+      'Dallas digital agency with 200+ projects, 98% client satisfaction, and global reach across 15+ countries.',
+  },
 };
 
 export default function AboutLayout({ children }: { children: React.ReactNode }) {

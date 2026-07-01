@@ -35,7 +35,7 @@ export default function HowItWorksSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="text-center mb-20">
           <div className="w-12 h-px bg-gradient-to-r from-transparent via-[#EC008C] to-transparent mx-auto mb-6" />
-          <h2 className="text-sm font-black text-gray-400 dark:text-white/40 uppercase tracking-[0.4em] mb-4">Our Process</h2>
+          <h2 className="text-sm font-black text-gray-600 dark:text-white/60 uppercase tracking-[0.4em] mb-4">Our Process</h2>
           <p className="text-3xl sm:text-4xl lg:text-5xl font-black text-black dark:text-white">
             How It <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#EC008C] to-[#633585]">Works</span>
           </p>
@@ -65,7 +65,7 @@ export default function HowItWorksSection() {
                   </div>
 
                   <h3 className="text-xl font-black text-black dark:text-white mb-3 transition-colors duration-300 group-hover:text-[#EC008C]">{step.title}</h3>
-                  <p className="text-sm leading-relaxed text-gray-500 dark:text-white/50 mx-auto max-w-[270px]">{step.desc}</p>
+                  <p className="text-base leading-relaxed text-gray-700 dark:text-white/65 mx-auto max-w-[270px]">{step.desc}</p>
                 </div>
               );
             })}

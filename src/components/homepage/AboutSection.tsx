@@ -70,10 +70,10 @@ export default function AboutSection() {
             <h2 className="about-reveal text-3xl sm:text-4xl lg:text-5xl font-black text-black dark:text-white leading-tight mb-6">
               We Build Digital <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#EC008C] to-[#633585]">Experiences</span> That Drive Results
             </h2>
-            <p className="about-reveal text-gray-500 dark:text-white/50 text-lg leading-relaxed mb-6">
+            <p className="about-reveal text-gray-700 dark:text-white/70 text-lg leading-relaxed mb-6">
               VareWeb was born from a simple belief: every business deserves a premium digital presence. We combine cutting-edge design with powerful automation to create websites and systems that don&apos;t just look stunning — they convert.
             </p>
-            <p className="about-reveal text-gray-400 dark:text-white/40 leading-relaxed mb-8">
+            <p className="about-reveal text-gray-600 dark:text-white/60 leading-relaxed mb-8">
               From startups to established brands, we&apos;ve helped 200+ businesses across 15+ countries transform their online presence and achieve measurable growth through smart digital solutions.
             </p>
             {/* Timeline pills */}
@@ -95,7 +95,7 @@ export default function AboutSection() {
                       <Icon className="w-5 h-5 text-[#EC008C]" />
                     </div>
                     <AnimatedCounter target={s.num} prefix={s.prefix} suffix={s.suffix} />
-                    <p className="text-gray-400 dark:text-white/40 text-xs font-medium uppercase tracking-wider mt-2">{s.label}</p>
+                    <p className="text-gray-600 dark:text-white/50 text-xs font-medium uppercase tracking-wider mt-2">{s.label}</p>
                   </div>
                 );
               })}
@@ -124,7 +124,7 @@ export default function AboutSection() {
           </div>
         </div>
       <div className="text-center mt-20">
-          <p className="text-gray-400 dark:text-white/40 text-sm font-medium uppercase tracking-widest">
+          <p className="text-gray-600 dark:text-white/50 text-sm font-medium uppercase tracking-widest">
             Continuously evolving. Always improving.
           </p>
         </div>

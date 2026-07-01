@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useEffect, useRef, useState, useCallback, Suspense } from 'react';
 import Link from 'next/link';
@@ -344,7 +344,7 @@ function ContactContent() {
             <h1 className="hero-anim text-4xl sm:text-5xl md:text-6xl font-bold text-black dark:text-white mb-6 opacity-0">
               Let&apos;s <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-gold to-yellow-300">Talk</span>
             </h1>
-            <p className="hero-anim max-w-2xl mx-auto text-lg text-black/50 dark:text-white/70 leading-relaxed opacity-0">
+            <p className="hero-anim max-w-2xl mx-auto text-lg text-black/70 dark:text-white/70 leading-relaxed opacity-0">
               Have a project in mind? We would love to hear about it. Reach out and let&apos;s discuss how we can help bring your vision to life.
             </p>
           </div>
@@ -376,9 +376,9 @@ function ContactContent() {
                           <item.icon className="w-6 h-6 text-white" />
                         </div>
                         <div>
-                          <p className="text-black/40 dark:text-white/40 text-xs font-bold uppercase tracking-widest mb-1">{item.label}</p>
+                          <p className="text-black/60 dark:text-white/60 text-xs font-bold uppercase tracking-widest mb-1">{item.label}</p>
                           <p className="text-lg text-black dark:text-white font-semibold mb-1">{item.value}</p>
-                          <p className="text-black/50 dark:text-white/50 text-sm">{item.desc}</p>
+                          <p className="text-black/70 dark:text-white/65 text-sm">{item.desc}</p>
                         </div>
                       </a>
                     ))}
@@ -395,7 +395,7 @@ function ContactContent() {
                   <div className="relative z-10">
                     <div className="mb-10">
                       <h2 className="text-2xl md:text-3xl font-bold text-black dark:text-white mb-3">Send a Message</h2>
-                      <p className="text-black/50 dark:text-white/50">Drop us a line and we&apos;ll get back to you within 24 business hours.</p>
+                      <p className="text-black/70 dark:text-white/65">Drop us a line and we&apos;ll get back to you within 24 business hours.</p>
                     </div>
 
                     {sent ? (
@@ -521,7 +521,7 @@ function ContactContent() {
                     <step.icon className="w-8 h-8" />
                   </div>
                   <h3 className="text-xl font-bold text-black dark:text-white mb-4">{step.title}</h3>
-                  <p className="text-black/50 dark:text-white/50 leading-relaxed">{step.desc}</p>
+                  <p className="text-black/70 dark:text-white/65 leading-relaxed">{step.desc}</p>
                 </div>
               ))}
             </div>
@@ -668,7 +668,7 @@ function ContactContent() {
                           <social.icon className="w-6 h-6 text-black dark:text-white" />
                         </div>
                         <h3 className="text-xl font-bold text-black dark:text-white mb-2">{social.name}</h3>
-                        <p className="text-gray-400 dark:text-white/40 text-sm font-medium">{social.followers}</p>
+                        <p className="text-gray-600 dark:text-white/60 text-sm font-medium">{social.followers}</p>
                       </div>
                     </div>
                   ))}

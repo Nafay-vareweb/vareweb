@@ -8,6 +8,15 @@ const securityHeaders = [
   { key: 'X-XSS-Protection', value: '1; mode=block' },
   { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
   { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), interest-cohort=()' },
+  { key: 'Cross-Origin-Opener-Policy', value: 'same-origin-allow-popups' },
+];
+
+const imageSecurityHeaders = [
+  { key: 'Cross-Origin-Resource-Policy', value: 'cross-origin' },
+  { key: 'Access-Control-Allow-Origin', value: '*' },
+  { key: 'Access-Control-Allow-Methods', value: 'GET, HEAD' },
+  { key: 'Cache-Control', value: 'public, max-age=31536000, immutable' },
+  { key: 'X-Content-Type-Options', value: 'nosniff' },
 ];
 
 const nextConfig: NextConfig = {
@@ -30,9 +39,24 @@ const nextConfig: NextConfig = {
 
   async headers() {
     return [
+      // Global security headers for all routes
       {
         source: '/(.*)',
         headers: securityHeaders,
+      },
+      // Security headers for Next.js image optimization endpoint
+      {
+        source: '/_next/image(.*)',
+        headers: imageSecurityHeaders,
+      },
+      // Security headers for static images in /public
+      {
+        source: '/(.+)\\.(png|jpg|jpeg|gif|webp|avif|svg|ico|bmp)',
+        headers: [
+          { key: 'Cross-Origin-Resource-Policy', value: 'cross-origin' },
+          { key: 'Cache-Control', value: 'public, max-age=31536000, immutable' },
+          { key: 'X-Content-Type-Options', value: 'nosniff' },
+        ],
       },
     ];
   },

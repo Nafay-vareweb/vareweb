@@ -93,13 +93,13 @@ function MegaServices({ hoveredIdx, setHoveredIdx }: { hoveredIdx: number; setHo
                       <div className={`w-7 h-7 rounded-md flex items-center justify-center flex-shrink-0 transition-colors ${
                         hoveredIdx === globalIdx
                           ? 'bg-vare-purple text-white'
-                          : 'bg-gray-100 dark:bg-white/[0.06] text-gray-400 dark:text-white/40 group-hover:bg-vare-purple/10 group-hover:text-vare-purple'
+                          : 'bg-gray-100 dark:bg-white/[0.06] text-gray-500 dark:text-white/55 group-hover:bg-vare-purple/10 group-hover:text-vare-purple'
                       }`}>
                         <Icon className="w-3.5 h-3.5" />
                       </div>
                       <div className="min-w-0">
-                        <p className={`text-[12px] font-semibold leading-tight truncate ${hoveredIdx === globalIdx ? 'text-vare-purple dark:text-vare-purple-light' : 'text-black dark:text-white'}`}>{s.name}</p>
-                        <p className="text-[10px] text-gray-400 dark:text-white/30 truncate">{s.desc}</p>
+                        <p className={`text-[13px] font-semibold leading-tight truncate ${hoveredIdx === globalIdx ? 'text-vare-purple dark:text-vare-purple-light' : 'text-black dark:text-white'}`}>{s.name}</p>
+                        <p className="text-[11px] text-gray-600 dark:text-white/55 truncate">{s.desc}</p>
                       </div>
                     </Link>
                   );
@@ -112,12 +112,12 @@ function MegaServices({ hoveredIdx, setHoveredIdx }: { hoveredIdx: number; setHo
           <Link href="/services" className="inline-flex items-center gap-1.5 text-xs font-bold text-vare-purple hover:text-vare-purple-light transition-colors uppercase tracking-wider">
             View All Services <ChevronRight className="w-3.5 h-3.5" />
           </Link>
-          <span className="text-[10px] text-gray-400 dark:text-white/20">{servicePages.length} services</span>
+          <span className="text-[10px] text-gray-500 dark:text-white/45">{servicePages.length} services</span>
         </div>
       </div>
       {/* Right: live image preview, xl+ only so the lg-only range stays uncluttered */}
       <div className="hidden xl:flex w-[280px] flex-shrink-0 border-l border-gray-100 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.03] p-5 flex-col">
-        <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-gray-400 dark:text-white/30 mb-3">Preview</p>
+        <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-gray-500 dark:text-white/50 mb-3">Preview</p>
         <div className="flex-1 rounded-xl overflow-hidden relative bg-gray-200 dark:bg-white/[0.06] min-h-[220px]">
           <img
             key={preview.image}
@@ -128,7 +128,7 @@ function MegaServices({ hoveredIdx, setHoveredIdx }: { hoveredIdx: number; setHo
           <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
           <div className="absolute bottom-0 left-0 right-0 p-4">
             <p className="text-white text-sm font-bold leading-tight">{preview.name}</p>
-            <p className="text-white/70 text-xs mt-0.5">{preview.desc}</p>
+            <p className="text-white/90 text-sm mt-0.5">{preview.desc}</p>
           </div>
         </div>
       </div>
@@ -142,7 +142,7 @@ function MegaPortfolio({ hoveredIdx, setHoveredIdx }: { hoveredIdx: number; setH
     <div className="grid grid-cols-12 gap-0 min-h-[360px]">
       {/* Left: portfolio links */}
       <div className="col-span-7 p-6">
-        <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-gray-400 dark:text-white/30 mb-4">Case Studies</p>
+        <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-gray-500 dark:text-white/50 mb-4">Case Studies</p>
         <div className="grid grid-cols-2 gap-x-4 gap-y-1">
           {portfolioPages.map((p, i) => (
             <Link
@@ -157,7 +157,7 @@ function MegaPortfolio({ hoveredIdx, setHoveredIdx }: { hoveredIdx: number; setH
             >
               <div className="min-w-0">
                 <p className={`text-sm font-semibold leading-tight ${hoveredIdx === i ? 'text-vare-purple dark:text-vare-purple-light' : 'text-black dark:text-white'}`}>{p.name}</p>
-                <p className="text-[11px] text-gray-400 dark:text-white/40">{p.category}</p>
+                <p className="text-[11px] text-gray-600 dark:text-white/55">{p.category}</p>
               </div>
             </Link>
           ))}
@@ -170,7 +170,7 @@ function MegaPortfolio({ hoveredIdx, setHoveredIdx }: { hoveredIdx: number; setH
       </div>
       {/* Right: preview image */}
       <div className="col-span-5 bg-gray-50 dark:bg-white/[0.03] border-l border-gray-100 dark:border-white/[0.06] p-5 flex flex-col">
-        <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-gray-400 dark:text-white/30 mb-3">Project Preview</p>
+        <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-gray-500 dark:text-white/50 mb-3">Project Preview</p>
         <div className="flex-1 rounded-xl overflow-hidden relative bg-gray-200 dark:bg-white/[0.06]">
           <img
             key={preview.image}
@@ -279,7 +279,7 @@ export default function Navigation() {
                 >
                   <Link
                     href={link.href}
-                    className={`px-3 py-2 text-[13px] font-medium rounded-md flex items-center gap-1 transition-all duration-200 ${
+                    className={`px-3 py-2 text-[16px] font-medium rounded-md flex items-center gap-1 transition-all duration-200 ${
                       scrolled
                         ? 'text-black dark:text-white/90 hover:text-vare-purple dark:hover:text-vare-purple-light hover:bg-gray-100 dark:hover:bg-white/[0.06]'
                         : 'text-black/80 dark:text-white/90 hover:text-black dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10'

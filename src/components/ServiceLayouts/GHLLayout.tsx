@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
@@ -83,18 +83,18 @@ export default function GHLLayout({ service }: { service: ServiceData }) {
             {/* Left */}
             <div>
               <div className="ghl-fade mb-10">
-                <span className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em]">
+                <span className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em]">
                   <span className="w-2 h-2 rounded-full bg-vare-purple" />
                   <span className="text-black/60 dark:text-white/60">GoHighLevel Automation</span>
                   <span className="text-black/20 dark:text-white/20 mx-1">&middot;</span>
-                  <span className="text-black/40 dark:text-white/40">2026</span>
+                  <span className="text-black/60 dark:text-white/60">2026</span>
                 </span>
               </div>
               <h1 className="ghl-fade text-[clamp(2.5rem,5vw,4.5rem)] font-black text-black dark:text-white leading-[1.08] mb-8">
                 Your Leads, Followed Up<br />
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-violet-500">Automatically. Every Time.</span>
               </h1>
-              <p className="ghl-fade text-black/60 dark:text-white/45 text-[17px] leading-[1.75] mb-10 max-w-[540px]">
+              <p className="ghl-fade text-black/60 dark:text-white/45 text-lg leading-[1.75] mb-10 max-w-[540px]">
                 We build and manage GoHighLevel systems that capture leads, follow up instantly, and move them toward a sale — so nothing falls through the cracks while your team focuses on closing, not chasing.
               </p>
               <div className="ghl-fade flex flex-wrap gap-4 mb-14">
@@ -109,15 +109,15 @@ export default function GHLLayout({ service }: { service: ServiceData }) {
               <div className="ghl-fade flex items-end gap-12">
                 <div>
                   <div className="text-[2rem] font-black text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light leading-none">180+</div>
-                  <div className="text-black/30 dark:text-white/30 text-[11px] mt-1.5">GHL systems built</div>
+                  <div className="text-black/60 dark:text-white/55 text-xs mt-1.5">GHL systems built</div>
                 </div>
                 <div>
                   <div className="text-[2rem] font-black text-black dark:text-white leading-none">65%</div>
-                  <div className="text-black/30 dark:text-white/30 text-[11px] mt-1.5">Avg. lead response time cut</div>
+                  <div className="text-black/60 dark:text-white/55 text-xs mt-1.5">Avg. lead response time cut</div>
                 </div>
                 <div>
                   <div className="text-[2rem] font-black text-black dark:text-white leading-none">24/7</div>
-                  <div className="text-black/30 dark:text-white/30 text-[11px] mt-1.5">Automated follow-up coverage</div>
+                  <div className="text-black/60 dark:text-white/55 text-xs mt-1.5">Automated follow-up coverage</div>
                 </div>
               </div>
             </div>
@@ -158,7 +158,7 @@ export default function GHLLayout({ service }: { service: ServiceData }) {
                         </div>
                         <div>
                           <p className="text-black dark:text-white text-sm font-bold">{step.title}</p>
-                          <p className="text-black/40 dark:text-white/35 text-[11px]">{step.sub}</p>
+                          <p className="text-black/65 dark:text-white/60 text-xs">{step.sub}</p>
                         </div>
                       </div>
                     </React.Fragment>
@@ -174,10 +174,10 @@ export default function GHLLayout({ service }: { service: ServiceData }) {
       <section className="py-5 border-y border-gray-200 dark:border-white/[0.04]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between">
-            <span className="text-black/20 dark:text-white/20 text-[11px] font-bold uppercase tracking-[0.2em]">Certified Partner</span>
+            <span className="text-black/75 dark:text-white/75 text-xs font-bold uppercase tracking-[0.15em]">Certified Partner</span>
             <div className="hidden sm:flex items-center gap-8">
               {['GoHighLevel', 'Zapier', 'Make', 'Twilio', 'Stripe', 'Calendly'].map((name, i) => (
-                <span key={i} className="text-black/40 dark:text-white/40 text-[11px] font-bold uppercase tracking-[0.15em]">{name}</span>
+                <span key={i} className="text-black/65 dark:text-white/65 text-xs font-bold uppercase tracking-[0.15em]">{name}</span>
               ))}
             </div>
           </div>
@@ -188,10 +188,10 @@ export default function GHLLayout({ service }: { service: ServiceData }) {
       <section className="py-24 sm:py-28">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="ghl-fade text-center mb-14">
-            <span className="inline-flex items-center px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-6">
-              <span className="text-black/50 dark:text-white/50">Pipeline Stages</span>
+            <span className="inline-flex items-center px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
+              <span className="text-black/70 dark:text-white/65">Pipeline Stages</span>
             </span>
-            <h2 className="text-3xl md:text-[2.75rem] font-black text-black dark:text-white leading-[1.15]">
+            <h2 className="text-4xl md:text-5xl font-black text-black dark:text-white leading-[1.15]">
               Every Lead. Tracked &amp; Nurtured.
             </h2>
           </div>
@@ -214,7 +214,7 @@ export default function GHLLayout({ service }: { service: ServiceData }) {
                     <div className={`w-10 h-10 rounded-xl flex items-center justify-center transition-colors ${
                       isActive
                         ? 'bg-vare-purple text-white'
-                        : 'bg-gray-100 dark:bg-white/[0.06] text-black/40 dark:text-white/40'
+                        : 'bg-gray-100 dark:bg-white/[0.06] text-black/60 dark:text-white/60'
                     }`}>
                       <stage.Icon className="w-5 h-5" />
                     </div>
@@ -248,7 +248,7 @@ export default function GHLLayout({ service }: { service: ServiceData }) {
                       <auto.Icon className="w-4 h-4 text-vare-purple" />
                     </div>
                     <div className="min-w-0">
-                      <p className="text-black dark:text-white text-[13px] font-bold leading-snug">{auto.title}</p>
+                      <p className="text-black dark:text-white text-sm font-bold leading-snug">{auto.title}</p>
                       <p className="text-black/30 dark:text-white/30 text-[10px]">{auto.sub}</p>
                     </div>
                   </div>
@@ -265,22 +265,22 @@ export default function GHLLayout({ service }: { service: ServiceData }) {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
             {/* Left: text */}
             <div className="lg:col-span-7 ghl-fade">
-              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-8">
+              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-8">
                 <span className="w-2 h-2 rounded-full bg-vare-purple" />
                 <span className="text-vare-purple">Our Approach</span>
               </span>
-              <h2 className="text-3xl md:text-[2.75rem] font-black text-black dark:text-white leading-[1.15] mb-8">
+              <h2 className="text-4xl md:text-5xl font-black text-black dark:text-white leading-[1.15] mb-8">
                 Most Leads Die in the{' '}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-violet-500 ">First 5 Minutes</span>
               </h2>
-              <div className="space-y-6 text-[15px] leading-[1.85]">
-                <p className="text-black/50 dark:text-white/50">
+              <div className="space-y-6 text-base leading-[1.85]">
+                <p className="text-black/70 dark:text-white/65">
                   Studies on lead response time agree on one thing: the businesses that respond fastest win the most deals, regardless of price or quality. Most businesses don&apos;t lose leads because their offer is weak — they lose them because nobody followed up before the prospect moved on to a competitor.
                 </p>
-                <p className="text-black/40 dark:text-white/40">
+                <p className="text-black/60 dark:text-white/60">
                   GoHighLevel gives you the infrastructure to fix that permanently. One platform handles your CRM, SMS and email follow-up, appointment booking, pipeline tracking, and reputation management — replacing five or six disconnected tools with a single system that never forgets to follow up.
                 </p>
-                <p className="text-black/40 dark:text-white/40">
+                <p className="text-black/60 dark:text-white/60">
                   Our job is to set that system up correctly the first time: the right triggers, the right sequences, the right pipeline stages for how your business actually sells — not a generic template copy-pasted from another industry.
                 </p>
               </div>
@@ -305,10 +305,10 @@ export default function GHLLayout({ service }: { service: ServiceData }) {
                 ].map(([manual, auto], i) => (
                   <div key={i} className="grid grid-cols-2 divide-x divide-gray-200 dark:divide-white/[0.06] border-t border-gray-200 dark:border-white/[0.06]">
                     <div className="px-6 py-4">
-                      <span className="text-black/35 dark:text-white/35 text-[13px] leading-snug">{manual}</span>
+                      <span className="text-black/55 dark:text-white/50 text-sm leading-snug">{manual}</span>
                     </div>
                     <div className="px-6 py-4">
-                      <span className="text-black/60 dark:text-white/60 text-[13px] leading-snug">{auto}</span>
+                      <span className="text-black/60 dark:text-white/60 text-sm leading-snug">{auto}</span>
                     </div>
                   </div>
                 ))}
@@ -324,15 +324,15 @@ export default function GHLLayout({ service }: { service: ServiceData }) {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
             {/* Left */}
             <div className="lg:col-span-6 ghl-fade">
-              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-8">
+              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-8">
                 <span className="w-2 h-2 rounded-full bg-vare-purple" />
                 <span className="text-vare-purple">What Is GoHighLevel?</span>
               </span>
-              <h2 className="text-3xl md:text-[2.75rem] font-black text-black dark:text-white leading-[1.15] mb-8">
+              <h2 className="text-4xl md:text-5xl font-black text-black dark:text-white leading-[1.15] mb-8">
                 One Platform,{' '}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-violet-500 ">Replacing Your Entire Stack</span>
               </h2>
-              <p className="text-black/50 dark:text-white/45 text-[15px] leading-[1.8] mb-10 max-w-[520px]">
+              <p className="text-black/65 dark:text-white/60 text-base leading-[1.8] mb-10 max-w-[520px]">
                 GoHighLevel (GHL) is an all-in-one sales and marketing platform built for small businesses and agencies. Instead of paying for — and manually connecting — a CRM, an email tool, an SMS tool, a booking calendar, and a funnel builder, GHL combines them into one connected system.
               </p>
 
@@ -348,8 +348,8 @@ export default function GHLLayout({ service }: { service: ServiceData }) {
                       <span className="text-vare-purple text-[9px] font-black">{item.tag}</span>
                     </div>
                     <div>
-                      <h3 className="text-black dark:text-white font-bold text-[15px]">{item.title}</h3>
-                      <p className="text-black/40 dark:text-white/40 text-[13px] mt-1">{item.desc}</p>
+                      <h3 className="text-black dark:text-white font-bold text-base">{item.title}</h3>
+                      <p className="text-black/60 dark:text-white/60 text-sm mt-1">{item.desc}</p>
                     </div>
                   </div>
                 ))}
@@ -387,15 +387,15 @@ export default function GHLLayout({ service }: { service: ServiceData }) {
       <section className="py-24 sm:py-28 bg-gray-50 dark:bg-[#0d1225]/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="ghl-fade mb-14">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-8">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-8">
               <span className="w-2 h-2 rounded-full bg-vare-purple" />
               <span className="text-vare-purple">What We Build</span>
             </span>
-            <h2 className="text-3xl md:text-[2.75rem] font-black text-black dark:text-white leading-[1.15] mb-5">
+            <h2 className="text-4xl md:text-5xl font-black text-black dark:text-white leading-[1.15] mb-5">
               Full-Stack GHL Automation,{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light ">Not Just Workflows</span>
             </h2>
-            <p className="text-black/40 dark:text-white/40 max-w-2xl text-[15px]">
+            <p className="text-black/60 dark:text-white/60 max-w-2xl text-base">
               Every engagement covers lead capture, nurturing, booking, pipeline management, and reporting — the complete revenue engine.
             </p>
           </div>
@@ -405,8 +405,8 @@ export default function GHLLayout({ service }: { service: ServiceData }) {
                 <div className="w-10 h-10 rounded-xl bg-gray-100 dark:bg-[#1a1f35] border border-gray-200 dark:border-white/[0.08] flex items-center justify-center mb-5 group-hover:bg-vare-purple group-hover:border-vare-purple transition-colors">
                   <f.icon className="w-5 h-5 text-vare-purple group-hover:text-white transition-colors" />
                 </div>
-                <h3 className="text-black dark:text-white font-bold text-[15px] mb-2.5">{f.title}</h3>
-                <p className="text-black/40 dark:text-white/40 text-[13px] leading-[1.7]">{f.desc}</p>
+                <h3 className="text-black dark:text-white font-bold text-base mb-2.5">{f.title}</h3>
+                <p className="text-black/60 dark:text-white/60 text-base leading-[1.7]">{f.desc}</p>
               </div>
             ))}
           </div>
@@ -417,15 +417,15 @@ export default function GHLLayout({ service }: { service: ServiceData }) {
       <section className="py-24 sm:py-28">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="ghl-fade mb-14">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-8">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-8">
               <span className="w-2 h-2 rounded-full bg-vare-purple" />
               <span className="text-vare-purple">Results In The Wild</span>
             </span>
-            <h2 className="text-3xl md:text-[2.75rem] font-black text-black dark:text-white leading-[1.15] mb-5">
+            <h2 className="text-4xl md:text-5xl font-black text-black dark:text-white leading-[1.15] mb-5">
               Built, Launched,{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light ">and Booking</span>
             </h2>
-            <p className="text-black/40 dark:text-white/40 max-w-2xl text-[15px] leading-relaxed">
+            <p className="text-black/60 dark:text-white/60 max-w-2xl text-base leading-relaxed">
               A sample of GHL automation builds across home services, real estate, and healthcare clients.
             </p>
           </div>
@@ -466,15 +466,15 @@ export default function GHLLayout({ service }: { service: ServiceData }) {
                     </div>
                     <div>
                       <p className="text-black dark:text-white text-sm font-bold">{cs.trigger.title}</p>
-                      <p className="text-black/35 dark:text-white/35 text-[11px]">{cs.trigger.sub}</p>
+                      <p className="text-black/60 dark:text-white/55 text-xs">{cs.trigger.sub}</p>
                     </div>
                   </div>
                 </div>
 
                 {/* Content */}
                 <div className="p-6 flex flex-col flex-1">
-                  <div className="text-[10px] text-vare-purple uppercase tracking-[0.15em] font-bold mb-2">{cs.cat}</div>
-                  <h3 className="text-black dark:text-white font-bold text-[17px] mb-6">{cs.name}</h3>
+                  <div className="text-xs text-vare-purple uppercase tracking-[0.15em] font-bold mb-2">{cs.cat}</div>
+                  <h3 className="text-black dark:text-white font-bold text-xl mb-6">{cs.name}</h3>
 
                   <div className="flex items-end gap-6 mb-6">
                     {cs.stats.map((s, j) => (
@@ -486,8 +486,8 @@ export default function GHLLayout({ service }: { service: ServiceData }) {
                   </div>
 
                   <div className="mt-auto pt-5 border-t border-gray-100 dark:border-white/[0.05]">
-                    <p className="text-black/40 dark:text-white/40 text-[12px] leading-[1.7]  mb-2">&ldquo;{cs.quote}&rdquo;</p>
-                    <p className="text-black/25 dark:text-white/25 text-[11px]">— {cs.author}</p>
+                    <p className="text-black/60 dark:text-white/60 text-[13px] leading-[1.7]  mb-2">&ldquo;{cs.quote}&rdquo;</p>
+                    <p className="text-black/55 dark:text-white/50 text-xs">— {cs.author}</p>
                   </div>
                 </div>
               </div>
@@ -506,11 +506,11 @@ export default function GHLLayout({ service }: { service: ServiceData }) {
       <section className="py-24 sm:py-28">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="ghl-fade mb-14">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-8">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-8">
               <span className="w-2 h-2 rounded-full bg-vare-purple" />
               <span className="text-vare-purple">Our Process</span>
             </span>
-            <h2 className="text-3xl md:text-[2.75rem] font-black text-black dark:text-white leading-[1.15]">
+            <h2 className="text-4xl md:text-5xl font-black text-black dark:text-white leading-[1.15]">
               From Audit to{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light ">Autopilot</span>
             </h2>
@@ -521,8 +521,8 @@ export default function GHLLayout({ service }: { service: ServiceData }) {
                 <div className="text-vare-purple text-[11px] font-black uppercase tracking-[0.12em] mb-5">
                   {step.num} / {step.title.split(' ')[0].toUpperCase()}
                 </div>
-                <h3 className="text-black dark:text-white font-bold text-[15px] mb-3 leading-snug">{step.title}</h3>
-                <p className="text-black/35 dark:text-white/35 text-[13px] leading-[1.7]">{step.desc}</p>
+                <h3 className="text-black dark:text-white font-bold text-base mb-3 leading-snug">{step.title}</h3>
+                <p className="text-black/65 dark:text-white/60 text-base leading-[1.7]">{step.desc}</p>
               </div>
             ))}
           </div>
@@ -535,7 +535,7 @@ export default function GHLLayout({ service }: { service: ServiceData }) {
                 { value: '40%', label: 'Avg. Close Rate Lift' },
               ].map((s, i) => (
                 <div key={i} className="text-center">
-                  <div className="text-3xl md:text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">{s.value}</div>
+                  <div className="text-4xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">{s.value}</div>
                   <div className="text-black/30 dark:text-white/30 text-[11px] mt-2">{s.label}</div>
                 </div>
               ))}
@@ -548,11 +548,11 @@ export default function GHLLayout({ service }: { service: ServiceData }) {
       <section className="py-24 sm:py-28 bg-gray-50 dark:bg-[#0d1225]/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="ghl-fade mb-14">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-8">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-8">
               <span className="w-2 h-2 rounded-full bg-vare-purple" />
               <span className="text-vare-purple">Use Cases</span>
             </span>
-            <h2 className="text-3xl md:text-[2.75rem] font-black text-black dark:text-white leading-[1.15] mb-5">
+            <h2 className="text-4xl md:text-5xl font-black text-black dark:text-white leading-[1.15] mb-5">
               Built For{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light ">Your Business Model</span>
             </h2>
@@ -565,12 +565,12 @@ export default function GHLLayout({ service }: { service: ServiceData }) {
               { tag: 'SAAS', title: 'SaaS Companies', desc: 'Trial-to-paid conversion flows, onboarding sequences, and churn prevention automations.', bullets: ['Onboarding drip campaigns', 'Usage-based triggers', 'Expansion revenue flows'], stat: '+40%', statLabel: 'trial conversions' },
             ].map((item, i) => (
               <div key={i} className="ghl-fade group flex flex-col p-6 rounded-2xl bg-white dark:bg-white/[0.02] shadow-sm dark:shadow-none border border-gray-200 dark:border-white/[0.06] hover:border-vare-purple/30 dark:hover:border-vare-purple/15 transition-all">
-                <div className="text-[10px] text-vare-purple uppercase tracking-[0.15em] font-bold mb-2">{item.tag}</div>
-                <h3 className="text-black dark:text-white font-bold text-[15px] mb-3">{item.title}</h3>
-                <p className="text-black/35 dark:text-white/35 text-[13px] leading-[1.7] mb-5">{item.desc}</p>
+                <div className="text-xs text-vare-purple uppercase tracking-[0.15em] font-bold mb-2">{item.tag}</div>
+                <h3 className="text-black dark:text-white font-bold text-base mb-3">{item.title}</h3>
+                <p className="text-black/65 dark:text-white/60 text-base leading-[1.7] mb-5">{item.desc}</p>
                 <ul className="space-y-2 mb-auto">
                   {item.bullets.map((b, j) => (
-                    <li key={j} className="flex items-start gap-2 text-black/40 dark:text-white/40 text-[12px]">
+                    <li key={j} className="flex items-start gap-2 text-black/60 dark:text-white/60 text-[13px]">
                       <span className="text-vare-purple/60 mt-px">→</span>
                       <span>{b}</span>
                     </li>
@@ -578,7 +578,7 @@ export default function GHLLayout({ service }: { service: ServiceData }) {
                 </ul>
                 <div className="mt-6 pt-5 border-t border-gray-100 dark:border-white/[0.05]">
                   <span className="text-vare-purple text-lg font-black">{item.stat}</span>
-                  <span className="text-black/30 dark:text-white/30 text-[11px] ml-1.5">{item.statLabel}</span>
+                  <span className="text-black/55 dark:text-white/50 text-xs ml-1.5">{item.statLabel}</span>
                 </div>
               </div>
             ))}
@@ -590,18 +590,18 @@ export default function GHLLayout({ service }: { service: ServiceData }) {
       <section className="py-24 sm:py-28">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="ghl-fade text-center mb-14">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-8">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-8">
               <span className="w-2 h-2 rounded-full bg-vare-purple" />
               <span className="text-vare-purple">Integrations</span>
             </span>
-            <h2 className="text-3xl md:text-[2.75rem] font-black text-black dark:text-white leading-[1.15]">
+            <h2 className="text-4xl md:text-5xl font-black text-black dark:text-white leading-[1.15]">
               Connected To{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light ">Everything</span>
             </h2>
           </div>
           <div className="ghl-fade flex flex-wrap justify-center gap-3 max-w-4xl mx-auto">
             {service.technologies.map((tech, i) => (
-              <span key={i} className="px-5 py-2.5 rounded-full bg-white dark:bg-white/[0.03] border border-gray-200 dark:border-white/[0.06] text-black/50 dark:text-white/50 text-xs font-bold uppercase tracking-wider hover:border-vare-purple/30 dark:hover:border-vare-purple/20 hover:text-vare-purple transition-all cursor-default">
+              <span key={i} className="px-5 py-2.5 rounded-full bg-white dark:bg-white/[0.03] border border-gray-200 dark:border-white/[0.06] text-black/70 dark:text-white/65 text-xs font-bold uppercase tracking-wider hover:border-vare-purple/30 dark:hover:border-vare-purple/20 hover:text-vare-purple transition-all cursor-default">
                 {tech}
               </span>
             ))}
@@ -614,15 +614,15 @@ export default function GHLLayout({ service }: { service: ServiceData }) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
             <div className="lg:col-span-7 ghl-fade">
-              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-8">
+              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-8">
                 <span className="w-2 h-2 rounded-full bg-vare-purple" />
                 <span className="text-vare-purple">Connected To Growth</span>
               </span>
-              <h2 className="text-3xl md:text-[2.75rem] font-black text-black dark:text-white leading-[1.15] mb-6">
+              <h2 className="text-4xl md:text-5xl font-black text-black dark:text-white leading-[1.15] mb-6">
                 Automation That Works{' '}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-violet-500 ">With Your Marketing</span>
               </h2>
-              <p className="text-black/50 dark:text-white/45 text-[15px] leading-[1.8] mb-10 max-w-[520px]">
+              <p className="text-black/65 dark:text-white/60 text-base leading-[1.8] mb-10 max-w-[520px]">
                 GHL automation is most powerful when it&apos;s connected to the channels actually generating your leads — your website, your ads, your SEO. We build workflows that plug directly into the rest of your marketing stack, so every lead source feeds the same system instead of living in its own silo.
               </p>
               <ul className="space-y-4">
@@ -632,7 +632,7 @@ export default function GHLLayout({ service }: { service: ServiceData }) {
                   'Call tracking & recording built in',
                   'Works alongside our SEO & web design teams',
                 ].map((item, i) => (
-                  <li key={i} className="flex items-center gap-3 text-black/45 dark:text-white/45 text-[13px]">
+                  <li key={i} className="flex items-center gap-3 text-black/60 dark:text-white/60 text-sm">
                     <CheckCircle className="w-4 h-4 text-vare-purple-light flex-shrink-0" />
                     <span>{item}</span>
                   </li>
@@ -669,11 +669,11 @@ export default function GHLLayout({ service }: { service: ServiceData }) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="ghl-fade flex items-center justify-between mb-12">
             <div>
-              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-6">
+              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
                 <span className="w-2 h-2 rounded-full bg-vare-purple" />
                 <span className="text-vare-purple">From The Blog</span>
               </span>
-              <h2 className="text-3xl md:text-[2.75rem] font-black text-black dark:text-white leading-[1.15]">
+              <h2 className="text-4xl md:text-5xl font-black text-black dark:text-white leading-[1.15]">
                 GHL &amp; Automation{' '}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light ">Insights</span>
               </h2>
@@ -715,8 +715,8 @@ export default function GHLLayout({ service }: { service: ServiceData }) {
                 </div>
                 <div className="p-5">
                   <span className="text-[9px] font-bold text-black/30 dark:text-white/30 uppercase tracking-widest">{post.category}</span>
-                  <h3 className="text-black dark:text-white font-bold text-[15px] mt-1.5 mb-3 leading-snug group-hover:text-vare-purple transition-colors line-clamp-2">{post.title}</h3>
-                  <p className="text-black/40 dark:text-white/40 text-[12px] leading-[1.7] line-clamp-3 mb-4">{post.desc}</p>
+                  <h3 className="text-black dark:text-white font-bold text-base mt-1.5 mb-3 leading-snug group-hover:text-vare-purple transition-colors line-clamp-2">{post.title}</h3>
+                  <p className="text-black/60 dark:text-white/60 text-[13px] leading-[1.7] line-clamp-3 mb-4">{post.desc}</p>
                   <div className="flex items-center gap-3 text-[10px] text-black/25 dark:text-white/25">
                     <span>{post.time}</span>
                     <span>Automation Team</span>
@@ -732,7 +732,7 @@ export default function GHLLayout({ service }: { service: ServiceData }) {
       <section className="py-24 sm:py-28 bg-gray-50 dark:bg-[#0d1225]/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="ghl-fade text-center mb-16">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-6">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
               <span className="w-2 h-2 rounded-full bg-vare-purple" />
               <span className="text-vare-purple">Questions &amp; Answers</span>
             </span>
@@ -740,7 +740,7 @@ export default function GHLLayout({ service }: { service: ServiceData }) {
               GHL Automation{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">FAQ</span>
             </h2>
-            <p className="text-black/40 dark:text-white/40 mt-4 text-[15px]">Straight answers to the questions we hear most often from new clients.</p>
+            <p className="text-black/60 dark:text-white/60 mt-4 text-base">Straight answers to the questions we hear most often from new clients.</p>
           </div>
           <div className="space-y-0 divide-y divide-gray-200 dark:divide-white/[0.06]">
             {[
@@ -775,11 +775,11 @@ export default function GHLLayout({ service }: { service: ServiceData }) {
             ].map((faq, i) => (
               <div key={i} className="ghl-fade py-2">
                 <button onClick={() => setOpenFaq(openFaq === i ? null : i)} className="w-full flex items-center justify-between gap-4 py-5 text-left group">
-                  <h3 className={`font-bold text-[14px] transition-colors ${openFaq === i ? 'text-vare-purple' : 'text-black/80 dark:text-white/80 group-hover:text-vare-purple'}`}>{faq.q}</h3>
+                  <h3 className={`font-bold text-base transition-colors ${openFaq === i ? 'text-vare-purple' : 'text-black/80 dark:text-white/80 group-hover:text-vare-purple'}`}>{faq.q}</h3>
                   <span className={`text-vare-purple text-xl leading-none flex-shrink-0 transition-transform duration-300 ${openFaq === i ? 'rotate-45' : ''}`}>+</span>
                 </button>
                 <div className={`overflow-hidden transition-all duration-300 ease-in-out ${openFaq === i ? 'max-h-[400px] opacity-100 pb-5' : 'max-h-0 opacity-0'}`}>
-                  <p className="text-black/40 dark:text-white/40 text-[13px] leading-[1.8]">{faq.a}</p>
+                  <p className="text-black/60 dark:text-white/60 text-base leading-[1.8]">{faq.a}</p>
                 </div>
               </div>
             ))}
@@ -794,15 +794,15 @@ export default function GHLLayout({ service }: { service: ServiceData }) {
             <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-vare-purple/[0.06] dark:bg-vare-purple/[0.08] rounded-full blur-[150px]" />
             <div className="absolute bottom-0 left-0 w-[300px] h-[300px] bg-vare-pink/[0.04] dark:bg-vare-pink/[0.06] rounded-full blur-[120px]" />
             <div className="relative z-10 py-16 sm:py-20 px-8 sm:px-12 md:px-20 text-center">
-              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-8">
+              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-8">
                 <span className="w-2 h-2 rounded-full bg-vare-purple" />
                 <span className="text-vare-purple">Start Automating</span>
               </span>
-              <h2 className="text-3xl md:text-[2.75rem] font-black text-black dark:text-white mb-6 leading-[1.15]">
+              <h2 className="text-4xl md:text-5xl font-black text-black dark:text-white mb-6 leading-[1.15]">
                 Stop Losing Leads{' '}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light ">to Slow Follow-Up</span>
               </h2>
-              <p className="text-black/40 dark:text-white/40 max-w-xl mx-auto mb-10 text-[15px] leading-relaxed">
+              <p className="text-black/60 dark:text-white/60 max-w-xl mx-auto mb-10 text-base leading-relaxed">
                 Get a free automation audit and see exactly where leads are falling through the cracks in your current process — and what fixing it could be worth.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center mb-10">
@@ -813,7 +813,7 @@ export default function GHLLayout({ service }: { service: ServiceData }) {
                   Talk to Our Team
                 </Link>
               </div>
-              <div className="flex items-center justify-center gap-6 sm:gap-10 text-black/30 dark:text-white/25 text-[12px]">
+              <div className="flex items-center justify-center gap-6 sm:gap-10 text-black/30 dark:text-white/25 text-[13px]">
                 <span>Free Strategy Session</span>
                 <span>Custom Workflow Map</span>
                 <span>No Long-Term Lock-In</span>

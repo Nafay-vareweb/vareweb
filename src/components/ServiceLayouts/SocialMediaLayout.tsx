@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
@@ -110,18 +110,18 @@ export default function SocialMediaLayout({ service }: { service: ServiceData })
             {/* Left */}
             <div>
               <div className="sm-fade mb-10">
-                <span className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em]">
+                <span className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em]">
                   <span className="w-2 h-2 rounded-full bg-vare-purple" />
                   <span className="text-black/60 dark:text-white/60">Paid Social Advertising</span>
                   <span className="text-black/20 dark:text-white/20 mx-1">&middot;</span>
-                  <span className="text-black/40 dark:text-white/40">2026</span>
+                  <span className="text-black/60 dark:text-white/60">2026</span>
                 </span>
               </div>
               <h1 className="sm-fade text-[clamp(2.5rem,5vw,4.5rem)] font-black text-black dark:text-white leading-[1.08] mb-8">
                 Ad Spend That Pays<br />
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light">For Itself, and Then Some</span>
               </h1>
-              <p className="sm-fade text-black/60 dark:text-white/45 text-[17px] leading-[1.75] mb-10 max-w-[540px]">
+              <p className="sm-fade text-black/60 dark:text-white/45 text-lg leading-[1.75] mb-10 max-w-[540px]">
                 We plan, launch, and optimize paid social campaigns across Meta, TikTok, and LinkedIn — built on real conversion tracking and continuous creative testing, not a boosted post and a hope.
               </p>
               <div className="sm-fade flex flex-wrap gap-4 mb-14">
@@ -136,15 +136,15 @@ export default function SocialMediaLayout({ service }: { service: ServiceData })
               <div className="sm-fade flex items-end gap-12">
                 <div>
                   <div className="text-[2rem] font-black text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light leading-none">$8.4M+</div>
-                  <div className="text-black/30 dark:text-white/30 text-[11px] mt-1.5">Ad spend managed</div>
+                  <div className="text-black/60 dark:text-white/55 text-xs mt-1.5">Ad spend managed</div>
                 </div>
                 <div>
                   <div className="text-[2rem] font-black text-black dark:text-white leading-none">4.1x</div>
-                  <div className="text-black/30 dark:text-white/30 text-[11px] mt-1.5">Avg. client ROAS</div>
+                  <div className="text-black/60 dark:text-white/55 text-xs mt-1.5">Avg. client ROAS</div>
                 </div>
                 <div>
                   <div className="text-[2rem] font-black text-black dark:text-white leading-none">-34%</div>
-                  <div className="text-black/30 dark:text-white/30 text-[11px] mt-1.5">Avg. CPA reduction</div>
+                  <div className="text-black/60 dark:text-white/55 text-xs mt-1.5">Avg. CPA reduction</div>
                 </div>
               </div>
             </div>
@@ -182,7 +182,7 @@ export default function SocialMediaLayout({ service }: { service: ServiceData })
                   {/* Chart area */}
                   <div className="rounded-xl bg-white dark:bg-white/[0.03] border border-gray-200 dark:border-white/[0.06] p-4">
                     <div className="flex items-center justify-between mb-4">
-                      <span className="text-[10px] text-black/40 dark:text-white/30">Spend vs. Conversions — Last 30 Days</span>
+                      <span className="text-[10px] text-black/60 dark:text-white/55">Spend vs. Conversions — Last 30 Days</span>
                       <span className="text-[10px] text-vare-purple font-bold">↑ 22%</span>
                     </div>
                     {/* Bars */}
@@ -218,10 +218,10 @@ export default function SocialMediaLayout({ service }: { service: ServiceData })
       <section className="py-5 border-y border-gray-200 dark:border-white/[0.04]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between">
-            <span className="text-black/20 dark:text-white/20 text-[11px] font-bold uppercase tracking-[0.2em]">Campaigns Managed On</span>
+            <span className="text-black/75 dark:text-white/75 text-xs font-bold uppercase tracking-[0.15em]">Campaigns Managed On</span>
             <div className="hidden sm:flex items-center gap-8">
               {['Meta Ads', 'TikTok Ads', 'LinkedIn Ads', 'Google Ads', 'Pinterest'].map((name, i) => (
-                <span key={i} className="text-black/40 dark:text-white/40 text-[11px] font-bold uppercase tracking-[0.15em]">{name}</span>
+                <span key={i} className="text-black/65 dark:text-white/65 text-xs font-bold uppercase tracking-[0.15em]">{name}</span>
               ))}
             </div>
           </div>
@@ -244,12 +244,12 @@ export default function SocialMediaLayout({ service }: { service: ServiceData })
             {/* Left — Info card */}
             <div className="sm-fade rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-white dark:bg-white/[0.02] p-8 flex flex-col justify-between">
               <div>
-                <p className="text-black/50 dark:text-white/45 text-[14px] leading-relaxed mb-8">
+                <p className="text-black/75 dark:text-white/65 text-base leading-relaxed mb-8">
                   We map out a full 30-day content roadmap every month — themes, creative, copy, timing. You approve, we execute. Zero stress on your end.
                 </p>
                 <ul className="space-y-4 mb-10">
                   {['30-day editorial roadmap', 'Platform-specific creative formats', 'Copy and captions included', 'Client approval before publishing'].map((item, i) => (
-                    <li key={i} className="flex items-center gap-3 text-black/60 dark:text-white/60 text-[13px]">
+                    <li key={i} className="flex items-center gap-3 text-black/60 dark:text-white/60 text-sm">
                       <CheckCircle className="w-5 h-5 text-vare-purple flex-shrink-0" />
                       <span>{item}</span>
                     </li>
@@ -257,9 +257,9 @@ export default function SocialMediaLayout({ service }: { service: ServiceData })
                 </ul>
               </div>
               <div className="space-y-2 pt-6 border-t border-gray-100 dark:border-white/[0.06]">
-                <div className="flex items-center gap-2 text-[11px]"><span className="w-2.5 h-2.5 rounded-full bg-vare-purple" /> <span className="text-black/50 dark:text-white/50 uppercase tracking-wider font-bold">Instagram Post</span></div>
-                <div className="flex items-center gap-2 text-[11px]"><span className="w-2.5 h-2.5 rounded-full bg-vare-pink" /> <span className="text-black/50 dark:text-white/50 uppercase tracking-wider font-bold">Story / Reel</span></div>
-                <div className="flex items-center gap-2 text-[11px]"><span className="w-2.5 h-2.5 rounded-full bg-gray-400 dark:bg-white/30" /> <span className="text-black/50 dark:text-white/50 uppercase tracking-wider font-bold">LinkedIn / Facebook</span></div>
+                <div className="flex items-center gap-2 text-[11px]"><span className="w-2.5 h-2.5 rounded-full bg-vare-purple" /> <span className="text-black/70 dark:text-white/65 uppercase tracking-wider font-bold">Instagram Post</span></div>
+                <div className="flex items-center gap-2 text-[11px]"><span className="w-2.5 h-2.5 rounded-full bg-vare-pink" /> <span className="text-black/70 dark:text-white/65 uppercase tracking-wider font-bold">Story / Reel</span></div>
+                <div className="flex items-center gap-2 text-[11px]"><span className="w-2.5 h-2.5 rounded-full bg-gray-400 dark:bg-white/30" /> <span className="text-black/70 dark:text-white/65 uppercase tracking-wider font-bold">LinkedIn / Facebook</span></div>
               </div>
             </div>
 
@@ -276,22 +276,22 @@ export default function SocialMediaLayout({ service }: { service: ServiceData })
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
             <div className="lg:col-span-7 sm-fade">
-              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-8">
+              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-8">
                 <span className="w-2 h-2 rounded-full bg-vare-purple" />
                 <span className="text-vare-purple">Our Approach</span>
               </span>
-              <h2 className="text-3xl md:text-[2.75rem] font-black text-black dark:text-white leading-[1.15] mb-8">
+              <h2 className="text-4xl md:text-5xl font-black text-black dark:text-white leading-[1.15] mb-8">
                 &ldquo;Boosting a Post&rdquo; Is Not{' '}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light ">a Media Buying Strategy</span>
               </h2>
-              <div className="space-y-6 text-[15px] leading-[1.85]">
-                <p className="text-black/50 dark:text-white/50">
+              <div className="space-y-6 text-base leading-[1.85]">
+                <p className="text-black/70 dark:text-white/65">
                   Most businesses&apos; first experience with paid social is hitting &ldquo;Boost Post&rdquo; inside the platform&apos;s own app. It feels like advertising, and it spends money like advertising — but without proper audience structure, conversion tracking, or creative testing, it&apos;s closer to throwing money at the algorithm and hoping.
                 </p>
-                <p className="text-black/40 dark:text-white/40">
+                <p className="text-black/60 dark:text-white/60">
                   Real paid social media marketing is media buying: structured campaigns, audience and funnel segmentation, server-side conversion tracking, and a disciplined testing process that kills underperforming creative fast and scales what&apos;s actually working. The difference shows up directly in cost per acquisition, not just impressions.
                 </p>
-                <p className="text-black/40 dark:text-white/40">
+                <p className="text-black/60 dark:text-white/60">
                   Our job is to run your ad accounts the way a performance marketing team would — with weekly optimization, full attribution visibility, and budget decisions backed by data, not platform defaults.
                 </p>
               </div>
@@ -309,8 +309,8 @@ export default function SocialMediaLayout({ service }: { service: ServiceData })
                   ['Budget set once and left alone', 'Budget reallocated weekly toward ROAS'],
                 ].map(([old, pro], i) => (
                   <div key={i} className="grid grid-cols-2 divide-x divide-gray-200 dark:divide-white/[0.06] border-t border-gray-200 dark:border-white/[0.06]">
-                    <div className="px-6 py-4"><span className="text-black/35 dark:text-white/35 text-[13px] leading-snug">{old}</span></div>
-                    <div className="px-6 py-4"><span className="text-black/60 dark:text-white/60 text-[13px] leading-snug">{pro}</span></div>
+                    <div className="px-6 py-4"><span className="text-black/55 dark:text-white/50 text-sm leading-snug">{old}</span></div>
+                    <div className="px-6 py-4"><span className="text-black/60 dark:text-white/60 text-sm leading-snug">{pro}</span></div>
                   </div>
                 ))}
               </div>
@@ -324,15 +324,15 @@ export default function SocialMediaLayout({ service }: { service: ServiceData })
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
             <div className="lg:col-span-7 sm-fade">
-              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-8">
+              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-8">
                 <span className="w-2 h-2 rounded-full bg-vare-purple" />
                 <span className="text-vare-purple">Tracking &amp; Signal Quality</span>
               </span>
-              <h2 className="text-3xl md:text-[2.75rem] font-black text-black dark:text-white leading-[1.15] mb-6">
+              <h2 className="text-4xl md:text-5xl font-black text-black dark:text-white leading-[1.15] mb-6">
                 Your Results Are Only as Good{' '}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light ">as Your Tracking</span>
               </h2>
-              <p className="text-black/50 dark:text-white/45 text-[15px] leading-[1.8] mb-10 max-w-[520px]">
+              <p className="text-black/65 dark:text-white/60 text-base leading-[1.8] mb-10 max-w-[520px]">
                 Since browser-based tracking lost significant accuracy after iOS 14.5 and growing ad-blocker adoption, the platforms that win are the ones feeding clean, server-side conversion data back into Meta and TikTok&apos;s own optimization systems. Better signal quality means their algorithm finds better customers, faster.
               </p>
               <div className="space-y-6">
@@ -347,8 +347,8 @@ export default function SocialMediaLayout({ service }: { service: ServiceData })
                       <span className="text-vare-purple text-[8px] font-black">{item.tag}</span>
                     </div>
                     <div>
-                      <h3 className="text-black dark:text-white font-bold text-[15px]">{item.title}</h3>
-                      <p className="text-black/40 dark:text-white/40 text-[13px] mt-1">{item.desc}</p>
+                      <h3 className="text-black dark:text-white font-bold text-base">{item.title}</h3>
+                      <p className="text-black/60 dark:text-white/60 text-sm mt-1">{item.desc}</p>
                     </div>
                   </div>
                 ))}
@@ -357,7 +357,7 @@ export default function SocialMediaLayout({ service }: { service: ServiceData })
             <div className="lg:col-span-5 sm-fade">
               <div className="rounded-2xl border border-gray-200 dark:border-white/[0.08] overflow-hidden">
                 <div className="px-6 py-4 border-b border-gray-200 dark:border-white/[0.06]">
-                  <span className="text-black/50 dark:text-white/40 text-[10px] font-bold uppercase tracking-[0.15em]">Tracking Health Check</span>
+                  <span className="text-black/65 dark:text-white/55 text-[10px] font-bold uppercase tracking-[0.15em]">Tracking Health Check</span>
                 </div>
                 <div className="divide-y divide-gray-200 dark:divide-white/[0.06]">
                   {[
@@ -383,15 +383,15 @@ export default function SocialMediaLayout({ service }: { service: ServiceData })
       <section className="py-24 sm:py-28 bg-gray-50 dark:bg-[#0d1225]/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="sm-fade mb-14">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-8">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-8">
               <span className="w-2 h-2 rounded-full bg-vare-purple" />
               <span className="text-vare-purple">What We Run</span>
             </span>
-            <h2 className="text-3xl md:text-[2.75rem] font-black text-black dark:text-white leading-[1.15] mb-5">
+            <h2 className="text-4xl md:text-5xl font-black text-black dark:text-white leading-[1.15] mb-5">
               Full-Funnel Paid Social,{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light ">Not Just Boosted Posts</span>
             </h2>
-            <p className="text-black/40 dark:text-white/40 max-w-2xl text-[15px]">
+            <p className="text-black/60 dark:text-white/60 max-w-2xl text-base">
               Every campaign covers creative strategy, audience building, conversion tracking, and continuous optimization.
             </p>
           </div>
@@ -401,8 +401,8 @@ export default function SocialMediaLayout({ service }: { service: ServiceData })
                 <div className="w-10 h-10 rounded-xl bg-gray-100 dark:bg-[#1a1f35] border border-gray-200 dark:border-white/[0.08] flex items-center justify-center mb-5 group-hover:bg-vare-purple group-hover:border-vare-purple transition-colors">
                   <f.icon className="w-5 h-5 text-vare-purple group-hover:text-white transition-colors" />
                 </div>
-                <h3 className="text-black dark:text-white font-bold text-[15px] mb-2.5">{f.title}</h3>
-                <p className="text-black/40 dark:text-white/40 text-[13px] leading-[1.7]">{f.desc}</p>
+                <h3 className="text-black dark:text-white font-bold text-base mb-2.5">{f.title}</h3>
+                <p className="text-black/60 dark:text-white/60 text-base leading-[1.7]">{f.desc}</p>
               </div>
             ))}
           </div>
@@ -413,11 +413,11 @@ export default function SocialMediaLayout({ service }: { service: ServiceData })
       <section className="py-24 sm:py-28">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="sm-fade mb-14">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-8">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-8">
               <span className="w-2 h-2 rounded-full bg-vare-purple" />
               <span className="text-vare-purple">Our Process</span>
             </span>
-            <h2 className="text-3xl md:text-[2.75rem] font-black text-black dark:text-white leading-[1.15]">
+            <h2 className="text-4xl md:text-5xl font-black text-black dark:text-white leading-[1.15]">
               From Strategy to{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light ">Scale</span>
             </h2>
@@ -428,8 +428,8 @@ export default function SocialMediaLayout({ service }: { service: ServiceData })
                 <div className="text-vare-purple text-[11px] font-black uppercase tracking-[0.12em] mb-5">
                   {step.num} / {step.title.split(' ')[0].toUpperCase()}
                 </div>
-                <h3 className="text-black dark:text-white font-bold text-[15px] mb-3 leading-snug">{step.title}</h3>
-                <p className="text-black/35 dark:text-white/35 text-[13px] leading-[1.7]">{step.desc}</p>
+                <h3 className="text-black dark:text-white font-bold text-base mb-3 leading-snug">{step.title}</h3>
+                <p className="text-black/65 dark:text-white/60 text-base leading-[1.7]">{step.desc}</p>
               </div>
             ))}
           </div>
@@ -442,7 +442,7 @@ export default function SocialMediaLayout({ service }: { service: ServiceData })
                 { value: '120+', label: 'Campaigns Launched' },
               ].map((s, i) => (
                 <div key={i} className="text-center">
-                  <div className="text-3xl md:text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">{s.value}</div>
+                  <div className="text-4xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">{s.value}</div>
                   <div className="text-black/30 dark:text-white/30 text-[11px] mt-2">{s.label}</div>
                 </div>
               ))}
@@ -455,18 +455,18 @@ export default function SocialMediaLayout({ service }: { service: ServiceData })
       <section className="py-24 sm:py-28 bg-gray-50 dark:bg-[#0d1225]/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="sm-fade text-center mb-14">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-8">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-8">
               <span className="w-2 h-2 rounded-full bg-vare-purple" />
               <span className="text-vare-purple">Platforms &amp; Tools</span>
             </span>
-            <h2 className="text-3xl md:text-[2.75rem] font-black text-black dark:text-white leading-[1.15]">
+            <h2 className="text-4xl md:text-5xl font-black text-black dark:text-white leading-[1.15]">
               Built On{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light ">Industry Leaders</span>
             </h2>
           </div>
           <div className="sm-fade flex flex-wrap justify-center gap-3 max-w-4xl mx-auto">
             {service.technologies.map((tech, i) => (
-              <span key={i} className="px-5 py-2.5 rounded-full bg-white dark:bg-white/[0.03] border border-gray-200 dark:border-white/[0.06] text-black/50 dark:text-white/50 text-xs font-bold uppercase tracking-wider hover:border-vare-purple/30 dark:hover:border-vare-purple/20 hover:text-vare-purple transition-all cursor-default">
+              <span key={i} className="px-5 py-2.5 rounded-full bg-white dark:bg-white/[0.03] border border-gray-200 dark:border-white/[0.06] text-black/70 dark:text-white/65 text-xs font-bold uppercase tracking-wider hover:border-vare-purple/30 dark:hover:border-vare-purple/20 hover:text-vare-purple transition-all cursor-default">
                 {tech}
               </span>
             ))}
@@ -478,15 +478,15 @@ export default function SocialMediaLayout({ service }: { service: ServiceData })
       <section className="py-24 sm:py-28">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="sm-fade mb-14">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-8">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-8">
               <span className="w-2 h-2 rounded-full bg-vare-purple" />
               <span className="text-vare-purple">Platform Specialties</span>
             </span>
-            <h2 className="text-3xl md:text-[2.75rem] font-black text-black dark:text-white leading-[1.15] mb-5">
+            <h2 className="text-4xl md:text-5xl font-black text-black dark:text-white leading-[1.15] mb-5">
               The Right Ad Platform{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light ">For Your Funnel</span>
             </h2>
-            <p className="text-black/40 dark:text-white/40 max-w-2xl text-[15px]">Every platform buys attention differently. We match the platform — and the budget split — to where your customers actually convert.</p>
+            <p className="text-black/60 dark:text-white/60 max-w-2xl text-base">Every platform buys attention differently. We match the platform — and the budget split — to where your customers actually convert.</p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {[
@@ -496,19 +496,19 @@ export default function SocialMediaLayout({ service }: { service: ServiceData })
               { tag: 'MULTI-PLATFORM', title: 'Cross-Platform Strategy', desc: 'Budget allocated dynamically across platforms based on where the marginal dollar is currently performing best.', bullets: ['Unified attribution & reporting', 'Cross-platform retargeting sequences', 'Incrementality & budget testing', 'Single point of account management'], stat: '+28%', statLabel: 'blended ROAS vs. single platform' },
             ].map((item, i) => (
               <div key={i} className="sm-fade group flex flex-col p-6 rounded-2xl bg-white dark:bg-white/[0.02] shadow-sm dark:shadow-none border border-gray-200 dark:border-white/[0.06] hover:border-vare-purple/30 dark:hover:border-vare-purple/15 transition-all">
-                <div className="text-[10px] text-vare-purple uppercase tracking-[0.15em] font-bold mb-2">{item.tag}</div>
-                <h3 className="text-black dark:text-white font-bold text-[15px] mb-3">{item.title}</h3>
-                <p className="text-black/35 dark:text-white/35 text-[13px] leading-[1.7] mb-5">{item.desc}</p>
+                <div className="text-xs text-vare-purple uppercase tracking-[0.15em] font-bold mb-2">{item.tag}</div>
+                <h3 className="text-black dark:text-white font-bold text-base mb-3">{item.title}</h3>
+                <p className="text-black/65 dark:text-white/60 text-base leading-[1.7] mb-5">{item.desc}</p>
                 <ul className="space-y-2 mb-auto">
                   {item.bullets.map((b, j) => (
-                    <li key={j} className="flex items-start gap-2 text-black/40 dark:text-white/40 text-[12px]">
+                    <li key={j} className="flex items-start gap-2 text-black/60 dark:text-white/60 text-[13px]">
                       <span className="text-vare-purple/60 mt-px">→</span><span>{b}</span>
                     </li>
                   ))}
                 </ul>
                 <div className="mt-6 pt-5 border-t border-gray-100 dark:border-white/[0.05]">
                   <span className="text-vare-purple text-lg font-black">{item.stat}</span>
-                  <span className="text-black/30 dark:text-white/30 text-[11px] ml-1.5">{item.statLabel}</span>
+                  <span className="text-black/55 dark:text-white/50 text-xs ml-1.5">{item.statLabel}</span>
                 </div>
               </div>
             ))}
@@ -520,15 +520,15 @@ export default function SocialMediaLayout({ service }: { service: ServiceData })
       <section className="py-24 sm:py-28 bg-gray-50 dark:bg-[#0d1225]/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="sm-fade mb-14">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-8">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-8">
               <span className="w-2 h-2 rounded-full bg-vare-purple" />
               <span className="text-vare-purple">Results In The Wild</span>
             </span>
-            <h2 className="text-3xl md:text-[2.75rem] font-black text-black dark:text-white leading-[1.15] mb-5">
+            <h2 className="text-4xl md:text-5xl font-black text-black dark:text-white leading-[1.15] mb-5">
               Real Spend,{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light ">Real Returns</span>
             </h2>
-            <p className="text-black/40 dark:text-white/40 max-w-2xl text-[15px]">A sample of paid social engagements across eCommerce, B2B SaaS, and local service clients.</p>
+            <p className="text-black/60 dark:text-white/60 max-w-2xl text-base">A sample of paid social engagements across eCommerce, B2B SaaS, and local service clients.</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-12">
             {[
@@ -546,14 +546,14 @@ export default function SocialMediaLayout({ service }: { service: ServiceData })
                   ))}</div>
                 </div>
                 <div className="p-6 flex flex-col flex-1">
-                  <div className="text-[10px] text-vare-purple uppercase tracking-[0.15em] font-bold mb-2">{cs.cat}</div>
-                  <h3 className="text-black dark:text-white font-bold text-[17px] mb-6">{cs.name}</h3>
+                  <div className="text-xs text-vare-purple uppercase tracking-[0.15em] font-bold mb-2">{cs.cat}</div>
+                  <h3 className="text-black dark:text-white font-bold text-xl mb-6">{cs.name}</h3>
                   <div className="flex items-end gap-6 mb-6">{cs.stats.map((s, j) => (
                     <div key={j}><div className="text-2xl font-black text-vare-purple leading-none">{s.v}</div><div className="text-black/25 dark:text-white/25 text-[10px] mt-1">{s.l}</div></div>
                   ))}</div>
                   <div className="mt-auto pt-5 border-t border-gray-100 dark:border-white/[0.05]">
-                    <p className="text-black/40 dark:text-white/40 text-[12px] leading-[1.7]  mb-2">&ldquo;{cs.quote}&rdquo;</p>
-                    <p className="text-black/25 dark:text-white/25 text-[11px]">— {cs.author}</p>
+                    <p className="text-black/60 dark:text-white/60 text-[13px] leading-[1.7]  mb-2">&ldquo;{cs.quote}&rdquo;</p>
+                    <p className="text-black/55 dark:text-white/50 text-xs">— {cs.author}</p>
                   </div>
                 </div>
               </div>
@@ -570,20 +570,20 @@ export default function SocialMediaLayout({ service }: { service: ServiceData })
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
             <div className="lg:col-span-7 sm-fade">
-              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-8">
+              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-8">
                 <span className="w-2 h-2 rounded-full bg-vare-purple" />
                 <span className="text-vare-purple">Connected To The Rest Of Your Marketing</span>
               </span>
-              <h2 className="text-3xl md:text-[2.75rem] font-black text-black dark:text-white leading-[1.15] mb-6">
+              <h2 className="text-4xl md:text-5xl font-black text-black dark:text-white leading-[1.15] mb-6">
                 Paid Social Works Best{' '}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light ">With a Landing Page That Converts</span>
               </h2>
-              <p className="text-black/50 dark:text-white/45 text-[15px] leading-[1.8] mb-10 max-w-[520px]">
+              <p className="text-black/65 dark:text-white/60 text-base leading-[1.8] mb-10 max-w-[520px]">
                 The best ad campaign in the world can&apos;t fix a landing page that doesn&apos;t load fast or doesn&apos;t match what the ad promised. We coordinate paid social directly with our web design and SEO teams, so traffic lands somewhere built to convert it — not a generic homepage.
               </p>
               <ul className="space-y-4">
                 {['Dedicated, ad-matched landing pages', 'Page speed optimized for paid traffic', 'Coordinated with our organic social & SEO teams', 'Shared first-party data across channels'].map((item, i) => (
-                  <li key={i} className="flex items-center gap-3 text-black/45 dark:text-white/45 text-[13px]">
+                  <li key={i} className="flex items-center gap-3 text-black/60 dark:text-white/60 text-sm">
                     <CheckCircle className="w-4 h-4 text-vare-purple flex-shrink-0" /><span>{item}</span>
                   </li>
                 ))}
@@ -615,23 +615,23 @@ export default function SocialMediaLayout({ service }: { service: ServiceData })
       <section className="py-24 sm:py-28 bg-gray-50 dark:bg-[#0d1225]/50">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="sm-fade mb-14">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-8">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-8">
               <span className="w-2 h-2 rounded-full bg-vare-purple" />
               <span className="text-vare-purple">Creative Testing In Practice</span>
             </span>
-            <h2 className="text-3xl md:text-[2.75rem] font-black text-black dark:text-white leading-[1.15] mb-5">
+            <h2 className="text-4xl md:text-5xl font-black text-black dark:text-white leading-[1.15] mb-5">
               We Don&apos;t Guess Which Ad Wins.{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light ">We Test Until We Know.</span>
             </h2>
-            <p className="text-black/40 dark:text-white/40 max-w-2xl text-[15px]">Every campaign launches with multiple creative variants running in parallel against the same audience. Underperformers get killed early; winners get scaled — usually within the first two weeks of spend.</p>
+            <p className="text-black/60 dark:text-white/60 max-w-2xl text-base">Every campaign launches with multiple creative variants running in parallel against the same audience. Underperformers get killed early; winners get scaled — usually within the first two weeks of spend.</p>
           </div>
           <div className="sm-fade rounded-2xl border border-gray-200 dark:border-white/[0.06] overflow-hidden">
-            <div className="grid grid-cols-[1fr_80px_80px_100px] sm:grid-cols-[1fr_100px_100px_120px] text-[10px] text-black/40 dark:text-white/30 uppercase tracking-widest font-bold px-5 py-3 border-b border-gray-200 dark:border-white/[0.06]">
+            <div className="grid grid-cols-[1fr_80px_80px_100px] sm:grid-cols-[1fr_100px_100px_120px] text-[10px] text-black/60 dark:text-white/55 uppercase tracking-widest font-bold px-5 py-3 border-b border-gray-200 dark:border-white/[0.06]">
               <span>Creative Variant</span><span className="text-center">CTR</span><span className="text-center">CPA</span><span className="text-center">Status</span>
             </div>
             {[
               { name: 'UGC Testimonial — Hook A', sub: '15 sec vertical video', ctr: '3.4%', cpa: '$14.80', status: 'SCALED', sColor: 'bg-emerald-500/20 text-emerald-500 border-emerald-500/30' },
-              { name: 'Product Demo — Static', sub: 'Single image carousel', ctr: '1.9%', cpa: '$31.20', status: 'KILLED', sColor: 'bg-gray-200 dark:bg-white/[0.06] text-black/40 dark:text-white/30 border-gray-300 dark:border-white/[0.08]' },
+              { name: 'Product Demo — Static', sub: 'Single image carousel', ctr: '1.9%', cpa: '$31.20', status: 'KILLED', sColor: 'bg-gray-200 dark:bg-white/[0.06] text-black/60 dark:text-white/55 border-gray-300 dark:border-white/[0.08]' },
               { name: 'Founder Story — Hook B', sub: '30 sec vertical video', ctr: '2.6%', cpa: '$22.10', status: 'TESTING', sColor: 'bg-vare-purple/10 text-vare-purple border-vare-purple/20' },
               { name: 'Before/After — Carousel', sub: '4 slide carousel', ctr: '3.1%', cpa: '$16.50', status: 'SCALED', sColor: 'bg-emerald-500/20 text-emerald-500 border-emerald-500/30' },
             ].map((row, i) => (
@@ -639,12 +639,12 @@ export default function SocialMediaLayout({ service }: { service: ServiceData })
                 <div className="flex items-center gap-3">
                   <div className="w-8 h-8 rounded-lg bg-gray-100 dark:bg-white/[0.04] border border-gray-200 dark:border-white/[0.06] flex-shrink-0" />
                   <div>
-                    <p className="text-black dark:text-white text-[13px] font-bold">{row.name}</p>
+                    <p className="text-black dark:text-white text-sm font-bold">{row.name}</p>
                     <p className="text-black/30 dark:text-white/25 text-[10px]">{row.sub}</p>
                   </div>
                 </div>
-                <span className={`text-center text-[13px] font-bold ${row.status === 'KILLED' ? 'text-black/30 dark:text-white/25' : 'text-vare-purple'}`}>{row.ctr}</span>
-                <span className={`text-center text-[13px] font-bold ${row.status === 'KILLED' ? 'text-black/30 dark:text-white/25' : 'text-black dark:text-white'}`}>{row.cpa}</span>
+                <span className={`text-center text-sm font-bold ${row.status === 'KILLED' ? 'text-black/30 dark:text-white/25' : 'text-vare-purple'}`}>{row.ctr}</span>
+                <span className={`text-center text-sm font-bold ${row.status === 'KILLED' ? 'text-black/30 dark:text-white/25' : 'text-black dark:text-white'}`}>{row.cpa}</span>
                 <div className="flex justify-center"><span className={`px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-wider border ${row.sColor}`}>{row.status}</span></div>
               </div>
             ))}
@@ -657,11 +657,11 @@ export default function SocialMediaLayout({ service }: { service: ServiceData })
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="sm-fade flex items-center justify-between mb-12">
             <div>
-              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-6">
+              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
                 <span className="w-2 h-2 rounded-full bg-vare-purple" />
                 <span className="text-vare-purple">From The Blog</span>
               </span>
-              <h2 className="text-3xl md:text-[2.75rem] font-black text-black dark:text-white leading-[1.15]">
+              <h2 className="text-4xl md:text-5xl font-black text-black dark:text-white leading-[1.15]">
                 Paid Social{' '}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light ">Insights</span>
               </h2>
@@ -680,8 +680,8 @@ export default function SocialMediaLayout({ service }: { service: ServiceData })
                 </div>
                 <div className="p-5">
                   <span className="text-[9px] font-bold text-black/30 dark:text-white/30 uppercase tracking-widest">{post.category}</span>
-                  <h3 className="text-black dark:text-white font-bold text-[15px] mt-1.5 mb-3 leading-snug group-hover:text-vare-purple transition-colors line-clamp-2">{post.title}</h3>
-                  <p className="text-black/40 dark:text-white/40 text-[12px] leading-[1.7] line-clamp-3 mb-4">{post.desc}</p>
+                  <h3 className="text-black dark:text-white font-bold text-base mt-1.5 mb-3 leading-snug group-hover:text-vare-purple transition-colors line-clamp-2">{post.title}</h3>
+                  <p className="text-black/60 dark:text-white/60 text-[13px] leading-[1.7] line-clamp-3 mb-4">{post.desc}</p>
                   <div className="flex items-center gap-3 text-[10px] text-black/25 dark:text-white/25"><span>{post.time}</span><span>Paid Media Team</span></div>
                 </div>
               </Link>
@@ -694,7 +694,7 @@ export default function SocialMediaLayout({ service }: { service: ServiceData })
       <section className="py-24 sm:py-28 bg-gray-50 dark:bg-[#0d1225]/50">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="sm-fade text-center mb-16">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-6">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
               <span className="w-2 h-2 rounded-full bg-vare-purple" />
               <span className="text-vare-purple">Questions &amp; Answers</span>
             </span>
@@ -702,7 +702,7 @@ export default function SocialMediaLayout({ service }: { service: ServiceData })
               Paid Social{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">FAQ</span>
             </h2>
-            <p className="text-black/40 dark:text-white/40 mt-4 text-[15px]">Straight answers to the questions we hear most often from new clients.</p>
+            <p className="text-black/60 dark:text-white/60 mt-4 text-base">Straight answers to the questions we hear most often from new clients.</p>
           </div>
           <div className="space-y-0 divide-y divide-gray-200 dark:divide-white/[0.06]">
             {[
@@ -716,11 +716,11 @@ export default function SocialMediaLayout({ service }: { service: ServiceData })
             ].map((faq, i) => (
               <div key={i} className="sm-fade py-2">
                 <button onClick={() => setOpenFaq(openFaq === i ? null : i)} className="w-full flex items-center justify-between gap-4 py-5 text-left group">
-                  <h3 className={`font-bold text-[14px] transition-colors ${openFaq === i ? 'text-vare-purple' : 'text-black/80 dark:text-white/80 group-hover:text-vare-purple'}`}>{faq.q}</h3>
+                  <h3 className={`font-bold text-base transition-colors ${openFaq === i ? 'text-vare-purple' : 'text-black/80 dark:text-white/80 group-hover:text-vare-purple'}`}>{faq.q}</h3>
                   <span className={`text-vare-purple text-xl leading-none flex-shrink-0 transition-transform duration-300 ${openFaq === i ? 'rotate-45' : ''}`}>+</span>
                 </button>
                 <div className={`overflow-hidden transition-all duration-300 ease-in-out ${openFaq === i ? 'max-h-[400px] opacity-100 pb-5' : 'max-h-0 opacity-0'}`}>
-                  <p className="text-black/40 dark:text-white/40 text-[13px] leading-[1.8]">{faq.a}</p>
+                  <p className="text-black/60 dark:text-white/60 text-base leading-[1.8]">{faq.a}</p>
                 </div>
               </div>
             ))}
@@ -734,15 +734,15 @@ export default function SocialMediaLayout({ service }: { service: ServiceData })
           <div className="sm-fade rounded-[2rem] bg-gradient-to-br from-gray-100 via-gray-50 to-white dark:from-[#0d1225] dark:via-[#0a0e1a] dark:to-[#0a0e1a] border border-gray-200 dark:border-white/[0.06] relative overflow-hidden">
             <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-vare-purple/[0.06] dark:bg-vare-purple/[0.08] rounded-full blur-[150px]" />
             <div className="relative z-10 py-16 sm:py-20 px-8 sm:px-12 md:px-20 text-center">
-              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-8">
+              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-8">
                 <span className="w-2 h-2 rounded-full bg-vare-purple" />
                 <span className="text-vare-purple">Start Scaling</span>
               </span>
-              <h2 className="text-3xl md:text-[2.75rem] font-black text-black dark:text-white mb-6 leading-[1.15]">
+              <h2 className="text-4xl md:text-5xl font-black text-black dark:text-white mb-6 leading-[1.15]">
                 Stop Guessing.{' '}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light ">Start Tracking ROAS.</span>
               </h2>
-              <p className="text-black/40 dark:text-white/40 max-w-xl mx-auto mb-10 text-[15px] leading-relaxed">
+              <p className="text-black/60 dark:text-white/60 max-w-xl mx-auto mb-10 text-base leading-relaxed">
                 Get a free ad account audit and see exactly where your current campaigns are leaking budget — and what fixing it could be worth.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center mb-10">
@@ -753,7 +753,7 @@ export default function SocialMediaLayout({ service }: { service: ServiceData })
                   Talk to Our Team
                 </Link>
               </div>
-              <div className="flex items-center justify-center gap-6 sm:gap-10 text-black/30 dark:text-white/25 text-[12px]">
+              <div className="flex items-center justify-center gap-6 sm:gap-10 text-black/30 dark:text-white/25 text-[13px]">
                 <span>Free Account Audit</span>
                 <span>Transparent Reporting</span>
                 <span>No Long-Term Lock-In</span>

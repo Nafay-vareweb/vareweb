@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
@@ -73,12 +73,12 @@ function BrandConsistencyChecker() {
       <div className="flex items-center justify-between px-6 py-4 border-b border-gray-200 dark:border-white/[0.06] bg-gray-100/50 dark:bg-white/[0.02]">
         <div className="flex items-center gap-3"><CheckCircle className="w-4 h-4 text-vare-purple" /><span className="text-sm font-bold text-black dark:text-white">Brand Consistency Checker</span></div>
         <div className="flex items-center gap-3">
-          {done > 0 && <div className="flex items-center gap-2"><div className="w-16 h-1.5 rounded-full bg-gray-200 dark:bg-white/[0.06] overflow-hidden"><div className="h-full bg-gradient-to-r from-vare-purple to-vare-pink rounded-full transition-all duration-500" style={{ width: `${score}%` }} /></div><span className="text-[10px] text-black/30 dark:text-white/20 font-bold">{score}%</span></div>}
+          {done > 0 && <div className="flex items-center gap-2"><div className="w-16 h-1.5 rounded-full bg-gray-200 dark:bg-white/[0.06] overflow-hidden"><div className="h-full bg-gradient-to-r from-vare-purple to-vare-pink rounded-full transition-all duration-500" style={{ width: `${score}%` }} /></div><span className="text-xs text-black/55 dark:text-white/50 font-bold">{score}%</span></div>}
           {done > 0 && <button onClick={resetAll} className="text-[10px] text-vare-purple font-bold hover:underline">Reset</button>}
         </div>
       </div>
       <div className="p-6">
-        <p className="text-[11px] text-black/30 dark:text-white/20 mb-5">For each touchpoint, mark whether your brand looks consistent or not. Be honest.</p>
+        <p className="text-xs text-black/55 dark:text-white/50 mb-5">For each touchpoint, mark whether your brand looks consistent or not. Be honest.</p>
         <div className="space-y-3">
           {touchpoints.map((tp) => {
             const Icon = tp.icon;
@@ -109,7 +109,7 @@ function BrandConsistencyChecker() {
         {allDone && (
           <div className="mt-5 p-5 rounded-xl bg-gradient-to-r from-vare-purple/5 to-vare-pink/5 dark:from-vare-purple/10 dark:to-vare-pink/10 border border-vare-purple/15 text-center">
             <p className="text-black dark:text-white font-bold text-sm mb-1">Brand consistency score: {score}%</p>
-            <p className="text-black/40 dark:text-white/35 text-xs mb-4">{score === 100 ? 'Your brand is working as a system everywhere.' : score >= 60 ? 'A few touchpoints are letting the system down.' : 'Your brand needs a documented system behind it.'}</p>
+            <p className="text-black/60 dark:text-white/55 text-xs mb-4">{score === 100 ? 'Your brand is working as a system everywhere.' : score >= 60 ? 'A few touchpoints are letting the system down.' : 'Your brand needs a documented system behind it.'}</p>
             <Link href="/contact" className="inline-flex px-6 py-2.5 bg-gradient-to-r from-vare-purple to-vare-pink text-white text-xs font-bold rounded-full hover:shadow-lg transition-all">Get a Free Brand Consultation</Link>
           </div>
         )}
@@ -142,22 +142,22 @@ export default function BrandIdentityLayout({ service }: { service: ServiceData 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             <div>
-              <nav className="bi-fade flex items-center gap-2 text-[12px] text-black/40 dark:text-white/40 mb-4">
+              <nav className="bi-fade flex items-center gap-2 text-[13px] text-black/60 dark:text-white/60 mb-4">
                 <Link href="/services" className="hover:text-vare-purple transition-colors">Services</Link><span>/</span><span>Web Design</span><span>/</span>
                 <span className="text-black dark:text-white">Brand Identity</span>
               </nav>
               <div className="bi-fade mb-8">
-                <span className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em]">
+                <span className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em]">
                   <span className="w-2 h-2 rounded-full bg-vare-purple" />
                   <span className="text-black/60 dark:text-white/60">Brand Identity Design</span>
                   <span className="text-black/20 dark:text-white/20 mx-1">&middot;</span>
-                  <span className="text-black/40 dark:text-white/40">2026</span>
+                  <span className="text-black/60 dark:text-white/60">2026</span>
                 </span>
               </div>
               <h1 className="bi-fade text-[clamp(2.2rem,5vw,4rem)] font-black text-black dark:text-white leading-[1.08] mb-8">
                 A Logo Isn&apos;t a Brand.<br /><span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light">A System Is.</span>
               </h1>
-              <p className="bi-fade text-black/60 dark:text-white/45 text-[16px] leading-[1.75] mb-10 max-w-[520px]">
+              <p className="bi-fade text-black/60 dark:text-white/45 text-lg leading-[1.75] mb-10 max-w-[520px]">
                 Brand identity built as a complete, usable system — logo, color, typography, and the rules to apply them consistently across your website, social presence, business cards, flyers, and everything in between.
               </p>
               <div className="bi-fade flex flex-wrap gap-4 mb-14">
@@ -166,7 +166,7 @@ export default function BrandIdentityLayout({ service }: { service: ServiceData 
               </div>
               <div className="bi-fade flex flex-wrap items-end gap-8 sm:gap-12">
                 {[{v:'95+',l:'Brand identities designed'},{v:'100%',l:'Original, ownable design'},{v:'Print + Digital',l:'One consistent system'}].map((s,i) => (
-                  <div key={i}><div className="text-[1.4rem] md:text-[2rem] font-black text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light leading-none">{s.v}</div><div className="text-black/30 dark:text-white/30 text-[11px] mt-1.5">{s.l}</div></div>
+                  <div key={i}><div className="text-[1.4rem] md:text-[2rem] font-black text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light leading-none">{s.v}</div><div className="text-black/60 dark:text-white/55 text-xs mt-1.5">{s.l}</div></div>
                 ))}
               </div>
             </div>
@@ -181,10 +181,10 @@ export default function BrandIdentityLayout({ service }: { service: ServiceData 
       {/* Platform bar */}
       <section className="py-5 sm:py-6 border-y border-gray-200 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-0 sm:justify-between">
-          <span className="text-[10px] font-bold text-black/30 dark:text-white/20 uppercase tracking-[0.15em] flex-shrink-0">Brand Systems Built For</span>
+          <span className="text-xs font-bold text-black/75 dark:text-white/75 uppercase tracking-[0.15em] flex-shrink-0">Brand Systems Built For</span>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 sm:gap-x-8 lg:gap-x-10">
             {['Founder-Led Brands','Retail & Hospitality','Professional Services','Healthcare & Wellness','Agencies'].map(p => (
-              <span key={p} className="text-black/60 dark:text-white/50 text-[11px] sm:text-xs lg:text-sm font-bold uppercase tracking-wider">{p}</span>
+              <span key={p} className="text-black/65 dark:text-white/65 text-xs font-bold uppercase tracking-wider">{p}</span>
             ))}
           </div>
         </div>
@@ -194,13 +194,13 @@ export default function BrandIdentityLayout({ service }: { service: ServiceData 
       <section className="py-24 sm:py-28 bg-white dark:bg-[#0a0e1a]">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="bi-fade text-center mb-12">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-6">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
               <span className="w-2 h-2 rounded-full bg-vare-pink" /><span className="text-vare-pink">Interactive Demo</span>
             </span>
             <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">
               Does Your Brand <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Actually Look Like One Brand?</span>
             </h2>
-            <p className="text-black/40 dark:text-white/40 mt-4 max-w-xl mx-auto">Check each touchpoint honestly. A brand system exists to make every answer &ldquo;Consistent&rdquo; — without having to think about it.</p>
+            <p className="text-black/60 dark:text-white/60 mt-4 max-w-xl mx-auto">Check each touchpoint honestly. A brand system exists to make every answer &ldquo;Consistent&rdquo; — without having to think about it.</p>
           </div>
           <div className="bi-fade"><BrandConsistencyChecker /></div>
         </div>
@@ -210,13 +210,13 @@ export default function BrandIdentityLayout({ service }: { service: ServiceData 
       <section className="py-24 sm:py-28 bg-gray-50 dark:bg-[#0d1225]/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="bi-fade mb-6 max-w-2xl">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-6">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
               <span className="w-2 h-2 rounded-full bg-vare-pink" /><span className="text-vare-pink">The Real Problems</span>
             </span>
             <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">The Six Ways <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Brand Identity Quietly Falls Apart</span></h2>
           </div>
           <div className="bi-fade rounded-xl border-l-2 border-vare-purple/30 bg-gray-100 dark:bg-white/[0.03] p-5 mb-10 max-w-2xl">
-            <p className="text-black/60 dark:text-white/50 text-[14px] leading-[1.7]">Most brand problems aren&apos;t about the logo being bad — they&apos;re about there being no real system behind it, so every new piece of collateral gets improvised separately, and the brand looks like five different businesses depending on where you encounter it.</p>
+            <p className="text-black/75 dark:text-white/65 text-base leading-[1.7]">Most brand problems aren&apos;t about the logo being bad — they&apos;re about there being no real system behind it, so every new piece of collateral gets improvised separately, and the brand looks like five different businesses depending on where you encounter it.</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {[
@@ -229,11 +229,11 @@ export default function BrandIdentityLayout({ service }: { service: ServiceData 
             ].map((p,i) => (
               <div key={i} className="bi-fade rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-white dark:bg-white/[0.02] p-6">
                 <span className="inline-flex px-3 py-1 rounded-full bg-vare-purple/10 text-vare-purple text-[10px] font-bold uppercase tracking-wider mb-4">{p.n}</span>
-                <h3 className="text-black dark:text-white font-bold text-[15px] mb-2">{p.t}</h3>
-                <p className="text-black/45 dark:text-white/40 text-[13px] leading-[1.7] mb-5">{p.d}</p>
+                <h3 className="text-black dark:text-white font-bold text-base mb-2">{p.t}</h3>
+                <p className="text-black/60 dark:text-white/60 text-base leading-[1.7] mb-5">{p.d}</p>
                 <div className="flex items-start gap-2.5 pt-4 border-t border-gray-100 dark:border-white/[0.04]">
                   <div className="w-6 h-6 rounded-full bg-vare-purple/10 flex items-center justify-center flex-shrink-0 mt-0.5"><span className="text-[8px] font-black text-vare-purple">FIX</span></div>
-                  <p className="text-black/50 dark:text-white/40 text-[12px] leading-[1.6]"><strong className="text-vare-purple">{p.fix}</strong>{p.fixd}</p>
+                  <p className="text-black/65 dark:text-white/55 text-[13px] leading-[1.6]"><strong className="text-vare-purple">{p.fix}</strong>{p.fixd}</p>
                 </div>
               </div>
             ))}
@@ -246,20 +246,20 @@ export default function BrandIdentityLayout({ service }: { service: ServiceData 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div className="bi-fade">
-              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-6">
+              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
                 <span className="w-2 h-2 rounded-full bg-vare-purple" /><span className="text-vare-purple">Our Approach</span>
               </span>
               <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15] mb-6">A Brand Is What People Recognize <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Without Reading Your Name</span></h2>
               <div className="rounded-xl border-l-2 border-vare-purple/30 bg-gray-100 dark:bg-white/[0.03] p-5 mb-6">
-                <p className="text-black/60 dark:text-white/50 text-[14px] leading-[1.7]">A genuinely strong brand identity should be recognizable from color and shape alone, before anyone reads the business name — which only happens when every touchpoint consistently uses the same system, not just the logo.</p>
+                <p className="text-black/75 dark:text-white/65 text-base leading-[1.7]">A genuinely strong brand identity should be recognizable from color and shape alone, before anyone reads the business name — which only happens when every touchpoint consistently uses the same system, not just the logo.</p>
               </div>
-              <p className="text-black/50 dark:text-white/45 text-[15px] leading-[1.75] mb-4">Most brand identity work stops at the logo, treating everything else — the website, the social presence, the print materials — as separate design problems to solve later, by whoever happens to be doing that piece of work. That&apos;s how brands end up inconsistent: not from one bad decision, but from dozens of disconnected ones made without a shared system to follow.</p>
-              <p className="text-black/50 dark:text-white/45 text-[15px] leading-[1.75]">We design the full system from the start — logo, color, typography, imagery direction, and documented usage rules — so every future piece of collateral, whether it&apos;s a homepage or a flyer for a local event, comes from the same source instead of being reinvented.</p>
+              <p className="text-black/65 dark:text-white/60 text-base leading-[1.75] mb-4">Most brand identity work stops at the logo, treating everything else — the website, the social presence, the print materials — as separate design problems to solve later, by whoever happens to be doing that piece of work. That&apos;s how brands end up inconsistent: not from one bad decision, but from dozens of disconnected ones made without a shared system to follow.</p>
+              <p className="text-black/65 dark:text-white/60 text-base leading-[1.75]">We design the full system from the start — logo, color, typography, imagery direction, and documented usage rules — so every future piece of collateral, whether it&apos;s a homepage or a flyer for a local event, comes from the same source instead of being reinvented.</p>
             </div>
             <div className="bi-fade">
               <div className="rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02] overflow-hidden">
                 <div className="grid grid-cols-2">
-                  <div className="px-5 py-4 border-b border-r border-gray-200 dark:border-white/[0.06]"><span className="text-[10px] font-bold text-black/30 dark:text-white/25 uppercase tracking-widest">Logo-Only Branding</span></div>
+                  <div className="px-5 py-4 border-b border-r border-gray-200 dark:border-white/[0.06]"><span className="text-xs font-bold text-black/55 dark:text-white/50 uppercase tracking-widest">Logo-Only Branding</span></div>
                   <div className="px-5 py-4 border-b border-gray-200 dark:border-white/[0.06]"><span className="text-[10px] font-bold text-vare-purple uppercase tracking-widest">VareWeb Brand System</span></div>
                 </div>
                 {[
@@ -269,8 +269,8 @@ export default function BrandIdentityLayout({ service }: { service: ServiceData 
                   ['Every freelancer interprets it differently','Consistent, no matter who applies it'],
                 ].map(([gen,vw],i) => (
                   <div key={i} className="grid grid-cols-2 border-b border-gray-100 dark:border-white/[0.04] last:border-0">
-                    <div className="px-5 py-4 border-r border-gray-200 dark:border-white/[0.06]"><p className="text-black/40 dark:text-white/30 text-[12px] leading-[1.6]">{gen}</p></div>
-                    <div className="px-5 py-4"><p className="text-black/60 dark:text-white/50 text-[12px] leading-[1.6]">{vw}</p></div>
+                    <div className="px-5 py-4 border-r border-gray-200 dark:border-white/[0.06]"><p className="text-black/60 dark:text-white/55 text-[13px] leading-[1.6]">{gen}</p></div>
+                    <div className="px-5 py-4"><p className="text-black/60 dark:text-white/50 text-[13px] leading-[1.6]">{vw}</p></div>
                   </div>
                 ))}
               </div>
@@ -283,11 +283,11 @@ export default function BrandIdentityLayout({ service }: { service: ServiceData 
       <section className="py-24 sm:py-28 bg-gray-50 dark:bg-[#0d1225]/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="bi-fade mb-12 max-w-2xl">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-6">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
               <span className="w-2 h-2 rounded-full bg-vare-pink" /><span className="text-vare-pink">Proof It Actually Works As a System</span>
             </span>
             <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">The Same Mark, <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Holding Up Everywhere It Appears</span></h2>
-            <p className="text-black/40 dark:text-white/40 mt-4">Not just a logo on a white background — the same identity tested across every real context it actually needs to work in.</p>
+            <p className="text-black/60 dark:text-white/60 mt-4">Not just a logo on a white background — the same identity tested across every real context it actually needs to work in.</p>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
             {[
@@ -298,7 +298,7 @@ export default function BrandIdentityLayout({ service }: { service: ServiceData 
             ].map((ctx,i) => (
               <div key={i} className="bi-fade rounded-2xl border border-gray-200 dark:border-white/[0.06] overflow-hidden bg-gradient-to-br">
                 <div className={`bg-gradient-to-br ${ctx.bg} p-3 border-b border-gray-200 dark:border-white/[0.06]`}>
-                  <span className="text-[9px] font-bold text-black/30 dark:text-white/20 uppercase tracking-[0.15em]">{ctx.label}</span>
+                  <span className="text-[9px] font-bold text-black/55 dark:text-white/55 uppercase tracking-[0.15em]">{ctx.label}</span>
                 </div>
                 <div className="h-[120px] flex items-center justify-center bg-gray-50 dark:bg-white/[0.01]">
                   <div className={`${ctx.size} bg-gradient-to-br from-vare-purple to-vare-pink opacity-75`} />
@@ -313,11 +313,11 @@ export default function BrandIdentityLayout({ service }: { service: ServiceData 
       <section className="py-24 sm:py-28 bg-white dark:bg-[#0a0e1a]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="bi-fade mb-6 max-w-2xl">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-6">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
               <span className="w-2 h-2 rounded-full bg-vare-pink" /><span className="text-vare-pink">What&apos;s Included</span>
             </span>
             <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">A Complete <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Brand Identity System</span></h2>
-            <p className="text-black/40 dark:text-white/40 mt-4">Logo, system, guidelines, and the print and digital collateral that brings it to life everywhere it needs to appear.</p>
+            <p className="text-black/60 dark:text-white/60 mt-4">Logo, system, guidelines, and the print and digital collateral that brings it to life everywhere it needs to appear.</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {[
@@ -330,8 +330,8 @@ export default function BrandIdentityLayout({ service }: { service: ServiceData 
             ].map((c,i) => (
               <div key={i} className="bi-fade rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02] p-6">
                 <div className="w-8 h-8 rounded-full bg-vare-purple/10 flex items-center justify-center mb-4"><span className="text-[7px] font-black text-vare-purple">{c.code}</span></div>
-                <h3 className="text-black dark:text-white font-bold text-[15px] mb-2">{c.t}</h3>
-                <p className="text-black/45 dark:text-white/40 text-[13px] leading-[1.7]">{c.d}</p>
+                <h3 className="text-black dark:text-white font-bold text-base mb-2">{c.t}</h3>
+                <p className="text-black/60 dark:text-white/60 text-base leading-[1.7]">{c.d}</p>
               </div>
             ))}
           </div>
@@ -342,11 +342,11 @@ export default function BrandIdentityLayout({ service }: { service: ServiceData 
       <section className="py-24 sm:py-28 bg-gray-50 dark:bg-[#0d1225]/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="bi-fade mb-12 max-w-2xl">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-6">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
               <span className="w-2 h-2 rounded-full bg-vare-purple" /><span className="text-vare-purple">Built for Your Stage</span>
             </span>
             <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">The Right Scope <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">For Where Your Brand Is Now</span></h2>
-            <p className="text-black/40 dark:text-white/40 mt-4">A new business and an established brand needing a refresh have different starting points.</p>
+            <p className="text-black/60 dark:text-white/60 mt-4">A new business and an established brand needing a refresh have different starting points.</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {[
@@ -355,11 +355,11 @@ export default function BrandIdentityLayout({ service }: { service: ServiceData 
               {tag:'Rebrand',t:'Full Rebrand',d:'A genuine repositioning — new name, new identity, new system, replacing the brand entirely.',bullets:['Complete identity from scratch','Full digital & print collateral suite','Brand rollout & transition plan','Comprehensive guidelines document'],stat:'6–10 wks',statl:'avg. timeline'},
             ].map((c,i) => (
               <div key={i} className="bi-fade rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-white dark:bg-white/[0.02] p-6 flex flex-col">
-                <span className="text-vare-purple text-[10px] font-bold uppercase tracking-[0.15em] mb-3">{c.tag}</span>
-                <h3 className="text-black dark:text-white font-bold text-[15px] mb-2">{c.t}</h3>
-                <p className="text-black/45 dark:text-white/40 text-[12px] leading-[1.6] mb-5">{c.d}</p>
-                <ul className="space-y-2 mb-6 flex-1">{c.bullets.map((b,j) => <li key={j} className="flex items-start gap-2 text-[11px] text-black/45 dark:text-white/35"><span className="mt-1 text-black/20 dark:text-white/15">→</span>{b}</li>)}</ul>
-                <div className="mt-auto pt-4 border-t border-gray-100 dark:border-white/[0.04]"><span className="text-vare-purple text-lg font-black">{c.stat}</span><span className="text-black/30 dark:text-white/20 text-[10px] ml-1.5">{c.statl}</span></div>
+                <span className="text-vare-purple text-xs font-bold uppercase tracking-[0.15em] mb-3">{c.tag}</span>
+                <h3 className="text-black dark:text-white font-bold text-base mb-2">{c.t}</h3>
+                <p className="text-black/60 dark:text-white/60 text-[13px] leading-[1.6] mb-5">{c.d}</p>
+                <ul className="space-y-2 mb-6 flex-1">{c.bullets.map((b,j) => <li key={j} className="flex items-start gap-2 text-xs text-black/70 dark:text-white/60"><span className="mt-1 text-black/20 dark:text-white/15">→</span>{b}</li>)}</ul>
+                <div className="mt-auto pt-4 border-t border-gray-100 dark:border-white/[0.04]"><span className="text-vare-purple text-lg font-black">{c.stat}</span><span className="text-black/55 dark:text-white/50 text-xs ml-1.5">{c.statl}</span></div>
               </div>
             ))}
           </div>
@@ -370,7 +370,7 @@ export default function BrandIdentityLayout({ service }: { service: ServiceData 
       <section className="py-24 sm:py-28 bg-white dark:bg-[#0a0e1a]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="bi-fade text-center mb-12">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-6">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
               <span className="w-2 h-2 rounded-full bg-vare-purple" /><span className="text-vare-purple">Our Process</span>
             </span>
             <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">From Discovery <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">to a Complete System</span></h2>
@@ -383,15 +383,15 @@ export default function BrandIdentityLayout({ service }: { service: ServiceData 
               {n:'04 / Deliver',t:'Full File Delivery',d:'Every production file and format delivered, so the brand is ready to use everywhere it needs to appear.'},
             ].map((s,i) => (
               <div key={i} className="bi-fade rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02] p-6">
-                <span className="text-vare-purple text-[10px] font-bold uppercase tracking-[0.15em] mb-3 block">{s.n}</span>
-                <h3 className="text-black dark:text-white font-bold text-[15px] mb-2">{s.t}</h3>
-                <p className="text-black/45 dark:text-white/40 text-[12px] leading-[1.6]">{s.d}</p>
+                <span className="text-vare-purple text-xs font-bold uppercase tracking-[0.15em] mb-3 block">{s.n}</span>
+                <h3 className="text-black dark:text-white font-bold text-base mb-2">{s.t}</h3>
+                <p className="text-black/60 dark:text-white/60 text-[13px] leading-[1.6]">{s.d}</p>
               </div>
             ))}
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             {[{v:'95+',l:'Brand Identities Designed'},{v:'100%',l:'Original, Ownable Design'},{v:'2–10',l:'Week Project Range'},{v:'4.9/5',l:'Average Client Rating'}].map((s,i) => (
-              <div key={i} className="bi-fade text-center"><div className="text-4xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">{s.v}</div><div className="text-black/30 dark:text-white/25 text-[10px] mt-2">{s.l}</div></div>
+              <div key={i} className="bi-fade text-center"><div className="text-4xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">{s.v}</div><div className="text-black/55 dark:text-white/50 text-xs mt-2">{s.l}</div></div>
             ))}
           </div>
         </div>
@@ -401,11 +401,11 @@ export default function BrandIdentityLayout({ service }: { service: ServiceData 
       <section className="py-24 sm:py-28 bg-gray-50 dark:bg-[#0d1225]/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="bi-fade mb-12 max-w-2xl">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-6">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
               <span className="w-2 h-2 rounded-full bg-vare-pink" /><span className="text-vare-pink">Results In The Wild</span>
             </span>
             <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">Real Brands, <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Consistent Everywhere</span></h2>
-            <p className="text-black/40 dark:text-white/40 mt-4">A sample of brand identity engagements across hospitality, fragrance, and professional services clients.</p>
+            <p className="text-black/60 dark:text-white/60 mt-4">A sample of brand identity engagements across hospitality, fragrance, and professional services clients.</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
             {[
@@ -420,15 +420,15 @@ export default function BrandIdentityLayout({ service }: { service: ServiceData 
                   <div className="w-6 h-6 rounded bg-gradient-to-br from-vare-purple to-vare-purple-light opacity-70" />
                 </div>
                 <div className="p-5">
-                  <span className="text-vare-purple text-[10px] font-bold uppercase tracking-[0.15em]">{cs.tag}</span>
-                  <h3 className="text-black dark:text-white font-bold text-[15px] mt-1 mb-4">{cs.client}</h3>
+                  <span className="text-vare-purple text-xs font-bold uppercase tracking-[0.15em]">{cs.tag}</span>
+                  <h3 className="text-black dark:text-white font-bold text-base mt-1 mb-4">{cs.client}</h3>
                   <div className="flex gap-6 mb-4">
-                    <div><span className="text-vare-purple text-xl font-black">{cs.s1}</span><p className="text-black/25 dark:text-white/20 text-[10px] mt-0.5">{cs.s1l}</p></div>
-                    <div><span className="text-vare-purple text-xl font-black">{cs.s2}</span><p className="text-black/25 dark:text-white/20 text-[10px] mt-0.5">{cs.s2l}</p></div>
+                    <div><span className="text-vare-purple text-xl font-black">{cs.s1}</span><p className="text-black/55 dark:text-white/50 text-xs mt-0.5">{cs.s1l}</p></div>
+                    <div><span className="text-vare-purple text-xl font-black">{cs.s2}</span><p className="text-black/55 dark:text-white/50 text-xs mt-0.5">{cs.s2l}</p></div>
                   </div>
                   <div className="pt-4 border-t border-gray-100 dark:border-white/[0.04]">
-                    <p className="text-black/40 dark:text-white/30 text-[12px] italic leading-[1.6]">{cs.q}</p>
-                    <p className="text-black/25 dark:text-white/15 text-[10px] mt-2">— {cs.qa}</p>
+                    <p className="text-black/60 dark:text-white/55 text-[13px] italic leading-[1.6]">{cs.q}</p>
+                    <p className="text-black/55 dark:text-white/45 text-xs mt-2">— {cs.qa}</p>
                   </div>
                 </div>
               </div>
@@ -442,11 +442,11 @@ export default function BrandIdentityLayout({ service }: { service: ServiceData 
       <section className="py-24 sm:py-28 bg-white dark:bg-[#0a0e1a]">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="bi-fade text-center mb-12">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-6">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
               <span className="w-2 h-2 rounded-full bg-vare-pink" /><span className="text-vare-pink">Questions &amp; Answers</span>
             </span>
             <h2 className="text-2xl md:text-3xl font-black text-black dark:text-white">Brand Identity <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">FAQ</span></h2>
-            <p className="text-black/40 dark:text-white/40 mt-3 text-sm">Straight answers to the questions we hear most often from new clients.</p>
+            <p className="text-black/60 dark:text-white/60 mt-3 text-sm">Straight answers to the questions we hear most often from new clients.</p>
           </div>
           <div className="divide-y divide-gray-200 dark:divide-white/[0.06]">
             {[
@@ -459,11 +459,11 @@ export default function BrandIdentityLayout({ service }: { service: ServiceData 
             ].map((faq,i) => (
               <div key={i} className="bi-fade">
                 <button onClick={() => setOpenFaq(openFaq === i ? null : i)} className="w-full flex items-center justify-between gap-4 py-6 text-left">
-                  <span className={`text-sm font-bold transition-colors ${openFaq === i ? 'text-vare-purple' : 'text-black dark:text-white'}`}>{faq.q}</span>
+                  <span className={`text-base font-bold transition-colors ${openFaq === i ? 'text-vare-purple' : 'text-black dark:text-white'}`}>{faq.q}</span>
                   <span className={`text-vare-purple transition-transform duration-300 flex-shrink-0 ${openFaq === i ? 'rotate-45' : ''}`}>+</span>
                 </button>
                 <div className={`overflow-hidden transition-all duration-500 ${openFaq === i ? 'max-h-96 opacity-100 pb-6' : 'max-h-0 opacity-0'}`}>
-                  <p className="text-black/45 dark:text-white/40 text-[13px] leading-[1.7]">{faq.a}</p>
+                  <p className="text-black/60 dark:text-white/60 text-base leading-[1.7]">{faq.a}</p>
                 </div>
               </div>
             ))}
@@ -477,16 +477,16 @@ export default function BrandIdentityLayout({ service }: { service: ServiceData 
           <div className="rounded-[2rem] bg-gradient-to-br from-gray-100 via-gray-50 to-white dark:from-[#0d1225] dark:via-[#0a0e1a] dark:to-[#0a0e1a] border border-gray-200 dark:border-white/[0.06] relative overflow-hidden">
             <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-vare-purple/[0.06] dark:bg-vare-purple/[0.08] rounded-full blur-[150px]" />
             <div className="relative z-10 py-16 sm:py-20 px-8 sm:px-12 md:px-20 text-center">
-              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-8"><span className="w-2 h-2 rounded-full bg-vare-purple" /><span className="text-vare-purple">Start Your Brand</span></span>
-              <h2 className="text-3xl md:text-[2.75rem] font-black text-black dark:text-white mb-6 leading-[1.15]">Build a Brand That&apos;s <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light">Actually Recognizable</span></h2>
-              <p className="text-black/40 dark:text-white/40 max-w-xl mx-auto mb-10 text-[15px] leading-relaxed">Get a free brand consultation and find out what a real, consistent identity system could look like for your business.</p>
+              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-8"><span className="w-2 h-2 rounded-full bg-vare-purple" /><span className="text-vare-purple">Start Your Brand</span></span>
+              <h2 className="text-4xl md:text-5xl font-black text-black dark:text-white mb-6 leading-[1.15]">Build a Brand That&apos;s <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light">Actually Recognizable</span></h2>
+              <p className="text-black/60 dark:text-white/60 max-w-xl mx-auto mb-10 text-base leading-relaxed">Get a free brand consultation and find out what a real, consistent identity system could look like for your business.</p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Link href="/contact" className="px-10 py-4 bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light text-white font-bold text-sm rounded-full hover:shadow-[0_10px_40px_rgba(99,53,133,0.35)] transition-all hover:-translate-y-0.5">Start Your Brand Project</Link>
                 <Link href="/portfolio" className="px-10 py-4 bg-transparent text-black/80 dark:text-white/80 font-bold text-sm rounded-full border border-gray-300 dark:border-white/15 hover:bg-gray-100 dark:hover:bg-white/5 transition-all">See Our Work</Link>
               </div>
               <div className="flex items-center justify-center gap-6 mt-8">
                 {['Free Consultation','Print + Digital Included','No Long-Term Lock-In'].map((t,i) => (
-                  <span key={i} className="text-black/25 dark:text-white/20 text-[11px]">{t}</span>
+                  <span key={i} className="text-black/50 dark:text-white/45 text-xs">{t}</span>
                 ))}
               </div>
             </div>

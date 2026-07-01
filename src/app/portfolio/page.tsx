@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useEffect, useRef, useState, useCallback } from 'react';
 import Link from 'next/link';
@@ -443,7 +443,7 @@ function PortfolioContent() {
                           </div>
                           <p className="text-xl font-bold text-black dark:text-white">Impact</p>
                         </div>
-                        <p className="text-sm text-black/50 dark:text-white/50">{result}</p>
+                        <p className="text-base text-black/70 dark:text-white/65">{result}</p>
                       </div>
                     ))}
                   </div>
@@ -561,7 +561,7 @@ function PortfolioContent() {
                     <h3 className="text-lg font-bold text-black dark:text-white group-hover:text-vare-purple-light transition-colors duration-300 leading-tight">
                       {item.title}
                     </h3>
-                    <p className="text-sm text-gray-500 dark:text-white/50 mt-2 line-clamp-2 leading-relaxed">
+                    <p className="text-base text-gray-700 dark:text-white/65 mt-2 line-clamp-2 leading-relaxed">
                       {item.description}
                     </p>
                   </div>

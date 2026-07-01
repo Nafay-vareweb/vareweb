@@ -154,7 +154,7 @@ export default function HeroSection() {
 
             {/* Trust badges */}
             <div ref={trustRef} className="mt-12 opacity-0">
-              <p className="text-xs text-black/40 dark:text-white/40 mb-3">Trusted & Recommended</p>
+              <p className="text-xs text-black/60 dark:text-white/50 mb-3">Trusted & Recommended</p>
               <div className="flex flex-wrap items-center gap-3">
                 {[
                   { url: 'https://res.cloudinary.com/dahmphiup/image/upload/v1776812740/01B77B-3-1_aee4u3.webp', alt: 'Trustpilot', href: 'https://www.trustpilot.com/review/vareweb.com' },

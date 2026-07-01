@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
@@ -33,7 +33,7 @@ function RedesignImpactSimulator() {
       <div className="flex items-center justify-between px-6 py-4 border-b border-gray-200 dark:border-white/[0.06] bg-gray-100/50 dark:bg-white/[0.02]">
         <div className="flex items-center gap-3"><RefreshCw className="w-4 h-4 text-vare-purple" /><span className="text-sm font-bold text-black dark:text-white">Before / After Impact Simulator</span></div>
         <div className="flex items-center gap-3">
-          <span className="text-[10px] text-black/30 dark:text-white/20">{revealed.length}/{impactCategories.length} revealed</span>
+          <span className="text-xs text-black/55 dark:text-white/50">{revealed.length}/{impactCategories.length} revealed</span>
           {revealed.length > 0 && <button onClick={resetAll} className="text-[10px] text-vare-purple font-bold hover:underline">Reset</button>}
         </div>
       </div>
@@ -70,7 +70,7 @@ function RedesignImpactSimulator() {
         {allRevealed && (
           <div className="mt-4 p-5 rounded-xl bg-gradient-to-r from-vare-purple/5 to-vare-pink/5 dark:from-vare-purple/10 dark:to-vare-pink/10 border border-vare-purple/15 text-center">
             <p className="text-black dark:text-white font-bold text-sm mb-1">This is what a redesign actually changes</p>
-            <p className="text-black/40 dark:text-white/35 text-xs mb-4">Not just a new look — measurable conversion, visibility, and speed gains</p>
+            <p className="text-black/60 dark:text-white/55 text-xs mb-4">Not just a new look — measurable conversion, visibility, and speed gains</p>
             <Link href="/contact" className="inline-flex px-6 py-2.5 bg-gradient-to-r from-vare-purple to-vare-pink text-white text-xs font-bold rounded-full hover:shadow-lg transition-all">Get Your Free Redesign Audit</Link>
           </div>
         )}
@@ -103,22 +103,22 @@ export default function WebsiteRedesignLayout({ service }: { service: ServiceDat
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             <div>
-              <nav className="wr-fade flex items-center gap-2 text-[12px] text-black/40 dark:text-white/40 mb-4">
+              <nav className="wr-fade flex items-center gap-2 text-[13px] text-black/60 dark:text-white/60 mb-4">
                 <Link href="/services" className="hover:text-vare-purple transition-colors">Services</Link><span>/</span><span>Web Design</span><span>/</span>
                 <span className="text-black dark:text-white">Website Redesign</span>
               </nav>
               <div className="wr-fade mb-8">
-                <span className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em]">
+                <span className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em]">
                   <span className="w-2 h-2 rounded-full bg-vare-purple" />
                   <span className="text-black/60 dark:text-white/60">Website Redesign</span>
                   <span className="text-black/20 dark:text-white/20 mx-1">&middot;</span>
-                  <span className="text-black/40 dark:text-white/40">2026</span>
+                  <span className="text-black/60 dark:text-white/60">2026</span>
                 </span>
               </div>
               <h1 className="wr-fade text-[clamp(2.2rem,5vw,4rem)] font-black text-black dark:text-white leading-[1.08] mb-8">
                 Your Site Still<br /><span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light">&ldquo;Works.&rdquo; That&apos;s Not the Same as Working.</span>
               </h1>
-              <p className="wr-fade text-black/60 dark:text-white/45 text-[16px] leading-[1.75] mb-10 max-w-[520px]">
+              <p className="wr-fade text-black/60 dark:text-white/45 text-lg leading-[1.75] mb-10 max-w-[520px]">
                 A redesign built around what&apos;s actually costing you conversions and visibility — including the AI-search shift that&apos;s quietly made a lot of 2020-era websites invisible to how people search in 2026.
               </p>
               <div className="wr-fade flex flex-wrap gap-4 mb-14">
@@ -127,7 +127,7 @@ export default function WebsiteRedesignLayout({ service }: { service: ServiceDat
               </div>
               <div className="wr-fade flex flex-wrap items-end gap-8 sm:gap-12">
                 {[{v:'110+',l:'Redesigns delivered'},{v:'Zero',l:'Avg. SEO equity lost'},{v:'+172%',l:'Avg. conversion lift'}].map((s,i) => (
-                  <div key={i}><div className="text-[1.4rem] md:text-[2rem] font-black text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light leading-none">{s.v}</div><div className="text-black/30 dark:text-white/30 text-[11px] mt-1.5">{s.l}</div></div>
+                  <div key={i}><div className="text-[1.4rem] md:text-[2rem] font-black text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light leading-none">{s.v}</div><div className="text-black/60 dark:text-white/55 text-xs mt-1.5">{s.l}</div></div>
                 ))}
               </div>
             </div>
@@ -136,7 +136,7 @@ export default function WebsiteRedesignLayout({ service }: { service: ServiceDat
               <div className="rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02] overflow-hidden shadow-xl">
                 <div className="flex items-center gap-2 px-5 py-3 border-b border-gray-200 dark:border-white/[0.06] bg-gray-100/50 dark:bg-white/[0.02]">
                   <div className="flex gap-1.5"><div className="w-2.5 h-2.5 rounded-full bg-red-400/60" /><div className="w-2.5 h-2.5 rounded-full bg-amber-400/60" /><div className="w-2.5 h-2.5 rounded-full bg-emerald-400/60" /></div>
-                  <span className="text-[11px] text-black/30 dark:text-white/25 ml-2">Redesign Readiness Audit</span>
+                  <span className="text-xs text-black/55 dark:text-white/50 ml-2">Redesign Readiness Audit</span>
                 </div>
                 <div className="p-5 space-y-0 divide-y divide-gray-100 dark:divide-white/[0.04]">
                   {[
@@ -160,10 +160,10 @@ export default function WebsiteRedesignLayout({ service }: { service: ServiceDat
       {/* Platform bar */}
       <section className="py-5 sm:py-6 border-y border-gray-200 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-0 sm:justify-between">
-          <span className="text-[10px] font-bold text-black/30 dark:text-white/20 uppercase tracking-[0.15em] flex-shrink-0">Redesigns Delivered For</span>
+          <span className="text-xs font-bold text-black/75 dark:text-white/75 uppercase tracking-[0.15em] flex-shrink-0">Redesigns Delivered For</span>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 sm:gap-x-8 lg:gap-x-10">
             {['WordPress','Webflow','Shopify','WooCommerce','Custom-Coded Sites'].map(p => (
-              <span key={p} className="text-black/60 dark:text-white/50 text-[11px] sm:text-xs lg:text-sm font-bold uppercase tracking-wider">{p}</span>
+              <span key={p} className="text-black/65 dark:text-white/65 text-xs font-bold uppercase tracking-wider">{p}</span>
             ))}
           </div>
         </div>
@@ -173,13 +173,13 @@ export default function WebsiteRedesignLayout({ service }: { service: ServiceDat
       <section className="py-24 sm:py-28 bg-white dark:bg-[#0a0e1a]">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="wr-fade text-center mb-12">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-6">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
               <span className="w-2 h-2 rounded-full bg-vare-pink" /><span className="text-vare-pink">Interactive Demo</span>
             </span>
             <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">
               See What a Redesign <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Actually Moves</span>
             </h2>
-            <p className="text-black/40 dark:text-white/40 mt-4 max-w-xl mx-auto">Click each metric to reveal the typical before-and-after impact. This is the kind of measurable shift a real redesign engagement produces.</p>
+            <p className="text-black/60 dark:text-white/60 mt-4 max-w-xl mx-auto">Click each metric to reveal the typical before-and-after impact. This is the kind of measurable shift a real redesign engagement produces.</p>
           </div>
           <div className="wr-fade"><RedesignImpactSimulator /></div>
         </div>
@@ -189,13 +189,13 @@ export default function WebsiteRedesignLayout({ service }: { service: ServiceDat
       <section className="py-24 sm:py-28 bg-gray-50 dark:bg-[#0d1225]/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="wr-fade mb-6 max-w-2xl">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-6">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
               <span className="w-2 h-2 rounded-full bg-vare-pink" /><span className="text-vare-pink">The Real Problems</span>
             </span>
             <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">The Six Reasons <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Businesses Finally Redesign</span></h2>
           </div>
           <div className="wr-fade rounded-xl border-l-2 border-vare-purple/30 bg-gray-100 dark:bg-white/[0.03] p-5 mb-10 max-w-2xl">
-            <p className="text-black/60 dark:text-white/50 text-[14px] leading-[1.7]">Most businesses delay a redesign far longer than they should, usually because the site &ldquo;still works&rdquo; on the surface while quietly losing conversions, visibility, and credibility in ways that are easy to ignore until a competitor&apos;s site makes the gap obvious.</p>
+            <p className="text-black/75 dark:text-white/65 text-base leading-[1.7]">Most businesses delay a redesign far longer than they should, usually because the site &ldquo;still works&rdquo; on the surface while quietly losing conversions, visibility, and credibility in ways that are easy to ignore until a competitor&apos;s site makes the gap obvious.</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {[
@@ -208,11 +208,11 @@ export default function WebsiteRedesignLayout({ service }: { service: ServiceDat
             ].map((p,i) => (
               <div key={i} className="wr-fade rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-white dark:bg-white/[0.02] p-6">
                 <span className="inline-flex px-3 py-1 rounded-full bg-vare-purple/10 text-vare-purple text-[10px] font-bold uppercase tracking-wider mb-4">{p.n}</span>
-                <h3 className="text-black dark:text-white font-bold text-[15px] mb-2">{p.t}</h3>
-                <p className="text-black/45 dark:text-white/40 text-[13px] leading-[1.7] mb-5">{p.d}</p>
+                <h3 className="text-black dark:text-white font-bold text-base mb-2">{p.t}</h3>
+                <p className="text-black/60 dark:text-white/60 text-base leading-[1.7] mb-5">{p.d}</p>
                 <div className="flex items-start gap-2.5 pt-4 border-t border-gray-100 dark:border-white/[0.04]">
                   <div className="w-6 h-6 rounded-full bg-vare-purple/10 flex items-center justify-center flex-shrink-0 mt-0.5"><span className="text-[8px] font-black text-vare-purple">FIX</span></div>
-                  <p className="text-black/50 dark:text-white/40 text-[12px] leading-[1.6]"><strong className="text-vare-purple">{p.fix}</strong>{p.fixd}</p>
+                  <p className="text-black/65 dark:text-white/55 text-[13px] leading-[1.6]"><strong className="text-vare-purple">{p.fix}</strong>{p.fixd}</p>
                 </div>
               </div>
             ))}
@@ -225,20 +225,20 @@ export default function WebsiteRedesignLayout({ service }: { service: ServiceDat
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div className="wr-fade">
-              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-6">
+              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
                 <span className="w-2 h-2 rounded-full bg-vare-purple" /><span className="text-vare-purple">Our Approach</span>
               </span>
               <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15] mb-6">A Redesign Should Fix <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">What&apos;s Broken, Not Just What&apos;s Old</span></h2>
               <div className="rounded-xl border-l-2 border-vare-purple/30 bg-gray-100 dark:bg-white/[0.03] p-5 mb-6">
-                <p className="text-black/60 dark:text-white/50 text-[14px] leading-[1.7]">An effective website redesign starts with data — analytics, search performance, and user behavior — not just visual preference, because the goal is fixing what&apos;s actually costing the business money, not making the site look newer.</p>
+                <p className="text-black/75 dark:text-white/65 text-base leading-[1.7]">An effective website redesign starts with data — analytics, search performance, and user behavior — not just visual preference, because the goal is fixing what&apos;s actually costing the business money, not making the site look newer.</p>
               </div>
-              <p className="text-black/50 dark:text-white/45 text-[15px] leading-[1.75] mb-4">A lot of redesigns happen for the wrong reason: the owner is simply tired of looking at the current site. That&apos;s a legitimate feeling, but it&apos;s not a strategy. We start every redesign with the same audit we&apos;d run for a new client — analytics, conversion data, search visibility, and a technical review — so the new site is solving real problems, not just looking different from the old one.</p>
-              <p className="text-black/50 dark:text-white/45 text-[15px] leading-[1.75]">That&apos;s also how we protect what&apos;s working. A redesign doesn&apos;t mean starting from zero; it means keeping what&apos;s earning its place — rankings, content, structure — and rebuilding everything else around it.</p>
+              <p className="text-black/65 dark:text-white/60 text-base leading-[1.75] mb-4">A lot of redesigns happen for the wrong reason: the owner is simply tired of looking at the current site. That&apos;s a legitimate feeling, but it&apos;s not a strategy. We start every redesign with the same audit we&apos;d run for a new client — analytics, conversion data, search visibility, and a technical review — so the new site is solving real problems, not just looking different from the old one.</p>
+              <p className="text-black/65 dark:text-white/60 text-base leading-[1.75]">That&apos;s also how we protect what&apos;s working. A redesign doesn&apos;t mean starting from zero; it means keeping what&apos;s earning its place — rankings, content, structure — and rebuilding everything else around it.</p>
             </div>
             <div className="wr-fade">
               <div className="rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02] overflow-hidden">
                 <div className="grid grid-cols-2">
-                  <div className="px-5 py-4 border-b border-r border-gray-200 dark:border-white/[0.06]"><span className="text-[10px] font-bold text-black/30 dark:text-white/25 uppercase tracking-widest">Redesign Driven by Taste</span></div>
+                  <div className="px-5 py-4 border-b border-r border-gray-200 dark:border-white/[0.06]"><span className="text-xs font-bold text-black/55 dark:text-white/50 uppercase tracking-widest">Redesign Driven by Taste</span></div>
                   <div className="px-5 py-4 border-b border-gray-200 dark:border-white/[0.06]"><span className="text-[10px] font-bold text-vare-purple uppercase tracking-widest">VareWeb Redesign Approach</span></div>
                 </div>
                 {[
@@ -248,8 +248,8 @@ export default function WebsiteRedesignLayout({ service }: { service: ServiceDat
                   ['Risk of losing existing rankings','Existing rankings protected by design'],
                 ].map(([gen,vw],i) => (
                   <div key={i} className="grid grid-cols-2 border-b border-gray-100 dark:border-white/[0.04] last:border-0">
-                    <div className="px-5 py-4 border-r border-gray-200 dark:border-white/[0.06]"><p className="text-black/40 dark:text-white/30 text-[12px] leading-[1.6]">{gen}</p></div>
-                    <div className="px-5 py-4"><p className="text-black/60 dark:text-white/50 text-[12px] leading-[1.6]">{vw}</p></div>
+                    <div className="px-5 py-4 border-r border-gray-200 dark:border-white/[0.06]"><p className="text-black/60 dark:text-white/55 text-[13px] leading-[1.6]">{gen}</p></div>
+                    <div className="px-5 py-4"><p className="text-black/60 dark:text-white/50 text-[13px] leading-[1.6]">{vw}</p></div>
                   </div>
                 ))}
               </div>
@@ -262,11 +262,11 @@ export default function WebsiteRedesignLayout({ service }: { service: ServiceDat
       <section className="py-24 sm:py-28 bg-gray-50 dark:bg-[#0d1225]/50">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="wr-fade text-center mb-10">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-6">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
               <span className="w-2 h-2 rounded-full bg-vare-purple" /><span className="text-vare-purple">Is It Time?</span>
             </span>
             <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">Five Signs Your Site <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Is Quietly Costing You</span></h2>
-            <p className="text-black/40 dark:text-white/40 mt-4 max-w-2xl mx-auto">You don&apos;t need every sign present to justify a redesign — but if more than one or two feel familiar, the cost of waiting is probably higher than the cost of fixing it.</p>
+            <p className="text-black/60 dark:text-white/60 mt-4 max-w-2xl mx-auto">You don&apos;t need every sign present to justify a redesign — but if more than one or two feel familiar, the cost of waiting is probably higher than the cost of fixing it.</p>
           </div>
           <div className="wr-fade rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-white dark:bg-white/[0.02] overflow-hidden">
             {[
@@ -278,7 +278,7 @@ export default function WebsiteRedesignLayout({ service }: { service: ServiceDat
             ].map((item,i) => (
               <div key={i} className="flex items-start gap-4 p-5 border-b border-gray-100 dark:border-white/[0.04] last:border-0">
                 <div className="w-6 h-6 rounded-md bg-vare-purple/10 flex items-center justify-center flex-shrink-0 mt-0.5"><CheckCircle className="w-4 h-4 text-vare-purple" /></div>
-                <div><p className="text-black dark:text-white text-sm font-bold mb-1">{item.t}</p><p className="text-black/45 dark:text-white/40 text-[13px] leading-[1.6]">{item.d}</p></div>
+                <div><p className="text-black dark:text-white text-sm font-bold mb-1">{item.t}</p><p className="text-black/60 dark:text-white/60 text-base leading-[1.6]">{item.d}</p></div>
               </div>
             ))}
           </div>
@@ -290,12 +290,12 @@ export default function WebsiteRedesignLayout({ service }: { service: ServiceDat
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div className="wr-fade">
-              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-6">
+              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
                 <span className="w-2 h-2 rounded-full bg-vare-purple" /><span className="text-vare-purple">Protecting What You&apos;ve Earned</span>
               </span>
               <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15] mb-6">A Redesign Shouldn&apos;t Mean <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Starting Your SEO Over</span></h2>
               <div className="rounded-xl border-l-2 border-vare-purple/30 bg-gray-100 dark:bg-white/[0.03] p-5 mb-6">
-                <p className="text-black/60 dark:text-white/50 text-[14px] leading-[1.7]">The single most common cause of a redesign tanking search rankings is improper URL and redirect handling — not the new design itself — which is why a documented migration process matters more than almost any other part of a redesign engagement.</p>
+                <p className="text-black/75 dark:text-white/65 text-base leading-[1.7]">The single most common cause of a redesign tanking search rankings is improper URL and redirect handling — not the new design itself — which is why a documented migration process matters more than almost any other part of a redesign engagement.</p>
               </div>
               <div className="space-y-5">
                 {[
@@ -306,14 +306,14 @@ export default function WebsiteRedesignLayout({ service }: { service: ServiceDat
                 ].map((item,i) => (
                   <div key={i} className="flex items-start gap-3">
                     <div className="w-8 h-8 rounded-full bg-vare-purple/10 flex items-center justify-center flex-shrink-0"><span className="text-[8px] font-black text-vare-purple">{item.code}</span></div>
-                    <div><p className="text-black dark:text-white text-sm font-bold">{item.t}</p><p className="text-black/40 dark:text-white/35 text-[12px] leading-[1.6] mt-0.5">{item.d}</p></div>
+                    <div><p className="text-black dark:text-white text-sm font-bold">{item.t}</p><p className="text-black/60 dark:text-white/55 text-[13px] leading-[1.6] mt-0.5">{item.d}</p></div>
                   </div>
                 ))}
               </div>
             </div>
             <div className="wr-fade">
               <div className="rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02] p-6">
-                <p className="text-[10px] font-bold text-black/30 dark:text-white/25 uppercase tracking-widest mb-5">Migration Safety Check</p>
+                <p className="text-xs font-bold text-black/55 dark:text-white/50 uppercase tracking-widest mb-5">Migration Safety Check</p>
                 <div className="space-y-0 divide-y divide-gray-100 dark:divide-white/[0.04]">
                   {[
                     {l:'URLs mapped',v:'100%',c:'text-emerald-500'},
@@ -338,11 +338,11 @@ export default function WebsiteRedesignLayout({ service }: { service: ServiceDat
       <section className="py-24 sm:py-28 bg-gray-50 dark:bg-[#0d1225]/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="wr-fade mb-6 max-w-2xl">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-6">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
               <span className="w-2 h-2 rounded-full bg-vare-pink" /><span className="text-vare-pink">What&apos;s Included</span>
             </span>
             <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">A Complete <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Redesign Engagement</span></h2>
-            <p className="text-black/40 dark:text-white/40 mt-4">Audit, design, development, and a careful migration process — built to fix what&apos;s broken without losing what&apos;s working.</p>
+            <p className="text-black/60 dark:text-white/60 mt-4">Audit, design, development, and a careful migration process — built to fix what&apos;s broken without losing what&apos;s working.</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {[
@@ -355,8 +355,8 @@ export default function WebsiteRedesignLayout({ service }: { service: ServiceDat
             ].map((c,i) => (
               <div key={i} className="wr-fade rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-white dark:bg-white/[0.02] p-6">
                 <div className="w-8 h-8 rounded-full bg-vare-purple/10 flex items-center justify-center mb-4"><span className="text-[7px] font-black text-vare-purple">{c.code}</span></div>
-                <h3 className="text-black dark:text-white font-bold text-[15px] mb-2">{c.t}</h3>
-                <p className="text-black/45 dark:text-white/40 text-[13px] leading-[1.7]">{c.d}</p>
+                <h3 className="text-black dark:text-white font-bold text-base mb-2">{c.t}</h3>
+                <p className="text-black/60 dark:text-white/60 text-base leading-[1.7]">{c.d}</p>
               </div>
             ))}
           </div>
@@ -367,11 +367,11 @@ export default function WebsiteRedesignLayout({ service }: { service: ServiceDat
       <section className="py-24 sm:py-28 bg-white dark:bg-[#0a0e1a]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="wr-fade mb-12 max-w-2xl">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-6">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
               <span className="w-2 h-2 rounded-full bg-vare-purple" /><span className="text-vare-purple">Built for Your Situation</span>
             </span>
             <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">The Right Scope <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">For What Actually Needs Fixing</span></h2>
-            <p className="text-black/40 dark:text-white/40 mt-4">Not every redesign needs to be a full rebuild — the right scope depends on what&apos;s actually broken.</p>
+            <p className="text-black/60 dark:text-white/60 mt-4">Not every redesign needs to be a full rebuild — the right scope depends on what&apos;s actually broken.</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {[
@@ -380,11 +380,11 @@ export default function WebsiteRedesignLayout({ service }: { service: ServiceDat
               {tag:'Platform Switch',t:'Redesign + Platform Migration',d:'Moving off an outdated or limiting platform entirely as part of the redesign — the most complex scope.',bullets:['Full redesign & platform migration','Data & content migration','Extensive SEO preservation work','Parallel staging & safe cutover'],stat:'8–14 wks',statl:'avg. timeline'},
             ].map((c,i) => (
               <div key={i} className="wr-fade rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02] p-6 flex flex-col">
-                <span className="text-vare-purple text-[10px] font-bold uppercase tracking-[0.15em] mb-3">{c.tag}</span>
-                <h3 className="text-black dark:text-white font-bold text-[15px] mb-2">{c.t}</h3>
-                <p className="text-black/45 dark:text-white/40 text-[12px] leading-[1.6] mb-5">{c.d}</p>
-                <ul className="space-y-2 mb-6 flex-1">{c.bullets.map((b,j) => <li key={j} className="flex items-start gap-2 text-[11px] text-black/45 dark:text-white/35"><span className="mt-1 text-black/20 dark:text-white/15">→</span>{b}</li>)}</ul>
-                <div className="mt-auto pt-4 border-t border-gray-100 dark:border-white/[0.04]"><span className="text-vare-purple text-lg font-black">{c.stat}</span><span className="text-black/30 dark:text-white/20 text-[10px] ml-1.5">{c.statl}</span></div>
+                <span className="text-vare-purple text-xs font-bold uppercase tracking-[0.15em] mb-3">{c.tag}</span>
+                <h3 className="text-black dark:text-white font-bold text-base mb-2">{c.t}</h3>
+                <p className="text-black/60 dark:text-white/60 text-[13px] leading-[1.6] mb-5">{c.d}</p>
+                <ul className="space-y-2 mb-6 flex-1">{c.bullets.map((b,j) => <li key={j} className="flex items-start gap-2 text-xs text-black/70 dark:text-white/60"><span className="mt-1 text-black/20 dark:text-white/15">→</span>{b}</li>)}</ul>
+                <div className="mt-auto pt-4 border-t border-gray-100 dark:border-white/[0.04]"><span className="text-vare-purple text-lg font-black">{c.stat}</span><span className="text-black/55 dark:text-white/50 text-xs ml-1.5">{c.statl}</span></div>
               </div>
             ))}
           </div>
@@ -395,7 +395,7 @@ export default function WebsiteRedesignLayout({ service }: { service: ServiceDat
       <section className="py-24 sm:py-28 bg-gray-50 dark:bg-[#0d1225]/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="wr-fade text-center mb-12">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-6">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
               <span className="w-2 h-2 rounded-full bg-vare-purple" /><span className="text-vare-purple">Our Process</span>
             </span>
             <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">From Audit <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">to a Safe Launch</span></h2>
@@ -408,15 +408,15 @@ export default function WebsiteRedesignLayout({ service }: { service: ServiceDat
               {n:'04 / Launch',t:'Safe Launch & Monitoring',d:'Coordinated cutover with redirects verified live, followed by active ranking and traffic monitoring.'},
             ].map((s,i) => (
               <div key={i} className="wr-fade rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-white dark:bg-white/[0.02] p-6">
-                <span className="text-vare-purple text-[10px] font-bold uppercase tracking-[0.15em] mb-3 block">{s.n}</span>
-                <h3 className="text-black dark:text-white font-bold text-[15px] mb-2">{s.t}</h3>
-                <p className="text-black/45 dark:text-white/40 text-[12px] leading-[1.6]">{s.d}</p>
+                <span className="text-vare-purple text-xs font-bold uppercase tracking-[0.15em] mb-3 block">{s.n}</span>
+                <h3 className="text-black dark:text-white font-bold text-base mb-2">{s.t}</h3>
+                <p className="text-black/60 dark:text-white/60 text-[13px] leading-[1.6]">{s.d}</p>
               </div>
             ))}
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             {[{v:'110+',l:'Redesigns Delivered'},{v:'Zero',l:'Avg. SEO Equity Lost'},{v:'+172%',l:'Avg. Conversion Lift'},{v:'4.9/5',l:'Average Client Rating'}].map((s,i) => (
-              <div key={i} className="wr-fade text-center"><div className="text-4xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">{s.v}</div><div className="text-black/30 dark:text-white/25 text-[10px] mt-2">{s.l}</div></div>
+              <div key={i} className="wr-fade text-center"><div className="text-4xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">{s.v}</div><div className="text-black/55 dark:text-white/50 text-xs mt-2">{s.l}</div></div>
             ))}
           </div>
         </div>
@@ -426,11 +426,11 @@ export default function WebsiteRedesignLayout({ service }: { service: ServiceDat
       <section className="py-24 sm:py-28 bg-white dark:bg-[#0a0e1a]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="wr-fade mb-12 max-w-2xl">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-6">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
               <span className="w-2 h-2 rounded-full bg-vare-pink" /><span className="text-vare-pink">Results In The Wild</span>
             </span>
             <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">Real Redesigns, <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Zero Rankings Lost</span></h2>
-            <p className="text-black/40 dark:text-white/40 mt-4">A sample of redesign engagements across retail, hospitality, and professional services clients.</p>
+            <p className="text-black/60 dark:text-white/60 mt-4">A sample of redesign engagements across retail, hospitality, and professional services clients.</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
             {[
@@ -441,20 +441,20 @@ export default function WebsiteRedesignLayout({ service }: { service: ServiceDat
               <div key={i} className="wr-fade rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02] overflow-hidden">
                 <div className="p-5 border-b border-gray-200 dark:border-white/[0.06] bg-gradient-to-br from-gray-100 to-gray-50 dark:from-white/[0.03] dark:to-transparent">
                   <div className="rounded-xl border border-gray-200 dark:border-white/[0.06] bg-white dark:bg-white/[0.02] p-4 flex items-center justify-between">
-                    <div><p className="text-black dark:text-white text-sm font-bold">{cs.mock.name}</p><p className="text-black/25 dark:text-white/20 text-[10px]">{cs.mock.sub}</p></div>
+                    <div><p className="text-black dark:text-white text-sm font-bold">{cs.mock.name}</p><p className="text-black/55 dark:text-white/50 text-xs">{cs.mock.sub}</p></div>
                     <span className="px-3 py-1 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-500">{cs.mock.badge}</span>
                   </div>
                 </div>
                 <div className="p-5">
-                  <span className="text-vare-purple text-[10px] font-bold uppercase tracking-[0.15em]">{cs.tag}</span>
-                  <h3 className="text-black dark:text-white font-bold text-[15px] mt-1 mb-4">{cs.client}</h3>
+                  <span className="text-vare-purple text-xs font-bold uppercase tracking-[0.15em]">{cs.tag}</span>
+                  <h3 className="text-black dark:text-white font-bold text-base mt-1 mb-4">{cs.client}</h3>
                   <div className="flex gap-6 mb-4">
-                    <div><span className="text-vare-purple text-xl font-black">{cs.s1}</span><p className="text-black/25 dark:text-white/20 text-[10px] mt-0.5">{cs.s1l}</p></div>
-                    <div><span className="text-vare-purple text-xl font-black">{cs.s2}</span><p className="text-black/25 dark:text-white/20 text-[10px] mt-0.5">{cs.s2l}</p></div>
+                    <div><span className="text-vare-purple text-xl font-black">{cs.s1}</span><p className="text-black/55 dark:text-white/50 text-xs mt-0.5">{cs.s1l}</p></div>
+                    <div><span className="text-vare-purple text-xl font-black">{cs.s2}</span><p className="text-black/55 dark:text-white/50 text-xs mt-0.5">{cs.s2l}</p></div>
                   </div>
                   <div className="pt-4 border-t border-gray-100 dark:border-white/[0.04]">
-                    <p className="text-black/40 dark:text-white/30 text-[12px] italic leading-[1.6]">{cs.q}</p>
-                    <p className="text-black/25 dark:text-white/15 text-[10px] mt-2">— {cs.qa}</p>
+                    <p className="text-black/60 dark:text-white/55 text-[13px] italic leading-[1.6]">{cs.q}</p>
+                    <p className="text-black/55 dark:text-white/45 text-xs mt-2">— {cs.qa}</p>
                   </div>
                 </div>
               </div>
@@ -468,11 +468,11 @@ export default function WebsiteRedesignLayout({ service }: { service: ServiceDat
       <section className="py-24 sm:py-28 bg-gray-50 dark:bg-[#0d1225]/50">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="wr-fade text-center mb-12">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-6">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
               <span className="w-2 h-2 rounded-full bg-vare-pink" /><span className="text-vare-pink">Questions &amp; Answers</span>
             </span>
             <h2 className="text-2xl md:text-3xl font-black text-black dark:text-white">Website Redesign <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">FAQ</span></h2>
-            <p className="text-black/40 dark:text-white/40 mt-3 text-sm">Straight answers to the questions we hear most often from businesses considering a redesign.</p>
+            <p className="text-black/60 dark:text-white/60 mt-3 text-sm">Straight answers to the questions we hear most often from businesses considering a redesign.</p>
           </div>
           <div className="divide-y divide-gray-200 dark:divide-white/[0.06]">
             {[
@@ -485,11 +485,11 @@ export default function WebsiteRedesignLayout({ service }: { service: ServiceDat
             ].map((faq,i) => (
               <div key={i} className="wr-fade">
                 <button onClick={() => setOpenFaq(openFaq === i ? null : i)} className="w-full flex items-center justify-between gap-4 py-6 text-left">
-                  <span className={`text-sm font-bold transition-colors ${openFaq === i ? 'text-vare-purple' : 'text-black dark:text-white'}`}>{faq.q}</span>
+                  <span className={`text-base font-bold transition-colors ${openFaq === i ? 'text-vare-purple' : 'text-black dark:text-white'}`}>{faq.q}</span>
                   <span className={`text-vare-purple transition-transform duration-300 flex-shrink-0 ${openFaq === i ? 'rotate-45' : ''}`}>+</span>
                 </button>
                 <div className={`overflow-hidden transition-all duration-500 ${openFaq === i ? 'max-h-96 opacity-100 pb-6' : 'max-h-0 opacity-0'}`}>
-                  <p className="text-black/45 dark:text-white/40 text-[13px] leading-[1.7]">{faq.a}</p>
+                  <p className="text-black/60 dark:text-white/60 text-base leading-[1.7]">{faq.a}</p>
                 </div>
               </div>
             ))}
@@ -503,16 +503,16 @@ export default function WebsiteRedesignLayout({ service }: { service: ServiceDat
           <div className="rounded-[2rem] bg-gradient-to-br from-gray-100 via-gray-50 to-white dark:from-[#0d1225] dark:via-[#0a0e1a] dark:to-[#0a0e1a] border border-gray-200 dark:border-white/[0.06] relative overflow-hidden">
             <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-vare-purple/[0.06] dark:bg-vare-purple/[0.08] rounded-full blur-[150px]" />
             <div className="relative z-10 py-16 sm:py-20 px-8 sm:px-12 md:px-20 text-center">
-              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-8"><span className="w-2 h-2 rounded-full bg-vare-purple" /><span className="text-vare-purple">Start Your Redesign</span></span>
-              <h2 className="text-3xl md:text-[2.75rem] font-black text-black dark:text-white mb-6 leading-[1.15]">Find Out What Your Site Is <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light">Actually Costing You</span></h2>
-              <p className="text-black/40 dark:text-white/40 max-w-xl mx-auto mb-10 text-[15px] leading-relaxed">Get a free redesign audit and see exactly what&apos;s holding back conversions, rankings, and AI-search visibility — before you commit to anything.</p>
+              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-8"><span className="w-2 h-2 rounded-full bg-vare-purple" /><span className="text-vare-purple">Start Your Redesign</span></span>
+              <h2 className="text-4xl md:text-5xl font-black text-black dark:text-white mb-6 leading-[1.15]">Find Out What Your Site Is <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light">Actually Costing You</span></h2>
+              <p className="text-black/60 dark:text-white/60 max-w-xl mx-auto mb-10 text-base leading-relaxed">Get a free redesign audit and see exactly what&apos;s holding back conversions, rankings, and AI-search visibility — before you commit to anything.</p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Link href="/contact" className="px-10 py-4 bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light text-white font-bold text-sm rounded-full hover:shadow-[0_10px_40px_rgba(99,53,133,0.35)] transition-all hover:-translate-y-0.5">Get a Free Redesign Audit</Link>
                 <Link href="/contact" className="px-10 py-4 bg-transparent text-black/80 dark:text-white/80 font-bold text-sm rounded-full border border-gray-300 dark:border-white/15 hover:bg-gray-100 dark:hover:bg-white/5 transition-all">Talk to Our Team</Link>
               </div>
               <div className="flex items-center justify-center gap-6 mt-8">
                 {['Free Audit','SEO-Safe Migration','No Long-Term Lock-In'].map((t,i) => (
-                  <span key={i} className="text-black/25 dark:text-white/20 text-[11px]">{t}</span>
+                  <span key={i} className="text-black/50 dark:text-white/45 text-xs">{t}</span>
                 ))}
               </div>
             </div>

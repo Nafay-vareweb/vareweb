@@ -144,7 +144,7 @@ const videoTestimonials = [
             <h2 className="text-3xl sm:text-5xl font-bold text-black dark:text-white mb-6">
               Client Video <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#EC008C] to-[#FF48A5]">Reviews</span>
             </h2>
-            <p className="text-gray-500 dark:text-white/50 max-w-2xl mx-auto text-lg leading-relaxed">
+            <p className="text-gray-700 dark:text-white/60 max-w-2xl mx-auto text-lg leading-relaxed">
               Real stories from business leaders who scaled with VareWeb
             </p>
           </div>
@@ -190,11 +190,11 @@ const videoTestimonials = [
                           className="w-7 h-7 sm:w-10 sm:h-10 rounded-full object-cover border border-white/20 shadow-lg"
                         />
                         <div className="overflow-hidden">
-                          <h4 className="text-white font-bold text-[10px] sm:text-sm truncate">{video.name}</h4>
-                          <p className="text-white/50 text-[7px] sm:text-[10px] uppercase tracking-widest truncate">{video.role}</p>
+                          <h4 className="text-white font-bold text-[11px] sm:text-sm truncate">{video.name}</h4>
+                          <p className="text-white/80 text-[8px] sm:text-[11px] uppercase tracking-widest truncate">{video.role}</p>
                         </div>
                       </div>
-                      <p className="text-white/70 text-[9px] sm:text-xs leading-relaxed line-clamp-2 sm:line-clamp-3 italic">
+                      <p className="text-white/90 text-[10px] sm:text-sm leading-relaxed line-clamp-2 sm:line-clamp-3 italic">
                         &ldquo;{video.quote}&rdquo;
                       </p>
                     </div>

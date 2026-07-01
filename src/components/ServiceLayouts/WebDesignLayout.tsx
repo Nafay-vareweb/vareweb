@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
@@ -53,18 +53,18 @@ export default function WebDesignLayout({ service }: { service: ServiceData }) {
             {/* Left column */}
             <div>
               <div className="wd-fade mb-10">
-                <span className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em]">
+                <span className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em]">
                   <span className="w-2 h-2 rounded-full bg-cyan-400" />
                   <span className="text-black/60 dark:text-white/60">Web Design</span>
                   <span className="text-black/20 dark:text-white/20 mx-1">&middot;</span>
-                  <span className="text-black/40 dark:text-white/40">2026</span>
+                  <span className="text-black/60 dark:text-white/60">2026</span>
                 </span>
               </div>
               <h1 className="wd-fade text-[clamp(2.5rem,5vw,4.5rem)] font-black text-black dark:text-white leading-[1.08] mb-8">
                 Websites That Look<br />
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-500 via-purple-500 to-cyan-400">As Good As They Convert</span>
               </h1>
-              <p className="wd-fade text-black/60 dark:text-white/45 text-[17px] leading-[1.75] mb-10 max-w-[540px]">
+              <p className="wd-fade text-black/60 dark:text-white/45 text-lg leading-[1.75] mb-10 max-w-[540px]">
                 100% custom, hand-coded web design — no templates, no theme builders. Every site is designed around your brand and built to turn visitors into customers, from the first scroll to the final click.
               </p>
               <div className="wd-fade flex flex-wrap gap-4 mb-14">
@@ -79,15 +79,15 @@ export default function WebDesignLayout({ service }: { service: ServiceData }) {
               <div className="wd-fade flex items-end gap-12">
                 <div>
                   <div className="text-[1.5rem] md:text-[2rem] sm:text-[1.5rem] font-black text-transparent bg-clip-text bg-gradient-to-r from-violet-500 to-purple-500 leading-none">250+</div>
-                  <div className="text-black/30 dark:text-white/30 text-[11px] mt-1.5">Websites designed &amp; shipped</div>
+                  <div className="text-black/60 dark:text-white/55 text-xs mt-1.5">Websites designed &amp; shipped</div>
                 </div>
                 <div>
                   <div className="text-[1.5rem] md:text-[2rem] sm:text-[1.5rem] font-black text-black dark:text-white leading-none">98%</div>
-                  <div className="text-black/30 dark:text-white/30 text-[11px] mt-1.5">Client satisfaction rate</div>
+                  <div className="text-black/60 dark:text-white/55 text-xs mt-1.5">Client satisfaction rate</div>
                 </div>
                 <div>
                   <div className="text-[1.5rem] md:text-[2rem] sm:text-[1.5rem] font-black text-black dark:text-white leading-none">2–4wk</div>
-                  <div className="text-black/30 dark:text-white/30 text-[11px] mt-1.5">Avg. project turnaround</div>
+                  <div className="text-black/60 dark:text-white/55 text-xs mt-1.5">Avg. project turnaround</div>
                 </div>
               </div>
             </div>
@@ -107,7 +107,7 @@ export default function WebDesignLayout({ service }: { service: ServiceData }) {
                     className={`flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-full text-[10px] sm:text-[11px] font-bold uppercase tracking-wider transition-all ${
                       device === d.key
                         ? 'bg-white dark:bg-white/10 text-violet-500 shadow-sm dark:shadow-none'
-                        : 'text-black/40 dark:text-white/40 hover:text-black/60 dark:hover:text-white/60'
+                        : 'text-black/60 dark:text-white/60 hover:text-black/60 dark:hover:text-white/60'
                     }`}
                   >
                     <d.icon className="w-3.5 h-3.5" />
@@ -130,7 +130,7 @@ export default function WebDesignLayout({ service }: { service: ServiceData }) {
                   {/* ── Phone: Status bar ── */}
                   {device === 'phone' && (
                     <div className="flex items-center justify-between px-5 pt-2.5 pb-1">
-                      <span className="text-[8px] font-semibold text-black/40 dark:text-white/30">9:41</span>
+                      <span className="text-[8px] font-semibold text-black/60 dark:text-white/55">9:41</span>
                       <div className="absolute left-1/2 -translate-x-1/2 w-20 h-[18px] bg-black dark:bg-white/10 rounded-full" />
                       <div className="flex items-center gap-1">
                         <div className="w-3 h-2 rounded-sm border border-black/20 dark:border-white/20"><div className="w-1.5 h-full bg-black/30 dark:bg-white/30 rounded-sm" /></div>
@@ -227,7 +227,7 @@ export default function WebDesignLayout({ service }: { service: ServiceData }) {
                                 <div className="w-3 h-3 rounded-sm bg-violet-500/30" />
                               </div>
                               <div className="flex-1 min-w-0">
-                                <div className="text-[8px] font-bold text-black/50 dark:text-white/40">{label}</div>
+                                <div className="text-[8px] font-bold text-black/65 dark:text-white/55">{label}</div>
                                 <div className="h-1 bg-black/5 dark:bg-white/8 rounded w-full mt-1" />
                               </div>
                             </>
@@ -236,7 +236,7 @@ export default function WebDesignLayout({ service }: { service: ServiceData }) {
                               <div className={`bg-gradient-to-br from-violet-500/10 to-purple-500/5 dark:from-violet-500/15 dark:to-purple-500/10 rounded-md mb-2 flex items-center justify-center ${device === 'tablet' ? 'h-8' : 'h-10'}`}>
                                 <div className={`rounded bg-violet-500/25 ${device === 'tablet' ? 'w-4 h-4' : 'w-5 h-5'}`} />
                               </div>
-                              <div className="text-[8px] font-bold text-black/50 dark:text-white/40 mb-1">{label}</div>
+                              <div className="text-[8px] font-bold text-black/65 dark:text-white/55 mb-1">{label}</div>
                               <div className="h-1 bg-black/8 dark:bg-white/10 rounded w-full mb-0.5" />
                               <div className="h-1 bg-black/4 dark:bg-white/6 rounded w-3/4" />
                             </>
@@ -304,10 +304,10 @@ export default function WebDesignLayout({ service }: { service: ServiceData }) {
       <section className="py-5 border-y border-gray-200 dark:border-white/[0.04]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between">
-            <span className="text-black/20 dark:text-white/20 text-[11px] font-bold uppercase tracking-[0.2em] whitespace-nowrap">Built With</span>
+            <span className="text-black/75 dark:text-white/75 text-xs font-bold uppercase tracking-[0.15em] whitespace-nowrap">Built With</span>
             <div className="flex sm:flex items-center gap-1 md:gap-8">
               {['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'GSAP', 'Figma'].map((name, i) => (
-                <span key={i} className="text-black/40 dark:text-white/40 text-[7px] md:text-[12px] sm:text-[11px] font-bold uppercase tracking-[0.15em] whitespace-nowrap">{name}</span>
+                <span key={i} className="text-black/65 dark:text-white/65 text-xs font-bold uppercase tracking-[0.15em] whitespace-nowrap">{name}</span>
               ))}
             </div>
           </div>
@@ -319,17 +319,17 @@ export default function WebDesignLayout({ service }: { service: ServiceData }) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
             <div className="lg:col-span-7 wd-fade">
-              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-8">
+              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-8">
                 <span className="w-2 h-2 rounded-full bg-violet-500" />
                 <span className="text-violet-500">Our Philosophy</span>
               </span>
-              <h2 className="text-3xl md:text-[2.75rem] font-black text-black dark:text-white leading-[1.15] mb-8">
+              <h2 className="text-4xl md:text-5xl font-black text-black dark:text-white leading-[1.15] mb-8">
                 Why Custom Beats{' '}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-500 to-purple-500">Templates Every Time</span>
               </h2>
-              <div className="space-y-6 text-[15px] leading-[1.85]">
-                <p className="text-black/50 dark:text-white/50">Templates promise speed but deliver compromise. Every template site shares its layout with thousands of others, forcing your brand into a box designed for no one in particular. Custom design starts from your goals, your audience, and your competitive position.</p>
-                <p className="text-black/40 dark:text-white/40">The result is a website that feels like a natural extension of your brand — not a skin stretched over someone else&apos;s framework. It loads faster because there&apos;s no bloat. It converts better because every element earns its place. And it scales with you because the architecture was designed for your specific growth trajectory.</p>
+              <div className="space-y-6 text-base leading-[1.85]">
+                <p className="text-black/70 dark:text-white/65">Templates promise speed but deliver compromise. Every template site shares its layout with thousands of others, forcing your brand into a box designed for no one in particular. Custom design starts from your goals, your audience, and your competitive position.</p>
+                <p className="text-black/60 dark:text-white/60">The result is a website that feels like a natural extension of your brand — not a skin stretched over someone else&apos;s framework. It loads faster because there&apos;s no bloat. It converts better because every element earns its place. And it scales with you because the architecture was designed for your specific growth trajectory.</p>
               </div>
             </div>
             <div className="lg:col-span-5 wd-fade">
@@ -346,8 +346,8 @@ export default function WebDesignLayout({ service }: { service: ServiceData }) {
                   ['Plugin-dependent functionality', 'Purpose-built features, no bloat'],
                 ].map(([old, custom], i) => (
                   <div key={i} className="grid grid-cols-2 divide-x divide-gray-200 dark:divide-white/[0.06] border-t border-gray-200 dark:border-white/[0.06]">
-                    <div className="px-6 py-4"><span className="text-black/35 dark:text-white/35 text-[13px] leading-snug">{old}</span></div>
-                    <div className="px-6 py-4"><span className="text-black/60 dark:text-white/60 text-[13px] leading-snug">{custom}</span></div>
+                    <div className="px-6 py-4"><span className="text-black/55 dark:text-white/50 text-sm leading-snug">{old}</span></div>
+                    <div className="px-6 py-4"><span className="text-black/60 dark:text-white/60 text-sm leading-snug">{custom}</span></div>
                   </div>
                 ))}
               </div>
@@ -360,15 +360,15 @@ export default function WebDesignLayout({ service }: { service: ServiceData }) {
       <section className="py-24 sm:py-28 bg-gray-50 dark:bg-[#0d1225]/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="wd-fade mb-14">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-8">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-8">
               <span className="w-2 h-2 rounded-full bg-cyan-400" />
               <span className="text-cyan-400">Design Specialties</span>
             </span>
-            <h2 className="text-3xl md:text-[2.75rem] font-black text-black dark:text-white leading-[1.15] mb-5">
+            <h2 className="text-4xl md:text-5xl font-black text-black dark:text-white leading-[1.15] mb-5">
               The Right Build{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-500 to-cyan-400">For How You Sell</span>
             </h2>
-            <p className="text-black/40 dark:text-white/40 max-w-2xl text-[15px] leading-relaxed">
+            <p className="text-black/60 dark:text-white/60 max-w-2xl text-base leading-relaxed">
               Different business models need different foundations. We match the platform and architecture to how your business actually operates.
             </p>
           </div>
@@ -409,11 +409,11 @@ export default function WebDesignLayout({ service }: { service: ServiceData }) {
             ].map((item, i) => (
               <div key={i} className="wd-fade group flex flex-col p-6 rounded-2xl bg-white dark:bg-white/[0.02] shadow-sm dark:shadow-none border border-gray-200 dark:border-white/[0.06] hover:border-violet-500/30 dark:hover:border-violet-500/15 transition-all">
                 <div className="text-[10px] text-cyan-400 uppercase tracking-[0.15em] font-bold mb-2">{item.tag}</div>
-                <h3 className="text-black dark:text-white font-bold text-[15px] mb-3">{item.title}</h3>
-                <p className="text-black/35 dark:text-white/35 text-[13px] leading-[1.7] mb-5">{item.desc}</p>
+                <h3 className="text-black dark:text-white font-bold text-base mb-3">{item.title}</h3>
+                <p className="text-black/65 dark:text-white/60 text-base leading-[1.7] mb-5">{item.desc}</p>
                 <ul className="space-y-2 mb-auto">
                   {item.bullets.map((b, j) => (
-                    <li key={j} className="flex items-start gap-2 text-black/40 dark:text-white/40 text-[12px]">
+                    <li key={j} className="flex items-start gap-2 text-black/60 dark:text-white/60 text-[13px]">
                       <span className="text-cyan-500/60 mt-px">→</span>
                       <span>{b}</span>
                     </li>
@@ -421,7 +421,7 @@ export default function WebDesignLayout({ service }: { service: ServiceData }) {
                 </ul>
                 <div className="mt-6 pt-5 border-t border-gray-100 dark:border-white/[0.05]">
                   <span className="text-violet-500 text-lg font-black">{item.stat}</span>
-                  <span className="text-black/30 dark:text-white/30 text-[11px] ml-1.5">{item.statLabel}</span>
+                  <span className="text-black/55 dark:text-white/50 text-xs ml-1.5">{item.statLabel}</span>
                 </div>
               </div>
             ))}
@@ -433,15 +433,15 @@ export default function WebDesignLayout({ service }: { service: ServiceData }) {
       <section className="py-24 sm:py-28 bg-gray-50 dark:bg-[#0d1225]/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="wd-fade mb-14">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-8">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-8">
               <span className="w-2 h-2 rounded-full bg-violet-500" />
               <span className="text-violet-500">What&apos;s Included</span>
             </span>
-            <h2 className="text-3xl md:text-[2.75rem] font-black text-black dark:text-white leading-[1.15] mb-5">
+            <h2 className="text-4xl md:text-5xl font-black text-black dark:text-white leading-[1.15] mb-5">
               End-to-End Web Design,{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-500 to-purple-500">No Gaps</span>
             </h2>
-            <p className="text-black/40 dark:text-white/40 max-w-2xl text-[15px] leading-relaxed">
+            <p className="text-black/60 dark:text-white/60 max-w-2xl text-base leading-relaxed">
               Every engagement covers strategy, design, development, and launch — a complete pipeline from first conversation to live site.
             </p>
           </div>
@@ -451,8 +451,8 @@ export default function WebDesignLayout({ service }: { service: ServiceData }) {
                 <div className="w-10 h-10 rounded-xl bg-gray-100 dark:bg-[#1a1f35] border border-gray-200 dark:border-white/[0.08] flex items-center justify-center mb-5 group-hover:bg-violet-500 group-hover:border-violet-500 transition-colors">
                   <f.icon className="w-5 h-5 text-violet-500 group-hover:text-white transition-colors" />
                 </div>
-                <h3 className="text-black dark:text-white font-bold text-[15px] mb-2.5">{f.title}</h3>
-                <p className="text-black/40 dark:text-white/40 text-[13px] leading-[1.7]">{f.desc}</p>
+                <h3 className="text-black dark:text-white font-bold text-base mb-2.5">{f.title}</h3>
+                <p className="text-black/60 dark:text-white/60 text-base leading-[1.7]">{f.desc}</p>
               </div>
             ))}
           </div>
@@ -463,15 +463,15 @@ export default function WebDesignLayout({ service }: { service: ServiceData }) {
       <section className="py-24 sm:py-28">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="wd-fade mb-14">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-8">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-8">
               <span className="w-2 h-2 rounded-full bg-cyan-400" />
               <span className="text-cyan-400">Selected Work</span>
             </span>
-            <h2 className="text-3xl md:text-[2.75rem] font-black text-black dark:text-white leading-[1.15] mb-5">
+            <h2 className="text-4xl md:text-5xl font-black text-black dark:text-white leading-[1.15] mb-5">
               Designed, Built,{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-500 to-cyan-400">and Shipped</span>
             </h2>
-            <p className="text-black/40 dark:text-white/40 max-w-2xl text-[15px] leading-relaxed">
+            <p className="text-black/60 dark:text-white/60 max-w-2xl text-base leading-relaxed">
               A sample of recent web design engagements across eCommerce, SaaS, and service-based brands.
             </p>
           </div>
@@ -515,7 +515,7 @@ export default function WebDesignLayout({ service }: { service: ServiceData }) {
                 {/* Tag */}
                 <div className="text-[10px] text-cyan-400 uppercase tracking-[0.15em] font-bold mb-2">{cs.tag}</div>
                 {/* Name */}
-                <h3 className="text-black dark:text-white font-bold text-[17px] mb-6">{cs.name}</h3>
+                <h3 className="text-black dark:text-white font-bold text-xl mb-6">{cs.name}</h3>
                 {/* Stats */}
                 <div className="flex items-end gap-6 mb-6">
                   {cs.stats.map((s, j) => (
@@ -527,8 +527,8 @@ export default function WebDesignLayout({ service }: { service: ServiceData }) {
                 </div>
                 {/* Quote */}
                 <div className="mt-auto pt-5 border-t border-gray-100 dark:border-white/[0.05]">
-                  <p className="text-black/40 dark:text-white/40 text-[12px] leading-[1.7] italic mb-2">&ldquo;{cs.quote}&rdquo;</p>
-                  <p className="text-black/25 dark:text-white/25 text-[11px]">— {cs.author}</p>
+                  <p className="text-black/60 dark:text-white/60 text-[13px] leading-[1.7] italic mb-2">&ldquo;{cs.quote}&rdquo;</p>
+                  <p className="text-black/55 dark:text-white/50 text-xs">— {cs.author}</p>
                 </div>
               </div>
             ))}
@@ -548,15 +548,15 @@ export default function WebDesignLayout({ service }: { service: ServiceData }) {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
             {/* Left column */}
             <div className="lg:col-span-7 wd-fade">
-              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-8">
+              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-8">
                 <span className="w-2 h-2 rounded-full bg-cyan-400" />
                 <span className="text-cyan-400">Built To Be Found</span>
               </span>
-              <h2 className="text-3xl md:text-[2.75rem] font-black text-black dark:text-white leading-[1.15] mb-6">
+              <h2 className="text-4xl md:text-5xl font-black text-black dark:text-white leading-[1.15] mb-6">
                 Beautiful Design{' '}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-500 to-cyan-400">Search Engines Can Read</span>
               </h2>
-              <p className="text-black/45 dark:text-white/45 text-[15px] leading-[1.8] mb-10 max-w-[540px]">
+              <p className="text-black/60 dark:text-white/60 text-base leading-[1.8] mb-10 max-w-[540px]">
                 A stunning website that Google can&apos;t crawl is invisible the moment it launches. We build SEO into the design process itself — semantic structure, fast load times, and clean markup — so the site is discoverable from day one, not retrofitted months later.
               </p>
               <ul className="space-y-4">
@@ -566,7 +566,7 @@ export default function WebDesignLayout({ service }: { service: ServiceData }) {
                   'Image compression & lazy-loading by default',
                   'Schema markup for rich search results',
                 ].map((item, i) => (
-                  <li key={i} className="flex items-center gap-3 text-black/45 dark:text-white/45 text-[13px]">
+                  <li key={i} className="flex items-center gap-3 text-black/60 dark:text-white/60 text-sm">
                     <CheckCircle className="w-4 h-4 text-emerald-400 flex-shrink-0" />
                     <span>{item}</span>
                   </li>
@@ -604,11 +604,11 @@ export default function WebDesignLayout({ service }: { service: ServiceData }) {
       <section className="py-24 sm:py-28">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="wd-fade mb-14">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-8">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-8">
               <span className="w-2 h-2 rounded-full bg-violet-500" />
               <span className="text-violet-500">Our Process</span>
             </span>
-            <h2 className="text-3xl md:text-[2.75rem] font-black text-black dark:text-white leading-[1.15]">
+            <h2 className="text-4xl md:text-5xl font-black text-black dark:text-white leading-[1.15]">
               From Concept to{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-500 to-purple-500">Launch</span>
             </h2>
@@ -619,8 +619,8 @@ export default function WebDesignLayout({ service }: { service: ServiceData }) {
                 <div className="text-violet-500 text-[11px] font-black uppercase tracking-[0.12em] mb-5">
                   {step.num} / {step.title.split(' ')[0].toUpperCase()}
                 </div>
-                <h3 className="text-black dark:text-white font-bold text-[15px] mb-3 leading-snug">{step.title}</h3>
-                <p className="text-black/35 dark:text-white/35 text-[13px] leading-[1.7]">{step.desc}</p>
+                <h3 className="text-black dark:text-white font-bold text-base mb-3 leading-snug">{step.title}</h3>
+                <p className="text-black/65 dark:text-white/60 text-base leading-[1.7]">{step.desc}</p>
               </div>
             ))}
           </div>
@@ -633,7 +633,7 @@ export default function WebDesignLayout({ service }: { service: ServiceData }) {
                 { value: '2–4wk', label: 'Delivery Timeline' },
               ].map((s, i) => (
                 <div key={i} className="text-center">
-                  <div className="text-3xl md:text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-violet-500 to-purple-500">{s.value}</div>
+                  <div className="text-4xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-violet-500 to-purple-500">{s.value}</div>
                   <div className="text-black/30 dark:text-white/30 text-[11px] mt-2">{s.label}</div>
                 </div>
               ))}
@@ -646,18 +646,18 @@ export default function WebDesignLayout({ service }: { service: ServiceData }) {
       <section className="py-24 sm:py-28 bg-gray-50 dark:bg-[#0d1225]/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="wd-fade text-center mb-14">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-8">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-8">
               <span className="w-2 h-2 rounded-full bg-violet-500" />
               <span className="text-violet-500">Tech Stack</span>
             </span>
-            <h2 className="text-3xl md:text-[2.75rem] font-black text-black dark:text-white leading-[1.15]">
+            <h2 className="text-4xl md:text-5xl font-black text-black dark:text-white leading-[1.15]">
               Built With{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-500 to-purple-500">Modern Tools</span>
             </h2>
           </div>
           <div className="wd-fade flex flex-wrap justify-center gap-3 max-w-4xl mx-auto">
             {service.technologies.map((tech, i) => (
-              <span key={i} className="px-5 py-2.5 rounded-full bg-white dark:bg-white/[0.03] border border-gray-200 dark:border-white/[0.06] text-black/50 dark:text-white/50 text-xs font-bold uppercase tracking-wider hover:border-violet-500/30 dark:hover:border-violet-500/20 hover:text-violet-500 transition-all cursor-default">
+              <span key={i} className="px-5 py-2.5 rounded-full bg-white dark:bg-white/[0.03] border border-gray-200 dark:border-white/[0.06] text-black/70 dark:text-white/65 text-xs font-bold uppercase tracking-wider hover:border-violet-500/30 dark:hover:border-violet-500/20 hover:text-violet-500 transition-all cursor-default">
                 {tech}
               </span>
             ))}
@@ -671,7 +671,7 @@ export default function WebDesignLayout({ service }: { service: ServiceData }) {
                 <div className="seo-fade flex items-center justify-between mb-12">
                   <div>
                     <span className="text-cyan-400 text-[10px] font-bold uppercase tracking-widest mb-4 block">• From Our Blog</span>
-                    <h2 className="text-3xl md:text-4xl font-black text-black dark:text-white leading-tight">
+                    <h2 className="text-4xl md:text-5xl font-black text-black dark:text-white leading-tight">
                       Web Design <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-400">Insights</span>
                     </h2>
                   </div>
@@ -698,7 +698,7 @@ export default function WebDesignLayout({ service }: { service: ServiceData }) {
       <section className="py-24 sm:py-28">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="wd-fade text-center mb-16">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-6">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
               <span className="w-2 h-2 rounded-full bg-violet-500" />
               <span className="text-violet-500">Questions &amp; Answers</span>
             </span>
@@ -706,7 +706,7 @@ export default function WebDesignLayout({ service }: { service: ServiceData }) {
               Web Design{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-500 to-purple-500">FAQ</span>
             </h2>
-            <p className="text-black/40 dark:text-white/40 mt-4 text-[15px]">Everything you need to know before starting a project with us.</p>
+            <p className="text-black/60 dark:text-white/60 mt-4 text-base">Everything you need to know before starting a project with us.</p>
           </div>
           <div className="space-y-0 divide-y divide-gray-200 dark:divide-white/[0.06]">
             {service.faqs.map((faq, i) => (
@@ -715,11 +715,11 @@ export default function WebDesignLayout({ service }: { service: ServiceData }) {
                   onClick={() => setOpenFaq(openFaq === i ? null : i)}
                   className="w-full flex items-center justify-between gap-4 py-5 text-left group"
                 >
-                  <h3 className={`font-bold text-[14px] transition-colors ${openFaq === i ? 'text-violet-500' : 'text-black/80 dark:text-white/80 group-hover:text-violet-500'}`}>{faq.question}</h3>
+                  <h3 className={`font-bold text-base transition-colors ${openFaq === i ? 'text-violet-500' : 'text-black/80 dark:text-white/80 group-hover:text-violet-500'}`}>{faq.question}</h3>
                   <span className={`text-violet-500 text-xl leading-none flex-shrink-0 transition-transform duration-300 ${openFaq === i ? 'rotate-45' : ''}`}>+</span>
                 </button>
                 <div className={`overflow-hidden transition-all duration-300 ease-in-out ${openFaq === i ? 'max-h-[300px] opacity-100 pb-5' : 'max-h-0 opacity-0'}`}>
-                  <p className="text-black/40 dark:text-white/40 text-[13px] leading-[1.8] max-w-2xl">{faq.answer}</p>
+                  <p className="text-black/60 dark:text-white/60 text-base leading-[1.8] max-w-2xl">{faq.answer}</p>
                 </div>
               </div>
             ))}
@@ -737,7 +737,7 @@ export default function WebDesignLayout({ service }: { service: ServiceData }) {
                 Ready to Build Something{' '}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-500 to-purple-500">Beautiful?</span>
               </h2>
-              <p className="text-black/40 dark:text-white/40 max-w-xl mx-auto mb-10 leading-relaxed">
+              <p className="text-black/60 dark:text-white/60 max-w-xl mx-auto mb-10 leading-relaxed">
                 Let&apos;s discuss your project and show you what a custom-designed website can do for your business.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">

@@ -133,12 +133,12 @@ export default function Footer() {
                   <button
                     type="submit"
                     disabled={isLoading}
-                    className="absolute right-2 top-1/2 transform -translate-y-1/2 text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 disabled:opacity-50"
+                    className="absolute right-2 top-1/2 transform -translate-y-1/2 text-gray-600 dark:text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 disabled:opacity-50"
                   >
                     <Send size={18} />
                   </button>
                 </div>
-                <p className="text-xs text-gray-400 dark:text-gray-500">
+                <p className="text-xs text-gray-600 dark:text-gray-400">
                   By subscribing you agree to our{' '}
                   <Link href="/privacy" className="underline hover:text-gray-500 dark:hover:text-gray-300">
                     privacy policy
@@ -166,7 +166,7 @@ export default function Footer() {
                     >
                       <Icon size={18} className="text-[#6B2D71] mt-1 flex-shrink-0 group-hover:scale-110 transition-transform" />
                       <div>
-                        <p className="text-xs text-gray-400 dark:text-gray-500">{contact.label}</p>
+                        <p className="text-xs text-gray-600 dark:text-gray-400">{contact.label}</p>
                         <p className="text-xs sm:text-sm font-semibold text-[#6B2D71] hover:text-[#3A1A70] transition-colors break-words">
                           {contact.value}
                         </p>
@@ -244,7 +244,7 @@ export default function Footer() {
         {/* Bottom Section */}
         <div className="py-6 sm:py-8 flex flex-col sm:flex-row justify-between items-center gap-4 sm:gap-6">
           {/* Copyright */}
-          <div className="text-xs text-gray-400 dark:text-gray-500">
+          <div className="text-xs text-gray-600 dark:text-gray-400">
             © VareWeb {new Date().getFullYear()}
           </div>
 
@@ -254,7 +254,7 @@ export default function Footer() {
               href="https://instagram.com/vareweb"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-gray-400 dark:text-gray-500 hover:text-[#6B2D71] transition-colors"
+              className="text-gray-600 dark:text-gray-400 hover:text-[#6B2D71] transition-colors"
               aria-label="Instagram"
             >
               <Instagram size={20} />
@@ -263,7 +263,7 @@ export default function Footer() {
               href="https://linkedin.com/company/vareweb"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-gray-400 dark:text-gray-500 hover:text-[#6B2D71] transition-colors"
+              className="text-gray-600 dark:text-gray-400 hover:text-[#6B2D71] transition-colors"
               aria-label="LinkedIn"
             >
               <Linkedin size={20} />
@@ -272,7 +272,7 @@ export default function Footer() {
               href="https://facebook.com/vareweb"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-gray-400 dark:text-gray-500 hover:text-[#6B2D71] transition-colors"
+              className="text-gray-600 dark:text-gray-400 hover:text-[#6B2D71] transition-colors"
               aria-label="Facebook"
             >
               <Facebook size={20} />
@@ -281,7 +281,7 @@ export default function Footer() {
               href="https://twitter.com/vareweb"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-gray-400 dark:text-gray-500 hover:text-[#6B2D71] transition-colors"
+              className="text-gray-600 dark:text-gray-400 hover:text-[#6B2D71] transition-colors"
               aria-label="X/Twitter"
             >
               <X size={20} />
@@ -290,7 +290,7 @@ export default function Footer() {
               href="https://pinterest.com/vareweb"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-gray-400 dark:text-gray-500 hover:text-[#6B2D71] transition-colors"
+              className="text-gray-600 dark:text-gray-400 hover:text-[#6B2D71] transition-colors"
               aria-label="Pinterest"
             >
            {/*    <SiPinterest size={20} /> */}
@@ -298,7 +298,7 @@ export default function Footer() {
           </div>
 
           {/* Website By */}
-          <div className="text-xs text-gray-400 dark:text-gray-500">
+          <div className="text-xs text-gray-600 dark:text-gray-400">
             Website by <a href="/" className="text-[#6B2D71] hover:underline">VareWeb</a>
           </div>
         </div>

@@ -46,7 +46,7 @@ export default function ContactSection() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start mb-12">
           <div className="text-left lg:pr-8">
             <div className="w-12 h-px bg-gradient-to-r from-transparent via-[#EC008C] to-transparent mb-6" />
-            <h2 className="text-sm font-black text-gray-400 dark:text-white/40 uppercase tracking-[0.4em] mb-4">Get In Touch</h2>
+            <h2 className="text-sm font-black text-gray-600 dark:text-white/50 uppercase tracking-[0.4em] mb-4">Get In Touch</h2>
             <p className="text-3xl sm:text-4xl lg:text-5xl font-black text-black dark:text-white mb-6">
               Let&apos;s Build Something <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#EC008C] to-[#633585]">Amazing</span>
             </p>
@@ -104,7 +104,7 @@ export default function ContactSection() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   {fields.map(f => (
                     <div key={f.key} className="relative">
-                      <label className={`absolute left-4 transition-all duration-300 pointer-events-none ${focused === f.key || (form as any)[f.key] ? 'top-2 text-[10px] text-[#EC008C] font-bold uppercase tracking-widest' : 'top-4 text-sm text-gray-400 dark:text-white/40'}`}>
+                      <label className={`absolute left-4 transition-all duration-300 pointer-events-none ${focused === f.key || (form as any)[f.key] ? 'top-2 text-[10px] text-[#EC008C] font-bold uppercase tracking-widest' : 'top-4 text-sm text-gray-500 dark:text-white/50'}`}>
                         {f.label}
                       </label>
                       <input
@@ -121,7 +121,7 @@ export default function ContactSection() {
                 </div>
 
                 <div className="relative">
-                  <label className={`absolute left-4 transition-all duration-300 pointer-events-none ${focused === 'message' || form.message ? 'top-2 text-[10px] text-[#EC008C] font-bold uppercase tracking-widest' : 'top-4 text-sm text-gray-400 dark:text-white/40'}`}>Message</label>
+                  <label className={`absolute left-4 transition-all duration-300 pointer-events-none ${focused === 'message' || form.message ? 'top-2 text-[10px] text-[#EC008C] font-bold uppercase tracking-widest' : 'top-4 text-sm text-gray-500 dark:text-white/50'}`}>Message</label>
                   <textarea
                     value={form.message}
                     onChange={e => setForm({ ...form, message: e.target.value })}

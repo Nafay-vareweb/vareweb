@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
 import { useTheme } from 'next-themes';
@@ -107,18 +107,18 @@ export default function SEOLayout({ service }: { service: ServiceData }) {
             {/* Left column */}
             <div>
               <div className="seo-fade mb-10">
-                <span className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em]">
+                <span className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em]">
                   <span className="w-2 h-2 rounded-full bg-vare-purple" />
                   <span className="text-black/60 dark:text-white/60">Search Engine Optimization</span>
                   <span className="text-black/20 dark:text-white/20 mx-1">&middot;</span>
-                  <span className="text-black/40 dark:text-white/40">2026</span>
+                  <span className="text-black/60 dark:text-white/60">2026</span>
                 </span>
               </div>
               <h1 className="seo-fade text-[clamp(2.5rem,5vw,4.5rem)] font-black text-black dark:text-white leading-[1.08] mb-8">
                 Engineered to Rank in<br />
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light">Google &amp; AI Search</span>
               </h1>
-              <p className="seo-fade text-black/60 dark:text-white/45 text-[17px] leading-[1.75] mb-10 max-w-[540px]">
+              <p className="seo-fade text-black/60 dark:text-white/45 text-lg leading-[1.75] mb-10 max-w-[540px]">
                 Technical SEO, content strategy, and authority building — re-architected for an AI-search world where Google, ChatGPT, Gemini, and Perplexity all compete for the same query. We optimize for both.
               </p>
               <div className="seo-fade flex flex-wrap gap-4 mb-14">
@@ -133,15 +133,15 @@ export default function SEOLayout({ service }: { service: ServiceData }) {
               <div className="seo-fade flex items-end gap-12">
                 <div>
                   <div className="text-[2rem] font-black text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light leading-none">340%</div>
-                  <div className="text-black/30 dark:text-white/30 text-[11px] mt-1.5">Avg. organic traffic lift</div>
+                  <div className="text-black/60 dark:text-white/55 text-xs mt-1.5">Avg. organic traffic lift</div>
                 </div>
                 <div>
                   <div className="text-[2rem] font-black text-black dark:text-white leading-none">92%</div>
-                  <div className="text-black/30 dark:text-white/30 text-[11px] mt-1.5">Clients ranking page 1</div>
+                  <div className="text-black/60 dark:text-white/55 text-xs mt-1.5">Clients ranking page 1</div>
                 </div>
                 <div>
                   <div className="text-[2rem] font-black text-black dark:text-white leading-none">120+</div>
-                  <div className="text-black/30 dark:text-white/30 text-[11px] mt-1.5">SEO campaigns delivered</div>
+                  <div className="text-black/60 dark:text-white/55 text-xs mt-1.5">SEO campaigns delivered</div>
                 </div>
               </div>
             </div>
@@ -156,7 +156,7 @@ export default function SEOLayout({ service }: { service: ServiceData }) {
                     <div className="w-6 h-6 rounded-lg bg-gradient-to-br from-vare-purple via-vare-pink to-vare-purple-light flex items-center justify-center">
                       <BarChart3 className="w-3.5 h-3.5 text-white" />
                     </div>
-                    <span className="text-[10px] font-bold text-black/50 dark:text-white/40 uppercase tracking-widest">Live Rankings</span>
+                    <span className="text-[10px] font-bold text-black/65 dark:text-white/55 uppercase tracking-widest">Live Rankings</span>
                   </div>
                   <div className="flex items-center gap-1.5">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
@@ -174,10 +174,10 @@ export default function SEOLayout({ service }: { service: ServiceData }) {
                   ].map((item, i) => (
                     <div key={i} className="px-5 py-3.5 group hover:bg-gray-100/50 dark:hover:bg-white/[0.02] transition-colors">
                       <div className="flex items-center justify-between mb-2">
-                        <span className="text-black/60 dark:text-white/60 text-[13px]">{item.keyword}</span>
+                        <span className="text-black/60 dark:text-white/60 text-sm">{item.keyword}</span>
                         <div className="flex items-center gap-2">
                           <span className="text-[10px] text-emerald-500 font-bold bg-emerald-500/10 px-1.5 py-0.5 rounded">{item.change}</span>
-                          <span className={`${item.color} text-[13px] font-black flex items-center gap-0.5`}>
+                          <span className={`${item.color} text-sm font-black flex items-center gap-0.5`}>
                             {item.rank} <TrendingUp className="w-3 h-3" />
                           </span>
                         </div>
@@ -201,7 +201,7 @@ export default function SEOLayout({ service }: { service: ServiceData }) {
                       { name: 'Perplexity', status: 'Cited' },
                     ].map((engine, i) => (
                       <div key={i} className="rounded-lg bg-white dark:bg-white/[0.03] border border-gray-200 dark:border-white/[0.06] p-2 text-center">
-                        <div className="text-[9px] text-black/40 dark:text-white/30 mb-1">{engine.name}</div>
+                        <div className="text-[9px] text-black/60 dark:text-white/55 mb-1">{engine.name}</div>
                         <div className="text-[10px] font-bold text-emerald-500 flex items-center justify-center gap-1">
                           {engine.status} <CheckCircle className="w-2.5 h-2.5" />
                         </div>
@@ -212,7 +212,7 @@ export default function SEOLayout({ service }: { service: ServiceData }) {
 
                 {/* Bottom bar */}
                 <div className="px-5 py-3 bg-gray-100/50 dark:bg-white/[0.02] border-t border-gray-200 dark:border-white/[0.06] flex items-center justify-between">
-                  <p className="text-black/25 dark:text-white/20 text-[10px]">Tracked across Google, Bing &amp; AI engines</p>
+                  <p className="text-black/55 dark:text-white/50 text-xs">Tracked across Google, Bing &amp; AI engines</p>
                   <div className="flex items-center gap-1">
                     <div className="w-4 h-4 rounded bg-gray-200 dark:bg-white/[0.06]" />
                     <div className="w-4 h-4 rounded bg-gray-200 dark:bg-white/[0.06]" />
@@ -229,10 +229,10 @@ export default function SEOLayout({ service }: { service: ServiceData }) {
       <section className="py-5 border-y border-gray-200 dark:border-white/[0.04]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between">
-            <span className="text-black/20 dark:text-white/20 text-[11px] font-bold uppercase tracking-[0.2em] whitespace-nowrap">Ranking Growth Tracked Across</span>
+            <span className="text-black/75 dark:text-white/75 text-xs font-bold uppercase tracking-[0.15em] whitespace-nowrap">Ranking Growth Tracked Across</span>
             <div className="hidden sm:flex items-center gap-8">
               {['Google Search Console', 'SEMrush', 'Ahrefs', 'GA4', 'Bing Webmaster'].map((name, i) => (
-                <span key={i} className="text-black/40 dark:text-white/40 text-[11px] font-bold uppercase tracking-[0.15em] whitespace-nowrap">{name}</span>
+                <span key={i} className="text-black/65 dark:text-white/65 text-xs font-bold uppercase tracking-[0.15em] whitespace-nowrap">{name}</span>
               ))}
             </div>
           </div>
@@ -245,22 +245,22 @@ export default function SEOLayout({ service }: { service: ServiceData }) {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
             {/* Left: label + heading + body paragraphs */}
             <div className="lg:col-span-7 seo-fade">
-              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-8">
+              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-8">
                 <span className="w-2 h-2 rounded-full bg-vare-purple" />
                 <span className="text-vare-purple">Our Approach</span>
               </span>
-              <h2 className="text-3xl md:text-[2.75rem] font-black text-black dark:text-white  mb-8">
+              <h2 className="text-4xl md:text-5xl font-black text-black dark:text-white  mb-8">
                 Why SEO Looks Different{' '}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">in 2026</span>
               </h2>
-              <div className="space-y-6 text-[15px] leading-[1.85]">
-                <p className="text-black/50 dark:text-white/50">
+              <div className="space-y-6 text-base leading-[1.85]">
+                <p className="text-black/70 dark:text-white/65">
                   Search engine optimization used to mean one thing: rank higher in ten blue links. That world still exists, but it&apos;s no longer the whole picture. Google now answers a growing share of queries directly through AI Overviews, and a meaningful slice of research and purchase journeys now start inside ChatGPT, Gemini, or Perplexity instead of a search box.
                 </p>
-                <p className="text-black/40 dark:text-white/40">
+                <p className="text-black/60 dark:text-white/60">
                   That shift doesn&apos;t replace traditional SEO — it raises the bar for it. The sites winning in 2026 are the ones with clean technical foundations, genuinely useful content, and clear topical authority, because that&apos;s exactly what both classic ranking algorithms and AI answer engines are trained to reward. Thin, keyword-stuffed pages lose ground on both fronts simultaneously.
                 </p>
-                <p className="text-black/40 dark:text-white/40">
+                <p className="text-black/60 dark:text-white/60">
                   Our approach treats SEO as infrastructure, not a checklist. We fix the technical layer first — crawlability, site speed, structured data — because no amount of content will rank on a foundation Google can&apos;t read. From there, we build topical depth around the questions your customers are actually asking, and we structure that content so it&apos;s eligible for citation whether the result is a blue link or an AI-generated answer.
                 </p>
               </div>
@@ -288,10 +288,10 @@ export default function SEOLayout({ service }: { service: ServiceData }) {
                 ].map(([old, modern], i) => (
                   <div key={i} className="grid grid-cols-2 divide-x divide-gray-200 dark:divide-white/[0.06] border-t border-gray-200 dark:border-white/[0.06]">
                     <div className="px-6 py-4">
-                      <span className="text-black/35 dark:text-white/35 text-[13px] leading-snug">{old}</span>
+                      <span className="text-black/55 dark:text-white/50 text-sm leading-snug">{old}</span>
                     </div>
                     <div className="px-6 py-4">
-                      <span className="text-black/60 dark:text-white/60 text-[13px] leading-snug">{modern}</span>
+                      <span className="text-black/60 dark:text-white/60 text-sm leading-snug">{modern}</span>
                     </div>
                   </div>
                 ))}
@@ -305,15 +305,15 @@ export default function SEOLayout({ service }: { service: ServiceData }) {
       <section className="py-24 sm:py-28 bg-gray-50 dark:bg-[#0d1225]/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="seo-fade mb-14">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-8">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-8">
               <span className="w-2 h-2 rounded-full bg-vare-purple" />
               <span className="text-vare-purple">What&apos;s Included</span>
             </span>
-            <h2 className="text-3xl md:text-[2.75rem] font-black text-black dark:text-white  mb-5">
+            <h2 className="text-4xl md:text-5xl font-black text-black dark:text-white  mb-5">
               A Full-Stack SEO Engine,{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light ">Not Just Keywords</span>
             </h2>
-            <p className="text-black/40 dark:text-white/40 max-w-2xl text-[15px] leading-relaxed">
+            <p className="text-black/60 dark:text-white/60 max-w-2xl text-base leading-relaxed">
               Every engagement combines technical foundation, content authority, and off-page signals — the three pillars Google&apos;s current ranking systems weight most heavily.
             </p>
           </div>
@@ -330,8 +330,8 @@ export default function SEOLayout({ service }: { service: ServiceData }) {
                 <div className="w-10 h-10 rounded-xl bg-gray-100 dark:bg-[#1a1f35] border border-gray-200 dark:border-white/[0.08] flex items-center justify-center mb-5">
                   <span className="text-vare-purple text-[10px] font-black uppercase">{s.tag}</span>
                 </div>
-                <h3 className="text-black dark:text-white font-bold text-[15px] mb-2.5">{s.title}</h3>
-                <p className="text-black/40 dark:text-white/40 text-[13px] leading-[1.7]">{s.desc}</p>
+                <h3 className="text-black dark:text-white font-bold text-base mb-2.5">{s.title}</h3>
+                <p className="text-black/60 dark:text-white/60 text-base leading-[1.7]">{s.desc}</p>
               </div>
             ))}
           </div>
@@ -342,15 +342,15 @@ export default function SEOLayout({ service }: { service: ServiceData }) {
       <section className="py-24 sm:py-28">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="seo-fade mb-14">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-8">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-8">
               <span className="w-2 h-2 rounded-full bg-vare-purple" />
               <span className="text-vare-purple">Industry-Specific SEO</span>
             </span>
-            <h2 className="text-3xl md:text-[2.75rem] font-black text-black dark:text-white  mb-5">
+            <h2 className="text-4xl md:text-5xl font-black text-black dark:text-white  mb-5">
               SEO Built For{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light ">Your Industry</span>
             </h2>
-            <p className="text-black/40 dark:text-white/40 max-w-2xl text-[15px] leading-relaxed">
+            <p className="text-black/60 dark:text-white/60 max-w-2xl text-base leading-relaxed">
               Generic SEO playbooks underperform. Each vertical has its own intent patterns, SERP features, and ranking factors — we build around them.
             </p>
           </div>
@@ -390,12 +390,12 @@ export default function SEOLayout({ service }: { service: ServiceData }) {
               },
             ].map((ind, i) => (
               <div key={i} className="seo-fade group flex flex-col p-6 rounded-2xl bg-white dark:bg-white/[0.02] shadow-sm dark:shadow-none border border-gray-200 dark:border-white/[0.06] hover:border-vare-purple/30 dark:hover:border-vare-purple/15 transition-all">
-                <div className="text-[10px] text-vare-purple uppercase tracking-[0.15em] font-bold mb-2">{ind.tag}</div>
-                <h3 className="text-black dark:text-white font-bold text-[15px] mb-3">{ind.title}</h3>
-                <p className="text-black/35 dark:text-white/35 text-[13px] leading-[1.7] mb-5">{ind.desc}</p>
+                <div className="text-xs text-vare-purple uppercase tracking-[0.15em] font-bold mb-2">{ind.tag}</div>
+                <h3 className="text-black dark:text-white font-bold text-base mb-3">{ind.title}</h3>
+                <p className="text-black/65 dark:text-white/60 text-base leading-[1.7] mb-5">{ind.desc}</p>
                 <ul className="space-y-2 mb-auto">
                   {ind.bullets.map((b, j) => (
-                    <li key={j} className="flex items-start gap-2 text-black/40 dark:text-white/40 text-[12px]">
+                    <li key={j} className="flex items-start gap-2 text-black/60 dark:text-white/60 text-[13px]">
                       <span className="text-vare-purple/50 mt-px">→</span>
                       <span>{b}</span>
                     </li>
@@ -403,7 +403,7 @@ export default function SEOLayout({ service }: { service: ServiceData }) {
                 </ul>
                 <div className="mt-6 pt-5 border-t border-gray-100 dark:border-white/[0.05]">
                   <span className="text-vare-purple text-lg font-black">{ind.stat}</span>
-                  <span className="text-black/30 dark:text-white/30 text-[11px] ml-1.5">{ind.statLabel}</span>
+                  <span className="text-black/55 dark:text-white/50 text-xs ml-1.5">{ind.statLabel}</span>
                 </div>
               </div>
             ))}
@@ -416,11 +416,11 @@ export default function SEOLayout({ service }: { service: ServiceData }) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Header */}
           <div className="seo-fade mb-14">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-8">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-8">
               <span className="w-2 h-2 rounded-full bg-vare-purple" />
               <span className="text-vare-purple">Our Process</span>
             </span>
-            <h2 className="text-3xl md:text-[2.75rem] font-black text-black dark:text-white ">
+            <h2 className="text-4xl md:text-5xl font-black text-black dark:text-white ">
               How We Take You to{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light ">Page One</span>
             </h2>
@@ -438,8 +438,8 @@ export default function SEOLayout({ service }: { service: ServiceData }) {
                 <div className="text-vare-purple text-[11px] font-black uppercase tracking-[0.12em] mb-5">
                   {step.num} / {step.label}
                 </div>
-                <h3 className="text-black dark:text-white font-bold text-[15px] mb-3 leading-snug">{step.title}</h3>
-                <p className="text-black/35 dark:text-white/35 text-[13px] leading-[1.7]">{step.desc}</p>
+                <h3 className="text-black dark:text-white font-bold text-base mb-3 leading-snug">{step.title}</h3>
+                <p className="text-black/65 dark:text-white/60 text-base leading-[1.7]">{step.desc}</p>
               </div>
             ))}
           </div>
@@ -454,7 +454,7 @@ export default function SEOLayout({ service }: { service: ServiceData }) {
                 { value: '4.9/5', label: 'Average Client Rating' },
               ].map((s, i) => (
                 <div key={i} className="text-center">
-                  <div className="text-3xl md:text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">{s.value}</div>
+                  <div className="text-4xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">{s.value}</div>
                   <div className="text-black/30 dark:text-white/30 text-[11px] mt-2">{s.label}</div>
                 </div>
               ))}
@@ -468,15 +468,15 @@ export default function SEOLayout({ service }: { service: ServiceData }) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Header */}
           <div className="seo-fade mb-14">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-8">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-8">
               <span className="w-2 h-2 rounded-full bg-vare-purple" />
               <span className="text-vare-purple">Performance Portfolio</span>
             </span>
-            <h2 className="text-3xl md:text-[2.75rem] font-black text-black dark:text-white  mb-5">
+            <h2 className="text-4xl md:text-5xl font-black text-black dark:text-white  mb-5">
               Real Results,{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light ">Real Revenue</span>
             </h2>
-            <p className="text-black/40 dark:text-white/40 max-w-2xl text-[15px] leading-relaxed">
+            <p className="text-black/60 dark:text-white/60 max-w-2xl text-base leading-relaxed">
               A sample of ranking and revenue outcomes delivered across eCommerce, real estate, and healthcare engagements.
             </p>
           </div>
@@ -511,11 +511,11 @@ export default function SEOLayout({ service }: { service: ServiceData }) {
             ].map((cs, i) => (
               <div key={i} className="seo-fade flex flex-col p-7 rounded-2xl bg-white dark:bg-white/[0.02] shadow-sm dark:shadow-none border border-gray-200 dark:border-white/[0.06]">
                 {/* Tag */}
-                <div className="text-[10px] text-vare-purple uppercase tracking-[0.15em] font-bold mb-3">{cs.tag}</div>
+                <div className="text-xs text-vare-purple uppercase tracking-[0.15em] font-bold mb-3">{cs.tag}</div>
                 {/* Name */}
-                <h3 className="text-black dark:text-white font-bold text-[17px] mb-3">{cs.name}</h3>
+                <h3 className="text-black dark:text-white font-bold text-xl mb-3">{cs.name}</h3>
                 {/* Description */}
-                <p className="text-black/35 dark:text-white/35 text-[13px] leading-[1.7] mb-6">{cs.desc}</p>
+                <p className="text-black/65 dark:text-white/60 text-base leading-[1.7] mb-6">{cs.desc}</p>
                 {/* Stats */}
                 <div className="flex items-end gap-6 mb-6">
                   {cs.stats.map((s, j) => (
@@ -527,8 +527,8 @@ export default function SEOLayout({ service }: { service: ServiceData }) {
                 </div>
                 {/* Quote */}
                 <div className="mt-auto pt-5 border-t border-gray-100 dark:border-white/[0.05]">
-                  <p className="text-black/40 dark:text-white/40 text-[12px] leading-[1.7]  mb-2">&ldquo;{cs.quote}&rdquo;</p>
-                  <p className="text-black/25 dark:text-white/25 text-[11px]">— {cs.author}</p>
+                  <p className="text-black/60 dark:text-white/60 text-[13px] leading-[1.7]  mb-2">&ldquo;{cs.quote}&rdquo;</p>
+                  <p className="text-black/55 dark:text-white/50 text-xs">— {cs.author}</p>
                 </div>
               </div>
             ))}
@@ -549,15 +549,15 @@ export default function SEOLayout({ service }: { service: ServiceData }) {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
             {/* Left column */}
             <div className="lg:col-span-7 seo-fade">
-              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-8">
+              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-8">
                 <span className="w-2 h-2 rounded-full bg-vare-purple" />
                 <span className="text-vare-purple">Built For 2026</span>
               </span>
-              <h2 className="text-3xl md:text-[2.75rem] font-black text-black dark:text-white  mb-6">
+              <h2 className="text-4xl md:text-5xl font-black text-black dark:text-white  mb-6">
                 Optimized for Google{' '}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light ">and the AI Engines</span>
               </h2>
-              <p className="text-black/60 dark:text-white/45 text-[15px] leading-[1.8] mb-10 max-w-[540px]">
+              <p className="text-black/60 dark:text-white/45 text-base leading-[1.8] mb-10 max-w-[540px]">
                 Search no longer ends at the ten blue links. We structure your content so it&apos;s eligible for citation inside AI Overviews, ChatGPT, Gemini, and Perplexity — while still winning the traditional SERP.
               </p>
               <ul className="space-y-4">
@@ -567,7 +567,7 @@ export default function SEOLayout({ service }: { service: ServiceData }) {
                   'Entity & topical authority building',
                   'Citation tracking across AI answer engines',
                 ].map((item, i) => (
-                  <li key={i} className="flex items-center gap-3 text-black/60 dark:text-white/45 text-[13px]">
+                  <li key={i} className="flex items-center gap-3 text-black/60 dark:text-white/45 text-sm">
                     <CheckCircle className="w-4 h-4 text-emerald-400 flex-shrink-0" />
                     <span>{item}</span>
                   </li>
@@ -607,7 +607,7 @@ export default function SEOLayout({ service }: { service: ServiceData }) {
           <div className="seo-fade flex items-center justify-between mb-12">
             <div>
               <span className="text-vare-purple text-[10px] font-bold uppercase tracking-widest mb-4 block">• From Our Blog</span>
-              <h2 className="text-3xl md:text-4xl font-black text-black dark:text-white leading-tight">
+              <h2 className="text-4xl md:text-5xl font-black text-black dark:text-white leading-tight">
                 Latest SEO <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Insights</span>
               </h2>
             </div>
@@ -634,7 +634,7 @@ export default function SEOLayout({ service }: { service: ServiceData }) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Header */}
           <div className="seo-fade text-center mb-16">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-6">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
               <span className="w-2 h-2 rounded-full bg-vare-purple" />
               <span className="text-vare-purple">Questions &amp; Answers</span>
             </span>
@@ -642,7 +642,7 @@ export default function SEOLayout({ service }: { service: ServiceData }) {
               SEO{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">FAQ</span>
             </h2>
-            <p className="text-black/40 dark:text-white/40 mt-4 text-[15px]">Straight answers to the questions we hear most often from new clients.</p>
+            <p className="text-black/60 dark:text-white/60 mt-4 text-base">Straight answers to the questions we hear most often from new clients.</p>
           </div>
 
           {/* FAQ items — accordion open/close */}
@@ -682,11 +682,11 @@ export default function SEOLayout({ service }: { service: ServiceData }) {
                   onClick={() => setOpenFaq(openFaq === i ? null : i)}
                   className="w-full flex items-center justify-between gap-4 py-5 text-left group"
                 >
-                  <h3 className={`font-bold text-[14px] transition-colors ${openFaq === i ? 'text-vare-purple' : 'text-black/80 dark:text-white/80 group-hover:text-vare-purple'}`}>{faq.q}</h3>
+                  <h3 className={`font-bold text-base transition-colors ${openFaq === i ? 'text-vare-purple' : 'text-black/80 dark:text-white/80 group-hover:text-vare-purple'}`}>{faq.q}</h3>
                   <span className={`text-vare-purple text-xl leading-none flex-shrink-0 transition-transform duration-300 ${openFaq === i ? 'rotate-45' : ''}`}>+</span>
                 </button>
                 <div className={`overflow-hidden transition-all duration-300 ease-in-out ${openFaq === i ? 'max-h-[300px] opacity-100 pb-5' : 'max-h-0 opacity-0'}`}>
-                  <p className="text-black/40 dark:text-white/40 text-[13px] leading-[1.8] max-w-2xl">{faq.a}</p>
+                  <p className="text-black/60 dark:text-white/60 text-base leading-[1.8] max-w-2xl">{faq.a}</p>
                 </div>
               </div>
             ))}
@@ -703,7 +703,7 @@ export default function SEOLayout({ service }: { service: ServiceData }) {
               <h2 className="text-3xl md:text-5xl font-black text-black dark:text-white mb-6 leading-tight">
                 Ready to Own <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Page One?</span>
               </h2>
-              <p className="text-black/40 dark:text-white/40 max-w-xl mx-auto mb-10 leading-relaxed">
+              <p className="text-black/60 dark:text-white/60 max-w-xl mx-auto mb-10 leading-relaxed">
                 We&apos;ll show you the opportunities your competitors are missing with a complimentary SEO audit and strategic roadmap.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">

@@ -50,13 +50,21 @@ export const metadata: Metadata = {
     apple: "/logo.png",
   },
   openGraph: {
-    title: "VareWeb - Premium Web Design & Digital Agency",
+    title: "VareWeb - Premium Web Design & Digital Agency | Dallas, TX",
     description:
-      "Award-winning digital agency delivering creative branding, stunning websites, and automated growth solutions.",
+      "Award-winning digital agency in Dallas delivering creative branding, stunning websites, SEO, and automated growth solutions.",
     url: "https://vareweb.com",
     siteName: "VareWeb",
     type: "website",
     locale: "en_US",
+    images: [
+      {
+        url: "/vareweb-logo.png",
+        width: 1200,
+        height: 630,
+        alt: "VareWeb — Premium Web Design & Digital Agency",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
@@ -65,11 +73,11 @@ export const metadata: Metadata = {
       "Award-winning digital agency delivering creative branding, stunning websites, and automated growth solutions.",
   },
   robots: {
-    index: true,
-    follow: true,
+    index: false,
+    follow: false,
     googleBot: {
-      index: true,
-      follow: true,
+      index: false,
+      follow: false,
       "max-video-preview": -1,
       "max-image-preview": "large",
       "max-snippet": -1,
@@ -80,14 +88,21 @@ export const metadata: Metadata = {
   },
 };
 
-const jsonLd = {
+const organizationSchema = {
   "@context": "https://schema.org",
-  "@type": "ProfessionalService",
+  "@type": ["LocalBusiness", "ProfessionalService"],
+  "@id": "https://vareweb.com/#organization",
   name: "VareWeb",
   url: "https://vareweb.com",
-  logo: "https://vareweb.com/logo.png",
+  logo: {
+    "@type": "ImageObject",
+    url: "https://vareweb.com/logo.png",
+    width: 200,
+    height: 60,
+  },
+  image: "https://vareweb.com/vareweb-logo.png",
   description:
-    "Award-winning digital agency delivering creative branding, stunning websites, and automated growth solutions.",
+    "Award-winning digital agency in Dallas delivering creative branding, stunning websites, SEO, eCommerce, and automated growth solutions that drive real results.",
   address: {
     "@type": "PostalAddress",
     streetAddress: "5400 Preston Oaks Rd",
@@ -95,6 +110,11 @@ const jsonLd = {
     addressRegion: "TX",
     postalCode: "75254",
     addressCountry: "US",
+  },
+  geo: {
+    "@type": "GeoCoordinates",
+    latitude: 32.9483,
+    longitude: -96.8306,
   },
   telephone: "+14694666031",
   email: "contact@vareweb.com",
@@ -105,16 +125,57 @@ const jsonLd = {
     "https://twitter.com/vareweb",
   ],
   priceRange: "$$",
-  openingHours: "Mo-Fr 09:00-18:00",
-  areaServed: "Worldwide",
-  serviceType: [
-    "Web Design",
-    "Web Development",
-    "SEO",
-    "eCommerce Development",
-    "Digital Marketing",
-    "Branding",
+  openingHoursSpecification: [
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      opens: "09:00",
+      closes: "18:00",
+    },
   ],
+  areaServed: [
+    { "@type": "Country", name: "United States" },
+    { "@type": "AdministrativeArea", name: "Worldwide" },
+  ],
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Digital Services",
+    itemListElement: [
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Custom Web Design" } },
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Search Engine Optimization" } },
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "eCommerce Development" } },
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Mobile App Development" } },
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Brand Identity Design" } },
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "GoHighLevel Automation" } },
+    ],
+  },
+  foundingDate: "2020",
+  numberOfEmployees: { "@type": "QuantitativeValue", value: 50 },
+  aggregateRating: {
+    "@type": "AggregateRating",
+    ratingValue: "4.9",
+    reviewCount: "200",
+    bestRating: "5",
+    worstRating: "1",
+  },
+};
+
+const websiteSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": "https://vareweb.com/#website",
+  name: "VareWeb",
+  url: "https://vareweb.com",
+  description: "Award-winning digital agency in Dallas delivering creative branding, stunning websites, and automated growth solutions.",
+  publisher: { "@id": "https://vareweb.com/#organization" },
+  potentialAction: {
+    "@type": "SearchAction",
+    target: {
+      "@type": "EntryPoint",
+      urlTemplate: "https://vareweb.com/blog?search={search_term_string}",
+    },
+    "query-input": "required name=search_term_string",
+  },
 };
 
 export default function RootLayout({
@@ -125,12 +186,18 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link rel="dns-prefetch" href="https://widgets.leadconnectorhq.com" />
         <script
           dangerouslySetInnerHTML={{ __html: `document.documentElement.classList.add('js-ready')` }}
         />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
         />
       </head>
       <body

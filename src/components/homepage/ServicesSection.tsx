@@ -538,8 +538,8 @@ export default function ServicesSection() {
                             {service.title}
                           </h3>
                         </div>
-                        <p className={`text-sm font-medium leading-relaxed transition-all duration-500 ${
-                          activeIndex === i ? 'text-gray-600 dark:text-white/60 line-clamp-none' : 'text-gray-600 dark:text-white/50 group-hover:text-gray-600 dark:group-hover:text-white/60 line-clamp-2'
+                        <p className={`text-base font-medium leading-relaxed transition-all duration-500 ${
+                          activeIndex === i ? 'text-gray-700 dark:text-white/70 line-clamp-none' : 'text-gray-700 dark:text-white/60 group-hover:text-gray-700 dark:group-hover:text-white/70 line-clamp-2'
                         }`}>
                           {service.desc}
                         </p>
@@ -631,7 +631,7 @@ export default function ServicesSection() {
                       <h3 className="text-3xl font-black text-black dark:text-white text-center mb-4 tracking-tight">
                         {services[activeIndex].title}
                       </h3>
-                      <p className="text-gray-600 dark:text-white/50 text-center text-lg leading-relaxed mb-8 max-w-sm">
+                      <p className="text-gray-700 dark:text-white/65 text-center text-lg leading-relaxed mb-8 max-w-sm">
                         {services[activeIndex].desc}
                       </p>
 

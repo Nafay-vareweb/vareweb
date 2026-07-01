@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
@@ -49,7 +49,7 @@ function HeroDeviceSwitcher() {
           );
         })}
       </div>
-      <p className="text-[11px] text-black/30 dark:text-white/25">Click a device to preview the layout shift</p>
+      <p className="text-xs text-black/55 dark:text-white/50">Click a device to preview the layout shift</p>
     </div>
   );
 }
@@ -69,12 +69,12 @@ function LiveBreakpointResizer() {
     <div className="rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02] overflow-hidden">
       <div className="flex items-center justify-between px-6 py-4 border-b border-gray-200 dark:border-white/[0.06] bg-gray-100/50 dark:bg-white/[0.02]">
         <div className="flex items-center gap-3"><Monitor className="w-4 h-4 text-vare-purple" /><span className="text-sm font-bold text-black dark:text-white">Live Breakpoint Resizer</span></div>
-        <span className="text-[10px] text-black/30 dark:text-white/20 font-mono">{bp.px}</span>
+        <span className="text-xs text-black/55 dark:text-white/50 font-mono">{bp.px}</span>
       </div>
       <div className="p-6">
         <div className="flex items-center justify-center gap-2 mb-6">
           {breakpointWidths.map((b, i) => (
-            <button key={b.id} onClick={() => setActive(i)} className={`px-3 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-wider transition-all ${active === i ? 'bg-vare-purple text-white' : 'bg-white dark:bg-white/[0.04] text-black/40 dark:text-white/30 border border-gray-200 dark:border-white/[0.06] hover:border-vare-purple/30'}`}>{b.label}</button>
+            <button key={b.id} onClick={() => setActive(i)} className={`px-3 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-wider transition-all ${active === i ? 'bg-vare-purple text-white' : 'bg-white dark:bg-white/[0.04] text-black/60 dark:text-white/55 border border-gray-200 dark:border-white/[0.06] hover:border-vare-purple/30'}`}>{b.label}</button>
           ))}
         </div>
         <div className="rounded-xl border border-gray-200 dark:border-white/[0.06] bg-white dark:bg-white/[0.02] p-4 overflow-hidden">
@@ -135,22 +135,22 @@ export default function ResponsiveDesignLayout({ service }: { service: ServiceDa
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             <div>
-              <nav className="rd-fade flex items-center gap-2 text-[12px] text-black/40 dark:text-white/40 mb-4">
+              <nav className="rd-fade flex items-center gap-2 text-[13px] text-black/60 dark:text-white/60 mb-4">
                 <Link href="/services" className="hover:text-vare-purple transition-colors">Services</Link><span>/</span><span>Web Design</span><span>/</span>
                 <span className="text-black dark:text-white">Responsive Design</span>
               </nav>
               <div className="rd-fade mb-8">
-                <span className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em]">
+                <span className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em]">
                   <span className="w-2 h-2 rounded-full bg-vare-purple" />
                   <span className="text-black/60 dark:text-white/60">Responsive Design</span>
                   <span className="text-black/20 dark:text-white/20 mx-1">&middot;</span>
-                  <span className="text-black/40 dark:text-white/40">2026</span>
+                  <span className="text-black/60 dark:text-white/60">2026</span>
                 </span>
               </div>
               <h1 className="rd-fade text-[clamp(2.2rem,5vw,4rem)] font-black text-black dark:text-white leading-[1.08] mb-8">
                 Designed for Every Screen.<br /><span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light">Not Just Resized to Fit One.</span>
               </h1>
-              <p className="rd-fade text-black/60 dark:text-white/45 text-[16px] leading-[1.75] mb-10 max-w-[520px]">
+              <p className="rd-fade text-black/60 dark:text-white/45 text-lg leading-[1.75] mb-10 max-w-[520px]">
                 Genuinely mobile-first responsive design — real tap targets, real breakpoints, and layouts built for how your site actually gets used, not a desktop design technically squeezed into a smaller window.
               </p>
               <div className="rd-fade flex flex-wrap gap-4 mb-14">
@@ -159,7 +159,7 @@ export default function ResponsiveDesignLayout({ service }: { service: ServiceDa
               </div>
               <div className="rd-fade flex flex-wrap items-end gap-8 sm:gap-12">
                 {[{v:'60%+',l:'Avg. traffic share from mobile'},{v:'100%',l:'Mobile-first design process'},{v:'+85%',l:'Avg. mobile conversion lift'}].map((s,i) => (
-                  <div key={i}><div className="text-[1.4rem] md:text-[2rem] font-black text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light leading-none">{s.v}</div><div className="text-black/30 dark:text-white/30 text-[11px] mt-1.5">{s.l}</div></div>
+                  <div key={i}><div className="text-[1.4rem] md:text-[2rem] font-black text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light leading-none">{s.v}</div><div className="text-black/60 dark:text-white/55 text-xs mt-1.5">{s.l}</div></div>
                 ))}
               </div>
             </div>
@@ -174,10 +174,10 @@ export default function ResponsiveDesignLayout({ service }: { service: ServiceDa
       {/* Platform bar */}
       <section className="py-5 sm:py-6 border-y border-gray-200 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-0 sm:justify-between">
-          <span className="text-[10px] font-bold text-black/30 dark:text-white/20 uppercase tracking-[0.15em] flex-shrink-0">Designed and Tested Across</span>
+          <span className="text-xs font-bold text-black/75 dark:text-white/75 uppercase tracking-[0.15em] flex-shrink-0">Designed and Tested Across</span>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 sm:gap-x-8 lg:gap-x-10">
             {['Phones','Tablets','Foldables','Laptops','Large Desktops'].map(p => (
-              <span key={p} className="text-black/60 dark:text-white/50 text-[11px] sm:text-xs lg:text-sm font-bold uppercase tracking-wider">{p}</span>
+              <span key={p} className="text-black/65 dark:text-white/65 text-xs font-bold uppercase tracking-wider">{p}</span>
             ))}
           </div>
         </div>
@@ -187,13 +187,13 @@ export default function ResponsiveDesignLayout({ service }: { service: ServiceDa
       <section className="py-24 sm:py-28 bg-white dark:bg-[#0a0e1a]">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="rd-fade text-center mb-12">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-6">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
               <span className="w-2 h-2 rounded-full bg-vare-pink" /><span className="text-vare-pink">Interactive Demo</span>
             </span>
             <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">
               Watch a Layout <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Reflow in Real Time</span>
             </h2>
-            <p className="text-black/40 dark:text-white/40 mt-4 max-w-xl mx-auto">Click each breakpoint to see how a genuinely responsive layout adapts — not just shrinking, but restructuring columns and content for that screen.</p>
+            <p className="text-black/60 dark:text-white/60 mt-4 max-w-xl mx-auto">Click each breakpoint to see how a genuinely responsive layout adapts — not just shrinking, but restructuring columns and content for that screen.</p>
           </div>
           <div className="rd-fade"><LiveBreakpointResizer /></div>
         </div>
@@ -203,13 +203,13 @@ export default function ResponsiveDesignLayout({ service }: { service: ServiceDa
       <section className="py-24 sm:py-28 bg-gray-50 dark:bg-[#0d1225]/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="rd-fade mb-6 max-w-2xl">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-6">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
               <span className="w-2 h-2 rounded-full bg-vare-pink" /><span className="text-vare-pink">The Real Problems</span>
             </span>
             <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">The Six Ways <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">&ldquo;Responsive&rdquo; Sites Still Fail</span></h2>
           </div>
           <div className="rd-fade rounded-xl border-l-2 border-vare-purple/30 bg-gray-100 dark:bg-white/[0.03] p-5 mb-10 max-w-2xl">
-            <p className="text-black/60 dark:text-white/50 text-[14px] leading-[1.7]">Most sites that technically pass a &ldquo;responsive&rdquo; check still fail in practice — content squeezed rather than redesigned for mobile, tap targets too small for real fingers, and entire features that quietly disappear below a certain screen width.</p>
+            <p className="text-black/75 dark:text-white/65 text-base leading-[1.7]">Most sites that technically pass a &ldquo;responsive&rdquo; check still fail in practice — content squeezed rather than redesigned for mobile, tap targets too small for real fingers, and entire features that quietly disappear below a certain screen width.</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {[
@@ -222,11 +222,11 @@ export default function ResponsiveDesignLayout({ service }: { service: ServiceDa
             ].map((p,i) => (
               <div key={i} className="rd-fade rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-white dark:bg-white/[0.02] p-6">
                 <span className="inline-flex px-3 py-1 rounded-full bg-vare-purple/10 text-vare-purple text-[10px] font-bold uppercase tracking-wider mb-4">{p.n}</span>
-                <h3 className="text-black dark:text-white font-bold text-[15px] mb-2">{p.t}</h3>
-                <p className="text-black/45 dark:text-white/40 text-[13px] leading-[1.7] mb-5">{p.d}</p>
+                <h3 className="text-black dark:text-white font-bold text-base mb-2">{p.t}</h3>
+                <p className="text-black/60 dark:text-white/60 text-base leading-[1.7] mb-5">{p.d}</p>
                 <div className="flex items-start gap-2.5 pt-4 border-t border-gray-100 dark:border-white/[0.04]">
                   <div className="w-6 h-6 rounded-full bg-vare-purple/10 flex items-center justify-center flex-shrink-0 mt-0.5"><span className="text-[8px] font-black text-vare-purple">FIX</span></div>
-                  <p className="text-black/50 dark:text-white/40 text-[12px] leading-[1.6]"><strong className="text-vare-purple">{p.fix}</strong>{p.fixd}</p>
+                  <p className="text-black/65 dark:text-white/55 text-[13px] leading-[1.6]"><strong className="text-vare-purple">{p.fix}</strong>{p.fixd}</p>
                 </div>
               </div>
             ))}
@@ -239,20 +239,20 @@ export default function ResponsiveDesignLayout({ service }: { service: ServiceDa
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div className="rd-fade">
-              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-6">
+              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
                 <span className="w-2 h-2 rounded-full bg-vare-purple" /><span className="text-vare-purple">Our Approach</span>
               </span>
               <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15] mb-6">&ldquo;Responsive&rdquo; Is a Result. <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Mobile-First Is How You Get There.</span></h2>
               <div className="rounded-xl border-l-2 border-vare-purple/30 bg-gray-100 dark:bg-white/[0.03] p-5 mb-6">
-                <p className="text-black/60 dark:text-white/50 text-[14px] leading-[1.7]">Mobile-first design means designing for the smallest, most constrained screen first, then progressively enhancing the layout for larger screens — the opposite order of how most &ldquo;responsive&rdquo; sites are actually built.</p>
+                <p className="text-black/75 dark:text-white/65 text-base leading-[1.7]">Mobile-first design means designing for the smallest, most constrained screen first, then progressively enhancing the layout for larger screens — the opposite order of how most &ldquo;responsive&rdquo; sites are actually built.</p>
               </div>
-              <p className="text-black/50 dark:text-white/45 text-[15px] leading-[1.75] mb-4">A lot of sites that call themselves responsive were designed for desktop and made to &ldquo;work&rdquo; on mobile afterward, by hiding elements, shrinking text, and hoping the layout holds together. That order produces exactly the problems most people associate with bad mobile experiences — because mobile was never the design target, just a constraint to survive.</p>
-              <p className="text-black/50 dark:text-white/45 text-[15px] leading-[1.75]">We design in the opposite direction: starting from the smallest screen, where every design decision has to earn its place, then expanding the layout as more space becomes available. The result is a site that feels designed at every size, not patched at the smaller ones.</p>
+              <p className="text-black/65 dark:text-white/60 text-base leading-[1.75] mb-4">A lot of sites that call themselves responsive were designed for desktop and made to &ldquo;work&rdquo; on mobile afterward, by hiding elements, shrinking text, and hoping the layout holds together. That order produces exactly the problems most people associate with bad mobile experiences — because mobile was never the design target, just a constraint to survive.</p>
+              <p className="text-black/65 dark:text-white/60 text-base leading-[1.75]">We design in the opposite direction: starting from the smallest screen, where every design decision has to earn its place, then expanding the layout as more space becomes available. The result is a site that feels designed at every size, not patched at the smaller ones.</p>
             </div>
             <div className="rd-fade">
               <div className="rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02] overflow-hidden">
                 <div className="grid grid-cols-2">
-                  <div className="px-5 py-4 border-b border-r border-gray-200 dark:border-white/[0.06]"><span className="text-[10px] font-bold text-black/30 dark:text-white/25 uppercase tracking-widest">Desktop-First, &ldquo;Made Responsive&rdquo;</span></div>
+                  <div className="px-5 py-4 border-b border-r border-gray-200 dark:border-white/[0.06]"><span className="text-xs font-bold text-black/55 dark:text-white/50 uppercase tracking-widest">Desktop-First, &ldquo;Made Responsive&rdquo;</span></div>
                   <div className="px-5 py-4 border-b border-gray-200 dark:border-white/[0.06]"><span className="text-[10px] font-bold text-vare-purple uppercase tracking-widest">VareWeb Mobile-First Design</span></div>
                 </div>
                 {[
@@ -262,8 +262,8 @@ export default function ResponsiveDesignLayout({ service }: { service: ServiceDa
                   ['Features hidden on smaller screens','Features adapted, never silently removed'],
                 ].map(([gen,vw],i) => (
                   <div key={i} className="grid grid-cols-2 border-b border-gray-100 dark:border-white/[0.04] last:border-0">
-                    <div className="px-5 py-4 border-r border-gray-200 dark:border-white/[0.06]"><p className="text-black/40 dark:text-white/30 text-[12px] leading-[1.6]">{gen}</p></div>
-                    <div className="px-5 py-4"><p className="text-black/60 dark:text-white/50 text-[12px] leading-[1.6]">{vw}</p></div>
+                    <div className="px-5 py-4 border-r border-gray-200 dark:border-white/[0.06]"><p className="text-black/60 dark:text-white/55 text-[13px] leading-[1.6]">{gen}</p></div>
+                    <div className="px-5 py-4"><p className="text-black/60 dark:text-white/50 text-[13px] leading-[1.6]">{vw}</p></div>
                   </div>
                 ))}
               </div>
@@ -276,17 +276,17 @@ export default function ResponsiveDesignLayout({ service }: { service: ServiceDa
       <section className="py-24 sm:py-28 bg-gray-50 dark:bg-[#0d1225]/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="rd-fade mb-10 max-w-2xl">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-6">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
               <span className="w-2 h-2 rounded-full bg-vare-pink" /><span className="text-vare-pink">Built &amp; Tested Across Every Width</span>
             </span>
             <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">The Same Page, <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Designed for Each Screen It Actually Appears On</span></h2>
-            <p className="text-black/40 dark:text-white/40 mt-4">Not just a layout that survives resizing — specific design decisions made at each breakpoint.</p>
+            <p className="text-black/60 dark:text-white/60 mt-4">Not just a layout that survives resizing — specific design decisions made at each breakpoint.</p>
           </div>
           <div className="rd-fade rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-white dark:bg-white/[0.02] overflow-hidden">
             <div className="hidden md:grid grid-cols-[140px_1fr_1fr] gap-0 px-6 py-4 border-b border-gray-200 dark:border-white/[0.06]">
-              <span className="text-[10px] font-bold text-black/30 dark:text-white/25 uppercase tracking-widest">Breakpoint</span>
-              <span className="text-[10px] font-bold text-black/30 dark:text-white/25 uppercase tracking-widest">What Changes</span>
-              <span className="text-[10px] font-bold text-black/30 dark:text-white/25 uppercase tracking-widest">Why</span>
+              <span className="text-xs font-bold text-black/55 dark:text-white/50 uppercase tracking-widest">Breakpoint</span>
+              <span className="text-xs font-bold text-black/55 dark:text-white/50 uppercase tracking-widest">What Changes</span>
+              <span className="text-xs font-bold text-black/55 dark:text-white/50 uppercase tracking-widest">Why</span>
             </div>
             {[
               {bp:'Mobile',px:'< 480px',what:'Single-column layout, stacked navigation, largest tap targets, content prioritized by what matters most.',why:'The most constrained screen forces the clearest priorities — what survives here matters most everywhere.'},
@@ -297,13 +297,13 @@ export default function ResponsiveDesignLayout({ service }: { service: ServiceDa
               <div key={i} className="border-b border-gray-100 dark:border-white/[0.04] last:border-0">
                 <div className="hidden md:grid grid-cols-[140px_1fr_1fr] gap-0 px-6 py-5 items-start">
                   <div><p className="text-black dark:text-white text-sm font-bold">{row.bp}</p><p className="text-vare-purple text-[11px] mt-0.5">{row.px}</p></div>
-                  <p className="text-black/50 dark:text-white/40 text-[13px] leading-[1.6] pr-4">{row.what}</p>
-                  <p className="text-black/40 dark:text-white/30 text-[13px] leading-[1.6]">{row.why}</p>
+                  <p className="text-black/65 dark:text-white/55 text-base leading-[1.6] pr-4">{row.what}</p>
+                  <p className="text-black/60 dark:text-white/55 text-base leading-[1.6]">{row.why}</p>
                 </div>
                 <div className="md:hidden px-5 py-5">
                   <p className="text-black dark:text-white text-sm font-bold mb-0.5">{row.bp} <span className="text-vare-purple text-[11px] font-normal ml-1">{row.px}</span></p>
-                  <p className="text-black/50 dark:text-white/40 text-[13px] leading-[1.6] mt-2"><strong className="text-black/70 dark:text-white/60 font-bold">What changes: </strong>{row.what}</p>
-                  <p className="text-black/40 dark:text-white/30 text-[13px] leading-[1.6] mt-2"><strong className="text-black/70 dark:text-white/60 font-bold">Why: </strong>{row.why}</p>
+                  <p className="text-black/65 dark:text-white/55 text-base leading-[1.6] mt-2"><strong className="text-black/70 dark:text-white/60 font-bold">What changes: </strong>{row.what}</p>
+                  <p className="text-black/60 dark:text-white/55 text-base leading-[1.6] mt-2"><strong className="text-black/70 dark:text-white/60 font-bold">Why: </strong>{row.why}</p>
                 </div>
               </div>
             ))}
@@ -316,11 +316,11 @@ export default function ResponsiveDesignLayout({ service }: { service: ServiceDa
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div className="rd-fade">
-              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-6">
+              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
                 <span className="w-2 h-2 rounded-full bg-vare-purple" /><span className="text-vare-purple">Mobile-First Indexing</span>
               </span>
               <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15] mb-6">Google Doesn&apos;t See Your Desktop Site. <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">It Sees Your Mobile One.</span></h2>
-              <p className="text-black/50 dark:text-white/45 text-[15px] leading-[1.75] mb-8">Since Google moved to mobile-first indexing, the mobile version of a site is what gets crawled, evaluated, and ranked for most searches — meaning mobile usability issues that once felt like a UX nice-to-have are now a direct, measurable SEO factor.</p>
+              <p className="text-black/65 dark:text-white/60 text-base leading-[1.75] mb-8">Since Google moved to mobile-first indexing, the mobile version of a site is what gets crawled, evaluated, and ranked for most searches — meaning mobile usability issues that once felt like a UX nice-to-have are now a direct, measurable SEO factor.</p>
               <div className="space-y-5">
                 {[
                   {code:'TAP',t:'Tap Target Sizing',d:'Buttons and links sized to accessibility standards, reducing mis-taps and the frustration that drives bounce.'},
@@ -330,14 +330,14 @@ export default function ResponsiveDesignLayout({ service }: { service: ServiceDa
                 ].map((item,i) => (
                   <div key={i} className="flex items-start gap-3">
                     <div className="w-8 h-8 rounded-full bg-vare-purple/10 flex items-center justify-center flex-shrink-0"><span className="text-[8px] font-black text-vare-purple">{item.code}</span></div>
-                    <div><p className="text-black dark:text-white text-sm font-bold">{item.t}</p><p className="text-black/40 dark:text-white/35 text-[12px] leading-[1.6] mt-0.5">{item.d}</p></div>
+                    <div><p className="text-black dark:text-white text-sm font-bold">{item.t}</p><p className="text-black/60 dark:text-white/55 text-[13px] leading-[1.6] mt-0.5">{item.d}</p></div>
                   </div>
                 ))}
               </div>
             </div>
             <div className="rd-fade">
               <div className="rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02] p-6">
-                <p className="text-[10px] font-bold text-black/30 dark:text-white/25 uppercase tracking-widest mb-5">Mobile Experience Health Check</p>
+                <p className="text-xs font-bold text-black/55 dark:text-white/50 uppercase tracking-widest mb-5">Mobile Experience Health Check</p>
                 <div className="space-y-0 divide-y divide-gray-100 dark:divide-white/[0.04]">
                   {[
                     {l:'Mobile Core Web Vitals',v:'All green ✓',c:'text-emerald-500'},
@@ -362,11 +362,11 @@ export default function ResponsiveDesignLayout({ service }: { service: ServiceDa
       <section className="py-24 sm:py-28 bg-gray-50 dark:bg-[#0d1225]/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="rd-fade mb-6 max-w-2xl">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-6">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
               <span className="w-2 h-2 rounded-full bg-vare-pink" /><span className="text-vare-pink">What&apos;s Included</span>
             </span>
             <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">A Complete <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Responsive Design Engagement</span></h2>
-            <p className="text-black/40 dark:text-white/40 mt-4">Mobile-first design, real breakpoint testing, and the technical setup that keeps every screen size genuinely usable.</p>
+            <p className="text-black/60 dark:text-white/60 mt-4">Mobile-first design, real breakpoint testing, and the technical setup that keeps every screen size genuinely usable.</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {[
@@ -379,8 +379,8 @@ export default function ResponsiveDesignLayout({ service }: { service: ServiceDa
             ].map((c,i) => (
               <div key={i} className="rd-fade rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-white dark:bg-white/[0.02] p-6">
                 <div className="w-8 h-8 rounded-full bg-vare-purple/10 flex items-center justify-center mb-4"><span className="text-[7px] font-black text-vare-purple">{c.code}</span></div>
-                <h3 className="text-black dark:text-white font-bold text-[15px] mb-2">{c.t}</h3>
-                <p className="text-black/45 dark:text-white/40 text-[13px] leading-[1.7]">{c.d}</p>
+                <h3 className="text-black dark:text-white font-bold text-base mb-2">{c.t}</h3>
+                <p className="text-black/60 dark:text-white/60 text-base leading-[1.7]">{c.d}</p>
               </div>
             ))}
           </div>
@@ -391,7 +391,7 @@ export default function ResponsiveDesignLayout({ service }: { service: ServiceDa
       <section className="py-24 sm:py-28 bg-white dark:bg-[#0a0e1a]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="rd-fade text-center mb-12">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-6">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
               <span className="w-2 h-2 rounded-full bg-vare-purple" /><span className="text-vare-purple">Our Process</span>
             </span>
             <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">From Mobile Screen <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Outward</span></h2>
@@ -404,15 +404,15 @@ export default function ResponsiveDesignLayout({ service }: { service: ServiceDa
               {n:'04 / Verify',t:'Mobile Performance Verification',d:'Core Web Vitals and mobile-first indexing readiness checked before launch, not discovered after.'},
             ].map((s,i) => (
               <div key={i} className="rd-fade rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02] p-6">
-                <span className="text-vare-purple text-[10px] font-bold uppercase tracking-[0.15em] mb-3 block">{s.n}</span>
-                <h3 className="text-black dark:text-white font-bold text-[15px] mb-2">{s.t}</h3>
-                <p className="text-black/45 dark:text-white/40 text-[12px] leading-[1.6]">{s.d}</p>
+                <span className="text-vare-purple text-xs font-bold uppercase tracking-[0.15em] mb-3 block">{s.n}</span>
+                <h3 className="text-black dark:text-white font-bold text-base mb-2">{s.t}</h3>
+                <p className="text-black/60 dark:text-white/60 text-[13px] leading-[1.6]">{s.d}</p>
               </div>
             ))}
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             {[{v:'60%+',l:'Avg. Traffic Share From Mobile'},{v:'+85%',l:'Avg. Mobile Conversion Lift'},{v:'12',l:'Breakpoint Widths Tested'},{v:'4.9/5',l:'Average Client Rating'}].map((s,i) => (
-              <div key={i} className="rd-fade text-center"><div className="text-4xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">{s.v}</div><div className="text-black/30 dark:text-white/25 text-[10px] mt-2">{s.l}</div></div>
+              <div key={i} className="rd-fade text-center"><div className="text-4xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">{s.v}</div><div className="text-black/55 dark:text-white/50 text-xs mt-2">{s.l}</div></div>
             ))}
           </div>
         </div>
@@ -422,11 +422,11 @@ export default function ResponsiveDesignLayout({ service }: { service: ServiceDa
       <section className="py-24 sm:py-28 bg-gray-50 dark:bg-[#0d1225]/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="rd-fade mb-12 max-w-2xl">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-6">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
               <span className="w-2 h-2 rounded-full bg-vare-pink" /><span className="text-vare-pink">Results In The Wild</span>
             </span>
             <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">Real Screens, <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Real Conversions</span></h2>
-            <p className="text-black/40 dark:text-white/40 mt-4">A sample of responsive design engagements across retail, hospitality, and professional services clients.</p>
+            <p className="text-black/60 dark:text-white/60 mt-4">A sample of responsive design engagements across retail, hospitality, and professional services clients.</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
             {[
@@ -443,15 +443,15 @@ export default function ResponsiveDesignLayout({ service }: { service: ServiceDa
                   </div>
                 </div>
                 <div className="p-5">
-                  <span className="text-vare-purple text-[10px] font-bold uppercase tracking-[0.15em]">{cs.tag}</span>
-                  <h3 className="text-black dark:text-white font-bold text-[15px] mt-1 mb-4">{cs.client}</h3>
+                  <span className="text-vare-purple text-xs font-bold uppercase tracking-[0.15em]">{cs.tag}</span>
+                  <h3 className="text-black dark:text-white font-bold text-base mt-1 mb-4">{cs.client}</h3>
                   <div className="flex gap-6 mb-4">
-                    <div><span className="text-vare-purple text-xl font-black">{cs.s1}</span><p className="text-black/25 dark:text-white/20 text-[10px] mt-0.5">{cs.s1l}</p></div>
-                    <div><span className="text-vare-purple text-xl font-black">{cs.s2}</span><p className="text-black/25 dark:text-white/20 text-[10px] mt-0.5">{cs.s2l}</p></div>
+                    <div><span className="text-vare-purple text-xl font-black">{cs.s1}</span><p className="text-black/55 dark:text-white/50 text-xs mt-0.5">{cs.s1l}</p></div>
+                    <div><span className="text-vare-purple text-xl font-black">{cs.s2}</span><p className="text-black/55 dark:text-white/50 text-xs mt-0.5">{cs.s2l}</p></div>
                   </div>
                   <div className="pt-4 border-t border-gray-100 dark:border-white/[0.04]">
-                    <p className="text-black/40 dark:text-white/30 text-[12px] italic leading-[1.6]">{cs.q}</p>
-                    <p className="text-black/25 dark:text-white/15 text-[10px] mt-2">— {cs.qa}</p>
+                    <p className="text-black/60 dark:text-white/55 text-[13px] italic leading-[1.6]">{cs.q}</p>
+                    <p className="text-black/55 dark:text-white/45 text-xs mt-2">— {cs.qa}</p>
                   </div>
                 </div>
               </div>
@@ -465,11 +465,11 @@ export default function ResponsiveDesignLayout({ service }: { service: ServiceDa
       <section className="py-24 sm:py-28 bg-white dark:bg-[#0a0e1a]">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="rd-fade text-center mb-12">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-6">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
               <span className="w-2 h-2 rounded-full bg-vare-pink" /><span className="text-vare-pink">Questions &amp; Answers</span>
             </span>
             <h2 className="text-2xl md:text-3xl font-black text-black dark:text-white">Responsive Design <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">FAQ</span></h2>
-            <p className="text-black/40 dark:text-white/40 mt-3 text-sm">Straight answers to the questions we hear most often from new clients.</p>
+            <p className="text-black/60 dark:text-white/60 mt-3 text-sm">Straight answers to the questions we hear most often from new clients.</p>
           </div>
           <div className="divide-y divide-gray-200 dark:divide-white/[0.06]">
             {[
@@ -482,11 +482,11 @@ export default function ResponsiveDesignLayout({ service }: { service: ServiceDa
             ].map((faq,i) => (
               <div key={i} className="rd-fade">
                 <button onClick={() => setOpenFaq(openFaq === i ? null : i)} className="w-full flex items-center justify-between gap-4 py-6 text-left">
-                  <span className={`text-sm font-bold transition-colors ${openFaq === i ? 'text-vare-purple' : 'text-black dark:text-white'}`}>{faq.q}</span>
+                  <span className={`text-base font-bold transition-colors ${openFaq === i ? 'text-vare-purple' : 'text-black dark:text-white'}`}>{faq.q}</span>
                   <span className={`text-vare-purple transition-transform duration-300 flex-shrink-0 ${openFaq === i ? 'rotate-45' : ''}`}>+</span>
                 </button>
                 <div className={`overflow-hidden transition-all duration-500 ${openFaq === i ? 'max-h-96 opacity-100 pb-6' : 'max-h-0 opacity-0'}`}>
-                  <p className="text-black/45 dark:text-white/40 text-[13px] leading-[1.7]">{faq.a}</p>
+                  <p className="text-black/60 dark:text-white/60 text-base leading-[1.7]">{faq.a}</p>
                 </div>
               </div>
             ))}
@@ -500,16 +500,16 @@ export default function ResponsiveDesignLayout({ service }: { service: ServiceDa
           <div className="rounded-[2rem] bg-gradient-to-br from-gray-100 via-gray-50 to-white dark:from-[#0d1225] dark:via-[#0a0e1a] dark:to-[#0a0e1a] border border-gray-200 dark:border-white/[0.06] relative overflow-hidden">
             <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-vare-purple/[0.06] dark:bg-vare-purple/[0.08] rounded-full blur-[150px]" />
             <div className="relative z-10 py-16 sm:py-20 px-8 sm:px-12 md:px-20 text-center">
-              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-8"><span className="w-2 h-2 rounded-full bg-vare-purple" /><span className="text-vare-purple">Start Your Project</span></span>
-              <h2 className="text-3xl md:text-[2.75rem] font-black text-black dark:text-white mb-6 leading-[1.15]">Find Out What Mobile Visitors <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light">Are Actually Experiencing</span></h2>
-              <p className="text-black/40 dark:text-white/40 max-w-xl mx-auto mb-10 text-[15px] leading-relaxed">Get a free mobile audit and see exactly where your site breaks down, slows down, or loses visitors on the screen most people actually use.</p>
+              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-8"><span className="w-2 h-2 rounded-full bg-vare-purple" /><span className="text-vare-purple">Start Your Project</span></span>
+              <h2 className="text-4xl md:text-5xl font-black text-black dark:text-white mb-6 leading-[1.15]">Find Out What Mobile Visitors <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light">Are Actually Experiencing</span></h2>
+              <p className="text-black/60 dark:text-white/60 max-w-xl mx-auto mb-10 text-base leading-relaxed">Get a free mobile audit and see exactly where your site breaks down, slows down, or loses visitors on the screen most people actually use.</p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Link href="/contact" className="px-10 py-4 bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light text-white font-bold text-sm rounded-full hover:shadow-[0_10px_40px_rgba(99,53,133,0.35)] transition-all hover:-translate-y-0.5">Get a Free Mobile Audit</Link>
                 <Link href="/contact" className="px-10 py-4 bg-transparent text-black/80 dark:text-white/80 font-bold text-sm rounded-full border border-gray-300 dark:border-white/15 hover:bg-gray-100 dark:hover:bg-white/5 transition-all">Talk to Our Team</Link>
               </div>
               <div className="flex items-center justify-center gap-6 mt-8">
                 {['Free Mobile Audit','Real Device Testing','No Long-Term Lock-In'].map((t,i) => (
-                  <span key={i} className="text-black/25 dark:text-white/20 text-[11px]">{t}</span>
+                  <span key={i} className="text-black/50 dark:text-white/45 text-xs">{t}</span>
                 ))}
               </div>
             </div>
