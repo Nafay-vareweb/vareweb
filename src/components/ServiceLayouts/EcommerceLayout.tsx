@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
@@ -122,9 +122,9 @@ function HeroStoreMockup() {
 }
 
 const cartItems = [
-  { name: 'Wireless Headphones', price: 89.99, schema: false, faq: false, speed: '4.1s' },
-  { name: 'Organic Face Serum', price: 34.00, schema: false, faq: false, speed: '3.8s' },
-  { name: 'Trail Running Shoes', price: 129.95, schema: false, faq: false, speed: '5.2s' },
+  { name: 'Wireless Headphones', price: 89.99, speed: '4.1s', afterSpeed: '0.9s' },
+  { name: 'Organic Face Serum', price: 34.00, speed: '3.8s', afterSpeed: '1.1s' },
+  { name: 'Trail Running Shoes', price: 129.95, speed: '5.2s', afterSpeed: '0.8s' },
 ];
 
 export default function EcommerceLayout({ service }: { service: ServiceData }) {
@@ -170,16 +170,18 @@ export default function EcommerceLayout({ service }: { service: ServiceData }) {
               <div className="ec-fade mb-8">
                 <span className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em]">
                   <span className="w-2 h-2 rounded-full bg-vare-purple" />
-                  <span className="text-black/60 dark:text-white/60">eCommerce Development</span>
+                  <span className="text-black/60 dark:text-white/60">eCommerce Web Development</span>
+                  <span className="text-black/20 dark:text-white/20 mx-1">&middot;</span>
+                  <span className="text-black/60 dark:text-white/60">Dallas, TX</span>
                   <span className="text-black/20 dark:text-white/20 mx-1">&middot;</span>
                   <span className="text-black/60 dark:text-white/60">2026</span>
                 </span>
               </div>
               <h1 className="ec-fade text-[clamp(2.2rem,5vw,4rem)] font-black text-black dark:text-white leading-[1.08] mb-8">
-                Online Stores Built to<br /><span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light">Sell, Rank, and Get Cited by AI</span>
+                eCommerce Web Development Services Built to<br /><span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light">Sell, Rank, and Get Cited by AI</span>
               </h1>
               <p className="ec-fade text-black/60 dark:text-white/45 text-lg leading-[1.75] mb-10 max-w-[520px]">
-                Custom Shopify and WordPress/WooCommerce development — fast, conversion-focused storefronts structured for traditional search, AI Overviews, and the answer engines shaping how people shop in 2026.
+                VareWeb delivers custom eCommerce web design and development for brands across Texas and the USA — fast, structured online stores that convert on Google, surface in AI Overviews, and get cited by the generative tools now shaping how people discover and shop.
               </p>
               <div className="ec-fade flex flex-wrap gap-4 mb-14">
                 <Link href="/contact" className="px-8 py-4 bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light text-white font-bold text-sm rounded-full hover:shadow-[0_10px_40px_rgba(99,53,133,0.35)] transition-all hover:-translate-y-0.5">Get a Free Store Consultation</Link>
@@ -219,9 +221,9 @@ export default function EcommerceLayout({ service }: { service: ServiceData }) {
               <span className="w-2 h-2 rounded-full bg-vare-pink" /><span className="text-vare-pink">Interactive Demo</span>
             </span>
             <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">
-              Watch a Product Page Get{' '}<span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Store-Ready in Real Time</span>
+              See What Our eCommerce Web Developers{' '}<span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Fix on Every Product Page</span>
             </h2>
-            <p className="text-black/60 dark:text-white/60 mt-4 max-w-xl mx-auto">Click each product to optimize it. Watch schema, speed, and AI-readiness get fixed live — this is what we do for every page in your catalog.</p>
+            <p className="text-black/60 dark:text-white/60 mt-4 max-w-xl mx-auto">Most stores launch with broken schema, slow load times, and zero AI readiness. Click each product below to see exactly what we fix on every page — before your store ever goes live.</p>
           </div>
           <div className="ec-fade rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02] overflow-hidden">
             <div className="flex items-center justify-between px-6 py-4 border-b border-gray-200 dark:border-white/[0.06] bg-gray-100/50 dark:bg-white/[0.02]">
@@ -248,9 +250,9 @@ export default function EcommerceLayout({ service }: { service: ServiceData }) {
                   </div>
                   <div className="grid grid-cols-3 gap-3">
                     {[
-                      {l:'Schema',before:'Missing',after:'Product + Offer ✓'},
-                      {l:'Load Time',before:item.speed,after:'1.2s ✓'},
-                      {l:'AI Ready',before:'No',after:'Structured ✓'},
+                      {l:'Schema',before:'Missing',after:'100% Coverage'},
+                      {l:'Load Time',before:item.speed,after:item.afterSpeed},
+                      {l:'AI Ready',before:'No',after:'Yes ✓'},
                     ].map((m,j) => (
                       <div key={j} className="rounded-lg bg-gray-50 dark:bg-white/[0.02] border border-gray-100 dark:border-white/[0.04] p-2.5 text-center">
                         <p className="text-[8px] text-black/25 dark:text-white/15 uppercase tracking-wider mb-1">{m.l}</p>
@@ -260,12 +262,17 @@ export default function EcommerceLayout({ service }: { service: ServiceData }) {
                       </div>
                     ))}
                   </div>
+                  {optimizedItems[i] && (
+                    <div className="mt-3 py-2 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-center">
+                      <span className="text-emerald-500 text-xs font-bold">Optimized ✓</span>
+                    </div>
+                  )}
                 </div>
               ))}
               {allDone && (
                 <div className="mt-4 p-5 rounded-xl bg-gradient-to-r from-vare-purple/5 to-vare-pink/5 dark:from-vare-purple/10 dark:to-vare-pink/10 border border-vare-purple/15 text-center">
                   <p className="text-black dark:text-white font-bold text-sm mb-1">All 3 products optimized</p>
-                  <p className="text-black/60 dark:text-white/55 text-xs mb-4">Schema coverage 100% · Avg. load 1.2s · AI-ready across catalog</p>
+                  <p className="text-black/60 dark:text-white/55 text-xs mb-4">Schema coverage 100% · Avg. load 1.0s · AI-ready across catalog</p>
                   <Link href="/contact" className="inline-flex px-6 py-2.5 bg-gradient-to-r from-vare-purple to-vare-pink text-white text-xs font-bold rounded-full hover:shadow-lg transition-all">Get This for Your Store — Free Consultation</Link>
                 </div>
               )}
@@ -282,24 +289,24 @@ export default function EcommerceLayout({ service }: { service: ServiceData }) {
               <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
                 <span className="w-2 h-2 rounded-full bg-vare-purple" /><span className="text-vare-purple">Our Approach</span>
               </span>
-              <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15] mb-6">A Store Built for 2026 Has to Win <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Three Different Discovery Channels</span></h2>
+              <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15] mb-6">Your eCommerce Store Now Has to Win <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Three Discovery Channels at Once</span></h2>
               <div className="rounded-xl border-l-2 border-vare-purple/30 bg-gray-100 dark:bg-white/[0.03] p-5 mb-6">
-                <p className="text-black/75 dark:text-white/65 text-base leading-[1.7]">In 2026, an eCommerce store needs to be optimized for three discovery channels at once: traditional search (SEO), AI-generated answers and overviews (AEO), and generative AI shopping assistants that cite sources directly (GEO).</p>
+                <p className="text-black/75 dark:text-white/65 text-base leading-[1.7]">In 2026, a competitive store needs to rank and convert across three distinct channels simultaneously: traditional search (SEO), AI-generated answers and overviews (AEO), and generative AI shopping assistants that cite sources directly (GEO). Our ecommerce web development agency builds your store to win all three from day one.</p>
               </div>
-              <p className="text-black/65 dark:text-white/60 text-base leading-[1.75] mb-4">Most store builds are still designed around 2018&apos;s playbook: a fast theme, decent product photos, and a checkout that works. That&apos;s necessary, but it&apos;s no longer sufficient. A growing share of product discovery now starts inside ChatGPT, Perplexity, or Google&apos;s AI Overviews — and those systems decide what to cite based on signals most store builds never structure correctly.</p>
-              <p className="text-black/65 dark:text-white/60 text-base leading-[1.75]">We build the storefront and the underlying data layer together: clean code for speed and conversion, plus the structured product data, schema, and content architecture that makes a store legible to both a shopper and an AI system trying to answer a shopper&apos;s question.</p>
+              <p className="text-black/65 dark:text-white/60 text-base leading-[1.75] mb-4">Most ecommerce website development companies still work off a 2018 blueprint: fast theme, decent product photos, working checkout. That&apos;s a baseline — not a competitive advantage. A growing share of product discovery now starts inside ChatGPT, Perplexity, or Google&apos;s AI Overviews, and those systems decide what to cite based on structured data signals most store builds never implement correctly.</p>
+              <p className="text-black/65 dark:text-white/60 text-base leading-[1.75]">We build the storefront and the underlying data layer as one unified system: clean, fast code for speed and conversion, plus the structured product data, schema markup, and content architecture that makes your store legible to both a shopper and an AI system answering a shopper&apos;s question.</p>
             </div>
             <div className="ec-fade">
               <div className="rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-white dark:bg-white/[0.02] overflow-hidden">
                 <div className="grid grid-cols-2">
-                  <div className="px-5 py-4 border-b border-r border-gray-200 dark:border-white/[0.06]"><span className="text-xs font-bold text-black/55 dark:text-white/50 uppercase tracking-widest">2018-Era Store Build</span></div>
+                  <div className="px-5 py-4 border-b border-r border-gray-200 dark:border-white/[0.06]"><span className="text-xs font-bold text-black/55 dark:text-white/50 uppercase tracking-widest">Typical Agency Store Build</span></div>
                   <div className="px-5 py-4 border-b border-gray-200 dark:border-white/[0.06]"><span className="text-[10px] font-bold text-vare-purple uppercase tracking-widest">VareWeb 2026 Store Build</span></div>
                 </div>
                 {[
-                  ['Built for one discovery channel','Built for SEO, AEO, and GEO together'],
+                  ['Built for organic search only','Built for SEO, AEO, and GEO simultaneously'],
                   ['Theme-default product markup','Full Product & Offer schema from day one'],
-                  ['No structured FAQ or comparison data','Structured FAQ & comparison content'],
-                  ['SEO bolted on after launch','Search and AI visibility built in, not bolted on'],
+                  ['No structured FAQ or comparison data','Structured FAQ & comparison content built in'],
+                  ['SEO retrofitted after launch','Search & AI visibility built in, not bolted on'],
                 ].map(([gen,vw],i) => (
                   <div key={i} className="grid grid-cols-2 border-b border-gray-100 dark:border-white/[0.04] last:border-0">
                     <div className="px-5 py-4 border-r border-gray-200 dark:border-white/[0.06]"><p className="text-black/60 dark:text-white/55 text-[13px] leading-[1.6]">{gen}</p></div>
@@ -317,17 +324,17 @@ export default function EcommerceLayout({ service }: { service: ServiceData }) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="ec-fade mb-6 max-w-2xl">
             <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
-              <span className="w-2 h-2 rounded-full bg-vare-pink" /><span className="text-vare-pink">Shopify or WordPress?</span>
+              <span className="w-2 h-2 rounded-full bg-vare-pink" /><span className="text-vare-pink">Platform Selection</span>
             </span>
-            <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">The Right Platform <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Depends on How You Sell</span></h2>
+            <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">Shopify or WordPress? The Right Platform <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Depends on How You Sell</span></h2>
           </div>
           <div className="ec-fade rounded-xl border-l-2 border-vare-purple/30 bg-gray-50 dark:bg-white/[0.03] p-5 mb-10 max-w-2xl">
-            <p className="text-black/75 dark:text-white/65 text-base leading-[1.7]">Shopify is generally the better fit for pure product-based retail that wants speed and low maintenance; WordPress with WooCommerce is generally the better fit for stores that need deep content, custom logic, or to combine a blog and store under one flexible system.</p>
+            <p className="text-black/75 dark:text-white/65 text-base leading-[1.7]">There&apos;s no universal right answer — and any ecommerce web development agency that pushes one platform regardless of your business is selling, not advising. Shopify is generally the better fit for product-first retail that needs speed and low maintenance. WordPress with WooCommerce is generally better when content depth, custom logic, or SEO flexibility are central to how you grow.</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {[
-              {name:'Shopify',sub:'Best for fast-moving, product-first retail',strengths:['Best-in-class checkout conversion','Minimal ongoing maintenance burden','Massive app ecosystem for fast extension','Built-in scalability for traffic spikes'],tradeoffs:['Less flexible for highly custom logic','Monthly platform fees plus app costs','Content/blog capabilities are secondary'],best:'fashion, beauty, consumer goods, DTC brands scaling fast'},
-              {name:'WordPress + WooCommerce',sub:'Best for content-driven or highly custom stores',strengths:['Total control over design & functionality','Best-in-class for combining blog + store','No platform transaction fees','Deep customization via open-source plugins'],tradeoffs:['Requires more technical maintenance','Performance depends on hosting & setup quality','Plugin conflicts need careful management'],best:'content-heavy brands, B2B, niche/custom catalogs'},
+              {name:'Shopify',sub:'Best for fast-moving, product-first retail',strengths:['Best-in-class checkout conversion and UX','Minimal ongoing maintenance burden','Massive app ecosystem for fast extension','Built-in scalability for traffic spikes'],tradeoffs:['Less flexible for highly custom store logic','Monthly platform fees plus app costs','Content and blogging capabilities are secondary'],best:'fashion, beauty, consumer goods, DTC brands scaling fast'},
+              {name:'WordPress + WooCommerce',sub:'Best for content-driven or highly custom stores',strengths:['Total control over design & functionality','Best-in-class for combining blog and store','No platform transaction fees','Deep customization via open-source ecosystem'],tradeoffs:['Requires more technical maintenance','Performance depends on hosting & setup quality','Plugin conflicts need careful management'],best:'content-heavy brands, B2B, niche catalogs, SEO-driven growth'},
             ].map((p,i) => (
               <div key={i} className="ec-fade rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02] overflow-hidden">
                 <div className="p-6 border-b border-gray-200 dark:border-white/[0.06] bg-gradient-to-r from-gray-100/50 to-transparent dark:from-white/[0.02]">
@@ -355,16 +362,16 @@ export default function EcommerceLayout({ service }: { service: ServiceData }) {
               <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
                 <span className="w-2 h-2 rounded-full bg-vare-purple" /><span className="text-vare-purple">AEO &amp; GEO for eCommerce</span>
               </span>
-              <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15] mb-6">Your Product Pages Are Now <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Competing to Be Cited, Not Just Ranked</span></h2>
+              <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15] mb-6">In 2026, Your Product Pages <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Compete to Be Cited — Not Just Ranked</span></h2>
               <div className="rounded-xl border-l-2 border-vare-purple/30 bg-gray-100 dark:bg-white/[0.03] p-5 mb-6">
-                <p className="text-black/75 dark:text-white/65 text-base leading-[1.7]">AEO (Answer Engine Optimization) is the practice of structuring content so AI systems can extract a direct answer from it; GEO (Generative Engine Optimization) is the practice of structuring content so generative AI tools cite your site as a source. For eCommerce, both depend on the same foundation: clean structured data and genuinely useful, well-organized content.</p>
+                <p className="text-black/75 dark:text-white/65 text-base leading-[1.7]">AEO (Answer Engine Optimization) is structuring content so AI systems can extract a direct answer from it. GEO (Generative Engine Optimization) is structuring content so tools like ChatGPT, Perplexity, and Google&apos;s AI Overviews cite your store as a source. For eCommerce, both rest on the same foundation: accurate structured data and genuinely useful, well-organized content that AI systems can parse and trust.</p>
               </div>
               <div className="space-y-5">
                 {[
-                  {code:'SCH',t:'Product & Offer Schema',d:'Structured data marking up price, availability, and reviews so both search engines and AI systems can parse your catalog accurately.'},
-                  {code:'FAQ',t:'Structured FAQ Content',d:'Direct, extractable question-and-answer content on product and category pages, the format AI answer engines pull from most reliably.'},
-                  {code:'CMP',t:'Comparison & Buying-Guide Pages',d:'Genuinely useful comparison content, since AI shopping assistants frequently cite sources that help users decide, not just sell.'},
-                  {code:'TXT',t:'llms.txt & Crawler Access',d:'Clear technical signals for AI crawlers about what they\'re allowed to access and how your content is structured.'},
+                  {code:'SCH',t:'Product & Offer Schema',d:'Structured data marking up price, availability, and reviews so both search engines and AI answer systems can parse your catalog accurately and surface it in rich results.'},
+                  {code:'FAQ',t:'Structured FAQ Content',d:'Direct, extractable Q&A content on product and category pages — the format AI answer engines pull from most reliably when shoppers ask specific buying questions.'},
+                  {code:'CMP',t:'Comparison & Buying-Guide Pages',d:'Genuinely useful comparison content that helps shoppers decide. AI shopping assistants frequently cite sources that educate, not just sources that sell.'},
+                  {code:'TXT',t:'llms.txt & Crawler Access',d:'Clear technical signals for AI crawlers — what they\'re allowed to access, how your content is structured, and which pages carry authoritative product data.'},
                 ].map((item,i) => (
                   <div key={i} className="flex items-start gap-3">
                     <div className="w-8 h-8 rounded-full bg-vare-purple/10 flex items-center justify-center flex-shrink-0"><span className="text-[8px] font-black text-vare-purple">{item.code}</span></div>
@@ -403,19 +410,19 @@ export default function EcommerceLayout({ service }: { service: ServiceData }) {
             <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
               <span className="w-2 h-2 rounded-full bg-vare-pink" /><span className="text-vare-pink">What&apos;s Included</span>
             </span>
-            <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">A Complete <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Store Build</span></h2>
+            <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">What a Complete Custom eCommerce Website <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Development Project Covers</span></h2>
           </div>
           <div className="ec-fade rounded-xl border-l-2 border-vare-purple/30 bg-gray-50 dark:bg-white/[0.03] p-5 mb-10 max-w-2xl">
-            <p className="text-black/75 dark:text-white/65 text-base leading-[1.7]">A complete eCommerce development engagement includes UX design, theme or template development, product and checkout setup, performance optimization, and the structured data and content needed for search and AI visibility.</p>
+            <p className="text-black/75 dark:text-white/65 text-base leading-[1.7]">Every engagement covers the full stack: ecommerce web design, platform development, checkout and payment setup, performance tuning, and the structured content layer that makes your store visible to both search engines and AI systems — delivered as a single integrated build, not patched together after launch.</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {[
-              {code:'UX',t:'Store UX & Visual Design',d:'Custom design built around your brand and your customer\'s actual path to purchase — not a generic theme with your logo swapped in.'},
-              {code:'DEV',t:'Theme & Custom Development',d:'Clean, fast Shopify or WordPress/WooCommerce development, with custom functionality built where the platform\'s defaults fall short.'},
-              {code:'CHK',t:'Checkout & Conversion Optimization',d:'Checkout flows built to minimize abandonment, with payment, shipping, and tax configuration handled correctly from day one.'},
-              {code:'PRF',t:'Performance & Core Web Vitals',d:'Image optimization, lazy loading, and clean code that keeps load times fast even as your catalog and traffic grow.'},
-              {code:'AEO',t:'AEO/GEO Content Architecture',d:'Schema, structured FAQs, and comparison content built into the store from launch, not retrofitted months later.'},
-              {code:'MIG',t:'Migration & Platform Switching',d:'Full data, SEO, and content migration for stores moving between platforms, with redirect mapping to protect existing rankings.'},
+              {code:'UX',t:'Store UX & Visual Design',d:'Custom ecommerce web design built around your brand identity and your customer\'s actual path to purchase — not a generic theme with your logo swapped in.'},
+              {code:'DEV',t:'Theme & Custom Development',d:'Clean, performant Shopify or WordPress/WooCommerce development, with custom functionality built where platform defaults fall short of your business requirements.'},
+              {code:'CHK',t:'Checkout & Conversion Optimization',d:'Checkout flows engineered to minimize abandonment, with payment gateway, shipping, and tax configuration handled correctly from day one — not fixed post-launch.'},
+              {code:'PRF',t:'Performance & Core Web Vitals',d:'Image optimization, lazy loading, and lean code that keeps load times fast as your catalog and traffic grow. We benchmark Core Web Vitals throughout the build, not just at delivery.'},
+              {code:'AEO',t:'AEO/GEO Content Architecture',d:'Schema markup, structured FAQs, and comparison content built into the store from launch — the visibility layer that most ecommerce development services still treat as an optional add-on.'},
+              {code:'MIG',t:'Migration & Platform Switching',d:'Complete data, content, and SEO migration for stores switching platforms, with redirect mapping that protects your existing organic rankings through the transition.'},
             ].map((c,i) => (
               <div key={i} className="ec-fade rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02] p-6">
                 <div className="w-8 h-8 rounded-full bg-vare-purple/10 flex items-center justify-center mb-4"><span className="text-[7px] font-black text-vare-purple">{c.code}</span></div>
@@ -434,22 +441,24 @@ export default function EcommerceLayout({ service }: { service: ServiceData }) {
             <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
               <span className="w-2 h-2 rounded-full bg-vare-purple" /><span className="text-vare-purple">Built for Your Catalog</span>
             </span>
-            <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">The Right Build <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">For How You Sell</span></h2>
-            <p className="text-black/60 dark:text-white/60 mt-4">A 50-SKU boutique brand and a B2B wholesale catalog need fundamentally different store architecture. We scope around your actual business.</p>
+            <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">eCommerce Development Services <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Scoped to Your Business Model</span></h2>
+            <p className="text-black/60 dark:text-white/60 mt-4">A 50-product DTC brand and a multi-category B2B wholesale catalog need fundamentally different store architecture, logic, and content strategy. We scope every ecommerce website development project around how you actually sell — not around a one-size-fits-all template.</p>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             {[
-              {tag:'DTC & Retail',t:'Direct-to-Consumer Brands',d:'Fast, conversion-optimized storefronts built for brands scaling through paid and organic channels at once.',bullets:['Shopify-first build & theme development','Subscription & loyalty integration','Influencer & UGC content modules','Conversion-rate-optimized checkout'],stat:'+165%',statl:'avg. conversion lift'},
-              {tag:'Content + Commerce',t:'Editorial & Niche Catalogs',d:'Stores where content and product depth matter as much as the cart — a natural fit for WordPress/WooCommerce.',bullets:['WordPress + WooCommerce build','Blog-to-product integration','Buying-guide & comparison content','Custom taxonomy & filtering'],stat:'+90%',statl:'avg. organic traffic lift'},
-              {tag:'B2B & Wholesale',t:'B2B & Wholesale Catalogs',d:'Custom pricing tiers, account-based access, and bulk ordering logic most off-the-shelf themes don\'t support.',bullets:['Tiered & account-based pricing','Bulk order & quote request flows','B2B-specific checkout logic','ERP & inventory system integration'],stat:'+120%',statl:'avg. wholesale order volume'},
-              {tag:'Enterprise',t:'High-Volume & Multi-Brand',d:'Large catalogs and multi-brand operations need headless or enterprise-tier architecture built for scale.',bullets:['Shopify Plus & headless builds','Multi-storefront architecture','Enterprise schema & feed management','Custom API & integration layer'],stat:'99.9%',statl:'avg. uptime at scale'},
+              {tag:'DTC & Retail',t:'Direct-to-Consumer Brands',d:'Fast, conversion-optimized storefronts for brands scaling through paid and organic channels — built so every dollar in traffic has somewhere to land that actually converts.',bullets:['Shopify-first build & theme development','Subscription & loyalty integration','Influencer & UGC content modules','Conversion-rate-optimized checkout'],stat:'+165%',statl:'avg. conversion lift'},
+              {tag:'Content + Commerce',t:'Editorial & Niche Catalogs',d:'Stores where content depth and product expertise matter as much as the cart — a natural fit for WordPress/WooCommerce, where content and commerce live inside a single coherent system.',bullets:['WordPress + WooCommerce build','Blog-to-product content integration','Buying-guide & comparison content','Custom taxonomy & filtering'],stat:'+90%',statl:'avg. organic traffic lift'},
+              {tag:'B2B & Wholesale',t:'B2B & Wholesale Catalogs',d:'Custom pricing tiers, account-based access, and bulk ordering logic that most off-the-shelf themes — and most ecommerce web developers — don\'t build correctly by default.',bullets:['Tiered & account-based pricing','Bulk order & quote request flows','B2B-specific checkout logic','ERP & inventory system integration'],stat:'+120%',statl:'avg. wholesale order volume'},
+              {tag:'Enterprise',t:'High-Volume & Multi-Brand',d:'Large catalogs and multi-brand operations require headless or enterprise-tier architecture — not a scaled-up theme. We build for the infrastructure your catalog actually demands at volume.',bullets:['Shopify Plus & headless builds','Multi-storefront architecture','Enterprise schema & product feed management','Custom API & third-party integration layer'],stat:'99.9%',statl:'avg. uptime at scale'},
             ].map((c,i) => (
               <div key={i} className="ec-fade rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-white dark:bg-white/[0.02] p-6 flex flex-col">
-                <span className="text-vare-purple text-xs font-bold uppercase tracking-[0.15em] mb-3">{c.tag}</span>
+                <div className="flex items-center justify-between mb-2">
+                  <span className="text-vare-purple text-xs font-bold uppercase tracking-[0.15em]">{c.tag}</span>
+                  <span className="text-vare-purple text-lg font-black">{c.stat} <span className="text-black/55 dark:text-white/50 text-xs font-normal">{c.statl}</span></span>
+                </div>
                 <h3 className="text-black dark:text-white font-bold text-base mb-2">{c.t}</h3>
                 <p className="text-black/60 dark:text-white/60 text-[13px] leading-[1.6] mb-5">{c.d}</p>
-                <ul className="space-y-2 mb-6 flex-1">{c.bullets.map((b,j) => <li key={j} className="flex items-start gap-2 text-xs text-black/70 dark:text-white/60"><span className="mt-1 text-black/20 dark:text-white/15">→</span>{b}</li>)}</ul>
-                <div className="mt-auto pt-4 border-t border-gray-100 dark:border-white/[0.04]"><span className="text-vare-purple text-lg font-black">{c.stat}</span><span className="text-black/55 dark:text-white/50 text-xs ml-1.5">{c.statl}</span></div>
+                <ul className="space-y-2 flex-1">{c.bullets.map((b,j) => <li key={j} className="flex items-start gap-2 text-xs text-black/70 dark:text-white/60"><span className="mt-1 text-black/20 dark:text-white/15">→</span>{b}</li>)}</ul>
               </div>
             ))}
           </div>
@@ -463,14 +472,14 @@ export default function EcommerceLayout({ service }: { service: ServiceData }) {
             <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
               <span className="w-2 h-2 rounded-full bg-vare-purple" /><span className="text-vare-purple">Our Process</span>
             </span>
-            <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">From Strategy <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">to Launch</span></h2>
+            <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">How Our eCommerce Development Process <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Works, Start to Finish</span></h2>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
             {[
-              {n:'01 / Strategy',t:'Platform & Strategy Scoping',d:'We assess your catalog, content needs, and growth plans to recommend Shopify or WordPress/WooCommerce — not the platform we happen to prefer.'},
-              {n:'02 / Design',t:'UX & Visual Design',d:'Wireframes and high-fidelity designs for every key template, reviewed and refined with you before development starts.'},
-              {n:'03 / Build',t:'Development & Content Architecture',d:'Theme and custom development alongside schema, FAQ, and comparison content built in from the start, not bolted on later.'},
-              {n:'04 / Launch',t:'QA, Launch & Optimization',d:'Cross-device QA, migration and redirect handling, and post-launch monitoring of performance, search, and AI visibility.'},
+              {n:'01 / Strategy',t:'Platform & Strategy Scoping',d:'We assess your catalog size, content requirements, and growth targets to recommend Shopify or WordPress/WooCommerce — not whichever platform we happen to prefer. You get a recommendation grounded in your actual business.'},
+              {n:'02 / Design',t:'UX & Visual Design',d:'Wireframes and high-fidelity designs for every key template — product, category, cart, checkout — reviewed and refined with your input before a single line of development code is written.'},
+              {n:'03 / Build',t:'Development & Content Architecture',d:'Theme and custom development alongside schema, structured FAQ, and comparison content — built together from the start. Search and AI visibility are part of the build, not retrofitted later.'},
+              {n:'04 / Launch',t:'QA, Launch & Optimization',d:'Cross-device QA, migration and redirect handling, and post-launch monitoring of performance, Core Web Vitals, search rankings, and AI visibility — with a 30-day launch support window included.'},
             ].map((s,i) => (
               <div key={i} className="ec-fade rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02] p-6">
                 <span className="text-vare-purple text-xs font-bold uppercase tracking-[0.15em] mb-3 block">{s.n}</span>
@@ -494,8 +503,8 @@ export default function EcommerceLayout({ service }: { service: ServiceData }) {
             <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
               <span className="w-2 h-2 rounded-full bg-vare-pink" /><span className="text-vare-pink">Results In The Wild</span>
             </span>
-            <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">Real Stores, <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Real Revenue</span></h2>
-            <p className="text-black/60 dark:text-white/60 mt-4">A sample of eCommerce builds across fashion, home goods, and B2B clients on both Shopify and WordPress.</p>
+            <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">Real Stores. Real Revenue. <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Across Shopify and WooCommerce.</span></h2>
+            <p className="text-black/60 dark:text-white/60 mt-4">Work from our ecommerce web design services team across fashion, home goods, and B2B clients — built on both Shopify and WordPress/WooCommerce. All numbers are post-launch, measured against verified pre-launch baselines.</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
             {[
@@ -534,10 +543,10 @@ export default function EcommerceLayout({ service }: { service: ServiceData }) {
               <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
                 <span className="w-2 h-2 rounded-full bg-vare-purple" /><span className="text-vare-purple">Connected to Growth</span>
               </span>
-              <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15] mb-6">A Great Store Still Needs <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Traffic and a Following</span></h2>
-              <p className="text-black/65 dark:text-white/60 text-base leading-[1.75] mb-8">A store built for search and AI visibility performs best when it&apos;s paired with the SEO, paid social, and organic social work that actually drives people to it. We coordinate eCommerce development directly with our SEO, paid media, and social teams, so the store and the marketing around it are built as one connected system.</p>
+              <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15] mb-6">A Great Store Still Needs <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Traffic. We Build Both.</span></h2>
+              <p className="text-black/65 dark:text-white/60 text-base leading-[1.75] mb-8">A store built for search and AI visibility performs best when the marketing around it is built with the same intent. Our ecommerce web developers coordinate directly with VareWeb&apos;s SEO, paid media, and social teams — so your store and your traffic strategy are designed as a single connected system from day one, not handed off as two separate projects.</p>
               <div className="space-y-3">
-                {['Built-in technical SEO foundation','Landing pages ready for paid traffic','Coordinated with our SEO & paid social teams','Shared analytics across every channel'].map((item,i) => (
+                {['Built-in technical SEO foundation from day one','Landing pages structured and ready for paid traffic','Coordinated directly with our SEO & paid social teams','Shared analytics across every acquisition channel'].map((item,i) => (
                   <div key={i} className="flex items-center gap-3"><CheckCircle className="w-4 h-4 text-vare-purple flex-shrink-0" /><span className="text-black/65 dark:text-white/55 text-sm">{item}</span></div>
                 ))}
               </div>
@@ -572,16 +581,20 @@ export default function EcommerceLayout({ service }: { service: ServiceData }) {
               <span className="w-2 h-2 rounded-full bg-vare-pink" /><span className="text-vare-pink">Questions &amp; Answers</span>
             </span>
             <h2 className="text-2xl md:text-3xl font-black text-black dark:text-white">eCommerce Development <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">FAQ</span></h2>
-            <p className="text-black/60 dark:text-white/60 mt-3 text-sm">Straight answers to the questions we hear most often from new clients.</p>
+            <p className="text-black/60 dark:text-white/60 mt-3 text-sm">Answers to the questions brands across Texas and the USA ask us most before getting started. If yours isn&apos;t here, <Link href="/contact" className="text-vare-pink hover:underline">reach out directly</Link>.</p>
           </div>
           <div className="divide-y divide-gray-200 dark:divide-white/[0.06]">
             {[
-              {q:'Should I build on Shopify or WordPress?',a:'Shopify is usually the better fit if you\'re primarily selling physical products and want low maintenance and fast scaling. WordPress with WooCommerce is usually the better fit if content, blogging, or highly custom logic are core to your business. We\'ll give you a specific recommendation after understanding your catalog and goals.'},
-              {q:'What is AEO and GEO, and why does my store need it?',a:'AEO (Answer Engine Optimization) and GEO (Generative Engine Optimization) are the practices of structuring content so AI systems can extract and cite it directly. As more product discovery starts inside AI tools rather than traditional search, stores without this structure become invisible to a growing share of potential customers.'},
-              {q:'Can you migrate our existing store to a new platform?',a:'Yes — we handle full product, customer, and content migration between platforms, along with redirect mapping to protect your existing search rankings through the transition.'},
-              {q:'How long does a typical store build take?',a:'Most builds take 6 to 10 weeks from kickoff to launch, depending on catalog size and custom functionality needs. Complex B2B or headless builds can take longer. You\'ll get a specific timeline after we scope your project.'},
-              {q:'Will the store be fast even with a large product catalog?',a:'Yes — performance optimization is built in from the start, not addressed after launch. Image optimization, lazy loading, and clean code keep load times fast regardless of catalog size, and we benchmark against Core Web Vitals throughout the build.'},
-              {q:'Do you provide ongoing support after launch?',a:'Yes. Every build includes a 30-day launch support window, and ongoing maintenance and feature development packages are available for ongoing updates, performance monitoring, and platform upgrades.'},
+              {q:'Should I build my store on Shopify or WordPress?',a:'Shopify is typically the right call if you\'re primarily selling physical products and want minimal maintenance with fast scalability. WordPress with WooCommerce tends to be the better fit when content, blogging, or deeply custom store logic are central to how your business grows. After learning your catalog size, content needs, and growth targets, we give you a specific platform recommendation — not a generic one-size-fits-all answer.'},
+              {q:'What is AEO and GEO, and why does my online store need it in 2026?',a:'AEO — Answer Engine Optimization — is the practice of structuring content so AI systems can extract and surface direct answers from it. GEO — Generative Engine Optimization — is the practice of structuring content so generative AI tools like ChatGPT, Perplexity, and Google\'s AI Overviews cite your store as a source. As product discovery increasingly starts inside AI tools rather than traditional search results, stores without this structure become invisible to a growing share of purchase-ready shoppers. We build both into every store from day one.'},
+              {q:'Can you migrate our existing store to a new platform?',a:'Yes — we handle complete product data, customer records, and content migrations between platforms, including moves from Magento, BigCommerce, Wix, and Squarespace to both Shopify and WooCommerce. Every migration includes full redirect mapping to protect your existing search rankings through the transition. No traffic left behind.'},
+              {q:'How long does a typical eCommerce web development project take?',a:'Most builds take 6 to 10 weeks from strategy kickoff to launch, depending on catalog size and the scope of custom functionality required. Complex B2B builds or headless commerce projects can run longer. After scoping your project, you\'ll receive a specific, phased timeline — not a vague estimate that shifts every week.'},
+              {q:'Will the store stay fast even with a large product catalog?',a:'Yes — performance is built into the development process from the start, not addressed as an afterthought. Image optimization, lazy loading, clean code architecture, and efficient database queries keep load times under control regardless of catalog depth. We benchmark Core Web Vitals throughout the build, not just at launch, so there are no performance surprises after go-live.'},
+              {q:'Do you provide support and maintenance after the store launches?',a:'Yes. Every eCommerce build includes a 30-day post-launch support window covering bug fixes, performance monitoring, and any issues that surface during the initial traffic ramp. Ongoing maintenance packages — covering app or plugin updates, feature development, and performance monitoring — are available for stores that need continued hands-on support beyond that window.'},
+              {q:'How much does eCommerce web development cost?',a:'Cost depends on platform choice, catalog size, design complexity, and the scope of custom functionality required. A custom Shopify or WooCommerce store typically starts from $5,000 for a focused DTC build and scales up for B2B, enterprise, or headless commerce projects. VareWeb provides a detailed, itemized quote after scoping your project — no ballpark ranges, no hidden line items that appear later. You know the full cost before any work begins.'},
+              {q:'Do you work with businesses in Texas and across the USA?',a:'Yes. VareWeb is based in Dallas, Texas, and works with eCommerce businesses across the country — including clients in Houston, Austin, San Antonio, New York, Los Angeles, Chicago, and beyond. All project management runs remotely with structured weekly check-ins and async communication, so your location is never a constraint. If you\'re in the DFW area and prefer in-person kickoffs, that\'s available too.'},
+              {q:'How do I choose the right eCommerce web development agency?',a:'The right agency should be able to show you real, measurable results across multiple platform builds — traffic growth, conversion rate improvement, Core Web Vitals scores — not just polished screenshots. They should give you a specific platform recommendation based on your business, not push one platform for every client regardless of fit. And in 2026, they should be able to explain clearly how they build for search and AI visibility, not just visual design. If an agency can\'t point to post-launch data on their case studies, ask why.'},
+              {q:'Can you redesign an existing store without a full rebuild?',a:'Yes — and we check whether a rebuild is actually necessary before recommending one. If your existing platform and architecture are sound, we can redesign the front-end, restructure the UX, improve performance, add structured schema, and build out the AEO content layer without a full migration. A targeted redesign often delivers better ROI than starting from scratch, and we\'ll tell you honestly which approach fits your situation after reviewing what you have.'},
             ].map((faq,i) => (
               <div key={i} className="ec-fade">
                 <button onClick={() => setOpenFaq(openFaq === i ? null : i)} className="w-full flex items-center justify-between gap-4 py-6 text-left">
@@ -604,8 +617,8 @@ export default function EcommerceLayout({ service }: { service: ServiceData }) {
             <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-vare-purple/[0.06] dark:bg-vare-purple/[0.08] rounded-full blur-[150px]" />
             <div className="relative z-10 py-16 sm:py-20 px-8 sm:px-12 md:px-20 text-center">
               <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-8"><span className="w-2 h-2 rounded-full bg-vare-purple" /><span className="text-vare-purple">Start Building</span></span>
-              <h2 className="text-4xl md:text-5xl font-black text-black dark:text-white mb-6 leading-[1.15]">Ready for a Store Built <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light">for How People Shop in 2026?</span></h2>
-              <p className="text-black/60 dark:text-white/60 max-w-xl mx-auto mb-10 text-base leading-relaxed">Get a free store consultation and find out which platform, architecture, and timeline actually fits your business.</p>
+              <h2 className="text-4xl md:text-5xl font-black text-black dark:text-white mb-6 leading-[1.15]">Ready to Build an eCommerce Store That <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light">Actually Ranks and Converts?</span></h2>
+              <p className="text-black/60 dark:text-white/60 max-w-xl mx-auto mb-10 text-base leading-relaxed">Talk to our ecommerce web development team. We&apos;ll assess your catalog, recommend the right platform, and show you exactly what a 2026-ready store build looks like for your business — no pressure, no jargon.</p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Link href="/contact" className="px-10 py-4 bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light text-white font-bold text-sm rounded-full hover:shadow-[0_10px_40px_rgba(99,53,133,0.35)] transition-all hover:-translate-y-0.5">Get a Free Store Consultation</Link>
                 <Link href="/contact" className="px-10 py-4 bg-transparent text-black/80 dark:text-white/80 font-bold text-sm rounded-full border border-gray-300 dark:border-white/15 hover:bg-gray-100 dark:hover:bg-white/5 transition-all">Talk to Our Team</Link>
