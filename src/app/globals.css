@@ -204,7 +204,7 @@ html:not(.js-ready) .opacity-0 {
     overflow-x: clip;
     width: 100%;
     -webkit-tap-highlight-color: transparent;
-    font-size: 18px;
+    font-size: 20px;
   }
 
   body {
@@ -1607,13 +1607,18 @@ canvas {
    These override Tailwind's arbitrary-value classes globally,
    on both light and dark themes.
    ============================================================ */
-.text-\[8px\]  { font-size: 12px !important; }
-.text-\[9px\]  { font-size: 12px !important; }
-.text-\[10px\] { font-size: 13px !important; }
-.text-\[11px\] { font-size: 14px !important; }
-.text-\[12px\] { font-size: 14px !important; }
-.text-\[13px\] { font-size: 15px !important; }
-.text-\[14px\] { font-size: 16px !important; }
+.text-\[8px\]  { font-size: 15px !important; }
+.text-\[9px\]  { font-size: 15px !important; }
+.text-\[10px\] { font-size: 15px !important; }
+.text-\[11px\] { font-size: 16px !important; }
+.text-\[12px\] { font-size: 16px !important; }
+.text-\[13px\] { font-size: 17px !important; }
+.text-\[14px\] { font-size: 18px !important; }
+.text-\[15px\] { font-size: 19px !important; }
+.text-\[16px\] { font-size: 19px !important; }
+/* Tailwind named sizes */
+.text-xs   { font-size: 16px !important; }
+.text-sm   { font-size: 17px !important; }
 
 /* ============================================================
    LIGHT MODE TEXT DARKENING
