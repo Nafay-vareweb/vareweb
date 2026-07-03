@@ -537,22 +537,35 @@ export default function CaseStudyPage() {
               </div>
             </section>
 
-            {/* Prev / Next Projects */}
-            <section className="py-16 bg-white dark:bg-[#0a0e1a] border-t border-gray-200 dark:border-white/[0.06]">
+            {/* More Case Studies */}
+            <section className="py-20 bg-gray-50 dark:bg-[#0d1225]/40 border-t border-gray-200 dark:border-white/[0.06]">
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-gray-200 dark:divide-white/[0.06]">
-                  <div className="pb-8 sm:pb-0 sm:pr-12">
-                    <p className="text-black/30 dark:text-white/25 text-[10px] font-bold uppercase tracking-widest mb-3">← Previous Project</p>
-                    <h3 className="text-black dark:text-white font-black text-lg mb-2">CareSync Medical</h3>
-                    <p className="text-black/40 dark:text-white/35 text-[13px] mb-4">A HIPAA-aware patient portal redesign that grew active monthly patients past 85,000.</p>
-                    <Link href="/portfolio/healthcare-platform" className="text-vare-purple text-xs font-bold hover:text-vare-purple-light transition-colors">View Case Study →</Link>
-                  </div>
-                  <div className="pt-8 sm:pt-0 sm:pl-12">
-                    <p className="text-black/30 dark:text-white/25 text-[10px] font-bold uppercase tracking-widest mb-3">Next Project →</p>
-                    <h3 className="text-black dark:text-white font-black text-lg mb-2">Epicurean Group</h3>
-                    <p className="text-black/40 dark:text-white/35 text-[13px] mb-4">A multi-location hospitality brand site that doubled online reservations in one quarter.</p>
-                    <Link href="/portfolio/restaurant-chain-website" className="text-vare-purple text-xs font-bold hover:text-vare-purple-light transition-colors">View Case Study →</Link>
-                  </div>
+                <div className="flex items-center gap-4 mb-10">
+                  <div className="h-px flex-1 bg-gray-200 dark:bg-white/[0.06]" />
+                  <span className="text-vare-purple text-[11px] font-black uppercase tracking-[0.25em]">More Case Studies</span>
+                  <div className="h-px flex-1 bg-gray-200 dark:bg-white/[0.06]" />
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <Link href="/portfolio/healthcare-platform" className="group block rounded-2xl border border-gray-200 dark:border-white/[0.08] bg-white dark:bg-white/[0.02] p-8 hover:border-vare-purple/40 hover:shadow-xl hover:shadow-vare-purple/[0.06] transition-all duration-300">
+                    <div className="w-full h-1 rounded-full bg-gradient-to-r from-vare-purple to-vare-pink mb-7" />
+                    <span className="text-vare-purple text-[11px] font-black uppercase tracking-[0.2em]">Healthcare</span>
+                    <h3 className="text-black dark:text-white font-black text-[22px] mt-2 mb-2 group-hover:text-vare-purple transition-colors">CareSync Medical</h3>
+                    <div className="text-[2.25rem] font-black text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-pink leading-none mb-4">85K+ Users</div>
+                    <p className="text-black/50 dark:text-white/45 text-[14px] mb-7 leading-relaxed">A HIPAA-aware patient portal redesign that grew active monthly patients past 85,000.</p>
+                    <span className="inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-vare-purple to-vare-pink text-white text-sm font-bold rounded-full group-hover:opacity-90 group-hover:shadow-lg group-hover:shadow-vare-purple/30 transition-all duration-300">
+                      View Case Study <ArrowRight className="w-4 h-4" />
+                    </span>
+                  </Link>
+                  <Link href="/portfolio/restaurant-chain-website" className="group block rounded-2xl border border-gray-200 dark:border-white/[0.08] bg-white dark:bg-white/[0.02] p-8 hover:border-vare-pink/40 hover:shadow-xl hover:shadow-vare-pink/[0.06] transition-all duration-300">
+                    <div className="w-full h-1 rounded-full bg-gradient-to-r from-vare-pink to-vare-purple-light mb-7" />
+                    <span className="text-vare-pink text-[11px] font-black uppercase tracking-[0.2em]">Hospitality</span>
+                    <h3 className="text-black dark:text-white font-black text-[22px] mt-2 mb-2 group-hover:text-vare-pink transition-colors">Epicurean Group</h3>
+                    <div className="text-[2.25rem] font-black text-transparent bg-clip-text bg-gradient-to-r from-vare-pink to-vare-purple-light leading-none mb-4">2× Reservations</div>
+                    <p className="text-black/50 dark:text-white/45 text-[14px] mb-7 leading-relaxed">A multi-location hospitality brand site that doubled online reservations in one quarter.</p>
+                    <span className="inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-vare-pink to-vare-purple-light text-white text-sm font-bold rounded-full group-hover:opacity-90 group-hover:shadow-lg group-hover:shadow-vare-pink/30 transition-all duration-300">
+                      View Case Study <ArrowRight className="w-4 h-4" />
+                    </span>
+                  </Link>
                 </div>
               </div>
             </section>
@@ -578,7 +591,7 @@ export default function CaseStudyPage() {
                       <Link href="/contact" className="px-10 py-4 bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light text-white font-bold text-sm rounded-full hover:shadow-[0_10px_40px_rgba(99,53,133,0.35)] transition-all hover:-translate-y-0.5">
                         Get a Free Consultation
                       </Link>
-                      <Link href="/portfolio" className="px-10 py-4 bg-transparent text-black/80 dark:text-white/80 font-bold text-sm rounded-full border border-gray-300 dark:border-white/15 hover:bg-gray-100 dark:hover:bg-white/5 transition-all">
+                      <Link href="/portfolio" className="px-10 py-4 bg-gradient-to-r from-vare-purple to-vare-pink text-white font-bold text-sm rounded-full hover:opacity-90 hover:shadow-lg hover:shadow-vare-purple/30 transition-all duration-300">
                         View More Case Studies
                       </Link>
                     </div>
@@ -764,12 +777,35 @@ export default function CaseStudyPage() {
             </div>
           </section>
 
-          {/* Prev/Next */}
-          <section className="py-16 bg-white dark:bg-[#0a0e1a] border-t border-gray-200 dark:border-white/[0.06]">
+          {/* More Case Studies */}
+          <section className="py-20 bg-gray-50 dark:bg-[#0d1225]/40 border-t border-gray-200 dark:border-white/[0.06]">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-              <div className="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-gray-200 dark:divide-white/[0.06]">
-                <div className="pb-8 sm:pb-0 sm:pr-12"><p className="text-black/30 dark:text-white/25 text-[10px] font-bold uppercase tracking-widest mb-3">← Previous Project</p><h3 className="text-black dark:text-white font-black text-lg mb-2">Pulse Fit</h3><p className="text-black/40 dark:text-white/35 text-[13px] mb-4">A mobile app built from scratch that reached 120,000 downloads and a 4.8-star rating in six months.</p><Link href="/portfolio/pulse-fit" className="text-vare-purple text-xs font-bold">View Case Study →</Link></div>
-                <div className="pt-8 sm:pt-0 sm:pl-12"><p className="text-black/30 dark:text-white/25 text-[10px] font-bold uppercase tracking-widest mb-3">Next Project →</p><h3 className="text-black dark:text-white font-black text-lg mb-2">Aurelio Home</h3><p className="text-black/40 dark:text-white/35 text-[13px] mb-4">A web design redesign that lifted conversion rate by 178% for a furniture and interior design brand.</p><Link href="/portfolio/aurelio-home" className="text-vare-purple text-xs font-bold">View Case Study →</Link></div>
+              <div className="flex items-center gap-4 mb-10">
+                <div className="h-px flex-1 bg-gray-200 dark:bg-white/[0.06]" />
+                <span className="text-vare-purple text-[11px] font-black uppercase tracking-[0.25em]">More Case Studies</span>
+                <div className="h-px flex-1 bg-gray-200 dark:bg-white/[0.06]" />
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <Link href="/portfolio/pulse-fit" className="group block rounded-2xl border border-gray-200 dark:border-white/[0.08] bg-white dark:bg-white/[0.02] p-8 hover:border-vare-purple/40 hover:shadow-xl hover:shadow-vare-purple/[0.06] transition-all duration-300">
+                  <div className="w-full h-1 rounded-full bg-gradient-to-r from-vare-purple to-vare-pink mb-7" />
+                  <span className="text-vare-purple text-[11px] font-black uppercase tracking-[0.2em]">Mobile App</span>
+                  <h3 className="text-black dark:text-white font-black text-[22px] mt-2 mb-2 group-hover:text-vare-purple transition-colors">Pulse Fit</h3>
+                  <div className="text-[2.25rem] font-black text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-pink leading-none mb-4">120K Downloads</div>
+                  <p className="text-black/50 dark:text-white/45 text-[14px] mb-7 leading-relaxed">A mobile app built from scratch that reached 120,000 downloads and a 4.8-star rating in six months.</p>
+                  <span className="inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-vare-purple to-vare-pink text-white text-sm font-bold rounded-full group-hover:opacity-90 group-hover:shadow-lg group-hover:shadow-vare-purple/30 transition-all duration-300">
+                    View Case Study <ArrowRight className="w-4 h-4" />
+                  </span>
+                </Link>
+                <Link href="/portfolio/aurelio-home" className="group block rounded-2xl border border-gray-200 dark:border-white/[0.08] bg-white dark:bg-white/[0.02] p-8 hover:border-vare-pink/40 hover:shadow-xl hover:shadow-vare-pink/[0.06] transition-all duration-300">
+                  <div className="w-full h-1 rounded-full bg-gradient-to-r from-vare-pink to-vare-purple-light mb-7" />
+                  <span className="text-vare-pink text-[11px] font-black uppercase tracking-[0.2em]">Web Design</span>
+                  <h3 className="text-black dark:text-white font-black text-[22px] mt-2 mb-2 group-hover:text-vare-pink transition-colors">Aurelio Home</h3>
+                  <div className="text-[2.25rem] font-black text-transparent bg-clip-text bg-gradient-to-r from-vare-pink to-vare-purple-light leading-none mb-4">+178% Conversions</div>
+                  <p className="text-black/50 dark:text-white/45 text-[14px] mb-7 leading-relaxed">A web design overhaul that lifted conversion rate by 178% for a luxury furniture and interior design brand.</p>
+                  <span className="inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-vare-pink to-vare-purple-light text-white text-sm font-bold rounded-full group-hover:opacity-90 group-hover:shadow-lg group-hover:shadow-vare-pink/30 transition-all duration-300">
+                    View Case Study <ArrowRight className="w-4 h-4" />
+                  </span>
+                </Link>
               </div>
             </div>
           </section>
@@ -785,7 +821,7 @@ export default function CaseStudyPage() {
                   <p className="text-black/40 dark:text-white/40 max-w-xl mx-auto mb-10 text-[15px] leading-relaxed">Get a free SEO audit and see exactly which keywords, pages, and technical issues are costing you rankings — and revenue.</p>
                   <div className="flex flex-col sm:flex-row gap-4 justify-center">
                     <Link href="/contact" className="px-10 py-4 bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light text-white font-bold text-sm rounded-full hover:shadow-[0_10px_40px_rgba(99,53,133,0.35)] transition-all hover:-translate-y-0.5">Get a Free SEO Audit</Link>
-                    <Link href="/portfolio" className="px-10 py-4 bg-transparent text-black/80 dark:text-white/80 font-bold text-sm rounded-full border border-gray-300 dark:border-white/15 hover:bg-gray-100 dark:hover:bg-white/5 transition-all">View More Case Studies</Link>
+                    <Link href="/portfolio" className="px-10 py-4 bg-gradient-to-r from-vare-purple to-vare-pink text-white font-bold text-sm rounded-full hover:opacity-90 hover:shadow-lg hover:shadow-vare-purple/30 transition-all duration-300">View More Case Studies</Link>
                   </div>
                 </div>
               </div>
@@ -1139,11 +1175,35 @@ export default function CaseStudyPage() {
           </section>
 
           {/* Prev/Next */}
-          <section className="py-16 bg-white dark:bg-[#0a0e1a] border-t border-gray-200 dark:border-white/[0.06]">
+          {/* More Case Studies */}
+          <section className="py-20 bg-gray-50 dark:bg-[#0d1225]/40 border-t border-gray-200 dark:border-white/[0.06]">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-              <div className="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-gray-200 dark:divide-white/[0.06]">
-                <div className="pb-8 sm:pb-0 sm:pr-12"><p className="text-black/30 dark:text-white/25 text-[10px] font-bold uppercase tracking-widest mb-3">← Previous Project</p><h3 className="text-black dark:text-white font-black text-lg mb-2">CareSync Medical</h3><p className="text-black/40 dark:text-white/35 text-[13px] mb-4">A HIPAA-aware patient portal app that grew active monthly patients past 85,000.</p><Link href="/portfolio/healthcare-platform" className="text-vare-purple text-xs font-bold">View Case Study →</Link></div>
-                <div className="pt-8 sm:pt-0 sm:pl-12"><p className="text-black/30 dark:text-white/25 text-[10px] font-bold uppercase tracking-widest mb-3">Next Project →</p><h3 className="text-black dark:text-white font-black text-lg mb-2">Aurelio Home</h3><p className="text-black/40 dark:text-white/35 text-[13px] mb-4">A web design redesign that lifted conversion rate by 178% for a furniture and interior design brand.</p><Link href="/portfolio/aurelio-home" className="text-vare-purple text-xs font-bold">View Case Study →</Link></div>
+              <div className="flex items-center gap-4 mb-10">
+                <div className="h-px flex-1 bg-gray-200 dark:bg-white/[0.06]" />
+                <span className="text-vare-purple text-[11px] font-black uppercase tracking-[0.25em]">More Case Studies</span>
+                <div className="h-px flex-1 bg-gray-200 dark:bg-white/[0.06]" />
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <Link href="/portfolio/healthcare-platform" className="group block rounded-2xl border border-gray-200 dark:border-white/[0.08] bg-white dark:bg-white/[0.02] p-8 hover:border-vare-purple/40 hover:shadow-xl hover:shadow-vare-purple/[0.06] transition-all duration-300">
+                  <div className="w-full h-1 rounded-full bg-gradient-to-r from-vare-purple to-vare-pink mb-7" />
+                  <span className="text-vare-purple text-[11px] font-black uppercase tracking-[0.2em]">Healthcare</span>
+                  <h3 className="text-black dark:text-white font-black text-[22px] mt-2 mb-2 group-hover:text-vare-purple transition-colors">CareSync Medical</h3>
+                  <div className="text-[2.25rem] font-black text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-pink leading-none mb-4">85K+ Users</div>
+                  <p className="text-black/50 dark:text-white/45 text-[14px] mb-7 leading-relaxed">A HIPAA-aware patient portal app that grew active monthly patients past 85,000.</p>
+                  <span className="inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-vare-purple to-vare-pink text-white text-sm font-bold rounded-full group-hover:opacity-90 group-hover:shadow-lg group-hover:shadow-vare-purple/30 transition-all duration-300">
+                    View Case Study <ArrowRight className="w-4 h-4" />
+                  </span>
+                </Link>
+                <Link href="/portfolio/aurelio-home" className="group block rounded-2xl border border-gray-200 dark:border-white/[0.08] bg-white dark:bg-white/[0.02] p-8 hover:border-vare-pink/40 hover:shadow-xl hover:shadow-vare-pink/[0.06] transition-all duration-300">
+                  <div className="w-full h-1 rounded-full bg-gradient-to-r from-vare-pink to-vare-purple-light mb-7" />
+                  <span className="text-vare-pink text-[11px] font-black uppercase tracking-[0.2em]">Web Design</span>
+                  <h3 className="text-black dark:text-white font-black text-[22px] mt-2 mb-2 group-hover:text-vare-pink transition-colors">Aurelio Home</h3>
+                  <div className="text-[2.25rem] font-black text-transparent bg-clip-text bg-gradient-to-r from-vare-pink to-vare-purple-light leading-none mb-4">+178% Conversions</div>
+                  <p className="text-black/50 dark:text-white/45 text-[14px] mb-7 leading-relaxed">A web design overhaul that lifted conversion rate by 178% for a luxury furniture and interior design brand.</p>
+                  <span className="inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-vare-pink to-vare-purple-light text-white text-sm font-bold rounded-full group-hover:opacity-90 group-hover:shadow-lg group-hover:shadow-vare-pink/30 transition-all duration-300">
+                    View Case Study <ArrowRight className="w-4 h-4" />
+                  </span>
+                </Link>
               </div>
             </div>
           </section>
@@ -1159,7 +1219,7 @@ export default function CaseStudyPage() {
                   <p className="text-black/40 dark:text-white/40 max-w-xl mx-auto mb-10 text-[15px] leading-relaxed">Get a free app consultation and find out what your product would actually take to build — platform, timeline, and a realistic budget.</p>
                   <div className="flex flex-col sm:flex-row gap-4 justify-center">
                     <Link href="/contact" className="px-10 py-4 bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light text-white font-bold text-sm rounded-full hover:shadow-[0_10px_40px_rgba(99,53,133,0.35)] transition-all hover:-translate-y-0.5">Get a Free App Consultation</Link>
-                    <Link href="/portfolio" className="px-10 py-4 bg-transparent text-black/80 dark:text-white/80 font-bold text-sm rounded-full border border-gray-300 dark:border-white/15 hover:bg-gray-100 dark:hover:bg-white/5 transition-all">View More Case Studies</Link>
+                    <Link href="/portfolio" className="px-10 py-4 bg-gradient-to-r from-vare-purple to-vare-pink text-white font-bold text-sm rounded-full hover:opacity-90 hover:shadow-lg hover:shadow-vare-purple/30 transition-all duration-300">View More Case Studies</Link>
                   </div>
                 </div>
               </div>
@@ -1787,22 +1847,34 @@ export default function CaseStudyPage() {
           </section>
 
           {/* More Case Studies */}
-          <section className="py-16 bg-white dark:bg-[#0a0e1a] border-t border-gray-200 dark:border-white/[0.06]">
+          <section className="py-20 bg-gray-50 dark:bg-[#0d1225]/40 border-t border-gray-200 dark:border-white/[0.06]">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-              <p className="text-black/30 dark:text-white/25 text-[10px] font-bold uppercase tracking-widest mb-8">More Case Studies</p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-gray-200 dark:divide-white/[0.06]">
-                <div className="pb-8 sm:pb-0 sm:pr-12">
-                  <p className="text-black/30 dark:text-white/25 text-[10px] font-bold uppercase tracking-widest mb-3">SEO</p>
-                  <h3 className="text-black dark:text-white font-black text-lg mb-2">Solstice Dental</h3>
-                  <p className="text-black/40 dark:text-white/35 text-[13px] mb-4">From page 3 to #1 in eight months. 312% organic traffic growth and 185% more new patient inquiries.</p>
-                  <Link href="/portfolio/solstice-dental" className="text-vare-purple text-xs font-bold hover:text-vare-purple-light transition-colors">View Case Study →</Link>
-                </div>
-                <div className="pt-8 sm:pt-0 sm:pl-12">
-                  <p className="text-black/30 dark:text-white/25 text-[10px] font-bold uppercase tracking-widest mb-3">Web Design</p>
-                  <h3 className="text-black dark:text-white font-black text-lg mb-2">Aurelio Home</h3>
-                  <p className="text-black/40 dark:text-white/35 text-[13px] mb-4">A dated storefront became Aurelio&apos;s best salesperson. 178% increase in conversion rate.</p>
-                  <Link href="/portfolio/aurelio-home" className="text-vare-purple text-xs font-bold hover:text-vare-purple-light transition-colors">View Case Study →</Link>
-                </div>
+              <div className="flex items-center gap-4 mb-10">
+                <div className="h-px flex-1 bg-gray-200 dark:bg-white/[0.06]" />
+                <span className="text-vare-purple text-[11px] font-black uppercase tracking-[0.25em]">More Case Studies</span>
+                <div className="h-px flex-1 bg-gray-200 dark:bg-white/[0.06]" />
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <Link href="/portfolio/solstice-dental" className="group block rounded-2xl border border-gray-200 dark:border-white/[0.08] bg-white dark:bg-white/[0.02] p-8 hover:border-vare-purple/40 hover:shadow-xl hover:shadow-vare-purple/[0.06] transition-all duration-300">
+                  <div className="w-full h-1 rounded-full bg-gradient-to-r from-vare-purple to-vare-pink mb-7" />
+                  <span className="text-vare-purple text-[11px] font-black uppercase tracking-[0.2em]">SEO</span>
+                  <h3 className="text-black dark:text-white font-black text-[22px] mt-2 mb-2 group-hover:text-vare-purple transition-colors">Solstice Dental</h3>
+                  <div className="text-[2.25rem] font-black text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-pink leading-none mb-4">+312% Traffic</div>
+                  <p className="text-black/50 dark:text-white/45 text-[14px] mb-7 leading-relaxed">From page 3 to #1 in eight months. 312% organic traffic growth and 185% more new patient inquiries.</p>
+                  <span className="inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-vare-purple to-vare-pink text-white text-sm font-bold rounded-full group-hover:opacity-90 group-hover:shadow-lg group-hover:shadow-vare-purple/30 transition-all duration-300">
+                    View Case Study <ArrowRight className="w-4 h-4" />
+                  </span>
+                </Link>
+                <Link href="/portfolio/aurelio-home" className="group block rounded-2xl border border-gray-200 dark:border-white/[0.08] bg-white dark:bg-white/[0.02] p-8 hover:border-vare-pink/40 hover:shadow-xl hover:shadow-vare-pink/[0.06] transition-all duration-300">
+                  <div className="w-full h-1 rounded-full bg-gradient-to-r from-vare-pink to-vare-purple-light mb-7" />
+                  <span className="text-vare-pink text-[11px] font-black uppercase tracking-[0.2em]">Web Design</span>
+                  <h3 className="text-black dark:text-white font-black text-[22px] mt-2 mb-2 group-hover:text-vare-pink transition-colors">Aurelio Home</h3>
+                  <div className="text-[2.25rem] font-black text-transparent bg-clip-text bg-gradient-to-r from-vare-pink to-vare-purple-light leading-none mb-4">+178% Conversions</div>
+                  <p className="text-black/50 dark:text-white/45 text-[14px] mb-7 leading-relaxed">A dated storefront became Aurelio&apos;s best salesperson. 178% increase in conversion rate.</p>
+                  <span className="inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-vare-pink to-vare-purple-light text-white text-sm font-bold rounded-full group-hover:opacity-90 group-hover:shadow-lg group-hover:shadow-vare-pink/30 transition-all duration-300">
+                    View Case Study <ArrowRight className="w-4 h-4" />
+                  </span>
+                </Link>
               </div>
             </div>
           </section>
@@ -1829,7 +1901,7 @@ export default function CaseStudyPage() {
                     <Link href="/contact" className="px-10 py-4 bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light text-white font-bold text-sm rounded-full hover:shadow-[0_10px_40px_rgba(99,53,133,0.35)] transition-all hover:-translate-y-0.5">
                       Get a Free GHL Audit
                     </Link>
-                    <Link href="/portfolio" className="px-10 py-4 bg-transparent text-black/80 dark:text-white/80 font-bold text-sm rounded-full border border-gray-300 dark:border-white/15 hover:bg-gray-100 dark:hover:bg-white/5 transition-all">
+                    <Link href="/portfolio" className="px-10 py-4 bg-gradient-to-r from-vare-purple to-vare-pink text-white font-bold text-sm rounded-full hover:opacity-90 hover:shadow-lg hover:shadow-vare-purple/30 transition-all duration-300">
                       View More Case Studies
                     </Link>
                   </div>

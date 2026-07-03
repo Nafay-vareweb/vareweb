@@ -183,7 +183,7 @@ export default function ShopifyLayout({ service }: { service: ServiceData }) {
               </p>
               <div className="sp-fade flex flex-wrap gap-4 mb-14">
                 <Link href="/contact" className="px-8 py-4 bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light text-white font-bold text-sm rounded-full hover:shadow-[0_10px_40px_rgba(99,53,133,0.35)] transition-all hover:-translate-y-0.5">Get a Free Shopify Audit</Link>
-                <Link href="/portfolio" className="px-8 py-4 bg-transparent text-black/80 dark:text-white/80 font-bold text-sm rounded-full border border-gray-300 dark:border-white/15 hover:bg-gray-100 dark:hover:bg-white/5 transition-all">See Our Work</Link>
+                <Link href="/portfolio" className="px-8 py-4 bg-gradient-to-r from-vare-purple to-vare-pink text-white font-bold text-sm rounded-full hover:opacity-90 hover:shadow-lg hover:shadow-vare-purple/30 transition-all duration-300">See Our Work</Link>
               </div>
               <div className="sp-fade flex flex-wrap items-end gap-8 sm:gap-12">
                 {[{v:'95+',l:'Shopify stores built'},{v:'<1.3s',l:'Avg. page load time'},{v:'-55%',l:'Avg. app count reduction'}].map((s,i) => (
@@ -540,7 +540,7 @@ export default function ShopifyLayout({ service }: { service: ServiceData }) {
               </div>
             ))}
           </div>
-          <div className="text-center"><Link href="/portfolio" className="inline-flex px-8 py-4 bg-transparent text-black/80 dark:text-white/80 font-bold text-sm rounded-full border border-gray-300 dark:border-white/15 hover:bg-gray-100 dark:hover:bg-white/5 transition-all">View All Case Studies</Link></div>
+          <div className="text-center"><Link href="/portfolio" className="inline-flex px-8 py-4 bg-gradient-to-r from-vare-purple to-vare-pink text-white font-bold text-sm rounded-full hover:opacity-90 hover:shadow-lg hover:shadow-vare-purple/30 transition-all duration-300">View All Case Studies</Link></div>
         </div>
       </section>
 

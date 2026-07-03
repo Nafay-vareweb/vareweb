@@ -777,12 +777,12 @@ export default function ServicesSection() {
                 <div className="w-9 h-9 rounded-xl bg-vare-purple/15 dark:bg-vare-purple/20 border border-vare-purple/25 flex items-center justify-center text-lg">⚡</div>
               </div>
               <h3 className="text-black dark:text-white font-black text-[22px] sm:text-[26px] mb-4 leading-snug">GoHighLevel CRM & Automation</h3>
-              <p className="text-gray-600 dark:text-white/50 text-[14px] leading-[1.8] mb-6 max-w-xl">
+              <p className="text-gray-600 dark:text-white/50 text-[16px] leading-[1.8] mb-6 max-w-xl">
                 Our flagship service. GoHighLevel is the CRM we run every automation build on. We configure it to auto reply to new leads within minutes, nurture them by email and SMS, and get them onto your calendar without anyone on your team lifting a finger. Speed to lead wins deals, and automation is how you win every time.
               </p>
               <ul className="space-y-2.5 mb-7">
                 {ghlBullets.map((b, i) => (
-                  <li key={i} className="flex items-start gap-2.5 text-gray-700 dark:text-white/65 text-[13px]">
+                  <li key={i} className="flex items-start gap-2.5 text-gray-700 dark:text-white/65 text-[15px]">
                     <span className="text-vare-purple mt-0.5 flex-shrink-0">✓</span>
                     {b}
                   </li>
@@ -816,7 +816,7 @@ export default function ServicesSection() {
             <Link key={i} href={`/services/${svc.slug}`} className="group rounded-2xl border border-gray-200 dark:border-white/[0.07] bg-gray-50 dark:bg-white/[0.03] p-6 hover:border-vare-purple/30 dark:hover:border-vare-purple/30 hover:bg-white dark:hover:bg-white/[0.05] transition-all duration-300 flex flex-col">
               <div className="text-2xl mb-4">{svc.icon}</div>
               <h3 className="text-black dark:text-white font-bold text-[16px] mb-3 group-hover:text-vare-purple dark:group-hover:text-vare-purple-light transition-colors">{svc.title}</h3>
-              <p className="text-gray-600 dark:text-white/45 text-[13px] leading-[1.72] mb-4 flex-1">{svc.desc}</p>
+              <p className="text-gray-600 dark:text-white/45 text-[15px] leading-[1.72] mb-4 flex-1">{svc.desc}</p>
               <div className="flex flex-wrap gap-2 mt-auto">
                 {svc.tags.map((tag, j) => (
                   <span key={j} className="px-2.5 py-1 rounded-md bg-gray-100 dark:bg-white/[0.05] border border-gray-200 dark:border-white/[0.06] text-gray-500 dark:text-white/35 text-[10px] font-bold uppercase tracking-wide">{tag}</span>

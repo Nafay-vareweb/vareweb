@@ -52,15 +52,15 @@ export default function HeroSection() {
           <button
             type="button"
             onClick={() => setModalOpen(true)}
-            className="group relative flex h-[300px] w-12 flex-col items-center justify-center gap-3 rounded-r-2xl rounded-l-none bg-gradient-to-b from-[#EC008C] to-[#633585] text-white font-black cursor-pointer shadow-[0_0_40px_rgba(236,0,140,0.3)] overflow-hidden transition-all hover:shadow-[0_0_60px_rgba(236,0,140,0.45)]"
+            className="group relative flex h-[350px] w-12 flex-col items-center justify-center gap-3 rounded-r-2xl rounded-l-none bg-gradient-to-b from-[#EC008C] to-[#633585] text-white font-black cursor-pointer shadow-[0_0_40px_rgba(236,0,140,0.3)] overflow-hidden transition-all hover:shadow-[0_0_60px_rgba(236,0,140,0.45)]"
           >
             <div className="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-10 transition-opacity duration-300" />
-            <span className="relative z-10 text-[10px] uppercase tracking-[0.4em] text-white/80 text-center" style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)' }}>Limited Offer</span>
-            <span className="relative z-10 text-[11px] font-black uppercase tracking-[0.2em] text-white/90 text-center" style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)' }}>Claim 30% OFF</span>
+            <span className="relative z-10 text-[8px] uppercase tracking-[0.4em] text-white/80 text-center" style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)' }}>Limited Offer</span>
+            <span className="relative z-10 text-[8px] font-black uppercase tracking-[0.2em] text-white/90 text-center" style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)' }}>Claim 30% OFF</span>
             <Sparkles className="relative z-10 w-4 h-4 text-amber-300 animate-pulse" />
           </button>
       </div>
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-2 mt-6 w-full [@media(width:1024px)]:px-10 pb-20 lg:pb-8">
+      <div className="relative z-10 max-w-7xl mx-auto px-18 sm:px-6 lg:px-8 mt-6 w-full [@media(width:1024px)]:px-10 pb-20 lg:pb-8">
         <div className="grid grid-cols-1 xl:grid-cols-2 gap-10 xl:gap-16 items-center">
           {/* Left Column */}
           <div className="text-left">

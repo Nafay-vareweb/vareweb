@@ -162,7 +162,7 @@ const videoTestimonials = [
                 onClick={() => handleVideoClick(video)}
                 onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') handleVideoClick(video); }}
               >
-                <div className="relative h-full rounded-[32px] overflow-hidden border border-gray-200 dark:border-white/[0.08] bg-white dark:bg-white/[0.04] transition-all duration-500 hover:border-gray-300 dark:hover:border-white/10 hover:shadow-2xl hover:shadow-purple-500/10">
+                <div className="relative h-full rounded-[22px] overflow-hidden border border-gray-200 dark:border-white/[0.08] bg-white dark:bg-white/[0.04] transition-all duration-500 hover:border-gray-300 dark:hover:border-white/10 hover:shadow-2xl hover:shadow-purple-500/10">
                   {/* Vertical Thumbnail Area (9:16) */}
                   <div className="relative aspect-[9/16] overflow-hidden bg-gradient-to-br from-[#1a1128] to-[#0a0612]">
                     {/* Thumbnail Image */}

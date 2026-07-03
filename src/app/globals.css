@@ -204,7 +204,7 @@ html:not(.js-ready) .opacity-0 {
     overflow-x: clip;
     width: 100%;
     -webkit-tap-highlight-color: transparent;
-    font-size: 17px;
+    font-size: 18px;
   }
 
   body {
@@ -1600,6 +1600,36 @@ canvas {
   .text-7xl { font-size: 2rem; }
   .px-4 { padding-left: 0.75rem !important; padding-right: 0.75rem !important; }
 } */
+
+/* ============================================================
+   ELDERLY ACCESSIBILITY — Minimum font size floor
+   Raises all explicitly-small text across every page.
+   These override Tailwind's arbitrary-value classes globally,
+   on both light and dark themes.
+   ============================================================ */
+.text-\[8px\]  { font-size: 12px !important; }
+.text-\[9px\]  { font-size: 12px !important; }
+.text-\[10px\] { font-size: 13px !important; }
+.text-\[11px\] { font-size: 14px !important; }
+.text-\[12px\] { font-size: 14px !important; }
+.text-\[13px\] { font-size: 15px !important; }
+.text-\[14px\] { font-size: 16px !important; }
+
+/* ============================================================
+   LIGHT MODE TEXT DARKENING
+   Forces near-black body text in light mode only.
+   Dark mode colors are controlled by dark: variant classes
+   and are unaffected by these selectors.
+   ============================================================ */
+html:not(.dark) .text-gray-400 { color: #374151 !important; }
+html:not(.dark) .text-gray-500 { color: #1f2937 !important; }
+html:not(.dark) .text-gray-600 { color: #111827 !important; }
+html:not(.dark) .text-gray-700 { color: #030712 !important; }
+html:not(.dark) .text-black\/40 { color: rgba(0,0,0,0.70) !important; }
+html:not(.dark) .text-black\/45 { color: rgba(0,0,0,0.75) !important; }
+html:not(.dark) .text-black\/50 { color: rgba(0,0,0,0.82) !important; }
+html:not(.dark) .text-black\/55 { color: rgba(0,0,0,0.86) !important; }
+html:not(.dark) .text-black\/60 { color: rgba(0,0,0,0.88) !important; }
 
 /* ---- Touch device optimizations ----
 @media (hover: none) and (pointer: coarse) {

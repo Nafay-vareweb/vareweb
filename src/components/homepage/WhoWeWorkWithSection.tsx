@@ -23,7 +23,7 @@ export default function WhoWeWorkWithSection() {
           <h2 className="text-4xl sm:text-5xl lg:text-[3.25rem] font-black text-black dark:text-white leading-[1.1] max-w-3xl mx-auto mb-6">
             Built For Businesses That Rely On Their Website To Bring In Customers
           </h2>
-          <p className="text-gray-600 dark:text-white/50 text-[16px] max-w-2xl mx-auto leading-[1.75]">
+          <p className="text-gray-600 dark:text-white/50 text-[17px] max-w-2xl mx-auto leading-[1.75]">
             Every industry converts differently. A med spa lead behaves nothing like a B2B software lead. We build the site, the content, and the automation around how your specific buyer actually decides.
           </p>
         </div>
@@ -33,7 +33,7 @@ export default function WhoWeWorkWithSection() {
             <div key={i} className="rounded-2xl border border-gray-200 dark:border-white/[0.07] bg-gray-50 dark:bg-white/[0.03] p-6 hover:border-vare-purple/30 dark:hover:border-vare-purple/30 hover:bg-white dark:hover:bg-white/[0.05] transition-all duration-300 group cursor-default">
               <div className="text-3xl mb-5">{ind.icon}</div>
               <h3 className="text-black dark:text-white font-bold text-[15px] mb-2 group-hover:text-vare-purple dark:group-hover:text-vare-purple-light transition-colors">{ind.title}</h3>
-              <p className="text-gray-600 dark:text-white/45 text-[13px] leading-[1.72]">{ind.desc}</p>
+              <p className="text-gray-600 dark:text-white/45 text-[15px] leading-[1.72]">{ind.desc}</p>
             </div>
           ))}
         </div>
