@@ -32,9 +32,12 @@ export async function PUT(request: NextRequest, { params }: { params: Promise<{ 
     const profileUpdate: Record<string, unknown> = {}
 
     if (email !== undefined) authUpdate.email = email
-    if (name !== undefined || role !== undefined) authUpdate.user_metadata = {}
-    if (name !== undefined) authUpdate.user_metadata.full_name = name
-    if (role !== undefined) authUpdate.user_metadata.role = role
+    if (name !== undefined || role !== undefined) {
+      const meta: Record<string, unknown> = {}
+      if (name !== undefined) meta.full_name = name
+      if (role !== undefined) meta.role = role
+      authUpdate.user_metadata = meta
+    }
 
     if (email !== undefined) profileUpdate.email = email
     if (name !== undefined) profileUpdate.full_name = name

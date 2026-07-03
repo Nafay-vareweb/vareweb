@@ -478,6 +478,34 @@ export const portfolioItems: PortfolioItem[] = [
     gallery: []
   },
   {
+    slug: 'ghl-automation-meridian-roofing',
+    title: 'GHL Automation — Meridian Roofing',
+    categories: ['GHL Automation'],
+    featured: true,
+    description: 'From missed calls to a fully automated lead machine.',
+    gradient: 'from-vare-purple via-purple-700 to-vare-pink',
+    pattern: 'radial-gradient(circle at 30% 70%, rgba(255,255,255,0.06) 0%, transparent 50%)',
+    challenge: 'Meridian Roofing was losing leads they never knew they had. Storm-season ad campaigns were driving inquiries, but with a 4–6 hour average response time and no CRM pipeline, competitors were closing jobs Meridian had already paid to generate.',
+    solution: 'We built a complete GHL automation system covering instant lead response, a 7-stage CRM pipeline, appointment booking sequences, a digital proposal flow, and an automated reputation engine — all going live in 6 weeks.',
+    results: ['312% more booked appointments in 90 days', '47s average lead response time', '$284K revenue tracked through GHL pipelines', '89 new Google reviews in 6 months'],
+    client: 'Meridian Roofing',
+    techStack: ['GoHighLevel', 'CRM Automation', 'SMS/Email Sequences', 'Funnel Builder', 'Reputation Management', 'Webhook Integrations'],
+    process: [
+      { step: '01', title: 'Account Setup & Audit', description: 'GHL account configuration, existing tool audit, and system architecture planning.' },
+      { step: '02', title: 'CRM Pipeline & Stage Logic', description: 'Built a 7-stage pipeline from New Lead to Job Complete with ownership and notification rules.' },
+      { step: '03', title: 'Automation Sequences', description: 'Lead response, follow-up, appointment reminder, and review request sequences built and tested.' },
+      { step: '04', title: 'Funnel & Proposal Flow', description: 'Custom landing pages and digital proposal delivery with automated follow-up cadences.' },
+      { step: '05', title: 'Integrations & Testing', description: 'Webhook triggers, calendar sync, and end-to-end sequence testing with real lead data.' },
+      { step: '06', title: 'Go-Live & Team Training', description: 'Full team onboarding, recorded walkthroughs, and live support through the first week.' },
+    ],
+    gallery: [],
+    testimonial: {
+      quote: 'Before VareWeb set up our GHL system, we were losing jobs we didn\'t even know we\'d lost. Now every lead gets a response in under a minute, our team knows exactly what stage every deal is in, and the reviews just come in automatically.',
+      author: 'Marcus Reid',
+      role: 'Owner, Meridian Roofing'
+    }
+  },
+  {
     slug: 'edtech-platform',
     title: 'EdTech Platform',
     categories: ['Web Design', 'UI/UX Design'],

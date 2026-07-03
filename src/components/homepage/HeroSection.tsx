@@ -96,7 +96,7 @@ export default function HeroSection() {
             <div ref={badgeRef} className="mb-8 opacity-0 flex flex-wrap gap-4 items-center">
               <span className="inline-flex items-center space-x-2 px-4 py-2 rounded-full bg-black/[0.05] dark:bg-white/[0.08] backdrop-blur-sm border border-black/[0.08] dark:border-white/[0.12] text-black/80 dark:text-white/90 text-sm">
                 <Award className="w-4 h-4 text-[#EC008C]" />
-                <span>Award-Winning Digital Agency</span>
+                <span>Web Design • Digital Marketing • GoHighLevel Automation — Dallas, TX</span>
                 <Sparkles className="w-3 h-3 text-[#EC008C]" />
               </span>
             </div>

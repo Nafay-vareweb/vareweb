@@ -73,7 +73,7 @@ export default function AboutSection() {
             <p className="about-reveal text-gray-700 dark:text-white/70 text-lg leading-relaxed mb-6">
               VareWeb was born from a simple belief: every business deserves a premium digital presence. We combine cutting-edge design with powerful automation to create websites and systems that don&apos;t just look stunning — they convert.
             </p>
-            <p className="about-reveal text-gray-600 dark:text-white/60 leading-relaxed mb-8">
+            <p className="about-reveal text-gray-600 dark:text-white/70 text-lg leading-relaxed mb-8">
               From startups to established brands, we&apos;ve helped 200+ businesses across 15+ countries transform their online presence and achieve measurable growth through smart digital solutions.
             </p>
             {/* Timeline pills */}

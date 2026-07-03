@@ -9,4 +9,4 @@ export { default as OffersSection } from './OffersSection';
 /* export { default as HowItWorksSection } from './HowItWorksSection'; */
 export { default as ContactSection } from './ContactSection';
 export { default as CTABannerSection } from './CTABannerSection';
-export { default as FloatingCTA } from './FloatingCTA';
+// export { default as FloatingCTA } from './FloatingCTA';

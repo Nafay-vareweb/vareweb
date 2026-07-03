@@ -94,6 +94,7 @@ export async function POST(request: NextRequest) {
         role,
         is_active: true,
       }])
+      .select()
       .single()
 
     if (profileError) {
