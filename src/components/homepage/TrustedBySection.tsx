@@ -67,7 +67,7 @@ export default function TrustedBySection() {
           <div className="w-12 h-px bg-gradient-to-r from-transparent via-[#EC008C] to-transparent mb-6" />
           <h2 className="text-center text-sm font-black text-gray-600 dark:text-white/50 uppercase tracking-[0.4em] mb-3">Global Partnerships</h2>
           <p className="text-2xl md:text-3xl font-black text-black dark:text-white text-center">
-            Trusted by Industry <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#EC008C] to-[#633585]">Leaders</span>
+         Built On Platforms Trusted By Industry <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#EC008C] to-[#633585]">Leaders</span>
           </p>
         </div>
       </div>

@@ -216,12 +216,7 @@ export default function RootLayout({
           <CustomCursor />
           <Toaster />
         </ThemeProvider>
-        <Script
-          src="https://widgets.leadconnectorhq.com/loader.js"
-          data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js"
-          data-widget-id="69baf7cf88f7833fffd22a37"
-          strategy="lazyOnload"
-        />
+       <script src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" data-widget-id="69baf7cf88f7833fffd22a37"></script>
       </body>
     </html>
   );

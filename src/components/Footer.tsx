@@ -10,6 +10,7 @@ import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
 
 import { toast } from 'sonner'
+import { submitNewsletterForm } from '@/lib/formHandlers'
 
 export default function Footer() {
   const pathname = usePathname()
@@ -32,27 +33,15 @@ export default function Footer() {
       toast.error('Please enter your email')
       return
     }
-
     setIsLoading(true)
-    try {
-      // Add your newsletter subscription API call here
-      const response = await fetch('/api/newsletter', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email }),
-      })
-
-      if (response.ok) {
-        toast.success('Successfully subscribed to our newsletter!')
-        setEmail('')
-      } else {
-        toast.error('Failed to subscribe. Please try again.')
-      }
-    } catch (error) {
-      toast.error('An error occurred. Please try again.')
-    } finally {
-      setIsLoading(false)
+    const result = await submitNewsletterForm({ email })
+    if (result.ok) {
+      toast.success('Successfully subscribed to our newsletter!')
+      setEmail('')
+    } else {
+      toast.error(result.error ?? 'Failed to subscribe. Please try again.')
     }
+    setIsLoading(false)
   }
 
   const footerLinks = {

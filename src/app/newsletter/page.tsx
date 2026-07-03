@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
+import { submitNewsletterForm } from "@/lib/formHandlers";
 
 export default function NewsletterPage() {
   const [email, setEmail] = useState("");
@@ -17,16 +18,14 @@ export default function NewsletterPage() {
       return;
     }
     setIsLoading(true);
-    try {
-      // Simulate API call
-      await new Promise((res) => setTimeout(res, 1200));
+    const result = await submitNewsletterForm({ email });
+    if (result.ok) {
       toast.success("You're subscribed! Welcome to the VareWeb newsletter.");
       setEmail("");
-    } catch {
-      toast.error("Something went wrong. Please try again.");
-    } finally {
-      setIsLoading(false);
+    } else {
+      toast.error(result.error ?? "Something went wrong. Please try again.");
     }
+    setIsLoading(false);
   };
 
   return (

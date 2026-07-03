@@ -20,7 +20,6 @@ export default function HeroSection() {
   const badgeRef = useRef<HTMLDivElement>(null);
   const phoneRef = useRef<HTMLDivElement>(null);
   const trustRef = useRef<HTMLDivElement>(null);
-  const [typedText, setTypedText] = useState('Growth');
   const [phase, setPhase] = useState<'idle'|'typing'|'done'>('idle');
   const [modalOpen, setModalOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
@@ -44,35 +43,7 @@ export default function HeroSection() {
 
   useEffect(() => setMounted(true), []);
 
-  // Typing effect
-  useEffect(() => {
-    const words = ['Growth', 'Success', 'Innovation', 'Results'];
-    let wordIdx = 0, running = true;
-    const cycle = () => {
-      if (!running) return;
-      const word = words[wordIdx];
-      setPhase('typing');
-      let ti = 0;
-      const typeInt = setInterval(() => {
-        if (!running) { clearInterval(typeInt); return; }
-        ti++; setTypedText(word.slice(0, ti));
-        if (ti >= word.length) {
-          clearInterval(typeInt); setPhase('done');
-          setTimeout(() => {
-            if (!running) return;
-            let ei = word.length;
-            const eraseInt = setInterval(() => {
-              if (!running) { clearInterval(eraseInt); return; }
-              ei--; setTypedText(word.slice(0, ei));
-              if (ei <= 0) { clearInterval(eraseInt); wordIdx = (wordIdx + 1) % words.length; setTimeout(() => { if (running) cycle(); }, 400); }
-            }, 50);
-          }, 2500);
-        }
-      }, 100);
-    };
-    const t = setTimeout(cycle, 2000);
-    return () => { running = false; clearTimeout(t); };
-  }, []);
+
 
   return (
     <section id="hero" ref={sectionRef} className="relative min-h-screen flex items-center overflow-hidden pt-32 sm:pt-40" style={{ background: mounted && resolvedTheme === 'dark' ? 'linear-gradient(135deg, #1a0a2e 0%, #2d1252 40%, #633585 100%)' : 'linear-gradient(135deg, #f8f6ff 0%, #ede5ff 40%, #e0d4f5 100%)' }}>
@@ -120,23 +91,16 @@ export default function HeroSection() {
               </Magnetic>
             </div>
 
-            <h1 ref={headingRef} className="text-5xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-black dark:text-white leading-[1.05] mb-8 opacity-0 tracking-tight">
-              <span>Automated</span>
-              <span className="mt-2 relative block sm:inline-block sm:mt-2 sm:mx-2">
-                <span className="invisible block whitespace-nowrap">Innovation</span>
-                <span className="absolute left-0 top-0 inline-flex items-baseline text-transparent bg-clip-text bg-gradient-to-r from-[#EC008C] to-[#FF48A5] whitespace-nowrap">
-                  <span>{typedText}</span>
-                  <span className={`inline-block w-[3px] h-[0.85em] bg-[#EC008C] ml-1 ${phase === 'done' ? 'opacity-0' : 'animate-pulse'}`} />
-                </span>
-              </span>
-              <span className="mt-3 block">
-                <span>Meets Creative </span>
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#EC008C] to-[#633585]">Design</span>
+            <h1 ref={headingRef} className="text-[2.2rem] sm:text-5xl md:text-[3.5rem] lg:text-[4rem] xl:text-[3.5rem] font-black text-black dark:text-white leading-[1.1] mb-8 opacity-0 tracking-tight">
+              <span className="block">Websites That Convert.</span>
+              <span className="block">Marketing That Ranks.</span>
+              <span className="block">Automation That{' '}
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#EC008C] to-[#633585]">Never Sleeps.</span>
               </span>
             </h1>
 
             <p ref={subRef} className="max-w-xl text-base sm:text-lg text-black/60 dark:text-white/60 leading-relaxed mb-10 opacity-0">
-              We combine powerful automation with modern web design to create high-converting, visually stunning digital experiences that help your business grow faster.
+             VareWeb is a Dallas based agency that designs websites people trust, runs SEO and digital marketing that actually moves rankings, and installs GoHighLevel automation so every lead gets answered in minutes, not days. One team, accountable for the whole result, not just one piece of it.
             </p>
 
             <div ref={ctaRef} className="flex flex-col sm:flex-row gap-4 opacity-0">

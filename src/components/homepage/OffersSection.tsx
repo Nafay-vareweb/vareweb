@@ -8,26 +8,26 @@ gsap.registerPlugin(ScrollTrigger);
   const reasons = [
     { 
       icon: Shield, 
-      title: 'Proven Results', 
-      desc: 'We engineer digital dominance through data-driven strategies and elite architecture. Our portfolio spans 15,000+ successful projects that redefine industry standards.',
+      title: 'Built For Conversion, Not Decoration', 
+      desc: 'Every page we ship is engineered around a measurable goal: a call booked, a form filled, an order placed. Design decisions are backed by data and user psychology, not trends.',
       image: '/proven_results_v2_1776982004092.png'
     },
     { 
       icon: Users, 
-      title: 'Expert Team', 
-      desc: 'Our collective of 50+ visionary designers and master developers work in perfect synchronicity to bring complex digital ecosystems to life.',
+      title: 'Speed To Lead, Automated', 
+      desc: 'Most businesses lose deals in the gap between inquiry and reply. Our GoHighLevel builds respond to every lead in under a minute, then nurture until they book. That gap becomes your advantage.',
       image: '/expert_team_v2_1776982025234.png'
     },
     { 
       icon: Clock, 
-      title: 'Fast Delivery', 
-      desc: 'Speed is our competitive edge. We deploy high-performance, production-ready solutions in as little as 24 hours without ever sacrificing quality.',
+      title: 'Ranked By Google, Cited By AI', 
+      desc: 'We build with schema markup, clean structure, fast Core Web Vitals, and answer ready content, so you show up in traditional search and inside AI assistants where buyers now ask their questions.',
       image: '/fast_delivery_bg_1776981179440.png'
     },
     { 
       icon: Zap, 
-      title: 'Innovative Design', 
-      desc: 'Pushing the boundaries of what is possible. We create futuristic, cinematic interfaces that capture attention and drive unmatched conversion rates.',
+      title: 'A Partner, Not A Vendor', 
+      desc: 'You get direct access to the people doing the work, transparent reporting, and honest recommendations. Our clients stay for years because we treat their growth like our own.',
       image: '/innovative_design_bg_1776981258780.png'
     },
   ];
@@ -72,13 +72,12 @@ export default function HowItWorksSection() {
               The Vare Difference
             </span>
             <h2 className="text-5xl md:text-7xl font-black text-black dark:text-white leading-[1.1]">
-              DIGITAL SOLUTIONS <br />
-              BUILT FOR <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#EC008C] to-[#FF48A5]">WHAT'S NEXT</span>
+             Why Growing Businesses Choose <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#EC008C] to-[#FF48A5]">VareWeb</span>
             </h2>
           </div>
           <div className="lg:w-1/2 lg:pt-12">
             <p className="text-gray-700 dark:text-white/60 text-lg md:text-xl font-medium max-w-xl leading-relaxed">
-              VareWeb offers technical ecosystems tailored to the future demands of your industry — from high-performance web architecture to brand scaling — helping you optimize reach, reduce friction, and meet visionary goals.
+              Plenty of agencies can build a website. Very few can design it, market it, and automate the follow up behind it under one roof, with one team accountable for the outcome.
             </p>
           </div>
         </div>

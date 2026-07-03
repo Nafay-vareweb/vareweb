@@ -8,6 +8,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Navigation from '@/components/Navigation';
 import PageDecorations from '@/components/PageDecorations';
+import { submitContactForm, submitBookingForm } from '@/lib/formHandlers';
 import {
   Mail, Phone, MapPin, Send, CheckCircle2,
   MessageCircle, Clock, ArrowRight, Calendar,
@@ -208,31 +209,22 @@ function ContactContent() {
 
     if (!selectedDate || !selectedTime) return;
     setBooking(true);
-    try {
-      const res = await fetch('/api/appointments', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          fullName: formData.fullName,
-          email: formData.email,
-          phone: formData.phone,
-          serviceType: formData.serviceType,
-          preferredDate: selectedDate,
-          preferredTime: selectedTime,
-          message: formData.message || null,
-        }),
-      });
-      if (res.ok) {
-        setBookingSuccess(true);
-        router.push('/thank-you');
-      } else {
-        alert('Failed to book appointment. Please try again.');
-      }
-    } catch {
-      alert('Something went wrong. Please try again.');
-    } finally {
-      setBooking(false);
+    const result = await submitBookingForm({
+      name: formData.fullName,
+      email: formData.email,
+      phone: formData.phone,
+      serviceType: formData.serviceType,
+      preferredDate: selectedDate,
+      preferredTime: selectedTime,
+      message: formData.message || undefined,
+    });
+    if (result.ok) {
+      setBookingSuccess(true);
+      router.push('/thank-you');
+    } else {
+      alert(result.error ?? 'Failed to book appointment. Please try again.');
     }
+    setBooking(false);
   };
 
   useEffect(() => {
@@ -308,19 +300,14 @@ function ContactContent() {
       selectedPackage: packageVisible ? (selectedPackage || undefined) : undefined,
       selectedPrice: packageVisible ? (selectedPrice || undefined) : undefined,
     };
-    try {
-      await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
-      });
+    const result = await submitContactForm(data);
+    if (result.ok) {
       setSent(true);
       router.push('/thank-you');
-    } catch {
-      alert('Something went wrong. Please try again.');
-    } finally {
-      setSending(false);
+    } else {
+      alert(result.error ?? 'Something went wrong. Please try again.');
     }
+    setSending(false);
   }, [formData, currentService, packageVisible, selectedPackage, selectedPrice, userCaptcha, captchaAnswer, router]);
 
   return (
