@@ -255,16 +255,33 @@ export default function Navigation() {
         }`} />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-20 pointer-events-auto">
           <div className="flex items-center justify-between h-16">
-            {/* Logo */}
-            <Link href="/" className="flex-shrink-0">
-              <Image
-                src="/vareweb-logo.png"
-                alt="VareWeb" width={72} height={72} className="object-contain dark:hidden" priority
-              />
-              <Image
-                src="/white-logo.png"
-                alt="VareWeb" width={72} height={72} className="object-contain hidden dark:block" priority
-              />
+            {/* Logo — slides out, wordmark slides in on hover */}
+            <Link
+              href="/"
+              aria-label="VareWeb home"
+              className="flex-shrink-0 group relative flex items-center overflow-hidden"
+              style={{ width: 136, height: 44 }}
+            >
+              {/* Icon: exits left */}
+              <div className="absolute inset-0 flex items-center transition-transform duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] group-hover:-translate-x-full">
+                <Image
+                  src="/vareweb-logo.png"
+                  alt="VareWeb" width={44} height={44}
+                  className="object-contain dark:hidden" priority
+                />
+                <Image
+                  src="/white-logo.png"
+                  alt="VareWeb" width={44} height={44}
+                  className="object-contain hidden dark:block" priority
+                />
+              </div>
+              {/* Wordmark: enters from right */}
+              <div className="absolute inset-0 flex items-center translate-x-full transition-transform duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] group-hover:translate-x-0">
+                <span className="text-[22px] font-black tracking-tight whitespace-nowrap select-none leading-none">
+                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-pink">V</span>
+                  <span className="text-gray-900 dark:text-white">areWeb</span>
+                </span>
+              </div>
             </Link>
 
             {/* Desktop Nav Links */}

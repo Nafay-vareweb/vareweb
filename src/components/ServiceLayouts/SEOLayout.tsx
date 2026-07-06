@@ -121,7 +121,7 @@ export default function SEOLayout({ service }: { service: ServiceData }) {
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light"> Google and Every AI Search Engine</span>
               </h1>
               <p className="seo-fade text-black/60 dark:text-white/45 text-lg leading-[1.75] mb-10 max-w-[540px]">
-                Vareweb delivers professional SEO services for businesses across Texas and the USA — technical SEO, content strategy, and authority building combined with AEO and GEO optimization for AI search engines including ChatGPT, Gemini, and Perplexity. We optimize for both the search results page and the AI answer engines reshaping discovery in 2026.
+                Technical SEO, content strategy, and authority building — re-architected for an AI-search world where Google, ChatGPT, Gemini, and Perplexity all compete for the same query. We optimize for both.
               </p>
               <div className="seo-fade flex flex-wrap gap-4 mb-14">
                 <Link href="/contact" className="px-8 py-4 bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light text-white font-bold text-sm rounded-full hover:shadow-[0_10px_40px_rgba(99,53,133,0.35)] transition-all hover:-translate-y-0.5">
@@ -656,7 +656,7 @@ export default function SEOLayout({ service }: { service: ServiceData }) {
               },
               {
                 q: 'Do you guarantee page-1 rankings?',
-                a: 'No ethical SEO company guarantees specific rankings — Google\'s algorithm changes constantly and no agency controls it. What Vareweb guarantees is a transparent, data-driven process with full visibility into every piece of work completed each month, and a consistent track record: 92% of our clients reach page 1 for their priority keywords. If any SEO company in Texas or elsewhere promises you guaranteed specific ranking positions, that\'s a warning sign, not a selling point.',
+                a: 'No one can ethically guarantee specific rankings — Google\'s algorithm isn\'t something any agency controls. What we do guarantee is a transparent, data-driven process, full visibility into the work completed each month, and a track record of 92% of clients reaching page 1 for their priority keywords.',
               },
               {
                 q: 'How is AI search optimisation different from regular SEO?',
@@ -664,31 +664,19 @@ export default function SEOLayout({ service }: { service: ServiceData }) {
               },
               {
                 q: 'Will SEO work for my specific industry?',
-                a: 'Yes — but execution varies significantly by vertical. eCommerce success depends on category-page architecture and product schema. Healthcare requires YMYL-compliant E-E-A-T content and compliance-aware strategy. Real estate runs on hyperlocal landing pages and map-pack visibility. Local businesses in Texas need citation consistency, review velocity, and location-specific content. Vareweb builds SEO strategies around your vertical\'s actual ranking factors, not a one-size-fits-all playbook deployed across every client regardless of industry.',
+                a: 'SEO fundamentals apply across industries, but execution varies significantly — eCommerce lives or dies on category-page architecture, healthcare requires E-E-A-T and compliance-aware content, and local businesses depend on map-pack visibility. We tailor strategy to your vertical rather than running a one-size-fits-all playbook.',
               },
               {
                 q: 'What is included in monthly SEO reporting?',
                 a: 'Every monthly report covers keyword ranking movement across tracked terms, organic traffic and conversion trends from Google Analytics 4, technical fixes completed during the period, content published and indexed, backlinks acquired, and AI search citation status across major engines. All metrics are tied to business outcomes — revenue, leads, or patient inquiries depending on your vertical — not just vanity data like raw impressions or total crawled pages.',
               },
               {
-                q: 'Do I need a separate content budget on top of SEO?',
-                a: 'No. Content production is built into every Vareweb search engine optimization engagement rather than billed as a separate line item. If you need a significantly higher publishing volume than your plan covers — for example, a large topical authority push before a competitive season — we scope that transparently before any extra work begins. No surprise additions to your invoice.',
+                q: 'Do I need a content budget separate from SEO?',
+                a: 'Content production is built into our SEO engagements rather than billed as a separate line item. If you need a significantly higher publishing volume than your plan covers, we\'ll scope that transparently before any extra work begins.',
               },
               {
-                q: 'Can you recover a site from an SEO penalty or ranking drop?',
-                a: 'Yes. Every recovery engagement starts with a full technical and backlink audit to identify the root cause — whether that\'s a Google manual action, a Helpful Content or Core Update impact, or a technical regression introduced during a site migration or redesign. We build a remediation plan based on the actual diagnosis, track recovery in monthly reporting, and don\'t declare the work done until rankings have restabilized.',
-              },
-              {
-                q: 'Are you an SEO company in Texas?',
-                a: 'Yes. Vareweb is a professional SEO services agency based in Dallas, Texas, and we work with businesses throughout the state — including clients in Houston, Austin, San Antonio, Fort Worth, Plano, and El Paso — as well as brands across the USA. If you\'re looking for a hands-on SEO company in Texas with a verified track record, transparent monthly reporting, and no long-term lock-in contracts, get in touch for a free audit of your current rankings.',
-              },
-              {
-                q: 'What are organic search engine optimization services?',
-                a: 'Organic search engine optimization services are the activities that improve a website\'s unpaid visibility in search results — as distinct from paid ads. They include technical SEO (crawlability, page speed, structured data), on-page SEO (titles, content relevance, internal linking), off-page SEO (backlinks and domain authority), content strategy (topically authoritative pages matched to what your customers search for), and increasingly, AEO and GEO to capture AI-generated answer placements. Organic SEO results don\'t stop when a budget runs out — they compound over time.',
-              },
-              {
-                q: 'How much do professional SEO services cost?',
-                a: 'Professional SEO services pricing depends on your market\'s competitiveness, the current state of your website\'s technical foundation, and the scope of content and link work required. Vareweb\'s SEO engagements typically start from $1,500 per month for focused local SEO campaigns and scale upward for enterprise, multi-location, or high-competition programs. Every engagement is scoped and quoted after an initial audit so you know exactly what you\'re paying for before signing anything — no retainer commitments before we\'ve reviewed your actual situation.',
+                q: 'Can you fix a previous SEO penalty or ranking drop?',
+                a: 'Yes. We start every recovery engagement with a full technical and backlink audit to identify the cause — whether that\'s a manual action, an algorithm update, or a technical regression — before building a remediation plan.',
               },
             ].map((faq, i) => (
               <div key={i} className="seo-fade py-2">
