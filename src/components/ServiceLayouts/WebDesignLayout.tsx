@@ -336,7 +336,7 @@ export default function WebDesignLayout({ service }: { service: ServiceData }) {
               <div className="rounded-2xl border border-gray-200 dark:border-white/[0.08] overflow-hidden">
                 <div className="grid grid-cols-2 divide-x divide-gray-200 dark:divide-white/[0.06]">
                   <div className="px-6 py-4"><span className="text-black/70 dark:text-white/70 text-xs font-black uppercase tracking-[0.15em]">Template Sites</span></div>
-                  <div className="px-6 py-4"><span className="text-violet-500 text-xs font-black uppercase tracking-[0.15em]">Custom by VareWeb</span></div>
+                  <div className="px-6 py-4"><span className="text-violet-500 text-xs font-black uppercase tracking-[0.15em]">Custom by Vareweb</span></div>
                 </div>
                 {[
                   ['Shared layouts used by thousands', 'One-of-a-kind design, built from scratch'],

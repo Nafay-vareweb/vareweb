@@ -204,7 +204,6 @@ html:not(.js-ready) .opacity-0 {
     overflow-x: clip;
     width: 100%;
     -webkit-tap-highlight-color: transparent;
-    font-size: 16px;
   }
 
   body {
@@ -227,7 +226,7 @@ html:not(.js-ready) .opacity-0 {
   h5,
   h6 {
     @apply text-foreground;
-    font-weight: 700;
+    font-weight: bold;
     letter-spacing: -0.025em;
   }
 

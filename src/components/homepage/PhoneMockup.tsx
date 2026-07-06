@@ -44,7 +44,7 @@ function AIChatScreen({messages,isTyping}:{messages:{role:string;text:string}[];
     <div className="w-full h-full bg-gradient-to-b from-[#0a0118] via-[#120826] to-[#0a0118] flex flex-col">
       <div className="flex items-center gap-3 px-4 pt-10 pb-3 border-b border-white/10 bg-white/[0.02]">
         <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#EC008C] to-[#633585] flex items-center justify-center"><Bot className="w-4 h-4 text-white" /></div>
-        <div><p className="text-white text-xs font-bold">VareWeb AI</p><div className="flex items-center gap-1"><span className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse" /><span className="text-[9px] text-green-400">Online</span></div></div>
+        <div><p className="text-white text-xs font-bold">Vareweb AI</p><div className="flex items-center gap-1"><span className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse" /><span className="text-[9px] text-green-400">Online</span></div></div>
       </div>
       <div ref={ref} className="flex-1 px-4 py-4 space-y-3 overflow-y-auto hide-scrollbar">
         {messages.map((m,i)=>(
@@ -67,8 +67,8 @@ function GoogleSEOScreen() {
       <div className="px-4 pt-10 pb-3"><div className="flex items-center gap-2 px-4 py-2.5 bg-white/[0.06] rounded-full border border-white/10"><Search className="w-3 h-3 text-white/40" /><span className="text-white/50 text-[11px]">best digital agency</span></div></div>
       <div className="px-4 py-3 space-y-3">
         <div className="bg-gradient-to-br from-[#633585]/20 to-[#EC008C]/10 border border-[#633585]/30 rounded-2xl p-4">
-          <div className="flex items-center gap-2 mb-2"><span className="text-[8px] font-black uppercase text-green-400 bg-green-400/10 px-2 py-0.5 rounded-full border border-green-400/20">✓ #1</span><span className="text-[9px] text-white/40">vareweb.com</span></div>
-          <p className="text-[#EC008C] font-bold text-sm mb-1">VareWeb — Premium Digital Agency</p>
+          <div className="flex items-center gap-2 mb-2"><span className="text-[8px] font-black uppercase text-green-400 bg-green-400/10 px-2 py-0.5 rounded-full border border-green-400/20">✓ #1</span><span className="text-[9px] text-white/40">Vareweb.com</span></div>
+          <p className="text-[#EC008C] font-bold text-sm mb-1">Vareweb — Premium Digital Agency</p>
           <p className="text-white/40 text-[10px]">Award-winning web design, SEO & automation.</p>
           <div className="flex items-center gap-1 mt-2">{[1,2,3,4,5].map(s=><Star key={s} className="w-3 h-3 text-yellow-400 fill-yellow-400" />)}<span className="text-[9px] text-white/40 ml-1">5.0</span></div>
         </div>
@@ -152,7 +152,7 @@ function WebsiteTemplateScreen() {
             {[1, 2, 3].map(i => <div key={i} className="w-5 h-5 rounded-full bg-white/5 flex items-center justify-center border border-white/10"><div className="w-2 h-2 rounded-full bg-white/20" /></div>)}
           </div>
         </div>
-        <p className="text-[8px] text-white/30 text-center">© 2026 VareWeb. All rights reserved.</p>
+        <p className="text-[8px] text-white/30 text-center">© 2026 Vareweb. All rights reserved.</p>
       </div>
     </div>
   );
@@ -222,7 +222,7 @@ function GHLDashboardScreen() {
             <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-[#EC008C] to-[#633585] flex items-center justify-center text-[10px] font-bold">JD</div>
             <div>
               <p className="text-[10px] font-bold">New Lead: John Doe</p>
-              <p className="text-[8px] text-white/40">Source: VareWeb Form</p>
+              <p className="text-[8px] text-white/40">Source: Vareweb Form</p>
             </div>
             <div className="ml-auto w-7 h-7 rounded-full bg-[#EC008C]/10 flex items-center justify-center"><MessageCircle className="w-3.5 h-3.5 text-[#EC008C]" /></div>
           </div>
@@ -254,7 +254,7 @@ export default function PhoneMockup() {
   useEffect(()=>{
     if(active!==1) return;
     const allMsgs = [
-      {role:'user',text:'How can VareWeb help my business?'},
+      {role:'user',text:'How can Vareweb help my business?'},
       {role:'ai',text:'We build high-converting websites and boost SEO rankings to drive 10x more leads.'},
       {role:'user',text:'How fast can you deliver?'},
       {role:'ai',text:'Most projects launch within 2-4 weeks! 🚀'},
@@ -291,8 +291,8 @@ export default function PhoneMockup() {
     <div className="relative flex items-center justify-center">
       <div className="absolute w-[320px] h-[500px] bg-gradient-to-br from-[#EC008C]/30 via-[#633585]/20 to-transparent rounded-full blur-[100px] opacity-60 animate-pulse" />
       <div className="relative z-10">
-        <button onClick={()=>goTo((active-1+total)%total)} className="absolute -left-12 top-1/2 -translate-y-1/2 z-30 w-8 h-8 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center text-white/70 hover:text-white hover:bg-white/20 transition-all" aria-label="Previous"><ChevronLeft className="w-4 h-4" /></button>
-        <button onClick={()=>goTo((active+1)%total)} className="absolute -right-12 top-1/2 -translate-y-1/2 z-30 w-8 h-8 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center text-white/70 hover:text-white hover:bg-white/20 transition-all" aria-label="Next"><ChevronRight className="w-4 h-4" /></button>
+        <button onClick={()=>goTo((active-1+total)%total)} className="absolute -left-12 top-1/2 -translate-y-1/2 z-30 w-8 h-8 rounded-full dark:bg-white/10 bg-black backdrop-blur-md border border-white/20 flex items-center justify-center text-white dark:hover:text-white dark:hover:bg-white/20 hover:bg-black/80 transition-all" aria-label="Previous"><ChevronLeft className="w-4 h-4" /></button>
+        <button onClick={()=>goTo((active+1)%total)} className="absolute -right-12 top-1/2 -translate-y-1/2 z-30 w-8 h-8 rounded-full dark:bg-white/10 bg-black backdrop-blur-md border border-white/20 flex items-center justify-center text-white dark:hover:text-white dark:hover:bg-white/20 hover:bg-black/80 transition-all" aria-label="Next"><ChevronRight className="w-4 h-4" /></button>
         <div className="relative w-[260px] sm:w-[280px] h-[520px] sm:h-[560px] bg-[#1a1a2e] rounded-[44px] border-[3px] border-white/15 shadow-[0_20px_60px_rgba(0,0,0,0.15)] dark:shadow-[0_20px_60px_rgba(0,0,0,0.5)] overflow-hidden" style={{boxShadow:'0 25px 80px rgba(0,0,0,0.5), 0 0 60px rgba(99,53,133,0.3), inset 0 1px 0 rgba(255,255,255,0.1)'}}>
           <div className="absolute top-2 left-1/2 -translate-x-1/2 w-[100px] h-[28px] bg-black rounded-full z-20" />
           <div className="absolute inset-0 bg-gradient-to-br from-white/[0.08] via-transparent to-transparent pointer-events-none z-10 rounded-[44px]" />
@@ -310,7 +310,7 @@ export default function PhoneMockup() {
           <div className="absolute bottom-2 left-1/2 -translate-x-1/2 w-[100px] h-1 bg-white/30 rounded-full z-20" />
         </div>
         <div className="flex justify-center gap-2 mt-5">
-          {[0,1,2,3,4].map(i=><button key={i} onClick={()=>goTo(i)} className={`h-2 rounded-full transition-all duration-500 ${i===active?'w-7 bg-gradient-to-r from-[#EC008C] to-[#633585]':'w-2 bg-white/20 hover:bg-white/40'}`} aria-label={`Screen ${i+1}`} />)}
+          {[0,1,2,3,4].map(i=><button key={i} onClick={()=>goTo(i)} className={`h-2 rounded-full transition-all duration-500 ${i===active?'w-7 bg-gradient-to-r from-[#EC008C] to-[#633585]':'w-2 dark:bg-white/60 bg-black hover:bg-black/80 dark:hover:bg-white/40'}`} aria-label={`Screen ${i+1}`} />)}
         </div>
       </div>
     </div>

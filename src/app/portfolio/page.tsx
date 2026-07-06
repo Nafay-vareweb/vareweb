@@ -73,7 +73,7 @@ const clientLogos = [
 function SectionLabel({ children }: { children: React.ReactNode }) {
   return (
     <span className="inline-flex items-center px-4 py-1.5 rounded-full glass-effect text-black/90 dark:text-white/90 text-sm font-medium">
-      <Sparkles className="w-4 h-4 mr-1.5 text-vare-gold" />
+      <Sparkles className="w-4 h-4 mr-1.5 text-vare-purple" />
       {children}
     </span>
   );
@@ -332,12 +332,12 @@ function PortfolioContent() {
 
           <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <span className="hero-anim inline-flex items-center px-4 py-2 rounded-full bg-gray-100 dark:bg-white/10 border border-gray-200 dark:border-white/10 text-black/70 dark:text-white/90 text-sm font-medium mb-8 opacity-0">
-              <Sparkles className="w-4 h-4 mr-2 text-vare-gold" />
+              <Sparkles className="w-4 h-4 mr-2 text-vare-purple" />
               Our Creative Work
             </span>
             <h1 className="hero-anim text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold text-black dark:text-white mb-6 opacity-0 leading-tight">
               Portfo
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-gold via-yellow-300 to-vare-gold">lio</span>
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-pink">lio</span>
             </h1>
             <p className="hero-anim max-w-3xl mx-auto text-lg sm:text-xl text-black/50 dark:text-white/70 leading-relaxed mb-10 opacity-0">
               Showcasing our finest designs, digital products, and latest projects.
@@ -598,11 +598,11 @@ function PortfolioContent() {
           <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-16">
               <span className="inline-flex items-center px-4 py-1.5 rounded-full glass-effect text-black/90 dark:text-white/90 text-sm font-medium mb-6">
-                <TrendingUp className="w-4 h-4 mr-1.5 text-vare-gold" />
+                <TrendingUp className="w-4 h-4 mr-1.5 text-vare-purple" />
                 Our Impact
               </span>
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-black dark:text-white mb-4">
-                Results That <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-gold to-yellow-300">Speak</span>
+                Results That <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-pink">Speak</span>
               </h2>
               <p className="max-w-2xl mx-auto text-black/60 dark:text-white/60 text-lg">
                 Numbers don&apos;t lie. Here&apos;s the impact we&apos;ve created for our clients worldwide.
@@ -613,21 +613,21 @@ function PortfolioContent() {
               {stats.map((stat, idx) => (
                 <div
                   key={stat.label}
-                  className="stat-item relative flex flex-col items-center justify-center p-10 rounded-3xl glass-card-accent hover:bg-gray-50 dark:hover:bg-white/[0.08] transition-all duration-500 group border border-gray-200 dark:border-white/[0.1] hover:border-vare-gold/30 hover:-translate-y-2"
+                  className="stat-item relative flex flex-col items-center justify-center p-10 rounded-3xl glass-card-accent hover:bg-gray-50 dark:hover:bg-white/[0.08] transition-all duration-500 group border border-gray-200 dark:border-white/[0.1] hover:border-vare-purple/30 hover:-translate-y-2"
                 >
                   {/* Glowing background accent */}
-                  <div className="absolute inset-0 bg-gradient-to-b from-vare-gold/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-3xl" />
+                  <div className="absolute inset-0 bg-gradient-to-b from-vare-pink/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-3xl" />
 
-                  <div className="relative z-10 w-20 h-20 rounded-2xl bg-gray-50 dark:bg-white/5 flex items-center justify-center text-vare-gold mb-8 group-hover:scale-110 group-hover:bg-gray-100 dark:group-hover:bg-white/10 transition-all duration-500 border border-gray-200 dark:border-white/10 group-hover:border-vare-gold/40">
+                  <div className="relative z-10 w-20 h-20 rounded-2xl bg-gray-50 dark:bg-white/5 flex items-center justify-center text-vare-purple mb-8 group-hover:scale-110 group-hover:bg-gray-100 dark:group-hover:bg-white/10 transition-all duration-500 border border-gray-200 dark:border-white/10 group-hover:border-vare-purple/40">
                     {stat.icon}
                   </div>
 
                   <div className="relative z-10 text-5xl sm:text-6xl font-bold text-black dark:text-white mb-3 tracking-tight">
-                    {stat.prefix && <span className="text-vare-gold mr-1">{stat.prefix}</span>}
+                    {stat.prefix && <span className="text-vare-purple mr-1">{stat.prefix}</span>}
                     <span className="counter-value" data-target={stat.value}>
                       0
                     </span>
-                    <span className="text-vare-gold">{stat.suffix}</span>
+                    <span className="text-vare-purple">{stat.suffix}</span>
                   </div>
 
                   <p className="relative z-10 text-black/60 dark:text-white/60 text-base font-semibold uppercase tracking-widest text-center">
@@ -635,7 +635,7 @@ function PortfolioContent() {
                   </p>
 
                   {/* Corner accent */}
-                  <div className="absolute top-4 right-4 w-8 h-8 border-t border-r border-white/0 group-hover:border-vare-gold/20 transition-all duration-500 rounded-tr-lg" />
+                  <div className="absolute top-4 right-4 w-8 h-8 border-t border-r border-white/0 group-hover:border-vare-purple/20 transition-all duration-500 rounded-tr-lg" />
                 </div>
               ))}
             </div>

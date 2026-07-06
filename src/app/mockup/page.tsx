@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Send, ChevronDown } from 'lucide-react';
+import { submitMockupForm } from '@/lib/formHandlers';
 gsap.registerPlugin(ScrollTrigger);
 
 export default function MockupDesignPage() {
@@ -49,30 +50,28 @@ export default function MockupDesignPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
-    try {
-      const res = await fetch('/api/mockup', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(formData) });
-      if (res.ok) {
-        setSubmitted(true);
-        setFormData({
-          businessDescription: '',
-          websitePurpose: [],
-          existingWebsite: '',
-          targetAudience: '',
-          primaryAction: [],
-          pagesNeeded: [],
-          contentReady: '',
-          brandGuide: '',
-          referenceWebsites: '',
-          designStyle: '',
-          graphicsNeeded: '',
-          socialMedia: '',
-          additionalInfo: '',
-          fullName: '',
-          email: '',
-          phone: '',
-        });
-      }
-    } catch (error) { console.error('Error:', error); }
+    const result = await submitMockupForm(formData);
+    if (result.ok) {
+      setSubmitted(true);
+      setFormData({
+        businessDescription: '',
+        websitePurpose: [],
+        existingWebsite: '',
+        targetAudience: '',
+        primaryAction: [],
+        pagesNeeded: [],
+        contentReady: '',
+        brandGuide: '',
+        referenceWebsites: '',
+        designStyle: '',
+        graphicsNeeded: '',
+        socialMedia: '',
+        additionalInfo: '',
+        fullName: '',
+        email: '',
+        phone: '',
+      });
+    }
     setLoading(false);
   };
 

@@ -11,12 +11,12 @@ export async function generateMetadata({
 
   if (!item) {
     return {
-      title: 'Case Study Not Found | VareWeb',
+      title: 'Case Study Not Found | Vareweb',
       description: 'The requested portfolio case study could not be found.',
     };
   }
 
-  const title = `${item.title} — Case Study | VareWeb`;
+  const title = `${item.title} — Case Study | Vareweb`;
   const description =
     item.description && item.description.length > 10
       ? item.description
@@ -26,18 +26,18 @@ export async function generateMetadata({
     title,
     description,
     alternates: {
-      canonical: `https://vareweb.com/portfolio/${item.slug}`,
+      canonical: `https://Vareweb.com/portfolio/${item.slug}`,
     },
     openGraph: {
       title,
       description,
-      url: `https://vareweb.com/portfolio/${item.slug}`,
+      url: `https://Vareweb.com/portfolio/${item.slug}`,
       type: 'article',
       locale: 'en_US',
-      siteName: 'VareWeb',
+      siteName: 'Vareweb',
       images: item.gallery && item.gallery.length > 0
         ? [{ url: item.gallery[0], width: 1200, height: 630, alt: item.title }]
-        : [{ url: '/vareweb-logo.png', width: 1200, height: 630, alt: item.title }],
+        : [{ url: '/Vareweb-logo.png', width: 1200, height: 630, alt: item.title }],
     },
     twitter: {
       card: 'summary_large_image',

@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -14,7 +14,7 @@ const videoTestimonials = [
   {
     name: 'Lisa Jo Davis',
     role: 'Founder, Healing Light With Lisa Jo',
-    quote: 'VareWeb transformed our online presence completely. Our conversion rates doubled within the first month of launching the new site.',
+    quote: 'Vareweb transformed our online presence completely. Our conversion rates doubled within the first month of launching the new site.',
     gradient: 'from-purple-500 to-indigo-600',
     videoUrl: 'https://res.cloudinary.com/dahmphiup/video/upload/v1775840925/lisa-jo-davis-review_aey8d0.mp4',
     thumbnailImage: 'https://res.cloudinary.com/dahmphiup/image/upload/v1775842368/Untitled_2_b19sk4.webp',
@@ -23,7 +23,7 @@ const videoTestimonials = [
   {
     name: 'Rachel Kennard',
     role: 'Co-founder, Exotic Dent Works',
-    quote: 'The team at VareWeb understood our vision perfectly. They delivered a website that exceeded all our expectations.',
+    quote: 'The team at Vareweb understood our vision perfectly. They delivered a website that exceeded all our expectations.',
     gradient: 'from-blue-500 to-teal-500',
     videoUrl: 'https://res.cloudinary.com/dahmphiup/video/upload/v1775840971/Webiste-Review-Vareweb_xpxdq4.mp4',
     thumbnailImage: 'https://res.cloudinary.com/dahmphiup/image/upload/v1775842368/Poster_t5l9wy.webp',
@@ -32,7 +32,7 @@ const videoTestimonials = [
   {
     name: 'Jarmaine Parris',
     role: 'Founder, StyleHub',
-    quote: 'Working with VareWeb was the best investment we made for our brand. The ROI has been incredible.',
+    quote: 'Working with Vareweb was the best investment we made for our brand. The ROI has been incredible.',
     gradient: 'from-teal-400 to-emerald-500',
     videoUrl: 'https://res.cloudinary.com/dahmphiup/video/upload/v1775840959/client-review_qkmuzs.mp4',
     thumbnailImage: 'https://res.cloudinary.com/dahmphiup/image/upload/v1775842369/frame-1-6_ppejbp.png',
@@ -41,7 +41,7 @@ const videoTestimonials = [
   {
     name: 'Tony Kennard',
     role: 'Co-founder, Exotic Dent Works',
-    quote: 'Their technical expertise combined with creative design skills makes VareWeb stand out from every other agency we\'ve worked with.',
+    quote: 'Their technical expertise combined with creative design skills makes Vareweb stand out from every other agency we\'ve worked with.',
     gradient: 'from-orange-500 to-red-500',
     videoUrl: 'https://res.cloudinary.com/dahmphiup/video/upload/v1775840962/uri_ifs___V_o8R7B_lFsXs6X-6wLepRp3U3oQR4Lb1mu2ndNiCCZyk_e5748p.mp4',
     thumbnailImage: 'https://res.cloudinary.com/dahmphiup/image/upload/v1775842370/tony_osxvwr.png',
@@ -50,7 +50,7 @@ const videoTestimonials = [
   {
     name: 'Todd Garner',
     role: 'Co-founder, Viara Journeys',
-    quote: 'From concept to launch, VareWeb was professional, responsive, and delivered beyond what we imagined possible.',
+    quote: 'From concept to launch, Vareweb was professional, responsive, and delivered beyond what we imagined possible.',
     gradient: 'from-pink-500 to-purple-500',
     videoUrl: 'https://res.cloudinary.com/dahmphiup/video/upload/v1775840936/Todd-Garner-Review_neylgu.mp4',
     thumbnailImage: 'https://res.cloudinary.com/dahmphiup/image/upload/v1775842368/Untitled-4_epbgn8.webp',
@@ -59,7 +59,7 @@ const videoTestimonials = [
   {
     name: 'Tiya Hopewell Cooper',
     role: 'Owner, Thompson Restaurants',
-    quote: 'Our online orders increased by 300% after VareWeb redesigned our website. Absolutely phenomenal work.',
+    quote: 'Our online orders increased by 300% after Vareweb redesigned our website. Absolutely phenomenal work.',
     gradient: 'from-indigo-500 to-blue-600',
     videoUrl: 'https://res.cloudinary.com/dahmphiup/video/upload/v1775840937/WhatsApp-Video-2025-11-22-at-01.11.35_567e97a3_ifyjnw.mp4',
     thumbnailImage: 'https://res.cloudinary.com/dahmphiup/image/upload/v1775842368/frame-1_7_ogum5g.png',
@@ -68,7 +68,7 @@ const videoTestimonials = [
   {
     name: 'Bob Bowden',
     role: 'Founder Dino West Aventures',
-    quote: 'Our online orders increased by 300% after VareWeb redesigned our website. Absolutely phenomenal work.',
+    quote: 'Our online orders increased by 300% after Vareweb redesigned our website. Absolutely phenomenal work.',
     gradient: 'from-indigo-500 to-blue-600',
     videoUrl: 'https://res.cloudinary.com/dahmphiup/video/upload/v1775840924/dino-west-review_lf3byr.mp4',
     thumbnailImage: 'https://res.cloudinary.com/dahmphiup/image/upload/v1775842368/dino-west-review_q8gueu.jpg',
@@ -77,7 +77,7 @@ const videoTestimonials = [
   {
     name: 'Peggie Smith',
     role: 'Founder ArtisticCreations',
-    quote: 'Our online orders increased by 300% after VareWeb redesigned our website. Absolutely phenomenal work.',
+    quote: 'Our online orders increased by 300% after Vareweb redesigned our website. Absolutely phenomenal work.',
     gradient: 'from-indigo-500 to-blue-600',
     videoUrl: 'https://res.cloudinary.com/dahmphiup/video/upload/v1775843185/you_how_Vareweb_has_1_1_wdab1l.mp4',
     thumbnailImage: 'https://res.cloudinary.com/dahmphiup/image/upload/v1775842993/peggi_iqldfi.webp',
@@ -138,14 +138,14 @@ const videoTestimonials = [
           {/* Section Header */}
           <div ref={headerRef} className="text-center mb-20 opacity-0">
             <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-vare-purple/10 text-[#FF48A5] text-xs font-bold uppercase tracking-widest mb-6 border border-gray-200 dark:border-white/[0.08]">
-              <Quote className="w-4 h-4 mr-2 text-vare-gold" />
+              <Quote className="w-4 h-4 mr-2 text-vare-purple" />
               Social Proof
             </span>
             <h2 className="text-3xl sm:text-5xl font-bold text-black dark:text-white mb-6">
-              Client Video <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#EC008C] to-[#FF48A5]">Reviews</span>
+             Real Owners. Real Names. <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#EC008C] to-[#FF48A5]">Real Results.</span>
             </h2>
-            <p className="text-gray-700 dark:text-white/60 max-w-2xl mx-auto text-lg leading-relaxed">
-              Real stories from business leaders who scaled with VareWeb
+            <p className="text-gray-700  dark:text-white/60 max-w-2xl mx-auto text-lg leading-relaxed">
+             Every quote below is attributed to a named business owner we've worked with, and video testimonials are available on request. We'd rather show you proof than ask you to take our word for it.
             </p>
           </div>
 
@@ -162,7 +162,7 @@ const videoTestimonials = [
                 onClick={() => handleVideoClick(video)}
                 onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') handleVideoClick(video); }}
               >
-                <div className="relative h-full rounded-[32px] overflow-hidden border border-gray-200 dark:border-white/[0.08] bg-white dark:bg-white/[0.04] transition-all duration-500 hover:border-gray-300 dark:hover:border-white/10 hover:shadow-2xl hover:shadow-purple-500/10">
+                <div className="relative h-full rounded-[22px] overflow-hidden border border-gray-200 dark:border-white/[0.08] bg-white dark:bg-white/[0.04] transition-all duration-500 hover:border-gray-300 dark:hover:border-white/10 hover:shadow-2xl hover:shadow-purple-500/10">
                   {/* Vertical Thumbnail Area (9:16) */}
                   <div className="relative aspect-[9/16] overflow-hidden bg-gradient-to-br from-[#1a1128] to-[#0a0612]">
                     {/* Thumbnail Image */}

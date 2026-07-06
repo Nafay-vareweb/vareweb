@@ -14,7 +14,7 @@ import VideoReviewsSection from '@/components/homepage/VideoReviewsSection';
 import TestimonialsSection from '@/components/homepage/TestimonialsSection';
 import BlogSection from '@/components/homepage/BlogSection';
 import FAQTestimonialsSection from '@/components/homepage/FAQTestimonialsSection';
-import OffersSection from '@/components/homepage/OffersSection';
+/* import OffersSection from '@/components/homepage/OffersSection'; */
 import ContactSection from '@/components/homepage/ContactSection';
 import CTABannerSection from '@/components/homepage/CTABannerSection';
 import { getPublishedBlogPosts } from '@/lib/blog';
@@ -42,7 +42,7 @@ export default async function HomePage() {
         <GraphicSection />
         <TestimonialsSection />
         <FAQTestimonialsSection />
-        <OffersSection />
+        {/* <OffersSection /> */}
         <BlogSection posts={posts} />
         <ContactSection />
         <CTABannerSection />

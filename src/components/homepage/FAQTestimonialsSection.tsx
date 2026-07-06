@@ -31,16 +31,16 @@ export default function FAQTestimonialsSection() {
 
         <div className="space-y-3">
           {faqs.map((faq, i) => (
-            <div key={i} className={`rounded-2xl border transition-all duration-300 ${openIdx === i ? 'bg-white dark:bg-white/[0.04] border-vare-purple/20 shadow-sm' : 'bg-white dark:bg-white/[0.04] border-gray-200 dark:border-white/[0.08] hover:border-gray-300 dark:hover:border-white/10'}`}>
+            <div key={i} className={`rounded-2xl border transition-all duration-300 ${openIdx === i ? 'bg-white dark:bg-white/[0.04] border-vare-purple shadow-sm' : 'bg-white dark:bg-white/[0.04] border-black dark:border-white/[0.08] hover:border-black/60 dark:hover:border-white/10'}`}>
               <button
                 onClick={() => setOpenIdx(openIdx === i ? null : i)}
                 className="w-full flex items-center justify-between gap-4 px-6 py-5 text-left"
               >
-                <span className={`text-[15px] font-semibold transition-colors ${openIdx === i ? 'text-black dark:text-white' : 'text-gray-700 dark:text-white/75'}`}>{faq.q}</span>
+                <span className={`text-[16px] font-semibold transition-colors ${openIdx === i ? 'text-black dark:text-white' : 'text-gray-700 dark:text-white/75'}`}>{faq.q}</span>
                 <ChevronDown className={`w-4 h-4 text-vare-purple flex-shrink-0 transition-transform duration-300 ${openIdx === i ? 'rotate-180' : ''}`} />
               </button>
               <div className={`overflow-hidden transition-all duration-400 ${openIdx === i ? 'max-h-48 opacity-100' : 'max-h-0 opacity-0'}`}>
-                <p className="px-6 pb-5 text-gray-600 dark:text-white/55 text-[14px] leading-[1.75]">{faq.a}</p>
+                <p className="px-6 pb-5 text-gray-600 dark:text-white/55 text-[16px] leading-[1.75]">{faq.a}</p>
               </div>
             </div>
           ))}

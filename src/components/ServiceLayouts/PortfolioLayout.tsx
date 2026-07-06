@@ -261,7 +261,7 @@ export default function PortfolioLayout({ service }: { service: ServiceData }) {
                       </section>
 
                             <footer className="mt-4 text-xs p-2 rounded" onClick={() => setSelectedRegion('footer')} style={{ color: regionColors.footer ?? 'rgba(255,255,255,0.4)', fontFamily: regionFonts.footer?.fontFamily ?? fontFamily, fontSize: `${regionFonts.footer?.fontSize ?? fontSize}px` }}>
-                        © VareWeb — Interactive Wireframe
+                        © Vareweb — Interactive Wireframe
                       </footer>
                     </div>
                   </div>
@@ -311,7 +311,7 @@ export default function PortfolioLayout({ service }: { service: ServiceData }) {
                     </section>
 
                     <footer className="mt-6 text-xs p-2 rounded" onClick={() => setSelectedRegion('footer')} style={{ color: regionColors.footer ?? 'rgba(255,255,255,0.4)' }}>
-                      © VareWeb — Interactive Wireframe
+                      © Vareweb — Interactive Wireframe
                     </footer>
                     <div className="absolute bottom-10 left-6 right-6 flex justify-center gap-4">
                       <button className="px-4 py-1 rounded-full bg-white/6 text-sm font-black" style={{ border: `1px solid ${accent}` }}>Preview</button>
@@ -356,7 +356,7 @@ export default function PortfolioLayout({ service }: { service: ServiceData }) {
                     </section>
 
                     <footer className="mt-6 text-xs p-2 rounded" onClick={() => setSelectedRegion('footer')} style={{ color: regionColors.footer ?? 'rgba(255,255,255,0.4)' }}>
-                      © VareWeb — Interactive Wireframe
+                      © Vareweb — Interactive Wireframe
                     </footer>
                   </div>
                     <div className="absolute bottom-6 left-8 right-8 flex justify-center gap-4">

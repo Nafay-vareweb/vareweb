@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import gsap from 'gsap';
@@ -6,7 +6,6 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowRight, Award, Sparkles, Tag } from 'lucide-react';
 import dynamic from 'next/dynamic';
 import { useTheme } from 'next-themes';
-import Magnetic from './Magnetic';
 const PhoneMockup = dynamic(() => import('./PhoneMockup'), { ssr: true });
 const AnimatedDiscountModal = dynamic(() => import('../AnimatedDiscountModal'), { ssr: true});
 
@@ -20,7 +19,6 @@ export default function HeroSection() {
   const badgeRef = useRef<HTMLDivElement>(null);
   const phoneRef = useRef<HTMLDivElement>(null);
   const trustRef = useRef<HTMLDivElement>(null);
-  const [typedText, setTypedText] = useState('Growth');
   const [phase, setPhase] = useState<'idle'|'typing'|'done'>('idle');
   const [modalOpen, setModalOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
@@ -44,35 +42,7 @@ export default function HeroSection() {
 
   useEffect(() => setMounted(true), []);
 
-  // Typing effect
-  useEffect(() => {
-    const words = ['Growth', 'Success', 'Innovation', 'Results'];
-    let wordIdx = 0, running = true;
-    const cycle = () => {
-      if (!running) return;
-      const word = words[wordIdx];
-      setPhase('typing');
-      let ti = 0;
-      const typeInt = setInterval(() => {
-        if (!running) { clearInterval(typeInt); return; }
-        ti++; setTypedText(word.slice(0, ti));
-        if (ti >= word.length) {
-          clearInterval(typeInt); setPhase('done');
-          setTimeout(() => {
-            if (!running) return;
-            let ei = word.length;
-            const eraseInt = setInterval(() => {
-              if (!running) { clearInterval(eraseInt); return; }
-              ei--; setTypedText(word.slice(0, ei));
-              if (ei <= 0) { clearInterval(eraseInt); wordIdx = (wordIdx + 1) % words.length; setTimeout(() => { if (running) cycle(); }, 400); }
-            }, 50);
-          }, 2500);
-        }
-      }, 100);
-    };
-    const t = setTimeout(cycle, 2000);
-    return () => { running = false; clearTimeout(t); };
-  }, []);
+
 
   return (
     <section id="hero" ref={sectionRef} className="relative min-h-screen flex items-center overflow-hidden pt-32 sm:pt-40" style={{ background: mounted && resolvedTheme === 'dark' ? 'linear-gradient(135deg, #1a0a2e 0%, #2d1252 40%, #633585 100%)' : 'linear-gradient(135deg, #f8f6ff 0%, #ede5ff 40%, #e0d4f5 100%)' }}>
@@ -81,20 +51,20 @@ export default function HeroSection() {
           <button
             type="button"
             onClick={() => setModalOpen(true)}
-            className="group relative flex h-[300px] w-12 flex-col items-center justify-center gap-3 rounded-r-2xl rounded-l-none bg-gradient-to-b from-[#EC008C] to-[#633585] text-white font-black cursor-pointer shadow-[0_0_40px_rgba(236,0,140,0.3)] overflow-hidden transition-all hover:shadow-[0_0_60px_rgba(236,0,140,0.45)]"
+            className="group relative flex h-[350px] w-12 flex-col items-center justify-center gap-3 rounded-r-2xl rounded-l-none bg-gradient-to-b from-[#EC008C] to-[#633585] text-white font-black cursor-pointer shadow-[0_0_40px_rgba(236,0,140,0.3)] overflow-hidden transition-all hover:shadow-[0_0_60px_rgba(236,0,140,0.45)]"
           >
             <div className="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-10 transition-opacity duration-300" />
-            <span className="relative z-10 text-[10px] uppercase tracking-[0.4em] text-white/80 text-center" style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)' }}>Limited Offer</span>
-            <span className="relative z-10 text-[11px] font-black uppercase tracking-[0.2em] text-white/90 text-center" style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)' }}>Claim 30% OFF</span>
-            <Sparkles className="relative z-10 w-4 h-4 text-amber-300 animate-pulse" />
+            <span className="relative z-10 text-[8px] uppercase tracking-[0.4em] text-white/80 text-center" style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)' }}>Limited Offer</span>
+            <span className="relative z-10 text-[8px] font-black uppercase tracking-[0.2em] text-white/90 text-center" style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)' }}>Claim 30% OFF</span>
+            <Sparkles className="relative z-10 w-4 h-4 text-vare-pink animate-pulse" />
           </button>
       </div>
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-2 mt-6 w-full [@media(width:1024px)]:px-10 pb-20 lg:pb-8">
-        <div className="grid grid-cols-1 xl:grid-cols-2 gap-10 xl:gap-16 items-center">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-0 mt-6 w-full [@media(width:1024px)]:px-10 pb-20 lg:pb-8">
+        <div className="grid grid-cols-1 xl:grid-cols-2 gap-10 xl:gap-2 items-center">
           {/* Left Column */}
-          <div className="text-left">
+          <div className="text-left"> 
             <div ref={badgeRef} className="mb-8 opacity-0 flex flex-wrap gap-4 items-center">
-              <span className="inline-flex items-center space-x-2 px-4 py-2 rounded-full bg-black/[0.05] dark:bg-white/[0.08] backdrop-blur-sm border border-black/[0.08] dark:border-white/[0.12] text-black/80 dark:text-white/90 text-sm">
+              <span className="inline-flex items-center space-x-2 px-4 py-2 rounded-full bg-black/[0.05] dark:bg-white/[0.08] backdrop-blur-sm border border-black/[0.08] dark:border-white/[0.12] text-black/80 dark:text-white/90 text-[0.8em]">
                 <Award className="w-4 h-4 text-[#EC008C]" />
                 <span>Web Design • Digital Marketing • GoHighLevel Automation — Dallas, TX</span>
                 <Sparkles className="w-3 h-3 text-[#EC008C]" />
@@ -103,7 +73,6 @@ export default function HeroSection() {
 
             {/* Discount Bar */}
             <div className="mb-6">
-              <Magnetic strength={0.15}>
                 <button
                   type="button"
                   onClick={() => setModalOpen(true)}
@@ -111,45 +80,33 @@ export default function HeroSection() {
                 >
                   <div className="absolute inset-0 bg-white/20 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-in-out" />
                   <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-2xl bg-gradient-to-r from-[#EC008C] to-[#633585] -z-10" />
-                  <Tag className="w-5 h-5 text-amber-300 animate-bounce" />
+                  <Tag className="w-5 h-5 text-vare-pink animate-bounce" />
                   <span className="relative z-10 text-sm sm:text-base tracking-[0.1em] uppercase">Limited Offer: Claim 30% OFF</span>
                   <div className="relative z-10 flex items-center bg-white/10 px-2 py-0.5 rounded-md border border-white/20 ml-2">
-                    <Sparkles className="w-3 h-3 text-amber-300 animate-pulse" />
+                    <Sparkles className="w-3 h-3 text-vare-pink animate-pulse" />
                   </div>
                 </button>
-              </Magnetic>
             </div>
 
-            <h1 ref={headingRef} className="text-5xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-black dark:text-white leading-[1.05] mb-8 opacity-0 tracking-tight">
-              <span>Automated</span>
-              <span className="mt-2 relative block sm:inline-block sm:mt-2 sm:mx-2">
-                <span className="invisible block whitespace-nowrap">Innovation</span>
-                <span className="absolute left-0 top-0 inline-flex items-baseline text-transparent bg-clip-text bg-gradient-to-r from-[#EC008C] to-[#FF48A5] whitespace-nowrap">
-                  <span>{typedText}</span>
-                  <span className={`inline-block w-[3px] h-[0.85em] bg-[#EC008C] ml-1 ${phase === 'done' ? 'opacity-0' : 'animate-pulse'}`} />
-                </span>
-              </span>
-              <span className="mt-3 block">
-                <span>Meets Creative </span>
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#EC008C] to-[#633585]">Design</span>
+            <h1 ref={headingRef} className="text-[2rem] sm:text-5xl md:text-[3.5rem] lg:text-[3rem] xl:text-[3.2rem] font-black text-black dark:text-white leading-[1.1] mb-8 opacity-0 tracking-tight">
+              <span className="block">Websites That Convert.</span>
+              <span className="block">Marketing That Ranks.</span>
+              <span className="block">Automation That{' '}
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#EC008C] to-[#633585]">Never Sleeps.</span>
               </span>
             </h1>
 
             <p ref={subRef} className="max-w-xl text-base sm:text-lg text-black/60 dark:text-white/60 leading-relaxed mb-10 opacity-0">
-              We combine powerful automation with modern web design to create high-converting, visually stunning digital experiences that help your business grow faster.
+             Vareweb is a Dallas based agency that designs websites people trust, runs SEO and digital marketing that actually moves rankings, and installs GoHighLevel automation so every lead gets answered in minutes, not days. One team, accountable for the whole result, not just one piece of it.
             </p>
 
             <div ref={ctaRef} className="flex flex-col sm:flex-row gap-4 opacity-0">
-              <Magnetic strength={0.3}>
                 <Link href="/contact" className="group inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-white rounded-xl hover:shadow-2xl hover:shadow-[#EC008C]/25 transform hover:-translate-y-1 transition-all duration-300" style={{ background: 'linear-gradient(135deg, #EC008C, #633585)' }}>
                   Book a Call <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
                 </Link>
-              </Magnetic>
-              <Magnetic strength={0.3}>
                 <Link href="/portfolio" className="inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-black dark:text-white bg-black/5 dark:bg-white/10 backdrop-blur-sm border border-black/10 dark:border-white/20 rounded-xl hover:bg-black/10 dark:hover:bg-white/20 transform hover:-translate-y-1 transition-all duration-300">
                   View Work
                 </Link>
-              </Magnetic>
             </div>
 
             {/* Trust badges */}
@@ -162,11 +119,11 @@ export default function HeroSection() {
                   { url: 'https://res.cloudinary.com/dahmphiup/image/upload/v1776812740/01B77B-1_nqirtc.webp', alt: 'DesignRush', href: 'https://www.designrush.com/agency/profile/vareweb' },
                   { url: 'https://res.cloudinary.com/dahmphiup/image/upload/v1776812740/01B77B_yqigsn.webp', alt: 'Clutch', href: 'https://www.clutch.co/profile/vareweb' },
                 ].map(b => (
-                  <Magnetic key={b.alt} strength={0.2}>
+      
                     <a href={b.href} target="_blank" rel="noopener noreferrer" className="px-3 py-2 rounded-lg bg-black/[0.03] dark:bg-white/[0.06] border border-black/[0.06] dark:border-white/[0.08] hover:bg-black/[0.06] dark:hover:bg-white/[0.1] transition-colors">
                       <img src={b.url} alt={b.alt} className="w-28 h-auto rounded-sm" />
                     </a>
-                  </Magnetic>
+                 
                 ))}
               </div>
             </div>

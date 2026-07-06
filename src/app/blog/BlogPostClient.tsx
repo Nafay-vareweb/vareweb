@@ -101,9 +101,9 @@
 //                     {blog.authorName ? blog.authorName.charAt(0).toUpperCase() : 'V'}
 //                   </div>
 //                   <div className="flex-1 min-w-0">
-//                     <h3 className="text-lg font-bold text-black dark:text-white">{blog.authorName || 'VareWeb Team'}</h3>
+//                     <h3 className="text-lg font-bold text-black dark:text-white">{blog.authorName || 'Vareweb Team'}</h3>
 //                     <p className="text-black/70 dark:text-white/65 text-sm leading-relaxed mt-1 mb-4">
-//                       Expert contributor at VareWeb with deep knowledge in web design, SEO, and digital strategy. Helping brands grow through technology and creative solutions.
+//                       Expert contributor at Vareweb with deep knowledge in web design, SEO, and digital strategy. Helping brands grow through technology and creative solutions.
 //                     </p>
 //                     <div className="flex gap-2">
 //                       <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-blue-50 dark:bg-blue-500/10 border border-blue-200 dark:border-blue-500/20 text-blue-600 dark:text-blue-400 text-xs font-medium">
@@ -218,7 +218,8 @@ export default function BlogPostClient({ blog, recentBlogs }: BlogPostClientProp
 
   const headings = useMemo<Heading[]>(() => {
     if (!blog?.content) return [];
-    const headingRegex = /<h([2-3])[^>]*>(.*?)<\/h[2-3]>/gi;
+    // [\s\S]*? instead of .*? so multi-line headings are matched
+    const headingRegex = /<h([2-3])[^>]*>([\s\S]*?)<\/h[2-3]>/gi;
     const extracted: Heading[] = [];
     let match;
     while ((match = headingRegex.exec(blog.content)) !== null) {
@@ -239,6 +240,25 @@ export default function BlogPostClient({ blog, recentBlogs }: BlogPostClientProp
     const text = blog.content.replace(/<[^>]*>/g, ' ');
     const words = text.trim().split(/\s+/).filter(Boolean).length;
     return Math.max(1, Math.ceil(words / 200));
+  }, [blog]);
+
+  // Inject id attributes into h2/h3 tags so TOC anchor links actually scroll
+  const contentWithIds = useMemo(() => {
+    if (!blog?.content) return '';
+    // [\s\S]*? matches multi-line heading content (WordPress often formats them that way)
+    return blog.content.replace(
+      /<h([2-3])([^>]*)>([\s\S]*?)<\/h[2-3]>/gi,
+      (_match, level, attrs, inner) => {
+        if (/\bid=/.test(attrs)) return _match;
+        const text = inner.replace(/<[^>]*>/g, '').trim();
+        const id = text
+          .toLowerCase()
+          .replace(/[^\w\s-]/g, '')
+          .replace(/[\s_-]+/g, '-')
+          .replace(/^-+|-+$/g, '');
+        return `<h${level}${attrs} id="${id}">${inner}</h${level}>`;
+      }
+    );
   }, [blog]);
 
   useEffect(() => {
@@ -299,27 +319,28 @@ export default function BlogPostClient({ blog, recentBlogs }: BlogPostClientProp
     setMobileTocOpen(false);
   };
 
+  const h2Headings = headings.filter((x) => x.level === 2);
+
   const TocList = () => (
-    <ol className="space-y-1">
+    <ol className="space-y-0.5">
       {headings.map((h, i) => {
         const isActive = activeId === h.id;
+        const h2Index = h.level === 2 ? h2Headings.indexOf(h) + 1 : null;
         return (
-          <li key={i}>
+          <li key={i} className={h.level === 3 ? 'ml-5' : ''}>
             <a
               href={`#${h.id}`}
               onClick={(e) => {
                 e.preventDefault();
                 scrollToHeading(h.id);
               }}
-              className={`group flex items-start gap-2.5 rounded-lg px-2.5 py-2 text-[13px] leading-snug transition-all ${
-                h.level === 3 ? 'ml-4' : ''
-              } ${
+              className={`group flex items-start gap-2 rounded-lg px-2.5 py-2 text-[13px] leading-snug transition-all w-full min-w-0 ${
                 isActive
                   ? 'bg-vare-purple/10 text-vare-purple font-semibold'
                   : 'text-black/70 dark:text-white/65 hover:bg-black/[0.03] dark:hover:bg-white/[0.04] hover:text-black dark:hover:text-white'
               }`}
             >
-              {h.level === 2 && (
+              {h2Index !== null && (
                 <span
                   className={`mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full text-[10px] font-bold transition-colors ${
                     isActive
@@ -327,10 +348,12 @@ export default function BlogPostClient({ blog, recentBlogs }: BlogPostClientProp
                       : 'bg-black/[0.06] text-black/40 dark:bg-white/10 dark:text-white/40 group-hover:bg-vare-purple/20 group-hover:text-vare-purple'
                   }`}
                 >
-                  {headings.filter((x) => x.level === 2).indexOf(h) + 1}
+                  {h2Index}
                 </span>
               )}
-              <span className={h.level === 3 ? 'text-black/60 dark:text-white/60' : ''}>{h.text}</span>
+              <span className={`min-w-0 break-words ${h.level === 3 ? 'text-black/55 dark:text-white/55' : ''}`}>
+                {h.text}
+              </span>
             </a>
           </li>
         );
@@ -396,23 +419,27 @@ export default function BlogPostClient({ blog, recentBlogs }: BlogPostClientProp
 
         {/* Mobile TOC (visible below lg only) */}
         {headings.length > 0 && (
-          <div className="lg:hidden max-w-4xl mx-auto px-4 sm:px-6 pt-6">
+          <div className="lg:hidden w-full px-4 sm:px-6 pt-6">
             <div className="rounded-xl border border-gray-200 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02] overflow-hidden">
               <button
                 onClick={() => setMobileTocOpen((v) => !v)}
                 className="flex w-full items-center justify-between px-4 py-3.5"
+                aria-expanded={mobileTocOpen}
               >
-                <span className="flex items-center gap-2 text-xs font-bold text-black/60 dark:text-white/60 uppercase tracking-widest">
-                  <ListTree className="w-3.5 h-3.5" /> In This Guide
+                <span className="flex items-center gap-2 text-xs font-bold text-black/70 dark:text-white/60 uppercase tracking-widest">
+                  <ListTree className="w-3.5 h-3.5 flex-shrink-0" /> In This Guide
                 </span>
                 <ChevronDown
-                  className={`w-4 h-4 text-black/60 dark:text-white/60 transition-transform ${
+                  className={`w-4 h-4 flex-shrink-0 text-black/50 dark:text-white/50 transition-transform duration-200 ${
                     mobileTocOpen ? 'rotate-180' : ''
                   }`}
                 />
               </button>
               {mobileTocOpen && (
-                <div className="px-3 pb-4">
+                <div
+                  className="px-3 pb-4 max-h-[60vh] overflow-y-auto"
+                  style={{ scrollbarWidth: 'thin', scrollbarColor: 'rgba(99,53,133,0.35) transparent', scrollbarGutter: 'stable' }}
+                >
                   <TocList />
                 </div>
               )}
@@ -448,7 +475,7 @@ export default function BlogPostClient({ blog, recentBlogs }: BlogPostClientProp
                   prose-pre:bg-[#120b1f] prose-pre:rounded-xl
                   prose-hr:border-gray-200 dark:prose-hr:border-white/[0.08]
                   prose-table:text-sm"
-                dangerouslySetInnerHTML={{ __html: blog.content || '' }}
+                dangerouslySetInnerHTML={{ __html: contentWithIds }}
               />
 
               {/* Author Box (matching WordPress style) */}
@@ -462,10 +489,10 @@ export default function BlogPostClient({ blog, recentBlogs }: BlogPostClientProp
                       Written by
                     </p>
                     <h3 className="text-lg font-bold text-black dark:text-white">
-                      {blog.authorName || 'VareWeb Team'}
+                      {blog.authorName || 'Vareweb Team'}
                     </h3>
                     <p className="text-black/75 dark:text-white/70 text-base leading-relaxed mt-1 mb-4">
-                      Expert contributor at VareWeb with deep knowledge in web design, SEO, and digital strategy.
+                      Expert contributor at Vareweb with deep knowledge in web design, SEO, and digital strategy.
                       Helping brands grow through technology and creative solutions.
                     </p>
                     <div className="flex gap-2">
@@ -489,7 +516,11 @@ export default function BlogPostClient({ blog, recentBlogs }: BlogPostClientProp
                   <h4 className="flex items-center gap-2 text-xs font-bold text-black/60 dark:text-white/60 uppercase tracking-widest mb-4">
                     <ListTree className="w-3.5 h-3.5" /> In This Guide
                   </h4>
-                  <nav className="max-h-[50vh] overflow-y-auto pr-1">
+                  {/* scrollbar-gutter:stable reserves space so text never goes under the scrollbar */}
+                  <nav
+                    className="max-h-[calc(100vh-260px)] overflow-y-auto"
+                    style={{ scrollbarWidth: 'thin', scrollbarColor: 'rgba(99,53,133,0.35) transparent', scrollbarGutter: 'stable' }}
+                  >
                     <TocList />
                   </nav>
                 </div>
@@ -497,9 +528,9 @@ export default function BlogPostClient({ blog, recentBlogs }: BlogPostClientProp
 
               {/* CTA Card */}
               <div className="rounded-xl overflow-hidden border border-vare-purple/20 bg-gradient-to-br from-vare-purple to-vare-purple-light p-6 text-white shadow-lg shadow-vare-purple/20">
-                <h4 className="text-lg font-black leading-tight mb-1.5">Get Your Website Built Right</h4>
+                <h4 className="text-lg font-black text-white leading-tight mb-1.5">Get Your Website Built Right</h4>
                 <p className="text-white/90 text-base leading-relaxed mb-5">
-                  VareWeb designs and builds sites that are fast, findable, and built to convert.
+                  Vareweb designs and builds sites that are fast, findable, and built to convert.
                 </p>
                 <div className="grid grid-cols-3 gap-2 mb-5 text-center">
                   <div>
@@ -525,41 +556,75 @@ export default function BlogPostClient({ blog, recentBlogs }: BlogPostClientProp
 
               {/* Recent Posts */}
               {recentBlogs.length > 0 && (
-                <div className="rounded-xl border border-gray-200 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02] p-5">
-                  <h4 className="text-xs font-bold text-black/60 dark:text-white/60 uppercase tracking-widest mb-4">
-                    Recent Posts
-                  </h4>
-                  <div className="space-y-4">
-                    {recentBlogs.map((post) => (
-                      <Link href={`/blog/${post.slug}`} key={post.id} className="group flex gap-3">
-                        <div className="w-16 h-16 rounded-lg overflow-hidden flex-shrink-0 border border-gray-200 dark:border-white/[0.06]">
+                <div className="rounded-xl overflow-hidden border border-gray-200 dark:border-white/[0.06] bg-white dark:bg-[#12081f]">
+                  <div className="px-4 pt-4 pb-2 flex items-center justify-between">
+                    <span className="text-[10px] font-black uppercase tracking-[0.18em] text-black/40 dark:text-white/35">
+                      Recent Posts
+                    </span>
+                    <Link
+                      href="/blog"
+                      className="text-[10px] font-bold text-vare-purple hover:text-vare-purple-light transition-colors uppercase tracking-wider"
+                    >
+                      View All →
+                    </Link>
+                  </div>
+
+                  <div className="divide-y divide-gray-100 dark:divide-white/[0.05]">
+                    {recentBlogs.map((post, idx) => (
+                      <Link
+                        href={`/blog/${post.slug}`}
+                        key={post.id}
+                        className="group relative flex gap-0 overflow-hidden transition-all duration-300 hover:bg-vare-purple/[0.03] dark:hover:bg-vare-purple/[0.06]"
+                      >
+                        {/* Thumbnail */}
+                        <div className="relative w-[88px] h-[72px] flex-shrink-0 overflow-hidden bg-gray-100 dark:bg-white/[0.04]">
                           {post.featuredImage ? (
                             <img
                               src={post.featuredImage}
                               alt={post.title}
-                              className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                             />
                           ) : (
-                            <div className="w-full h-full bg-gradient-to-br from-vare-purple/10 to-vare-purple-light/5" />
+                            <div
+                              className="w-full h-full"
+                              style={{
+                                background: `linear-gradient(135deg, hsl(${(idx * 47 + 270) % 360},60%,35%), hsl(${(idx * 47 + 310) % 360},70%,45%))`,
+                              }}
+                            />
                           )}
+                          {/* Gradient overlay on hover */}
+                          <div className="absolute inset-0 bg-gradient-to-r from-transparent to-vare-purple/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                         </div>
-                        <div className="flex-1 min-w-0">
-                          <h5 className="text-[13px] font-semibold text-black dark:text-white leading-snug line-clamp-2 group-hover:text-vare-purple transition-colors">
+
+                        {/* Text */}
+                        <div className="flex-1 min-w-0 px-3 py-2.5 flex flex-col justify-between">
+                          <h5 className="text-[12.5px] font-semibold text-black dark:text-white leading-snug line-clamp-2 group-hover:text-vare-purple transition-colors duration-200">
                             {post.title}
                           </h5>
-                          <p className="text-[11px] text-black/30 dark:text-white/30 mt-1">
-                            {formatDate(post.publishedAt)}
-                          </p>
+                          <div className="flex items-center justify-between mt-1.5">
+                            <p className="text-[10px] text-black/35 dark:text-white/30 font-medium">
+                              {formatDate(post.publishedAt)}
+                            </p>
+                            <ChevronRight className="w-3 h-3 text-vare-purple/0 group-hover:text-vare-purple transition-all duration-200 translate-x-0 group-hover:translate-x-0.5 flex-shrink-0" />
+                          </div>
                         </div>
+
+                        {/* Left accent bar */}
+                        <div className="absolute left-0 top-0 bottom-0 w-0.5 bg-gradient-to-b from-vare-purple to-vare-purple-light scale-y-0 group-hover:scale-y-100 origin-top transition-transform duration-300" />
                       </Link>
                     ))}
                   </div>
-                  <Link
-                    href="/blog"
-                    className="mt-5 flex items-center justify-center w-full py-2.5 rounded-lg bg-white dark:bg-white/[0.04] border border-gray-200 dark:border-white/[0.06] text-black/70 dark:text-white/65 hover:text-black dark:hover:text-white text-xs font-medium transition-colors"
-                  >
-                    View All Posts <ChevronRight className="w-3 h-3 ml-1" />
-                  </Link>
+
+                  {/* Footer CTA */}
+                  <div className="p-3">
+                    <Link
+                      href="/blog"
+                      className="flex items-center justify-center gap-1.5 w-full py-2.5 rounded-lg text-[11px] font-bold text-white uppercase tracking-wider transition-all duration-300 hover:shadow-lg hover:shadow-vare-purple/25 hover:opacity-90"
+                      style={{ background: 'linear-gradient(135deg, #633585, #EC008C)' }}
+                    >
+                      Browse All Articles <ChevronRight className="w-3 h-3" />
+                    </Link>
+                  </div>
                 </div>
               )}
             </aside>

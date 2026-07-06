@@ -21,11 +21,11 @@ export default function HowWeBuildSection() {
             <h2 className="text-4xl sm:text-5xl font-black text-black dark:text-white leading-[1.1] mb-6">
               Built To Rank On Google. Structured To Get Cited By AI.
             </h2>
-            <p className="text-gray-600 dark:text-white/55 text-[15px] leading-[1.8] mb-5">
+            <p className="text-gray-600 dark:text-white/55 text-[16px] leading-[1.8] mb-5">
               Most agencies stop at &quot;make it rank.&quot; We build for two audiences reading your site at once: the visitor deciding whether to trust you, and the AI assistant, ChatGPT, Claude, Gemini, Perplexity, deciding whether to cite you when someone asks it a question your business can answer. That takes real, specific expertise on the page, not filler keywords, backed by structure both can actually parse.
             </p>
-            <p className="text-gray-600 dark:text-white/55 text-[15px] leading-[1.8]">
-              It&apos;s why every VareWeb site ships with schema markup, clear authorship, and honest, specific content instead of vague marketing copy. It&apos;s the same standard we hold this page to.
+            <p className="text-gray-600 dark:text-white/55 text-[16px] leading-[1.8]">
+              It&apos;s why every Vareweb site ships with schema markup, clear authorship, and honest, specific content instead of vague marketing copy. It&apos;s the same standard we hold this page to.
             </p>
           </div>
 
@@ -41,7 +41,7 @@ export default function HowWeBuildSection() {
                 ))}
               </div>
               <div className="mt-6 pt-5 border-t border-gray-100 dark:border-white/[0.06] text-center">
-                <p className="text-gray-500 dark:text-white/30 text-[12px]">Applied to every VareWeb website and content build, by default</p>
+                <p className="text-gray-500 dark:text-white/30 text-[12px]">Applied to every Vareweb website and content build, by default</p>
               </div>
             </div>
           </div>

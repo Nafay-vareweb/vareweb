@@ -70,10 +70,10 @@ function MegaServices({ hoveredIdx, setHoveredIdx }: { hoveredIdx: number; setHo
     <div className="flex flex-col xl:flex-row min-h-[380px]">
       {/* Left: categorized service links */}
       <div className="flex-1 p-6">
-        <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-x-5 gap-y-6">
+        <div className="grid grid-cols-2 md:grid-cols-2 xl:grid-cols-4 gap-x-6 gap-y-6">
           {serviceCategories.map((cat) => (
             <div key={cat.label}>
-              <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-vare-purple mb-3">{cat.label}</p>
+              <p className="text-[11px] font-bold uppercase tracking-[0.15em] text-vare-purple mb-3">{cat.label}</p>
               <div className="space-y-0.5">
                 {cat.services.map((s) => {
                   const Icon = s.icon;
@@ -97,8 +97,8 @@ function MegaServices({ hoveredIdx, setHoveredIdx }: { hoveredIdx: number; setHo
                         <Icon className="w-3.5 h-3.5" />
                       </div>
                       <div className="min-w-0">
-                        <p className={`text-[13px] font-semibold leading-tight truncate ${hoveredIdx === globalIdx ? 'text-vare-purple dark:text-vare-purple-light' : 'text-black dark:text-white'}`}>{s.name}</p>
-                        <p className="text-[11px] text-gray-600 dark:text-white/55 truncate">{s.desc}</p>
+                        <p className={`text-[13px] font-semibold leading-snug ${hoveredIdx === globalIdx ? 'text-vare-purple dark:text-vare-purple-light' : 'text-black dark:text-white'}`}>{s.name}</p>
+                        <p className="text-[11px] text-gray-600 dark:text-white/55 leading-snug">{s.desc}</p>
                       </div>
                     </Link>
                   );
@@ -115,7 +115,7 @@ function MegaServices({ hoveredIdx, setHoveredIdx }: { hoveredIdx: number; setHo
         </div>
       </div>
       {/* Right: live image preview, xl+ only so the lg-only range stays uncluttered */}
-      <div className="hidden xl:flex w-[280px] flex-shrink-0 border-l border-gray-100 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.03] p-5 flex-col">
+      <div className="hidden xl:flex w-[240px] flex-shrink-0 border-l border-gray-100 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.03] p-5 flex-col">
         <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-gray-500 dark:text-white/50 mb-3">Preview</p>
         <div className="flex-1 rounded-xl overflow-hidden relative bg-gray-200 dark:bg-white/[0.06] min-h-[220px]">
           <img
@@ -281,7 +281,7 @@ export default function Navigation() {
                     className={`px-3 py-2 text-[16px] font-medium rounded-md flex items-center gap-1 transition-all duration-200 ${
                       scrolled
                         ? 'text-black dark:text-white/90 hover:text-vare-purple dark:hover:text-vare-purple-light hover:bg-gray-100 dark:hover:bg-white/[0.06]'
-                        : 'text-black/80 dark:text-white/90 hover:text-black dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10'
+                        : 'text-black dark:text-white/90 hover:text-black dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10'
                     } ${activeDropdown === link.name ? (scrolled ? 'text-vare-purple bg-gray-100 dark:bg-white/[0.06]' : 'text-vare-purple dark:text-white bg-black/5 dark:bg-white/10') : ''}`}
                   >
                     <span>{link.name}</span>

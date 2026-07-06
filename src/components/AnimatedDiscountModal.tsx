@@ -1,10 +1,11 @@
-'use client';
+﻿'use client';
 
 import React, { useState, useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Rocket, X, ArrowRight, Tag } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
+import { submitDiscountForm } from '@/lib/formHandlers';
 
 interface AnimatedDiscountModalProps {
   isOpen?: boolean;
@@ -66,39 +67,12 @@ export default function AnimatedDiscountModal({
     e.preventDefault();
     setIsSubmitting(true);
     
-    try {
-      // Send to internal API
-      const internalSubmit = fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: formData.name,
-          email: formData.email,
-          phone: formData.phone,
-          company: formData.company,
-          serviceType: '30% OFF Modal Discount',
-          message: 'Claiming 30% Off Promotion',
-        }),
-      });
-
-      // Send to GHL Webhook
-      const ghlSubmit = fetch('https://services.leadconnectorhq.com/hooks/rx99tBGBqZ4vdz7759JW/webhook-trigger/02be28b2-2526-46fd-9d71-e1cbfd36f657', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: formData.name,
-          email: formData.email,
-          phone: formData.phone,
-          company: formData.company,
-          serviceType: '30% OFF Modal Discount',
-          message: 'Claiming 30% Off Promotion',
-        }),
-      });
-
-      await Promise.allSettled([internalSubmit, ghlSubmit]);
-    } catch (error) {
-      console.error('Error submitting discount form:', error);
-    }
+    await submitDiscountForm({
+      name: formData.name,
+      email: formData.email,
+      phone: formData.phone,
+      company: formData.company,
+    });
     
     // Simulate processing, then launch rocket
     setTimeout(() => {
@@ -124,7 +98,7 @@ export default function AnimatedDiscountModal({
           onClick={() => setIsOpen(true)}
         >
           <div className="flex flex-col items-center gap-4 text-white -rotate-180" style={{ writingMode: 'vertical-rl' }}>
-            <span className="font-black tracking-[0.15em] text-lg uppercase whitespace-nowrap group-hover:text-amber-300 transition-colors drop-shadow-md">
+            <span className="font-black tracking-[0.15em] text-lg uppercase whitespace-nowrap group-hover:text-white transition-colors drop-shadow-md">
               Avail 30% Off
             </span>
             <Tag className="w-5 h-5 animate-pulse drop-shadow-md mt-2" />

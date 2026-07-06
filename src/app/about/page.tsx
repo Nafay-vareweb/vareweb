@@ -42,7 +42,7 @@ const milestones = [
 const awards = [
   { title: 'Best Web Design Agency 2024', org: 'Global Digital Awards', Icon: Trophy },
   { title: 'Top 10 Creative Agencies', org: 'Forbes Magazine', Icon: Star },
-  { title: 'Excellence in UX Design', org: 'Awwwards', Icon: Award },
+  { title: 'Excellence in UX Design', org: 'Awards', Icon: Award },
   { title: 'Innovation in Digital Marketing', org: 'DMI Awards', Icon: Medal },
   { title: 'Best E-Commerce Solution', org: 'Commerce Awards', Icon: Trophy },
   { title: 'Customer Choice Award', org: 'Clutch.co', Icon: Star },
@@ -257,7 +257,7 @@ export default function AboutPage() {
           <div className="absolute inset-0 bg-background/60 backdrop-blur-[2px]" />
           <div className="absolute inset-0">
              <div className="absolute top-20 left-10 w-96 h-96 bg-vare-purple/20 rounded-full blur-[120px] animate-pulse" />
-             <div className="absolute bottom-20 right-10 w-[500px] h-[500px] bg-vare-gold/10 rounded-full blur-[150px]" />
+             <div className="absolute bottom-20 right-10 w-[500px] h-[500px] bg-vare-purple/10 rounded-full blur-[150px]" />
           </div>
           
           <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
@@ -265,7 +265,7 @@ export default function AboutPage() {
               <Users className="w-4 h-4 mr-2 text-vare-purple-light" /> Our DNA
             </span>
             <h1 className="hero-anim text-5xl sm:text-6xl md:text-8xl font-black text-black dark:text-white mb-8 opacity-0  leading-[0.9]">
-              Architects of <br /><span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-gold to-yellow-300">Digital Progress</span>
+              Architects of <br /><span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-pink">Digital Progress</span>
             </h1>
             <p className="hero-anim max-w-2xl mx-auto text-lg md:text-xl text-black/70 dark:text-white/70 leading-relaxed opacity-0 font-medium">
               We are a collective of designers, engineers, and strategists obsessed with the intersection of high-end aesthetics and technical performance.
@@ -287,7 +287,7 @@ export default function AboutPage() {
                 </h2>
                 <div className="space-y-6">
                   <p className="story-anim text-gray-500 dark:text-white/50 text-lg leading-relaxed font-medium">
-                    Founded with a singular mission to elevate the standard of the web, VareWeb has evolved from a boutique design house into a global powerhouse of technical innovation.
+                    Founded with a singular mission to elevate the standard of the web, Vareweb has evolved from a boutique design house into a global powerhouse of technical innovation.
                   </p>
                   <p className="story-anim text-gray-600 dark:text-white/60 text-base leading-relaxed">
                     Over the years, we have mastered the art of balancing complex engineering with seamless user experiences. Our journey is defined by the 15,000+ success stories we&apos;ve built alongside our partners.
@@ -301,7 +301,7 @@ export default function AboutPage() {
                 </div>
               </div>
               <div className="story-anim relative group">
-                <div className="absolute -inset-4 bg-gradient-to-r from-vare-purple to-vare-gold opacity-10 blur-3xl group-hover:opacity-20 transition-opacity duration-700" />
+                <div className="absolute -inset-4 bg-gradient-to-r from-vare-purple to-vare-pink opacity-10 blur-3xl group-hover:opacity-20 transition-opacity duration-700" />
                 <div className="aspect-[4/5] md:aspect-square rounded-[3rem] glass-card border border-white/5 overflow-hidden relative shadow-2xl">
                   <div className="absolute inset-0 grid-pattern opacity-10" />
                   <div className="absolute inset-0 flex items-center justify-center">
@@ -311,7 +311,7 @@ export default function AboutPage() {
                          <div className="w-24 h-24 rounded-3xl gradient-purple flex items-center justify-center mb-4 shadow-2xl">
                             <Sparkles className="w-10 h-10 text-white" />
                          </div>
-                         <p className="text-vare-gold font-black uppercase tracking-[0.3em] text-xs">Since 2014</p>
+                         <p className="text-vare-purple font-black uppercase tracking-[0.3em] text-xs">Since 2014</p>
                       </div>
                     </div>
                   </div>
@@ -388,7 +388,7 @@ export default function AboutPage() {
                 <Clock className="w-4 h-4 mr-2" /> Our Evolution
               </span>
               <h2 className="text-4xl md:text-6xl font-black text-black dark:text-white mb-8 ">
-                Key <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-gold to-yellow-300">Milestones</span>
+                Key <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-pink">Milestones</span>
               </h2>
             </div>
             <div className="relative">
@@ -423,17 +423,17 @@ export default function AboutPage() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div className="text-center mb-20">
               <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-vare-purple-light text-xs font-bold uppercase tracking-widest mb-6">
-                <Trophy className="w-4 h-4 mr-2 text-vare-gold" /> Global Impact
+                <Trophy className="w-4 h-4 mr-2 text-vare-purple" /> Global Impact
               </span>
               <h2 className="text-4xl md:text-6xl font-black text-black dark:text-white mb-8 ">
-                Awards & <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-gold to-yellow-300">Recognition</span>
+                Awards & <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-pink">Recognition</span>
               </h2>
               <p className="text-black/60 dark:text-white/60 max-w-xl mx-auto text-lg font-medium">
                 Our relentless pursuit of excellence has been recognized by the most prestigious institutions in the global digital ecosystem.
               </p>
             </div>
             
-            <div className="awards-grid grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-[280px]">
+            <div className="awards-grid grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-[270px]">
               {awards.map((award, i) => {
                 // Optimized bento layout for 6 items:
                 // Row 1: [2Cols] [1Col]
@@ -450,7 +450,7 @@ export default function AboutPage() {
                       isFirst ? 'md:col-span-2' : isLast ? 'md:col-span-3' : 'md:col-span-1'
                     }`}
                   >
-                    <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-vare-gold/5 to-transparent rounded-bl-full pointer-events-none" />
+                    <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-vare-pink/5 to-transparent rounded-bl-full pointer-events-none" />
                     <div className="relative z-10">
                       <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-vare-purple to-vare-purple-light flex items-center justify-center mb-8 group-hover:scale-110 transition-transform duration-500 shadow-xl shadow-purple-900/40 mx-auto">
                         <award.Icon className="w-8 h-8 text-white" />
@@ -460,11 +460,6 @@ export default function AboutPage() {
                       </h3>
                       <p className="text-black/60 dark:text-white/60 text-sm font-bold uppercase tracking-[0.2em]">{award.org}</p>
                     </div>
-                    {(isFirst || isLast) && (
-                       <div className="pt-6 border-t border-white/5 mt-6 w-full max-w-xs transition-opacity duration-500">
-                          <span className="text-vare-gold text-[10px] font-black uppercase tracking-[0.3em]">Honorary Excellence Distinction</span>
-                       </div>
-                    )}
                   </div>
                 );
               })}
@@ -493,11 +488,11 @@ export default function AboutPage() {
                 {[...partnersRow1, ...partnersRow1].map((name, i) => {
                   const Icon = partnerIcons[name];
                   return (
-                    <div key={i} className="flex-shrink-0 flex items-center gap-4 px-10 py-6 glass-card rounded-2xl border-gray-200 dark:border-white/5 min-w-[220px] hover:border-vare-purple/30 transition-all duration-500 group/partner">
+                    <div key={i} className="flex-shrink-0 flex items-center gap-4 px-10 py-6 glass-card rounded-2xl border-gray-600 dark:border-white/5 min-w-[220px] hover:border-vare-purple/30 transition-all duration-500 group/partner">
                       <div className="w-10 h-10 rounded-xl bg-gray-50 dark:bg-white/5 flex items-center justify-center group-hover/partner:bg-vare-purple/20 transition-colors duration-500">
-                        {Icon && <Icon className="w-5 h-5 text-gray-300 group-hover/partner:text-vare-purple-light transition-colors duration-500" />}
+                        {Icon && <Icon className="w-5 h-5 text-black dark:text-white group-hover/partner:text-vare-purple-light transition-colors duration-500" />}
                       </div>
-                      <span className="text-xl font-black text-gray-300 whitespace-nowrap  group-hover/partner:text-gray-500 transition-colors uppercase">{name}</span>
+                      <span className="text-xl font-black text-black dark:text-white whitespace-nowrap group-hover/partner:text-black transition-colors uppercase">{name}</span>
                     </div>
                   );
                 })}
@@ -508,11 +503,11 @@ export default function AboutPage() {
                 {[...partnersRow2, ...partnersRow2].map((name, i) => {
                   const Icon = partnerIcons[name];
                   return (
-                    <div key={i} className="flex-shrink-0 flex items-center gap-4 px-10 py-6 glass-card rounded-2xl border-gray-200 dark:border-white/5 min-w-[220px] hover:border-vare-gold/30 transition-all duration-500 group/partner">
-                      <div className="w-10 h-10 rounded-xl bg-gray-50 dark:bg-white/5 flex items-center justify-center group-hover/partner:bg-vare-gold/20 transition-colors duration-500">
-                        {Icon && <Icon className="w-5 h-5 text-gray-300 group-hover/partner:text-vare-gold transition-colors duration-500" />}
+                    <div key={i} className="flex-shrink-0 flex items-center gap-4 px-10 py-6 glass-card rounded-2xl border-gray-200 dark:border-white/5 min-w-[220px] hover:border-vare-purple/30 transition-all duration-500 group/partner">
+                      <div className="w-10 h-10 rounded-xl bg-gray-50 dark:bg-white/5 flex items-center justify-center group-hover/partner:bg-vare-purple/20 transition-colors duration-500">
+                        {Icon && <Icon className="w-5 h-5 text-black dark:text-white group-hover/partner:text-vare-purple transition-colors duration-500" />}
                       </div>
-                      <span className="text-xl font-black text-gray-300 whitespace-nowrap  group-hover/partner:text-gray-500 transition-colors uppercase">{name}</span>
+                     <span className="text-xl font-black text-black dark:text-white whitespace-nowrap group-hover/partner:text-black transition-colors uppercase">{name}</span>
                     </div>
                   );
                 })}
@@ -528,8 +523,8 @@ export default function AboutPage() {
               0% { transform: translateX(-50%); }
               100% { transform: translateX(0); }
             }
-            .animate-scroll-left { animation: scrollLeft 40s linear infinite; }
-            .animate-scroll-right { animation: scrollRight 40s linear infinite; }
+            .animate-scroll-left { animation: scrollLeft 50s linear infinite; }
+            .animate-scroll-right { animation: scrollRight 50s linear infinite; }
           `}</style>
         </section>
 
@@ -541,7 +536,7 @@ export default function AboutPage() {
                 <Heart className="w-4 h-4 mr-2" /> Our Spirit
               </span>
               <h2 className="text-4xl md:text-6xl font-black text-black dark:text-white mb-8  leading-none">
-                Life at <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple-light to-blue-400">VareWeb</span>
+                Life at <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple-light to-blue-400">Vareweb</span>
               </h2>
               <p className="text-black/60 dark:text-white/60 max-w-2xl mx-auto text-lg md:text-xl font-medium">
                 Where unbridled creativity meets relentless technical discipline.
@@ -550,7 +545,7 @@ export default function AboutPage() {
             <div className="culture-grid grid grid-cols-1 md:grid-cols-2 gap-8">
               {cultureCards.map((card, i) => (
                 <div key={i} className="culture-card group relative glass-card p-12 hover:bg-gray-100 dark:hover:bg-white/[0.08] transition-all duration-700 overflow-hidden rounded-[3rem] border-gray-200 dark:border-white/5">
-                  <div className="absolute top-0 left-0 w-48 h-48 bg-gradient-to-br from-vare-purple/10 to-vare-gold/5 rounded-br-full transition-all duration-700 group-hover:w-64 group-hover:h-64 opacity-50" />
+                  <div className="absolute top-0 left-0 w-48 h-48 bg-gradient-to-br from-vare-purple/10 to-vare-pink/5 rounded-br-full transition-all duration-700 group-hover:w-64 group-hover:h-64 opacity-50" />
                   <div className="relative z-10">
                     <div className="w-16 h-16 rounded-2xl bg-gray-100 dark:bg-white/5 flex items-center justify-center mb-10 group-hover:bg-vare-purple transition-all duration-500 border border-gray-200 dark:border-white/10">
                       <card.icon className="w-8 h-8 text-vare-purple-light group-hover:text-white transition-colors duration-500" />
@@ -568,16 +563,16 @@ export default function AboutPage() {
         <section className="py-24 sm:py-32 bg-background relative overflow-hidden">
            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
               <div className="glass-card rounded-[4rem] p-12 sm:p-24 border border-gray-200 dark:border-white/5 relative overflow-hidden group">
-                 <div className="absolute inset-0 bg-gradient-to-br from-vare-purple/10 via-transparent to-vare-gold/5 pointer-events-none opacity-50 group-hover:opacity-100 transition-opacity duration-700" />
+                 <div className="absolute inset-0 bg-gradient-to-br from-vare-purple/10 via-transparent to-vare-pink/5 pointer-events-none opacity-50 group-hover:opacity-100 transition-opacity duration-700" />
                  <div className="absolute -top-24 -right-24 w-96 h-96 bg-vare-purple/10 blur-[120px] rounded-full" />
-                 <div className="absolute -bottom-24 -left-24 w-96 h-96 bg-vare-gold/5 blur-[120px] rounded-full" />
+                 <div className="absolute -bottom-24 -left-24 w-96 h-96 bg-vare-purple/5 blur-[120px] rounded-full" />
                  
                  <div className="relative z-10">
                     <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-black/90 dark:text-white/90 text-xs font-bold uppercase tracking-widest mb-10">
-                      <Sparkles className="w-4 h-4 text-vare-gold" /> Let&apos;s Architect Your Vision
+                      <Sparkles className="w-4 h-4 text-vare-purple" /> Let&apos;s Architect Your Vision
                     </div>
                     <h2 className="text-5xl md:text-7xl lg:text-8xl font-black text-black dark:text-white mb-10  leading-[0.85]">
-                      Ready to Build <br /><span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-gold via-yellow-300 to-yellow-500">Something Epic?</span>
+                      Ready to Build <br /><span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-pink">Something Epic?</span>
                     </h2>
                     <p className="text-black/60 dark:text-white/60 text-lg md:text-xl max-w-3xl mx-auto mb-16 font-medium leading-relaxed">
                        From conceptual strategy to elite-tier engineering — we are the team that turns high-stakes digital ambitions into market-leading realities.

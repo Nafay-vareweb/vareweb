@@ -22,28 +22,28 @@ export async function generateMetadata({
 
   if (!blog) {
     return {
-      title: 'Post Not Found | VareWeb',
+      title: 'Post Not Found | Vareweb',
       description: 'The requested blog post could not be found.',
     };
   }
 
   const description =
-    blog.excerpt || 'Expert insights on web design, development, and digital strategy from VareWeb.';
+    blog.excerpt || 'Expert insights on web design, development, and digital strategy from Vareweb.';
 
   return {
     title: blog.title,
     description,
-    authors: [{ name: (blog as any).authorName || 'VareWeb Team', url: 'https://vareweb.com' }],
+    authors: [{ name: (blog as any).authorName || 'Vareweb Team', url: 'https://Vareweb.com' }],
     alternates: {
-      canonical: `https://vareweb.com/blog/${slug}`,
+      canonical: `https://Vareweb.com/blog/${slug}`,
     },
     openGraph: {
       title: blog.title,
       description,
-      url: `https://vareweb.com/blog/${slug}`,
+      url: `https://Vareweb.com/blog/${slug}`,
       type: 'article',
       locale: 'en_US',
-      siteName: 'VareWeb',
+      siteName: 'Vareweb',
       ...(blog.featuredImage && {
         images: [{ url: blog.featuredImage, width: 1200, height: 630, alt: blog.title }],
       }),
@@ -74,7 +74,7 @@ export default async function BlogPostPage({
     '@type': 'BlogPosting',
     headline: blog.title,
     description: blog.excerpt || '',
-    url: `https://vareweb.com/blog/${slug}`,
+    url: `https://Vareweb.com/blog/${slug}`,
     ...(blog.featuredImage && {
       image: { '@type': 'ImageObject', url: blog.featuredImage },
     }),
@@ -86,23 +86,23 @@ export default async function BlogPostPage({
     }),
     author: {
       '@type': 'Person',
-      name: (blog as any).authorName || 'VareWeb Team',
-      url: 'https://vareweb.com',
+      name: (blog as any).authorName || 'Vareweb Team',
+      url: 'https://Vareweb.com',
     },
     publisher: {
       '@type': 'Organization',
-      '@id': 'https://vareweb.com/#organization',
-      name: 'VareWeb',
-      logo: { '@type': 'ImageObject', url: 'https://vareweb.com/logo.png' },
+      '@id': 'https://Vareweb.com/#organization',
+      name: 'Vareweb',
+      logo: { '@type': 'ImageObject', url: 'https://Vareweb.com/logo.png' },
     },
     mainEntityOfPage: {
       '@type': 'WebPage',
-      '@id': `https://vareweb.com/blog/${slug}`,
+      '@id': `https://Vareweb.com/blog/${slug}`,
     },
     isPartOf: {
       '@type': 'Blog',
-      '@id': 'https://vareweb.com/blog',
-      name: 'VareWeb Blog',
+      '@id': 'https://Vareweb.com/blog',
+      name: 'Vareweb Blog',
     },
   };
 
@@ -110,9 +110,9 @@ export default async function BlogPostPage({
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://vareweb.com' },
-      { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://vareweb.com/blog' },
-      { '@type': 'ListItem', position: 3, name: blog.title, item: `https://vareweb.com/blog/${slug}` },
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://Vareweb.com' },
+      { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://Vareweb.com/blog' },
+      { '@type': 'ListItem', position: 3, name: blog.title, item: `https://Vareweb.com/blog/${slug}` },
     ],
   };
 

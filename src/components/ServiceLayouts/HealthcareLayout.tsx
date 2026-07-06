@@ -231,7 +231,7 @@ export default function HealthcareLayout({ service }: { service: ServiceData }) 
               <div className="rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02] overflow-hidden">
                 <div className="grid grid-cols-2">
                   <div className="px-5 py-4 border-b border-r border-gray-200 dark:border-white/[0.06]"><span className="text-xs font-bold text-black/55 dark:text-white/50 uppercase tracking-widest">Generic SEO Agency</span></div>
-                  <div className="px-5 py-4 border-b border-gray-200 dark:border-white/[0.06]"><span className="text-[10px] font-bold text-vare-purple uppercase tracking-widest">VareWeb Healthcare SEO</span></div>
+                  <div className="px-5 py-4 border-b border-gray-200 dark:border-white/[0.06]"><span className="text-[10px] font-bold text-vare-purple uppercase tracking-widest">Vareweb Healthcare SEO</span></div>
                 </div>
                 {[
                   ['Treats medical content like any other','Built around medical E-E-A-T standards'],

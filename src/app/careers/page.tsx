@@ -1,6 +1,7 @@
 ﻿'use client'
 
 import { useState, useEffect, useRef } from 'react'
+import { submitCareerForm } from '@/lib/formHandlers'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import {
@@ -72,29 +73,29 @@ const perks = [
 
 const testimonials = [
   {
-    quote: "Joining VareWeb was the best career decision I've made. The growth opportunities are endless and the team is incredibly supportive.",
+    quote: "Joining Vareweb was the best career decision I've made. The growth opportunities are endless and the team is incredibly supportive.",
     name: 'Alex R.',
     role: 'Senior Developer',
-    tenure: '3 years at VareWeb',
+    tenure: '3 years at Vareweb',
   },
   {
     quote: "The remote-first culture here gives me the freedom to do my best work while maintaining a great work-life balance.",
     name: 'Sarah M.',
     role: 'UX Designer',
-    tenure: '2 years at VareWeb',
+    tenure: '2 years at Vareweb',
   },
   {
-    quote: "I've learned more in my first year at VareWeb than in the previous five years combined. The learning culture is unmatched.",
+    quote: "I've learned more in my first year at Vareweb than in the previous five years combined. The learning culture is unmatched.",
     name: 'David K.',
     role: 'Project Manager',
-    tenure: '1 year at VareWeb',
+    tenure: '1 year at Vareweb',
   },
 ]
 
 const galleryItems = [
   { title: 'Team Offsite 2024', gradient: 'from-vare-purple to-purple-700' },
   { title: 'Hackathon Winners', gradient: 'from-blue-600 to-cyan-500' },
-  { title: 'Annual Celebration', gradient: 'from-amber-400 to-vare-gold' },
+  { title: 'Annual Celebration', gradient: 'from-vare-purple to-vare-pink' },
   { title: 'Remote Team Meetup', gradient: 'from-teal-500 to-emerald-500' },
   { title: 'Workshop Session', gradient: 'from-pink-500 to-rose-400' },
   { title: 'Team Building Day', gradient: 'from-indigo-600 to-violet-500' },
@@ -194,13 +195,26 @@ export default function CareersPage() {
     e.preventDefault()
     if (!selectedJob) return
     setSubmitting(true)
-    setTimeout(() => {
+    const result = await submitCareerForm({
+      fullName:     form.fullName,
+      email:        form.email,
+      phone:        form.phone,
+      portfolioUrl: form.portfolioUrl,
+      linkedinUrl:  form.linkedinUrl,
+      experience:   form.experience,
+      education:    form.education,
+      skills:       form.skills,
+      coverLetter:  form.coverLetter,
+    })
+    if (result.ok) {
       toast.success('Application submitted successfully!')
       setShowApplyForm(false)
       setSelectedJob(null)
-      setSubmitting(false)
       router.push('/thank-you')
-    }, 1000)
+    } else {
+      toast.error(result.error ?? 'Something went wrong. Please try again.')
+    }
+    setSubmitting(false)
   }
 
   const typeColors: Record<string, string> = {
@@ -220,7 +234,7 @@ export default function CareersPage() {
         <div className="absolute inset-0 bg-background/60 backdrop-blur-[2px]" />
         <div className="absolute inset-0">
           <div className="absolute top-20 right-20 w-[600px] h-[600px] rounded-full bg-vare-purple/20 blur-[150px] animate-pulse" />
-          <div className="absolute bottom-20 left-20 w-[500px] h-[500px] rounded-full bg-vare-gold/10 blur-[120px]" />
+          <div className="absolute bottom-20 left-20 w-[500px] h-[500px] rounded-full bg-vare-purple/10 blur-[120px]" />
         </div>
         
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-32">
@@ -231,7 +245,7 @@ export default function CareersPage() {
             </Badge>
             <h1 className="animate-hero text-5xl sm:text-7xl lg:text-8xl font-black text-black dark:text-white leading-[0.85] mb-8 ">
               Build the <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-gold via-yellow-300 to-yellow-500">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-pink">
                 Next Era
               </span>
             </h1>
@@ -311,7 +325,7 @@ export default function CareersPage() {
               <Briefcase className="w-4 h-4 mr-2" /> Open Frontiers
             </span>
             <h2 className="text-4xl md:text-6xl font-black text-black dark:text-white mb-8 ">
-              Current <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-gold to-yellow-300">Openings</span>
+              Current <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-pink">Openings</span>
             </h2>
           </div>
 
@@ -395,7 +409,7 @@ export default function CareersPage() {
               <Quote className="w-4 h-4 mr-2" /> Insider Voices
             </span>
             <h2 className="text-4xl md:text-6xl font-black text-black dark:text-white mb-8 ">
-              Inside the <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple-light to-blue-400">VareWeb Squad</span>
+              Inside the <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple-light to-blue-400">Vareweb Squad</span>
             </h2>
             <p className="text-black/60 dark:text-white/60 max-w-2xl mx-auto text-lg md:text-xl font-medium">
               Real stories from the architects of our digital future.
@@ -413,7 +427,7 @@ export default function CareersPage() {
                 </div>
                 <div className="flex gap-1 mb-8 mt-2">
                   {[...Array(5)].map((_, i) => (
-                    <Star key={i} className="w-4 h-4 text-vare-gold fill-vare-gold" />
+                    <Star key={i} className="w-4 h-4 text-vare-purple fill-vare-purple" />
                   ))}
                 </div>
                 <blockquote className="text-black/60 dark:text-white/60 text-lg leading-[1.6] mb-10 font-medium italic">
@@ -430,7 +444,7 @@ export default function CareersPage() {
         </div>
       </section>
 
-      {/* Life at VareWeb Gallery */}
+      {/* Life at Vareweb Gallery */}
       <section id="gallery" className="py-24 sm:py-32 mesh-gradient-dark relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="gallery-header text-center mb-20">
@@ -438,7 +452,7 @@ export default function CareersPage() {
               <Camera className="w-4 h-4 mr-2" /> Visual Log
             </span>
             <h2 className="text-4xl md:text-6xl font-black text-black dark:text-white mb-8  leading-none">
-              Life at <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple-light to-blue-400">VareWeb</span>
+              Life at <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple-light to-blue-400">Vareweb</span>
             </h2>
             <p className="text-black/60 dark:text-white/60 max-w-2xl mx-auto text-lg md:text-xl font-medium">
               Beyond the code — building culture one moment at a time.
@@ -458,7 +472,7 @@ export default function CareersPage() {
                 <div className="absolute inset-0 flex items-center justify-center">
                   <div className="text-center transform translate-y-8 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-700 p-8">
                     <h3 className="text-2xl font-black text-white mb-3  drop-shadow-2xl">{item.title}</h3>
-                    <div className="w-12 h-1 bg-vare-gold mx-auto rounded-full" />
+                    <div className="w-12 h-1 bg-vare-purple mx-auto rounded-full" />
                   </div>
                 </div>
                 <div className="absolute top-6 left-6 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
@@ -474,14 +488,14 @@ export default function CareersPage() {
       <section className="py-24 sm:py-32 bg-background relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
           <div className="glass-card-accent rounded-[4rem] p-12 sm:p-24 border border-gray-200 dark:border-white/5 relative overflow-hidden group">
-            <div className="absolute inset-0 bg-gradient-to-br from-vare-purple/10 via-transparent to-vare-gold/5 pointer-events-none opacity-50 group-hover:opacity-100 transition-opacity duration-700" />
+            <div className="absolute inset-0 bg-gradient-to-br from-vare-purple/10 via-transparent to-vare-pink/5 pointer-events-none opacity-50 group-hover:opacity-100 transition-opacity duration-700" />
             
             <div className="relative z-10">
               <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-black/90 dark:text-white/90 text-xs font-bold uppercase tracking-widest mb-10">
-                <Target className="w-4 h-4 text-vare-gold" /> Initiate Your Departure
+                <Target className="w-4 h-4 text-vare-purple" /> Initiate Your Departure
               </div>
               <h2 className="text-5xl md:text-7xl lg:text-8xl font-black text-black dark:text-white mb-10  leading-[0.85]">
-                Ready to Join <br /><span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-gold via-yellow-300 to-yellow-500">The Frontier?</span>
+                Ready to Join <br /><span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-pink">The Frontier?</span>
               </h2>
               <p className="text-black/60 dark:text-white/60 text-lg md:text-xl max-w-3xl mx-auto mb-16 font-medium leading-relaxed">
                 We are always looking for outlier talent. If you don&apos;t see a perfect match, join our pool for priority notification on future mission-critical roles.

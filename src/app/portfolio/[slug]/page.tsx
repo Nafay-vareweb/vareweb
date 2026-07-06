@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
@@ -341,7 +341,7 @@ export default function CaseStudyPage() {
                   </div>
                   {/* The Build */}
                   <div className="rounded-2xl border-2 border-vare-purple/30 dark:border-vare-purple/20 bg-white dark:bg-white/[0.02] p-6 overflow-hidden">
-                    <p className="text-[10px] font-bold text-vare-purple uppercase tracking-[0.15em] mb-5">The Build — VareWeb</p>
+                    <p className="text-[10px] font-bold text-vare-purple uppercase tracking-[0.15em] mb-5">The Build — Vareweb</p>
                     <div className="space-y-2 mb-5">
                       <div className="h-2.5 bg-vare-purple/30 rounded w-1/3" />
                       <div className="h-3 bg-black/10 dark:bg-white/15 rounded w-full" />
@@ -525,7 +525,7 @@ export default function CaseStudyPage() {
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
                 <div className="text-vare-purple text-4xl mb-8">&ldquo;&rdquo;</div>
                 <p className="text-black/80 dark:text-white/80 text-lg sm:text-xl md:text-2xl leading-relaxed font-medium mb-10">
-                  VareWeb understood that our website needed to feel like walking into the showroom. They didn&apos;t just redesign a website — they translated our brand into something that finally sells the way our furniture deserves to be sold.
+                  Vareweb understood that our website needed to feel like walking into the showroom. They didn&apos;t just redesign a website — they translated our brand into something that finally sells the way our furniture deserves to be sold.
                 </p>
                 <div className="flex items-center justify-center gap-3">
                   <div className="w-10 h-10 rounded-full bg-gradient-to-br from-vare-purple to-vare-purple-light flex items-center justify-center text-white text-sm font-bold">E</div>
@@ -769,7 +769,7 @@ export default function CaseStudyPage() {
           <section className="py-24 sm:py-28 bg-gray-50 dark:bg-[#0d1225]/50">
             <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
               <div className="text-vare-purple text-4xl mb-8">&ldquo;&rdquo;</div>
-              <p className="text-black/80 dark:text-white/80 text-lg sm:text-xl md:text-2xl leading-relaxed font-medium mb-10">We&apos;d spent years assuming patients just weren&apos;t searching for dentists in our area. The truth was they were searching constantly — they just couldn&apos;t find us. VareWeb didn&apos;t just fix our rankings, they fixed a blind spot in how we understood our own business.</p>
+              <p className="text-black/80 dark:text-white/80 text-lg sm:text-xl md:text-2xl leading-relaxed font-medium mb-10">We&apos;d spent years assuming patients just weren&apos;t searching for dentists in our area. The truth was they were searching constantly — they just couldn&apos;t find us. Vareweb didn&apos;t just fix our rankings, they fixed a blind spot in how we understood our own business.</p>
               <div className="flex items-center justify-center gap-3">
                 <div className="w-10 h-10 rounded-full bg-gradient-to-br from-vare-purple to-vare-purple-light flex items-center justify-center text-white text-sm font-bold">P</div>
                 <div className="text-left"><p className="text-black dark:text-white font-bold text-sm">Dr. Priya Nair</p><p className="text-black/40 dark:text-white/40 text-xs">Owner, Solstice Dental</p></div>
@@ -950,10 +950,10 @@ export default function CaseStudyPage() {
                     </div>
                   </div>
                 </div>
-                {/* THE BUILD — VAREWEB card */}
+                {/* THE BUILD — Vareweb card */}
                 <div className="rounded-2xl border-2 border-vare-purple/30 dark:border-vare-purple/20 bg-white dark:bg-white/[0.02] overflow-hidden">
                   <div className="px-6 py-4 border-b border-vare-purple/15 dark:border-vare-purple/10 bg-gradient-to-r from-vare-purple/5 to-transparent dark:from-vare-purple/10">
-                    <p className="text-[10px] font-bold text-vare-purple uppercase tracking-[0.15em]">The Build — VareWeb</p>
+                    <p className="text-[10px] font-bold text-vare-purple uppercase tracking-[0.15em]">The Build — Vareweb</p>
                   </div>
                   <div className="px-6 py-8 flex justify-center">
                     <div className="w-[180px]">
@@ -1166,7 +1166,7 @@ export default function CaseStudyPage() {
           <section className="py-24 sm:py-28 bg-white dark:bg-[#0a0e1a]">
             <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
               <div className="text-vare-purple text-4xl mb-8">&ldquo;&rdquo;</div>
-              <p className="text-black/80 dark:text-white/80 text-lg sm:text-xl md:text-2xl leading-relaxed font-medium mb-10">We came to VareWeb with a notebook full of ideas and no app at all. Six months later we had something that felt genuinely better than the apps we used to recommend to our own clients.</p>
+              <p className="text-black/80 dark:text-white/80 text-lg sm:text-xl md:text-2xl leading-relaxed font-medium mb-10">We came to Vareweb with a notebook full of ideas and no app at all. Six months later we had something that felt genuinely better than the apps we used to recommend to our own clients.</p>
               <div className="flex items-center justify-center gap-3">
                 <div className="w-10 h-10 rounded-full bg-gradient-to-br from-vare-purple to-vare-purple-light flex items-center justify-center text-white text-sm font-bold">M</div>
                 <div className="text-left"><p className="text-black dark:text-white font-bold text-sm">Marcus Webb</p><p className="text-black/40 dark:text-white/40 text-xs">Co-Founder, Pulse Fit</p></div>
@@ -1569,7 +1569,7 @@ export default function CaseStudyPage() {
                   <div className="flex-1 rounded-2xl border border-gray-200 dark:border-white/[0.08] bg-gray-50 dark:bg-white/[0.03] p-6">
                     <p className="text-amber-600 dark:text-amber-400 text-[10px] font-bold uppercase tracking-[0.15em] mb-3">NO REPLY WITHIN 2 HOURS</p>
                     <h4 className="text-black dark:text-white font-bold text-[15px] mb-3">Follow-up Email + SMS Fires</h4>
-                    <p className="text-black/50 dark:text-white/45 text-[13px] leading-[1.65]">Educational message — &ldquo;Here&apos;s how to know if your roof needs replacing&rdquo; — keeps VareWeb&apos;s client top of mind without being pushy. Soft CTA with booking link.</p>
+                    <p className="text-black/50 dark:text-white/45 text-[13px] leading-[1.65]">Educational message — &ldquo;Here&apos;s how to know if your roof needs replacing&rdquo; — keeps Vareweb&apos;s client top of mind without being pushy. Soft CTA with booking link.</p>
                   </div>
                   {/* OR divider */}
                   <div className="flex sm:flex-col items-center justify-center px-4 py-3 sm:py-0">
@@ -1619,7 +1619,7 @@ export default function CaseStudyPage() {
                 </div>
                 {/* After */}
                 <div className="rounded-2xl border-2 border-vare-purple/25 dark:border-vare-purple/30 bg-white dark:bg-white/[0.02] p-6 sm:p-8">
-                  <p className="text-[10px] font-bold text-vare-purple uppercase tracking-[0.15em] mb-5">After GHL — VareWeb Build</p>
+                  <p className="text-[10px] font-bold text-vare-purple uppercase tracking-[0.15em] mb-5">After GHL — Vareweb Build</p>
                   <div className="space-y-4">
                     {[
                       {label:'Avg lead response time',val:'47 seconds'},
@@ -1792,7 +1792,7 @@ export default function CaseStudyPage() {
             <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
               <div className="text-vare-purple text-4xl mb-8">&ldquo;&rdquo;</div>
               <p className="text-black/80 dark:text-white/80 text-lg sm:text-xl md:text-2xl leading-relaxed font-medium mb-10">
-                Before VareWeb set up our GHL system, we were losing jobs we didn&apos;t even know we&apos;d lost. Now every lead gets a response in under a minute, our team knows exactly what stage every deal is in, and the reviews just come in automatically. It&apos;s a completely different business.
+                Before Vareweb set up our GHL system, we were losing jobs we didn&apos;t even know we&apos;d lost. Now every lead gets a response in under a minute, our team knows exactly what stage every deal is in, and the reviews just come in automatically. It&apos;s a completely different business.
               </p>
               <div className="flex items-center justify-center gap-3">
                 <div className="w-10 h-10 rounded-full bg-gradient-to-br from-vare-purple to-vare-pink flex items-center justify-center text-white text-sm font-bold">M</div>
@@ -1830,7 +1830,7 @@ export default function CaseStudyPage() {
                     a:'Yes, and we include it. Week 6 of our build process is dedicated to team onboarding and training. We also record walkthroughs your team can reference later, so new hires get up to speed without a separate call.'
                   },
                   {
-                    q:'What does GHL cost after VareWeb sets it up?',
+                    q:'What does GHL cost after Vareweb sets it up?',
                     a:'GHL is approximately $97–$297/month depending on the plan, billed directly to you. Our setup fee is a one-time project cost. Most clients cover the GHL subscription cost within days from the leads they would have otherwise lost.'
                   },
                 ].map((item,i)=>(
@@ -1966,7 +1966,7 @@ export default function CaseStudyPage() {
               <div className="content-section">
                 <div className="bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/[0.08] rounded-3xl p-8 sticky top-32">
                   <div className="anim-item flex items-center gap-3 mb-8 opacity-0">
-                    <div className="w-10 h-10 rounded-lg bg-vare-gold/10 flex items-center justify-center text-vare-gold">
+                    <div className="w-10 h-10 rounded-lg bg-vare-purple/10 flex items-center justify-center text-vare-purple">
                       <Zap className="w-5 h-5" />
                     </div>
                     <h3 className="text-xl font-bold text-black dark:text-white">Key Results</h3>
@@ -2028,7 +2028,7 @@ export default function CaseStudyPage() {
         <section className="py-24 relative overflow-hidden content-section">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex items-center gap-3 mb-16 justify-center anim-item opacity-0">
-              <div className="w-10 h-10 rounded-lg bg-vare-gold/10 flex items-center justify-center text-vare-gold">
+              <div className="w-10 h-10 rounded-lg bg-vare-purple/10 flex items-center justify-center text-vare-purple">
                 <Layers className="w-5 h-5" />
               </div>
               <h2 className="text-3xl font-bold text-black dark:text-white">The Process</h2>
@@ -2036,12 +2036,12 @@ export default function CaseStudyPage() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
               {project.process.map((step, idx) => (
-                <div key={idx} className="anim-item opacity-0 relative p-8 rounded-3xl bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/[0.08] hover:border-vare-gold/20 transition-all duration-500 group">
-                  <span className="absolute top-6 right-8 text-5xl font-black text-gray-100 dark:text-white/[0.08] group-hover:text-vare-gold/10 transition-colors">
+                <div key={idx} className="anim-item opacity-0 relative p-8 rounded-3xl bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/[0.08] hover:border-vare-purple/20 transition-all duration-500 group">
+                  <span className="absolute top-6 right-8 text-5xl font-black text-gray-100 dark:text-white/[0.08] group-hover:text-vare-purple/10 transition-colors">
                     {step.step}
                   </span>
                   <div className="relative z-10">
-                    <div className="w-12 h-12 rounded-xl bg-vare-gold/10 flex items-center justify-center text-vare-gold mb-6 border border-vare-gold/20">
+                    <div className="w-12 h-12 rounded-xl bg-vare-purple/10 flex items-center justify-center text-vare-purple mb-6 border border-vare-purple/20">
                       <Sparkles className="w-5 h-5" />
                     </div>
                     <h3 className="text-xl font-bold text-black dark:text-white mb-3">{step.title}</h3>
@@ -2057,13 +2057,13 @@ export default function CaseStudyPage() {
         {project.testimonial && (
           <section className="py-24 mesh-gradient-dark content-section">
             <div className="max-w-4xl mx-auto px-4 text-center">
-              <Quote className="anim-item opacity-0 w-16 h-16 text-vare-gold/20 mx-auto mb-8" />
+              <Quote className="anim-item opacity-0 w-16 h-16 text-vare-purple/20 mx-auto mb-8" />
               <h3 className="anim-item opacity-0 text-3xl md:text-4xl font-medium text-black dark:text-white  leading-snug mb-10">
                 &quot;{project.testimonial.quote}&quot;
               </h3>
               <div className="anim-item opacity-0">
                 <p className="text-xl font-bold text-black dark:text-white">{project.testimonial.author}</p>
-                <p className="text-vare-gold/60 font-medium">{project.testimonial.role}</p>
+                <p className="text-vare-purple/60 font-medium">{project.testimonial.role}</p>
               </div>
             </div>
           </section>
@@ -2073,7 +2073,7 @@ export default function CaseStudyPage() {
         <section className="py-32 relative overflow-hidden content-section">
           <div className="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_center,rgba(123,77,187,0.3),transparent_70%)]" />
           <div className="max-w-7xl mx-auto px-4 text-center relative z-10">
-            <p className="anim-item opacity-0 text-vare-gold font-bold uppercase tracking-widest text-sm mb-6">Discover More</p>
+            <p className="anim-item opacity-0 text-vare-purple font-bold uppercase tracking-widest text-sm mb-6">Discover More</p>
 
             {(() => {
               const nextIndex = (portfolioItems.findIndex(p => p.slug === slug) + 1) % portfolioItems.length;

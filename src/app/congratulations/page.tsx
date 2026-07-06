@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { CheckCircle2, ArrowRight, Sparkles, Star, Rocket, Zap } from 'lucide-react';
@@ -86,7 +86,7 @@ export default function CongratulationsPage() {
 
         <div className="mb-3" style={{animation:'slideUp 0.7s ease both 0.2s'}}>
           <div className="flex items-center justify-center gap-2 mb-3">
-            <Sparkles className="w-5 h-5 text-yellow-400"/><span className="text-yellow-400 text-sm font-bold uppercase tracking-widest">Submission Received</span><Sparkles className="w-5 h-5 text-yellow-400"/>
+            <Sparkles className="w-5 h-5 text-vare-purple"/><span className="text-vare-purple text-sm font-bold uppercase tracking-widest">Submission Received</span><Sparkles className="w-5 h-5 text-vare-purple"/>
           </div>
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-black text-white leading-tight tracking-tight mb-2">You&apos;re In! 🎉</h1>
           <div className="text-4xl sm:text-5xl md:text-6xl font-black leading-tight" style={{background:'linear-gradient(135deg,#a855f7,#ec4899,#f59e0b)',WebkitBackgroundClip:'text',WebkitTextFillColor:'transparent',backgroundClip:'text'}}>

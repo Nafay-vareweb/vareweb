@@ -22,7 +22,7 @@ const reviews = [
     timeAgo: '3 months ago',
     rating: 5,
     text: 'It was a pleasure working with Jeremy, Daniel, Walter and whole team. They held my hand through the entire process and made...',
-    fullText: 'It was a pleasure working with Jeremy, Daniel, Walter and whole team. They held my hand through the entire process and made it incredibly easy. Every question was answered promptly. I highly recommend VareWeb to anyone looking for a professional web partner.',
+    fullText: 'It was a pleasure working with Jeremy, Daniel, Walter and whole team. They held my hand through the entire process and made it incredibly easy. Every question was answered promptly. I highly recommend Vareweb to anyone looking for a professional web partner.',
   },
   {
     name: 'Jeremy Ashley',
@@ -41,8 +41,8 @@ const reviews = [
     avatarText: 'text-white',
     timeAgo: '6 months ago',
     rating: 5,
-    text: 'VareWeb transformed our online presence completely. The team delivered beyond our expectations with a stunning website that drives real...',
-    fullText: 'VareWeb transformed our online presence completely. The team delivered beyond our expectations with a stunning website that drives real results for our business. Their attention to detail is unmatched and the support after launch has been exceptional.',
+    text: 'Vareweb transformed our online presence completely. The team delivered beyond our expectations with a stunning website that drives real...',
+    fullText: 'Vareweb transformed our online presence completely. The team delivered beyond our expectations with a stunning website that drives real results for our business. Their attention to detail is unmatched and the support after launch has been exceptional.',
   },
   {
     name: 'Rachel Kennard',
@@ -51,8 +51,8 @@ const reviews = [
     avatarText: 'text-white',
     timeAgo: '8 months ago',
     rating: 5,
-    text: 'Working with VareWeb was an absolute pleasure. Their creative approach helped us stand out in a crowded market. Revenue increased by...',
-    fullText: 'Working with VareWeb was an absolute pleasure. Their attention to detail and creative approach helped us stand out in a crowded market. Revenue increased by 200% within three months of launch. Could not recommend them more highly.',
+    text: 'Working with Vareweb was an absolute pleasure. Their creative approach helped us stand out in a crowded market. Revenue increased by...',
+    fullText: 'Working with Vareweb was an absolute pleasure. Their attention to detail and creative approach helped us stand out in a crowded market. Revenue increased by 200% within three months of launch. Could not recommend them more highly.',
   },
   {
     name: 'Todd Garner',
@@ -135,7 +135,7 @@ function ReviewCard({
           <VerifiedBadge />
         </span>
       </div>
-      <p className="text-gray-700 dark:text-white/60 text-[14px] leading-[1.65] flex-1">
+      <p className="text-black dark:text-white/60 text-[14px] leading-[1.65] flex-1">
         {isExpanded ? r.fullText : r.text}
       </p>
       {!isExpanded && r.text !== r.fullText && (
@@ -168,22 +168,22 @@ export default function TestimonialsSection() {
 
   return (
     <section className="py-24 sm:py-32 bg-white dark:bg-[#0a0612] relative overflow-hidden">
-      <div className="absolute top-1/2 right-0 -translate-y-1/2 w-[600px] h-[600px] bg-vare-pink/5 rounded-full blur-[160px] pointer-events-none" />
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div className="absolute top-1/2 right-0 -translate-y-1/2 w-[600px] h-[600px] bg-vare-pink/10 rounded-full blur-[160px] pointer-events-none" />
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
 
         {/* Header */}
         <div className="text-center mb-10">
           <div className="inline-flex items-center px-5 py-2 rounded-md bg-vare-purple/10 mb-6">
             <span className="text-vare-purple font-bold text-[16px]">Reviews</span>
           </div>
-          <h2 className="text-4xl sm:text-5xl font-black text-black dark:text-white leading-tight">
+          <h2 className="text-4xl sm:text-5xl font-black text-black dark:text-white">
             Customer{' '}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-pink">Reviews</span>
           </h2>
         </div>
 
         {/* Main review panel */}
-        <div className="rounded-2xl border border-gray-200 dark:border-white/[0.08] bg-white dark:bg-white/[0.02]">
+        <div className="rounded-2xl border border-gray-300 dark:border-white/[0.09] bg-white dark:bg-white/[0.02]">
           <div className="flex flex-col lg:flex-row">
 
             {/* Left: EXCELLENT + Google */}
@@ -223,7 +223,7 @@ export default function TestimonialsSection() {
                     <button
                       key={i}
                       onClick={() => setPage(i)}
-                      className={`h-1.5 rounded-full transition-all duration-300 ${i === page ? 'w-7 bg-vare-purple' : 'w-2 bg-gray-300 dark:bg-white/10'}`}
+                      className={`h-1.5 rounded-full transition-all duration-300 ${i === page ? 'w-7 bg-vare-purple' : 'w-2 bg-black dark:bg-white/10'}`}
                       aria-label={`Page ${i + 1}`}
                     />
                   ))}
@@ -243,7 +243,7 @@ export default function TestimonialsSection() {
                     <button
                       key={i}
                       onClick={() => setMobileIdx(i)}
-                      className={`h-1.5 rounded-full transition-all duration-300 ${i === mobileIdx ? 'w-7 bg-vare-purple' : 'w-2 bg-gray-300 dark:bg-white/10'}`}
+                      className={`h-1.5 rounded-full transition-all duration-300 ${i === mobileIdx ? 'w-7 bg-vare-purple' : 'w-2 bg-black dark:bg-white/10'}`}
                       aria-label={`Review ${i + 1}`}
                     />
                   ))}
@@ -289,11 +289,23 @@ export default function TestimonialsSection() {
             {/* Badge trigger */}
             <div className="flex items-center gap-2 px-4 py-2 rounded-md bg-[#1a5c3a] text-white cursor-default select-none">
               <span className="text-[14px] font-semibold">Verified by Trustindex</span>
-              <svg className="w-4 h-4 flex-shrink-0 opacity-80" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <circle cx="12" cy="12" r="10" />
-                <line x1="12" y1="16" x2="12" y2="12" />
-                <line x1="12" y1="8" x2="12.01" y2="8" />
+
+              <svg className="w-4 h-4 flex-shrink-0 opacity-80" fill="#ffffff" version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 27.963 27.963">
+                <g>
+                  <g id="c129_exclamation">
+                    <path d="M13.983,0C6.261,0,0.001,6.259,0.001,13.979c0,7.724,6.26,13.984,13.982,13.984s13.98-6.261,13.98-13.984
+			C27.963,6.259,21.705,0,13.983,0z M13.983,26.531c-6.933,0-12.55-5.62-12.55-12.553c0-6.93,5.617-12.548,12.55-12.548
+			c6.931,0,12.549,5.618,12.549,12.548C26.531,20.911,20.913,26.531,13.983,26.531z"/>
+                    <polygon points="15.579,17.158 16.191,4.579 11.804,4.579 12.414,17.158 		" />
+                    <path d="M13.998,18.546c-1.471,0-2.5,1.029-2.5,2.526c0,1.443,0.999,2.528,2.444,2.528h0.056c1.499,0,2.469-1.085,2.469-2.528
+			C16.441,19.575,15.468,18.546,13.998,18.546z"/>
+                  </g>
+                  <g id="Capa_1_207_">
+                  </g>
+                </g>
               </svg>
+
             </div>
 
             {/* Tooltip — pointer events enabled so "Read more" link is clickable */}
@@ -310,7 +322,7 @@ export default function TestimonialsSection() {
                 className="inline-flex items-center gap-1 text-vare-purple text-[13px] font-bold hover:underline"
               >
                 Read more
-                <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6" /><polyline points="15 3 21 3 21 9" /><line x1="10" y1="14" x2="21" y2="3" /></svg>
               </a>
               {/* Arrow */}
               <div className="absolute -bottom-1.5 right-6 w-3 h-3 bg-white dark:bg-[#1a1028] border-r border-b border-gray-200 dark:border-white/10 rotate-45" />

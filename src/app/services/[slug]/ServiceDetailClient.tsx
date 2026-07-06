@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
@@ -150,7 +150,7 @@ export default function ServiceDetailClient({ slug }: ServiceDetailClientProps) 
         {/* ─── Hero Section ─── */}
         <section ref={heroRef} className="relative pt-40 pb-24 overflow-hidden bg-gradient-to-b from-white via-gray-50 to-white dark:from-[#0a0612] dark:via-[#0f0820] dark:to-[#0a0612]">
           <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-vare-purple/10 dark:bg-vare-purple/20 rounded-full blur-[120px] animate-pulse-slow" />
-          <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-vare-gold/5 dark:bg-vare-gold/10 rounded-full blur-[100px] animate-pulse-slow" />
+          <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-vare-purple/5 dark:bg-vare-purple/10 rounded-full blur-[100px] animate-pulse-slow" />
 
 
           <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center mt-12">
@@ -174,7 +174,7 @@ export default function ServiceDetailClient({ slug }: ServiceDetailClientProps) 
             {/* Title */}
             <h1 className="hero-anim text-5xl md:text-8xl lg:text-9xl font-black text-black dark:text-white mb-10  leading-[0.85] opacity-0">
               {service.title.split(' ').map((word, i) => (
-                <span key={i} className={i === 0 ? "text-transparent bg-clip-text bg-gradient-to-r from-vare-gold via-yellow-300 to-yellow-500" : ""}>
+                <span key={i} className={i === 0 ? "text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-pink" : ""}>
                    {word}{' '}
                 </span>
               ))}
@@ -237,7 +237,7 @@ export default function ServiceDetailClient({ slug }: ServiceDetailClientProps) 
                   <div className="absolute inset-0 bg-gradient-to-br from-vare-purple/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
                   <div className="relative z-10">
                     <h3 className="text-xl font-black text-black dark:text-white mb-10 tracking-tight flex items-center gap-3">
-                      <Target className="w-6 h-6 text-vare-gold" /> Critical Highlights
+                      <Target className="w-6 h-6 text-vare-purple" /> Critical Highlights
                     </h3>
                     <ul className="space-y-6">
                       {service.highlights.map((h, i) => (
@@ -267,7 +267,7 @@ export default function ServiceDetailClient({ slug }: ServiceDetailClientProps) 
                 Solution Catalog
               </span>
               <h2 className="text-4xl md:text-5xl lg:text-7xl font-black text-black dark:text-white mb-8 ">
-                What You <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-gold to-yellow-300">Gain</span>
+                What You <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-pink">Gain</span>
               </h2>
               <p className="text-gray-500 dark:text-white/50 max-w-2xl mx-auto text-lg md:text-xl font-medium">
                 Every aspect of our {service.title.toLowerCase()} suite is engineered for dominance.
@@ -336,7 +336,7 @@ export default function ServiceDetailClient({ slug }: ServiceDetailClientProps) 
                 The Engine
               </span>
               <h2 className="text-4xl md:text-5xl lg:text-7xl font-black text-black dark:text-white mb-8 ">
-                Technical <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-gold to-yellow-300">Stack</span>
+                Technical <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-pink">Stack</span>
               </h2>
               <p className="text-black/50 dark:text-white/40 max-w-2xl mx-auto text-lg md:text-xl font-medium">
                 The elite technologies powering our {service.title} architecture.
@@ -406,15 +406,15 @@ export default function ServiceDetailClient({ slug }: ServiceDetailClientProps) 
         <section ref={ctaRef} className="py-24 sm:py-32 bg-gray-50 dark:bg-[#0f0820] relative overflow-hidden">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
             <div className="bg-white dark:bg-white/[0.04] shadow-sm dark:shadow-none rounded-[3.5rem] p-12 sm:p-20 border border-gray-200 dark:border-white/[0.08] relative overflow-hidden group">
-               <div className="absolute inset-0 bg-gradient-to-br from-vare-purple/10 via-transparent to-vare-gold/5 pointer-events-none" />
+               <div className="absolute inset-0 bg-gradient-to-br from-vare-purple/10 via-transparent to-vare-pink/5 pointer-events-none" />
 
                <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center relative z-10">
                  <div className="text-left">
                    <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/[0.08] text-gray-700 dark:text-white/80 text-[10px] font-black uppercase tracking-[0.2em] mb-10">
-                    <Target className="w-4 h-4 text-vare-gold" /> Initiate Engagement
+                    <Target className="w-4 h-4 text-vare-purple" /> Initiate Engagement
                   </div>
                   <h2 className="text-4xl md:text-6xl font-black text-black dark:text-white mb-8  leading-[0.9]">
-                    Ready to Scale <br /><span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-gold via-yellow-300 to-yellow-500">Your Vision?</span>
+                    Ready to Scale <br /><span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-pink">Your Vision?</span>
                   </h2>
                   <p className="text-gray-500 dark:text-white/50 text-lg font-medium leading-relaxed mb-12 max-w-xl">
                     Our {service.title} specialists are standing by to engineer your digital dominance. Let&apos;s architect your success.
@@ -438,7 +438,7 @@ export default function ServiceDetailClient({ slug }: ServiceDetailClientProps) 
 
                  <div className="grid grid-cols-2 gap-4">
                     <div className="bg-gray-50 dark:bg-white/5 rounded-2xl p-6 border border-gray-100 dark:border-white/[0.06] text-center group/stat hover:bg-gray-100 dark:hover:bg-white/[0.08] transition-all">
-                      <div className="text-3xl font-black text-black dark:text-white mb-1  group-hover/stat:text-vare-gold transition-colors">500+</div>
+                      <div className="text-3xl font-black text-black dark:text-white mb-1  group-hover/stat:text-vare-purple transition-colors">500+</div>
                       <div className="text-gray-400 dark:text-white/40 text-[10px] font-black uppercase tracking-widest leading-none">Projects</div>
                     </div>
                     <div className="bg-gray-50 dark:bg-white/5 rounded-2xl p-6 border border-gray-100 dark:border-white/[0.06] text-center group/stat hover:bg-gray-100 dark:hover:bg-white/[0.08] transition-all">

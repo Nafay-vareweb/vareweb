@@ -121,7 +121,7 @@ export default function SEOLayout({ service }: { service: ServiceData }) {
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light"> Google and Every AI Search Engine</span>
               </h1>
               <p className="seo-fade text-black/60 dark:text-white/45 text-lg leading-[1.75] mb-10 max-w-[540px]">
-                VareWeb delivers professional SEO services for businesses across Texas and the USA — technical SEO, content strategy, and authority building combined with AEO and GEO optimization for AI search engines including ChatGPT, Gemini, and Perplexity. We optimize for both the search results page and the AI answer engines reshaping discovery in 2026.
+                Vareweb delivers professional SEO services for businesses across Texas and the USA — technical SEO, content strategy, and authority building combined with AEO and GEO optimization for AI search engines including ChatGPT, Gemini, and Perplexity. We optimize for both the search results page and the AI answer engines reshaping discovery in 2026.
               </p>
               <div className="seo-fade flex flex-wrap gap-4 mb-14">
                 <Link href="/contact" className="px-8 py-4 bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light text-white font-bold text-sm rounded-full hover:shadow-[0_10px_40px_rgba(99,53,133,0.35)] transition-all hover:-translate-y-0.5">
@@ -507,7 +507,7 @@ export default function SEOLayout({ service }: { service: ServiceData }) {
                 name: 'CareSync Medical Platform',
                 desc: 'E-E-A-T content rebuild and provider schema rollout for a HIPAA-compliant telehealth platform.',
                 stats: [{ value: '+160%', label: 'Patient Inquiries' }, { value: '100K+', label: 'Monthly Sessions' }],
-                quote: 'VareWeb understood the compliance constraints and still delivered aggressive growth.',
+                quote: 'Vareweb understood the compliance constraints and still delivered aggressive growth.',
                 author: 'CareSync Medical',
               },
             ].map((cs, i) => (
@@ -656,7 +656,7 @@ export default function SEOLayout({ service }: { service: ServiceData }) {
               },
               {
                 q: 'Do you guarantee page-1 rankings?',
-                a: 'No ethical SEO company guarantees specific rankings — Google\'s algorithm changes constantly and no agency controls it. What VareWeb guarantees is a transparent, data-driven process with full visibility into every piece of work completed each month, and a consistent track record: 92% of our clients reach page 1 for their priority keywords. If any SEO company in Texas or elsewhere promises you guaranteed specific ranking positions, that\'s a warning sign, not a selling point.',
+                a: 'No ethical SEO company guarantees specific rankings — Google\'s algorithm changes constantly and no agency controls it. What Vareweb guarantees is a transparent, data-driven process with full visibility into every piece of work completed each month, and a consistent track record: 92% of our clients reach page 1 for their priority keywords. If any SEO company in Texas or elsewhere promises you guaranteed specific ranking positions, that\'s a warning sign, not a selling point.',
               },
               {
                 q: 'How is AI search optimisation different from regular SEO?',
@@ -664,7 +664,7 @@ export default function SEOLayout({ service }: { service: ServiceData }) {
               },
               {
                 q: 'Will SEO work for my specific industry?',
-                a: 'Yes — but execution varies significantly by vertical. eCommerce success depends on category-page architecture and product schema. Healthcare requires YMYL-compliant E-E-A-T content and compliance-aware strategy. Real estate runs on hyperlocal landing pages and map-pack visibility. Local businesses in Texas need citation consistency, review velocity, and location-specific content. VareWeb builds SEO strategies around your vertical\'s actual ranking factors, not a one-size-fits-all playbook deployed across every client regardless of industry.',
+                a: 'Yes — but execution varies significantly by vertical. eCommerce success depends on category-page architecture and product schema. Healthcare requires YMYL-compliant E-E-A-T content and compliance-aware strategy. Real estate runs on hyperlocal landing pages and map-pack visibility. Local businesses in Texas need citation consistency, review velocity, and location-specific content. Vareweb builds SEO strategies around your vertical\'s actual ranking factors, not a one-size-fits-all playbook deployed across every client regardless of industry.',
               },
               {
                 q: 'What is included in monthly SEO reporting?',
@@ -672,7 +672,7 @@ export default function SEOLayout({ service }: { service: ServiceData }) {
               },
               {
                 q: 'Do I need a separate content budget on top of SEO?',
-                a: 'No. Content production is built into every VareWeb search engine optimization engagement rather than billed as a separate line item. If you need a significantly higher publishing volume than your plan covers — for example, a large topical authority push before a competitive season — we scope that transparently before any extra work begins. No surprise additions to your invoice.',
+                a: 'No. Content production is built into every Vareweb search engine optimization engagement rather than billed as a separate line item. If you need a significantly higher publishing volume than your plan covers — for example, a large topical authority push before a competitive season — we scope that transparently before any extra work begins. No surprise additions to your invoice.',
               },
               {
                 q: 'Can you recover a site from an SEO penalty or ranking drop?',
@@ -680,7 +680,7 @@ export default function SEOLayout({ service }: { service: ServiceData }) {
               },
               {
                 q: 'Are you an SEO company in Texas?',
-                a: 'Yes. VareWeb is a professional SEO services agency based in Dallas, Texas, and we work with businesses throughout the state — including clients in Houston, Austin, San Antonio, Fort Worth, Plano, and El Paso — as well as brands across the USA. If you\'re looking for a hands-on SEO company in Texas with a verified track record, transparent monthly reporting, and no long-term lock-in contracts, get in touch for a free audit of your current rankings.',
+                a: 'Yes. Vareweb is a professional SEO services agency based in Dallas, Texas, and we work with businesses throughout the state — including clients in Houston, Austin, San Antonio, Fort Worth, Plano, and El Paso — as well as brands across the USA. If you\'re looking for a hands-on SEO company in Texas with a verified track record, transparent monthly reporting, and no long-term lock-in contracts, get in touch for a free audit of your current rankings.',
               },
               {
                 q: 'What are organic search engine optimization services?',
@@ -688,7 +688,7 @@ export default function SEOLayout({ service }: { service: ServiceData }) {
               },
               {
                 q: 'How much do professional SEO services cost?',
-                a: 'Professional SEO services pricing depends on your market\'s competitiveness, the current state of your website\'s technical foundation, and the scope of content and link work required. VareWeb\'s SEO engagements typically start from $1,500 per month for focused local SEO campaigns and scale upward for enterprise, multi-location, or high-competition programs. Every engagement is scoped and quoted after an initial audit so you know exactly what you\'re paying for before signing anything — no retainer commitments before we\'ve reviewed your actual situation.',
+                a: 'Professional SEO services pricing depends on your market\'s competitiveness, the current state of your website\'s technical foundation, and the scope of content and link work required. Vareweb\'s SEO engagements typically start from $1,500 per month for focused local SEO campaigns and scale upward for enterprise, multi-location, or high-competition programs. Every engagement is scoped and quoted after an initial audit so you know exactly what you\'re paying for before signing anything — no retainer commitments before we\'ve reviewed your actual situation.',
               },
             ].map((faq, i) => (
               <div key={i} className="seo-fade py-2">

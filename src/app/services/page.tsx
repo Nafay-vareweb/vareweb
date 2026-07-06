@@ -349,13 +349,13 @@ const techCategories = [
   {
     icon: Palette,
     title: 'Design',
-    color: 'from-[#7c4dbb] to-vare-gold',
+    color: 'from-vare-purple to-vare-pink',
     technologies: ['Figma', 'Adobe XD', 'Photoshop', 'Illustrator', 'After Effects', 'Sketch'],
   },
   {
     icon: Cloud,
     title: 'DevOps',
-    color: 'from-vare-gold to-[#d97706]',
+    color: 'from-vare-purple to-vare-pink',
     technologies: ['AWS', 'Vercel', 'Docker', 'GitHub Actions', 'Nginx', 'Cloudflare'],
   },
 ];
@@ -392,7 +392,7 @@ const caseStudies = [
       { value: '4.8/5', label: 'Rating' },
     ],
     tags: ['Mobile App', 'UI/UX', 'Backend'],
-    gradient: 'from-[#7c4dbb] to-vare-gold',
+    gradient: 'from-vare-purple to-vare-pink',
   },
 ];
 
@@ -509,7 +509,7 @@ export default function ServicesPage() {
           <div className="absolute inset-0 bg-background/60 backdrop-blur-[2px]" />
           <div className="absolute inset-0">
              <div className="absolute top-20 left-10 w-96 h-96 bg-vare-purple/20 rounded-full blur-[120px] animate-pulse" />
-             <div className="absolute bottom-20 right-10 w-[500px] h-[500px] bg-vare-gold/10 rounded-full blur-[150px]" />
+             <div className="absolute bottom-20 right-10 w-[500px] h-[500px] bg-vare-purple/10 rounded-full blur-[150px]" />
           </div>
           
           <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
@@ -517,7 +517,7 @@ export default function ServicesPage() {
               <Layers className="w-4 h-4 mr-2" /> Strategic Solutions
             </span>
             <h1 className="hero-anim text-5xl sm:text-6xl md:text-8xl lg:text-9xl font-black text-black dark:text-white mb-8 opacity-0 tracking-tighter leading-[0.85]">
-              Elite Digital <br /><span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-gold to-yellow-300">Engineering</span>
+              Elite Digital <br /><span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-pink">Engineering</span>
             </h1>
             <p className="hero-anim max-w-3xl mx-auto text-lg md:text-xl text-black/60 dark:text-white/60 leading-relaxed opacity-0 font-medium">
               We architect sophisticated digital ecosystems that transcend standard development. 
@@ -613,7 +613,7 @@ export default function ServicesPage() {
                 Operational Framework
               </span>
               <h2 className="text-4xl md:text-5xl lg:text-7xl font-black text-black dark:text-white mb-8 tracking-tighter">
-                Strategic <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-gold to-yellow-300">Methodology</span>
+                Strategic <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-pink">Methodology</span>
               </h2>
               <p className="text-black/60 dark:text-white/60 max-w-2xl mx-auto text-lg md:text-xl font-medium">
                 Our elite operational cycle guarantees precision delivery across every engagement vector.
@@ -807,14 +807,14 @@ export default function ServicesPage() {
         <section className="py-24 sm:py-32 bg-background relative overflow-hidden">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
             <div className="glass-card-accent rounded-[4rem] p-12 sm:p-24 border border-gray-200 dark:border-white/5 relative overflow-hidden group">
-              <div className="absolute inset-0 bg-gradient-to-br from-vare-purple/10 via-transparent to-vare-gold/5 pointer-events-none opacity-50 group-hover:opacity-100 transition-opacity duration-700" />
+              <div className="absolute inset-0 bg-gradient-to-br from-vare-purple/10 via-transparent to-vare-pink/5 pointer-events-none opacity-50 group-hover:opacity-100 transition-opacity duration-700" />
               
               <div className="relative z-10">
                 <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-black/90 dark:text-white/90 text-xs font-bold uppercase tracking-widest mb-10">
-                  <Target className="w-4 h-4 text-vare-gold" /> Initiate Your Project
+                  <Target className="w-4 h-4 text-vare-purple" /> Initiate Your Project
                 </div>
                 <h2 className="text-5xl md:text-7xl lg:text-8xl font-black text-black dark:text-white mb-10 tracking-tighter leading-[0.85]">
-                  Ready to Build <br /><span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-gold via-yellow-300 to-yellow-500">The Future?</span>
+                  Ready to Build <br /><span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-pink">The Future?</span>
                 </h2>
                 <p className="text-black/60 dark:text-white/60 text-lg md:text-xl max-w-3xl mx-auto mb-16 font-medium leading-relaxed">
                   Our team of digital architects is ready to transform your vision into an elite digital ecosystem. Let&apos;s start the conversation.
