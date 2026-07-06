@@ -33,6 +33,7 @@
 
 // const SWIPE_THRESHOLD = 50;
 
+<<<<<<< HEAD
 // // export default function TestimonialsSection() {
 // //   const [page, setPage] = useState(0);
 // //   const [mobileIdx, setMobileIdx] = useState(0);
@@ -48,6 +49,23 @@
 // //   const nextMobile = () => setMobileIdx(p => (p + 1) % reviews.length);
 
 // //   const pageReviews = reviews.slice(page * PER_PAGE, page * PER_PAGE + PER_PAGE);
+=======
+// export default function TestimonialsSection() {
+//   const [page, setPage] = useState(0);
+//   const [mobileIdx, setMobileIdx] = useState(0);
+//   const [expanded, setExpanded] = useState<Set<number>>(new Set());
+//   const [tipOpen, setTipOpen] = useState(false);
+
+//   const onExpand = (i: number) => setExpanded(prev => new Set([...prev, i]));
+
+//   const prevPage = () => setPage(p => (p - 1 + TOTAL_PAGES) % TOTAL_PAGES);
+//   const nextPage = () => setPage(p => (p + 1) % TOTAL_PAGES);
+
+//   const prevMobile = () => setMobileIdx(p => (p - 1 + reviews.length) % reviews.length);
+//   const nextMobile = () => setMobileIdx(p => (p + 1) % reviews.length);
+
+//   const pageReviews = reviews.slice(page * PER_PAGE, page * PER_PAGE + PER_PAGE);
+>>>>>>> 965b2f7 (pushhhhh)
 
 //   return (
 //     <section className="py-24 sm:py-32 bg-white dark:bg-[#0a0612] relative overflow-hidden">
@@ -116,11 +134,19 @@
 //                 </button>
 //                 <button onClick={nextMobile} className="w-9 h-9 rounded-full bg-gray-100 dark:bg-white/10 flex items-center justify-center" aria-label="Next">
 //                   <ChevronRight className="w-5 h-5 text-gray-600 dark:text-white/60" />
+<<<<<<< HEAD
 //               </button>
 //             </div>
 //            </div>
 //          </div>
 //       </div>
+=======
+//                 </button>
+//               </div>
+//             </div>
+//           </div>
+//         </div>
+>>>>>>> 965b2f7 (pushhhhh)
 
 //         <div className="flex items-center justify-center gap-2 mt-6">
 //           <div className="flex gap-1">
@@ -131,4 +157,8 @@
 //       </div>
 //     </section>
 //   );
+<<<<<<< HEAD
 //  }
+=======
+// }
+>>>>>>> 965b2f7 (pushhhhh)
