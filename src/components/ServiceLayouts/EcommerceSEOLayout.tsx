@@ -59,21 +59,22 @@ export default function EcommerceSEOLayout({ service }: { service: ServiceData }
               <div className="es-fade mb-8">
                 <span className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em]">
                   <span className="w-2 h-2 rounded-full bg-vare-purple" />
-                  <span className="text-black/60 dark:text-white/60">SEO for eCommerce</span>
+                  <span className="text-black/60 dark:text-white/60">Ecommerce SEO Agency</span>
+                  <span className="text-black/20 dark:text-white/20 mx-1">&middot;</span>
+                  <span className="text-black/60 dark:text-white/60">Dallas, TX</span>
                   <span className="text-black/20 dark:text-white/20 mx-1">&middot;</span>
                   <span className="text-black/60 dark:text-white/60">2026</span>
                 </span>
               </div>
               <h1 className="es-fade text-[clamp(2.2rem,5vw,4rem)] font-black text-black dark:text-white leading-[1.08] mb-8">
-                SEO Built for<br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light ">How Online Stores Actually Lose Rankings</span>
+                SEO Services for eCommerce That Go After Revenue, Not Just Rankings
               </h1>
               <p className="es-fade text-black/60 dark:text-white/45 text-lg leading-[1.75] mb-10 max-w-[520px]">
-                Category pages cannibalizing each other. Thousands of faceted URLs Google should never crawl. Product feeds disapproved in Merchant Center. We fix the eCommerce-specific problems generic SEO agencies don&apos;t even know to look for.
+                Category pages cannibalizing each other. Thousands of faceted filter URLs Google should never index. Merchant Center feeds leaking disapprovals quietly. VareWeb is an eCommerce SEO agency in Texas and across the USA that fixes the store-specific problems most general agencies don&apos;t even check for — on Shopify, WooCommerce, BigCommerce, and Magento.
               </p>
               <div className="es-fade flex flex-wrap gap-4 mb-14">
                 <Link href="/contact" className="px-8 py-4 bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light text-white font-bold text-sm rounded-full hover:shadow-[0_10px_40px_rgba(99,53,133,0.35)] transition-all hover:-translate-y-0.5">Get a Free Store SEO Audit</Link>
-                <Link href="/portfolio" className="px-8 py-4 bg-transparent text-black/80 dark:text-white/80 font-bold text-sm rounded-full border border-gray-300 dark:border-white/15 hover:bg-gray-100 dark:hover:bg-white/5 transition-all">See Case Studies</Link>
+                <Link href="/portfolio" className="px-8 py-4 bg-gradient-to-r from-vare-purple to-vare-pink text-white font-bold text-sm rounded-full hover:opacity-90 hover:shadow-lg hover:shadow-vare-purple/30 transition-all duration-300">See Case Studies</Link>
               </div>
               <div className="es-fade flex items-end gap-12">
                 {[{v:'210%',l:'Avg. organic revenue growth'},{v:'60+',l:'Online stores ranked'},{v:'94%',l:'Feed approval rate'}].map((s,i) => (
@@ -94,7 +95,7 @@ export default function EcommerceSEOLayout({ service }: { service: ServiceData }
                 <div className="p-5 space-y-0 divide-y divide-gray-100 dark:divide-white/[0.04]">
                   {[
                     {page:'/collections/mens-shoes',status:'Cannibalized',statusColor:'text-red-400',impressions:'12,400',clicks:'310'},
-                    {page:'/collections/mens-footwear',status:'Duplicate',statusColor:'text-amber-400',impressions:'8,200',clicks:'140'},
+                    {page:'/collections/mens-footwear',status:'Duplicate intent',statusColor:'text-amber-400',impressions:'8,200',clicks:'140'},
                     {page:'/collections/womens-dresses',status:'Healthy',statusColor:'text-emerald-500',impressions:'34,600',clicks:'2,180'},
                     {page:'/collections/summer-sale',status:'Thin content',statusColor:'text-amber-400',impressions:'5,800',clicks:'90'},
                   ].map((r,i) => (
@@ -134,12 +135,12 @@ export default function EcommerceSEOLayout({ service }: { service: ServiceData }
             <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
               <span className="w-2 h-2 rounded-full bg-vare-pink" /><span className="text-vare-pink">Interactive Demo</span>
             </span>
-            <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">See What a Store Audit{' '}<span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light ">Actually Finds</span></h2>
-            <p className="text-black/60 dark:text-white/60 mt-4 max-w-xl mx-auto">Click to simulate a real eCommerce SEO audit. These are the issues we find on nearly every online store we analyze.</p>
+            <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">See What a Real eCommerce SEO Audit{' '}<span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light ">Finds</span></h2>
+            <p className="text-black/60 dark:text-white/60 mt-4 max-w-xl mx-auto">Run the scanner below to see the exact issues we find on almost every store we audit. Not hypotheticals — these are the actual problems appearing in the first crawl, every time.</p>
           </div>
           <div className="es-fade rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02] overflow-hidden">
             <div className="flex items-center justify-between px-6 py-4 border-b border-gray-200 dark:border-white/[0.06] bg-gray-100/50 dark:bg-white/[0.02]">
-              <div className="flex items-center gap-3"><ShoppingCart className="w-4 h-4 text-vare-purple" /><span className="text-sm font-bold text-black dark:text-white">Store Health Scanner</span></div>
+              <div className="flex items-center gap-3"><ShoppingCart className="w-4 h-4 text-vare-purple" /><span className="text-sm font-bold text-black dark:text-white">store-health-scanner.js</span></div>
               <button onClick={runScan} disabled={scanning} className={`px-5 py-2 rounded-full text-xs font-bold transition-all ${scanning ? 'bg-gray-200 dark:bg-white/[0.06] text-black/30 dark:text-white/20 cursor-wait' : 'bg-gradient-to-r from-vare-purple to-vare-pink text-white hover:shadow-lg hover:-translate-y-0.5'}`}>
                 {scanning ? 'Scanning...' : scanStep > 0 ? 'Run Again' : 'Run Audit'}
               </button>
@@ -148,7 +149,7 @@ export default function EcommerceSEOLayout({ service }: { service: ServiceData }
               {scanStep === 0 && !scanning && (
                 <div className="flex flex-col items-center justify-center h-[280px] text-center">
                   <div className="w-16 h-16 rounded-2xl bg-vare-purple/10 flex items-center justify-center mb-4"><ShoppingCart className="w-7 h-7 text-vare-purple" /></div>
-                  <p className="text-black/60 dark:text-white/55 text-sm">Click &ldquo;Run Audit&rdquo; to see the most common issues we find on eCommerce stores</p>
+                  <p className="text-black/60 dark:text-white/55 text-sm">Click &ldquo;Run Audit&rdquo; to scan for the most common eCommerce SEO issues</p>
                 </div>
               )}
               {(scanning || scanStep > 0) && (
@@ -187,17 +188,17 @@ export default function EcommerceSEOLayout({ service }: { service: ServiceData }
             <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
               <span className="w-2 h-2 rounded-full bg-vare-pink" /><span className="text-vare-pink">The Real Problems</span>
             </span>
-            <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">Six Ways Online Stores{' '}<span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light ">Lose Rankings</span></h2>
-            <p className="text-black/60 dark:text-white/60 mt-4">Not generic SEO advice — the specific, recurring problems we find on nearly every eCommerce audit, from Shopify stores to enterprise Magento catalogs.</p>
+            <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">Six Ways Online Stores Quietly Lose Rankings Every Month</h2>
+            <p className="text-black/60 dark:text-white/60 mt-4">These aren&apos;t generic SEO warnings dressed up in eCommerce language. These are the specific, recurring structural problems we find in the first crawl on nearly every store we audit — from a 200-SKU Shopify boutique to a 50,000-product Magento catalog.</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {[
-              {n:'Pain Point 01',t:'Category Pages Cannibalizing Each Other',d:'"Men\'s Shoes," "Men\'s Footwear," and "Shoes for Men" all targeting the same search intent from the same store, splitting ranking signal across three weak pages instead of building one strong one.',fix:'Consolidate overlapping categories',fixd:'into a single canonical page per intent, with clear internal linking so Google indexes the right one.'},
-              {n:'Pain Point 02',t:'Thin Collection Pages With Zero Content',d:'A collection page with nothing but a product grid — no heading, no description, no context. Google sees a page of links, not a page of content, and ranks it accordingly.',fix:'Build real editorial content',fixd:'into collection pages — buying guides, comparison copy, and structured descriptions that actually compete for category-level searches.'},
-              {n:'Pain Point 03',t:'Out-of-Stock Pages Quietly Destroying Equity',d:'Every product page builds SEO equity over time, then gets deleted or 404s the moment it sells out — starting from zero on the next restock, every single time.',fix:'Keep out-of-stock pages live',fixd:'with back-in-stock signals and related product recommendations instead of losing the equity entirely.'},
-              {n:'Pain Point 04',t:'Merchant Center Disapprovals Killing Shopping Visibility',d:'Products disapproved for mismatched pricing, missing GTINs, or policy violations — silently removing your products from Google Shopping while organic rankings stay flat.',fix:'Run a feed-health-first approach',fixd:'that catches disapprovals before they accumulate and fixes the structured data mismatches causing them.'},
-              {n:'Pain Point 05',t:'Faceted Navigation Creating Crawl Chaos',d:'Size, color, price, and brand filters generating thousands of indexable URLs that dilute crawl budget and create near-duplicate pages Google has to wade through.',fix:'Implement proper faceted nav controls',fixd:'— canonical tags, noindex directives, and crawl rules that keep filter URLs out of the index entirely.'},
-              {n:'Pain Point 06',t:'Seasonal Traffic Crashes After Every Sale Ends',d:'Traffic spikes during Black Friday and summer sales, then crashes back to baseline because no evergreen content exists to sustain rankings between promotional periods.',fix:'Build evergreen category and guide content',fixd:'that ranks year-round, so seasonal campaigns compound on a strong baseline instead of spiking from zero.'},
+              {n:'Pain Point #1',t:'Category Pages Cannibalizing Each Other',d:'"Men\'s Shoes," "Men\'s Footwear," and "Shoes for Men" all targeting the same search intent from the same store. Three pages splitting the ranking signal that one strong page should be getting. Google has to guess which one you actually want to rank — and usually picks wrong.',fix:'Consolidate overlapping categories into one canonical page per intent.',fixd:' Use internal linking and 301 redirects to push authority into the page you want to win. Then build actual editorial content around it so it has something to rank on.'},
+              {n:'Pain Point #2',t:'Thin Collection Pages Google Can\'t Evaluate',d:'A collection page with nothing but a product grid — no category description, no buying guidance, no context. Google sees a list of links to product pages, not a page of content worth ranking. Your competitors who wrote two paragraphs of actual copy for their category page will outrank you indefinitely.',fix:'Build real editorial content into collection pages',fixd:' — buying guides, filter explanations, comparison copy, and structured descriptions. It doesn\'t need to be long. It needs to be genuinely useful to someone deciding what to buy.'},
+              {n:'Pain Point #3',t:'Out-of-Stock Pages Throwing Away Months of Equity',d:'Product page builds ranking equity over months — backlinks, crawl history, user signals. The moment it goes out of stock, most stores either delete the page or let it 404. Both options throw that equity away and start from zero when the product restocks.',fix:'Keep out-of-stock pages live with a back-in-stock notification and related product recommendations.',fixd:' Permanently discontinued? Redirect to the closest category page. 404s are almost never the right call on a page with real ranking history.'},
+              {n:'Pain Point #4',t:'Merchant Center Disapprovals Running in the Background',d:'Products disapproved for mismatched pricing, missing GTINs, or unresolved policy violations. Each disapproval is a product removed from Google Shopping. Most stores discover this weeks after it started — after losing significant Shopping visibility with no ranking alert to trigger.',fix:'Run feed health monitoring as a core part of the SEO workflow, not a separate task.',fixd:' Catch GTINs and pricing mismatches before they accumulate, and align on-page product schema with what the feed says so Google sees consistent data from both sources.'},
+              {n:'Pain Point #5',t:'Faceted Navigation Creating Crawl Budget Chaos',d:'Color, size, price, and brand filters generating thousands of indexable URLs — /collections/shoes?color=red&size=10&sort=by-price-ascending and hundreds of variants just like it. Google\'s crawlers wade through all of these before they reach your real pages. On large catalogs this is the single biggest drag on crawl efficiency we see.',fix:'Implement canonical tags on filter URL variants pointing back to the parent collection page.',fixd:' Noindex the filter combinations that should never rank. Add crawl rules in robots.txt to keep parameterized URLs out of the crawl queue entirely on platforms that support it.'},
+              {n:'Pain Point #6',t:'Seasonal Traffic Crashing to Zero Between Campaigns',d:'Traffic spikes every Black Friday or sale season, then collapses back to baseline because the only pages driving it were sale-specific landing pages with no evergreen relevance. No year-round category authority means every campaign starts from the same low floor.',fix:'Build evergreen category and buying-guide content that ranks independently of promotional periods.',fixd:' Then seasonal campaign pages sit on top of an existing ranking baseline instead of spiking from zero every time.'},
             ].map((p,i) => (
               <div key={i} className="es-fade rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-white dark:bg-white/[0.02] p-6">
                 <span className="inline-flex px-3 py-1 rounded-full bg-vare-purple/10 text-vare-purple text-[10px] font-bold uppercase tracking-wider mb-4">{p.n}</span>
@@ -221,9 +222,10 @@ export default function EcommerceSEOLayout({ service }: { service: ServiceData }
               <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
                 <span className="w-2 h-2 rounded-full bg-vare-purple" /><span className="text-vare-purple">Our Approach</span>
               </span>
-              <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15] mb-6">Generic SEO Treats Your Store{' '}<span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light ">Like a Blog With a Checkout Button</span></h2>
-              <p className="text-black/65 dark:text-white/60 text-base leading-[1.75] mb-4">eCommerce SEO has problems generic SEO doesn&apos;t account for — thousands of product pages generating crawl waste, category taxonomies that cannibalize each other, and product feeds that need to stay healthy alongside organic rankings.</p>
-              <p className="text-black/65 dark:text-white/60 text-base leading-[1.75]">We treat your category pages and product feeds as the primary SEO assets they are, not an afterthought behind a blog. That means technical crawl fixes first, collection-page content built for real purchase intent second, and a Merchant Center feed that stays clean and approved continuously.</p>
+              <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15] mb-6">A Store Is Not a Blog With a Checkout Button</h2>
+              <p className="text-black/65 dark:text-white/60 text-base leading-[1.75] mb-4">Generic SEO agencies default to the same playbook regardless of what kind of site they&apos;re working on: publish content, build links, optimize titles. That works reasonably well for a blog or service business. It misses most of what actually moves the needle for an eCommerce store, where the money pages are category and product pages — not blog posts — and where technical crawl problems can silently cap your rankings before any content strategy has a chance to take hold.</p>
+              <p className="text-black/65 dark:text-white/60 text-base leading-[1.75] mb-4">Every ecommerce seo service we run starts with the technical layer: crawl budget, faceted navigation controls, canonical structure, out-of-stock page handling. None of it is glamorous. All of it is prerequisite. A category page built on top of a site Google can&apos;t crawl efficiently won&apos;t rank regardless of how good the copy is.</p>
+              <p className="text-black/65 dark:text-white/60 text-base leading-[1.75]">From there, we build category pages around real purchase intent — the search terms people use when they&apos;re deciding what to buy, not when they&apos;re researching a topic. As an eCommerce SEO agency that works exclusively on online stores, we understand the difference between informational traffic that reads and leaves and transactional traffic that converts. The SEO strategy we build goes after the second kind.</p>
             </div>
             <div className="es-fade">
               <div className="rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02] overflow-hidden">
@@ -232,10 +234,11 @@ export default function EcommerceSEOLayout({ service }: { service: ServiceData }
                   <div className="px-5 py-4 border-b border-gray-200 dark:border-white/[0.06]"><span className="text-[10px] font-bold text-vare-purple uppercase tracking-widest">VareWeb eCommerce SEO</span></div>
                 </div>
                 {[
-                  ['Writes blog posts, ignores collections','Collection pages with editorial content & schema'],
-                  ['No crawl budget management','Faceted nav controls & crawl optimization'],
-                  ['Ignores Merchant Center entirely','Feed health monitoring & disapproval fixes'],
-                  ['Deletes out-of-stock pages','Out-of-stock preservation & redirect strategy'],
+                  ['Blog posts written, collection pages ignored','Collection pages with editorial content and full schema'],
+                  ['No crawl budget management on the roadmap','Faceted nav controls and crawl optimization first'],
+                  ['Merchant Center treated as a paid ads problem','Feed health monitored and disapprovals fixed as SEO work'],
+                  ['Out-of-stock products deleted without a second thought','OOS page preservation and redirect strategy from day one'],
+                  ['Reporting in rankings and impressions only','Reporting tied directly to organic revenue and AOV'],
                 ].map(([gen,vw],i) => (
                   <div key={i} className="grid grid-cols-2 border-b border-gray-100 dark:border-white/[0.04] last:border-0">
                     <div className="px-5 py-4 border-r border-gray-200 dark:border-white/[0.06]"><p className="text-black/60 dark:text-white/55 text-[13px] leading-[1.6]">{gen}</p></div>
@@ -256,14 +259,14 @@ export default function EcommerceSEOLayout({ service }: { service: ServiceData }
               <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
                 <span className="w-2 h-2 rounded-full bg-vare-purple" /><span className="text-vare-purple">Product Feed SEO</span>
               </span>
-              <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15] mb-6">Beyond Organic:{' '}<span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light ">Shopping Visibility</span></h2>
-              <p className="text-black/65 dark:text-white/60 text-base leading-[1.75] mb-8">Google Shopping and free product listings drive a massive share of eCommerce traffic — but they require clean, structured product data that most stores get wrong. Missing GTINs, mismatched pricing, and incomplete product categories silently kill your Shopping visibility while you focus on organic rankings alone.</p>
+              <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15] mb-6">Shopping Visibility and Organic Rankings Are the Same Problem</h2>
+              <p className="text-black/65 dark:text-white/60 text-base leading-[1.75] mb-8">Google Shopping and free product listings drive a significant share of eCommerce traffic — and they run on the same product data that powers your organic rich results. A disapproved product is invisible in Shopping. Broken schema means no star ratings or pricing in your organic snippets. Fixing both starts with the same clean, structured product data layer.</p>
               <div className="space-y-5">
                 {[
-                  {code:'GTIN',t:'GTIN & Product Identifier Coverage',d:'Complete global trade item numbers and MPNs structured so Google can match your products to Shopping results.'},
-                  {code:'PRC',t:'Price & Availability Sync',d:'Real-time feed data matching your storefront pricing, preventing mismatches that trigger Merchant Center disapprovals.'},
-                  {code:'SCH',t:'Product Schema & Structured Data',d:'Rich product markup driving enhanced search results with ratings, price, and availability directly in SERPs.'},
-                  {code:'CAT',t:'Google Product Category Mapping',d:'Accurate taxonomy mapping so your products surface in the right Shopping categories and filters.'},
+                  {code:'GTIN',t:'GTIN and Product Identifier Coverage',d:'Complete global trade item numbers and MPNs structured correctly so Google can match your products to Shopping results. Missing GTINs are the most common disapproval trigger and one of the easiest to fix in bulk.'},
+                  {code:'PRC',t:'Price and Availability Sync',d:'Real-time feed data matching your storefront exactly — price mismatches between feed and page are a guaranteed disapproval. We align the feed refresh cadence so what Google\'s crawler sees on your page always matches what the feed says.'},
+                  {code:'SCH',t:'Product Schema and Structured Data',d:'Rich product markup covering Price, Availability, AggregateRating, and ShippingDetails — the schema fields that unlock enhanced organic snippets with pricing, stock status, and review stars directly in SERPs.'},
+                  {code:'CAT',t:'Google Product Category Mapping',d:'Accurate taxonomy mapping against Google\'s product category taxonomy so your products surface in the right Shopping filters and price comparison groups — not buried in a catch-all category that never converts.'},
                 ].map((item,i) => (
                   <div key={i} className="flex items-start gap-3">
                     <div className="w-8 h-8 rounded-full bg-vare-purple/10 flex items-center justify-center flex-shrink-0"><span className="text-[8px] font-black text-vare-purple">{item.code}</span></div>
@@ -278,9 +281,9 @@ export default function EcommerceSEOLayout({ service }: { service: ServiceData }
                 <div className="space-y-0 divide-y divide-gray-100 dark:divide-white/[0.04]">
                   {[
                     {l:'GTIN coverage',v:'98%',c:'text-emerald-500'},
-                    {l:'Price & availability sync',v:'Real-time ✓',c:'text-emerald-500'},
+                    {l:'Price and availability sync',v:'Real-time',c:'text-emerald-500'},
                     {l:'Product schema coverage',v:'100%',c:'text-emerald-500'},
-                    {l:'Merchant Center status',v:'Approved ✓',c:'text-emerald-500'},
+                    {l:'Merchant Center status',v:'Approved',c:'text-emerald-500'},
                     {l:'Feed refresh cadence',v:'Every 6 hrs',c:'text-vare-purple'},
                   ].map((row,i) => (
                     <div key={i} className="flex items-center justify-between py-3.5 first:pt-0 last:pb-0">
@@ -302,17 +305,17 @@ export default function EcommerceSEOLayout({ service }: { service: ServiceData }
             <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
               <span className="w-2 h-2 rounded-full bg-vare-pink" /><span className="text-vare-pink">What&apos;s Included</span>
             </span>
-            <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">A Complete{' '}<span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light ">eCommerce SEO Engagement</span></h2>
-            <p className="text-black/60 dark:text-white/60 mt-4">Technical crawl health, collection-page content, and product feed optimization — the three pillars that actually move organic revenue.</p>
+            <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">What Our SEO Services for eCommerce Websites Cover</h2>
+            <p className="text-black/60 dark:text-white/60 mt-4">Technical crawl health, category-page content, and product feed optimization — the three pillars that actually move organic revenue. Everything runs as a single coordinated engagement, not three separate contracts pointed at the same store.</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {[
-              {code:'CAT',t:'Category & Collection Architecture',d:'A clean, cannibalization-free taxonomy of category, subcategory, and collection pages built around real shopping intent — not internal product organization.'},
-              {code:'TEC',t:'Technical Crawl & Indexation',d:'Faceted navigation controls, canonical strategy, and crawl budget optimization that keeps Google focused on your real pages, not filter combinations.'},
-              {code:'FED',t:'Product Feed & Merchant Center',d:'Feed health monitoring, GTIN coverage, disapproval resolution, and Google Shopping optimization running alongside your organic strategy.'},
-              {code:'PDP',t:'Product Page Optimization',d:'Unique product descriptions, Product schema markup, and internal linking that builds authority up to collection pages instead of orphaning individual PDPs.'},
-              {code:'LNK',t:'Internal Linking & Site Structure',d:'Strategic linking from product pages to categories, from blog content to collections, and from high-authority pages to high-value commercial pages.'},
-              {code:'RPT',t:'Revenue-Tied Reporting',d:'Monthly reporting connecting rankings and traffic to actual revenue, average order value, and conversion rate — not just impressions and clicks.'},
+              {code:'CAT',t:'Category and Collection Architecture',d:'A cannibalization-free category taxonomy built around real purchase intent. We map which collection pages should exist, which should be consolidated, and which are splitting ranking signal across duplicates before writing a single word of new copy.'},
+              {code:'TEC',t:'Technical Crawl and Indexation',d:'Faceted navigation controls, canonical strategy, crawl budget optimization, and log file analysis to understand which pages Google is actually spending time on versus which pages you think it\'s prioritizing. These are not the same list on most stores.'},
+              {code:'FED',t:'Product Feed and Merchant Center',d:'Feed health monitoring, GTIN coverage, disapproval resolution, and product category mapping — running continuously alongside organic, because a disapproved product loses Shopping visibility the same day and most stores don\'t notice for weeks.'},
+              {code:'PDP',t:'Product Page Optimization',d:'Unique product descriptions that differentiate from manufacturer copy, Product schema with every relevant field populated, and internal linking that passes authority up to category pages rather than orphaning individual PDPs with no context above them in the site architecture.'},
+              {code:'LNK',t:'Internal Linking and Site Structure',d:'Strategic linking from product pages up to categories, from editorial content across to commercial pages, and from high-authority pages toward the collection pages that actually need the ranking signal. Most stores have the links pointing the wrong direction entirely.'},
+              {code:'RPT',t:'Revenue-Tied Reporting',d:'Monthly reports connecting specific category ranking improvements to actual organic revenue change, average order value from organic sessions, and conversion rate by channel — so you can see whether the SEO is moving sales, not just search positions.'},
             ].map((c,i) => (
               <div key={i} className="es-fade rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02] p-6">
                 <div className="w-8 h-8 rounded-full bg-vare-purple/10 flex items-center justify-center mb-4"><span className="text-[7px] font-black text-vare-purple">{c.code}</span></div>
@@ -331,15 +334,15 @@ export default function EcommerceSEOLayout({ service }: { service: ServiceData }
             <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
               <span className="w-2 h-2 rounded-full bg-vare-purple" /><span className="text-vare-purple">Built for Your Catalog</span>
             </span>
-            <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">The Right Strategy{' '}<span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light ">For Your Store Size</span></h2>
-            <p className="text-black/60 dark:text-white/60 mt-4">A 200-SKU boutique and a 50,000-SKU catalog have completely different SEO priorities. We scope around your actual store.</p>
+            <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">The SEO Priority Changes Completely Based on Your Store&apos;s Size</h2>
+            <p className="text-black/60 dark:text-white/60 mt-4">A 200-SKU boutique and a 50,000-product enterprise catalog have almost nothing in common from an SEO standpoint. We scope every ecommerce seo service engagement around the actual challenges of your catalog size — not a template that fits neither.</p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
-              {tag:'Under 500 SKUs',t:'Boutique Stores',d:'Smaller catalogs need deep collection-page content and strong internal linking to compete with larger competitors on category-level searches.',bullets:['Collection page editorial content','Product schema on every PDP','Internal linking strategy','Competitor gap analysis'],stat:'+185%',statl:'avg. organic revenue growth'},
-              {tag:'500–10,000 SKUs',t:'Large Catalog Stores',d:'Mid-to-large catalogs need crawl budget management and faceted navigation controls before any content strategy can take hold.',bullets:['Faceted navigation crawl controls','Category cannibalization audit','Crawl budget optimization','Automated schema at scale'],stat:'+240%',statl:'avg. organic revenue growth'},
-              {tag:'Seasonal / Sale-Driven',t:'Seasonal Stores',d:'Stores with heavy seasonal or promotional cycles need evergreen category content so traffic doesn\'t reset to zero between campaigns.',bullets:['Evergreen category content','Seasonal landing page strategy','Sale page preservation','Year-round ranking baseline'],stat:'+95%',statl:'off-season traffic retention'},
-              {tag:'Multi-Channel',t:'Marketplace + DTC',d:'Stores selling on Amazon, marketplaces, and their own site need SEO that differentiates DTC content and avoids cannibalizing their own listings.',bullets:['DTC vs. marketplace content strategy','Brand search optimization','Unique product content for DTC','Cross-channel cannibalization audit'],stat:'+160%',statl:'avg. DTC organic growth'},
+              {tag:'Under 500 SKUs',t:'Boutique and Focused Stores',d:'Smaller catalogs need deep category-page content and tight internal linking to compete with larger sites that have volume on their side. The content quality bar here is high — one genuinely good category page can outrank a competitor with fifty thin ones.',bullets:['Editorial content on every collection page','Full product schema on every PDP','Competitor gap and keyword depth analysis','Internal linking architecture built from scratch'],stat:'+185%',statl:'avg. organic revenue'},
+              {tag:'500–10,000 SKUs',t:'Large Catalog Stores',d:'At this scale, faceted navigation and crawl budget problems are almost always present and actively capping rankings. Technical crawl work comes first — not because content doesn\'t matter, but because content on pages Google treats as duplicates won\'t rank regardless of quality.',bullets:['Faceted nav controls and crawl directives first','Category cannibalization audit and consolidation','Automated schema implementation at scale','Merchant Center feed health alongside organic'],stat:'+240%',statl:'avg. organic revenue'},
+              {tag:'Seasonal and Sale Driven',t:'Stores With Promotional Cycles',d:'If your organic traffic craters every time a sale ends, the problem is that your rankings were built on campaign pages with no year-round relevance. The fix is category authority that exists independently of promotional periods — so seasonal pages launch on top of existing rankings instead of starting from zero.',bullets:['Evergreen category content built first','Seasonal landing page SEO strategy','Sale page preservation between campaigns','Year-round ranking baseline before peak season'],stat:'+95%',statl:'off-season traffic'},
+              {tag:'Multi-Channel and Marketplace',t:'Stores Selling on Amazon and DTC',d:'Selling on Amazon, marketplaces, and your own store simultaneously creates content duplication and brand search cannibalization that most eCommerce SEO company strategies never account for. Your DTC site needs content that\'s differentiated enough for Google to choose it over your marketplace listings.',bullets:['DTC vs. marketplace content differentiation','Brand search optimization for direct traffic','Unique product content strategy for owned channels','Cross-channel cannibalization audit'],stat:'+160%',statl:'avg. DTC organic growth'},
             ].map((c,i) => (
               <div key={i} className="es-fade rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-white dark:bg-white/[0.02] p-6 flex flex-col">
                 <span className="text-vare-purple text-xs font-bold uppercase tracking-[0.15em] mb-3">{c.tag}</span>
@@ -364,14 +367,14 @@ export default function EcommerceSEOLayout({ service }: { service: ServiceData }
             <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
               <span className="w-2 h-2 rounded-full bg-vare-purple" /><span className="text-vare-purple">Our Process</span>
             </span>
-            <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">From Audit{' '}<span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light ">to Organic Revenue</span></h2>
+            <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">From Audit to Organic Revenue — How the Work Actually Runs</h2>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
             {[
-              {n:'01 / Audit',t:'Technical & Feed Audit',d:'Full-site crawl, category cannibalization mapping, faceted navigation analysis, and Merchant Center feed health check.'},
-              {n:'02 / Structure',t:'Architecture & Schema',d:'Category taxonomy rebuilt, product schema implemented at scale, and crawl budget controls put in place.'},
-              {n:'03 / Build',t:'Content & Feed Optimization',d:'Collection-page editorial content, unique product descriptions, and feed data cleaned for full Merchant Center approval.'},
-              {n:'04 / Grow',t:'Monitor & Scale',d:'Monthly reporting tied to revenue and AOV, with strategy adjusted around seasonal cycles and catalog changes.'},
+              {n:'01 / AUDIT',t:'Technical and Feed Audit',d:'Full-site crawl, category cannibalization mapping, faceted navigation analysis, and Merchant Center feed health check. This is where we find out what\'s actually wrong before recommending what to fix — a sequence most agencies reverse, writing the strategy before running the crawl.'},
+              {n:'02 / STRUCTURE',t:'Architecture and Schema',d:'Category taxonomy rebuilt around real purchase intent. Product schema implemented at scale — not just on the homepage or a handful of top products. Crawl budget controls in place. Internal linking restructured so authority flows toward the pages that drive revenue, not the ones that happened to attract backlinks.'},
+              {n:'03 / BUILD',t:'Content and Feed Optimization',d:'Collection-page editorial content written for real shopping intent. Unique product descriptions on high-priority PDPs. Feed data cleaned for full Merchant Center approval with GTIN coverage and category mapping completed. This phase builds on the technical foundation — not the other way around.'},
+              {n:'04 / GROW',t:'Monitor, Report, and Scale',d:'Monthly reporting tied to organic revenue and average order value, with strategy adjusted around catalog changes, seasonal cycles, and new category priorities. When a product range launches or a sale season ends, the SEO plan adapts — not six weeks later.'},
             ].map((s,i) => (
               <div key={i} className="es-fade rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02] p-6">
                 <span className="text-vare-purple text-xs font-bold uppercase tracking-[0.15em] mb-3 block">{s.n}</span>
@@ -395,14 +398,14 @@ export default function EcommerceSEOLayout({ service }: { service: ServiceData }
             <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
               <span className="w-2 h-2 rounded-full bg-vare-pink" /><span className="text-vare-pink">Results In The Wild</span>
             </span>
-            <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">Real Stores,{' '}<span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light ">Real Revenue</span></h2>
-            <p className="text-black/60 dark:text-white/60 mt-4">A sample of eCommerce SEO engagements across fashion, home goods, and seasonal retail.</p>
+            <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">Real Stores. Real Revenue.</h2>
+            <p className="text-black/60 dark:text-white/60 mt-4">A sample of eCommerce SEO engagements across fashion, home goods, and seasonal retail — on Shopify, BigCommerce, and WooCommerce. All numbers are post-engagement, measured against verified pre-engagement baselines.</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
             {[
-              {mock:{rank:'1',name:'GlobalTech Retail',sub:'Was page 3 for core categories',bc:'bg-emerald-500/10 text-emerald-500'},tag:'Fashion · Shopify',client:'GlobalTech Retail',s1:'+240%',s1l:'Organic Revenue',s2:'#1',s2l:'For 12 Category Keywords',q:'"Our category pages went from invisible to ranking top 3 for every core term in under six months."',qa:'GlobalTech Retail'},
-              {mock:{rank:'1',name:'Epicurean Group',sub:'Was unranked in Shopping',bc:'bg-emerald-500/10 text-emerald-500'},tag:'Home Goods · BigCommerce',client:'Epicurean Group',s1:'+185%',s1l:'Organic Revenue',s2:'94%',s2l:'Feed Approval Rate',q:'"Our Merchant Center went from constant disapprovals to fully approved across 8,000 SKUs."',qa:'Epicurean Group'},
-              {mock:{rank:'1',name:'JacketsHive',sub:'Was seasonal traffic only',bc:'bg-emerald-500/10 text-emerald-500'},tag:'Seasonal · WooCommerce',client:'JacketsHive',s1:'+95%',s1l:'Off-Season Traffic',s2:'3x',s2l:'Year-Round Revenue',q:'"We used to lose 80% of our traffic after winter. Now we rank for outerwear year-round."',qa:'JacketsHive'},
+              {mock:{rank:'1',name:'GlobalTech Retail',sub:'Was page 3 for core categories',bc:'bg-emerald-500/10 text-emerald-500'},tag:'FASHION · SHOPIFY',client:'GlobalTech Retail',s1:'+240%',s1l:'Organic Revenue',s2:'#1',s2l:'For 12 Category Keywords',q:'"Our category pages went from invisible to ranking top 3 for every core term in under six months."',qa:'GlobalTech Retail'},
+              {mock:{rank:'1',name:'Epicurean Group',sub:'Was unranked in Shopping',bc:'bg-emerald-500/10 text-emerald-500'},tag:'HOME GOODS · BIGCOMMERCE',client:'Epicurean Group',s1:'+185%',s1l:'Organic Revenue',s2:'94%',s2l:'Feed Approval Rate',q:'"Our Merchant Center went from constant disapprovals to fully approved across 8,000 SKUs."',qa:'Epicurean Group'},
+              {mock:{rank:'1',name:'JacketsHive',sub:'Was seasonal traffic only',bc:'bg-emerald-500/10 text-emerald-500'},tag:'SEASONAL OUTERWEAR · WOOCOMMERCE',client:'JacketsHive',s1:'+95%',s1l:'Off-Season Traffic',s2:'3x',s2l:'Year-Round Revenue',q:'"We used to lose 80% of our traffic after winter. Now we rank for outerwear year-round."',qa:'JacketsHive'},
             ].map((cs,i) => (
               <div key={i} className="es-fade rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-white dark:bg-white/[0.02] overflow-hidden">
                 <div className="p-5 border-b border-gray-200 dark:border-white/[0.06] bg-gradient-to-br from-gray-100 to-gray-50 dark:from-white/[0.03] dark:to-transparent">
@@ -426,7 +429,7 @@ export default function EcommerceSEOLayout({ service }: { service: ServiceData }
               </div>
             ))}
           </div>
-          <div className="text-center"><Link href="/portfolio" className="inline-flex px-8 py-4 bg-transparent text-black/80 dark:text-white/80 font-bold text-sm rounded-full border border-gray-300 dark:border-white/15 hover:bg-gray-100 dark:hover:bg-white/5 transition-all">View All Case Studies</Link></div>
+          <div className="text-center"><Link href="/portfolio" className="inline-flex px-8 py-4 bg-gradient-to-r from-vare-purple to-vare-pink text-white font-bold text-sm rounded-full hover:opacity-90 hover:shadow-lg hover:shadow-vare-purple/30 transition-all duration-300">View All Case Studies</Link></div>
         </div>
       </section>
 
@@ -438,10 +441,10 @@ export default function EcommerceSEOLayout({ service }: { service: ServiceData }
               <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
                 <span className="w-2 h-2 rounded-full bg-vare-purple" /><span className="text-vare-purple">Built for 2026</span>
               </span>
-              <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15] mb-6">Optimized for Google Shopping{' '}<span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light ">&amp; AI Shopping Assistants</span></h2>
-              <p className="text-black/65 dark:text-white/60 text-base leading-[1.75] mb-8">Shoppers increasingly start their product research inside AI tools and chat-based assistants before ever visiting a store. The same structured product data and category authority signals that win Shopping visibility also make your products eligible for citation when AI tools answer &ldquo;what&apos;s the best [product] under $100.&rdquo;</p>
+              <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15] mb-6">Optimized for Google Shopping, AI Overviews, and the New Product Discovery Layer</h2>
+              <p className="text-black/65 dark:text-white/60 text-base leading-[1.75] mb-8">A growing share of product research now starts inside AI tools before a shopper ever visits a store. When someone asks &ldquo;what&apos;s the best running shoe under $150,&rdquo; ChatGPT and Perplexity pull answers from sources with clean product data, strong category authority, and the schema signals that make product information machine-readable. The eCommerce SEO foundation that wins organic and Shopping is the same one that makes your products eligible for that AI-driven recommendation layer.</p>
               <div className="space-y-3">
-                {['Structured product data for AI citation & Shopping','Clean Merchant Center feed with full GTIN coverage','Category authority signals AI assistants can reference','Coordinated with our paid media & web design teams'].map((item,i) => (
+                {['Structured product data that feeds both Shopping results and AI citation eligibility','Clean Merchant Center feed with full GTIN coverage and zero active disapprovals','Category authority signals AI shopping assistants can reference and verify','Coordinated directly with our paid media and eCommerce dev teams'].map((item,i) => (
                   <div key={i} className="flex items-center gap-3"><CheckCircle className="w-4 h-4 text-vare-purple flex-shrink-0" /><span className="text-black/65 dark:text-white/55 text-sm">{item}</span></div>
                 ))}
               </div>
@@ -451,9 +454,9 @@ export default function EcommerceSEOLayout({ service }: { service: ServiceData }
                 <div className="space-y-0 divide-y divide-gray-100 dark:divide-white/[0.04]">
                   {[
                     {l:'Product schema coverage',v:'100%',c:'text-emerald-500'},
-                    {l:'Merchant Center approval',v:'Approved ✓',c:'text-emerald-500'},
-                    {l:'Category authority',v:'Strong ✓',c:'text-emerald-500'},
-                    {l:'AI assistant citation readiness',v:'Ready ✓',c:'text-emerald-500'},
+                    {l:'Merchant Center status',v:'Approved',c:'text-emerald-500'},
+                    {l:'Category authority',v:'Strong',c:'text-emerald-500'},
+                    {l:'AI citation readiness',v:'Ready',c:'text-emerald-500'},
                     {l:'Reporting cadence',v:'Monthly',c:'text-vare-purple'},
                   ].map((row,i) => (
                     <div key={i} className="flex items-center justify-between py-3.5 first:pt-0 last:pb-0">
@@ -476,16 +479,20 @@ export default function EcommerceSEOLayout({ service }: { service: ServiceData }
               <span className="w-2 h-2 rounded-full bg-vare-pink" /><span className="text-vare-pink">Questions &amp; Answers</span>
             </span>
             <h2 className="text-2xl md:text-3xl font-black text-black dark:text-white">eCommerce SEO{' '}<span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light ">FAQ</span></h2>
-            <p className="text-black/60 dark:text-white/60 mt-3 text-sm">Straight answers to the questions we hear most often from online store owners.</p>
+            <p className="text-black/60 dark:text-white/60 mt-3 text-sm">The questions online store owners actually ask before starting — not the ones that make the agency look good. Have one we haven&apos;t covered? <Link href="/contact" className="text-vare-pink hover:underline">Ask us directly.</Link></p>
           </div>
           <div className="divide-y divide-gray-200 dark:divide-white/[0.06]">
             {[
-              {q:'How is eCommerce SEO different from regular SEO?',a:'eCommerce sites have problems generic SEO doesn\'t account for — thousands of product pages creating crawl waste, category taxonomies that cannibalize each other, faceted navigation generating near-duplicate URLs, and product feeds that need to stay healthy alongside organic rankings. Generic SEO playbooks built around blog content usually miss these entirely.'},
-              {q:'What happens to our SEO when products go out of stock?',a:'Instead of deleting out-of-stock pages and losing their SEO equity, we keep them live with back-in-stock signals and related product recommendations. If a product is permanently discontinued, we redirect it to the most relevant category or replacement product — so the ranking value carries forward instead of resetting to zero.'},
-              {q:'Do you handle Google Merchant Center and Shopping feeds?',a:'Yes. Feed health is a core part of our eCommerce SEO engagement. We monitor for disapprovals, fix GTIN and pricing mismatches, optimize product categories, and keep your free product listings running cleanly alongside your organic strategy.'},
-              {q:'How do you handle sites with thousands of product pages?',a:'At scale, the priority shifts to crawl budget management — making sure Google spends its time on your real category and product pages instead of thousands of faceted navigation URLs. We implement canonical strategies, noindex rules, and crawl directives that keep your index clean.'},
-              {q:'How long before we see revenue impact from eCommerce SEO?',a:'Technical crawl fixes and feed health improvements can show impact within 4 to 8 weeks. Category-level content and authority-building gains typically compound over 3 to 6 months, depending on catalog size and competition in your product categories.'},
-              {q:'Will this work alongside our paid Shopping campaigns?',a:'Yes. Clean product data and strong category pages improve both organic and paid Shopping performance. Our SEO and paid media teams coordinate directly when both engagements run together, and strong organic category pages often improve paid landing page quality scores.'},
+              {q:'How is eCommerce SEO different from regular SEO?',a:'eCommerce sites have structural problems general SEO never encounters. Faceted navigation generates thousands of near-duplicate indexable URLs from filter combinations — /collections/shoes?color=red&size=10 and every variant like it — that eat crawl budget without ranking for anything useful. Category taxonomies cannibalize each other when multiple collection pages target the same search intent. Product feeds need to stay clean in Merchant Center for Shopping visibility to hold. Out-of-stock products need careful handling so you don\'t discard months of ranking equity every time inventory changes. Generic SEO playbooks built around blog content ignore all of this — which is exactly why stores that look like they should be ranking often aren\'t.'},
+              {q:'What happens to category rankings when products go out of stock?',a:'Deleting an out-of-stock product page deletes all the SEO equity it built along with it — backlinks, crawl history, and ranking signals reset to zero the moment the product comes back. The right call is keeping the page live with a back-in-stock notification and related in-stock product recommendations. If the product is permanently discontinued, redirect to the closest category page or replacement product to preserve whatever equity the page had. 404s are almost never correct on a page that has real ranking history. We handle out-of-stock strategy as part of every ecommerce seo service engagement, not as an afterthought when a product disappears.'},
+              {q:'Do you handle Google Merchant Center and Shopping feeds?',a:'Yes — feed health is a core part of every SEO engagement we run, not an optional extra. We monitor for disapprovals continuously, fix GTIN and pricing mismatches before they accumulate, optimize product categories against Google\'s taxonomy so items surface in the right Shopping filters, and align on-page product schema with feed data so Google sees consistent information from both sources. A product that\'s disapproved in Merchant Center loses all Shopping visibility on that day — most stores discover it weeks later and have no idea how much revenue the gap cost them.'},
+              {q:'How do you handle eCommerce sites with thousands of product pages?',a:'At scale, crawl budget management becomes the first priority — before any content work starts. We implement canonical tags on faceted navigation URL variants pointing back to the parent collection, noindex rules on filter combinations that should never rank, and crawl directives in robots.txt to keep parameter URLs out of the crawl queue entirely on platforms that support it. We also map category cannibalization before writing new copy — because content on a page Google already considers a duplicate of something else won\'t rank regardless of how good it is. Getting the technical layer right first is what makes content investment actually pay off on a large catalog.'},
+              {q:'How long before eCommerce SEO shows revenue impact?',a:'Technical crawl fixes and Merchant Center disapproval resolution can show measurable impact within 4 to 8 weeks — these are removing active drag on existing rankings, not waiting for new content to build authority. Category-level content gains typically compound over 3 to 6 months. On stores with serious crawl budget or cannibalization problems, fixing the technical layer often produces ranking improvements before the first piece of new content publishes. The stores that see the fastest results are almost always the ones with the most fixable technical problems — which most stores have more of than they expect when the first crawl comes back.'},
+              {q:'Does eCommerce SEO work alongside paid Shopping campaigns?',a:'Yes — and the two reinforce each other more than most store owners realize. Clean product schema and a well-structured category architecture improve both organic rankings and paid Shopping ad quality scores. A strong organic category page often reduces cost-per-click on paid ads targeting the same intent because the landing page quality signals are stronger. Our SEO and paid media teams coordinate directly when both engagements run together — so technical and content decisions serve both channels rather than being optimized for one in a way that inadvertently limits the other.'},
+              {q:'Are you an eCommerce SEO agency based in Texas?',a:'Yes. VareWeb is an eCommerce SEO agency headquartered in Dallas, Texas, running campaigns for online stores across the state and throughout the USA. We\'ve delivered ecommerce seo agency texas work for DTC brands, fashion retailers, home goods stores, B2B wholesale catalogs, and seasonal businesses — across Shopify, WooCommerce, BigCommerce, and Magento. If you\'re looking for an eCommerce SEO company that publishes its case study data and has a verifiable track record on platforms you\'re actually using, start with a free store SEO audit.'},
+              {q:'What should I look for when choosing an eCommerce SEO company?',a:'A credible eCommerce SEO company should show you organic revenue data from real stores — not just ranking improvements or traffic numbers. Traffic that doesn\'t convert is just a vanity metric. They should understand your specific platform\'s technical constraints — Shopify\'s URL structure and WooCommerce\'s taxonomy handling create different problems that need different solutions. They should have a documented approach to out-of-stock pages, seasonal catalogs, and Merchant Center feed health — not just on-page optimization and blog content. And they should report on organic revenue and conversion rate, not just impressions. Ask for case studies from stores with a similar catalog size and platform before you commit to anything.'},
+              {q:'Which platforms do your seo services for ecommerce websites cover?',a:'Our seo services for ecommerce websites cover Shopify, WooCommerce, BigCommerce, and Magento — each with platform-specific technical strategy rather than a generic approach pasted across all four. Shopify\'s /collections/ URL structure creates specific canonical and faceted navigation challenges that differ from WooCommerce\'s taxonomy and attribute pages. BigCommerce requires a different crawl strategy for headless implementations. Magento\'s layered navigation is one of the most aggressive crawl budget consumers we encounter on large catalogs, and fixing it correctly requires hands-on Magento technical knowledge — not a checkbox in a crawler report.'},
+              {q:'How do you track and report ROI from an eCommerce SEO service?',a:'Every ecommerce seo service engagement at VareWeb ties reporting directly to revenue, not just search positions. We connect GA4 and Google Search Console to a monthly report showing organic revenue by category, average order value from organic sessions, organic conversion rate alongside paid, and which category and product pages drove the most revenue movement month-over-month. Merchant Center feed health and Shopping visibility are tracked separately. The goal is that you can see exactly which SEO actions produced revenue impact and which didn\'t — which means we can\'t hide behind a positive impressions chart when a category isn\'t actually converting.'},
             ].map((faq,i) => (
               <div key={i} className="es-fade">
                 <button onClick={() => setOpenFaq(openFaq === i ? null : i)} className="w-full flex items-center justify-between gap-4 py-6 text-left">
@@ -509,7 +516,7 @@ export default function EcommerceSEOLayout({ service }: { service: ServiceData }
             <div className="relative z-10 py-16 sm:py-20 px-8 sm:px-12 md:px-20 text-center">
               <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-8"><span className="w-2 h-2 rounded-full bg-vare-purple" /><span className="text-vare-purple">Start Ranking</span></span>
               <h2 className="text-4xl md:text-5xl font-black text-black dark:text-white mb-6 leading-[1.15]">Find Out What&apos;s Actually{' '}<span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light ">Costing You Organic Revenue</span></h2>
-              <p className="text-black/60 dark:text-white/60 max-w-xl mx-auto mb-10 text-base leading-relaxed">Get a free eCommerce SEO audit and see exactly which category pages, technical issues, and feed problems are holding your organic revenue back.</p>
+              <p className="text-black/60 dark:text-white/60 max-w-xl mx-auto mb-10 text-base leading-relaxed">Get a free eCommerce store SEO audit from a Texas-based eCommerce SEO agency that will show you exactly which category pages, crawl issues, and feed problems are holding your organic revenue back — with specific fixes, not a generic recommendations report.</p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Link href="/contact" className="px-10 py-4 bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light text-white font-bold text-sm rounded-full hover:shadow-[0_10px_40px_rgba(99,53,133,0.35)] transition-all hover:-translate-y-0.5">Get a Free Store SEO Audit</Link>
                 <Link href="/contact" className="px-10 py-4 bg-transparent text-black/80 dark:text-white/80 font-bold text-sm rounded-full border border-gray-300 dark:border-white/15 hover:bg-gray-100 dark:hover:bg-white/5 transition-all">Talk to Our Team</Link>

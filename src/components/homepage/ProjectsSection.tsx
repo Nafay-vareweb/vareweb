@@ -25,7 +25,7 @@ export default function ProjectsSection() {
           <div className="w-12 h-px bg-gradient-to-r from-transparent via-[#EC008C] to-transparent mx-auto mb-6" />
           <h2 className="text-sm font-black text-gray-600 dark:text-white/50 uppercase tracking-[0.4em] mb-4">Our Projects</h2>
           <p className="text-3xl sm:text-4xl lg:text-5xl font-black text-black dark:text-white">
-            Projects <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#EC008C] to-[#633585]">That Pay For Themselves</span>
+            Selected <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#EC008C] to-[#633585]">Work</span>
           </p>
         </div>
 

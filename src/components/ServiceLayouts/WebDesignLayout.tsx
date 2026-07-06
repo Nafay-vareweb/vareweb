@@ -71,7 +71,7 @@ export default function WebDesignLayout({ service }: { service: ServiceData }) {
                 <Link href="/contact" className="px-8 py-4 bg-gradient-to-r from-violet-500 to-purple-600 text-white font-bold text-sm rounded-full hover:shadow-[0_10px_40px_rgba(139,92,246,0.35)] transition-all hover:-translate-y-0.5">
                   Start Your Project
                 </Link>
-                <Link href="/portfolio" className="px-8 py-4 bg-transparent text-black/80 dark:text-white/80 font-bold text-sm rounded-full border border-gray-300 dark:border-white/15 hover:bg-gray-100 dark:hover:bg-white/5 transition-all">
+                <Link href="/portfolio" className="px-8 py-4 bg-gradient-to-r from-vare-purple to-vare-pink text-white font-bold text-sm rounded-full hover:opacity-90 hover:shadow-lg hover:shadow-vare-purple/30 transition-all duration-300">
                   View Our Work
                 </Link>
               </div>
@@ -743,9 +743,6 @@ export default function WebDesignLayout({ service }: { service: ServiceData }) {
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Link href="/contact" className="px-10 py-4 bg-gradient-to-r from-violet-500 to-purple-600 text-white font-bold text-sm rounded-xl hover:shadow-[0_10px_40px_rgba(139,92,246,0.3)] transition-all hover:-translate-y-0.5">
                   Start Your Project
-                </Link>
-                <Link href="/pricing" className="px-10 py-4 bg-gray-100 dark:bg-white/5 text-black/80 dark:text-white/80 font-bold text-sm rounded-xl border border-gray-200 dark:border-white/10 hover:bg-gray-200 dark:hover:bg-white/10 transition-all flex items-center justify-center gap-2">
-                  View Pricing <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>
             </div>

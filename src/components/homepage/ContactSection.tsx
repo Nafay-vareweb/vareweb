@@ -4,7 +4,6 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Send, MessageSquare, Mail, Phone, MapPin } from 'lucide-react';
 import Magnetic from './Magnetic';
-import { submitContactForm } from '@/lib/formHandlers';
 gsap.registerPlugin(ScrollTrigger);
 
 export default function ContactSection() {
@@ -24,17 +23,10 @@ export default function ContactSection() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
-    const result = await submitContactForm({
-      name: form.name,
-      email: form.email,
-      phone: form.phone,
-      business: form.business,
-      message: form.message,
-    });
-    if (result.ok) {
-      setSubmitted(true);
-      setForm({ name: '', email: '', business: '', phone: '', message: '' });
-    }
+    try {
+      const res = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(form) });
+      if (res.ok) { setSubmitted(true); setForm({ name: '', email: '', business: '', phone: '', message: '' }); }
+    } catch { /* handle error */ }
     setLoading(false);
   };
 
@@ -53,11 +45,10 @@ export default function ContactSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start mb-12">
           <div className="text-left lg:pr-8">
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-black dark:text-white mb-6">
+            <div className="w-12 h-px bg-gradient-to-r from-transparent via-[#EC008C] to-transparent mb-6" />
+            <h2 className="text-sm font-black text-gray-600 dark:text-white/50 uppercase tracking-[0.4em] mb-4">Get In Touch</h2>
+            <p className="text-3xl sm:text-4xl lg:text-5xl font-black text-black dark:text-white mb-6">
               Let&apos;s Build Something <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#EC008C] to-[#633585]">Amazing</span>
-              </h2>
-            <p className=''>
-              Tell us where your business is today and where you want it to go. We'll reply within one business day with honest next steps, no pressure and no scripted pitch. (Our own follow up is automated too, so you won't wait long.)
             </p>
 
             <div className="mt-6">

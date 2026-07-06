@@ -1,7 +1,6 @@
 ﻿'use client'
 
 import { useState, useEffect, useRef } from 'react'
-import { submitCareerForm } from '@/lib/formHandlers'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import {
@@ -195,26 +194,13 @@ export default function CareersPage() {
     e.preventDefault()
     if (!selectedJob) return
     setSubmitting(true)
-    const result = await submitCareerForm({
-      fullName:     form.fullName,
-      email:        form.email,
-      phone:        form.phone,
-      portfolioUrl: form.portfolioUrl,
-      linkedinUrl:  form.linkedinUrl,
-      experience:   form.experience,
-      education:    form.education,
-      skills:       form.skills,
-      coverLetter:  form.coverLetter,
-    })
-    if (result.ok) {
+    setTimeout(() => {
       toast.success('Application submitted successfully!')
       setShowApplyForm(false)
       setSelectedJob(null)
+      setSubmitting(false)
       router.push('/thank-you')
-    } else {
-      toast.error(result.error ?? 'Something went wrong. Please try again.')
-    }
-    setSubmitting(false)
+    }, 1000)
   }
 
   const typeColors: Record<string, string> = {

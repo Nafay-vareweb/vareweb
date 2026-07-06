@@ -48,7 +48,6 @@ export default function Footer() {
     about: [
       { label: 'Who We Are', href: '/about' },
       { label: 'Our Mission', href: '/about#mission' },
-      { label: 'Leadership', href: '/pricing' },
       { label: 'Join Our Team', href: '/careers' },
       { label: 'Press & Media', href: '/blog' },
     ],
