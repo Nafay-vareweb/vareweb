@@ -300,7 +300,7 @@ export default function SocialMediaLayout({ service }: { service: ServiceData })
               <div className="rounded-2xl border border-gray-200 dark:border-white/[0.08] overflow-hidden">
                 <div className="grid grid-cols-2 divide-x divide-gray-200 dark:divide-white/[0.06]">
                   <div className="px-6 py-4"><span className="text-black/70 dark:text-white/70 text-xs font-black uppercase tracking-[0.15em]">&ldquo;Boost Post&rdquo; Approach</span></div>
-                  <div className="px-6 py-4"><span className="text-vare-purple text-xs font-black uppercase tracking-[0.15em]">VareWeb Media Buying</span></div>
+                  <div className="px-6 py-4"><span className="text-vare-purple text-xs font-black uppercase tracking-[0.15em]">Vareweb Media Buying</span></div>
                 </div>
                 {[
                   ['No audience or funnel structure', 'Full-funnel audience & campaign structure'],

@@ -336,7 +336,7 @@ export default function WebDesignLayout({ service }: { service: ServiceData }) {
               <div className="rounded-2xl border border-gray-200 dark:border-white/[0.08] overflow-hidden">
                 <div className="grid grid-cols-2 divide-x divide-gray-200 dark:divide-white/[0.06]">
                   <div className="px-6 py-4"><span className="text-black/70 dark:text-white/70 text-xs font-black uppercase tracking-[0.15em]">Template Sites</span></div>
-                  <div className="px-6 py-4"><span className="text-violet-500 text-xs font-black uppercase tracking-[0.15em]">Custom by VareWeb</span></div>
+                  <div className="px-6 py-4"><span className="text-violet-500 text-xs font-black uppercase tracking-[0.15em]">Custom by Vareweb</span></div>
                 </div>
                 {[
                   ['Shared layouts used by thousands', 'One-of-a-kind design, built from scratch'],
@@ -743,9 +743,6 @@ export default function WebDesignLayout({ service }: { service: ServiceData }) {
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Link href="/contact" className="px-10 py-4 bg-gradient-to-r from-violet-500 to-purple-600 text-white font-bold text-sm rounded-xl hover:shadow-[0_10px_40px_rgba(139,92,246,0.3)] transition-all hover:-translate-y-0.5">
                   Start Your Project
-                </Link>
-                <Link href="/pricing" className="px-10 py-4 bg-gray-100 dark:bg-white/5 text-black/80 dark:text-white/80 font-bold text-sm rounded-xl border border-gray-200 dark:border-white/10 hover:bg-gray-200 dark:hover:bg-white/10 transition-all flex items-center justify-center gap-2">
-                  View Pricing <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>
             </div>

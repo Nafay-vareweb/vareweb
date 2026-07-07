@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { useEffect, useRef, useState, useCallback, Suspense } from 'react';
 import Link from 'next/link';
@@ -19,7 +19,7 @@ import {
 gsap.registerPlugin(ScrollTrigger);
 
 const contactInfo = [
-  { icon: Mail, label: 'Email Us', value: 'contact@vareweb.com', href: 'mailto:contact@vareweb.com', desc: 'We respond within 24 hours' },
+  { icon: Mail, label: 'Email Us', value: 'contact@Vareweb.com', href: 'mailto:contact@Vareweb.com', desc: 'We respond within 24 hours' },
   { icon: Phone, label: 'Call Us', value: '+1 (469) 466-6031', href: 'tel:+14694666031', desc: 'Mon-Fri 9am-6pm CST' },
   { icon: MapPin, label: 'Visit Us', value: '5400 Preston Oaks Rd, Dallas, TX 75254, USA', href: 'https://maps.app.goo.gl/VWgp48NrKJArhH6i7', desc: 'By appointment only' },
 ];
@@ -329,7 +329,7 @@ function ContactContent() {
               <MessageCircle className="w-4 h-4 mr-1.5" /> Get In Touch
             </span>
             <h1 className="hero-anim text-4xl sm:text-5xl md:text-6xl font-bold text-black dark:text-white mb-6 opacity-0">
-              Let&apos;s <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-gold to-yellow-300">Talk</span>
+              Let&apos;s <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-pink">Talk</span>
             </h1>
             <p className="hero-anim max-w-2xl mx-auto text-lg text-black/70 dark:text-white/70 leading-relaxed opacity-0">
               Have a project in mind? We would love to hear about it. Reach out and let&apos;s discuss how we can help bring your vision to life.
@@ -409,7 +409,7 @@ function ContactContent() {
                              </div>
                              <div className="text-right">
                                 <p className="text-[10px] uppercase font-bold text-white/40 tracking-[0.2em] mb-1">Price</p>
-                                <p className="text-vare-gold font-bold text-lg">{selectedPrice}</p>
+                                <p className="text-vare-purple font-bold text-lg">{selectedPrice}</p>
                              </div>
                           </div>
                         )}
@@ -496,15 +496,15 @@ function ContactContent() {
         <section className="py-24 relative overflow-hidden mesh-gradient-gold">
           <div className="absolute inset-0 bg-background/40" />
           <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h2 className="text-3xl md:text-4xl font-bold text-black dark:text-white mb-16">What Happens <span className="text-vare-gold">Next?</span></h2>
+            <h2 className="text-3xl md:text-4xl font-bold text-black dark:text-white mb-16">What Happens <span className="text-vare-purple">Next?</span></h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               {[
                 { icon: Send, title: 'Submission', desc: 'We receive your inquiry and review your project requirements within 24 hours.' },
                 { icon: MessageCircle, title: 'Consultation', desc: 'We schedule a call to deep dive into your vision and technical needs.' },
                 { icon: CheckCircle2, title: 'Transformation', desc: 'Receive a tailored roadmap and proposal to bring your project to life.' }
               ].map((step, i) => (
-                <div key={i} className="group p-8 rounded-3xl glass-card border border-gray-200 dark:border-white/5 hover:border-vare-gold/20 transition-all duration-500">
-                  <div className="w-16 h-16 rounded-2xl bg-gray-50 dark:bg-white/5 flex items-center justify-center mx-auto mb-8 text-vare-gold border border-gray-200 dark:border-white/5 group-hover:scale-110 transition-transform">
+                <div key={i} className="group p-8 rounded-3xl glass-card border border-gray-200 dark:border-white/5 hover:border-vare-purple/20 transition-all duration-500">
+                  <div className="w-16 h-16 rounded-2xl bg-gray-50 dark:bg-white/5 flex items-center justify-center mx-auto mb-8 text-vare-purple border border-gray-200 dark:border-white/5 group-hover:scale-110 transition-transform">
                     <step.icon className="w-8 h-8" />
                   </div>
                   <h3 className="text-xl font-bold text-black dark:text-white mb-4">{step.title}</h3>
@@ -520,7 +520,7 @@ function ContactContent() {
           <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-black/10 dark:via-white/10 to-transparent" />
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="cal-anim text-center mb-12 opacity-0">
-              <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-vare-gold/10 text-vare-gold text-xs font-bold uppercase tracking-widest mb-6 border border-vare-gold/20">
+              <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-vare-purple/10 text-vare-purple text-xs font-bold uppercase tracking-widest mb-6 border border-vare-purple/20">
                 <Calendar className="w-4 h-4 mr-2" /> Booking System
               </span>
               <h2 className="text-3xl md:text-5xl font-bold text-black dark:text-white mb-6">
@@ -532,14 +532,14 @@ function ContactContent() {
             </div>
             <div className="cal-anim rounded-3xl border border-gray-200 dark:border-white/[0.06] bg-white  dark:bg[#0A0612] overflow-hidden shadow-lg opacity-0">
               <iframe
-                src="https://link.vareweb.com/widget/booking/LOGnrv1akYY0kI7qk4eY"
+                src="https://link.Vareweb.com/widget/booking/LOGnrv1akYY0kI7qk4eY"
                 style={{ width: '100%', minHeight: '700px', border: 'none', overflow: 'hidden' }}
                 scrolling="no"
                 id="LOGnrv1akYY0kI7qk4eY_1782354360220"
-                title="Book a consultation with VareWeb"
+                title="Book a consultation with Vareweb"
               />
             </div>
-            <Script src="https://link.vareweb.com/js/form_embed.js" strategy="lazyOnload" />
+            <Script src="https://link.Vareweb.com/js/form_embed.js" strategy="lazyOnload" />
           </div>
         </section>
 
@@ -555,7 +555,7 @@ function ContactContent() {
 
                 <div className="space-y-8 mb-12">
                   <div className="flex items-start gap-6">
-                    <div className="w-12 h-12 rounded-2xl bg-white/5 flex items-center justify-center text-vare-gold flex-shrink-0 border border-white/10">
+                    <div className="w-12 h-12 rounded-2xl bg-white/5 flex items-center justify-center text-vare-purple flex-shrink-0 border border-white/10">
                       <MapPin className="w-6 h-6" />
                     </div>
                     <div>
@@ -564,7 +564,7 @@ function ContactContent() {
                     </div>
                   </div>
                   <div className="flex items-start gap-6">
-                    <div className="w-12 h-12 rounded-2xl bg-white/5 flex items-center justify-center text-vare-gold flex-shrink-0 border border-white/10">
+                    <div className="w-12 h-12 rounded-2xl bg-white/5 flex items-center justify-center text-vare-purple flex-shrink-0 border border-white/10">
                       <Clock className="w-6 h-6" />
                     </div>
                     <div>
@@ -578,7 +578,7 @@ function ContactContent() {
                   <p className="text-black/80 dark:text-white/80  italic text-lg leading-relaxed mb-6">
                     &quot;Our doors are always open for visionary entrepreneurs looking to build something extraordinary.&quot;
                   </p>
-                  <p className="text-vare-gold font-bold">— The VareWeb Team</p>
+                  <p className="text-vare-purple font-bold">— The Vareweb Team</p>
                 </div>
               </div>
 
@@ -611,7 +611,7 @@ function ContactContent() {
                         <div className="absolute inset-0 rounded-full border border-white/50 animate-ping opacity-20" />
                       </div>
                       <div className="px-5 py-2.5 bg-black/60 backdrop-blur-md rounded-2xl border border-white/10 shadow-xl group-hover:bg-black/80 transition-all">
-                        <p className="text-white font-bold text-xs">VareWeb Dallas HQ</p>
+                        <p className="text-white font-bold text-xs">Vareweb Dallas HQ</p>
                         <p className="text-white/40 text-[9px] mt-1 uppercase tracking-widest font-bold">Open in Maps</p>
                       </div>
                     </div>
@@ -626,7 +626,7 @@ function ContactContent() {
         <section ref={socialRef} className="py-24 sm:py-32 bg-white dark:bg-[#0a0612] relative overflow-hidden">
           <div className="absolute inset-0">
             <div className="absolute top-1/2 left-0 w-[500px] h-[500px] bg-vare-purple/10 blur-[120px] rounded-full -translate-y-1/2 -translate-x-1/2" />
-            <div className="absolute top-1/2 right-0 w-[500px] h-[500px] bg-vare-gold/5 blur-[120px] rounded-full -translate-y-1/2 translate-x-1/2" />
+            <div className="absolute top-1/2 right-0 w-[500px] h-[500px] bg-vare-purple/5 blur-[120px] rounded-full -translate-y-1/2 translate-x-1/2" />
           </div>
 
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -639,7 +639,7 @@ function ContactContent() {
                 <h2 className="text-3xl md:text-5xl font-bold text-black dark:text-white mb-8">
                   Connect <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple-light to-blue-400">With Us</span>
                 </h2>
-                <p className="text-gray-500 dark:text-white/50 text-lg mb-12 leading-relaxed max-w-xl">
+                <p className="text-black/80 dark:text-white/50 text-lg mb-12 leading-relaxed max-w-xl">
                   Follow our journey and stay updated with the latest trends in digital innovation. We're active across all major platforms.
                 </p>
 
@@ -655,7 +655,7 @@ function ContactContent() {
                           <social.icon className="w-6 h-6 text-black dark:text-white" />
                         </div>
                         <h3 className="text-xl font-bold text-black dark:text-white mb-2">{social.name}</h3>
-                        <p className="text-gray-600 dark:text-white/60 text-sm font-medium">{social.followers}</p>
+                        <p className="text-black dark:text-white/60 text-sm font-medium">{social.followers}</p>
                       </div>
                     </div>
                   ))}
@@ -670,7 +670,7 @@ function ContactContent() {
                   {/* Central Core Orb */}
                   <div className="relative w-48 h-48 rounded-full gradient-purple p-px shadow-[0_0_60px_rgba(124,77,187,0.3)] group-hover:scale-105 transition-transform duration-700">
                     <div className="w-full h-full rounded-full bg-gray-50 dark:bg-[#0a0612] flex items-center justify-center relative overflow-hidden">
-                      <div className="absolute inset-0 bg-gradient-to-br from-vare-purple/20 via-transparent to-vare-gold/20" />
+                      <div className="absolute inset-0 bg-gradient-to-br from-vare-purple/20 via-transparent to-vare-pink/20" />
                       <div className="absolute inset-0 opacity-30 bg-[radial-gradient(circle_at_center,rgba(124,77,187,0.15)_1px,transparent_1px)] dark:bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.1)_1px,transparent_1px)] bg-[length:12px_12px]" />
                       <div className="relative z-10 w-24 h-24 rounded-full border border-gray-200 dark:border-white/10 flex items-center justify-center shadow-inner">
                         <div className="w-16 h-16 rounded-full gradient-gold flex items-center justify-center animate-pulse">
@@ -688,15 +688,15 @@ function ContactContent() {
                         <div className="w-8 h-8 rounded-lg gradient-purple flex items-center justify-center">
                           <Mail className="w-4 h-4 text-white" />
                         </div>
-                        <span className="text-black dark:text-white font-bold text-sm tracking-tight text-glow">contact@vareweb.com</span>
+                        <span className="text-black dark:text-white font-bold text-sm tracking-tight text-glow">contact@Vareweb.com</span>
                       </div>
                     </div>
 
                     {/* Node 2: Phone */}
                     <div className="absolute top-[40%] right-[-5%] animate-float" style={{ animationDelay: '1.5s' }}>
-                      <div className="glass-card px-5 py-3 rounded-2xl border border-vare-gold/20 flex items-center gap-3 backdrop-blur-xl shadow-2xl">
-                        <div className="w-8 h-8 rounded-lg bg-vare-gold/20 flex items-center justify-center">
-                          <Phone className="w-4 h-4 text-vare-gold" />
+                      <div className="glass-card px-5 py-3 rounded-2xl border border-vare-purple/20 flex items-center gap-3 backdrop-blur-xl shadow-2xl">
+                        <div className="w-8 h-8 rounded-lg bg-vare-purple/20 flex items-center justify-center">
+                          <Phone className="w-4 h-4 text-vare-purple" />
                         </div>
                         <span className="text-black dark:text-white font-bold text-sm tracking-tight text-glow">+1 (469) 466-6031</span>
                       </div>
@@ -708,7 +708,7 @@ function ContactContent() {
                         <div className="w-8 h-8 rounded-lg bg-gray-100 dark:bg-white/10 flex items-center justify-center">
                           <MapPin className="w-4 h-4 text-black dark:text-white" />
                         </div>
-                        <span className="text-gray-700 dark:text-white/80 font-bold text-sm tracking-tight">Dallas, TX HQ</span>
+                        <span className="text-black dark:text-white/80 font-bold text-sm tracking-tight">Dallas, TX HQ</span>
                       </div>
                     </div>
 

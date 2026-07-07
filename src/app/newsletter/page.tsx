@@ -20,7 +20,7 @@ export default function NewsletterPage() {
     setIsLoading(true);
     const result = await submitNewsletterForm({ email });
     if (result.ok) {
-      toast.success("You're subscribed! Welcome to the VareWeb newsletter.");
+      toast.success("You're subscribed! Welcome to the Vareweb newsletter.");
       setEmail("");
     } else {
       toast.error(result.error ?? "Something went wrong. Please try again.");
@@ -37,7 +37,7 @@ export default function NewsletterPage() {
           <span role="img" aria-label="star">🌟</span> Stay Updated
         </Badge>
         <h1 className="hero-anim text-5xl sm:text-6xl lg:text-7xl font-black text-foreground leading-[0.85] text-center mb-6">
-          Join the VareWeb Newsletter
+          Join the Vareweb Newsletter
         </h1>
         <p className="hero-anim text-lg md:text-xl text-muted-foreground text-center max-w-2xl mb-10">
           Get the latest digital trends, exclusive offers, and behind-the-scenes insights delivered straight to your inbox. No spam, ever.

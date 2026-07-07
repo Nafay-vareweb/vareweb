@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Outfit, JetBrains_Mono } from "next/font/google";
+import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 import { ThemeProvider } from "@/components/theme-provider";
@@ -8,9 +8,10 @@ import CustomCursor from "@/components/CustomCursor";
 import Footer from "@/components/Footer";
 import TitleRotator from "@/components/TitleRotator";
 import ScrollToTop from "@/components/ScrollToTop";
+import { SpeedInsights } from "@vercel/speed-insights/next"
 
-const outfit = Outfit({
-  variable: "--font-outfit",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
   display: "swap",
   weight: ["400", "500", "600", "700", "800", "900"],
@@ -23,10 +24,10 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://vareweb.com"),
+  metadataBase: new URL("https://Vareweb.com"),
   title: {
-    default: "VareWeb - Premium Web Design & Digital Agency | Dallas, TX",
-    template: "%s | VareWeb",
+    default: "Vareweb - Premium Web Design & Digital Agency | Dallas, TX",
+    template: "%s | Vareweb",
   },
   description:
     "Award-winning digital agency in Dallas delivering creative branding, stunning websites, SEO, eCommerce, and automated growth solutions that drive real results.",
@@ -42,33 +43,33 @@ export const metadata: Metadata = {
     "GoHighLevel automation",
     "UI UX design",
   ],
-  authors: [{ name: "VareWeb", url: "https://vareweb.com" }],
-  creator: "VareWeb",
-  publisher: "VareWeb",
+  authors: [{ name: "Vareweb", url: "https://Vareweb.com" }],
+  creator: "Vareweb",
+  publisher: "Vareweb",
   icons: {
     icon: "/logo.png",
     apple: "/logo.png",
   },
   openGraph: {
-    title: "VareWeb - Premium Web Design & Digital Agency | Dallas, TX",
+    title: "Vareweb - Premium Web Design & Digital Agency | Dallas, TX",
     description:
       "Award-winning digital agency in Dallas delivering creative branding, stunning websites, SEO, and automated growth solutions.",
-    url: "https://vareweb.com",
-    siteName: "VareWeb",
+    url: "https://Vareweb.com",
+    siteName: "Vareweb",
     type: "website",
     locale: "en_US",
     images: [
       {
-        url: "/vareweb-logo.png",
+        url: "/Vareweb-logo.png",
         width: 1200,
         height: 630,
-        alt: "VareWeb — Premium Web Design & Digital Agency",
+        alt: "Vareweb — Premium Web Design & Digital Agency",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "VareWeb - Premium Web Design & Digital Agency",
+    title: "Vareweb - Premium Web Design & Digital Agency",
     description:
       "Award-winning digital agency delivering creative branding, stunning websites, and automated growth solutions.",
   },
@@ -84,23 +85,23 @@ export const metadata: Metadata = {
     },
   },
   alternates: {
-    canonical: "https://vareweb.com",
+    canonical: "https://Vareweb.com",
   },
 };
 
 const organizationSchema = {
   "@context": "https://schema.org",
   "@type": ["LocalBusiness", "ProfessionalService"],
-  "@id": "https://vareweb.com/#organization",
-  name: "VareWeb",
-  url: "https://vareweb.com",
+  "@id": "https://Vareweb.com/#organization",
+  name: "Vareweb",
+  url: "https://Vareweb.com",
   logo: {
     "@type": "ImageObject",
-    url: "https://vareweb.com/logo.png",
+    url: "https://Vareweb.com/logo.png",
     width: 200,
     height: 60,
   },
-  image: "https://vareweb.com/vareweb-logo.png",
+  image: "https://Vareweb.com/Vareweb-logo.png",
   description:
     "Award-winning digital agency in Dallas delivering creative branding, stunning websites, SEO, eCommerce, and automated growth solutions that drive real results.",
   address: {
@@ -117,12 +118,12 @@ const organizationSchema = {
     longitude: -96.8306,
   },
   telephone: "+14694666031",
-  email: "contact@vareweb.com",
+  email: "contact@Vareweb.com",
   sameAs: [
-    "https://instagram.com/vareweb",
-    "https://linkedin.com/company/vareweb",
-    "https://facebook.com/vareweb",
-    "https://twitter.com/vareweb",
+    "https://instagram.com/Vareweb",
+    "https://linkedin.com/company/Vareweb",
+    "https://facebook.com/Vareweb",
+    "https://twitter.com/Vareweb",
   ],
   priceRange: "$$",
   openingHoursSpecification: [
@@ -163,16 +164,16 @@ const organizationSchema = {
 const websiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  "@id": "https://vareweb.com/#website",
-  name: "VareWeb",
-  url: "https://vareweb.com",
+  "@id": "https://Vareweb.com/#website",
+  name: "Vareweb",
+  url: "https://Vareweb.com",
   description: "Award-winning digital agency in Dallas delivering creative branding, stunning websites, and automated growth solutions.",
-  publisher: { "@id": "https://vareweb.com/#organization" },
+  publisher: { "@id": "https://Vareweb.com/#organization" },
   potentialAction: {
     "@type": "SearchAction",
     target: {
       "@type": "EntryPoint",
-      urlTemplate: "https://vareweb.com/blog?search={search_term_string}",
+      urlTemplate: "https://Vareweb.com/blog?search={search_term_string}",
     },
     "query-input": "required name=search_term_string",
   },
@@ -201,7 +202,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${outfit.variable} ${jetbrainsMono.variable} antialiased bg-background text-foreground`}
+        className={`${inter.variable} ${jetbrainsMono.variable} antialiased bg-background text-foreground`}
       >
         <ThemeProvider
           attribute="class"

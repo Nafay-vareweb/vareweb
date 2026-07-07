@@ -1,34 +1,34 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Web Design & Digital Services | VareWeb — Dallas, TX',
+  title: 'Web Design & Digital Services | Vareweb — Dallas, TX',
   description:
-    'Explore VareWeb\'s full suite of digital services: custom web design, responsive design, UI/UX, SEO, eCommerce, mobile apps, brand identity, GHL automation, and more.',
+    'Explore Vareweb\'s full suite of digital services: custom web design, responsive design, UI/UX, SEO, eCommerce, mobile apps, brand identity, GHL automation, and more.',
   alternates: {
-    canonical: 'https://vareweb.com/services',
+    canonical: 'https://Vareweb.com/services',
   },
   openGraph: {
-    title: 'Web Design & Digital Services | VareWeb Dallas',
+    title: 'Web Design & Digital Services | Vareweb Dallas',
     description:
-      'Custom web design, SEO, eCommerce, mobile apps, branding, and automation — all under one roof at VareWeb, Dallas, TX.',
-    url: 'https://vareweb.com/services',
+      'Custom web design, SEO, eCommerce, mobile apps, branding, and automation — all under one roof at Vareweb, Dallas, TX.',
+    url: 'https://Vareweb.com/services',
     type: 'website',
     locale: 'en_US',
-    siteName: 'VareWeb',
+    siteName: 'Vareweb',
     images: [
       {
-        url: '/vareweb-logo.png',
+        url: '/Vareweb-logo.png',
         width: 1200,
         height: 630,
-        alt: 'VareWeb Digital Services',
+        alt: 'Vareweb Digital Services',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Web Design & Digital Services | VareWeb Dallas',
+    title: 'Web Design & Digital Services | Vareweb Dallas',
     description:
-      'Custom web design, SEO, eCommerce, mobile apps, branding, and GoHighLevel automation services from VareWeb.',
+      'Custom web design, SEO, eCommerce, mobile apps, branding, and GoHighLevel automation services from Vareweb.',
   },
 };
 

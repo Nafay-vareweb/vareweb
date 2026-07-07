@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { useEffect, useRef } from 'react';
 import Link from 'next/link';
@@ -15,7 +15,7 @@ const privacySections = [
     id: 'information-collect',
     title: '1. Information We Collect',
     content: [
-      'At VareWeb, we are committed to protecting your privacy. We collect information that you voluntarily provide to us when you use our services, visit our website, or communicate with us. The types of information we may collect include:',
+      'At Vareweb, we are committed to protecting your privacy. We collect information that you voluntarily provide to us when you use our services, visit our website, or communicate with us. The types of information we may collect include:',
     ],
     list: [
       'Personal identification information such as your name, email address, phone number, company name, and job title when you fill out contact forms, request a quote, or subscribe to our newsletter.',
@@ -102,7 +102,7 @@ const privacySections = [
       'Social media platforms such as Facebook, LinkedIn, Twitter, and Instagram for marketing and social sharing features.',
     ],
     closing: [
-      'VareWeb is not responsible for the privacy practices or content of these third-party services. Your interaction with any linked third-party websites or platforms is governed by their respective terms of service and privacy policies.',
+      'Vareweb is not responsible for the privacy practices or content of these third-party services. Your interaction with any linked third-party websites or platforms is governed by their respective terms of service and privacy policies.',
     ],
   },
   {
@@ -121,14 +121,14 @@ const privacySections = [
       'Lodge a complaint with a supervisory authority or data protection agency if you believe that our processing of your personal information violates applicable data protection laws.',
     ],
     closing: [
-      'To exercise any of these rights, please contact us at privacy@vareweb.com. We will respond to your request within thirty (30) days, or as required by applicable law. We may ask for verification of your identity before processing your request to protect against unauthorized access.',
+      'To exercise any of these rights, please contact us at privacy@Vareweb.com. We will respond to your request within thirty (30) days, or as required by applicable law. We may ask for verification of your identity before processing your request to protect against unauthorized access.',
     ],
   },
   {
     id: 'children',
     title: '8. Children\'s Privacy',
     content: [
-      'VareWeb\'s services are not directed to individuals under the age of 16. We do not knowingly collect personal information from children under 16 years of age. If you are a parent or guardian and become aware that your child has provided us with personal information without your consent, please contact us immediately at privacy@vareweb.com.',
+      'Vareweb\'s services are not directed to individuals under the age of 16. We do not knowingly collect personal information from children under 16 years of age. If you are a parent or guardian and become aware that your child has provided us with personal information without your consent, please contact us immediately at privacy@Vareweb.com.',
       'Upon receiving verifiable notice that we have collected personal information from a child under the age of 16, we will take prompt steps to delete such information from our systems and records. If we discover that a child under 16 has provided us with personal information, we will delete that information as quickly as commercially feasible.',
     ],
   },
@@ -136,7 +136,7 @@ const privacySections = [
     id: 'changes-privacy',
     title: '9. Changes to This Privacy Policy',
     content: [
-      'VareWeb reserves the right to update or modify this Privacy Policy at any time to reflect changes in our practices, technologies, legal requirements, or other factors. Changes will be effective immediately upon posting the revised Privacy Policy on our website at vareweb.com. The "Last Updated" date at the top of this page will be revised accordingly.',
+      'Vareweb reserves the right to update or modify this Privacy Policy at any time to reflect changes in our practices, technologies, legal requirements, or other factors. Changes will be effective immediately upon posting the revised Privacy Policy on our website at Vareweb.com. The "Last Updated" date at the top of this page will be revised accordingly.',
       'For significant changes that may affect your rights or how we handle your personal information, we will provide reasonable notice, such as posting a prominent notice on our website or sending you an email notification. We encourage you to review this Privacy Policy periodically to stay informed about how we protect your information.',
       'Your continued use of our website or services after the effective date of any changes constitutes your acceptance of the updated Privacy Policy. If you do not agree with the revised policy, please discontinue use of our services and contact us to discuss your concerns.',
     ],
@@ -232,7 +232,7 @@ export default function PrivacyPage() {
               <Shield className="w-4 h-4 mr-1.5" /> Legal
             </span>
             <h1 className="hero-anim text-4xl sm:text-5xl md:text-6xl font-bold text-white mb-6 opacity-0">
-              Privacy <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-gold to-yellow-300">Policy</span>
+              Privacy <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-pink">Policy</span>
             </h1>
             <p className="hero-anim max-w-2xl mx-auto text-lg text-white/70 leading-relaxed opacity-0">
               Your privacy is important to us. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website or use our services.
@@ -267,7 +267,7 @@ export default function PrivacyPage() {
                             element.scrollIntoView({ behavior: 'smooth', block: 'start' });
                           }
                         }}
-                        className="block px-3 py-2 text-sm text-gray-600 dark:text-white/60 hover:text-[#a78bfa] hover:bg-gray-100 dark:hover:bg-white/[0.08] rounded-lg transition-all duration-200"
+                        className="block px-3 py-2 text-sm text-black dark:text-white/60 hover:text-[#a78bfa] hover:bg-gray-100 dark:hover:bg-white/[0.08] rounded-lg transition-all duration-200"
                       >
                         {section.title}
                       </a>
@@ -290,14 +290,14 @@ export default function PrivacyPage() {
                 </h2>
                 <div className="ml-4 sm:ml-6 space-y-4">
                   {section.content.map((paragraph, idx) => (
-                    <p key={idx} className="content-block text-gray-600 dark:text-white/60 leading-relaxed text-[15px]">
+                    <p key={idx} className="content-block text-black dark:text-white/60 leading-relaxed text-[15px]">
                       {paragraph}
                     </p>
                   ))}
                   {section.list && (
                     <ul className="content-block space-y-3 ml-1">
                       {section.list.map((item, idx) => (
-                        <li key={idx} className="flex items-start text-[15px] text-gray-600 dark:text-white/60 leading-relaxed">
+                        <li key={idx} className="flex items-start text-[15px] text-black dark:text-white/60 leading-relaxed">
                           <span className="w-1.5 h-1.5 rounded-full bg-vare-purple-light flex-shrink-0 mt-2.5 mr-3" />
                           {item}
                         </li>
@@ -305,7 +305,7 @@ export default function PrivacyPage() {
                     </ul>
                   )}
                   {section.closing?.map((paragraph, idx) => (
-                    <p key={idx} className="content-block text-gray-600 dark:text-white/60 leading-relaxed text-[15px]">
+                    <p key={idx} className="content-block text-black dark:text-white/60 leading-relaxed text-[15px]">
                       {paragraph}
                     </p>
                   ))}
@@ -317,14 +317,14 @@ export default function PrivacyPage() {
                         <MapPin className="w-5 h-5 text-vare-purple-light flex-shrink-0 mt-0.5" />
                         <div>
                           <p className="text-sm font-semibold text-black dark:text-white">Office Address</p>
-                          <p className="text-sm text-gray-600 dark:text-white/60">5400 Preston Oaks Rd, Dallas, TX 75254, USA</p>
+                          <p className="text-sm text-black dark:text-white/60">5400 Preston Oaks Rd, Dallas, TX 75254, USA</p>
                         </div>
                       </div>
                       <div className="flex items-start gap-3">
                         <Phone className="w-5 h-5 text-vare-purple-light flex-shrink-0 mt-0.5" />
                         <div>
                           <p className="text-sm font-semibold text-black dark:text-white">Phone</p>
-                          <a href="tel:+14694666031" className="text-sm text-gray-600 dark:text-white/60 hover:text-[#a78bfa] transition-colors">
+                          <a href="tel:+14694666031" className="text-sm text-black dark:text-white/60 hover:text-[#a78bfa] transition-colors">
                             +1 (469) 466-6031
                           </a>
                         </div>
@@ -333,8 +333,8 @@ export default function PrivacyPage() {
                         <Mail className="w-5 h-5 text-vare-purple-light flex-shrink-0 mt-0.5" />
                         <div>
                           <p className="text-sm font-semibold text-black dark:text-white">Email</p>
-                          <a href="mailto:privacy@vareweb.com" className="text-sm text-gray-600 dark:text-white/60 hover:text-[#a78bfa] transition-colors">
-                            privacy@vareweb.com
+                          <a href="mailto:privacy@Vareweb.com" className="text-sm text-black dark:text-white/60 hover:text-[#a78bfa] transition-colors">
+                            privacy@Vareweb.com
                           </a>
                         </div>
                       </div>
@@ -349,7 +349,7 @@ export default function PrivacyPage() {
 
             {/* Bottom Note */}
             <div className="glass-card rounded-2xl p-6 sm:p-8 text-center">
-              <p className="text-gray-800 dark:text-white/75 text-base leading-relaxed mb-4">
+              <p className="text-black dark:text-white/75 text-base leading-relaxed mb-4">
                 This Privacy Policy is effective as of July 1, 2025. By using our website or services, you acknowledge that you have read, understood, and agree to the practices described in this policy.
               </p>
               <Link

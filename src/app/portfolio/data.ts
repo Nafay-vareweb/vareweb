@@ -46,7 +46,7 @@ export const portfolioItems: PortfolioItem[] = [
     ],
     gallery: [],
     testimonial: {
-      quote: 'We\'d spent years assuming patients just weren\'t searching for dentists in our area. The truth was they were searching constantly — they just couldn\'t find us. VareWeb didn\'t just fix our rankings, they fixed a blind spot in how we understood our own business.',
+      quote: 'We\'d spent years assuming patients just weren\'t searching for dentists in our area. The truth was they were searching constantly — they just couldn\'t find us. Vareweb didn\'t just fix our rankings, they fixed a blind spot in how we understood our own business.',
       author: 'Dr. Priya Nair',
       role: 'Owner, Solstice Dental'
     }
@@ -76,7 +76,7 @@ export const portfolioItems: PortfolioItem[] = [
       'https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&q=80&w=1200',
     ],
     testimonial: {
-      quote: 'We came to VareWeb with a notebook full of ideas and no app at all. Six months later we had something that felt genuinely better than the apps we used to recommend to our own clients.',
+      quote: 'We came to Vareweb with a notebook full of ideas and no app at all. Six months later we had something that felt genuinely better than the apps we used to recommend to our own clients.',
       author: 'Marcus Webb',
       role: 'Co-Founder, Pulse Fit'
     }
@@ -500,7 +500,7 @@ export const portfolioItems: PortfolioItem[] = [
     ],
     gallery: [],
     testimonial: {
-      quote: 'Before VareWeb set up our GHL system, we were losing jobs we didn\'t even know we\'d lost. Now every lead gets a response in under a minute, our team knows exactly what stage every deal is in, and the reviews just come in automatically.',
+      quote: 'Before Vareweb set up our GHL system, we were losing jobs we didn\'t even know we\'d lost. Now every lead gets a response in under a minute, our team knows exactly what stage every deal is in, and the reviews just come in automatically.',
       author: 'Marcus Reid',
       role: 'Owner, Meridian Roofing'
     }

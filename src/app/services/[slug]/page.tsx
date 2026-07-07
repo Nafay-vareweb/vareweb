@@ -16,25 +16,25 @@ export async function generateMetadata({
   const service = servicesData.find((s) => s.slug === slug);
 
   if (!service) {
-    return { title: 'Service Not Found | VareWeb', description: 'Service not found.' };
+    return { title: 'Service Not Found | Vareweb', description: 'Service not found.' };
   }
 
   return {
     title: service.metaTitle,
     description: service.metaDesc,
     alternates: {
-      canonical: `https://vareweb.com/services/${service.slug}`,
+      canonical: `https://Vareweb.com/services/${service.slug}`,
     },
     openGraph: {
       title: service.metaTitle,
       description: service.metaDesc,
-      url: `https://vareweb.com/services/${service.slug}`,
+      url: `https://Vareweb.com/services/${service.slug}`,
       type: 'website',
       locale: 'en_US',
-      siteName: 'VareWeb',
+      siteName: 'Vareweb',
       images: [
         {
-          url: '/vareweb-logo.png',
+          url: '/Vareweb-logo.png',
           width: 1200,
           height: 630,
           alt: service.metaTitle,
@@ -63,18 +63,18 @@ export default async function ServiceDetailPage({
     '@type': 'Service',
     name: service.title,
     description: service.metaDesc,
-    url: `https://vareweb.com/services/${service.slug}`,
+    url: `https://Vareweb.com/services/${service.slug}`,
     provider: {
       '@type': 'Organization',
-      name: 'VareWeb',
-      url: 'https://vareweb.com',
-      '@id': 'https://vareweb.com/#organization',
+      name: 'Vareweb',
+      url: 'https://Vareweb.com',
+      '@id': 'https://Vareweb.com/#organization',
     },
     areaServed: 'Worldwide',
     serviceType: service.title,
     offers: {
       '@type': 'Offer',
-      url: `https://vareweb.com/services/${service.slug}`,
+      url: `https://Vareweb.com/services/${service.slug}`,
       availability: 'https://schema.org/InStock',
     },
   };
@@ -83,9 +83,9 @@ export default async function ServiceDetailPage({
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://vareweb.com' },
-      { '@type': 'ListItem', position: 2, name: 'Services', item: 'https://vareweb.com/services' },
-      { '@type': 'ListItem', position: 3, name: service.title, item: `https://vareweb.com/services/${service.slug}` },
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://Vareweb.com' },
+      { '@type': 'ListItem', position: 2, name: 'Services', item: 'https://Vareweb.com/services' },
+      { '@type': 'ListItem', position: 3, name: service.title, item: `https://Vareweb.com/services/${service.slug}` },
     ],
   };
 

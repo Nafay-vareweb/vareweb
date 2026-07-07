@@ -112,16 +112,16 @@ export default function PipelineStages() {
               >
                 <div className="flex-1 flex flex-col items-center gap-3 xl:flex-row xl:items-start">
                   <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${selected === s.key ? 'bg-vare-purple' : 'bg-gray-50 dark:bg-[#0f0820]'}`}>
-                    <s.Icon className={`w-6 h-6 ${selected === s.key ? 'text-white' : 'text-gray-600 dark:text-white/60'}`} />
+                    <s.Icon className={`w-6 h-6 ${selected === s.key ? 'text-white' : 'text-black dark:text-white/60'}`} />
                   </div>
                   <div className="flex-1 text-center xl:text-left">
                     <div className="text-lg font-black text-black dark:text-white leading-tight">{s.title}</div>
-                    <div className="text-xs text-gray-500 dark:text-white/50 mt-1 min-h-[2.25rem] overflow-hidden">{s.subtitle}</div>
+                    <div className="text-xs text-black/80 dark:text-white/50 mt-1 min-h-[2.25rem] overflow-hidden">{s.subtitle}</div>
                   </div>
                 </div>
                 <div className="mt-4 flex flex-col items-center xl:flex-row xl:items-baseline xl:justify-start gap-1 xl:gap-3">
                   <div className="text-xl md:text-2xl xl:text-4xl font-black text-vare-purple-light">{s.count}</div>
-                  <div className="text-xs md:text-sm text-gray-400 dark:text-white/40 uppercase tracking-widest">{COUNT_LABELS[s.key]}</div>
+                  <div className="text-xs md:text-sm text-black/70 dark:text-white/40 uppercase tracking-widest">{COUNT_LABELS[s.key]}</div>
                 </div>
               </button>
             ))}
@@ -147,7 +147,7 @@ export default function PipelineStages() {
                     </div>
                     <div className="flex flex-col">
                       <div className="text-sm sm:text-base font-black text-black dark:text-white">{AUTOMATION_OVERRIDES[selected]?.[a.id] ?? a.title}</div>
-                      <div className="text-xs text-gray-500 dark:text-white/50 mt-1">{titleCase(selected)}</div>
+                      <div className="text-xs text-black/80 dark:text-white/50 mt-1">{titleCase(selected)}</div>
                     </div>
                   </div>
                 ))}

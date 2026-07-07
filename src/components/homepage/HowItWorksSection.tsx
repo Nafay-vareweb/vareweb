@@ -34,7 +34,7 @@ export default function HowItWorksSection() {
           <h2 className="text-4xl sm:text-5xl lg:text-[3.25rem] font-black text-black dark:text-white leading-[1.1] max-w-3xl mx-auto mb-5">
             A Proven Process, From First Call to Live Growth
           </h2>
-          <p className="text-gray-600 dark:text-white/50 text-[16px] max-w-xl mx-auto leading-[1.75]">
+          <p className="text-black dark:text-white/50 text-[16px] max-w-xl mx-auto leading-[1.75]">
             No mystery, no black box. You always know exactly where your project stands and what happens next.
           </p>
         </div>
@@ -44,7 +44,7 @@ export default function HowItWorksSection() {
             <div key={i} className="rounded-2xl border border-gray-200 dark:border-white/[0.07] bg-white dark:bg-white/[0.03] p-6">
               <p className="text-vare-purple text-[10px] font-black uppercase tracking-[0.2em] mb-4">{step.num}</p>
               <h3 className="text-black dark:text-white font-bold text-[18px] leading-snug mb-3">{step.title}</h3>
-              <p className="text-gray-600 dark:text-white/45 text-[15px] leading-[1.72]">{step.desc}</p>
+              <p className="text-black dark:text-white/45 text-[15px] leading-[1.72]">{step.desc}</p>
             </div>
           ))}
         </div>

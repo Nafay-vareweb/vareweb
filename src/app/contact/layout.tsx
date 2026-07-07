@@ -1,34 +1,34 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Contact VareWeb — Free Consultation | Dallas Web Design Agency',
+  title: 'Contact Vareweb — Free Consultation | Dallas Web Design Agency',
   description:
-    'Get in touch with VareWeb for your next web design, SEO, branding, or app project. Free consultations available. Based in Dallas, TX — serving clients worldwide.',
+    'Get in touch with Vareweb for your next web design, SEO, branding, or app project. Free consultations available. Based in Dallas, TX — serving clients worldwide.',
   alternates: {
-    canonical: 'https://vareweb.com/contact',
+    canonical: 'https://Vareweb.com/contact',
   },
   openGraph: {
-    title: 'Contact VareWeb — Free Consultation | Dallas Web Design Agency',
+    title: 'Contact Vareweb — Free Consultation | Dallas Web Design Agency',
     description:
-      'Ready to grow your business online? Contact VareWeb for a free digital strategy consultation. Dallas-based, globally focused.',
-    url: 'https://vareweb.com/contact',
+      'Ready to grow your business online? Contact Vareweb for a free digital strategy consultation. Dallas-based, globally focused.',
+    url: 'https://Vareweb.com/contact',
     type: 'website',
     locale: 'en_US',
-    siteName: 'VareWeb',
+    siteName: 'Vareweb',
     images: [
       {
-        url: '/vareweb-logo.png',
+        url: '/Vareweb-logo.png',
         width: 1200,
         height: 630,
-        alt: 'Contact VareWeb',
+        alt: 'Contact Vareweb',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Contact VareWeb — Free Consultation | Dallas Web Design Agency',
+    title: 'Contact Vareweb — Free Consultation | Dallas Web Design Agency',
     description:
-      'Start your project with a free consultation from VareWeb, Dallas TX. Web design, SEO, branding, and more.',
+      'Start your project with a free consultation from Vareweb, Dallas TX. Web design, SEO, branding, and more.',
   },
 };
 

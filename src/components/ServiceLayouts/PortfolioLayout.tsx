@@ -71,7 +71,7 @@ export default function PortfolioLayout({ service }: { service: ServiceData }) {
           <div>
             <div className="text-xs text-vare-purple-light uppercase tracking-widest font-black mb-3">Design Portfolio</div>
             <h3 className="text-4xl md:text-5xl font-black text-black dark:text-white mb-4">Selected Work & Case Studies</h3>
-            <p className="text-gray-500 dark:text-white/50 mb-6">A visual overview of design systems, landing pages, and interfaces created for clients — tailored to the needs of the project and optimized for conversions.</p>
+            <p className="text-black/80 dark:text-white/50 mb-6">A visual overview of design systems, landing pages, and interfaces created for clients — tailored to the needs of the project and optimized for conversions.</p>
             <Link href="/case-studies" className="inline-flex items-center gap-3 px-6 py-3 rounded-2xl bg-gray-50 dark:bg-[#0f0820] border border-gray-200 dark:border-white/[0.08] text-black dark:text-white font-black hover:bg-gray-100 dark:hover:bg-white/[0.08]">
               View Case Studies <ArrowRight className="w-4 h-4" />
             </Link>
@@ -80,18 +80,18 @@ export default function PortfolioLayout({ service }: { service: ServiceData }) {
               <div className="bg-white dark:bg-[#0a0612] shadow-sm border border-gray-100 dark:border-white/[0.06] p-4 rounded-2xl">
                 <div className="text-sm font-black text-black dark:text-white mb-2">Interactive Controls</div>
 
-                <div className="text-xs text-gray-500 dark:text-white/50 mb-2">Preview Size</div>
+                <div className="text-xs text-black/80 dark:text-white/50 mb-2">Preview Size</div>
                 <div className="flex gap-2 mb-3">
-                  <button onClick={() => setViewport('mobile')} className={`px-3 py-2 rounded-md text-sm font-black w-1/3 ${viewport === 'mobile' ? 'bg-vare-purple text-white' : 'bg-gray-50 dark:bg-[#0f0820] text-gray-700 dark:text-white/80'}`}>Mobile</button>
-                  <button onClick={() => setViewport('tablet')} className={`px-3 py-2 rounded-md text-sm font-black w-1/3 ${viewport === 'tablet' ? 'bg-vare-purple text-white' : 'bg-gray-50 dark:bg-[#0f0820] text-gray-700 dark:text-white/80'}`}>Tablet</button>
-                  <button onClick={() => setViewport('desktop')} className={`px-3 py-2 rounded-md text-sm font-black w-1/3 ${viewport === 'desktop' ? 'bg-vare-purple text-white' : 'bg-gray-50 dark:bg-[#0f0820] text-gray-700 dark:text-white/80'}`}>Desktop</button>
+                  <button onClick={() => setViewport('mobile')} className={`px-3 py-2 rounded-md text-sm font-black w-1/3 ${viewport === 'mobile' ? 'bg-vare-purple text-white' : 'bg-gray-50 dark:bg-[#0f0820] text-black dark:text-white/80'}`}>Mobile</button>
+                  <button onClick={() => setViewport('tablet')} className={`px-3 py-2 rounded-md text-sm font-black w-1/3 ${viewport === 'tablet' ? 'bg-vare-purple text-white' : 'bg-gray-50 dark:bg-[#0f0820] text-black dark:text-white/80'}`}>Tablet</button>
+                  <button onClick={() => setViewport('desktop')} className={`px-3 py-2 rounded-md text-sm font-black w-1/3 ${viewport === 'desktop' ? 'bg-vare-purple text-white' : 'bg-gray-50 dark:bg-[#0f0820] text-black dark:text-white/80'}`}>Desktop</button>
                 </div>
 
-                <div className="text-xs text-gray-500 dark:text-white/50 mb-2">Overlay Pattern</div>
+                <div className="text-xs text-black/80 dark:text-white/50 mb-2">Overlay Pattern</div>
                 <div className="flex gap-2 mb-3">
-                  <button onClick={() => setPattern('none')} className={`px-3 py-2 rounded-md text-sm w-1/3 ${pattern === 'none' ? 'bg-vare-purple text-white' : 'bg-gray-50 dark:bg-[#0f0820] text-gray-700 dark:text-white/80'}`}>None</button>
-                  <button onClick={() => setPattern('dots')} className={`px-3 py-2 rounded-md text-sm w-1/3 ${pattern === 'dots' ? 'bg-vare-purple text-white' : 'bg-gray-50 dark:bg-[#0f0820] text-gray-700 dark:text-white/80'}`}>Dots</button>
-                  <button onClick={() => setPattern('lines')} className={`px-3 py-2 rounded-md text-sm w-1/3 ${pattern === 'lines' ? 'bg-vare-purple text-white' : 'bg-gray-50 dark:bg-[#0f0820] text-gray-700 dark:text-white/80'}`}>Lines</button>
+                  <button onClick={() => setPattern('none')} className={`px-3 py-2 rounded-md text-sm w-1/3 ${pattern === 'none' ? 'bg-vare-purple text-white' : 'bg-gray-50 dark:bg-[#0f0820] text-black dark:text-white/80'}`}>None</button>
+                  <button onClick={() => setPattern('dots')} className={`px-3 py-2 rounded-md text-sm w-1/3 ${pattern === 'dots' ? 'bg-vare-purple text-white' : 'bg-gray-50 dark:bg-[#0f0820] text-black dark:text-white/80'}`}>Dots</button>
+                  <button onClick={() => setPattern('lines')} className={`px-3 py-2 rounded-md text-sm w-1/3 ${pattern === 'lines' ? 'bg-vare-purple text-white' : 'bg-gray-50 dark:bg-[#0f0820] text-black dark:text-white/80'}`}>Lines</button>
                 </div>
 
                 <div className="mt-2">
@@ -114,7 +114,7 @@ export default function PortfolioLayout({ service }: { service: ServiceData }) {
                   </div>
                   <div className="min-w-0">
                     <div className="text-sm font-black text-black dark:text-white mb-1">{f.title}</div>
-                    <div className="text-xs text-gray-500 dark:text-white/50">{f.desc}</div>
+                    <div className="text-xs text-black/80 dark:text-white/50">{f.desc}</div>
                   </div>
                 </button>
               ))}
@@ -127,7 +127,7 @@ export default function PortfolioLayout({ service }: { service: ServiceData }) {
                 <div className="w-full md:w-80 flex-shrink-0">
                   <div className="mb-2 flex items-center justify-between">
                     <div className="text-xs text-vare-purple-light uppercase tracking-widest font-black">Customize</div>
-                    <button onClick={randomAccent} className="text-gray-700 dark:text-white/80 hover:text-black dark:hover:text-white p-2 rounded-md">
+                    <button onClick={randomAccent} className="text-black dark:text-white/80 hover:text-black dark:hover:text-white p-2 rounded-md">
                       <RotateCw className="w-4 h-4" />
                     </button>
                   </div>
@@ -167,7 +167,7 @@ export default function PortfolioLayout({ service }: { service: ServiceData }) {
                       <option value={'Georgia, serif'}>Georgia (serif)</option>
                       <option value={'\"Courier New\", monospace'}>Monospace</option>
                     </select>
-                    <label className="text-xs text-gray-600 dark:text-white/60">Font size: <span className="text-black dark:text-white ml-2">{fontSize}px</span></label>
+                    <label className="text-xs text-black dark:text-white/60">Font size: <span className="text-black dark:text-white ml-2">{fontSize}px</span></label>
                     <input
                       type="range"
                       min={12}
@@ -189,14 +189,14 @@ export default function PortfolioLayout({ service }: { service: ServiceData }) {
                       <button onClick={() => setSampleText('View Project')} className="px-3 py-2 rounded-md bg-gray-50 dark:bg-[#0f0820] text-black dark:text-white min-w-[84px] shrink-0">Reset</button>
                     </div>
 
-                    <label className="mt-2 inline-flex items-center gap-2 text-xs text-gray-600 dark:text-white/60">
+                    <label className="mt-2 inline-flex items-center gap-2 text-xs text-black dark:text-white/60">
                       <input type="checkbox" checked={applyFontToRegion} onChange={(e) => setApplyFontToRegion(e.target.checked)} />
                       <span>Apply to selected region</span>
                     </label>
                   </div>
 
                   <div className="flex items-center gap-2">
-                    <button onClick={() => setLayout(layout === 'hero' ? 'cards' : 'hero')} className="px-3 py-2 rounded-lg bg-gray-50 dark:bg-[#0f0820] text-gray-700 dark:text-white/80 w-full">
+                    <button onClick={() => setLayout(layout === 'hero' ? 'cards' : 'hero')} className="px-3 py-2 rounded-lg bg-gray-50 dark:bg-[#0f0820] text-black dark:text-white/80 w-full">
                       <Palette className="w-4 h-4 inline-block mr-2 -mt-0.5" /> Toggle Layout
                     </button>
                   </div>
@@ -213,7 +213,7 @@ export default function PortfolioLayout({ service }: { service: ServiceData }) {
             <div className="flex items-center justify-between mb-4">
               <div>
                 <div className="text-xs text-vare-purple-light uppercase tracking-widest font-black">Device Preview</div>
-                <div className="text-sm text-gray-500 dark:text-white/50">Click regions to select and style — tap the device to interact.</div>
+                <div className="text-sm text-black/80 dark:text-white/50">Click regions to select and style — tap the device to interact.</div>
               </div>
               <div className="flex gap-2">
                 <button onClick={() => setViewport('mobile')} className={`p-2 rounded-md ${viewport === 'mobile' ? 'bg-gray-200 dark:bg-white/[0.08]' : 'bg-gray-100 dark:bg-white/[0.08]'}`}><Smartphone className="w-4 h-4" /></button>
@@ -261,7 +261,7 @@ export default function PortfolioLayout({ service }: { service: ServiceData }) {
                       </section>
 
                             <footer className="mt-4 text-xs p-2 rounded" onClick={() => setSelectedRegion('footer')} style={{ color: regionColors.footer ?? 'rgba(255,255,255,0.4)', fontFamily: regionFonts.footer?.fontFamily ?? fontFamily, fontSize: `${regionFonts.footer?.fontSize ?? fontSize}px` }}>
-                        © VareWeb — Interactive Wireframe
+                        © Vareweb — Interactive Wireframe
                       </footer>
                     </div>
                   </div>
@@ -311,7 +311,7 @@ export default function PortfolioLayout({ service }: { service: ServiceData }) {
                     </section>
 
                     <footer className="mt-6 text-xs p-2 rounded" onClick={() => setSelectedRegion('footer')} style={{ color: regionColors.footer ?? 'rgba(255,255,255,0.4)' }}>
-                      © VareWeb — Interactive Wireframe
+                      © Vareweb — Interactive Wireframe
                     </footer>
                     <div className="absolute bottom-10 left-6 right-6 flex justify-center gap-4">
                       <button className="px-4 py-1 rounded-full bg-white/6 text-sm font-black" style={{ border: `1px solid ${accent}` }}>Preview</button>
@@ -356,7 +356,7 @@ export default function PortfolioLayout({ service }: { service: ServiceData }) {
                     </section>
 
                     <footer className="mt-6 text-xs p-2 rounded" onClick={() => setSelectedRegion('footer')} style={{ color: regionColors.footer ?? 'rgba(255,255,255,0.4)' }}>
-                      © VareWeb — Interactive Wireframe
+                      © Vareweb — Interactive Wireframe
                     </footer>
                   </div>
                     <div className="absolute bottom-6 left-8 right-8 flex justify-center gap-4">
@@ -374,15 +374,15 @@ export default function PortfolioLayout({ service }: { service: ServiceData }) {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="p-6 bg-white dark:bg-[#0a0612] rounded-2xl shadow-sm">
               <div className="text-3xl font-black text-black dark:text-white">Design System</div>
-              <div className="text-gray-500 dark:text-white/50 mt-2">Component libraries, tokens, and guidelines for consistent implementation.</div>
+              <div className="text-black/80 dark:text-white/50 mt-2">Component libraries, tokens, and guidelines for consistent implementation.</div>
             </div>
             <div className="p-6 bg-white dark:bg-[#0a0612] rounded-2xl shadow-sm">
               <div className="text-3xl font-black text-black dark:text-white">Landing Pages</div>
-              <div className="text-gray-500 dark:text-white/50 mt-2">High-converting landing experiences tailored to campaigns and audiences.</div>
+              <div className="text-black/80 dark:text-white/50 mt-2">High-converting landing experiences tailored to campaigns and audiences.</div>
             </div>
             <div className="p-6 bg-white dark:bg-[#0a0612] rounded-2xl shadow-sm">
               <div className="text-3xl font-black text-black dark:text-white">Prototypes</div>
-              <div className="text-gray-500 dark:text-white/50 mt-2">Interactive prototypes for stakeholder alignment and user testing.</div>
+              <div className="text-black/80 dark:text-white/50 mt-2">Interactive prototypes for stakeholder alignment and user testing.</div>
             </div>
           </div>
         </div>

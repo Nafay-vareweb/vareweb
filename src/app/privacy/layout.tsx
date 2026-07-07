@@ -1,20 +1,20 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy | VareWeb',
+  title: 'Privacy Policy | Vareweb',
   description:
-    'Read VareWeb\'s Privacy Policy. Learn how we collect, use, and protect your personal information, cookie usage, third-party services, and your data rights.',
+    'Read Vareweb\'s Privacy Policy. Learn how we collect, use, and protect your personal information, cookie usage, third-party services, and your data rights.',
   alternates: {
-    canonical: 'https://vareweb.com/privacy',
+    canonical: 'https://Vareweb.com/privacy',
   },
   openGraph: {
-    title: 'Privacy Policy | VareWeb',
+    title: 'Privacy Policy | Vareweb',
     description:
-      'VareWeb\'s Privacy Policy — how we handle your data, cookies, and personal information.',
-    url: 'https://vareweb.com/privacy',
+      'Vareweb\'s Privacy Policy — how we handle your data, cookies, and personal information.',
+    url: 'https://Vareweb.com/privacy',
     type: 'website',
     locale: 'en_US',
-    siteName: 'VareWeb',
+    siteName: 'Vareweb',
   },
   robots: {
     index: true,

@@ -23,7 +23,7 @@ export default function ProjectsSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-6">
           <div className="w-12 h-px bg-gradient-to-r from-transparent via-[#EC008C] to-transparent mx-auto mb-6" />
-          <h2 className="text-sm font-black text-gray-600 dark:text-white/50 uppercase tracking-[0.4em] mb-4">Our Projects</h2>
+          <h2 className="text-sm font-black text-black dark:text-white/50 uppercase tracking-[0.4em] mb-4">Our Projects</h2>
           <p className="text-3xl sm:text-4xl lg:text-5xl font-black text-black dark:text-white">
             Projects <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#EC008C] to-[#633585]">That Pay For Themselves</span>
           </p>
@@ -35,7 +35,7 @@ export default function ProjectsSection() {
               <button
                 key={f}
                 onClick={() => setActiveFilter(f)}
-                className={`whitespace-nowrap px-4 py-2 rounded-full text-sm font-semibold transition ${activeFilter === f ? 'bg-gradient-to-r from-[#EC008C] to-[#633585] text-white' : 'bg-gray-100 dark:bg-white/[0.08] text-gray-700 dark:text-white/80 hover:bg-gray-200 dark:hover:bg-white/[0.12]'}`}
+                className={`whitespace-nowrap px-4 py-2 rounded-full text-sm font-semibold transition ${activeFilter === f ? 'bg-gradient-to-r from-[#EC008C] to-[#633585] text-white' : 'bg-gray-100 dark:bg-white/[0.08] text-black dark:text-white/80 hover:bg-gray-200 dark:hover:bg-white/[0.12]'}`}
               >
                 {f}
               </button>
@@ -43,11 +43,11 @@ export default function ProjectsSection() {
           </div>
         </div>
 
-        <div className="mb-6 text-center text-sm text-gray-600 dark:text-white/50">Showing <span className="text-black dark:text-white font-semibold">{filtered.length}</span> projects — filter: <span className="text-black dark:text-white font-semibold">{activeFilter}</span></div>
+        <div className="mb-6 text-center text-sm text-black dark:text-white/50">Showing <span className="text-black dark:text-white font-semibold">{filtered.length}</span> projects — filter: <span className="text-black dark:text-white font-semibold">{activeFilter}</span></div>
 
         {filtered.length === 0 ? (
           <div className="rounded-2xl p-8 bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/[0.08] text-center">
-            <p className="text-gray-500 dark:text-white/50">No projects found for <span className="text-black dark:text-white font-semibold">{activeFilter}</span>.</p>
+            <p className="text-black/80 dark:text-white/50">No projects found for <span className="text-black dark:text-white font-semibold">{activeFilter}</span>.</p>
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
@@ -61,7 +61,7 @@ export default function ProjectsSection() {
                   >
                     <div className="absolute inset-0 p-4 flex flex-col justify-between">
                       <div className="flex items-center gap-2">
-                        <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-white/70 text-gray-700">{item.categories[0]}</span>
+                        <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-white/70 text-black">{item.categories[0]}</span>
                       </div>
                       <div className="text-white drop-shadow-md">
                         <h3 className="text-lg font-bold leading-tight group-hover:text-[#EC008C] dark:text-white">{item.title}</h3>
@@ -69,10 +69,10 @@ export default function ProjectsSection() {
                     </div>
                   </div>
                   <div className="p-4">
-                    <p className="text-sm text-gray-500 dark:text-white/50 mb-3">{item.description}</p>
+                    <p className="text-sm text-black/80 dark:text-white/50 mb-3">{item.description}</p>
                     <div className="flex items-center justify-between">
-                      <span className="text-xs text-gray-600 dark:text-white/50">{item.client}</span>
-                      <span className="text-xs text-gray-600 dark:text-white/50">{item.techStack?.slice(0,2).join(' • ')}</span>
+                      <span className="text-xs text-black dark:text-white/50">{item.client}</span>
+                      <span className="text-xs text-black dark:text-white/50">{item.techStack?.slice(0,2).join(' • ')}</span>
                     </div>
                   </div>
                 </Link>

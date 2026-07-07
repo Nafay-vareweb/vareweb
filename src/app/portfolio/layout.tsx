@@ -1,34 +1,34 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Portfolio — Web Design & Branding Case Studies | VareWeb',
+  title: 'Portfolio — Web Design & Branding Case Studies | Vareweb',
   description:
-    'Browse VareWeb\'s portfolio of award-winning web design, branding, mobile app, SEO, and eCommerce projects. Real results for real businesses across multiple industries.',
+    'Browse Vareweb\'s portfolio of award-winning web design, branding, mobile app, SEO, and eCommerce projects. Real results for real businesses across multiple industries.',
   alternates: {
-    canonical: 'https://vareweb.com/portfolio',
+    canonical: 'https://Vareweb.com/portfolio',
   },
   openGraph: {
-    title: 'Portfolio — Web Design & Branding Case Studies | VareWeb',
+    title: 'Portfolio — Web Design & Branding Case Studies | Vareweb',
     description:
-      'Award-winning web design, SEO, branding, and eCommerce case studies from VareWeb. See our work and results.',
-    url: 'https://vareweb.com/portfolio',
+      'Award-winning web design, SEO, branding, and eCommerce case studies from Vareweb. See our work and results.',
+    url: 'https://Vareweb.com/portfolio',
     type: 'website',
     locale: 'en_US',
-    siteName: 'VareWeb',
+    siteName: 'Vareweb',
     images: [
       {
-        url: '/vareweb-logo.png',
+        url: '/Vareweb-logo.png',
         width: 1200,
         height: 630,
-        alt: 'VareWeb Portfolio',
+        alt: 'Vareweb Portfolio',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Portfolio — Web Design & Branding Case Studies | VareWeb',
+    title: 'Portfolio — Web Design & Branding Case Studies | Vareweb',
     description:
-      'See VareWeb\'s award-winning work in web design, SEO, branding, and eCommerce across multiple industries.',
+      'See Vareweb\'s award-winning work in web design, SEO, branding, and eCommerce across multiple industries.',
   },
 };
 
