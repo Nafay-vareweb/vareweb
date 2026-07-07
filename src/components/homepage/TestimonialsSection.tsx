@@ -122,7 +122,7 @@ function ReviewCard({
           </div>
           <div className="min-w-0">
             <p className="text-black dark:text-white font-bold text-[14px] leading-tight truncate">{r.name}</p>
-            <p className="text-gray-400 dark:text-white/30 text-[12px]">{r.timeAgo}</p>
+            <p className="text-black dark:text-white text-[12px]">{r.timeAgo}</p>
           </div>
         </div>
         <GoogleColorG />
@@ -169,7 +169,7 @@ export default function TestimonialsSection() {
   return (
     <section className="py-24 sm:py-32 bg-white dark:bg-[#0a0612] relative overflow-hidden">
       <div className="absolute top-1/2 right-0 -translate-y-1/2 w-[600px] h-[600px] bg-vare-pink/5 rounded-full blur-[160px] pointer-events-none" />
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
 
         {/* Header */}
         <div className="text-center mb-10">
@@ -194,7 +194,7 @@ export default function TestimonialsSection() {
                   <Star key={s} className="w-7 h-7 text-amber-400 fill-amber-400" />
                 ))}
               </div>
-              <p className="text-gray-500 dark:text-white/40 text-[14px] text-center leading-snug">
+              <p className="text-black dark:text-white text-[14px] text-center leading-snug">
                 Based on <span className="font-bold text-black dark:text-white">10 reviews</span>
               </p>
               <GoogleWordmark />
@@ -223,7 +223,7 @@ export default function TestimonialsSection() {
                     <button
                       key={i}
                       onClick={() => setPage(i)}
-                      className={`h-1.5 rounded-full transition-all duration-300 ${i === page ? 'w-7 bg-vare-purple' : 'w-2 bg-gray-300 dark:bg-white/10'}`}
+                      className={`h-1.5 rounded-full transition-all duration-300 ${i === page ? 'w-7 bg-vare-purple' : 'w-2 bg-black dark:bg-white'}`}
                       aria-label={`Page ${i + 1}`}
                     />
                   ))}
@@ -243,7 +243,7 @@ export default function TestimonialsSection() {
                     <button
                       key={i}
                       onClick={() => setMobileIdx(i)}
-                      className={`h-1.5 rounded-full transition-all duration-300 ${i === mobileIdx ? 'w-7 bg-vare-purple' : 'w-2 bg-gray-300 dark:bg-white/10'}`}
+                      className={`h-1.5 rounded-full transition-all duration-300 ${i === mobileIdx ? 'w-7 bg-vare-purple' : 'w-2 bg-black dark:bg-white'}`}
                       aria-label={`Review ${i + 1}`}
                     />
                   ))}
@@ -289,10 +289,20 @@ export default function TestimonialsSection() {
             {/* Badge trigger */}
             <div className="flex items-center gap-2 px-4 py-2 rounded-md bg-[#1a5c3a] text-white cursor-default select-none">
               <span className="text-[14px] font-semibold">Verified by Trustindex</span>
-              <svg className="w-4 h-4 flex-shrink-0 opacity-80" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <circle cx="12" cy="12" r="10" />
-                <line x1="12" y1="16" x2="12" y2="12" />
-                <line x1="12" y1="8" x2="12.01" y2="8" />
+              <svg className="w-4 h-4 flex-shrink-0 opacity-80" fill="#ffffff" version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 27.963 27.963">
+                <g>
+                  <g id="c129_exclamation">
+                    <path d="M13.983,0C6.261,0,0.001,6.259,0.001,13.979c0,7.724,6.26,13.984,13.982,13.984s13.98-6.261,13.98-13.984
+			C27.963,6.259,21.705,0,13.983,0z M13.983,26.531c-6.933,0-12.55-5.62-12.55-12.553c0-6.93,5.617-12.548,12.55-12.548
+			c6.931,0,12.549,5.618,12.549,12.548C26.531,20.911,20.913,26.531,13.983,26.531z"/>
+                    <polygon points="15.579,17.158 16.191,4.579 11.804,4.579 12.414,17.158 		" />
+                    <path d="M13.998,18.546c-1.471,0-2.5,1.029-2.5,2.526c0,1.443,0.999,2.528,2.444,2.528h0.056c1.499,0,2.469-1.085,2.469-2.528
+			C16.441,19.575,15.468,18.546,13.998,18.546z"/>
+                  </g>
+                  <g id="Capa_1_207_">
+                  </g>
+                </g>
               </svg>
             </div>
 
@@ -310,7 +320,7 @@ export default function TestimonialsSection() {
                 className="inline-flex items-center gap-1 text-vare-purple text-[13px] font-bold hover:underline"
               >
                 Read more
-                <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6" /><polyline points="15 3 21 3 21 9" /><line x1="10" y1="14" x2="21" y2="3" /></svg>
               </a>
               {/* Arrow */}
               <div className="absolute -bottom-1.5 right-6 w-3 h-3 bg-white dark:bg-[#1a1028] border-r border-b border-gray-200 dark:border-white/10 rotate-45" />
