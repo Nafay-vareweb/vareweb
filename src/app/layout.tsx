@@ -11,6 +11,7 @@ import ScrollToTop from "@/components/ScrollToTop";
 import { SpeedInsights } from "@vercel/speed-insights/next"
 import { Analytics } from "@vercel/analytics/next"
 
+
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
