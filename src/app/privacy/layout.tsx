@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Privacy Policy | Vareweb',
     description:
-      'Vareweb\'s Privacy Policy — how we handle your data, cookies, and personal information.',
+      'Vareweb\'s Privacy Policy - how we handle your data, cookies, and personal information.',
     url: 'https://Vareweb.com/privacy',
     type: 'website',
     locale: 'en_US',

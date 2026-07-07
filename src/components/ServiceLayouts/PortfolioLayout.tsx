@@ -71,7 +71,7 @@ export default function PortfolioLayout({ service }: { service: ServiceData }) {
           <div>
             <div className="text-xs text-vare-purple-light uppercase tracking-widest font-black mb-3">Design Portfolio</div>
             <h3 className="text-4xl md:text-5xl font-black text-black dark:text-white mb-4">Selected Work & Case Studies</h3>
-            <p className="text-black/80 dark:text-white/50 mb-6">A visual overview of design systems, landing pages, and interfaces created for clients — tailored to the needs of the project and optimized for conversions.</p>
+            <p className="text-black/80 dark:text-white/50 mb-6">A visual overview of design systems, landing pages, and interfaces created for clients - tailored to the needs of the project and optimized for conversions.</p>
             <Link href="/case-studies" className="inline-flex items-center gap-3 px-6 py-3 rounded-2xl bg-gray-50 dark:bg-[#0f0820] border border-gray-200 dark:border-white/[0.08] text-black dark:text-white font-black hover:bg-gray-100 dark:hover:bg-white/[0.08]">
               View Case Studies <ArrowRight className="w-4 h-4" />
             </Link>
@@ -122,7 +122,7 @@ export default function PortfolioLayout({ service }: { service: ServiceData }) {
 
             <div className="bg-gray-50 dark:bg-[#0f0820] p-6 border border-gray-200 dark:border-white/[0.08] rounded-3xl mt-8">
               <div className="flex gap-6 flex-col md:flex-row items-start">
-                {/* Preview removed — now rendered in a separate device mockup section below */}
+                {/* Preview removed - now rendered in a separate device mockup section below */}
 
                 <div className="w-full md:w-80 flex-shrink-0">
                   <div className="mb-2 flex items-center justify-between">
@@ -213,7 +213,7 @@ export default function PortfolioLayout({ service }: { service: ServiceData }) {
             <div className="flex items-center justify-between mb-4">
               <div>
                 <div className="text-xs text-vare-purple-light uppercase tracking-widest font-black">Device Preview</div>
-                <div className="text-sm text-black/80 dark:text-white/50">Click regions to select and style — tap the device to interact.</div>
+                <div className="text-sm text-black/80 dark:text-white/50">Click regions to select and style - tap the device to interact.</div>
               </div>
               <div className="flex gap-2">
                 <button onClick={() => setViewport('mobile')} className={`p-2 rounded-md ${viewport === 'mobile' ? 'bg-gray-200 dark:bg-white/[0.08]' : 'bg-gray-100 dark:bg-white/[0.08]'}`}><Smartphone className="w-4 h-4" /></button>
@@ -261,7 +261,7 @@ export default function PortfolioLayout({ service }: { service: ServiceData }) {
                       </section>
 
                             <footer className="mt-4 text-xs p-2 rounded" onClick={() => setSelectedRegion('footer')} style={{ color: regionColors.footer ?? 'rgba(255,255,255,0.4)', fontFamily: regionFonts.footer?.fontFamily ?? fontFamily, fontSize: `${regionFonts.footer?.fontSize ?? fontSize}px` }}>
-                        © Vareweb — Interactive Wireframe
+                        © Vareweb - Interactive Wireframe
                       </footer>
                     </div>
                   </div>
@@ -311,7 +311,7 @@ export default function PortfolioLayout({ service }: { service: ServiceData }) {
                     </section>
 
                     <footer className="mt-6 text-xs p-2 rounded" onClick={() => setSelectedRegion('footer')} style={{ color: regionColors.footer ?? 'rgba(255,255,255,0.4)' }}>
-                      © Vareweb — Interactive Wireframe
+                      © Vareweb - Interactive Wireframe
                     </footer>
                     <div className="absolute bottom-10 left-6 right-6 flex justify-center gap-4">
                       <button className="px-4 py-1 rounded-full bg-white/6 text-sm font-black" style={{ border: `1px solid ${accent}` }}>Preview</button>
@@ -356,7 +356,7 @@ export default function PortfolioLayout({ service }: { service: ServiceData }) {
                     </section>
 
                     <footer className="mt-6 text-xs p-2 rounded" onClick={() => setSelectedRegion('footer')} style={{ color: regionColors.footer ?? 'rgba(255,255,255,0.4)' }}>
-                      © Vareweb — Interactive Wireframe
+                      © Vareweb - Interactive Wireframe
                     </footer>
                   </div>
                     <div className="absolute bottom-6 left-8 right-8 flex justify-center gap-4">

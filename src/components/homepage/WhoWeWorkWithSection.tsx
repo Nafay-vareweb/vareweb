@@ -30,7 +30,7 @@ export default function WhoWeWorkWithSection() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {industries.map((ind, i) => (
-            <div key={i} className="rounded-2xl border border-gray-200 dark:border-white/[0.07] bg-gray-50 dark:bg-white/[0.03] p-6 hover:border-vare-purple/30 dark:hover:border-vare-purple/30 hover:bg-white dark:hover:bg-white/[0.05] transition-all duration-300 group cursor-default">
+            <div key={i} className="rounded-2xl shadow-xl border border-gray-300 dark:border-white/[0.1] bg-gray-50 dark:bg-white/[0.03] p-6 hover:border-vare-purple/30 dark:hover:border-vare-purple/30 hover:bg-white dark:hover:bg-white/[0.05] transition-all duration-300 group cursor-default">
               <div className="text-3xl mb-5">{ind.icon}</div>
               <h3 className="text-black dark:text-white font-bold text-[15px] mb-2 group-hover:text-vare-purple dark:group-hover:text-vare-purple-light transition-colors">{ind.title}</h3>
               <p className="text-black dark:text-white/45 text-[15px] leading-[1.72]">{ind.desc}</p>

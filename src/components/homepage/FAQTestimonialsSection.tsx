@@ -6,7 +6,7 @@ const faqs = [
   { q: 'How long does a typical project take?', a: 'Most projects are completed within 2–4 weeks depending on complexity. We follow an agile process to deliver fast without sacrificing quality.' },
   { q: 'What technologies do you use?', a: 'We use Next.js, React, Tailwind CSS, Node.js, and modern cloud infrastructure. We pick the best stack for each project.' },
   { q: 'Do you offer ongoing support?', a: 'Yes! We offer maintenance packages including updates, security monitoring, performance optimization, and 24/7 support.' },
-  { q: 'What is your pricing model?', a: 'We offer flexible pricing — from fixed project quotes to monthly retainers. Every project starts with a free discovery call.' },
+  { q: 'What is your pricing model?', a: 'We offer flexible pricing - from fixed project quotes to monthly retainers. Every project starts with a free discovery call.' },
   { q: 'Can you help with SEO and marketing?', a: 'Absolutely. We offer full-spectrum digital marketing including SEO, PPC, social media, and content strategy.' },
   { q: 'Do you work with international clients?', a: 'Yes, we serve clients across 15+ countries with seamless remote collaboration and communication.' },
 ];

@@ -73,19 +73,19 @@ export default function AIChatBotLayout({ service }: { service: ServiceData }) {
   }, []);
 
   const chatScript: Msg[] = [
-    { id: 1, role: 'user', text: "Hi — I need help booking an appointment." },
-    { id: 2, role: 'bot', text: 'Sure — what day are you looking at?' },
+    { id: 1, role: 'user', text: "Hi - I need help booking an appointment." },
+    { id: 2, role: 'bot', text: 'Sure - what day are you looking at?' },
     { id: 3, role: 'user', text: 'Next Tuesday in the afternoon.' },
     { id: 4, role: 'bot', text: 'I have 2:00 PM and 3:30 PM available. Which do you prefer?' },
     { id: 5, role: 'user', text: '2:00 PM please.' },
-    { id: 6, role: 'bot', text: 'All set — appointment confirmed. You will get an email shortly.' },
+    { id: 6, role: 'bot', text: 'All set - appointment confirmed. You will get an email shortly.' },
   ];
 
   const voiceScript: Msg[] = [
-    { id: 1, role: 'user', text: 'Hello — is this support?' },
+    { id: 1, role: 'user', text: 'Hello - is this support?' },
     { id: 2, role: 'bot', text: 'Yes, this is Aria. How can I help you today?' },
     { id: 3, role: 'user', text: "I'm asking about pricing for your growth plan." },
-    { id: 4, role: 'bot', text: 'Our growth plan starts at $2,500/month — would you like a bespoke quote?' },
+    { id: 4, role: 'bot', text: 'Our growth plan starts at $2,500/month - would you like a bespoke quote?' },
   ];
 
   useEffect(() => {
@@ -591,7 +591,7 @@ export default function AIChatBotLayout({ service }: { service: ServiceData }) {
                           <Mic className="w-5 h-5 text-vare-purple-light" />
                         </div>
                         <div className="flex-1">
-                          <div className="text-sm font-black text-white">Aria — Voice Assistant</div>
+                          <div className="text-sm font-black text-white">Aria - Voice Assistant</div>
                           <div className="text-xs text-white/40">Real-time voice demo with transcription and waveform visualization.</div>
                         </div>
                       </div>

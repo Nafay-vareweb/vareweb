@@ -136,7 +136,7 @@ const services = [
     title: 'AI Chat & Voice Bots',
     slug: 'ai-chat-bot',
     category: 'AI & Automation',
-    desc: 'Design and deploy conversational AI agents for chat and voice — from prototype demos to production-grade integrations with CRM and telephony.',
+    desc: 'Design and deploy conversational AI agents for chat and voice - from prototype demos to production-grade integrations with CRM and telephony.',
     desc2: 'Omnichannel conversational experiences with analytics, secure integrations, and automated workflows.',
     color: 'from-indigo-500 to-violet-600',
     features: [
@@ -217,7 +217,7 @@ const services = [
     title: 'Real Estate SEO',
     slug: 'real-estate-seo',
     category: 'Digital Marketing',
-    desc: 'SEO built for how agents actually lose visibility — listings that vanish, MLS duplication, map packs you\'re nowhere in. We fix the real estate-specific problems generic SEO agencies don\'t even know to look for.',
+    desc: 'SEO built for how agents actually lose visibility - listings that vanish, MLS duplication, map packs you\'re nowhere in. We fix the real estate-specific problems generic SEO agencies don\'t even know to look for.',
     desc2: 'From neighborhood page architecture to Google Business Profile optimization, we build the local authority that drives qualified listing inquiries.',
     color: 'from-emerald-500 to-teal-500',
     features: [
@@ -249,7 +249,7 @@ const services = [
     title: 'Home Services SEO',
     slug: 'home-services-seo',
     category: 'Digital Marketing',
-    desc: 'Local SEO for HVAC, plumbing, and roofing companies built around how homeowners actually search — "emergency plumber near me," not "plumbing services." We get the phone ringing.',
+    desc: 'Local SEO for HVAC, plumbing, and roofing companies built around how homeowners actually search - "emergency plumber near me," not "plumbing services." We get the phone ringing.',
     desc2: 'Map-pack visibility, service area pages, seasonal content calendars, and call-tied reporting that shows booked jobs, not just rankings.',
     color: 'from-orange-500 to-amber-500',
     features: [
@@ -265,7 +265,7 @@ const services = [
     title: 'eCommerce SEO',
     slug: 'ecommerce-seo',
     category: 'Digital Marketing',
-    desc: 'Category pages cannibalizing each other, thin collection content, Merchant Center feed disapprovals — we fix the eCommerce-specific SEO problems generic agencies miss.',
+    desc: 'Category pages cannibalizing each other, thin collection content, Merchant Center feed disapprovals - we fix the eCommerce-specific SEO problems generic agencies miss.',
     desc2: 'We treat your product and category pages as the primary SEO asset they are, with feed health monitoring and revenue-tied reporting.',
     color: 'from-pink-500 to-rose-500',
     features: [
@@ -281,8 +281,8 @@ const services = [
     title: 'WooCommerce Development',
     slug: 'woocommerce-development',
     category: 'Web Development',
-    desc: 'Custom WooCommerce stores with clean plugin architecture, proper hosting, and the content-plus-commerce flexibility WordPress does better than anything else — without the bloat.',
-    desc2: 'New builds, Shopify migrations, slow-site rescues, and ongoing maintenance — all built around plugin discipline and proper hosting.',
+    desc: 'Custom WooCommerce stores with clean plugin architecture, proper hosting, and the content-plus-commerce flexibility WordPress does better than anything else - without the bloat.',
+    desc2: 'New builds, Shopify migrations, slow-site rescues, and ongoing maintenance - all built around plugin discipline and proper hosting.',
     color: 'from-purple-600 to-indigo-600',
     features: [
       'Clean custom theme development',
@@ -297,7 +297,7 @@ const services = [
     title: 'Shopify Development',
     slug: 'shopify-development',
     category: 'Web Development',
-    desc: 'Custom Shopify and Shopify Plus development with clean Liquid theme architecture and a lean app stack — fast storefronts that work with the platform, not against it.',
+    desc: 'Custom Shopify and Shopify Plus development with clean Liquid theme architecture and a lean app stack - fast storefronts that work with the platform, not against it.',
     desc2: 'New builds, WooCommerce migrations, slow-store rescues, and Shopify Plus / headless scale-ups.',
     color: 'from-emerald-500 to-green-600',
     features: [
@@ -313,7 +313,7 @@ const services = [
     title: 'Local SEO',
     slug: 'local-seo',
     category: 'Digital Marketing',
-    desc: 'Local SEO built around Google Business Profile optimization, consistent citations, and map-pack visibility — for single-location businesses and multi-location operations alike.',
+    desc: 'Local SEO built around Google Business Profile optimization, consistent citations, and map-pack visibility - for single-location businesses and multi-location operations alike.',
     desc2: 'GBP management, citation cleanup, location pages, and review generation that actually move the map pack.',
     color: 'from-emerald-500 to-cyan-500',
     features: [

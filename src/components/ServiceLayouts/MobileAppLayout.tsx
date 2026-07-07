@@ -51,12 +51,12 @@ export default function MobileAppLayout({ service }: { service: ServiceData }) {
                   <span className="text-black/60 dark:text-white/60">2026</span>
                 </span>
               </div>
-              <h1 className="ma-fade text-[clamp(2.5rem,5vw,4.5rem)] font-black text-black dark:text-white leading-[1.08] mb-8">
-                Apps Built to<br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light ">Launch, Rank, and Last</span>
+              <h1 className="ma-fade text-[clamp(2rem,5vw,3.5rem)] font-black text-black dark:text-white leading-[1.08] mb-8">
+                Apps Built to 
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light ">  Launch, Rank, and Last</span>
               </h1>
               <p className="ma-fade text-black/60 dark:text-white/45 text-lg leading-[1.75] mb-10 max-w-[540px]">
-                Native iOS and Android development, or a single cross-platform codebase — built from product strategy through App Store and Play Store launch, with the backend and post-launch support to keep it running.
+                Native iOS and Android development, or a single cross-platform codebase - built from product strategy through App Store and Play Store launch, with the backend and post-launch support to keep it running.
               </p>
               <div className="ma-fade flex flex-wrap gap-4 mb-14">
                 <Link href="/contact" className="px-8 py-4 bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light text-white font-bold text-sm rounded-full hover:shadow-[0_10px_40px_rgba(99,53,133,0.35)] transition-all hover:-translate-y-0.5">
@@ -83,7 +83,7 @@ export default function MobileAppLayout({ service }: { service: ServiceData }) {
               </div>
             </div>
 
-            {/* Right — Phone mockup */}
+            {/* Right - Phone mockup */}
             <div className="ma-fade flex justify-center">
               <div className="relative w-[240px] sm:w-[260px]">
                 {/* Build badge */}
@@ -170,7 +170,7 @@ export default function MobileAppLayout({ service }: { service: ServiceData }) {
                       </>)}
                     </div>
 
-                    {/* Tab bar — interactive */}
+                    {/* Tab bar - interactive */}
                     <div className="flex items-center justify-around pt-3 border-t border-gray-200 dark:border-white/[0.06]">
                       {[
                         { Icon: Smartphone, label: 'Home' },
@@ -234,7 +234,7 @@ export default function MobileAppLayout({ service }: { service: ServiceData }) {
               </h2>
               <div className="space-y-6 text-base leading-[1.85]">
                 <p className="text-black/70 dark:text-white/65">
-                  Nearly every app project starts with the same fork in the road: build natively for iOS and Android separately, or build once with a cross-platform framework like Flutter or React Native. Agencies that only offer one approach will tell you it&apos;s always the right answer — it usually isn&apos;t.
+                  Nearly every app project starts with the same fork in the road: build natively for iOS and Android separately, or build once with a cross-platform framework like Flutter or React Native. Agencies that only offer one approach will tell you it&apos;s always the right answer - it usually isn&apos;t.
                 </p>
                 <p className="text-black/60 dark:text-white/60">
                   Native development gives you the best performance and the deepest access to platform-specific features, and it&apos;s the right call for graphics-heavy, hardware-intensive, or platform-exclusive apps. Cross-platform gets you to both app stores faster and cheaper from a single codebase, and for most consumer and business apps, the user can&apos;t tell the difference.
@@ -281,7 +281,7 @@ export default function MobileAppLayout({ service }: { service: ServiceData }) {
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light ">Is a Great App That Fails</span>
               </h2>
               <p className="text-black/65 dark:text-white/60 text-base leading-[1.8] mb-10 max-w-[520px]">
-                The App Store and Google Play are search engines in their own right — most downloads come from someone searching, not stumbling onto your app by chance. ASO is how your app gets found inside that search, and it&apos;s a discipline most development shops skip entirely, treating launch as the finish line instead of the start.
+                The App Store and Google Play are search engines in their own right - most downloads come from someone searching, not stumbling onto your app by chance. ASO is how your app gets found inside that search, and it&apos;s a discipline most development shops skip entirely, treating launch as the finish line instead of the start.
               </p>
               <div className="space-y-6">
                 {[
@@ -370,7 +370,7 @@ export default function MobileAppLayout({ service }: { service: ServiceData }) {
               {
                 tag: 'INFRASTRUCTURE',
                 title: 'Backend & API Development',
-                desc: 'The server-side foundation every app needs — built to scale rather than be rebuilt at your first growth spike.',
+                desc: 'The server-side foundation every app needs - built to scale rather than be rebuilt at your first growth spike.',
                 bullets: ['REST & GraphQL API design', 'Authentication & user management', 'Cloud infrastructure (AWS/Firebase)', 'Third-party integrations'],
                 stat: '99.9%',
                 statLabel: 'avg. backend uptime',
@@ -454,7 +454,7 @@ export default function MobileAppLayout({ service }: { service: ServiceData }) {
                   </div>
                   <div className="mt-auto pt-5 border-t border-gray-100 dark:border-white/[0.05]">
                     <p className="text-black/60 dark:text-white/60 text-[13px] leading-[1.7]  mb-2">&ldquo;{cs.quote}&rdquo;</p>
-                    <p className="text-black/55 dark:text-white/50 text-xs">— {cs.author}</p>
+                    <p className="text-black/55 dark:text-white/50 text-xs">- {cs.author}</p>
                   </div>
                 </div>
               </div>
@@ -592,7 +592,7 @@ export default function MobileAppLayout({ service }: { service: ServiceData }) {
               Built On Tools{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light ">That Scale With You</span>
             </h2>
-            <p className="text-black/60 dark:text-white/60 max-w-2xl text-base">We pick the stack based on your product&apos;s needs, not what&apos;s trendy — every tool below is chosen for long-term maintainability.</p>
+            <p className="text-black/60 dark:text-white/60 max-w-2xl text-base">We pick the stack based on your product&apos;s needs, not what&apos;s trendy - every tool below is chosen for long-term maintainability.</p>
           </div>
           <div className="ma-fade grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
             {[
@@ -687,7 +687,7 @@ export default function MobileAppLayout({ service }: { service: ServiceData }) {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {[
-              { tag: 'STRATEGY', tagColor: 'from-vare-purple/20 to-vare-purple-light/10', category: 'PLATFORM STRATEGY', title: 'Native vs. Cross-Platform: A Framework for Actually Deciding', desc: 'Beyond the generic pros and cons list — a practical way to decide based on your specific app and budget.', time: '8 min read' },
+              { tag: 'STRATEGY', tagColor: 'from-vare-purple/20 to-vare-purple-light/10', category: 'PLATFORM STRATEGY', title: 'Native vs. Cross-Platform: A Framework for Actually Deciding', desc: 'Beyond the generic pros and cons list - a practical way to decide based on your specific app and budget.', time: '8 min read' },
               { tag: 'ASO', tagColor: 'from-vare-pink/20 to-vare-purple/10', category: 'APP STORE OPTIMIZATION', title: 'Why Your App Store Listing Is Costing You Downloads', desc: 'The most common ASO mistakes we see at launch, and the fixes that move the needle fastest.', time: '7 min read' },
               { tag: 'COST', tagColor: 'from-vare-purple-light/20 to-vare-purple/10', category: 'BUDGETING', title: 'What Does It Actually Cost to Build a Mobile App in 2026?', desc: 'A realistic breakdown of app development costs by complexity, platform choice, and feature scope.', time: '9 min read' },
             ].map((post, i) => (
@@ -725,10 +725,10 @@ export default function MobileAppLayout({ service }: { service: ServiceData }) {
             {[
               { q: 'Should we build native or cross-platform?', a: 'It depends on your app\'s complexity and budget. Graphics-intensive, hardware-heavy, or platform-exclusive apps usually call for native. Most consumer and business apps perform perfectly well cross-platform, at meaningfully lower cost and faster timelines. We\'ll give you a specific recommendation after scoping your product.' },
               { q: 'How long does it take to build and launch an app?', a: 'Most apps take 3 to 5 months from kickoff to App Store and Play Store launch, depending on feature complexity and platform choice. A simple MVP can move faster; apps with custom backend infrastructure or complex integrations take longer.' },
-              { q: 'Do you handle App Store and Play Store submission?', a: 'Yes — we manage the entire submission process, including developer account setup if needed, store listing creation, and responding to any review feedback from Apple or Google.' },
-              { q: 'What happens if our app gets rejected during review?', a: 'We address the specific feedback and resubmit — this is a normal part of the process, not a sign something went wrong. Most rejections are minor guideline issues that get resolved within a day or two.' },
+              { q: 'Do you handle App Store and Play Store submission?', a: 'Yes - we manage the entire submission process, including developer account setup if needed, store listing creation, and responding to any review feedback from Apple or Google.' },
+              { q: 'What happens if our app gets rejected during review?', a: 'We address the specific feedback and resubmit - this is a normal part of the process, not a sign something went wrong. Most rejections are minor guideline issues that get resolved within a day or two.' },
               { q: 'Do you provide ongoing maintenance after launch?', a: 'Yes. OS updates, dependency updates, and bug fixes are available as an ongoing maintenance package, since both iOS and Android require regular updates to stay compatible with new OS releases and device hardware.' },
-              { q: 'Can you build the backend, or do we need our own?', a: 'We build the full backend as part of the engagement — APIs, authentication, database, and cloud infrastructure — unless you already have backend infrastructure you\'d like the app to connect to instead.' },
+              { q: 'Can you build the backend, or do we need our own?', a: 'We build the full backend as part of the engagement - APIs, authentication, database, and cloud infrastructure - unless you already have backend infrastructure you\'d like the app to connect to instead.' },
               { q: 'Can this work alongside our web design or SEO engagement?', a: 'Yes, and it usually should. A dedicated app landing page with proper deep linking and SEO support tends to outperform an app launched with no web presence behind it. Our teams coordinate directly when you run multiple engagements with us.' },
             ].map((faq, i) => (
               <div key={i} className="ma-fade py-2">
@@ -760,7 +760,7 @@ export default function MobileAppLayout({ service }: { service: ServiceData }) {
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light ">People Actually Use?</span>
               </h2>
               <p className="text-black/60 dark:text-white/60 max-w-xl mx-auto mb-10 text-base leading-relaxed">
-                Get a free consultation and find out how to turn your app idea into a product users love — and stores approve.
+                Get a free consultation and find out how to turn your app idea into a product users love - and stores approve.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center mb-10">
                 <Link href="/contact" className="px-10 py-4 bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light text-white font-bold text-sm rounded-full hover:shadow-[0_10px_40px_rgba(99,53,133,0.35)] transition-all hover:-translate-y-0.5">
@@ -770,7 +770,7 @@ export default function MobileAppLayout({ service }: { service: ServiceData }) {
                   Talk to Our Team
                 </Link>
               </div>
-              <div className="flex items-center justify-center gap-6 sm:gap-10 text-black/30 dark:text-white/25 text-[13px]">
+              <div className="flex items-center justify-center gap-6 sm:gap-10 text-black/60 dark:text-white/60 text-[13px]">
                 <span>Free Consultation</span>
                 <span>Full App Roadmap</span>
                 <span>No Long-Term Lock-In</span>

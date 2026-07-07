@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Terms of Service | Vareweb',
     description:
-      'Vareweb\'s Terms of Service — service agreements, payment terms, intellectual property rights, and conditions governing our digital services.',
+      'Vareweb\'s Terms of Service - service agreements, payment terms, intellectual property rights, and conditions governing our digital services.',
     url: 'https://Vareweb.com/terms',
     type: 'website',
     locale: 'en_US',

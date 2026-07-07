@@ -575,7 +575,7 @@ export default function AboutPage() {
                       Ready to Build <br /><span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-pink">Something Epic?</span>
                     </h2>
                     <p className="text-black/60 dark:text-white/60 text-lg md:text-xl max-w-3xl mx-auto mb-16 font-medium leading-relaxed">
-                       From conceptual strategy to elite-tier engineering — we are the team that turns high-stakes digital ambitions into market-leading realities.
+                       From conceptual strategy to elite-tier engineering - we are the team that turns high-stakes digital ambitions into market-leading realities.
                     </p>
                     <div className="flex flex-col sm:flex-row gap-6 lg:gap-8 justify-center items-center">
                        <Link 

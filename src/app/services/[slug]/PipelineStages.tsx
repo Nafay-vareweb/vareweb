@@ -51,27 +51,27 @@ const COUNT_LABELS: Record<StageKey, string> = {
 
 const AUTOMATION_OVERRIDES: Record<StageKey, Record<string, string>> = {
   new: {
-    welcome_email: 'Welcome email — New Lead',
-    sms_confirmation: 'SMS confirmation — New Lead',
-    tag_added: 'Tag added — New Lead',
+    welcome_email: 'Welcome email - New Lead',
+    sms_confirmation: 'SMS confirmation - New Lead',
+    tag_added: 'Tag added - New Lead',
   },
   nurture: {
     nurture_email: 'Nurture email sequence',
     nurture_sms: 'Nurture SMS fired',
-    nurture_tag: 'Tag added — Nurture flow',
+    nurture_tag: 'Tag added - Nurture flow',
   },
   booked: {
     booking_email: 'Booking confirmation email',
     booking_sms: 'Booking SMS reminder',
-    booking_tag: 'Tag added — Booked',
+    booking_tag: 'Tag added - Booked',
   },
   showed: {
-    showed_note: 'Call completed — Showed',
+    showed_note: 'Call completed - Showed',
     showed_followup: 'Showed follow-up SMS',
-    showed_tag: 'Tag added — Showed',
+    showed_tag: 'Tag added - Showed',
   },
   closed: {
-    won_email: 'Deal won — Email sent',
+    won_email: 'Deal won - Email sent',
     won_sms: 'Congrats SMS sent',
     won_tag: 'Conversion tag added',
   },

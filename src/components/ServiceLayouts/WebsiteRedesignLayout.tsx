@@ -52,14 +52,14 @@ function RedesignImpactSimulator() {
                 <div className={`rounded-lg p-3 text-center transition-all duration-500 ${isRevealed ? 'bg-red-500/5 border border-red-500/15' : 'bg-gray-100 dark:bg-white/[0.03] border border-gray-200 dark:border-white/[0.04]'}`}>
                   <div className="flex items-center justify-center gap-1 mb-1">
                     {isRevealed && <TrendingDown className="w-3 h-3 text-red-400" />}
-                    <span className={`text-sm font-black ${isRevealed ? 'text-red-400' : 'text-black/15 dark:text-white/10'}`}>{isRevealed ? cat.before : '— —'}</span>
+                    <span className={`text-sm font-black ${isRevealed ? 'text-red-400' : 'text-black/15 dark:text-white/10'}`}>{isRevealed ? cat.before : '- -'}</span>
                   </div>
                   <p className="text-[9px] text-black/30 dark:text-white/20 uppercase tracking-wider">Before {isRevealed && `· ${cat.beforeLabel}`}</p>
                 </div>
                 <div className={`rounded-lg p-3 text-center transition-all duration-500 ${isRevealed ? 'bg-emerald-500/5 border border-emerald-500/15' : 'bg-gray-100 dark:bg-white/[0.03] border border-gray-200 dark:border-white/[0.04]'}`}>
                   <div className="flex items-center justify-center gap-1 mb-1">
                     {isRevealed && <TrendingUp className="w-3 h-3 text-emerald-500" />}
-                    <span className={`text-sm font-black ${isRevealed ? 'text-emerald-500' : 'text-black/15 dark:text-white/10'}`}>{isRevealed ? cat.after : '— —'}</span>
+                    <span className={`text-sm font-black ${isRevealed ? 'text-emerald-500' : 'text-black/15 dark:text-white/10'}`}>{isRevealed ? cat.after : '- -'}</span>
                   </div>
                   <p className="text-[9px] text-black/30 dark:text-white/20 uppercase tracking-wider">After {isRevealed && `· ${cat.afterLabel}`}</p>
                 </div>
@@ -70,7 +70,7 @@ function RedesignImpactSimulator() {
         {allRevealed && (
           <div className="mt-4 p-5 rounded-xl bg-gradient-to-r from-vare-purple/5 to-vare-pink/5 dark:from-vare-purple/10 dark:to-vare-pink/10 border border-vare-purple/15 text-center">
             <p className="text-black dark:text-white font-bold text-sm mb-1">This is what a redesign actually changes</p>
-            <p className="text-black/60 dark:text-white/55 text-xs mb-4">Not just a new look — measurable conversion, visibility, and speed gains</p>
+            <p className="text-black/60 dark:text-white/55 text-xs mb-4">Not just a new look - measurable conversion, visibility, and speed gains</p>
             <Link href="/contact" className="inline-flex px-6 py-2.5 bg-gradient-to-r from-vare-purple to-vare-pink text-white text-xs font-bold rounded-full hover:shadow-lg transition-all">Get Your Free Redesign Audit</Link>
           </div>
         )}
@@ -115,11 +115,11 @@ export default function WebsiteRedesignLayout({ service }: { service: ServiceDat
                   <span className="text-black/60 dark:text-white/60">2026</span>
                 </span>
               </div>
-              <h1 className="wr-fade text-[clamp(2.2rem,5vw,4rem)] font-black text-black dark:text-white leading-[1.08] mb-8">
-                Your Site Still<br /><span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light">&ldquo;Works.&rdquo; That&apos;s Not the Same as Working.</span>
+              <h1 className="wr-fade text-[clamp(2rem,4vw,3rem)] font-black text-black dark:text-white leading-[1.08] mb-8">
+                Your Site Still <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light">&ldquo;Works.&rdquo; That&apos;s Not the Same as Working.</span>
               </h1>
               <p className="wr-fade text-black/60 dark:text-white/45 text-lg leading-[1.75] mb-10 max-w-[520px]">
-                A redesign built around what&apos;s actually costing you conversions and visibility — including the AI-search shift that&apos;s quietly made a lot of 2020-era websites invisible to how people search in 2026.
+                A redesign built around what&apos;s actually costing you conversions and visibility - including the AI-search shift that&apos;s quietly made a lot of 2020-era websites invisible to how people search in 2026.
               </p>
               <div className="wr-fade flex flex-wrap gap-4 mb-14">
                 <Link href="/contact" className="px-8 py-4 bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light text-white font-bold text-sm rounded-full hover:shadow-[0_10px_40px_rgba(99,53,133,0.35)] transition-all hover:-translate-y-0.5">Get a Free Redesign Audit</Link>
@@ -199,12 +199,12 @@ export default function WebsiteRedesignLayout({ service }: { service: ServiceDat
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {[
-              {n:'2026 Shift',t:'Your Site Was Built for a Search Engine That\'s Changing',d:'Sites built around 2020-era SEO patterns — thin meta descriptions, no structured data, content written for keyword density instead of real answers — are increasingly invisible to AI Overviews and AI shopping or research assistants, which favor clearly structured, genuinely useful content.',fix:'Rebuild with AEO/GEO structure built in',fixd:' — schema, direct-answer content, and clean markup AI systems can actually parse and cite.'},
-              {n:'Pain Point 02',t:'"It Still Works" Is Hiding a Slow Bleed',d:'No catastrophic failure, no broken checkout — just a quietly below-average conversion rate, a high bounce rate, and a sense that something\'s off without a clear culprit.',fix:'Audit conversion and engagement data first',fixd:', so the redesign targets the actual leak, not just a visual refresh.'},
-              {n:'Pain Point 03',t:'Fear of Losing Rankings You\'ve Already Earned',d:'Years of SEO work sitting on the current site, and a real, justified fear that a redesign could tank rankings overnight if it\'s handled carelessly.',fix:'Run a documented SEO preservation process',fixd:' — URL mapping, 301 redirects, and content parity checks — before anything goes live.'},
-              {n:'Pain Point 04',t:'The Brand Has Moved On. The Website Hasn\'t.',d:'New logo, new positioning, new pricing tier — and a website still visually and tonally stuck representing the business from three years ago.',fix:'Rebuild the site to match where the brand is now',fixd:', not where it was when the current site launched.'},
+              {n:'2026 Shift',t:'Your Site Was Built for a Search Engine That\'s Changing',d:'Sites built around 2020-era SEO patterns - thin meta descriptions, no structured data, content written for keyword density instead of real answers - are increasingly invisible to AI Overviews and AI shopping or research assistants, which favor clearly structured, genuinely useful content.',fix:'Rebuild with AEO/GEO structure built in',fixd:' - schema, direct-answer content, and clean markup AI systems can actually parse and cite.'},
+              {n:'Pain Point 02',t:'"It Still Works" Is Hiding a Slow Bleed',d:'No catastrophic failure, no broken checkout - just a quietly below-average conversion rate, a high bounce rate, and a sense that something\'s off without a clear culprit.',fix:'Audit conversion and engagement data first',fixd:', so the redesign targets the actual leak, not just a visual refresh.'},
+              {n:'Pain Point 03',t:'Fear of Losing Rankings You\'ve Already Earned',d:'Years of SEO work sitting on the current site, and a real, justified fear that a redesign could tank rankings overnight if it\'s handled carelessly.',fix:'Run a documented SEO preservation process',fixd:' - URL mapping, 301 redirects, and content parity checks - before anything goes live.'},
+              {n:'Pain Point 04',t:'The Brand Has Moved On. The Website Hasn\'t.',d:'New logo, new positioning, new pricing tier - and a website still visually and tonally stuck representing the business from three years ago.',fix:'Rebuild the site to match where the brand is now',fixd:', not where it was when the current site launched.'},
               {n:'Pain Point 05',t:'Every Update Feels Like Defusing a Bomb',d:'Years of page-builder layers, abandoned plugins, and undocumented custom code mean even small changes risk breaking something else entirely.',fix:'Rebuild on clean, documented architecture',fixd:', so future updates are routine instead of risky.'},
-              {n:'Pain Point 06',t:'A Mobile Experience That Was "Good Enough" in 2019',d:'Technically responsive, but built before mobile-first design standards matured — small tap targets, slow load times, and a desktop-first layout just squeezed into a smaller screen.',fix:'Design mobile-first from scratch',fixd:', not as an afterthought to a desktop layout that happens to resize.'},
+              {n:'Pain Point 06',t:'A Mobile Experience That Was "Good Enough" in 2019',d:'Technically responsive, but built before mobile-first design standards matured - small tap targets, slow load times, and a desktop-first layout just squeezed into a smaller screen.',fix:'Design mobile-first from scratch',fixd:', not as an afterthought to a desktop layout that happens to resize.'},
             ].map((p,i) => (
               <div key={i} className="wr-fade rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-white dark:bg-white/[0.02] p-6">
                 <span className="inline-flex px-3 py-1 rounded-full bg-vare-purple/10 text-vare-purple text-[10px] font-bold uppercase tracking-wider mb-4">{p.n}</span>
@@ -230,10 +230,10 @@ export default function WebsiteRedesignLayout({ service }: { service: ServiceDat
               </span>
               <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15] mb-6">A Redesign Should Fix <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">What&apos;s Broken, Not Just What&apos;s Old</span></h2>
               <div className="rounded-xl border-l-2 border-vare-purple/30 bg-gray-100 dark:bg-white/[0.03] p-5 mb-6">
-                <p className="text-black/75 dark:text-white/65 text-base leading-[1.7]">An effective website redesign starts with data — analytics, search performance, and user behavior — not just visual preference, because the goal is fixing what&apos;s actually costing the business money, not making the site look newer.</p>
+                <p className="text-black/75 dark:text-white/65 text-base leading-[1.7]">An effective website redesign starts with data - analytics, search performance, and user behavior - not just visual preference, because the goal is fixing what&apos;s actually costing the business money, not making the site look newer.</p>
               </div>
-              <p className="text-black/65 dark:text-white/60 text-base leading-[1.75] mb-4">A lot of redesigns happen for the wrong reason: the owner is simply tired of looking at the current site. That&apos;s a legitimate feeling, but it&apos;s not a strategy. We start every redesign with the same audit we&apos;d run for a new client — analytics, conversion data, search visibility, and a technical review — so the new site is solving real problems, not just looking different from the old one.</p>
-              <p className="text-black/65 dark:text-white/60 text-base leading-[1.75]">That&apos;s also how we protect what&apos;s working. A redesign doesn&apos;t mean starting from zero; it means keeping what&apos;s earning its place — rankings, content, structure — and rebuilding everything else around it.</p>
+              <p className="text-black/65 dark:text-white/60 text-base leading-[1.75] mb-4">A lot of redesigns happen for the wrong reason: the owner is simply tired of looking at the current site. That&apos;s a legitimate feeling, but it&apos;s not a strategy. We start every redesign with the same audit we&apos;d run for a new client - analytics, conversion data, search visibility, and a technical review - so the new site is solving real problems, not just looking different from the old one.</p>
+              <p className="text-black/65 dark:text-white/60 text-base leading-[1.75]">That&apos;s also how we protect what&apos;s working. A redesign doesn&apos;t mean starting from zero; it means keeping what&apos;s earning its place - rankings, content, structure - and rebuilding everything else around it.</p>
             </div>
             <div className="wr-fade">
               <div className="rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02] overflow-hidden">
@@ -266,13 +266,13 @@ export default function WebsiteRedesignLayout({ service }: { service: ServiceDat
               <span className="w-2 h-2 rounded-full bg-vare-purple" /><span className="text-vare-purple">Is It Time?</span>
             </span>
             <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">Five Signs Your Site <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Is Quietly Costing You</span></h2>
-            <p className="text-black/60 dark:text-white/60 mt-4 max-w-2xl mx-auto">You don&apos;t need every sign present to justify a redesign — but if more than one or two feel familiar, the cost of waiting is probably higher than the cost of fixing it.</p>
+            <p className="text-black/60 dark:text-white/60 mt-4 max-w-2xl mx-auto">You don&apos;t need every sign present to justify a redesign - but if more than one or two feel familiar, the cost of waiting is probably higher than the cost of fixing it.</p>
           </div>
           <div className="wr-fade rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-white dark:bg-white/[0.02] overflow-hidden">
             {[
               {t:'Your last redesign happened before 2021',d:'Design standards, mobile expectations, and now AI-search structure have all shifted meaningfully since then.'},
               {t:'You can\'t remember the last time the site changed',d:'If updating the site feels risky or confusing, that\'s a sign the underlying architecture needs attention, not just the design.'},
-              {t:'Competitors\' sites look noticeably more current',d:'Visual perception is a real trust signal — a dated site quietly undermines credibility before a visitor reads a word of copy.'},
+              {t:'Competitors\' sites look noticeably more current',d:'Visual perception is a real trust signal - a dated site quietly undermines credibility before a visitor reads a word of copy.'},
               {t:'You\'re not sure if AI tools even know your site exists',d:'If you\'ve never checked whether ChatGPT, Perplexity, or Google\'s AI Overviews reference your business, there\'s a good chance they don\'t.'},
               {t:'Mobile traffic converts noticeably worse than desktop',d:'A meaningful gap between mobile and desktop conversion rates is one of the clearest signals of a redesign-worthy mobile experience.'},
             ].map((item,i) => (
@@ -295,7 +295,7 @@ export default function WebsiteRedesignLayout({ service }: { service: ServiceDat
               </span>
               <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15] mb-6">A Redesign Shouldn&apos;t Mean <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Starting Your SEO Over</span></h2>
               <div className="rounded-xl border-l-2 border-vare-purple/30 bg-gray-100 dark:bg-white/[0.03] p-5 mb-6">
-                <p className="text-black/75 dark:text-white/65 text-base leading-[1.7]">The single most common cause of a redesign tanking search rankings is improper URL and redirect handling — not the new design itself — which is why a documented migration process matters more than almost any other part of a redesign engagement.</p>
+                <p className="text-black/75 dark:text-white/65 text-base leading-[1.7]">The single most common cause of a redesign tanking search rankings is improper URL and redirect handling - not the new design itself - which is why a documented migration process matters more than almost any other part of a redesign engagement.</p>
               </div>
               <div className="space-y-5">
                 {[
@@ -342,13 +342,13 @@ export default function WebsiteRedesignLayout({ service }: { service: ServiceDat
               <span className="w-2 h-2 rounded-full bg-vare-pink" /><span className="text-vare-pink">What&apos;s Included</span>
             </span>
             <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">A Complete <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Redesign Engagement</span></h2>
-            <p className="text-black/60 dark:text-white/60 mt-4">Audit, design, development, and a careful migration process — built to fix what&apos;s broken without losing what&apos;s working.</p>
+            <p className="text-black/60 dark:text-white/60 mt-4">Audit, design, development, and a careful migration process - built to fix what&apos;s broken without losing what&apos;s working.</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {[
               {code:'AUD',t:'Analytics & SEO Audit',d:'A full review of current performance, conversion data, and search visibility before any design work begins.'},
               {code:'UX',t:'UX & Visual Redesign',d:'Modern, mobile-first design built around your current brand and what your conversion data says actually needs fixing.'},
-              {code:'DEV',t:'Clean Rebuild',d:'A fresh, documented codebase replacing years of accumulated technical debt — fast, maintainable, and easy to update.'},
+              {code:'DEV',t:'Clean Rebuild',d:'A fresh, documented codebase replacing years of accumulated technical debt - fast, maintainable, and easy to update.'},
               {code:'AEO',t:'AEO/GEO Content Structure',d:'Schema, structured FAQs, and content built to be legible to AI Overviews and answer engines, not just traditional search.'},
               {code:'MIG',t:'SEO-Safe Migration',d:'Full URL mapping and 301 redirect implementation to protect existing rankings through the transition.'},
               {code:'LCH',t:'Launch & Post-Launch Monitoring',d:'Coordinated launch with active ranking and traffic monitoring in the weeks after, catching issues before they compound.'},
@@ -371,13 +371,13 @@ export default function WebsiteRedesignLayout({ service }: { service: ServiceDat
               <span className="w-2 h-2 rounded-full bg-vare-purple" /><span className="text-vare-purple">Built for Your Situation</span>
             </span>
             <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">The Right Scope <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">For What Actually Needs Fixing</span></h2>
-            <p className="text-black/60 dark:text-white/60 mt-4">Not every redesign needs to be a full rebuild — the right scope depends on what&apos;s actually broken.</p>
+            <p className="text-black/60 dark:text-white/60 mt-4">Not every redesign needs to be a full rebuild - the right scope depends on what&apos;s actually broken.</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {[
               {tag:'Targeted',t:'Visual Refresh',d:'The structure and content are working, but the design feels dated against where the brand is now.',bullets:['Updated visual design system','Existing structure largely preserved','Minimal SEO migration risk','Faster timeline, lower cost'],stat:'3–5 wks',statl:'avg. timeline'},
-              {tag:'Full Rebuild',t:'Complete Redesign',d:'Design, structure, and technical foundation all need to change — the most common and highest-impact scope.',bullets:['Full UX & visual redesign','Clean technical rebuild','Full SEO migration process','AEO/GEO structure built in'],stat:'6–10 wks',statl:'avg. timeline'},
-              {tag:'Platform Switch',t:'Redesign + Platform Migration',d:'Moving off an outdated or limiting platform entirely as part of the redesign — the most complex scope.',bullets:['Full redesign & platform migration','Data & content migration','Extensive SEO preservation work','Parallel staging & safe cutover'],stat:'8–14 wks',statl:'avg. timeline'},
+              {tag:'Full Rebuild',t:'Complete Redesign',d:'Design, structure, and technical foundation all need to change - the most common and highest-impact scope.',bullets:['Full UX & visual redesign','Clean technical rebuild','Full SEO migration process','AEO/GEO structure built in'],stat:'6–10 wks',statl:'avg. timeline'},
+              {tag:'Platform Switch',t:'Redesign + Platform Migration',d:'Moving off an outdated or limiting platform entirely as part of the redesign - the most complex scope.',bullets:['Full redesign & platform migration','Data & content migration','Extensive SEO preservation work','Parallel staging & safe cutover'],stat:'8–14 wks',statl:'avg. timeline'},
             ].map((c,i) => (
               <div key={i} className="wr-fade rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02] p-6 flex flex-col">
                 <span className="text-vare-purple text-xs font-bold uppercase tracking-[0.15em] mb-3">{c.tag}</span>
@@ -454,7 +454,7 @@ export default function WebsiteRedesignLayout({ service }: { service: ServiceDat
                   </div>
                   <div className="pt-4 border-t border-gray-100 dark:border-white/[0.04]">
                     <p className="text-black/60 dark:text-white/55 text-[13px] italic leading-[1.6]">{cs.q}</p>
-                    <p className="text-black/55 dark:text-white/45 text-xs mt-2">— {cs.qa}</p>
+                    <p className="text-black/55 dark:text-white/45 text-xs mt-2">- {cs.qa}</p>
                   </div>
                 </div>
               </div>
@@ -476,10 +476,10 @@ export default function WebsiteRedesignLayout({ service }: { service: ServiceDat
           </div>
           <div className="divide-y divide-gray-200 dark:divide-white/[0.06]">
             {[
-              {q:'Will a redesign hurt our existing SEO rankings?',a:'Not if it\'s handled correctly. The biggest risk to rankings during a redesign is improper URL and redirect handling, not the new design itself — which is why we run a documented URL mapping and 301 redirect process before anything goes live, and monitor closely after launch.'},
+              {q:'Will a redesign hurt our existing SEO rankings?',a:'Not if it\'s handled correctly. The biggest risk to rankings during a redesign is improper URL and redirect handling, not the new design itself - which is why we run a documented URL mapping and 301 redirect process before anything goes live, and monitor closely after launch.'},
               {q:'How do I know if I need a visual refresh or a full rebuild?',a:'It depends on what the audit finds. If your structure and content are performing well and only the visual design feels dated, a targeted refresh is often enough. If conversion data, technical health, or AI-search visibility all point to deeper issues, a full rebuild typically delivers more lasting value.'},
-              {q:'What does the AI-search shift actually mean for my current site?',a:'If your site lacks structured data, clear direct-answer content, and clean technical markup, it\'s likely invisible to AI Overviews and AI research or shopping assistants — even if it still ranks reasonably well in traditional search. That\'s a newer, separate visibility problem most older sites were never built to address.'},
-              {q:'Can we keep our current CMS or platform?',a:'Often, yes — many redesigns rebuild on the existing platform rather than migrating. If the audit finds the platform itself is genuinely limiting you, we\'ll recommend a switch, but only if it\'s actually justified, not by default.'},
+              {q:'What does the AI-search shift actually mean for my current site?',a:'If your site lacks structured data, clear direct-answer content, and clean technical markup, it\'s likely invisible to AI Overviews and AI research or shopping assistants - even if it still ranks reasonably well in traditional search. That\'s a newer, separate visibility problem most older sites were never built to address.'},
+              {q:'Can we keep our current CMS or platform?',a:'Often, yes - many redesigns rebuild on the existing platform rather than migrating. If the audit finds the platform itself is genuinely limiting you, we\'ll recommend a switch, but only if it\'s actually justified, not by default.'},
               {q:'How long does a typical redesign take?',a:'A targeted visual refresh can take 3 to 5 weeks; a full rebuild typically takes 6 to 10 weeks; a redesign combined with a platform migration can take 8 to 14 weeks. You\'ll get a specific timeline after the initial audit.'},
               {q:'Do we need to redo all our content too?',a:'Not necessarily. Content that\'s genuinely performing well gets preserved and carried forward; we only rewrite what the audit shows is actually underperforming or structurally unsuited for AI-search visibility.'},
             ].map((faq,i) => (
@@ -505,7 +505,7 @@ export default function WebsiteRedesignLayout({ service }: { service: ServiceDat
             <div className="relative z-10 py-16 sm:py-20 px-8 sm:px-12 md:px-20 text-center">
               <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-8"><span className="w-2 h-2 rounded-full bg-vare-purple" /><span className="text-vare-purple">Start Your Redesign</span></span>
               <h2 className="text-4xl md:text-5xl font-black text-black dark:text-white mb-6 leading-[1.15]">Find Out What Your Site Is <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light">Actually Costing You</span></h2>
-              <p className="text-black/60 dark:text-white/60 max-w-xl mx-auto mb-10 text-base leading-relaxed">Get a free redesign audit and see exactly what&apos;s holding back conversions, rankings, and AI-search visibility — before you commit to anything.</p>
+              <p className="text-black/60 dark:text-white/60 max-w-xl mx-auto mb-10 text-base leading-relaxed">Get a free redesign audit and see exactly what&apos;s holding back conversions, rankings, and AI-search visibility - before you commit to anything.</p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Link href="/contact" className="px-10 py-4 bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light text-white font-bold text-sm rounded-full hover:shadow-[0_10px_40px_rgba(99,53,133,0.35)] transition-all hover:-translate-y-0.5">Get a Free Redesign Audit</Link>
                 <Link href="/contact" className="px-10 py-4 bg-transparent text-black/80 dark:text-white/80 font-bold text-sm rounded-full border border-gray-300 dark:border-white/15 hover:bg-gray-100 dark:hover:bg-white/5 transition-all">Talk to Our Team</Link>

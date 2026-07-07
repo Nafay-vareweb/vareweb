@@ -65,7 +65,7 @@ export const metadata: Metadata = {
         url: "/Vareweb-logo.png",
         width: 1200,
         height: 630,
-        alt: "Vareweb — Premium Web Design & Digital Agency",
+        alt: "Vareweb - Premium Web Design & Digital Agency",
       },
     ],
   },

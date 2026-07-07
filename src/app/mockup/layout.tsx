@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Free Website Mockup Design | Vareweb — See Your Site Before You Pay',
+  title: 'Free Website Mockup Design | Vareweb - See Your Site Before You Pay',
   description:
     'Request a free custom website mockup from Vareweb. Tell us about your project and get a tailored design concept within 48 hours. Zero commitment required.',
   alternates: {
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
         url: '/Vareweb-logo.png',
         width: 1200,
         height: 630,
-        alt: 'Free Website Mockup — Vareweb',
+        alt: 'Free Website Mockup - Vareweb',
       },
     ],
   },

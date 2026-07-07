@@ -578,7 +578,7 @@ function ContactContent() {
                   <p className="text-black/80 dark:text-white/80  italic text-lg leading-relaxed mb-6">
                     &quot;Our doors are always open for visionary entrepreneurs looking to build something extraordinary.&quot;
                   </p>
-                  <p className="text-vare-purple font-bold">— The Vareweb Team</p>
+                  <p className="text-vare-purple font-bold">- The Vareweb Team</p>
                 </div>
               </div>
 

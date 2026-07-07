@@ -29,7 +29,7 @@ const tabs = [
     id: 'ghl',
     title: 'GHL Automation',
     heading: 'CRM that closes deals while you sleep',
-    desc: 'GoHighLevel configured to capture every lead, respond in minutes, nurture via SMS and email, and move contacts through your pipeline — fully on autopilot.',
+    desc: 'GoHighLevel configured to capture every lead, respond in minutes, nurture via SMS and email, and move contacts through your pipeline - fully on autopilot.',
     features: [
       'New lead → auto-SMS reply fired in under 3 minutes',
       'Multi-step sequences: email, SMS, and voicemail drops',
@@ -363,7 +363,7 @@ function GHLMockup() {
           ))}
         </div>
 
-        {/* New lead toast — phase 1+ */}
+        {/* New lead toast - phase 1+ */}
         <div className={`rounded-xl border transition-all duration-500 overflow-hidden ${
           phase >= 1
             ? 'max-h-24 opacity-100 border-blue-200 dark:border-blue-500/20 bg-blue-50 dark:bg-blue-500/8 mb-3'
@@ -376,19 +376,19 @@ function GHLMockup() {
                 <p className="text-[12px] font-black text-black dark:text-white">New lead: James Carter</p>
                 <span className="text-[9px] text-blue-500 font-bold uppercase">Just now</span>
               </div>
-              <p className="text-[10px] text-black/80 dark:text-white/40">+1 (555) 482-9021 · Source: Facebook Ad — Free Quote</p>
+              <p className="text-[10px] text-black/80 dark:text-white/40">+1 (555) 482-9021 · Source: Facebook Ad - Free Quote</p>
             </div>
           </div>
         </div>
 
-        {/* Automation sequence — phase 2+ */}
+        {/* Automation sequence - phase 2+ */}
         <div className={`rounded-xl border transition-all duration-500 overflow-hidden ${
           phase >= 2
             ? 'max-h-48 opacity-100 border-gray-100 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02]'
             : 'max-h-0 opacity-0 border-transparent'
         }`}>
           <div className="px-3.5 pt-2.5 pb-1 flex items-center gap-2 border-b border-gray-100 dark:border-white/[0.06]">
-            <span className="text-[9px] font-black uppercase tracking-[0.15em] text-black/70 dark:text-white/30">⚡ Automation fired — 47s</span>
+            <span className="text-[9px] font-black uppercase tracking-[0.15em] text-black/70 dark:text-white/30">⚡ Automation fired - 47s</span>
           </div>
           <div className="divide-y divide-gray-100 dark:divide-white/[0.05]">
             {automations.map((a, i) => (
@@ -409,7 +409,7 @@ function GHLMockup() {
           </div>
         </div>
 
-        {/* Pipeline moved badge — phase 3 */}
+        {/* Pipeline moved badge - phase 3 */}
         <div className={`mt-3 flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border transition-all duration-500 ${
           phase === 3
             ? 'opacity-100 border-vare-purple/25 bg-vare-purple/5 dark:bg-vare-purple/10'

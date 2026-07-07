@@ -1,14 +1,14 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Contact Vareweb — Free Consultation | Dallas Web Design Agency',
+  title: 'Contact Vareweb - Free Consultation | Dallas Web Design Agency',
   description:
-    'Get in touch with Vareweb for your next web design, SEO, branding, or app project. Free consultations available. Based in Dallas, TX — serving clients worldwide.',
+    'Get in touch with Vareweb for your next web design, SEO, branding, or app project. Free consultations available. Based in Dallas, TX - serving clients worldwide.',
   alternates: {
     canonical: 'https://Vareweb.com/contact',
   },
   openGraph: {
-    title: 'Contact Vareweb — Free Consultation | Dallas Web Design Agency',
+    title: 'Contact Vareweb - Free Consultation | Dallas Web Design Agency',
     description:
       'Ready to grow your business online? Contact Vareweb for a free digital strategy consultation. Dallas-based, globally focused.',
     url: 'https://Vareweb.com/contact',
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Contact Vareweb — Free Consultation | Dallas Web Design Agency',
+    title: 'Contact Vareweb - Free Consultation | Dallas Web Design Agency',
     description:
       'Start your project with a free consultation from Vareweb, Dallas TX. Web design, SEO, branding, and more.',
   },

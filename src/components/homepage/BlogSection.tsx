@@ -30,7 +30,7 @@ export default function BlogSection({ posts }: BlogSectionProps) {
             <Link
               key={post.id}
               href={`/blog/${post.slug}`}
-              className="group flex flex-col rounded-2xl overflow-hidden border border-gray-200 dark:border-white/[0.08] bg-white dark:bg-white/[0.04] hover:border-[#EC008C]/30 hover:shadow-xl transition-all duration-300"
+              className="group flex flex-col shadow-xl rounded-2xl overflow-hidden border border-gray-300 dark:border-white/[0.1] bg-white dark:bg-white/[0.04] hover:border-[#EC008C]/30 hover:shadow-xl transition-all duration-300"
             >
               {/* Thumbnail */}
               <div

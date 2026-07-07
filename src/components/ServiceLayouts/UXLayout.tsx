@@ -43,7 +43,7 @@ function HeroWireframeSlider() {
       >
         {/* Final UI layer (base) */}
         <div className="absolute inset-0 p-5">
-          <span className="text-[9px] font-bold text-vare-purple uppercase tracking-widest mb-3 block">UI — Final Design</span>
+          <span className="text-[9px] font-bold text-vare-purple uppercase tracking-widest mb-3 block">UI - Final Design</span>
           <div className="space-y-2.5">
             <div className="h-2.5 w-1/3 rounded-full bg-gradient-to-r from-vare-purple to-vare-pink" />
             <div className="h-2 w-1/4 rounded bg-black/10 dark:bg-white/10" />
@@ -52,12 +52,12 @@ function HeroWireframeSlider() {
             <div className="h-2 w-1/2 rounded bg-black/8 dark:bg-white/8" />
           </div>
         </div>
-        {/* Wireframe layer — full size, clipped visually with clip-path so inner % widths stay correct */}
+        {/* Wireframe layer - full size, clipped visually with clip-path so inner % widths stay correct */}
         <div
           className="absolute inset-0 p-5 bg-gray-100 dark:bg-[#0d1225]"
           style={{ clipPath: `inset(0 ${100 - reveal}% 0 0)` }}
         >
-          <span className="text-[9px] font-bold text-black/60 dark:text-white/55 uppercase tracking-widest mb-3 block whitespace-nowrap">UX — Wireframe</span>
+          <span className="text-[9px] font-bold text-black/60 dark:text-white/55 uppercase tracking-widest mb-3 block whitespace-nowrap">UX - Wireframe</span>
           <div className="space-y-2.5">
             <div className="h-2.5 w-1/3 rounded-full border border-dashed border-black/25 dark:border-white/25" />
             <div className="h-2 w-1/4 rounded border border-dashed border-black/15 dark:border-white/15" />
@@ -181,11 +181,11 @@ export default function UXLayout({ service }: { service: ServiceData }) {
                   <span className="text-black/60 dark:text-white/60">2026</span>
                 </span>
               </div>
-              <h1 className="ux-fade text-[clamp(2.2rem,5vw,4rem)] font-black text-black dark:text-white leading-[1.08] mb-8">
-                Designed to Be Used.<br /><span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light">Not Just Looked At.</span>
+              <h1 className="ux-fade text-[clamp(2rem,4vw,3rem)] font-black text-black dark:text-white leading-[1.08] mb-8">
+                Designed to Be Used. <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light">Not Just Looked At.</span>
               </h1>
               <p className="ux-fade text-black/60 dark:text-white/45 text-lg leading-[1.75] mb-10 max-w-[520px]">
-                UI/UX design grounded in real user research and tested flows — because a site that looks great in a portfolio screenshot and a site that&apos;s actually easy to use are not automatically the same thing.
+                UI/UX design grounded in real user research and tested flows - because a site that looks great in a portfolio screenshot and a site that&apos;s actually easy to use are not automatically the same thing.
               </p>
               <div className="ux-fade flex flex-wrap gap-4 mb-14">
                 <Link href="/contact" className="px-8 py-4 bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light text-white font-bold text-sm rounded-full hover:shadow-[0_10px_40px_rgba(99,53,133,0.35)] transition-all hover:-translate-y-0.5">Get a Free UX Audit</Link>
@@ -243,16 +243,16 @@ export default function UXLayout({ service }: { service: ServiceData }) {
             <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">The Six Ways <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Good-Looking Sites Still Frustrate Users</span></h2>
           </div>
           <div className="ux-fade rounded-xl border-l-2 border-vare-purple/30 bg-gray-100 dark:bg-white/[0.03] p-5 mb-10 max-w-2xl">
-            <p className="text-black/75 dark:text-white/65 text-base leading-[1.7]">A site can be visually polished and still fail at its actual job, because visual design and usability are different disciplines — one is about how a screen looks, the other is about whether someone can accomplish what they came to do.</p>
+            <p className="text-black/75 dark:text-white/65 text-base leading-[1.7]">A site can be visually polished and still fail at its actual job, because visual design and usability are different disciplines - one is about how a screen looks, the other is about whether someone can accomplish what they came to do.</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {[
-              {n:'Pain Point 01',t:'Pretty in a Screenshot, Frustrating in Practice',d:'A design that photographs beautifully for a portfolio, but that real users struggle to actually navigate when they\'re trying to get something done.',fix:'Design for task completion first',fixd:', then make it beautiful — never the reverse, since usability problems don\'t show up in static screenshots.'},
-              {n:'Pain Point 02',t:'Design Decisions Made From Opinion, Not Behavior',d:'"I think users would prefer..." standing in for actual evidence about how people behave, because nobody ever talked to a real user before designing the screen.',fix:'Ground decisions in real user research',fixd:' — interviews, behavior data, and testing — instead of stakeholder intuition alone.'},
-              {n:'Pain Point 03',t:'Users Can\'t Find What They Came For',d:'Not a visual design problem — a structural one. Navigation labels that make sense internally but not to a first-time visitor, and content organized around the org chart instead of user intent.',fix:'Build information architecture around user intent',fixd:', validated with real people before it\'s locked into final design.'},
-              {n:'Pain Point 04',t:'Friction in the Moments That Actually Cost Money',d:'The homepage gets every ounce of design attention, while checkout, signup, or booking — the flows where revenue actually happens — get whatever\'s left over.',fix:'Prioritize critical flows in the design process',fixd:', since friction there has a direct, measurable cost the homepage rarely does.'},
-              {n:'Pain Point 05',t:'Every Page Feels Like a Different Product',d:'Buttons, spacing, and components styled ad hoc page by page, with no real design system holding the experience together consistently.',fix:'Build a real design system',fixd:' — consistent components, spacing, and patterns — so the product feels like one coherent thing.'},
-              {n:'Pain Point 06',t:'Assumptions Never Tested Until After Launch',d:'Every design decision is a hypothesis about how users will behave — and most sites ship without ever checking whether those hypotheses were actually right.',fix:'Run usability testing before launch',fixd:', catching the expensive problems while they\'re still cheap to fix.'},
+              {n:'Pain Point 01',t:'Pretty in a Screenshot, Frustrating in Practice',d:'A design that photographs beautifully for a portfolio, but that real users struggle to actually navigate when they\'re trying to get something done.',fix:'Design for task completion first',fixd:', then make it beautiful - never the reverse, since usability problems don\'t show up in static screenshots.'},
+              {n:'Pain Point 02',t:'Design Decisions Made From Opinion, Not Behavior',d:'"I think users would prefer..." standing in for actual evidence about how people behave, because nobody ever talked to a real user before designing the screen.',fix:'Ground decisions in real user research',fixd:' - interviews, behavior data, and testing - instead of stakeholder intuition alone.'},
+              {n:'Pain Point 03',t:'Users Can\'t Find What They Came For',d:'Not a visual design problem - a structural one. Navigation labels that make sense internally but not to a first-time visitor, and content organized around the org chart instead of user intent.',fix:'Build information architecture around user intent',fixd:', validated with real people before it\'s locked into final design.'},
+              {n:'Pain Point 04',t:'Friction in the Moments That Actually Cost Money',d:'The homepage gets every ounce of design attention, while checkout, signup, or booking - the flows where revenue actually happens - get whatever\'s left over.',fix:'Prioritize critical flows in the design process',fixd:', since friction there has a direct, measurable cost the homepage rarely does.'},
+              {n:'Pain Point 05',t:'Every Page Feels Like a Different Product',d:'Buttons, spacing, and components styled ad hoc page by page, with no real design system holding the experience together consistently.',fix:'Build a real design system',fixd:' - consistent components, spacing, and patterns - so the product feels like one coherent thing.'},
+              {n:'Pain Point 06',t:'Assumptions Never Tested Until After Launch',d:'Every design decision is a hypothesis about how users will behave - and most sites ship without ever checking whether those hypotheses were actually right.',fix:'Run usability testing before launch',fixd:', catching the expensive problems while they\'re still cheap to fix.'},
             ].map((p,i) => (
               <div key={i} className="ux-fade rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-white dark:bg-white/[0.02] p-6">
                 <span className="inline-flex px-3 py-1 rounded-full bg-vare-purple/10 text-vare-purple text-[10px] font-bold uppercase tracking-wider mb-4">{p.n}</span>
@@ -279,7 +279,7 @@ export default function UXLayout({ service }: { service: ServiceData }) {
             <div className="rounded-xl border-l-2 border-vare-purple/30 bg-gray-100 dark:bg-white/[0.03] p-5 mb-6">
               <p className="text-black/75 dark:text-white/65 text-base leading-[1.7]">Every design decision is implicitly a bet about how users will behave; the difference between good and bad UX design is mostly about how many of those bets get validated with real users before launch, rather than discovered to be wrong after.</p>
             </div>
-            <p className="text-black/65 dark:text-white/60 text-base leading-[1.75] mb-4">A lot of &ldquo;UX design&rdquo; in practice is really just visual design with a different label — wireframes that go straight from a single designer&apos;s intuition to final mockups, with no research in between and no testing afterward. That&apos;s not wrong because it looks bad; it&apos;s risky because nobody checked whether real users actually understand and can use what got built.</p>
+            <p className="text-black/65 dark:text-white/60 text-base leading-[1.75] mb-4">A lot of &ldquo;UX design&rdquo; in practice is really just visual design with a different label - wireframes that go straight from a single designer&apos;s intuition to final mockups, with no research in between and no testing afterward. That&apos;s not wrong because it looks bad; it&apos;s risky because nobody checked whether real users actually understand and can use what got built.</p>
             <p className="text-black/65 dark:text-white/60 text-base leading-[1.75]">We treat research and testing as core to the process, not optional extras that get cut when the timeline gets tight. That&apos;s what actually separates design that performs from design that just looks finished.</p>
           </div>
         </div>
@@ -295,12 +295,12 @@ export default function UXLayout({ service }: { service: ServiceData }) {
             <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">UX and UI Are Related. <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">They&apos;re Not the Same Thing.</span></h2>
           </div>
           <div className="ux-fade rounded-xl border-l-2 border-vare-purple/30 bg-white dark:bg-white/[0.03] p-5 mb-10 max-w-3xl">
-            <p className="text-black/75 dark:text-white/65 text-base leading-[1.7]">UX (user experience) is the structure, flow, and logic of a product — how someone moves through it and accomplishes a task. UI (user interface) is the visual layer on top of that structure — color, typography, spacing, and component design. Good UI on bad UX is still a frustrating product.</p>
+            <p className="text-black/75 dark:text-white/65 text-base leading-[1.7]">UX (user experience) is the structure, flow, and logic of a product - how someone moves through it and accomplishes a task. UI (user interface) is the visual layer on top of that structure - color, typography, spacing, and component design. Good UI on bad UX is still a frustrating product.</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {[
-              {name:'UX — User Experience',sub:'The structure underneath everything visible',items:['User research & interviews','Information architecture','User flows & journey mapping','Wireframing & prototyping','Usability testing']},
-              {name:'UI — User Interface',sub:'The visual layer built on top of UX',items:['Visual design & branding','Typography & color systems','Component & design systems','Micro-interactions & animation','Responsive visual layouts']},
+              {name:'UX - User Experience',sub:'The structure underneath everything visible',items:['User research & interviews','Information architecture','User flows & journey mapping','Wireframing & prototyping','Usability testing']},
+              {name:'UI - User Interface',sub:'The visual layer built on top of UX',items:['Visual design & branding','Typography & color systems','Component & design systems','Micro-interactions & animation','Responsive visual layouts']},
             ].map((c,i) => (
               <div key={i} className="ux-fade rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-white dark:bg-white/[0.02] overflow-hidden">
                 <div className="p-6 border-b border-gray-200 dark:border-white/[0.06] bg-gradient-to-r from-gray-100/50 to-transparent dark:from-white/[0.02]">
@@ -324,14 +324,14 @@ export default function UXLayout({ service }: { service: ServiceData }) {
               <span className="w-2 h-2 rounded-full bg-vare-pink" /><span className="text-vare-pink">What&apos;s Included</span>
             </span>
             <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">A Complete <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">UI/UX Engagement</span></h2>
-            <p className="text-black/60 dark:text-white/60 mt-4">Research, structure, visual design, and validation — the full discipline, not just the visual layer.</p>
+            <p className="text-black/60 dark:text-white/60 mt-4">Research, structure, visual design, and validation - the full discipline, not just the visual layer.</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {[
               {code:'RES',t:'User Research',d:'Interviews, behavior analysis, and competitive research that ground design decisions in real evidence, not assumption.'},
               {code:'IA',t:'Information Architecture',d:'Navigation and content structure built around how users actually think about and search for what they need.'},
               {code:'WFP',t:'Wireframing & Prototyping',d:'Low and high-fidelity prototypes that let the core experience get tested before final visual design is locked in.'},
-              {code:'UI',t:'Visual UI Design',d:'A polished, original visual system built on top of validated structure — not the starting point of the process.'},
+              {code:'UI',t:'Visual UI Design',d:'A polished, original visual system built on top of validated structure - not the starting point of the process.'},
               {code:'DS',t:'Design System Documentation',d:'A documented component library and pattern guide, so the experience stays consistent as the product grows.'},
               {code:'TST',t:'Usability Testing',d:'Real users testing real flows before launch, catching friction and confusion while it\'s still cheap to fix.'},
             ].map((c,i) => (
@@ -389,7 +389,7 @@ export default function UXLayout({ service }: { service: ServiceData }) {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
             {[
               {tag:'Furniture & Interior · Redesign',client:'Aurelio Home',s1:'+178%',s1l:'Conversion Rate',s2:'-41%',s2l:'Cart Abandonment',q:'"Usability testing caught checkout friction we never would have found ourselves."',qa:'Aurelio Home'},
-              {tag:'Healthcare · Patient Portal',client:'CareSync Medical',s1:'+72%',s1l:'Task Completion Rate',s2:'-55%',s2l:'Support Tickets',q:'"Patients stopped calling to ask how to book — they just could."',qa:'CareSync Medical'},
+              {tag:'Healthcare · Patient Portal',client:'CareSync Medical',s1:'+72%',s1l:'Task Completion Rate',s2:'-55%',s2l:'Support Tickets',q:'"Patients stopped calling to ask how to book - they just could."',qa:'CareSync Medical'},
               {tag:'SaaS · Dashboard',client:'InsightFlow Analytics',s1:'+90%',s1l:'Trial Signups',s2:'4.8/5',s2l:'Usability Rating',q:'"New users finally understand the product in their first session."',qa:'InsightFlow Analytics'},
             ].map((cs,i) => (
               <div key={i} className="ux-fade rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02] overflow-hidden">
@@ -408,7 +408,7 @@ export default function UXLayout({ service }: { service: ServiceData }) {
                   </div>
                   <div className="pt-4 border-t border-gray-100 dark:border-white/[0.04]">
                     <p className="text-black/60 dark:text-white/55 text-[13px] italic leading-[1.6]">{cs.q}</p>
-                    <p className="text-black/55 dark:text-white/45 text-xs mt-2">— {cs.qa}</p>
+                    <p className="text-black/55 dark:text-white/45 text-xs mt-2">- {cs.qa}</p>
                   </div>
                 </div>
               </div>
@@ -430,12 +430,12 @@ export default function UXLayout({ service }: { service: ServiceData }) {
           </div>
           <div className="divide-y divide-gray-200 dark:divide-white/[0.06]">
             {[
-              {q:'Our site already looks good — why would we need UX work?',a:'Visual quality and usability are genuinely different things. A site can look polished and still confuse users, bury key actions, or lose people in checkout — problems that don\'t show up in a screenshot but show up directly in your conversion data.'},
-              {q:'Do we really need user research, or can we just go with best practices?',a:'Best practices are a reasonable starting point, but they\'re generic by definition — they can\'t account for your specific users, product, or industry quirks. Research is what tells you where your situation actually differs from the general case, which is usually where the real opportunities are.'},
-              {q:'How does usability testing actually work?',a:'Real users — ideally people who match your actual audience — attempt specific tasks on a prototype or live site while we observe where they hesitate, get confused, or fail to complete the task. That\'s translated into specific design fixes before launch.'},
-              {q:'Can you improve UX on our existing site without a full redesign?',a:'Often, yes. A UX audit and targeted usability testing can identify specific friction points — like a confusing checkout step or unclear navigation — that get fixed without touching the rest of the site.'},
+              {q:'Our site already looks good - why would we need UX work?',a:'Visual quality and usability are genuinely different things. A site can look polished and still confuse users, bury key actions, or lose people in checkout - problems that don\'t show up in a screenshot but show up directly in your conversion data.'},
+              {q:'Do we really need user research, or can we just go with best practices?',a:'Best practices are a reasonable starting point, but they\'re generic by definition - they can\'t account for your specific users, product, or industry quirks. Research is what tells you where your situation actually differs from the general case, which is usually where the real opportunities are.'},
+              {q:'How does usability testing actually work?',a:'Real users - ideally people who match your actual audience - attempt specific tasks on a prototype or live site while we observe where they hesitate, get confused, or fail to complete the task. That\'s translated into specific design fixes before launch.'},
+              {q:'Can you improve UX on our existing site without a full redesign?',a:'Often, yes. A UX audit and targeted usability testing can identify specific friction points - like a confusing checkout step or unclear navigation - that get fixed without touching the rest of the site.'},
               {q:'How long does a full UI/UX engagement take?',a:'Research and IA typically take 2 to 3 weeks, wireframing and prototyping another 2 to 3, and visual UI design 3 to 4 weeks, with usability testing woven throughout rather than only at the end. Total timeline varies based on product complexity.'},
-              {q:'Do you design the UI too, or just the UX strategy?',a:'Both — we don\'t hand off a wireframe and walk away. The same team carries the validated structure through to final visual design, so nothing gets lost in translation between UX strategy and UI execution.'},
+              {q:'Do you design the UI too, or just the UX strategy?',a:'Both - we don\'t hand off a wireframe and walk away. The same team carries the validated structure through to final visual design, so nothing gets lost in translation between UX strategy and UI execution.'},
             ].map((faq,i) => (
               <div key={i} className="ux-fade">
                 <button onClick={() => setOpenFaq(openFaq === i ? null : i)} className="w-full flex items-center justify-between gap-4 py-6 text-left">

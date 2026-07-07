@@ -64,7 +64,7 @@ function TrafficChart() {
   return (
     <div ref={chartRef} className="rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02] p-6 sm:p-8">
       <div className="flex items-center justify-between mb-8">
-        <p className="text-black/40 dark:text-white/40 text-sm">Organic Search Traffic — Trailing 12 Months</p>
+        <p className="text-black/40 dark:text-white/40 text-sm">Organic Search Traffic - Trailing 12 Months</p>
         <span className="text-emerald-500 text-sm font-bold">↑ 312% YoY</span>
       </div>
       <div ref={barsRef} className="flex items-end gap-1.5 sm:gap-3 h-[220px] sm:h-[280px] relative">
@@ -187,7 +187,7 @@ export default function CaseStudyPage() {
                   <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light ">Aurelio&apos;s Best Salesperson</span>
                 </h1>
                 <p className="hero-anim text-black/50 dark:text-white/50 text-[16px] leading-[1.75] mb-12 opacity-0 max-w-2xl">
-                  Aurelio Home, a Dallas-based furniture and interior design brand, came to us with a five-year-old WordPress site that no longer matched the quality of their showroom — or their prices. Here&apos;s how we rebuilt it from the ground up.
+                  Aurelio Home, a Dallas-based furniture and interior design brand, came to us with a five-year-old WordPress site that no longer matched the quality of their showroom - or their prices. Here&apos;s how we rebuilt it from the ground up.
                 </p>
                 <div className="hero-anim flex flex-wrap gap-8 sm:gap-12 pt-8 border-t border-gray-200 dark:border-white/[0.06] opacity-0">
                   <div><p className="text-[9px] font-bold text-black/30 dark:text-white/25 uppercase tracking-widest mb-1">Client</p><p className="text-black dark:text-white text-sm font-bold">Aurelio Home</p></div>
@@ -199,7 +199,7 @@ export default function CaseStudyPage() {
               </div>
             </section>
 
-            {/* Interactive Browser Mockup — aureliohome.com */}
+            {/* Interactive Browser Mockup - aureliohome.com */}
             <section className="pb-20 bg-white dark:bg-[#0a0e1a]">
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="rounded-2xl border border-gray-200 dark:border-white/[0.08] bg-gray-50 dark:bg-[#0d1225]/80 overflow-hidden shadow-xl dark:shadow-none">
@@ -288,7 +288,7 @@ export default function CaseStudyPage() {
           </section>
         ) : null}
 
-        {/* ═══ Aurelio Home — Custom Sections ═══ */}
+        {/* ═══ Aurelio Home - Custom Sections ═══ */}
         {slug === 'aurelio-home' && (
           <>
             {/* The Challenge */}
@@ -300,7 +300,7 @@ export default function CaseStudyPage() {
                 </div>
                 <div className="space-y-6 text-[15px] leading-[1.85]">
                   <p className="text-black/60 dark:text-white/55">
-                    Aurelio Home had built a loyal following through their physical showroom and word of mouth, but their existing website was actively working against the brand. It ran on an outdated WordPress theme with mismatched fonts, low-resolution product photography, and a checkout flow that — according to their own analytics — <strong className="text-black dark:text-white">73% of visitors abandoned before completing</strong>.
+                    Aurelio Home had built a loyal following through their physical showroom and word of mouth, but their existing website was actively working against the brand. It ran on an outdated WordPress theme with mismatched fonts, low-resolution product photography, and a checkout flow that - according to their own analytics - <strong className="text-black dark:text-white">73% of visitors abandoned before completing</strong>.
                   </p>
                   <p className="text-black/50 dark:text-white/45">
                     The brand itself had also quietly evolved. Aurelio&apos;s in-showroom experience had become warmer and more editorial, leaning into natural materials and soft, considered lighting. Their digital presence hadn&apos;t caught up. The gap between the showroom experience and the website experience was costing them credibility with exactly the higher-spending customers they were trying to attract.
@@ -341,7 +341,7 @@ export default function CaseStudyPage() {
                   </div>
                   {/* The Build */}
                   <div className="rounded-2xl border-2 border-vare-purple/30 dark:border-vare-purple/20 bg-white dark:bg-white/[0.02] p-6 overflow-hidden">
-                    <p className="text-[10px] font-bold text-vare-purple uppercase tracking-[0.15em] mb-5">The Build — Vareweb</p>
+                    <p className="text-[10px] font-bold text-vare-purple uppercase tracking-[0.15em] mb-5">The Build - Vareweb</p>
                     <div className="space-y-2 mb-5">
                       <div className="h-2.5 bg-vare-purple/30 rounded w-1/3" />
                       <div className="h-3 bg-black/10 dark:bg-white/15 rounded w-full" />
@@ -381,10 +381,10 @@ export default function CaseStudyPage() {
                 </div>
                 <div className="space-y-6 text-[15px] leading-[1.85]">
                   <p className="text-black/60 dark:text-white/55">
-                    We started with the brand, not the build. Working from Aurelio&apos;s in-showroom materials and lighting, we developed a refined visual system — a warm, neutral palette, an editorial serif paired with a clean grotesk, and a photography direction that let the furniture breathe instead of competing with busy backgrounds.
+                    We started with the brand, not the build. Working from Aurelio&apos;s in-showroom materials and lighting, we developed a refined visual system - a warm, neutral palette, an editorial serif paired with a clean grotesk, and a photography direction that let the furniture breathe instead of competing with busy backgrounds.
                   </p>
                   <p className="text-black/50 dark:text-white/45">
-                    The new site was built on Webflow with a structured CMS, so Aurelio&apos;s team could publish new collections and lookbook content themselves without filing a support ticket every time. Category pages were rebuilt around how customers actually browse — by room and by material — rather than the flat, alphabetical product list the old site used.
+                    The new site was built on Webflow with a structured CMS, so Aurelio&apos;s team could publish new collections and lookbook content themselves without filing a support ticket every time. Category pages were rebuilt around how customers actually browse - by room and by material - rather than the flat, alphabetical product list the old site used.
                   </p>
                   <p className="text-black/50 dark:text-white/45">
                     On the technical side, we rebuilt the checkout flow from scratch and compressed and lazy-loaded the entire product photography library. None of this is visible to a customer, but it&apos;s exactly why the new site loads in <strong className="text-vare-purple">under 1.5 seconds</strong> instead of nearly five.
@@ -420,7 +420,7 @@ export default function CaseStudyPage() {
                 </div>
 
                 <div className="grid grid-cols-1 lg:grid-cols-[1fr_340px] gap-6">
-                  {/* Left — Category page mockup */}
+                  {/* Left - Category page mockup */}
                   <div className="rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-white dark:bg-white/[0.02] p-6 sm:p-8 overflow-hidden">
                     <div className="space-y-3 mb-6">
                       <div className="h-2 w-20 bg-vare-purple/30 rounded mx-auto" />
@@ -433,7 +433,7 @@ export default function CaseStudyPage() {
                     <p className="text-[10px] text-black/30 dark:text-white/25">Category page · browse by room</p>
                   </div>
 
-                  {/* Right — Two stacked cards */}
+                  {/* Right - Two stacked cards */}
                   <div className="space-y-6">
                     {/* Mobile product page */}
                     <div className="rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-white dark:bg-white/[0.02] p-5 overflow-hidden">
@@ -476,7 +476,7 @@ export default function CaseStudyPage() {
                 <div className="divide-y divide-gray-200 dark:divide-white/[0.06]">
                   {[
                     { week: 'Week 1', title: 'Discovery & Brand Direction', desc: 'On-site visit to Aurelio\'s showroom, stakeholder interviews, and a competitive audit informed a new visual direction before any screens were designed.' },
-                    { week: 'Weeks 2–3', title: 'UX Architecture & Wireframes', desc: 'Full sitemap restructure around how customers actually shop — by room and material — validated with Aurelio\'s sales team before moving to visual design.' },
+                    { week: 'Weeks 2–3', title: 'UX Architecture & Wireframes', desc: 'Full sitemap restructure around how customers actually shop - by room and material - validated with Aurelio\'s sales team before moving to visual design.' },
                     { week: 'Weeks 3–5', title: 'Visual Design & Photography Direction', desc: 'High-fidelity designs for every page template, paired with art direction for a new product photography shoot.' },
                     { week: 'Weeks 5–6', title: 'Development & CMS Build', desc: 'Webflow build with a structured CMS, rebuilt checkout flow, and full performance optimization pass.' },
                     { week: 'Week 7', title: 'QA & Launch', desc: 'Cross-device QA, final stakeholder review, and a coordinated launch with zero downtime.' },
@@ -525,7 +525,7 @@ export default function CaseStudyPage() {
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
                 <div className="text-vare-purple text-4xl mb-8">&ldquo;&rdquo;</div>
                 <p className="text-black/80 dark:text-white/80 text-lg sm:text-xl md:text-2xl leading-relaxed font-medium mb-10">
-                  Vareweb understood that our website needed to feel like walking into the showroom. They didn&apos;t just redesign a website — they translated our brand into something that finally sells the way our furniture deserves to be sold.
+                  Vareweb understood that our website needed to feel like walking into the showroom. They didn&apos;t just redesign a website - they translated our brand into something that finally sells the way our furniture deserves to be sold.
                 </p>
                 <div className="flex items-center justify-center gap-3">
                   <div className="w-10 h-10 rounded-full bg-gradient-to-br from-vare-purple to-vare-purple-light flex items-center justify-center text-white text-sm font-bold">E</div>
@@ -602,7 +602,7 @@ export default function CaseStudyPage() {
           </>
         )}
 
-        {/* ═══ Solstice Dental — Custom Case Study ═══ */}
+        {/* ═══ Solstice Dental - Custom Case Study ═══ */}
         {slug === 'solstice-dental' && (<>
           {/* Hero */}
           <section ref={heroRef} className="relative pt-36 pb-16 overflow-hidden bg-gradient-to-b from-gray-50 via-white to-white dark:from-[#0a0e1a] dark:via-[#0d1225] dark:to-[#0a0e1a]">
@@ -624,7 +624,7 @@ export default function CaseStudyPage() {
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light ">#1, in Eight Months</span>
               </h1>
               <p className="hero-anim text-black/50 dark:text-white/50 text-[16px] leading-[1.75] mb-12 opacity-0 max-w-2xl">
-                Solstice Dental had a strong practice and an invisible website. Here&apos;s the technical audit, content strategy, and link program that took their highest-value keywords from page three to the top of page one — and what it did to new patient bookings.
+                Solstice Dental had a strong practice and an invisible website. Here&apos;s the technical audit, content strategy, and link program that took their highest-value keywords from page three to the top of page one - and what it did to new patient bookings.
               </p>
               <div className="hero-anim flex flex-wrap gap-8 sm:gap-12 pt-8 border-t border-gray-200 dark:border-white/[0.06] opacity-0">
                 <div><p className="text-[9px] font-bold text-black/30 dark:text-white/25 uppercase tracking-widest mb-1">Client</p><p className="text-black dark:text-white text-sm font-bold">Solstice Dental</p></div>
@@ -636,7 +636,7 @@ export default function CaseStudyPage() {
             </div>
           </section>
 
-          {/* Traffic Chart — Interactive */}
+          {/* Traffic Chart - Interactive */}
           <section className="pb-20 bg-white dark:bg-[#0a0e1a]">
             <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
               <TrafficChart />
@@ -648,7 +648,7 @@ export default function CaseStudyPage() {
             <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
               <div className="flex items-center gap-3 mb-8"><span className="text-vare-purple text-sm font-black">01</span><span className="text-black/40 dark:text-white/30 text-[11px] font-bold uppercase tracking-[0.15em]">The Challenge</span></div>
               <div className="space-y-6 text-[15px] leading-[1.85]">
-                <p className="text-black/60 dark:text-white/55">Solstice Dental ranked on page three or worse for nearly every keyword that actually drives new patients — &ldquo;dentist near me,&rdquo; &ldquo;emergency dental Dallas,&rdquo; &ldquo;Invisalign Fort Worth.&rdquo; Their competitors weren&apos;t better dentists. <strong className="text-black dark:text-white">They just had better-built websites and far more authoritative backlink profiles.</strong></p>
+                <p className="text-black/60 dark:text-white/55">Solstice Dental ranked on page three or worse for nearly every keyword that actually drives new patients - &ldquo;dentist near me,&rdquo; &ldquo;emergency dental Dallas,&rdquo; &ldquo;Invisalign Fort Worth.&rdquo; Their competitors weren&apos;t better dentists. <strong className="text-black dark:text-white">They just had better-built websites and far more authoritative backlink profiles.</strong></p>
                 <p className="text-black/50 dark:text-white/45">A technical audit surfaced the real blocker fast: duplicate service pages cannibalizing each other in search results, no structured data, and a site architecture that buried their highest-intent pages three clicks deep. No amount of content was going to fix rankings until the foundation was rebuilt first.</p>
               </div>
             </div>
@@ -704,7 +704,7 @@ export default function CaseStudyPage() {
           <section className="py-24 sm:py-28 bg-white dark:bg-[#0a0e1a]">
             <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
               <div className="flex items-center gap-3 mb-8"><span className="text-vare-purple text-sm font-black">03</span><span className="text-black/40 dark:text-white/30 text-[11px] font-bold uppercase tracking-[0.15em]">The Strategy</span></div>
-              <p className="text-black/60 dark:text-white/55 text-[15px] leading-[1.85] mb-12">Rankings this competitive don&apos;t move from content volume alone. We built a topical authority map across every service Solstice offers, fixed the technical issues actively suppressing their existing pages, and ran a disciplined link-building program targeting genuine dental and local authority sites — not link farms that put the domain at risk.</p>
+              <p className="text-black/60 dark:text-white/55 text-[15px] leading-[1.85] mb-12">Rankings this competitive don&apos;t move from content volume alone. We built a topical authority map across every service Solstice offers, fixed the technical issues actively suppressing their existing pages, and ran a disciplined link-building program targeting genuine dental and local authority sites - not link farms that put the domain at risk.</p>
               <div className="flex flex-wrap gap-10 mb-14">
                 {[{v:'47',l:'Keywords ranking page 1'},{v:'89',l:'Referring domains acquired'},{v:'312%',l:'Organic traffic growth'}].map((s,i)=>(
                   <div key={i}><div className="text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light leading-none">{s.v}</div><div className="text-black/30 dark:text-white/25 text-[10px] mt-1.5">{s.l}</div></div>
@@ -715,8 +715,8 @@ export default function CaseStudyPage() {
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 {[
                   {n:'01 / Technical',t:'Fixed the Foundation First',d:'Resolved keyword cannibalization across 14 service pages, implemented schema markup for every location and service, and cut average page load time from 4.1s to 1.4s.'},
-                  {n:'02 / Content',t:'Built Topical Authority',d:'Restructured site architecture around topic clusters — general, cosmetic, pediatric, emergency — so Google could understand Solstice as a genuine authority on each, not a single flat page per service.'},
-                  {n:'03 / Authority',t:'Earned Real Backlinks',d:'A targeted outreach program to dental associations, local Dallas publications, and healthcare directories — building the kind of link profile competitors couldn\'t easily replicate.'},
+                  {n:'02 / Content',t:'Built Topical Authority',d:'Restructured site architecture around topic clusters - general, cosmetic, pediatric, emergency - so Google could understand Solstice as a genuine authority on each, not a single flat page per service.'},
+                  {n:'03 / Authority',t:'Earned Real Backlinks',d:'A targeted outreach program to dental associations, local Dallas publications, and healthcare directories - building the kind of link profile competitors couldn\'t easily replicate.'},
                 ].map((c,i) => (
                   <div key={i} className="rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02] p-6">
                     <span className="text-vare-purple text-[10px] font-bold uppercase tracking-[0.15em] mb-3 block">{c.n}</span>
@@ -769,7 +769,7 @@ export default function CaseStudyPage() {
           <section className="py-24 sm:py-28 bg-gray-50 dark:bg-[#0d1225]/50">
             <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
               <div className="text-vare-purple text-4xl mb-8">&ldquo;&rdquo;</div>
-              <p className="text-black/80 dark:text-white/80 text-lg sm:text-xl md:text-2xl leading-relaxed font-medium mb-10">We&apos;d spent years assuming patients just weren&apos;t searching for dentists in our area. The truth was they were searching constantly — they just couldn&apos;t find us. Vareweb didn&apos;t just fix our rankings, they fixed a blind spot in how we understood our own business.</p>
+              <p className="text-black/80 dark:text-white/80 text-lg sm:text-xl md:text-2xl leading-relaxed font-medium mb-10">We&apos;d spent years assuming patients just weren&apos;t searching for dentists in our area. The truth was they were searching constantly - they just couldn&apos;t find us. Vareweb didn&apos;t just fix our rankings, they fixed a blind spot in how we understood our own business.</p>
               <div className="flex items-center justify-center gap-3">
                 <div className="w-10 h-10 rounded-full bg-gradient-to-br from-vare-purple to-vare-purple-light flex items-center justify-center text-white text-sm font-bold">P</div>
                 <div className="text-left"><p className="text-black dark:text-white font-bold text-sm">Dr. Priya Nair</p><p className="text-black/40 dark:text-white/40 text-xs">Owner, Solstice Dental</p></div>
@@ -818,7 +818,7 @@ export default function CaseStudyPage() {
                 <div className="relative z-10 py-16 sm:py-20 px-8 sm:px-12 md:px-20 text-center">
                   <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-8"><span className="w-2 h-2 rounded-full bg-vare-purple" /><span className="text-vare-purple">Start Ranking</span></span>
                   <h2 className="text-3xl md:text-[2.75rem] font-black text-black dark:text-white mb-6 leading-[1.15]">Ready to Find Out{' '}<span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light ">Where You&apos;re Losing Search Traffic?</span></h2>
-                  <p className="text-black/40 dark:text-white/40 max-w-xl mx-auto mb-10 text-[15px] leading-relaxed">Get a free SEO audit and see exactly which keywords, pages, and technical issues are costing you rankings — and revenue.</p>
+                  <p className="text-black/40 dark:text-white/40 max-w-xl mx-auto mb-10 text-[15px] leading-relaxed">Get a free SEO audit and see exactly which keywords, pages, and technical issues are costing you rankings - and revenue.</p>
                   <div className="flex flex-col sm:flex-row gap-4 justify-center">
                     <Link href="/contact" className="px-10 py-4 bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light text-white font-bold text-sm rounded-full hover:shadow-[0_10px_40px_rgba(99,53,133,0.35)] transition-all hover:-translate-y-0.5">Get a Free SEO Audit</Link>
                     <Link href="/portfolio" className="px-10 py-4 bg-gradient-to-r from-vare-purple to-vare-pink text-white font-bold text-sm rounded-full hover:opacity-90 hover:shadow-lg hover:shadow-vare-purple/30 transition-all duration-300">View More Case Studies</Link>
@@ -829,7 +829,7 @@ export default function CaseStudyPage() {
           </section>
         </>)}
 
-        {/* ═══ Pulse Fit — Custom Case Study ═══ */}
+        {/* ═══ Pulse Fit - Custom Case Study ═══ */}
         {slug === 'pulse-fit' && (<>
           {/* Hero */}
           <section ref={heroRef} className="relative pt-36 pb-16 overflow-hidden bg-gradient-to-b from-gray-50 via-white to-white dark:from-[#0a0e1a] dark:via-[#0d1225] dark:to-[#0a0e1a]">
@@ -851,7 +851,7 @@ export default function CaseStudyPage() {
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light ">120,000 Downloads</span>
               </h1>
               <p className="hero-anim text-black/50 dark:text-white/50 text-[16px] leading-[1.75] mb-12 opacity-0 max-w-2xl">
-                Pulse Fit came to us with a business plan and a vision for a smarter way to track strength training — but no app, no backend, and no existing user base. Here&apos;s how we built it from a blank screen to a top-rated fitness app.
+                Pulse Fit came to us with a business plan and a vision for a smarter way to track strength training - but no app, no backend, and no existing user base. Here&apos;s how we built it from a blank screen to a top-rated fitness app.
               </p>
               <div className="hero-anim flex flex-wrap gap-8 sm:gap-12 pt-8 border-t border-gray-200 dark:border-white/[0.06] opacity-0">
                 <div><p className="text-[9px] font-bold text-black/30 dark:text-white/25 uppercase tracking-widest mb-1">Client</p><p className="text-black dark:text-white text-sm font-bold">Pulse Fit</p></div>
@@ -863,14 +863,14 @@ export default function CaseStudyPage() {
             </div>
           </section>
 
-          {/* App Mockup — 3 phones */}
+          {/* App Mockup - 3 phones */}
           <section className="pb-20 bg-white dark:bg-[#0a0e1a]">
             <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
               <div className="relative flex items-end justify-center gap-4 sm:gap-6">
                 <div className="absolute -left-10 top-4 z-10 inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] bg-white dark:bg-[#0d1225] shadow-md text-[10px]">
                   <span className="w-2 h-2 rounded-full bg-emerald-400" /><span className="text-black dark:text-white font-bold">4.8★ on App Store</span>
                 </div>
-                {/* Side phone — Progress */}
+                {/* Side phone - Progress */}
                 <div className="hidden sm:block w-[160px] h-[300px] rounded-[2rem] border-2 border-gray-300 dark:border-white/[0.08] bg-gray-50 dark:bg-[#0d1225] overflow-hidden shadow-lg opacity-70">
                   <div className="flex items-center justify-between px-4 pt-2 pb-1"><span className="text-[7px] text-black/30 dark:text-white/25">9:41</span><span className="text-[7px] text-black/25 dark:text-white/20">••• 100%</span></div>
                   <div className="px-3 pt-3 pb-4 space-y-2">
@@ -879,7 +879,7 @@ export default function CaseStudyPage() {
                     <div className="flex gap-1.5 pt-2">{[1,2,3,4].map(n => <div key={n} className={`w-4 h-4 rounded ${n===2 ? 'bg-blue-500' : 'bg-gray-200 dark:bg-white/[0.06]'}`} />)}</div>
                   </div>
                 </div>
-                {/* Center phone — Today's Workout */}
+                {/* Center phone - Today's Workout */}
                 <div className="w-[200px]  sm:w-[220px] h-[400px] rounded-[2.5rem] border-[3px] border-gray-300 dark:border-white/[0.1] bg-gray-50 dark:bg-[#0d1225] overflow-hidden shadow-2xl z-10">
                   <div className="relative flex items-center justify-between px-5 pt-2.5 pb-1"><span className="text-[8px] text-black/30 dark:text-white/25">9:41</span><div className="absolute left-1/2 -translate-x-1/2 top-1 w-20 h-[18px] bg-black dark:bg-white/10 rounded-full" /><span className="text-[8px] text-black/25 dark:text-white/20">••• 100%</span></div>
                   <div className="px-4 pt-4 pb-5 space-y-3">
@@ -889,7 +889,7 @@ export default function CaseStudyPage() {
                     <div className="flex gap-2 pt-1">{[1,2,3,4].map(n => <div key={n} className={`w-5 h-5 rounded-md ${n===1 ? 'bg-blue-500' : 'bg-gray-200 dark:bg-white/[0.06]'}`} />)}</div>
                   </div>
                 </div>
-                {/* Side phone — Community */}
+                {/* Side phone - Community */}
                 <div className="hidden sm:block w-[160px] h-[300px] rounded-[2rem] border-2 border-gray-300 dark:border-white/[0.08] bg-gray-50 dark:bg-[#0d1225] overflow-hidden shadow-lg opacity-70">
                   <div className="flex items-center justify-between px-4 pt-2 pb-1"><span className="text-[7px] text-black/30 dark:text-white/25">9:41</span><span className="text-[7px] text-black/25 dark:text-white/20">••• 100%</span></div>
                   <div className="px-3 pt-3 pb-4 space-y-2">
@@ -910,9 +910,9 @@ export default function CaseStudyPage() {
             <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
               <div className="flex items-center gap-3 mb-8"><span className="text-vare-purple text-sm font-black">01</span><span className="text-black/40 dark:text-white/30 text-[11px] font-bold uppercase tracking-[0.15em]">The Challenge</span></div>
               <div className="space-y-6 text-[15px] leading-[1.85]">
-                <p className="text-black/60 dark:text-white/55">Pulse Fit&apos;s founders had spent a year coaching strength training clients in person before deciding to build an app — but they were starting from genuinely nothing. No backend, no designs, no existing codebase, and no in-house technical team to build one. What they did have was a clear, well-validated idea: most fitness apps either oversimplify strength training into generic templates, or overwhelm beginners with spreadsheet-style logging that nobody actually keeps up with.</p>
-                <p className="text-black/50 dark:text-white/45">The brief wasn&apos;t to copy an existing app&apos;s UI. It was to design a logging experience fast enough to use mid-set at the gym, smart enough to auto-suggest weight progression based on past performance, and social enough that users would actually want to share their progress — without it feeling like a vanity-metrics treadmill.</p>
-                <p className="text-black/50 dark:text-white/45">And because this was a brand-new product with no existing users, <strong className="text-black dark:text-white">everything had to be validated through real user testing before a single line of production code was written</strong> — there was no existing app to learn from, and no room to guess wrong on the core workout-logging flow.</p>
+                <p className="text-black/60 dark:text-white/55">Pulse Fit&apos;s founders had spent a year coaching strength training clients in person before deciding to build an app - but they were starting from genuinely nothing. No backend, no designs, no existing codebase, and no in-house technical team to build one. What they did have was a clear, well-validated idea: most fitness apps either oversimplify strength training into generic templates, or overwhelm beginners with spreadsheet-style logging that nobody actually keeps up with.</p>
+                <p className="text-black/50 dark:text-white/45">The brief wasn&apos;t to copy an existing app&apos;s UI. It was to design a logging experience fast enough to use mid-set at the gym, smart enough to auto-suggest weight progression based on past performance, and social enough that users would actually want to share their progress - without it feeling like a vanity-metrics treadmill.</p>
+                <p className="text-black/50 dark:text-white/45">And because this was a brand-new product with no existing users, <strong className="text-black dark:text-white">everything had to be validated through real user testing before a single line of production code was written</strong> - there was no existing app to learn from, and no room to guess wrong on the core workout-logging flow.</p>
               </div>
             </div>
           </section>
@@ -950,10 +950,10 @@ export default function CaseStudyPage() {
                     </div>
                   </div>
                 </div>
-                {/* THE BUILD — Vareweb card */}
+                {/* THE BUILD - Vareweb card */}
                 <div className="rounded-2xl border-2 border-vare-purple/30 dark:border-vare-purple/20 bg-white dark:bg-white/[0.02] overflow-hidden">
                   <div className="px-6 py-4 border-b border-vare-purple/15 dark:border-vare-purple/10 bg-gradient-to-r from-vare-purple/5 to-transparent dark:from-vare-purple/10">
-                    <p className="text-[10px] font-bold text-vare-purple uppercase tracking-[0.15em]">The Build — Vareweb</p>
+                    <p className="text-[10px] font-bold text-vare-purple uppercase tracking-[0.15em]">The Build - Vareweb</p>
                   </div>
                   <div className="px-6 py-8 flex justify-center">
                     <div className="w-[180px]">
@@ -1000,9 +1000,9 @@ export default function CaseStudyPage() {
             <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
               <div className="flex items-center gap-3 mb-8"><span className="text-vare-purple text-sm font-black">03</span><span className="text-black/40 dark:text-white/30 text-[11px] font-bold uppercase tracking-[0.15em]">The Solution</span></div>
               <div className="space-y-6 text-[15px] leading-[1.85]">
-                <p className="text-black/60 dark:text-white/55">We started with clickable prototypes, not code — testing the core logging flow with real lifters before committing to a single screen of production work. The breakthrough came from a small detail: auto-suggesting the next set&apos;s weight based on the user&apos;s last few sessions, so logging a set became a single tap instead of typing in numbers between reps.</p>
-                <p className="text-black/50 dark:text-white/45">We built Pulse Fit in React Native, sharing one codebase across iOS and Android while still hitting native performance on the screens that mattered most — the live workout logger needed to feel instant, with zero input lag between sets. The backend was built on Firebase, giving Pulse Fit real-time sync across devices and a foundation that scaled cleanly as the user base grew from zero.</p>
-                <p className="text-black/50 dark:text-white/45">Social features — progress sharing, friend leaderboards, community challenges — were deliberately built as an opt-in layer rather than a core requirement, so the app stayed usable for people who just wanted a fast, smart logging tool and nothing else.</p>
+                <p className="text-black/60 dark:text-white/55">We started with clickable prototypes, not code - testing the core logging flow with real lifters before committing to a single screen of production work. The breakthrough came from a small detail: auto-suggesting the next set&apos;s weight based on the user&apos;s last few sessions, so logging a set became a single tap instead of typing in numbers between reps.</p>
+                <p className="text-black/50 dark:text-white/45">We built Pulse Fit in React Native, sharing one codebase across iOS and Android while still hitting native performance on the screens that mattered most - the live workout logger needed to feel instant, with zero input lag between sets. The backend was built on Firebase, giving Pulse Fit real-time sync across devices and a foundation that scaled cleanly as the user base grew from zero.</p>
+                <p className="text-black/50 dark:text-white/45">Social features - progress sharing, friend leaderboards, community challenges - were deliberately built as an opt-in layer rather than a core requirement, so the app stayed usable for people who just wanted a fast, smart logging tool and nothing else.</p>
               </div>
               <div className="flex flex-wrap gap-10 mt-12 pt-8 border-t border-gray-200 dark:border-white/[0.06]">
                 {[{v:'120K+',l:'Downloads in 6 months'},{v:'4.8★',l:'Average App Store rating'},{v:'41%',l:'Day-30 user retention'}].map((s,i)=>(
@@ -1019,7 +1019,7 @@ export default function CaseStudyPage() {
                 <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15] mt-2">A Closer Look<br /><span className="text-black/60 dark:text-white/60">Built for the Gym Floor,</span>{' '}<span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light ">Not Just the App Store Screenshot</span></h2>
               </div>
               <div className="grid grid-cols-1 lg:grid-cols-[1.4fr_1fr] gap-6">
-                {/* Left — Bench Press phone */}
+                {/* Left - Bench Press phone */}
                 <div className="rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-white dark:bg-white/[0.02] overflow-hidden">
                   <div className="px-6 sm:px-10 py-8 sm:py-10 flex justify-center">
                     <div className="w-[200px] h-[400px]">
@@ -1059,10 +1059,10 @@ export default function CaseStudyPage() {
                     </div>
                   </div>
                   <div className="px-6 pb-5 -mt-2">
-                    <p className="text-[11px] text-black/30 dark:text-white/25">Live workout logger — one-tap set entry</p>
+                    <p className="text-[11px] text-black/30 dark:text-white/25">Live workout logger - one-tap set entry</p>
                   </div>
                 </div>
-                {/* Right — Progress + Friends */}
+                {/* Right - Progress + Friends */}
                 <div className="space-y-6">
                   <div className="rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-white dark:bg-white/[0.02] overflow-hidden">
                     <div className="px-5 py-6 flex justify-center">
@@ -1216,7 +1216,7 @@ export default function CaseStudyPage() {
                 <div className="relative z-10 py-16 sm:py-20 px-8 sm:px-12 md:px-20 text-center">
                   <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-8"><span className="w-2 h-2 rounded-full bg-vare-purple" /><span className="text-vare-purple">Start Your Project</span></span>
                   <h2 className="text-3xl md:text-[2.75rem] font-black text-black dark:text-white mb-6 leading-[1.15]">Have an App Idea{' '}<span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light ">Worth Building Properly?</span></h2>
-                  <p className="text-black/40 dark:text-white/40 max-w-xl mx-auto mb-10 text-[15px] leading-relaxed">Get a free app consultation and find out what your product would actually take to build — platform, timeline, and a realistic budget.</p>
+                  <p className="text-black/40 dark:text-white/40 max-w-xl mx-auto mb-10 text-[15px] leading-relaxed">Get a free app consultation and find out what your product would actually take to build - platform, timeline, and a realistic budget.</p>
                   <div className="flex flex-col sm:flex-row gap-4 justify-center">
                     <Link href="/contact" className="px-10 py-4 bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light text-white font-bold text-sm rounded-full hover:shadow-[0_10px_40px_rgba(99,53,133,0.35)] transition-all hover:-translate-y-0.5">Get a Free App Consultation</Link>
                     <Link href="/portfolio" className="px-10 py-4 bg-gradient-to-r from-vare-purple to-vare-pink text-white font-bold text-sm rounded-full hover:opacity-90 hover:shadow-lg hover:shadow-vare-purple/30 transition-all duration-300">View More Case Studies</Link>
@@ -1227,7 +1227,7 @@ export default function CaseStudyPage() {
           </section>
         </>)}
 
-        {/* ═══ GHL Automation — Meridian Roofing — Custom Case Study ═══ */}
+        {/* ═══ GHL Automation - Meridian Roofing - Custom Case Study ═══ */}
         {slug === 'ghl-automation-meridian-roofing' && (<>
           {/* Hero */}
           <section ref={heroRef} className="relative pt-36 pb-16 overflow-hidden bg-gradient-to-b from-gray-50 via-white to-white dark:from-[#0a0e1a] dark:via-[#0d1225] dark:to-[#0a0e1a]">
@@ -1250,7 +1250,7 @@ export default function CaseStudyPage() {
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light">Fully Automated Lead Machine</span>
               </h1>
               <p className="hero-anim text-black/50 dark:text-white/50 text-[16px] leading-[1.75] mb-12 opacity-0 max-w-2xl">
-                Meridian Roofing was paying to generate leads and losing them before anyone picked up the phone. Here&apos;s how we built a GHL automation system that responds to every lead in under a minute — and what it did to their monthly close rate.
+                Meridian Roofing was paying to generate leads and losing them before anyone picked up the phone. Here&apos;s how we built a GHL automation system that responds to every lead in under a minute - and what it did to their monthly close rate.
               </p>
               <div className="hero-anim flex flex-wrap gap-8 sm:gap-12 pt-8 border-t border-gray-200 dark:border-white/[0.06] opacity-0">
                 <div><p className="text-[9px] font-bold text-black/30 dark:text-white/25 uppercase tracking-widest mb-1">Client</p><p className="text-black dark:text-white text-sm font-bold">Meridian Roofing</p></div>
@@ -1299,7 +1299,7 @@ export default function CaseStudyPage() {
                   Good Leads Were Dying Before<br />Anyone Called Them Back
                 </h2>
                 <p className="text-black/50 dark:text-white/45 text-[15px] leading-[1.75] max-w-2xl mx-auto">
-                  Meridian had real inbound volume — Google Ads running, calls coming in, form fills happening. The problem was everything that happened after that.
+                  Meridian had real inbound volume - Google Ads running, calls coming in, form fills happening. The problem was everything that happened after that.
                 </p>
               </div>
 
@@ -1309,14 +1309,14 @@ export default function CaseStudyPage() {
                   {
                     label: 'PROBLEM 01',
                     title: 'Leads Went Cold Before a Human Replied',
-                    desc: 'The average response time to a new inbound lead was 4 hours and 20 minutes. By then, the homeowner had already called two other roofers. Speed-to-lead is everything in home services — and they were losing every race.',
+                    desc: 'The average response time to a new inbound lead was 4 hours and 20 minutes. By then, the homeowner had already called two other roofers. Speed-to-lead is everything in home services - and they were losing every race.',
                     quote: '"We\'d get 15 form fills on a Monday morning and by the time we called them back, half had already booked someone else."',
                     isQuote: true,
                   },
                   {
                     label: 'PROBLEM 02',
                     title: 'No Follow-Up System Beyond One Phone Call',
-                    desc: 'If the first call went unanswered, the lead was essentially dead. No SMS follow-up, no email nurture, no reminder to the sales rep. The entire follow-up process relied on individual reps remembering to try again — which they didn\'t.',
+                    desc: 'If the first call went unanswered, the lead was essentially dead. No SMS follow-up, no email nurture, no reminder to the sales rep. The entire follow-up process relied on individual reps remembering to try again - which they didn\'t.',
                     quote: 'Data showed 68% of booked jobs required 3+ touchpoints before the customer committed. They were doing one.',
                     isQuote: false,
                   },
@@ -1324,7 +1324,7 @@ export default function CaseStudyPage() {
                     label: 'PROBLEM 03',
                     title: 'Zero Pipeline Visibility or Revenue Forecasting',
                     desc: 'There was no CRM. Leads lived in Gmail, sticky notes, and a shared spreadsheet that was 3 weeks out of date. The owner had no idea how many active leads were in play, where they were stuck, or what the next month\'s revenue looked like.',
-                    quote: '12 Google reviews after 4 years in business — reputation was invisible to anyone searching online.',
+                    quote: '12 Google reviews after 4 years in business - reputation was invisible to anyone searching online.',
                     isQuote: false,
                   },
                 ].map((card, i) => (
@@ -1353,7 +1353,7 @@ export default function CaseStudyPage() {
                 <div>
                   <h3 className="text-black dark:text-white font-black text-[15px] mb-2">What is GoHighLevel Automation?</h3>
                   <p className="text-black/55 dark:text-white/50 text-[14px] leading-[1.75]">
-                    GHL (GoHighLevel) is an all-in-one CRM and automation platform built for service businesses. It handles lead capture, follow-up sequences, appointment booking, pipeline management, reputation management, and client communication — all from one dashboard. For home service companies like Meridian, it replaces 5–7 separate tools with a single connected system.
+                    GHL (GoHighLevel) is an all-in-one CRM and automation platform built for service businesses. It handles lead capture, follow-up sequences, appointment booking, pipeline management, reputation management, and client communication - all from one dashboard. For home service companies like Meridian, it replaces 5–7 separate tools with a single connected system.
                   </p>
                 </div>
               </div>
@@ -1370,7 +1370,7 @@ export default function CaseStudyPage() {
                   <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-pink">One Platform.</span>
                 </h2>
                 <p className="text-black/50 dark:text-white/45 text-[15px] leading-[1.75] max-w-xl mx-auto">
-                  Every piece of the Meridian automation system was built inside GoHighLevel — no third-party patchwork, no Zapier duct tape. One login. One source of truth.
+                  Every piece of the Meridian automation system was built inside GoHighLevel - no third-party patchwork, no Zapier duct tape. One login. One source of truth.
                 </p>
               </div>
 
@@ -1380,7 +1380,7 @@ export default function CaseStudyPage() {
                 <div className="col-span-6 md:col-span-2 rounded-2xl border border-gray-200 dark:border-white/[0.07] bg-white dark:bg-white/[0.03] p-6 flex flex-col">
                   <div className="w-9 h-9 rounded-lg bg-vare-purple/10 dark:bg-vare-purple/20 border border-vare-purple/20 dark:border-vare-purple/30 flex items-center justify-center text-lg mb-5">📱</div>
                   <h3 className="text-black dark:text-white font-bold text-[15px] mb-3">Missed Call Text-Back</h3>
-                  <p className="text-black/50 dark:text-white/45 text-[13px] leading-[1.7] mb-5">Any missed call triggers an instant personalized SMS within 60 seconds — keeping the conversation open before the lead ever considers calling a competitor.</p>
+                  <p className="text-black/50 dark:text-white/45 text-[13px] leading-[1.7] mb-5">Any missed call triggers an instant personalized SMS within 60 seconds - keeping the conversation open before the lead ever considers calling a competitor.</p>
                   <div className="space-y-2 mb-6 flex-1">
                     {['Fires in under 60 seconds, 24/7','Personalized with caller\'s name via GHL dynamic values','Direct link to booking calendar embedded in SMS','Separate flows for first-time vs. returning callers'].map((b,i)=>(
                       <div key={i} className="flex gap-2 items-start">
@@ -1396,7 +1396,7 @@ export default function CaseStudyPage() {
                 <div className="col-span-6 md:col-span-2 rounded-2xl border border-gray-200 dark:border-white/[0.07] bg-white dark:bg-white/[0.03] p-6 flex flex-col">
                   <div className="w-9 h-9 rounded-lg bg-gray-100 dark:bg-white/[0.06] border border-gray-200 dark:border-white/[0.1] flex items-center justify-center text-lg mb-5">📋</div>
                   <h3 className="text-black dark:text-white font-bold text-[15px] mb-3">6-Touch Lead Nurture Sequence</h3>
-                  <p className="text-black/50 dark:text-white/45 text-[13px] leading-[1.7] mb-5">If a lead doesn&apos;t book on first contact, they enter a 5-day sequence of SMS and email touchpoints — educational, non-salesy, timed to match typical decision windows for roofing jobs.</p>
+                  <p className="text-black/50 dark:text-white/45 text-[13px] leading-[1.7] mb-5">If a lead doesn&apos;t book on first contact, they enter a 5-day sequence of SMS and email touchpoints - educational, non-salesy, timed to match typical decision windows for roofing jobs.</p>
                   <div className="space-y-2 mb-6 flex-1">
                     {['Day 0: Instant SMS + email with estimate link','Day 1: "How to spot storm damage" educational SMS','Day 2: Follow-up email with social proof','Day 3: Final offer SMS with urgency framing','Day 5: Manual task created for rep if still unbooked'].map((b,i)=>(
                       <div key={i} className="flex gap-2 items-start">
@@ -1412,7 +1412,7 @@ export default function CaseStudyPage() {
                 <div className="col-span-6 md:col-span-2 rounded-2xl border border-gray-200 dark:border-white/[0.07] bg-white dark:bg-white/[0.03] p-6 flex flex-col">
                   <div className="w-9 h-9 rounded-lg bg-vare-purple/10 dark:bg-vare-purple/20 border border-vare-purple/20 dark:border-vare-purple/30 flex items-center justify-center text-lg mb-5">📅</div>
                   <h3 className="text-black dark:text-white font-bold text-[15px] mb-3">Appointment Booking Calendar</h3>
-                  <p className="text-black/50 dark:text-white/45 text-[13px] leading-[1.7] mb-5">Replaced Calendly. Native GHL calendar with round-robin assignment, buffer times, and automatic confirmation + reminder sequences — no manual scheduling required.</p>
+                  <p className="text-black/50 dark:text-white/45 text-[13px] leading-[1.7] mb-5">Replaced Calendly. Native GHL calendar with round-robin assignment, buffer times, and automatic confirmation + reminder sequences - no manual scheduling required.</p>
                   <div className="space-y-2 mb-6 flex-1">
                     {['Embedded in landing page, SMS links, and email CTAs','Auto-confirmation SMS + email on booking','24hr and 2hr reminder sequences pre-appointment','No-show re-booking automation'].map((b,i)=>(
                       <div key={i} className="flex gap-2 items-start">
@@ -1428,7 +1428,7 @@ export default function CaseStudyPage() {
                 <div className="col-span-6 md:col-span-3 rounded-2xl border border-gray-200 dark:border-white/[0.07] bg-white dark:bg-white/[0.03] p-6 flex flex-col">
                   <div className="w-9 h-9 rounded-lg bg-orange-500/10 dark:bg-orange-500/15 border border-orange-500/20 dark:border-orange-500/25 flex items-center justify-center text-lg mb-5">📊</div>
                   <h3 className="text-black dark:text-white font-bold text-[15px] mb-3">3-Stage CRM Pipeline</h3>
-                  <p className="text-black/50 dark:text-white/45 text-[13px] leading-[1.7] mb-5">Built a clean visual pipeline with three core stages — New Lead, Estimate Booked, Job Closed — with opportunity values attached to every contact so the owner could see real revenue potential at a glance.</p>
+                  <p className="text-black/50 dark:text-white/45 text-[13px] leading-[1.7] mb-5">Built a clean visual pipeline with three core stages - New Lead, Estimate Booked, Job Closed - with opportunity values attached to every contact so the owner could see real revenue potential at a glance.</p>
                   <div className="space-y-2 mb-6 flex-1">
                     {['Automated stage movement on SMS reply or calendar booking','Opportunity values pulled through to revenue reporting','Stale lead alerts if a contact hasn\'t moved in 5 days','Rep assignment rules based on job type and zip code'].map((b,i)=>(
                       <div key={i} className="flex gap-2 items-start">
@@ -1444,7 +1444,7 @@ export default function CaseStudyPage() {
                 <div className="col-span-6 md:col-span-3 rounded-2xl border border-gray-200 dark:border-white/[0.07] bg-white dark:bg-white/[0.03] p-6 flex flex-col">
                   <div className="w-9 h-9 rounded-lg bg-amber-500/10 dark:bg-amber-500/15 border border-amber-500/20 dark:border-amber-500/25 flex items-center justify-center text-lg mb-5">⭐</div>
                   <h3 className="text-black dark:text-white font-bold text-[15px] mb-3">Post-Job Review Request Automation</h3>
-                  <p className="text-black/50 dark:text-white/45 text-[13px] leading-[1.7] mb-5">When a job is marked complete in the pipeline, a review request SMS fires 48 hours later — friendly, one-tap, with a direct Google review link. No manual asking. No forgetting.</p>
+                  <p className="text-black/50 dark:text-white/45 text-[13px] leading-[1.7] mb-5">When a job is marked complete in the pipeline, a review request SMS fires 48 hours later - friendly, one-tap, with a direct Google review link. No manual asking. No forgetting.</p>
                   <div className="space-y-2 mb-6 flex-1">
                     {['Triggers automatically on pipeline stage change to "Job Closed"','SMS first, email follow-up 3 days later if no review','Personalised with client name + job address','Negative sentiment filter (rating question before review link)'].map((b,i)=>(
                       <div key={i} className="flex gap-2 items-start">
@@ -1470,7 +1470,7 @@ export default function CaseStudyPage() {
                   <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-pink">Mapped</span>
                 </h2>
                 <p className="text-black/50 dark:text-white/45 text-[15px] leading-[1.75] max-w-xl mx-auto">
-                  From the moment a lead comes in to the moment a Google review lands — every step is automated, tracked, and logged inside GHL.
+                  From the moment a lead comes in to the moment a Google review lands - every step is automated, tracked, and logged inside GHL.
                 </p>
               </div>
 
@@ -1505,7 +1505,7 @@ export default function CaseStudyPage() {
                   {n:'5',label:'REVIEW',icon:'⭐',title:'Review Request',desc:'48hr post-job SMS review request. One tap → Google review.',pill:'48hr delay',pillLight:'bg-amber-50 border-amber-200 text-amber-700',pillDark:'dark:bg-amber-500/15 dark:border-amber-500/25 dark:text-amber-400',active:false},
                 ];
                 return (<>
-                  {/* Mobile — vertical stack (< sm) */}
+                  {/* Mobile - vertical stack (< sm) */}
                   <div className="flex flex-col sm:hidden">
                     {steps.map((step,i,arr)=>(
                       <div key={i} className="flex items-start gap-4">
@@ -1514,13 +1514,13 @@ export default function CaseStudyPage() {
                           {/* Top padding so badge doesn't clip */}
                           <div className="pt-3 relative">
                             <div className={`relative w-16 h-16 rounded-full flex flex-col items-center justify-center ${step.active ? 'border-2 border-vare-purple bg-vare-purple/8 dark:bg-vare-purple/15 shadow-[0_0_18px_rgba(99,53,133,0.2)]' : 'border border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-white/[0.04]'}`}>
-                              {/* Badge number — top-right of circle */}
+                              {/* Badge number - top-right of circle */}
                               <span className="absolute -top-2.5 -right-2.5 z-10 w-6 h-6 rounded-full bg-gradient-to-br from-vare-purple to-vare-pink text-white text-[10px] font-black flex items-center justify-center shadow-md border-2 border-white dark:border-[#0c0f1e]">{step.n}</span>
                               <span className="text-xl leading-none">{step.icon}</span>
                               <span className={`text-[7px] font-black uppercase tracking-wider mt-1 ${step.active ? 'text-vare-purple' : 'text-black/30 dark:text-white/30'}`}>{step.label}</span>
                             </div>
                           </div>
-                          {/* Connector line — only between circles, not through text */}
+                          {/* Connector line - only between circles, not through text */}
                           {i < arr.length - 1 && (
                             <div className="w-px h-8 bg-gradient-to-b from-vare-purple/35 to-vare-purple/10 my-1 flex-shrink-0" />
                           )}
@@ -1535,7 +1535,7 @@ export default function CaseStudyPage() {
                     ))}
                   </div>
 
-                  {/* Tablet / Desktop — horizontal flow (sm+) */}
+                  {/* Tablet / Desktop - horizontal flow (sm+) */}
                   <div className="hidden sm:block relative pt-4 pb-2">
                     {/* Connector line behind all circles */}
                     <div className="absolute top-[calc(1rem+42px)] left-[10%] right-[10%] h-px bg-gradient-to-r from-vare-purple/20 via-vare-purple/40 to-vare-purple/20 dark:from-vare-purple/30 dark:via-vare-purple/50 dark:to-vare-purple/30 pointer-events-none" />
@@ -1569,7 +1569,7 @@ export default function CaseStudyPage() {
                   <div className="flex-1 rounded-2xl border border-gray-200 dark:border-white/[0.08] bg-gray-50 dark:bg-white/[0.03] p-6">
                     <p className="text-amber-600 dark:text-amber-400 text-[10px] font-bold uppercase tracking-[0.15em] mb-3">NO REPLY WITHIN 2 HOURS</p>
                     <h4 className="text-black dark:text-white font-bold text-[15px] mb-3">Follow-up Email + SMS Fires</h4>
-                    <p className="text-black/50 dark:text-white/45 text-[13px] leading-[1.65]">Educational message — &ldquo;Here&apos;s how to know if your roof needs replacing&rdquo; — keeps Vareweb&apos;s client top of mind without being pushy. Soft CTA with booking link.</p>
+                    <p className="text-black/50 dark:text-white/45 text-[13px] leading-[1.65]">Educational message - &ldquo;Here&apos;s how to know if your roof needs replacing&rdquo; - keeps Vareweb&apos;s client top of mind without being pushy. Soft CTA with booking link.</p>
                   </div>
                   {/* OR divider */}
                   <div className="flex sm:flex-col items-center justify-center px-4 py-3 sm:py-0">
@@ -1579,7 +1579,7 @@ export default function CaseStudyPage() {
                   <div className="flex-1 rounded-2xl border border-gray-200 dark:border-white/[0.08] bg-gray-50 dark:bg-white/[0.03] p-6">
                     <p className="text-amber-600 dark:text-amber-400 text-[10px] font-bold uppercase tracking-[0.15em] mb-3">NO RESPONSE AFTER DAY 3</p>
                     <h4 className="text-black dark:text-white font-bold text-[15px] mb-3">Manual Task Created for Sales Rep</h4>
-                    <p className="text-black/50 dark:text-white/45 text-[13px] leading-[1.65]">GHL creates a task in the pipeline: &ldquo;Call [Name] — day 3, no response.&rdquo; Rep sees it in their dashboard, makes a human call. Best of both worlds.</p>
+                    <p className="text-black/50 dark:text-white/45 text-[13px] leading-[1.65]">GHL creates a task in the pipeline: &ldquo;Call [Name] - day 3, no response.&rdquo; Rep sees it in their dashboard, makes a human call. Best of both worlds.</p>
                   </div>
                 </div>
               </div>
@@ -1619,7 +1619,7 @@ export default function CaseStudyPage() {
                 </div>
                 {/* After */}
                 <div className="rounded-2xl border-2 border-vare-purple/25 dark:border-vare-purple/30 bg-white dark:bg-white/[0.02] p-6 sm:p-8">
-                  <p className="text-[10px] font-bold text-vare-purple uppercase tracking-[0.15em] mb-5">After GHL — Vareweb Build</p>
+                  <p className="text-[10px] font-bold text-vare-purple uppercase tracking-[0.15em] mb-5">After GHL - Vareweb Build</p>
                   <div className="space-y-4">
                     {[
                       {label:'Avg lead response time',val:'47 seconds'},
@@ -1651,13 +1651,13 @@ export default function CaseStudyPage() {
                   <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-pink">Zero Downtime.</span>
                 </h2>
                 <p className="text-black/50 dark:text-white/45 text-[15px] leading-[1.75] max-w-xl mx-auto">
-                  The entire GHL system was built, tested, and launched in parallel with Meridian&apos;s existing operations — no disruption, no migration headaches.
+                  The entire GHL system was built, tested, and launched in parallel with Meridian&apos;s existing operations - no disruption, no migration headaches.
                 </p>
               </div>
 
               {/* Vertical timeline */}
               <div className="relative">
-                {/* Connecting line — centered in the circle column */}
+                {/* Connecting line - centered in the circle column */}
                 <div className="absolute left-[6.25rem] sm:left-[7.75rem] top-[18px] bottom-[18px] w-px bg-gradient-to-b from-vare-purple/20 via-vare-purple/45 to-vare-purple/20 dark:from-vare-purple/25 dark:via-vare-purple/55 dark:to-vare-purple/25" />
 
                 <div className="space-y-5">
@@ -1671,7 +1671,7 @@ export default function CaseStudyPage() {
                     {
                       w:'Week 2',
                       t:'CRM Pipeline + Lead Source Setup',
-                      d:"Three-stage pipeline built: New Lead → Estimate Booked → Job Closed. Opportunity templates created with average job value pre-filled. Lead sources connected — Google Ads form, website contact form, and manual input. Round-robin rep assignment rules configured.",
+                      d:"Three-stage pipeline built: New Lead → Estimate Booked → Job Closed. Opportunity templates created with average job value pre-filled. Lead sources connected - Google Ads form, website contact form, and manual input. Round-robin rep assignment rules configured.",
                       tags:['Pipeline Build','Opportunity Values','Lead Sources','Rep Assignment'],
                     },
                     {
@@ -1683,28 +1683,28 @@ export default function CaseStudyPage() {
                     {
                       w:'Week 4',
                       t:'Booking Calendar + Funnel Pages Live',
-                      d:"Native GHL calendar configured with availability windows, buffer times, and 3 rep calendars in round-robin mode. Landing page built in GHL Funnels (opt-in → thank you) with the calendar embed. Old Calendly subscription cancelled — one less tool to pay for.",
+                      d:"Native GHL calendar configured with availability windows, buffer times, and 3 rep calendars in round-robin mode. Landing page built in GHL Funnels (opt-in → thank you) with the calendar embed. Old Calendly subscription cancelled - one less tool to pay for.",
                       tags:['GHL Calendar','Round-Robin','Funnel Pages','Calendly Replaced'],
                     },
                     {
                       w:'Week 5',
                       t:'Review Automation + Reputation Workflow',
-                      d:"Post-job review request workflow built: triggers on pipeline stage change to 'Job Closed.' Fires 48hr delay SMS, then email follow-up 3 days later. Negative sentiment filter built — clients who rate under 4 stars get a private feedback form instead of a public review link.",
+                      d:"Post-job review request workflow built: triggers on pipeline stage change to 'Job Closed.' Fires 48hr delay SMS, then email follow-up 3 days later. Negative sentiment filter built - clients who rate under 4 stars get a private feedback form instead of a public review link.",
                       tags:['Review Request','48hr Delay','Sentiment Filter','Google Review Link'],
                     },
                     {
                       w:'Week 6',
                       t:'Full QA, Go-Live & Team Training',
-                      d:"End-to-end QA across all 5 automation workflows — real test leads put through every path. Two training sessions with Meridian's 3 sales reps (mobile GHL app walkthrough, pipeline management, how to action tasks). Owner trained on dashboard reporting and revenue view. Live with monitoring for 7 days post-launch.",
+                      d:"End-to-end QA across all 5 automation workflows - real test leads put through every path. Two training sessions with Meridian's 3 sales reps (mobile GHL app walkthrough, pipeline management, how to action tasks). Owner trained on dashboard reporting and revenue view. Live with monitoring for 7 days post-launch.",
                       tags:['End-to-End QA','Team Training','Mobile App','Go-Live'],
                     },
                   ].map((week, i) => (
                     <div key={i} className="grid grid-cols-[5rem_2.5rem_1fr] sm:grid-cols-[6.5rem_2.5rem_1fr] items-start">
-                      {/* Week label — right-aligned */}
+                      {/* Week label - right-aligned */}
                       <div className="text-right pr-3 pt-2">
                         <span className="text-black/35 dark:text-white/30 text-[10px] font-bold uppercase tracking-[0.15em] leading-tight whitespace-nowrap">{week.w}</span>
                       </div>
-                      {/* Numbered circle — sits on the line */}
+                      {/* Numbered circle - sits on the line */}
                       <div className="flex justify-center relative z-10 pt-0.5">
                         <div className="w-9 h-9 rounded-full border-2 border-vare-purple/50 dark:border-vare-purple/65 bg-white dark:bg-[#0a0e1a] flex items-center justify-center shadow-[0_0_14px_rgba(99,53,133,0.18)] dark:shadow-[0_0_16px_rgba(99,53,133,0.28)]">
                           <span className="text-vare-purple text-[12px] font-black leading-none">{i + 1}</span>
@@ -1815,15 +1815,15 @@ export default function CaseStudyPage() {
                 {[
                   {
                     q:'Do we need to cancel our existing CRM?',
-                    a:'Probably. GHL replaces most CRM tools, email marketing platforms, and review request tools in one subscription. We audit what you\'re currently paying for and identify exactly what can be consolidated — typically clients save $300–800/month on tool costs alone.'
+                    a:'Probably. GHL replaces most CRM tools, email marketing platforms, and review request tools in one subscription. We audit what you\'re currently paying for and identify exactly what can be consolidated - typically clients save $300–800/month on tool costs alone.'
                   },
                   {
                     q:'How long does it take to see results?',
-                    a:'Meridian saw an increase in booked appointments within the first 2 weeks of the system going live. The review count took about 6 weeks to compound meaningfully. Lead response time improvement is immediate — from day one.'
+                    a:'Meridian saw an increase in booked appointments within the first 2 weeks of the system going live. The review count took about 6 weeks to compound meaningfully. Lead response time improvement is immediate - from day one.'
                   },
                   {
                     q:'Does GHL work for businesses outside of home services?',
-                    a:'Yes — we\'ve implemented GHL for real estate teams, dental practices, law firms, and service franchises. The automation logic is the same; the pipeline stage names and message sequences change to match your sales cycle.'
+                    a:'Yes - we\'ve implemented GHL for real estate teams, dental practices, law firms, and service franchises. The automation logic is the same; the pipeline stage names and message sequences change to match your sales cycle.'
                   },
                   {
                     q:'Will our team need training?',
@@ -1895,7 +1895,7 @@ export default function CaseStudyPage() {
                     <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light">Never Sleeps?</span>
                   </h2>
                   <p className="text-black/40 dark:text-white/40 max-w-xl mx-auto mb-10 text-[15px] leading-relaxed">
-                    Get a free GHL audit and see exactly which leads your current setup is losing — and what a properly configured automation system would do for your monthly close rate.
+                    Get a free GHL audit and see exactly which leads your current setup is losing - and what a properly configured automation system would do for your monthly close rate.
                   </p>
                   <div className="flex flex-col sm:flex-row gap-4 justify-center">
                     <Link href="/contact" className="px-10 py-4 bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light text-white font-bold text-sm rounded-full hover:shadow-[0_10px_40px_rgba(99,53,133,0.35)] transition-all hover:-translate-y-0.5">

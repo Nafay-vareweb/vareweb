@@ -68,7 +68,7 @@ function GoogleSEOScreen() {
       <div className="px-4 py-3 space-y-3">
         <div className="bg-gradient-to-br from-[#633585]/20 to-[#EC008C]/10 border border-[#633585]/30 rounded-2xl p-4">
           <div className="flex items-center gap-2 mb-2"><span className="text-[8px] font-black uppercase text-green-400 bg-green-400/10 px-2 py-0.5 rounded-full border border-green-400/20">✓ #1</span><span className="text-[9px] text-white/40">Vareweb.com</span></div>
-          <p className="text-[#EC008C] font-bold text-sm mb-1">Vareweb — Premium Digital Agency</p>
+          <p className="text-[#EC008C] font-bold text-sm mb-1">Vareweb - Premium Digital Agency</p>
           <p className="text-white/40 text-[10px]">Award-winning web design, SEO & automation.</p>
           <div className="flex items-center gap-1 mt-2">{[1,2,3,4,5].map(s=><Star key={s} className="w-3 h-3 text-yellow-400 fill-yellow-400" />)}<span className="text-[9px] text-white/40 ml-1">5.0</span></div>
         </div>

@@ -25,7 +25,7 @@ export default function CustomCursor() {
       const dot = dotRef.current;
       const ring = ringRef.current;
       if (dot && ring) {
-        // Dot snaps directly — no CSS transition on transform, no lag
+        // Dot snaps directly - no CSS transition on transform, no lag
         dot.style.transform = `translate3d(${mouse.current.x - 5}px, ${mouse.current.y - 5}px, 0)`;
 
         // Ring follows with a smooth lerp
@@ -35,7 +35,7 @@ export default function CustomCursor() {
         const targetSize = isHovering.current ? 60 : isViewMode.current ? 56 : 40;
         ring.style.transform = `translate3d(${ringPos.current.x - targetSize / 2}px, ${ringPos.current.y - targetSize / 2}px, 0)`;
 
-        // Only write width/height when the state actually changes — avoids layout thrash every frame
+        // Only write width/height when the state actually changes - avoids layout thrash every frame
         if (targetSize !== prevRingSize.current) {
           prevRingSize.current = targetSize;
           ring.style.width = `${targetSize}px`;
@@ -84,7 +84,7 @@ export default function CustomCursor() {
 
   return (
     <>
-      {/* Dot — snaps to cursor position via JS, no CSS transform transition */}
+      {/* Dot - snaps to cursor position via JS, no CSS transform transition */}
       <div
         ref={dotRef}
         className="fixed top-0 left-0 pointer-events-none z-[30001] opacity-0"
@@ -100,7 +100,7 @@ export default function CustomCursor() {
         aria-hidden="true"
       />
 
-      {/* Ring — follows with lerp, size transitions via CSS when hover state changes */}
+      {/* Ring - follows with lerp, size transitions via CSS when hover state changes */}
       <div
         ref={ringRef}
         className="fixed top-0 left-0 pointer-events-none z-[30000] opacity-0"

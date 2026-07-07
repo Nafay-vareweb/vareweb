@@ -25,9 +25,9 @@ const STAGES: { key: StageKey; title: string; sub: string; count: number; label:
 
 const AUTOMATIONS: Record<StageKey, { title: string; sub: string; Icon: any }[]> = {
   new: [
-    { title: 'Welcome email — New Lead', sub: 'New Lead', Icon: Mail },
-    { title: 'SMS confirmation — New Lead', sub: 'New Lead', Icon: MessageSquare },
-    { title: 'Tag added — New Lead', sub: 'New Lead', Icon: Target },
+    { title: 'Welcome email - New Lead', sub: 'New Lead', Icon: Mail },
+    { title: 'SMS confirmation - New Lead', sub: 'New Lead', Icon: MessageSquare },
+    { title: 'Tag added - New Lead', sub: 'New Lead', Icon: Target },
   ],
   nurture: [
     { title: 'Drip sequence started', sub: 'Nurture', Icon: Mail },
@@ -36,7 +36,7 @@ const AUTOMATIONS: Record<StageKey, { title: string; sub: string; Icon: any }[]>
   ],
   booked: [
     { title: 'Calendar invite sent', sub: 'Booked', Icon: Calendar },
-    { title: 'Reminder SMS — 24h before', sub: 'Booked', Icon: MessageSquare },
+    { title: 'Reminder SMS - 24h before', sub: 'Booked', Icon: MessageSquare },
     { title: 'Pre-call prep email', sub: 'Booked', Icon: Mail },
   ],
   showed: [
@@ -90,12 +90,12 @@ export default function GHLLayout({ service }: { service: ServiceData }) {
                   <span className="text-black/60 dark:text-white/60">2026</span>
                 </span>
               </div>
-              <h1 className="ghl-fade text-[clamp(2.5rem,5vw,4.5rem)] font-black text-black dark:text-white leading-[1.08] mb-8">
-                Your Leads, Followed Up<br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-violet-500">Automatically. Every Time.</span>
+              <h1 className="ghl-fade text-[clamp(2rem,4vw,3.5rem)] font-black text-black dark:text-white leading-[1.08] mb-8">
+                Your Leads, Followed Up 
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-violet-500"> Automatically. Every Time.</span>
               </h1>
               <p className="ghl-fade text-black/60 dark:text-white/45 text-lg leading-[1.75] mb-10 max-w-[540px]">
-                We build and manage GoHighLevel systems that capture leads, follow up instantly, and move them toward a sale — so nothing falls through the cracks while your team focuses on closing, not chasing.
+                We build and manage GoHighLevel systems that capture leads, follow up instantly, and move them toward a sale - so nothing falls through the cracks while your team focuses on closing, not chasing.
               </p>
               <div className="ghl-fade flex flex-wrap gap-4 mb-14">
                 <Link href="/contact" className="px-8 py-4 bg-gradient-to-r from-vare-purple to-vare-purple-light text-white font-bold text-sm rounded-full hover:shadow-[0_10px_40px_rgba(99,53,133,0.35)] transition-all hover:-translate-y-0.5">
@@ -122,7 +122,7 @@ export default function GHLLayout({ service }: { service: ServiceData }) {
               </div>
             </div>
 
-            {/* Right — GHL Workflow mockup */}
+            {/* Right - GHL Workflow mockup */}
             <div className="ghl-fade lg:flex justify-end">
               <div className="w-full max-w-[440px] rounded-2xl border border-gray-200 dark:border-white/[0.08] bg-gray-50 dark:bg-[#0d1225]/80 overflow-hidden shadow-xl dark:shadow-none">
                 {/* Browser bar */}
@@ -260,8 +260,8 @@ export default function GHLLayout({ service }: { service: ServiceData }) {
       </section>
 
       {/* ─── Our Approach ─── */}
-      <section className="py-24 sm:py-28 bg-gray-50 dark:bg-[#0d1225]/50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="py-14 sm:py-14 bg-gray-50 dark:bg-[#0d1225]/50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-5">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
             {/* Left: text */}
             <div className="lg:col-span-7 ghl-fade">
@@ -275,13 +275,13 @@ export default function GHLLayout({ service }: { service: ServiceData }) {
               </h2>
               <div className="space-y-6 text-base leading-[1.85]">
                 <p className="text-black/70 dark:text-white/65">
-                  Studies on lead response time agree on one thing: the businesses that respond fastest win the most deals, regardless of price or quality. Most businesses don&apos;t lose leads because their offer is weak — they lose them because nobody followed up before the prospect moved on to a competitor.
+                  Studies on lead response time agree on one thing: the businesses that respond fastest win the most deals, regardless of price or quality. Most businesses don&apos;t lose leads because their offer is weak - they lose them because nobody followed up before the prospect moved on to a competitor.
                 </p>
                 <p className="text-black/60 dark:text-white/60">
-                  GoHighLevel gives you the infrastructure to fix that permanently. One platform handles your CRM, SMS and email follow-up, appointment booking, pipeline tracking, and reputation management — replacing five or six disconnected tools with a single system that never forgets to follow up.
+                  GoHighLevel gives you the infrastructure to fix that permanently. One platform handles your CRM, SMS and email follow-up, appointment booking, pipeline tracking, and reputation management - replacing five or six disconnected tools with a single system that never forgets to follow up.
                 </p>
                 <p className="text-black/60 dark:text-white/60">
-                  Our job is to set that system up correctly the first time: the right triggers, the right sequences, the right pipeline stages for how your business actually sells — not a generic template copy-pasted from another industry.
+                  Our job is to set that system up correctly the first time: the right triggers, the right sequences, the right pipeline stages for how your business actually sells - not a generic template copy-pasted from another industry.
                 </p>
               </div>
             </div>
@@ -333,7 +333,7 @@ export default function GHLLayout({ service }: { service: ServiceData }) {
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-violet-500 ">Replacing Your Entire Stack</span>
               </h2>
               <p className="text-black/65 dark:text-white/60 text-base leading-[1.8] mb-10 max-w-[520px]">
-                GoHighLevel (GHL) is an all-in-one sales and marketing platform built for small businesses and agencies. Instead of paying for — and manually connecting — a CRM, an email tool, an SMS tool, a booking calendar, and a funnel builder, GHL combines them into one connected system.
+                GoHighLevel (GHL) is an all-in-one sales and marketing platform built for small businesses and agencies. Instead of paying for - and manually connecting - a CRM, an email tool, an SMS tool, a booking calendar, and a funnel builder, GHL combines them into one connected system.
               </p>
 
               <div className="space-y-6">
@@ -356,7 +356,7 @@ export default function GHLLayout({ service }: { service: ServiceData }) {
               </div>
             </div>
 
-            {/* Right — Replaces table */}
+            {/* Right - Replaces table */}
             <div className="lg:col-span-6 ghl-fade">
               <div className="rounded-2xl border border-gray-200 dark:border-white/[0.08] overflow-hidden">
                 <div className="divide-y divide-gray-200 dark:divide-white/[0.06]">
@@ -396,7 +396,7 @@ export default function GHLLayout({ service }: { service: ServiceData }) {
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light ">Not Just Workflows</span>
             </h2>
             <p className="text-black/60 dark:text-white/60 max-w-2xl text-base">
-              Every engagement covers lead capture, nurturing, booking, pipeline management, and reporting — the complete revenue engine.
+              Every engagement covers lead capture, nurturing, booking, pipeline management, and reporting - the complete revenue engine.
             </p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -487,7 +487,7 @@ export default function GHLLayout({ service }: { service: ServiceData }) {
 
                   <div className="mt-auto pt-5 border-t border-gray-100 dark:border-white/[0.05]">
                     <p className="text-black/60 dark:text-white/60 text-[13px] leading-[1.7]  mb-2">&ldquo;{cs.quote}&rdquo;</p>
-                    <p className="text-black/55 dark:text-white/50 text-xs">— {cs.author}</p>
+                    <p className="text-black/55 dark:text-white/50 text-xs">- {cs.author}</p>
                   </div>
                 </div>
               </div>
@@ -623,7 +623,7 @@ export default function GHLLayout({ service }: { service: ServiceData }) {
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-violet-500 ">With Your Marketing</span>
               </h2>
               <p className="text-black/65 dark:text-white/60 text-base leading-[1.8] mb-10 max-w-[520px]">
-                GHL automation is most powerful when it&apos;s connected to the channels actually generating your leads — your website, your ads, your SEO. We build workflows that plug directly into the rest of your marketing stack, so every lead source feeds the same system instead of living in its own silo.
+                GHL automation is most powerful when it&apos;s connected to the channels actually generating your leads - your website, your ads, your SEO. We build workflows that plug directly into the rest of your marketing stack, so every lead source feeds the same system instead of living in its own silo.
               </p>
               <ul className="space-y-4">
                 {[
@@ -697,7 +697,7 @@ export default function GHLLayout({ service }: { service: ServiceData }) {
                 tagColor: 'from-vare-purple/20 to-vare-pink/10',
                 category: 'GOHIGHLEVEL',
                 title: 'GoHighLevel vs. HubSpot vs. ClickFunnels: What Actually Replaces What',
-                desc: 'A practical breakdown of which tools GHL can genuinely replace — and where a dedicated tool might still make sense.',
+                desc: 'A practical breakdown of which tools GHL can genuinely replace - and where a dedicated tool might still make sense.',
                 time: '9 min read',
               },
               {
@@ -705,7 +705,7 @@ export default function GHLLayout({ service }: { service: ServiceData }) {
                 tagColor: 'from-vare-pink/20 to-vare-purple/10',
                 category: 'AUTOMATION',
                 title: '5 GoHighLevel Workflows Every Service Business Should Have',
-                desc: 'The automations with the highest impact for the lowest setup effort — starting with missed-call text-back.',
+                desc: 'The automations with the highest impact for the lowest setup effort - starting with missed-call text-back.',
                 time: '6 min read',
               },
             ].map((post, i) => (
@@ -750,11 +750,11 @@ export default function GHLLayout({ service }: { service: ServiceData }) {
               },
               {
                 q: 'How long does a typical automation build take?',
-                a: 'Most core builds — CRM pipeline, lead capture, and core follow-up sequences — take 2 to 3 weeks. More complex builds involving multiple funnels or integrations can take 4 to 6 weeks. You\'ll get a specific timeline after we map your sales process.',
+                a: 'Most core builds - CRM pipeline, lead capture, and core follow-up sequences - take 2 to 3 weeks. More complex builds involving multiple funnels or integrations can take 4 to 6 weeks. You\'ll get a specific timeline after we map your sales process.',
               },
               {
                 q: 'Will this replace tools we\'re already paying for?',
-                a: 'Often, yes. GHL natively covers CRM, email, SMS, booking, and funnels — many clients consolidate four or five subscriptions into one GHL account. We\'ll map your current stack and tell you honestly what can be replaced versus what should stay.',
+                a: 'Often, yes. GHL natively covers CRM, email, SMS, booking, and funnels - many clients consolidate four or five subscriptions into one GHL account. We\'ll map your current stack and tell you honestly what can be replaced versus what should stay.',
               },
               {
                 q: 'Can you migrate our existing leads and contacts into GHL?',
@@ -766,11 +766,11 @@ export default function GHLLayout({ service }: { service: ServiceData }) {
               },
               {
                 q: 'Will the automations sound robotic to my leads?',
-                a: 'No — every sequence is written in your business\'s voice, not a generic template tone. Most leads can\'t tell the first response was automated, because it sounds like a person who responded fast, not a bot.',
+                a: 'No - every sequence is written in your business\'s voice, not a generic template tone. Most leads can\'t tell the first response was automated, because it sounds like a person who responded fast, not a bot.',
               },
               {
                 q: 'What if our sales process changes after launch?',
-                a: 'Workflows are built to be adjusted, not locked in. As your offers, pricing, or sales process evolve, we update the relevant automations — that\'s part of why a managed engagement tends to outperform a one-time setup over time.',
+                a: 'Workflows are built to be adjusted, not locked in. As your offers, pricing, or sales process evolve, we update the relevant automations - that\'s part of why a managed engagement tends to outperform a one-time setup over time.',
               },
             ].map((faq, i) => (
               <div key={i} className="ghl-fade py-2">
@@ -803,7 +803,7 @@ export default function GHLLayout({ service }: { service: ServiceData }) {
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light ">to Slow Follow-Up</span>
               </h2>
               <p className="text-black/60 dark:text-white/60 max-w-xl mx-auto mb-10 text-base leading-relaxed">
-                Get a free automation audit and see exactly where leads are falling through the cracks in your current process — and what fixing it could be worth.
+                Get a free automation audit and see exactly where leads are falling through the cracks in your current process - and what fixing it could be worth.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center mb-10">
                 <Link href="/contact" className="px-10 py-4 bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light text-white font-bold text-sm rounded-full hover:shadow-[0_10px_40px_rgba(99,53,133,0.35)] transition-all hover:-translate-y-0.5">

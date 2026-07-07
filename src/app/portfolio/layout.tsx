@@ -1,14 +1,14 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Portfolio — Web Design & Branding Case Studies | Vareweb',
+  title: 'Portfolio - Web Design & Branding Case Studies | Vareweb',
   description:
     'Browse Vareweb\'s portfolio of award-winning web design, branding, mobile app, SEO, and eCommerce projects. Real results for real businesses across multiple industries.',
   alternates: {
     canonical: 'https://Vareweb.com/portfolio',
   },
   openGraph: {
-    title: 'Portfolio — Web Design & Branding Case Studies | Vareweb',
+    title: 'Portfolio - Web Design & Branding Case Studies | Vareweb',
     description:
       'Award-winning web design, SEO, branding, and eCommerce case studies from Vareweb. See our work and results.',
     url: 'https://Vareweb.com/portfolio',
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Portfolio — Web Design & Branding Case Studies | Vareweb',
+    title: 'Portfolio - Web Design & Branding Case Studies | Vareweb',
     description:
       'See Vareweb\'s award-winning work in web design, SEO, branding, and eCommerce across multiple industries.',
   },

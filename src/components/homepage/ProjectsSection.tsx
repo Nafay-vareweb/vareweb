@@ -43,7 +43,7 @@ export default function ProjectsSection() {
           </div>
         </div>
 
-        <div className="mb-6 text-center text-sm text-black dark:text-white/50">Showing <span className="text-black dark:text-white font-semibold">{filtered.length}</span> projects — filter: <span className="text-black dark:text-white font-semibold">{activeFilter}</span></div>
+        <div className="mb-6 text-center text-sm text-black dark:text-white/50">Showing <span className="text-black dark:text-white font-semibold">{filtered.length}</span> projects - filter: <span className="text-black dark:text-white font-semibold">{activeFilter}</span></div>
 
         {filtered.length === 0 ? (
           <div className="rounded-2xl p-8 bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/[0.08] text-center">

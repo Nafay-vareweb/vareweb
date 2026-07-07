@@ -118,11 +118,11 @@ export default function SocialMediaLayout({ service }: { service: ServiceData })
                 </span>
               </div>
               <h1 className="sm-fade text-[clamp(2.5rem,5vw,4.5rem)] font-black text-black dark:text-white leading-[1.08] mb-8">
-                Ad Spend That Pays<br />
+                Ad Spend That Pays 
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light">For Itself, and Then Some</span>
               </h1>
               <p className="sm-fade text-black/60 dark:text-white/45 text-lg leading-[1.75] mb-10 max-w-[540px]">
-                We plan, launch, and optimize paid social campaigns across Meta, TikTok, and LinkedIn — built on real conversion tracking and continuous creative testing, not a boosted post and a hope.
+                We plan, launch, and optimize paid social campaigns across Meta, TikTok, and LinkedIn - built on real conversion tracking and continuous creative testing, not a boosted post and a hope.
               </p>
               <div className="sm-fade flex flex-wrap gap-4 mb-14">
                 <Link href="/contact" className="px-8 py-4 bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light text-white font-bold text-sm rounded-full hover:shadow-[0_10px_40px_rgba(99,53,133,0.35)] transition-all hover:-translate-y-0.5">
@@ -149,7 +149,7 @@ export default function SocialMediaLayout({ service }: { service: ServiceData })
               </div>
             </div>
 
-            {/* Right — Ads Manager Dashboard mockup */}
+            {/* Right - Ads Manager Dashboard mockup */}
             <div className="sm-fade hidden lg:flex justify-end">
               <div className="w-full max-w-[440px] rounded-2xl border border-gray-200 dark:border-white/[0.08] bg-gray-50 dark:bg-[#0d1225]/80 overflow-hidden shadow-xl dark:shadow-none">
                 {/* Browser bar */}
@@ -160,7 +160,7 @@ export default function SocialMediaLayout({ service }: { service: ServiceData })
                     <div className="w-2.5 h-2.5 rounded-full bg-[#28c840]" />
                   </div>
                   <div className="flex-1 mx-2 px-3 py-1 bg-white dark:bg-white/5 border border-gray-200 dark:border-white/[0.06] rounded-md text-[9px] text-black/35 dark:text-white/25 font-mono">
-                    Ads Manager — Performance Overview
+                    Ads Manager - Performance Overview
                   </div>
                 </div>
 
@@ -182,7 +182,7 @@ export default function SocialMediaLayout({ service }: { service: ServiceData })
                   {/* Chart area */}
                   <div className="rounded-xl bg-white dark:bg-white/[0.03] border border-gray-200 dark:border-white/[0.06] p-4">
                     <div className="flex items-center justify-between mb-4">
-                      <span className="text-[10px] text-black/60 dark:text-white/55">Spend vs. Conversions — Last 30 Days</span>
+                      <span className="text-[10px] text-black/60 dark:text-white/55">Spend vs. Conversions - Last 30 Days</span>
                       <span className="text-[10px] text-vare-purple font-bold">↑ 22%</span>
                     </div>
                     {/* Bars */}
@@ -195,13 +195,13 @@ export default function SocialMediaLayout({ service }: { service: ServiceData })
                     <div className="space-y-3">
                       <div className="flex items-center justify-between">
                         <span className="flex items-center gap-2 text-[11px] text-black/60 dark:text-white/50">
-                          <span className="w-2 h-2 rounded-full bg-vare-purple" /> Meta — Retargeting
+                          <span className="w-2 h-2 rounded-full bg-vare-purple" /> Meta - Retargeting
                         </span>
                         <span className="text-vare-purple text-[11px] font-bold">5.2x ROAS</span>
                       </div>
                       <div className="flex items-center justify-between">
                         <span className="flex items-center gap-2 text-[11px] text-black/60 dark:text-white/50">
-                          <span className="w-2 h-2 rounded-full bg-vare-purple-light" /> TikTok — Cold Prospecting
+                          <span className="w-2 h-2 rounded-full bg-vare-purple-light" /> TikTok - Cold Prospecting
                         </span>
                         <span className="text-vare-purple text-[11px] font-bold">3.4x ROAS</span>
                       </div>
@@ -241,11 +241,11 @@ export default function SocialMediaLayout({ service }: { service: ServiceData })
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            {/* Left — Info card */}
+            {/* Left - Info card */}
             <div className="sm-fade rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-white dark:bg-white/[0.02] p-8 flex flex-col justify-between">
               <div>
                 <p className="text-black/75 dark:text-white/65 text-base leading-relaxed mb-8">
-                  We map out a full 30-day content roadmap every month — themes, creative, copy, timing. You approve, we execute. Zero stress on your end.
+                  We map out a full 30-day content roadmap every month - themes, creative, copy, timing. You approve, we execute. Zero stress on your end.
                 </p>
                 <ul className="space-y-4 mb-10">
                   {['30-day editorial roadmap', 'Platform-specific creative formats', 'Copy and captions included', 'Client approval before publishing'].map((item, i) => (
@@ -263,7 +263,7 @@ export default function SocialMediaLayout({ service }: { service: ServiceData })
               </div>
             </div>
 
-            {/* Right — Interactive Calendar */}
+            {/* Right - Interactive Calendar */}
             <div className="sm-fade rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-white dark:bg-white/[0.02] p-6 overflow-hidden">
               <CalendarWidget />
             </div>
@@ -286,13 +286,13 @@ export default function SocialMediaLayout({ service }: { service: ServiceData })
               </h2>
               <div className="space-y-6 text-base leading-[1.85]">
                 <p className="text-black/70 dark:text-white/65">
-                  Most businesses&apos; first experience with paid social is hitting &ldquo;Boost Post&rdquo; inside the platform&apos;s own app. It feels like advertising, and it spends money like advertising — but without proper audience structure, conversion tracking, or creative testing, it&apos;s closer to throwing money at the algorithm and hoping.
+                  Most businesses&apos; first experience with paid social is hitting &ldquo;Boost Post&rdquo; inside the platform&apos;s own app. It feels like advertising, and it spends money like advertising - but without proper audience structure, conversion tracking, or creative testing, it&apos;s closer to throwing money at the algorithm and hoping.
                 </p>
                 <p className="text-black/60 dark:text-white/60">
                   Real paid social media marketing is media buying: structured campaigns, audience and funnel segmentation, server-side conversion tracking, and a disciplined testing process that kills underperforming creative fast and scales what&apos;s actually working. The difference shows up directly in cost per acquisition, not just impressions.
                 </p>
                 <p className="text-black/60 dark:text-white/60">
-                  Our job is to run your ad accounts the way a performance marketing team would — with weekly optimization, full attribution visibility, and budget decisions backed by data, not platform defaults.
+                  Our job is to run your ad accounts the way a performance marketing team would - with weekly optimization, full attribution visibility, and budget decisions backed by data, not platform defaults.
                 </p>
               </div>
             </div>
@@ -486,12 +486,12 @@ export default function SocialMediaLayout({ service }: { service: ServiceData })
               The Right Ad Platform{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light ">For Your Funnel</span>
             </h2>
-            <p className="text-black/60 dark:text-white/60 max-w-2xl text-base">Every platform buys attention differently. We match the platform — and the budget split — to where your customers actually convert.</p>
+            <p className="text-black/60 dark:text-white/60 max-w-2xl text-base">Every platform buys attention differently. We match the platform - and the budget split - to where your customers actually convert.</p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {[
               { tag: 'META', title: 'Facebook & Instagram Ads', desc: 'The broadest targeting and retargeting infrastructure available. Ideal for both cold prospecting and warm conversion.', bullets: ['Advantage+ & manual campaign structure', 'Dynamic retargeting catalogs', 'Conversion API implementation', 'Creative testing at scale'], stat: '4.1x', statLabel: 'avg. client ROAS' },
-              { tag: 'TIKTOK', title: 'TikTok Ads', desc: 'Native, fast-moving creative built for the For You page — where production speed matters as much as targeting.', bullets: ['Spark Ads & creator partnerships', 'TikTok Events API setup', 'Rapid creative iteration cycles', 'Cold-audience prospecting at scale'], stat: '-41%', statLabel: 'avg. CPA vs. cold Meta' },
+              { tag: 'TIKTOK', title: 'TikTok Ads', desc: 'Native, fast-moving creative built for the For You page - where production speed matters as much as targeting.', bullets: ['Spark Ads & creator partnerships', 'TikTok Events API setup', 'Rapid creative iteration cycles', 'Cold-audience prospecting at scale'], stat: '-41%', statLabel: 'avg. CPA vs. cold Meta' },
               { tag: 'LINKEDIN', title: 'LinkedIn Ads', desc: 'The highest-cost, highest-precision platform for reaching specific job titles, industries, and company sizes in B2B.', bullets: ['Job title & company targeting', 'Lead Gen Forms setup', 'Account-based marketing campaigns', 'Sponsored content & InMail'], stat: '+95%', statLabel: 'avg. lead quality score' },
               { tag: 'MULTI-PLATFORM', title: 'Cross-Platform Strategy', desc: 'Budget allocated dynamically across platforms based on where the marginal dollar is currently performing best.', bullets: ['Unified attribution & reporting', 'Cross-platform retargeting sequences', 'Incrementality & budget testing', 'Single point of account management'], stat: '+28%', statLabel: 'blended ROAS vs. single platform' },
             ].map((item, i) => (
@@ -553,7 +553,7 @@ export default function SocialMediaLayout({ service }: { service: ServiceData })
                   ))}</div>
                   <div className="mt-auto pt-5 border-t border-gray-100 dark:border-white/[0.05]">
                     <p className="text-black/60 dark:text-white/60 text-[13px] leading-[1.7]  mb-2">&ldquo;{cs.quote}&rdquo;</p>
-                    <p className="text-black/55 dark:text-white/50 text-xs">— {cs.author}</p>
+                    <p className="text-black/55 dark:text-white/50 text-xs">- {cs.author}</p>
                   </div>
                 </div>
               </div>
@@ -579,7 +579,7 @@ export default function SocialMediaLayout({ service }: { service: ServiceData })
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light ">With a Landing Page That Converts</span>
               </h2>
               <p className="text-black/65 dark:text-white/60 text-base leading-[1.8] mb-10 max-w-[520px]">
-                The best ad campaign in the world can&apos;t fix a landing page that doesn&apos;t load fast or doesn&apos;t match what the ad promised. We coordinate paid social directly with our web design and SEO teams, so traffic lands somewhere built to convert it — not a generic homepage.
+                The best ad campaign in the world can&apos;t fix a landing page that doesn&apos;t load fast or doesn&apos;t match what the ad promised. We coordinate paid social directly with our web design and SEO teams, so traffic lands somewhere built to convert it - not a generic homepage.
               </p>
               <ul className="space-y-4">
                 {['Dedicated, ad-matched landing pages', 'Page speed optimized for paid traffic', 'Coordinated with our organic social & SEO teams', 'Shared first-party data across channels'].map((item, i) => (
@@ -623,17 +623,17 @@ export default function SocialMediaLayout({ service }: { service: ServiceData })
               We Don&apos;t Guess Which Ad Wins.{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light ">We Test Until We Know.</span>
             </h2>
-            <p className="text-black/60 dark:text-white/60 max-w-2xl text-base">Every campaign launches with multiple creative variants running in parallel against the same audience. Underperformers get killed early; winners get scaled — usually within the first two weeks of spend.</p>
+            <p className="text-black/60 dark:text-white/60 max-w-2xl text-base">Every campaign launches with multiple creative variants running in parallel against the same audience. Underperformers get killed early; winners get scaled - usually within the first two weeks of spend.</p>
           </div>
           <div className="sm-fade rounded-2xl border border-gray-200 dark:border-white/[0.06] overflow-hidden">
             <div className="grid grid-cols-[1fr_80px_80px_100px] sm:grid-cols-[1fr_100px_100px_120px] text-[10px] text-black/60 dark:text-white/55 uppercase tracking-widest font-bold px-5 py-3 border-b border-gray-200 dark:border-white/[0.06]">
               <span>Creative Variant</span><span className="text-center">CTR</span><span className="text-center">CPA</span><span className="text-center">Status</span>
             </div>
             {[
-              { name: 'UGC Testimonial — Hook A', sub: '15 sec vertical video', ctr: '3.4%', cpa: '$14.80', status: 'SCALED', sColor: 'bg-emerald-500/20 text-emerald-500 border-emerald-500/30' },
-              { name: 'Product Demo — Static', sub: 'Single image carousel', ctr: '1.9%', cpa: '$31.20', status: 'KILLED', sColor: 'bg-gray-200 dark:bg-white/[0.06] text-black/60 dark:text-white/55 border-gray-300 dark:border-white/[0.08]' },
-              { name: 'Founder Story — Hook B', sub: '30 sec vertical video', ctr: '2.6%', cpa: '$22.10', status: 'TESTING', sColor: 'bg-vare-purple/10 text-vare-purple border-vare-purple/20' },
-              { name: 'Before/After — Carousel', sub: '4 slide carousel', ctr: '3.1%', cpa: '$16.50', status: 'SCALED', sColor: 'bg-emerald-500/20 text-emerald-500 border-emerald-500/30' },
+              { name: 'UGC Testimonial - Hook A', sub: '15 sec vertical video', ctr: '3.4%', cpa: '$14.80', status: 'SCALED', sColor: 'bg-emerald-500/20 text-emerald-500 border-emerald-500/30' },
+              { name: 'Product Demo - Static', sub: 'Single image carousel', ctr: '1.9%', cpa: '$31.20', status: 'KILLED', sColor: 'bg-gray-200 dark:bg-white/[0.06] text-black/60 dark:text-white/55 border-gray-300 dark:border-white/[0.08]' },
+              { name: 'Founder Story - Hook B', sub: '30 sec vertical video', ctr: '2.6%', cpa: '$22.10', status: 'TESTING', sColor: 'bg-vare-purple/10 text-vare-purple border-vare-purple/20' },
+              { name: 'Before/After - Carousel', sub: '4 slide carousel', ctr: '3.1%', cpa: '$16.50', status: 'SCALED', sColor: 'bg-emerald-500/20 text-emerald-500 border-emerald-500/30' },
             ].map((row, i) => (
               <div key={i} className="grid grid-cols-[1fr_80px_80px_100px] sm:grid-cols-[1fr_100px_100px_120px] items-center px-5 py-4 border-b border-gray-200 dark:border-white/[0.06] last:border-0">
                 <div className="flex items-center gap-3">
@@ -670,7 +670,7 @@ export default function SocialMediaLayout({ service }: { service: ServiceData })
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {[
-              { tag: 'TRACKING', tagColor: 'from-vare-purple/20 to-vare-purple-light/10', category: 'CONVERSION TRACKING', title: 'Why Your Meta Pixel Numbers Don\'t Match Your Real Sales', desc: 'What iOS privacy changes broke in browser-based tracking — and why Conversion API is no longer optional.', time: '8 min read' },
+              { tag: 'TRACKING', tagColor: 'from-vare-purple/20 to-vare-purple-light/10', category: 'CONVERSION TRACKING', title: 'Why Your Meta Pixel Numbers Don\'t Match Your Real Sales', desc: 'What iOS privacy changes broke in browser-based tracking - and why Conversion API is no longer optional.', time: '8 min read' },
               { tag: 'CREATIVE TESTING', tagColor: 'from-vare-pink/20 to-vare-purple/10', category: 'STRATEGY', title: 'How Many Ad Variants Should You Actually Be Testing?', desc: 'The real math behind creative testing budgets, and why testing too little is more common than testing too much.', time: '6 min read' },
               { tag: 'PLATFORM STRATEGY', tagColor: 'from-vare-purple-light/20 to-vare-purple/10', category: 'MEDIA BUYING', title: 'Meta vs. TikTok vs. LinkedIn: Where Should Your Budget Actually Go?', desc: 'A practical framework for splitting ad budget across platforms based on funnel stage and customer type.', time: '9 min read' },
             ].map((post, i) => (
@@ -706,13 +706,13 @@ export default function SocialMediaLayout({ service }: { service: ServiceData })
           </div>
           <div className="space-y-0 divide-y divide-gray-200 dark:divide-white/[0.06]">
             {[
-              { q: 'How much should I budget for paid social?', a: 'It depends on your average order value, sales cycle, and goals — but most clients see meaningful data within a $3,000 to $5,000 monthly ad spend, which is the minimum needed for the algorithm to exit the learning phase efficiently. We\'ll recommend a specific number after reviewing your numbers.' },
-              { q: 'How is this different from just boosting our posts ourselves?', a: 'Boosting a post uses minimal targeting and no real conversion tracking — it optimizes for engagement, not sales. We build full-funnel campaigns with proper audience structure, server-side tracking, and continuous creative testing, which is a fundamentally different (and far more measurable) approach.' },
-              { q: 'Do you manage the ad account, or do we need our own?', a: 'We work inside your business\'s own ad accounts — you retain full ownership of the account, pixel data, and historical performance. We never run client campaigns through a shared or agency-owned account.' },
+              { q: 'How much should I budget for paid social?', a: 'It depends on your average order value, sales cycle, and goals - but most clients see meaningful data within a $3,000 to $5,000 monthly ad spend, which is the minimum needed for the algorithm to exit the learning phase efficiently. We\'ll recommend a specific number after reviewing your numbers.' },
+              { q: 'How is this different from just boosting our posts ourselves?', a: 'Boosting a post uses minimal targeting and no real conversion tracking - it optimizes for engagement, not sales. We build full-funnel campaigns with proper audience structure, server-side tracking, and continuous creative testing, which is a fundamentally different (and far more measurable) approach.' },
+              { q: 'Do you manage the ad account, or do we need our own?', a: 'We work inside your business\'s own ad accounts - you retain full ownership of the account, pixel data, and historical performance. We never run client campaigns through a shared or agency-owned account.' },
               { q: 'How long until we see results?', a: 'Initial data typically comes in within the first 1 to 2 weeks of spend, but campaigns usually need 3 to 4 weeks to exit the learning phase and reach stable performance. Meaningful optimization compounds from there over 60 to 90 days.' },
-              { q: 'Will you create the ad creative, or do we need to provide it?', a: 'We produce ad creative — static, video, and UGC-style — as part of the engagement. If you have existing brand or product footage, we\'ll incorporate it; if not, we handle production from concept to final asset.' },
-              { q: 'What\'s a realistic ROAS to expect?', a: 'It varies significantly by industry, margin, and average order value — a realistic target for one business might be a poor result for another. We\'ll set a specific, honest benchmark based on your numbers rather than quoting an industry-wide average that may not apply to you.' },
-              { q: 'Can this work alongside our SEO or organic social engagement?', a: 'Yes, and it typically performs better when it does. Paid social drives immediate, trackable traffic while SEO and organic social build longer-term brand recognition — and shared first-party data across channels improves targeting on the paid side. Our teams coordinate directly when you run multiple engagements with us.' },
+              { q: 'Will you create the ad creative, or do we need to provide it?', a: 'We produce ad creative - static, video, and UGC-style - as part of the engagement. If you have existing brand or product footage, we\'ll incorporate it; if not, we handle production from concept to final asset.' },
+              { q: 'What\'s a realistic ROAS to expect?', a: 'It varies significantly by industry, margin, and average order value - a realistic target for one business might be a poor result for another. We\'ll set a specific, honest benchmark based on your numbers rather than quoting an industry-wide average that may not apply to you.' },
+              { q: 'Can this work alongside our SEO or organic social engagement?', a: 'Yes, and it typically performs better when it does. Paid social drives immediate, trackable traffic while SEO and organic social build longer-term brand recognition - and shared first-party data across channels improves targeting on the paid side. Our teams coordinate directly when you run multiple engagements with us.' },
             ].map((faq, i) => (
               <div key={i} className="sm-fade py-2">
                 <button onClick={() => setOpenFaq(openFaq === i ? null : i)} className="w-full flex items-center justify-between gap-4 py-5 text-left group">
@@ -743,7 +743,7 @@ export default function SocialMediaLayout({ service }: { service: ServiceData })
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light ">Start Tracking ROAS.</span>
               </h2>
               <p className="text-black/60 dark:text-white/60 max-w-xl mx-auto mb-10 text-base leading-relaxed">
-                Get a free ad account audit and see exactly where your current campaigns are leaking budget — and what fixing it could be worth.
+                Get a free ad account audit and see exactly where your current campaigns are leaking budget - and what fixing it could be worth.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center mb-10">
                 <Link href="/contact" className="px-10 py-4 bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light text-white font-bold text-sm rounded-full hover:shadow-[0_10px_40px_rgba(99,53,133,0.35)] transition-all hover:-translate-y-0.5">

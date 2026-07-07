@@ -16,7 +16,7 @@ export async function generateMetadata({
     };
   }
 
-  const title = `${item.title} — Case Study | Vareweb`;
+  const title = `${item.title} - Case Study | Vareweb`;
   const description =
     item.description && item.description.length > 10
       ? item.description

@@ -130,8 +130,8 @@ const videoTestimonials = [
 
   return (
     <>
-      <section ref={sectionRef} className="py-24 sm:py-32 relative overflow-hidden bg-gray-50 dark:bg-[#0f0820]">
-        <div className="absolute inset-0 bg-gray-50/80 dark:bg-[#0f0820]/80" />
+      <section ref={sectionRef} className="py-24 sm:py-32 relative overflow-hidden bg-gray-100 dark:bg-[#1E103D]">
+        <div className="absolute inset-0 bg-gray-50/80 dark:bg-[#1E103D]/80" />
         
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

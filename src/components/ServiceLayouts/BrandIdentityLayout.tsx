@@ -22,7 +22,7 @@ function HeroBrandGrid() {
   return (
     <div className="grid grid-cols-2 gap-4">
       {[
-        { id: 'favicon', label: 'Favicon', size: 'w-8 h-8', shape: 'rounded-md', desc: '32×32px — scaled down for browser tab', mark: 'w-8 h-8 rounded-md' },
+        { id: 'favicon', label: 'Favicon', size: 'w-8 h-8', shape: 'rounded-md', desc: '32×32px - scaled down for browser tab', mark: 'w-8 h-8 rounded-md' },
         { id: 'avatar', label: 'Social Avatar', size: 'w-16 h-16', shape: 'rounded-full', desc: 'Profile image across all platforms', mark: 'w-16 h-16 rounded-full' },
         { id: 'card', label: 'Business Card', size: 'w-6 h-6', shape: 'rounded-sm', desc: 'Print-ready at 3.5×2in, 300dpi', mark: 'w-6 h-6 rounded-sm' },
         { id: 'sign', label: 'Signage', size: 'w-7 h-7', shape: 'rounded-sm', desc: 'Scaled to physical display sizes', mark: 'w-7 h-7 rounded-sm' },
@@ -154,11 +154,11 @@ export default function BrandIdentityLayout({ service }: { service: ServiceData 
                   <span className="text-black/60 dark:text-white/60">2026</span>
                 </span>
               </div>
-              <h1 className="bi-fade text-[clamp(2.2rem,5vw,4rem)] font-black text-black dark:text-white leading-[1.08] mb-8">
-                A Logo Isn&apos;t a Brand.<br /><span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light">A System Is.</span>
+              <h1 className="bi-fade text-[clamp(2rem,4vw,3rem)] font-black text-black dark:text-white leading-[1.08] mb-8">
+                A Logo Isn&apos;t a Brand. <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light">A System Is.</span>
               </h1>
               <p className="bi-fade text-black/60 dark:text-white/45 text-lg leading-[1.75] mb-10 max-w-[520px]">
-                Brand identity built as a complete, usable system — logo, color, typography, and the rules to apply them consistently across your website, social presence, business cards, flyers, and everything in between.
+                Brand identity built as a complete, usable system - logo, color, typography, and the rules to apply them consistently across your website, social presence, business cards, flyers, and everything in between.
               </p>
               <div className="bi-fade flex flex-wrap gap-4 mb-14">
                 <Link href="/contact" className="px-8 py-4 bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light text-white font-bold text-sm rounded-full hover:shadow-[0_10px_40px_rgba(99,53,133,0.35)] transition-all hover:-translate-y-0.5">Start Your Brand Project</Link>
@@ -166,7 +166,7 @@ export default function BrandIdentityLayout({ service }: { service: ServiceData 
               </div>
               <div className="bi-fade flex flex-wrap items-end gap-8 sm:gap-12">
                 {[{v:'95+',l:'Brand identities designed'},{v:'100%',l:'Original, ownable design'},{v:'Print + Digital',l:'One consistent system'}].map((s,i) => (
-                  <div key={i}><div className="text-[1.4rem] md:text-[2rem] font-black text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light leading-none">{s.v}</div><div className="text-black/60 dark:text-white/55 text-xs mt-1.5">{s.l}</div></div>
+                  <div key={i}><div className="text-[1.4rem] md:text-[1.6rem] font-black text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">{s.v}</div><div className="text-black/60 dark:text-white/55 text-xs mt-1.5">{s.l}</div></div>
                 ))}
               </div>
             </div>
@@ -200,7 +200,7 @@ export default function BrandIdentityLayout({ service }: { service: ServiceData 
             <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">
               Does Your Brand <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Actually Look Like One Brand?</span>
             </h2>
-            <p className="text-black/60 dark:text-white/60 mt-4 max-w-xl mx-auto">Check each touchpoint honestly. A brand system exists to make every answer &ldquo;Consistent&rdquo; — without having to think about it.</p>
+            <p className="text-black/60 dark:text-white/60 mt-4 max-w-xl mx-auto">Check each touchpoint honestly. A brand system exists to make every answer &ldquo;Consistent&rdquo; - without having to think about it.</p>
           </div>
           <div className="bi-fade"><BrandConsistencyChecker /></div>
         </div>
@@ -216,15 +216,15 @@ export default function BrandIdentityLayout({ service }: { service: ServiceData 
             <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">The Six Ways <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Brand Identity Quietly Falls Apart</span></h2>
           </div>
           <div className="bi-fade rounded-xl border-l-2 border-vare-purple/30 bg-gray-100 dark:bg-white/[0.03] p-5 mb-10 max-w-2xl">
-            <p className="text-black/75 dark:text-white/65 text-base leading-[1.7]">Most brand problems aren&apos;t about the logo being bad — they&apos;re about there being no real system behind it, so every new piece of collateral gets improvised separately, and the brand looks like five different businesses depending on where you encounter it.</p>
+            <p className="text-black/75 dark:text-white/65 text-base leading-[1.7]">Most brand problems aren&apos;t about the logo being bad - they&apos;re about there being no real system behind it, so every new piece of collateral gets improvised separately, and the brand looks like five different businesses depending on where you encounter it.</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {[
-              {n:'Pain Point 01',t:'A Logo With No System Around It',d:'A single logo file with no defined color palette, typography, or usage rules — meaning every new piece of design starts from scratch with no real guidance.',fix:'Build the full system alongside the logo',fixd:' — color, type, spacing, and usage rules — not just a standalone mark.'},
+              {n:'Pain Point 01',t:'A Logo With No System Around It',d:'A single logo file with no defined color palette, typography, or usage rules - meaning every new piece of design starts from scratch with no real guidance.',fix:'Build the full system alongside the logo',fixd:' - color, type, spacing, and usage rules - not just a standalone mark.'},
               {n:'Pain Point 02',t:'Looks Like a Different Business in Every Place',d:'The website, Instagram, business card, and storefront sign all feel like they belong to unrelated companies, because no one has ever applied the brand consistently across them.',fix:'Apply one system everywhere',fixd:', so the brand is instantly recognizable whether someone sees it online or in person.'},
-              {n:'Pain Point 03',t:'A Logo That Breaks Down at Small Sizes',d:'Looks fine on a homepage hero, but turns into an illegible smudge as a favicon or social avatar — because it was never actually designed with scale in mind.',fix:'Design and test the mark at every real size',fixd:' it will actually appear at, from favicon to building signage.'},
-              {n:'Pain Point 04',t:'Every New Freelancer Reinvents the Brand',d:'With no documented guidelines, every new designer, printer, or contractor makes their own interpretation of the brand — and the inconsistency compounds with every new hire.',fix:'Deliver real, documented brand guidelines',fixd:', so anyone working on the brand has a single source of truth to follow.'},
-              {n:'Pain Point 05',t:'The Brand Doesn\'t Match What You Actually Charge',d:'A premium service priced accordingly, represented by a visual identity that reads as generic or budget — actively working against the positioning instead of reinforcing it.',fix:'Design the visual identity to match your actual positioning',fixd:', so the brand reinforces what you charge instead of undercutting it.'},
+              {n:'Pain Point 03',t:'A Logo That Breaks Down at Small Sizes',d:'Looks fine on a homepage hero, but turns into an illegible smudge as a favicon or social avatar - because it was never actually designed with scale in mind.',fix:'Design and test the mark at every real size',fixd:' it will actually appear at, from favicon to building signage.'},
+              {n:'Pain Point 04',t:'Every New Freelancer Reinvents the Brand',d:'With no documented guidelines, every new designer, printer, or contractor makes their own interpretation of the brand - and the inconsistency compounds with every new hire.',fix:'Deliver real, documented brand guidelines',fixd:', so anyone working on the brand has a single source of truth to follow.'},
+              {n:'Pain Point 05',t:'The Brand Doesn\'t Match What You Actually Charge',d:'A premium service priced accordingly, represented by a visual identity that reads as generic or budget - actively working against the positioning instead of reinforcing it.',fix:'Design the visual identity to match your actual positioning',fixd:', so the brand reinforces what you charge instead of undercutting it.'},
               {n:'Pain Point 06',t:'Print and Digital Designed as Two Separate Problems',d:'The website brand and the flyer, business card, or storefront brand come from completely different design processes, so they never quite match when seen side by side.',fix:'Design print and digital from the same system',fixd:', so a flyer and the homepage are obviously the same brand.'},
             ].map((p,i) => (
               <div key={i} className="bi-fade rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-white dark:bg-white/[0.02] p-6">
@@ -251,10 +251,10 @@ export default function BrandIdentityLayout({ service }: { service: ServiceData 
               </span>
               <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15] mb-6">A Brand Is What People Recognize <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Without Reading Your Name</span></h2>
               <div className="rounded-xl border-l-2 border-vare-purple/30 bg-gray-100 dark:bg-white/[0.03] p-5 mb-6">
-                <p className="text-black/75 dark:text-white/65 text-base leading-[1.7]">A genuinely strong brand identity should be recognizable from color and shape alone, before anyone reads the business name — which only happens when every touchpoint consistently uses the same system, not just the logo.</p>
+                <p className="text-black/75 dark:text-white/65 text-base leading-[1.7]">A genuinely strong brand identity should be recognizable from color and shape alone, before anyone reads the business name - which only happens when every touchpoint consistently uses the same system, not just the logo.</p>
               </div>
-              <p className="text-black/65 dark:text-white/60 text-base leading-[1.75] mb-4">Most brand identity work stops at the logo, treating everything else — the website, the social presence, the print materials — as separate design problems to solve later, by whoever happens to be doing that piece of work. That&apos;s how brands end up inconsistent: not from one bad decision, but from dozens of disconnected ones made without a shared system to follow.</p>
-              <p className="text-black/65 dark:text-white/60 text-base leading-[1.75]">We design the full system from the start — logo, color, typography, imagery direction, and documented usage rules — so every future piece of collateral, whether it&apos;s a homepage or a flyer for a local event, comes from the same source instead of being reinvented.</p>
+              <p className="text-black/65 dark:text-white/60 text-base leading-[1.75] mb-4">Most brand identity work stops at the logo, treating everything else - the website, the social presence, the print materials - as separate design problems to solve later, by whoever happens to be doing that piece of work. That&apos;s how brands end up inconsistent: not from one bad decision, but from dozens of disconnected ones made without a shared system to follow.</p>
+              <p className="text-black/65 dark:text-white/60 text-base leading-[1.75]">We design the full system from the start - logo, color, typography, imagery direction, and documented usage rules - so every future piece of collateral, whether it&apos;s a homepage or a flyer for a local event, comes from the same source instead of being reinvented.</p>
             </div>
             <div className="bi-fade">
               <div className="rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02] overflow-hidden">
@@ -287,7 +287,7 @@ export default function BrandIdentityLayout({ service }: { service: ServiceData 
               <span className="w-2 h-2 rounded-full bg-vare-pink" /><span className="text-vare-pink">Proof It Actually Works As a System</span>
             </span>
             <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">The Same Mark, <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Holding Up Everywhere It Appears</span></h2>
-            <p className="text-black/60 dark:text-white/60 mt-4">Not just a logo on a white background — the same identity tested across every real context it actually needs to work in.</p>
+            <p className="text-black/60 dark:text-white/60 mt-4">Not just a logo on a white background - the same identity tested across every real context it actually needs to work in.</p>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
             {[
@@ -323,8 +323,8 @@ export default function BrandIdentityLayout({ service }: { service: ServiceData 
             {[
               {code:'LGO',t:'Logo Design',d:'An original mark designed at every scale it needs to work at, with primary, secondary, and icon-only variants delivered.'},
               {code:'SYS',t:'Color & Typography System',d:'A defined color palette and type system built for both screen and print, with clear rules for how and where each applies.'},
-              {code:'GDL',t:'Brand Guidelines Document',d:'A documented reference covering logo usage, color, type, spacing, and tone — the single source of truth for anyone working on the brand.'},
-              {code:'DIG',t:'Digital Brand Assets',d:'Website-ready brand assets, social media templates and avatars, and email signature design — your digital presence covered.'},
+              {code:'GDL',t:'Brand Guidelines Document',d:'A documented reference covering logo usage, color, type, spacing, and tone - the single source of truth for anyone working on the brand.'},
+              {code:'DIG',t:'Digital Brand Assets',d:'Website-ready brand assets, social media templates and avatars, and email signature design - your digital presence covered.'},
               {code:'PRT',t:'Print Collateral',d:'Business cards, flyers, signage, and other print materials designed from the same system as your digital brand.'},
               {code:'FIL',t:'Full Production File Delivery',d:'Vector source files and every format you\'ll actually need, so the brand is yours to use anywhere without coming back for a re-export.'},
             ].map((c,i) => (
@@ -350,9 +350,9 @@ export default function BrandIdentityLayout({ service }: { service: ServiceData 
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {[
-              {tag:'New Brand',t:'Brand Identity From Scratch',d:'Starting with nothing — building the full identity for a new business or product launch.',bullets:['Logo design & full visual system','Brand guidelines document','Core digital & print collateral','Naming & positioning support available'],stat:'4–6 wks',statl:'avg. timeline'},
+              {tag:'New Brand',t:'Brand Identity From Scratch',d:'Starting with nothing - building the full identity for a new business or product launch.',bullets:['Logo design & full visual system','Brand guidelines document','Core digital & print collateral','Naming & positioning support available'],stat:'4–6 wks',statl:'avg. timeline'},
               {tag:'Refresh',t:'Brand Refresh',d:'The core identity still works, but it needs modernizing without losing existing brand recognition.',bullets:['Logo refinement, not reinvention','Updated color & type system','Refreshed guidelines document','Existing collateral re-aligned'],stat:'2–4 wks',statl:'avg. timeline'},
-              {tag:'Rebrand',t:'Full Rebrand',d:'A genuine repositioning — new name, new identity, new system, replacing the brand entirely.',bullets:['Complete identity from scratch','Full digital & print collateral suite','Brand rollout & transition plan','Comprehensive guidelines document'],stat:'6–10 wks',statl:'avg. timeline'},
+              {tag:'Rebrand',t:'Full Rebrand',d:'A genuine repositioning - new name, new identity, new system, replacing the brand entirely.',bullets:['Complete identity from scratch','Full digital & print collateral suite','Brand rollout & transition plan','Comprehensive guidelines document'],stat:'6–10 wks',statl:'avg. timeline'},
             ].map((c,i) => (
               <div key={i} className="bi-fade rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-white dark:bg-white/[0.02] p-6 flex flex-col">
                 <span className="text-vare-purple text-xs font-bold uppercase tracking-[0.15em] mb-3">{c.tag}</span>
@@ -378,7 +378,7 @@ export default function BrandIdentityLayout({ service }: { service: ServiceData 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
             {[
               {n:'01 / Discover',t:'Brand Strategy & Positioning',d:'Understanding your business, audience, and competitors before any visual direction gets explored.'},
-              {n:'02 / Design',t:'Logo & Visual System',d:'Logo concepts developed alongside the broader color, type, and visual system — never the logo in isolation.'},
+              {n:'02 / Design',t:'Logo & Visual System',d:'Logo concepts developed alongside the broader color, type, and visual system - never the logo in isolation.'},
               {n:'03 / Document',t:'Guidelines & Collateral',d:'Brand guidelines documented, then applied across core digital and print collateral to prove the system works.'},
               {n:'04 / Deliver',t:'Full File Delivery',d:'Every production file and format delivered, so the brand is ready to use everywhere it needs to appear.'},
             ].map((s,i) => (
@@ -428,7 +428,7 @@ export default function BrandIdentityLayout({ service }: { service: ServiceData 
                   </div>
                   <div className="pt-4 border-t border-gray-100 dark:border-white/[0.04]">
                     <p className="text-black/60 dark:text-white/55 text-[13px] italic leading-[1.6]">{cs.q}</p>
-                    <p className="text-black/55 dark:text-white/45 text-xs mt-2">— {cs.qa}</p>
+                    <p className="text-black/55 dark:text-white/45 text-xs mt-2">- {cs.qa}</p>
                   </div>
                 </div>
               </div>
@@ -450,11 +450,11 @@ export default function BrandIdentityLayout({ service }: { service: ServiceData 
           </div>
           <div className="divide-y divide-gray-200 dark:divide-white/[0.06]">
             {[
-              {q:'Do I just need a logo, or do I need a full brand identity?',a:'If you only ever need one image in one context, a logo alone might be enough. But almost every business eventually needs a website, social presence, business cards, and other materials — and without a system behind the logo, each of those gets designed inconsistently. A full identity costs more upfront but avoids that fragmentation.'},
-              {q:'Can you design flyers and business cards, or just digital assets?',a:'Both — print collateral like flyers, business cards, and signage is designed from the same brand system as your digital assets, so everything matches whether someone encounters your brand online or in person.'},
-              {q:'We already have a logo we like — can you build the system around it?',a:'Often, yes. If the existing logo is fundamentally sound, we can build the color system, typography, guidelines, and collateral around it rather than redesigning the mark itself. If the logo has real structural issues, we\'ll tell you honestly before recommending that path.'},
-              {q:'What file formats do we actually get?',a:'Vector source files (AI, EPS, SVG) along with web-ready PNG and print-ready PDF exports in every color variant you\'ll need — so you\'re never stuck unable to use the logo in a format a printer or platform requires.'},
-              {q:'How is a brand refresh different from a full rebrand?',a:'A refresh modernizes and tightens an identity that\'s fundamentally working, preserving existing brand recognition. A full rebrand replaces the identity entirely, usually alongside a genuine business repositioning — a bigger, more disruptive undertaking that\'s only worth it when the existing brand is actively working against you.'},
+              {q:'Do I just need a logo, or do I need a full brand identity?',a:'If you only ever need one image in one context, a logo alone might be enough. But almost every business eventually needs a website, social presence, business cards, and other materials - and without a system behind the logo, each of those gets designed inconsistently. A full identity costs more upfront but avoids that fragmentation.'},
+              {q:'Can you design flyers and business cards, or just digital assets?',a:'Both - print collateral like flyers, business cards, and signage is designed from the same brand system as your digital assets, so everything matches whether someone encounters your brand online or in person.'},
+              {q:'We already have a logo we like - can you build the system around it?',a:'Often, yes. If the existing logo is fundamentally sound, we can build the color system, typography, guidelines, and collateral around it rather than redesigning the mark itself. If the logo has real structural issues, we\'ll tell you honestly before recommending that path.'},
+              {q:'What file formats do we actually get?',a:'Vector source files (AI, EPS, SVG) along with web-ready PNG and print-ready PDF exports in every color variant you\'ll need - so you\'re never stuck unable to use the logo in a format a printer or platform requires.'},
+              {q:'How is a brand refresh different from a full rebrand?',a:'A refresh modernizes and tightens an identity that\'s fundamentally working, preserving existing brand recognition. A full rebrand replaces the identity entirely, usually alongside a genuine business repositioning - a bigger, more disruptive undertaking that\'s only worth it when the existing brand is actively working against you.'},
               {q:'Do you handle printing the physical materials too?',a:'We deliver print-ready files and can recommend trusted printers, but the print production itself is typically handled by a local or specialized printer rather than us directly.'},
             ].map((faq,i) => (
               <div key={i} className="bi-fade">

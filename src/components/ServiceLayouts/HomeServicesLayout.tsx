@@ -63,11 +63,11 @@ export default function HomeServicesLayout({ service }: { service: ServiceData }
                   <span className="text-black/60 dark:text-white/60">2026</span>
                 </span>
               </div>
-              <h1 className="hs-fade text-[clamp(2.2rem,5vw,4rem)] font-black text-black dark:text-white leading-[1.08] mb-8">
-                SEO Built for<br /><span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light ">When Someone Needs You Right Now</span>
+              <h1 className="hs-fade text-[clamp(2rem,4vw,3rem)] font-black text-black dark:text-white leading-[1.08] mb-8">
+                SEO Built for <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light ">When Someone Needs You Right Now</span>
               </h1>
               <p className="hs-fade text-black/60 dark:text-white/45 text-lg leading-[1.75] mb-10 max-w-[520px]">
-                Local SEO for HVAC, plumbing, and roofing companies built around how homeowners actually search — &ldquo;emergency plumber near me,&rdquo; not &ldquo;plumbing services.&rdquo; We get you into the map pack and the phone ringing, not just into a ranking report.
+                Local SEO for HVAC, plumbing, and roofing companies built around how homeowners actually search - &ldquo;emergency plumber near me,&rdquo; not &ldquo;plumbing services.&rdquo; We get you into the map pack and the phone ringing, not just into a ranking report.
               </p>
               <div className="hs-fade flex flex-wrap gap-4 mb-14">
                 <Link href="/contact" className="px-8 py-4 bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light text-white font-bold text-sm rounded-full hover:shadow-[0_10px_40px_rgba(99,53,133,0.35)] transition-all hover:-translate-y-0.5">Get a Free Local SEO Audit</Link>
@@ -170,7 +170,7 @@ export default function HomeServicesLayout({ service }: { service: ServiceData }
                     <div className="mt-6 p-5 rounded-xl bg-gradient-to-r from-vare-purple/5 to-vare-pink/5 dark:from-vare-purple/10 dark:to-vare-pink/10 border border-vare-purple/15 text-center">
                       <p className="text-black dark:text-white font-bold text-sm mb-1">6 issues found across 3 categories</p>
                       <p className="text-black/60 dark:text-white/55 text-xs mb-4">Coverage · Responsiveness · Reputation</p>
-                      <Link href="/contact" className="inline-flex px-6 py-2.5 bg-gradient-to-r from-vare-purple to-vare-pink text-white text-xs font-bold rounded-full hover:shadow-lg transition-all">Get Your Real Audit — Free</Link>
+                      <Link href="/contact" className="inline-flex px-6 py-2.5 bg-gradient-to-r from-vare-purple to-vare-pink text-white text-xs font-bold rounded-full hover:shadow-lg transition-all">Get Your Real Audit - Free</Link>
                     </div>
                   )}
                 </div>
@@ -188,16 +188,16 @@ export default function HomeServicesLayout({ service }: { service: ServiceData }
               <span className="w-2 h-2 rounded-full bg-vare-pink" /><span className="text-vare-pink">The Real Problems</span>
             </span>
             <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">The Six Ways{' '}<span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light ">Home Service Companies Lose Jobs to Competitors</span></h2>
-            <p className="text-black/60 dark:text-white/60 mt-4">Not generic SEO advice — the specific, recurring problems we find on nearly every HVAC, plumbing, and roofing audit.</p>
+            <p className="text-black/60 dark:text-white/60 mt-4">Not generic SEO advice - the specific, recurring problems we find on nearly every HVAC, plumbing, and roofing audit.</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {[
-              {n:'Pain Point 01',t:'Missed Calls Quietly Killing Rankings Too',d:'A missed call isn\'t just a lost job — call answer rate and response time are engagement signals Google\'s local algorithm factors into who it shows next time.',fix:'Implement call tracking',fixd:'and missed-call follow-up so every lead gets captured and every signal stays strong.'},
-              {n:'Pain Point 02',t:'One Homepage Covering a Fifteen-Town Service Area',d:'A contractor serving fifteen towns with a single generic homepage is invisible in local search results everywhere except the town their address sits in.',fix:'Build a dedicated page per service area',fixd:', each with local content and signals — not a thin city name swapped into a template.'},
-              {n:'Pain Point 03',t:'Scrambling for Content Every Time the Season Hits',d:'AC searches spike every summer, heating every winter, roof inspections every spring — and most contractors only start building content once demand has already arrived.',fix:'Build seasonal pages months ahead',fixd:', so you\'re already ranking when the weather — and the searches — actually hit.'},
-              {n:'Pain Point 04',t:'Emergency Searches Going to Competitors Instead',d:'"AC not cooling," "burst pipe," "roof leak now" are the highest-intent searches in the entire trade — and most sites have no page built to capture them at all.',fix:'Build dedicated emergency-service pages',fixd:'with click-to-call front and center, optimized for urgent search intent.'},
-              {n:'Pain Point 05',t:'Zero Visual Proof of Real Work',d:'Letting a stranger into your home or onto your roof requires trust — and a site with no real job photos, just stock images, doesn\'t build any.',fix:'Build a real before/after job gallery',fixd:'tied to service pages, since visual proof converts better than any amount of copy.'},
-              {n:'Pain Point 06',t:'Reviews Stuck at Twelve From Three Years Ago',d:'Map-pack ranking weighs review volume and recency heavily — a dozen old reviews look weaker than fifty recent ones, even with a similar star rating.',fix:'Run a consistent post-job review request',fixd:'system, so review velocity stays strong instead of stalling out.'},
+              {n:'Pain Point 01',t:'Missed Calls Quietly Killing Rankings Too',d:'A missed call isn\'t just a lost job - call answer rate and response time are engagement signals Google\'s local algorithm factors into who it shows next time.',fix:'Implement call tracking',fixd:'and missed-call follow-up so every lead gets captured and every signal stays strong.'},
+              {n:'Pain Point 02',t:'One Homepage Covering a Fifteen-Town Service Area',d:'A contractor serving fifteen towns with a single generic homepage is invisible in local search results everywhere except the town their address sits in.',fix:'Build a dedicated page per service area',fixd:', each with local content and signals - not a thin city name swapped into a template.'},
+              {n:'Pain Point 03',t:'Scrambling for Content Every Time the Season Hits',d:'AC searches spike every summer, heating every winter, roof inspections every spring - and most contractors only start building content once demand has already arrived.',fix:'Build seasonal pages months ahead',fixd:', so you\'re already ranking when the weather - and the searches - actually hit.'},
+              {n:'Pain Point 04',t:'Emergency Searches Going to Competitors Instead',d:'"AC not cooling," "burst pipe," "roof leak now" are the highest-intent searches in the entire trade - and most sites have no page built to capture them at all.',fix:'Build dedicated emergency-service pages',fixd:'with click-to-call front and center, optimized for urgent search intent.'},
+              {n:'Pain Point 05',t:'Zero Visual Proof of Real Work',d:'Letting a stranger into your home or onto your roof requires trust - and a site with no real job photos, just stock images, doesn\'t build any.',fix:'Build a real before/after job gallery',fixd:'tied to service pages, since visual proof converts better than any amount of copy.'},
+              {n:'Pain Point 06',t:'Reviews Stuck at Twelve From Three Years Ago',d:'Map-pack ranking weighs review volume and recency heavily - a dozen old reviews look weaker than fifty recent ones, even with a similar star rating.',fix:'Run a consistent post-job review request',fixd:'system, so review velocity stays strong instead of stalling out.'},
             ].map((p,i) => (
               <div key={i} className="hs-fade rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-white dark:bg-white/[0.02] p-6">
                 <span className="inline-flex px-3 py-1 rounded-full bg-vare-purple/10 text-vare-purple text-[10px] font-bold uppercase tracking-wider mb-4">{p.n}</span>
@@ -222,7 +222,7 @@ export default function HomeServicesLayout({ service }: { service: ServiceData }
                 <span className="w-2 h-2 rounded-full bg-vare-purple" /><span className="text-vare-purple">Our Approach</span>
               </span>
               <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15] mb-6">Nobody Searches &ldquo;HVAC Services.&rdquo;{' '}<span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light ">They Search &ldquo;Why Is My AC Leaking Water.&rdquo;</span></h2>
-              <p className="text-black/65 dark:text-white/60 text-base leading-[1.75] mb-4">Most home services SEO is built around the keywords a business owner would use to describe themselves — not the words an actual homeowner types in a panic at 9pm. That mismatch is why so many contractor sites rank for nothing that actually generates a phone call.</p>
+              <p className="text-black/65 dark:text-white/60 text-base leading-[1.75] mb-4">Most home services SEO is built around the keywords a business owner would use to describe themselves - not the words an actual homeowner types in a panic at 9pm. That mismatch is why so many contractor sites rank for nothing that actually generates a phone call.</p>
               <p className="text-black/65 dark:text-white/60 text-base leading-[1.75]">We build around real search behavior instead: emergency intent, symptom-level searches (&ldquo;water heater making noise,&rdquo; &ldquo;AC blowing warm air&rdquo;), and hyperlocal service-area coverage. Combined with a map-pack strategy built on real review velocity and call tracking, that&apos;s what turns rankings into booked jobs instead of just traffic.</p>
             </div>
             <div className="hs-fade">
@@ -257,13 +257,13 @@ export default function HomeServicesLayout({ service }: { service: ServiceData }
                 <span className="w-2 h-2 rounded-full bg-vare-purple" /><span className="text-vare-purple">Local Coverage &amp; Trust</span>
               </span>
               <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15] mb-6">Map-Pack Ranking Is Built{' '}<span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light ">From the Ground Up, Not the Top Down</span></h2>
-              <p className="text-black/65 dark:text-white/60 text-base leading-[1.75] mb-8">The businesses that dominate the map pack for &ldquo;near me&rdquo; searches didn&apos;t get there with one strong homepage — they built genuine local presence and trust signals across every town they serve, backed by proof real customers can verify.</p>
+              <p className="text-black/65 dark:text-white/60 text-base leading-[1.75] mb-8">The businesses that dominate the map pack for &ldquo;near me&rdquo; searches didn&apos;t get there with one strong homepage - they built genuine local presence and trust signals across every town they serve, backed by proof real customers can verify.</p>
               <div className="space-y-5">
                 {[
                   {code:'GBP',t:'Google Business Profile Optimization',d:'Categories, service areas, and posting cadence tuned specifically for map-pack ranking.'},
                   {code:'LIC',t:'License & Insurance Credibility',d:'Licensing, insurance, and certification signals built prominently into the site, not buried on a footer link.'},
                   {code:'SCH',t:'LocalBusiness & Service Schema',d:'Structured data marking up service areas, hours, and emergency availability for rich local results.'},
-                  {code:'RVW',t:'Review Velocity & Response',d:'A steady, current stream of reviews with timely responses — both factored directly into local ranking.'},
+                  {code:'RVW',t:'Review Velocity & Response',d:'A steady, current stream of reviews with timely responses - both factored directly into local ranking.'},
                 ].map((item,i) => (
                   <div key={i} className="flex items-start gap-3">
                     <div className="w-8 h-8 rounded-full bg-vare-purple/10 flex items-center justify-center flex-shrink-0"><span className="text-[8px] font-black text-vare-purple">{item.code}</span></div>
@@ -303,12 +303,12 @@ export default function HomeServicesLayout({ service }: { service: ServiceData }
               <span className="w-2 h-2 rounded-full bg-vare-pink" /><span className="text-vare-pink">What&apos;s Included</span>
             </span>
             <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">A Complete{' '}<span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light ">Home Services SEO Engagement</span></h2>
-            <p className="text-black/60 dark:text-white/60 mt-4">Local technical work, content, and reputation — the three pillars that actually move rankings and booked jobs.</p>
+            <p className="text-black/60 dark:text-white/60 mt-4">Local technical work, content, and reputation - the three pillars that actually move rankings and booked jobs.</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {[
               {code:'GBP',t:'Google Business Profile & Map Pack',d:'Full GBP optimization and local citation building targeting the map-pack visibility that drives the highest-intent calls.'},
-              {code:'SVC',t:'Service Area Page Build-Out',d:'A dedicated, locally-relevant page for every town and neighborhood you actually serve — not a thin template swap.'},
+              {code:'SVC',t:'Service Area Page Build-Out',d:'A dedicated, locally-relevant page for every town and neighborhood you actually serve - not a thin template swap.'},
               {code:'EMR',t:'Emergency & Urgent-Intent Pages',d:'Dedicated pages built around urgent search behavior, with click-to-call and availability front and center.'},
               {code:'SSN',t:'Seasonal Content Calendar',d:'AC, heating, and roofing content built months ahead of seasonal demand spikes, not scrambled together during them.'},
               {code:'RVW',t:'Review Generation & Reputation',d:'A consistent post-job review request system, with response management across Google and trade-specific directories.'},
@@ -336,7 +336,7 @@ export default function HomeServicesLayout({ service }: { service: ServiceData }
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {[
-              {tag:'Seasonal Demand',t:'HVAC Contractors',d:'The most seasonally volatile trade in home services — summer AC and winter heating demand each need their own content ahead of time.',bullets:['Seasonal AC & heating content calendar','Emergency "no cooling/heating" pages','Maintenance plan & membership SEO','Brand-specific repair content'],stat:'+45%',statl:'avg. booked job rate'},
+              {tag:'Seasonal Demand',t:'HVAC Contractors',d:'The most seasonally volatile trade in home services - summer AC and winter heating demand each need their own content ahead of time.',bullets:['Seasonal AC & heating content calendar','Emergency "no cooling/heating" pages','Maintenance plan & membership SEO','Brand-specific repair content'],stat:'+45%',statl:'avg. booked job rate'},
               {tag:'Always-On Emergency',t:'Plumbing Companies',d:'Plumbing emergencies happen year-round, making 24/7 availability and emergency-page strategy the top priority.',bullets:['24/7 emergency page optimization','Symptom-based content (leaks, clogs, noise)','Call tracking & missed-call follow-up','Service-area page expansion'],stat:'3x',statl:'faster lead response'},
               {tag:'High-Trust, High-Ticket',t:'Roofing Contractors',d:'Higher-ticket, lower-frequency jobs mean trust signals and visual proof matter more than almost any other trade.',bullets:['Before/after job photo galleries','Storm damage & insurance-claim content','Manufacturer certification display','Financing & estimate-focused CTAs'],stat:'+95%',statl:'qualified estimate requests'},
             ].map((c,i) => (
@@ -344,7 +344,7 @@ export default function HomeServicesLayout({ service }: { service: ServiceData }
                 <span className="text-vare-purple text-xs font-bold uppercase tracking-[0.15em] mb-3">{c.tag}</span>
                 <h3 className="text-black dark:text-white font-bold text-base mb-2">{c.t}</h3>
                 <p className="text-black/60 dark:text-white/60 text-[13px] leading-[1.6] mb-5">{c.d}</p>
-                <ul className="space-y-2 mb-6 flex-1">{c.bullets.map((b,j) => <li key={j} className="flex items-start gap-2 text-xs text-black/70 dark:text-white/60"><span className="mt-1 text-black/20 dark:text-white/15">—</span>{b}</li>)}</ul>
+                <ul className="space-y-2 mb-6 flex-1">{c.bullets.map((b,j) => <li key={j} className="flex items-start gap-2 text-xs text-black/70 dark:text-white/60"><span className="mt-1 text-black/20 dark:text-white/15">-</span>{b}</li>)}</ul>
                 <div className="mt-auto pt-4 border-t border-gray-100 dark:border-white/[0.04]"><span className="text-vare-purple text-lg font-black">{c.stat}</span><span className="text-black/55 dark:text-white/50 text-xs ml-1.5">{c.statl}</span></div>
               </div>
             ))}
@@ -415,7 +415,7 @@ export default function HomeServicesLayout({ service }: { service: ServiceData }
                   </div>
                   <div className="pt-4 border-t border-gray-100 dark:border-white/[0.04]">
                     <p className="text-black/60 dark:text-white/55 text-[13px]  leading-[1.6]">{cs.q}</p>
-                    <p className="text-black/55 dark:text-white/45 text-xs mt-2">— {cs.qa}</p>
+                    <p className="text-black/55 dark:text-white/45 text-xs mt-2">- {cs.qa}</p>
                   </div>
                 </div>
               </div>
@@ -434,7 +434,7 @@ export default function HomeServicesLayout({ service }: { service: ServiceData }
                 <span className="w-2 h-2 rounded-full bg-vare-purple" /><span className="text-vare-purple">Connected to Follow-Up</span>
               </span>
               <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15] mb-6">Ranking Higher Only Matters{' '}<span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light ">If the Call Gets Answered</span></h2>
-              <p className="text-black/65 dark:text-white/60 text-base leading-[1.75] mb-8">SEO can get the phone to ring, but a missed call still loses the job — and quietly weakens the engagement signals your rankings depend on. We coordinate directly with our GHL automation team so every call and form fill gets instant follow-up, even after hours.</p>
+              <p className="text-black/65 dark:text-white/60 text-base leading-[1.75] mb-8">SEO can get the phone to ring, but a missed call still loses the job - and quietly weakens the engagement signals your rankings depend on. We coordinate directly with our GHL automation team so every call and form fill gets instant follow-up, even after hours.</p>
               <div className="space-y-3">
                 {['Call tracking tied to ranking & ad performance','Missed-call text-back automation available','Coordinated with our GHL automation team','Shared reporting across SEO and follow-up'].map((item,i) => (
                   <div key={i} className="flex items-center gap-3"><CheckCircle className="w-4 h-4 text-vare-purple flex-shrink-0" /><span className="text-black/65 dark:text-white/55 text-sm">{item}</span></div>
@@ -475,12 +475,12 @@ export default function HomeServicesLayout({ service }: { service: ServiceData }
           </div>
           <div className="divide-y divide-gray-200 dark:divide-white/[0.06]">
             {[
-              {q:'How is home services SEO different from regular local SEO?',a:'Home services has unique patterns generic local SEO doesn\'t account for — emergency search intent, severe seasonality, and trust deficits unique to letting a stranger into your home. We build specifically around those rather than a generic local-business playbook.'},
-              {q:'We serve a lot of towns — do we need a page for every one of them?',a:'Generally yes, if you\'re actually generating business there. A single page per town with genuinely local content outperforms one generic page trying to rank everywhere, and we prioritize build-out based on where your actual job volume is highest.'},
+              {q:'How is home services SEO different from regular local SEO?',a:'Home services has unique patterns generic local SEO doesn\'t account for - emergency search intent, severe seasonality, and trust deficits unique to letting a stranger into your home. We build specifically around those rather than a generic local-business playbook.'},
+              {q:'We serve a lot of towns - do we need a page for every one of them?',a:'Generally yes, if you\'re actually generating business there. A single page per town with genuinely local content outperforms one generic page trying to rank everywhere, and we prioritize build-out based on where your actual job volume is highest.'},
               {q:'How far ahead do you build seasonal content?',a:'Typically 8 to 12 weeks ahead of peak demand, since content needs time to get indexed and start ranking before the season\'s actual search volume arrives. We build a calendar around your trade\'s specific seasonal pattern.'},
-              {q:'Can you help with our Google reviews?',a:'Yes — we build a consistent, automated post-job review request system and help with response management. We never generate fake reviews or pay for them; the strategy is making it easy for real, satisfied customers to leave one.'},
+              {q:'Can you help with our Google reviews?',a:'Yes - we build a consistent, automated post-job review request system and help with response management. We never generate fake reviews or pay for them; the strategy is making it easy for real, satisfied customers to leave one.'},
               {q:'How long before we see ranking improvements?',a:'Google Business Profile and map-pack improvements can show movement within 4 to 6 weeks. Service-area page rankings and broader organic gains typically compound over 3 to 6 months, depending on competition in your market.'},
-              {q:'Do you also handle missed-call follow-up or just rankings?',a:'Our SEO engagement focuses on rankings and visibility, but we work directly alongside our GHL automation team for missed-call text-back and follow-up — many clients run both, since ranking improvements are wasted if calls aren\'t answered.'},
+              {q:'Do you also handle missed-call follow-up or just rankings?',a:'Our SEO engagement focuses on rankings and visibility, but we work directly alongside our GHL automation team for missed-call text-back and follow-up - many clients run both, since ranking improvements are wasted if calls aren\'t answered.'},
             ].map((faq,i) => (
               <div key={i} className="hs-fade">
                 <button onClick={() => setOpenFaq(openFaq === i ? null : i)} className="w-full flex items-center justify-between gap-4 py-6 text-left">

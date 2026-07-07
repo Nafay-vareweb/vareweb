@@ -769,7 +769,7 @@ export default function ServicesSection() {
         </div>
 
         {/* Featured GHL card */}
-        <div className="rounded-2xl border border-vare-purple/20 dark:border-vare-purple/25 bg-gray-50 dark:bg-[#0d1020] p-8 mb-5">
+        <div className="rounded-2xl border shadow-lg border-vare-purple/20 dark:border-vare-purple/25 bg-gray-50 dark:bg-[#0d1020] p-8 mb-5">
           <div className="grid grid-cols-1 lg:grid-cols-[1fr_460px] gap-5 items-stretch">
             {/* Left: content */}
             <div className="flex flex-col">
@@ -858,10 +858,10 @@ export default function ServicesSection() {
           </div>
         </div>
 
-        {/* 6 service cards — 3x2 grid */}
+        {/* 6 service cards - 3x2 grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {services.map((svc, i) => (
-            <Link key={i} href={`/services/${svc.slug}`} className="group rounded-2xl border border-gray-200 dark:border-white/[0.07] bg-gray-50 dark:bg-white/[0.03] p-6 hover:border-vare-purple/30 dark:hover:border-vare-purple/30 hover:bg-white dark:hover:bg-white/[0.05] transition-all duration-300 flex flex-col">
+            <Link key={i} href={`/services/${svc.slug}`} className="group shadow-xl rounded-2xl border border-gray-200 dark:border-white/[0.07] bg-gray-50 dark:bg-white/[0.03] p-6 hover:border-vare-purple/30 dark:hover:border-vare-purple/30 hover:bg-white dark:hover:bg-white/[0.05] transition-all duration-300 flex flex-col">
               <div className="text-2xl mb-4">{svc.icon}</div>
               <h3 className="text-black dark:text-white font-bold text-[16px] mb-3 group-hover:text-vare-purple dark:group-hover:text-vare-purple-light transition-colors">{svc.title}</h3>
               <p className="text-black dark:text-white/45 text-[15px] leading-[1.72] mb-4 flex-1">{svc.desc}</p>

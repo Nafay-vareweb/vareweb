@@ -183,7 +183,7 @@ export default function TestimonialsSection() {
         </div>
 
         {/* Main review panel */}
-        <div className="rounded-2xl border border-gray-200 dark:border-white/[0.08] bg-white dark:bg-white/[0.02]">
+        <div className="rounded-2xl border border-gray-300 shadow-2xl dark:border-white/[0.08] bg-white dark:bg-white/[0.02]">
           <div className="flex flex-col lg:flex-row">
 
             {/* Left: EXCELLENT + Google */}
@@ -279,7 +279,7 @@ export default function TestimonialsSection() {
           </div>
         </div>
 
-        {/* Verified by Trustindex — bottom right, tooltip stays open on hover */}
+        {/* Verified by Trustindex - bottom right, tooltip stays open on hover */}
         <div className="flex justify-end mt-4">
           <div
             className="relative"
@@ -306,7 +306,7 @@ export default function TestimonialsSection() {
               </svg>
             </div>
 
-            {/* Tooltip — pointer events enabled so "Read more" link is clickable */}
+            {/* Tooltip - pointer events enabled so "Read more" link is clickable */}
             <div
               className={`absolute bottom-full right-0 mb-2 w-72 p-4 rounded-xl bg-white dark:bg-[#1a1028] border border-gray-200 dark:border-white/10 shadow-xl z-50 transition-opacity duration-200 ${tipOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}
             >

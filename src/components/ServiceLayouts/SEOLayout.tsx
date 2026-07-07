@@ -108,20 +108,20 @@ export default function SEOLayout({ service }: { service: ServiceData }) {
             <div>
               <div className="seo-fade mb-10">
                 <span className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em]">
-                  <span className="w-2 h-2 rounded-full bg-vare-purple" />
+                  <span className="w-2 h-2 rounded-full bg-vare-purple animation-pulse" />
                   <span className="text-black/60 dark:text-white/60">Professional SEO Services</span>
-                  <span className="text-black/20 dark:text-white/20 mx-1">&middot;</span>
+                  <span className="text-black dark:text-white mx-1">&middot;</span>
                   <span className="text-black/60 dark:text-white/60">Dallas, TX</span>
-                  <span className="text-black/20 dark:text-white/20 mx-1">&middot;</span>
+                  <span className="text-black dark:text-white mx-1">&middot;</span>
                   <span className="text-black/60 dark:text-white/60">2026</span>
                 </span>
               </div>
-              <h1 className="seo-fade text-[clamp(2.2rem,4vw,4.2rem)] font-black text-black dark:text-white leading-[1.08] mb-8">
+              <h1 className="seo-fade text-[clamp(2rem,4vw,3rem)] font-black text-black dark:text-white leading-[1.08] mb-8">
                 Professional SEO Services That Rank in 
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light"> Google and Every AI Search Engine</span>
               </h1>
               <p className="seo-fade text-black/60 dark:text-white/45 text-lg leading-[1.75] mb-10 max-w-[540px]">
-                Technical SEO, content strategy, and authority building — re-architected for an AI-search world where Google, ChatGPT, Gemini, and Perplexity all compete for the same query. We optimize for both.
+                Technical SEO, content strategy, and authority building - re-architected for an AI-search world where Google, ChatGPT, Gemini, and Perplexity all compete for the same query. We optimize for both.
               </p>
               <div className="seo-fade flex flex-wrap gap-4 mb-14">
                 <Link href="/contact" className="px-8 py-4 bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light text-white font-bold text-sm rounded-full hover:shadow-[0_10px_40px_rgba(99,53,133,0.35)] transition-all hover:-translate-y-0.5">
@@ -148,7 +148,7 @@ export default function SEOLayout({ service }: { service: ServiceData }) {
               </div>
             </div>
 
-            {/* Right column — Interactive ranking dashboard */}
+            {/* Right column - Interactive ranking dashboard */}
             <div className="seo-fade hidden lg:flex flex-col items-center">
               <div className="w-full max-w-[440px] rounded-2xl border border-gray-200 dark:border-white/[0.08] bg-gray-50 dark:bg-[#0d1225]/80 backdrop-blur-sm overflow-hidden shadow-xl dark:shadow-none">
 
@@ -260,10 +260,10 @@ export default function SEOLayout({ service }: { service: ServiceData }) {
                   Search engine optimization used to mean one thing: rank higher in ten blue links. That world still exists, but it&apos;s no longer the whole picture. Google now answers a growing share of queries directly through AI Overviews, and a meaningful slice of research and purchase journeys now start inside ChatGPT, Gemini, or Perplexity instead of a search box.
                 </p>
                 <p className="text-black/60 dark:text-white/60">
-                  That shift doesn&apos;t replace traditional SEO — it raises the bar for it. The sites winning in 2026 are the ones with clean technical foundations, genuinely useful content, and clear topical authority, because that&apos;s exactly what both classic ranking algorithms and AI answer engines are trained to reward. Thin, keyword-stuffed pages lose ground on both fronts simultaneously.
+                  That shift doesn&apos;t replace traditional SEO - it raises the bar for it. The sites winning in 2026 are the ones with clean technical foundations, genuinely useful content, and clear topical authority, because that&apos;s exactly what both classic ranking algorithms and AI answer engines are trained to reward. Thin, keyword-stuffed pages lose ground on both fronts simultaneously.
                 </p>
                 <p className="text-black/60 dark:text-white/60">
-                  Our approach treats SEO as infrastructure, not a checklist. We fix the technical layer first — crawlability, site speed, structured data — because no amount of content will rank on a foundation Google can&apos;t read. From there, we build topical depth around the questions your customers are actually asking, and we structure that content so it&apos;s eligible for citation whether the result is a blue link or an AI-generated answer.
+                  Our approach treats SEO as infrastructure, not a checklist. We fix the technical layer first - crawlability, site speed, structured data - because no amount of content will rank on a foundation Google can&apos;t read. From there, we build topical depth around the questions your customers are actually asking, and we structure that content so it&apos;s eligible for citation whether the result is a blue link or an AI-generated answer.
                 </p>
               </div>
             </div>
@@ -316,17 +316,17 @@ export default function SEOLayout({ service }: { service: ServiceData }) {
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light ">Not Just Keywords</span>
             </h2>
             <p className="text-black/60 dark:text-white/60 max-w-2xl text-base leading-relaxed">
-              Every engagement combines technical foundation, content authority, and off-page signals — the three pillars Google&apos;s current ranking systems weight most heavily.
+              Every engagement combines technical foundation, content authority, and off-page signals - the three pillars Google&apos;s current ranking systems weight most heavily.
             </p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             {[
-              { tag: 'SEO', title: 'Technical SEO Audit & Implementation', desc: 'Crawlability, indexability, Core Web Vitals, structured data, and rendering checks — fixed at the code level, not just flagged in a report.' },
+              { tag: 'SEO', title: 'Technical SEO Audit & Implementation', desc: 'Crawlability, indexability, Core Web Vitals, structured data, and rendering checks - fixed at the code level, not just flagged in a report.' },
               { tag: 'KW', title: 'Keyword Research & Content Strategy', desc: 'Search-intent mapping across informational, commercial, and transactional queries, built into a content calendar your team can execute against.' },
               { tag: 'OB', title: 'On-Page & Off-Page Optimization', desc: 'Title tags, internal linking architecture, topical clusters, and a white-hat backlink program that builds durable domain authority.' },
               { tag: 'GBP', title: 'Local SEO & Google Business Setup', desc: 'Map-pack visibility, citation cleanup, and review velocity strategy for businesses competing on local and "near me" intent.' },
-              { tag: 'AI', title: 'AI Search & GEO Optimization', desc: 'Structuring content so it gets cited inside Google AI Overviews, ChatGPT, and Perplexity answers — the new front page of search.' },
-              { tag: 'RPT', title: 'Monthly Reporting & Performance Analysis', desc: 'Transparent ranking, traffic, and conversion reporting tied to revenue — not vanity metrics.' },
+              { tag: 'AI', title: 'AI Search & GEO Optimization', desc: 'Structuring content so it gets cited inside Google AI Overviews, ChatGPT, and Perplexity answers - the new front page of search.' },
+              { tag: 'RPT', title: 'Monthly Reporting & Performance Analysis', desc: 'Transparent ranking, traffic, and conversion reporting tied to revenue - not vanity metrics.' },
             ].map((s, i) => (
               <div key={i} className="seo-fade group p-7 rounded-2xl bg-white dark:bg-white/[0.02] shadow-sm dark:shadow-none border border-gray-200 dark:border-white/[0.06] hover:border-vare-purple/30 dark:hover:border-vare-purple/15 hover:bg-gray-50 dark:hover:bg-white/[0.04] transition-all duration-300">
                 <div className="w-10 h-10 rounded-xl bg-gray-100 dark:bg-[#1a1f35] border border-gray-200 dark:border-white/[0.08] flex items-center justify-center mb-5">
@@ -353,7 +353,7 @@ export default function SEOLayout({ service }: { service: ServiceData }) {
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light ">Your Specific Industry</span>
             </h2>
             <p className="text-black/60 dark:text-white/60 max-w-2xl text-base leading-relaxed">
-              Generic SEO playbooks underperform. Each vertical has its own intent patterns, SERP features, and ranking factors — we build around them.
+              Generic SEO playbooks underperform. Each vertical has its own intent patterns, SERP features, and ranking factors - we build around them.
             </p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -434,7 +434,7 @@ export default function SEOLayout({ service }: { service: ServiceData }) {
               { num: '01', label: 'AUDIT', title: 'Technical & Competitive Audit', desc: 'Full-site crawl, competitor gap analysis, and a prioritized fix list ranked by ranking impact.' },
               { num: '02', label: 'STRATEGY', title: 'Keyword & Content Strategy', desc: 'Topical map built around real search intent and your highest-margin services.' },
               { num: '03', label: 'EXECUTE', title: 'On-Page, Content & Links', desc: 'Continuous publishing, technical fixes, and authority-building link acquisition.' },
-              { num: '04', label: 'REPORT', title: 'Measure & Refine', desc: 'Monthly reporting tied to rankings, traffic, and revenue — with strategy adjusted every cycle.' },
+              { num: '04', label: 'REPORT', title: 'Measure & Refine', desc: 'Monthly reporting tied to rankings, traffic, and revenue - with strategy adjusted every cycle.' },
             ].map((step, i) => (
               <div key={i} className="seo-fade p-6 rounded-2xl bg-white dark:bg-white/[0.02] shadow-sm dark:shadow-none border border-gray-200 dark:border-white/[0.06]">
                 <div className="text-vare-purple text-[11px] font-black uppercase tracking-[0.12em] mb-5">
@@ -530,7 +530,7 @@ export default function SEOLayout({ service }: { service: ServiceData }) {
                 {/* Quote */}
                 <div className="mt-auto pt-5 border-t border-gray-100 dark:border-white/[0.05]">
                   <p className="text-black/60 dark:text-white/60 text-[13px] leading-[1.7]  mb-2">&ldquo;{cs.quote}&rdquo;</p>
-                  <p className="text-black/55 dark:text-white/50 text-xs">— {cs.author}</p>
+                  <p className="text-black/55 dark:text-white/50 text-xs">- {cs.author}</p>
                 </div>
               </div>
             ))}
@@ -557,10 +557,10 @@ export default function SEOLayout({ service }: { service: ServiceData }) {
               </span>
               <h2 className="text-4xl md:text-5xl font-black text-black dark:text-white  mb-6">
                 Organic SEO and AEO/GEO{' '}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light ">AI Search Optimisation Services — Both, Together</span>
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light ">AI Search Optimisation Services - Both, Together</span>
               </h2>
               <p className="text-black/60 dark:text-white/45 text-base leading-[1.8] mb-10 max-w-[540px]">
-                Search no longer ends at the ten blue links. We structure your content so it&apos;s eligible for citation inside AI Overviews, ChatGPT, Gemini, and Perplexity — while still winning the traditional SERP. Our AEO and GEO optimisation services are built into every engagement, not sold as a separate add-on.
+                Search no longer ends at the ten blue links. We structure your content so it&apos;s eligible for citation inside AI Overviews, ChatGPT, Gemini, and Perplexity - while still winning the traditional SERP. Our AEO and GEO optimisation services are built into every engagement, not sold as a separate add-on.
               </p>
               <ul className="space-y-4">
                 {[
@@ -577,7 +577,7 @@ export default function SEOLayout({ service }: { service: ServiceData }) {
               </ul>
             </div>
 
-            {/* Right column — status card */}
+            {/* Right column - status card */}
             <div className="lg:col-span-5 seo-fade">
               <div className="rounded-2xl border border-gray-200 dark:border-white/[0.08] overflow-hidden">
                 <div className="divide-y divide-gray-200 dark:divide-white/[0.06]">
@@ -647,28 +647,28 @@ export default function SEOLayout({ service }: { service: ServiceData }) {
             <p className="text-black/60 dark:text-white/60 mt-4 text-base">Straight answers to the questions businesses across Texas and the USA ask us most before getting started. If yours isn&apos;t here, <Link href="/contact" className="text-vare-purple hover:text-vare-purple-light transition-colors">reach out directly</Link>.</p>
           </div>
 
-          {/* FAQ items — accordion open/close */}
+          {/* FAQ items - accordion open/close */}
           <div className="space-y-0 divide-y divide-gray-200 dark:divide-white/[0.06]">
             {[
               {
                 q: 'How long does SEO take to show results?',
-                a: 'Most campaigns see measurable movement — improved rankings, indexation gains, and early traffic lifts — within 60 to 90 days. Meaningful revenue impact typically builds over 4 to 6 months, depending on your starting domain authority, how competitive your niche is, and how quickly technical fixes are implemented. Businesses in competitive Texas markets like Dallas or Houston should plan for a 6-month horizon to see full ROI from professional SEO services.',
+                a: 'Most campaigns see measurable movement - improved rankings, indexation gains, and early traffic lifts - within 60 to 90 days. Meaningful revenue impact typically builds over 4 to 6 months, depending on your starting domain authority, how competitive your niche is, and how quickly technical fixes are implemented. Businesses in competitive Texas markets like Dallas or Houston should plan for a 6-month horizon to see full ROI from professional SEO services.',
               },
               {
                 q: 'Do you guarantee page-1 rankings?',
-                a: 'No one can ethically guarantee specific rankings — Google\'s algorithm isn\'t something any agency controls. What we do guarantee is a transparent, data-driven process, full visibility into the work completed each month, and a track record of 92% of clients reaching page 1 for their priority keywords.',
+                a: 'No one can ethically guarantee specific rankings - Google\'s algorithm isn\'t something any agency controls. What we do guarantee is a transparent, data-driven process, full visibility into the work completed each month, and a track record of 92% of clients reaching page 1 for their priority keywords.',
               },
               {
                 q: 'How is AI search optimisation different from regular SEO?',
-                a: 'The technical foundation is the same — clean code, fast load times, well-structured data. What changes is content formatting and intent architecture. AEO (Answer Engine Optimization) and GEO (Generative Engine Optimization) require clear, answer-first writing, well-marked-up entities, and structured FAQ content that AI systems like ChatGPT, Perplexity, and Google AI Overviews can extract and confidently cite as a source. Our AEO/GEO AI search optimisation services integrate both traditional SEO and AI visibility into a single, unified strategy — not two separate engagements.',
+                a: 'The technical foundation is the same - clean code, fast load times, well-structured data. What changes is content formatting and intent architecture. AEO (Answer Engine Optimization) and GEO (Generative Engine Optimization) require clear, answer-first writing, well-marked-up entities, and structured FAQ content that AI systems like ChatGPT, Perplexity, and Google AI Overviews can extract and confidently cite as a source. Our AEO/GEO AI search optimisation services integrate both traditional SEO and AI visibility into a single, unified strategy - not two separate engagements.',
               },
               {
                 q: 'Will SEO work for my specific industry?',
-                a: 'SEO fundamentals apply across industries, but execution varies significantly — eCommerce lives or dies on category-page architecture, healthcare requires E-E-A-T and compliance-aware content, and local businesses depend on map-pack visibility. We tailor strategy to your vertical rather than running a one-size-fits-all playbook.',
+                a: 'SEO fundamentals apply across industries, but execution varies significantly - eCommerce lives or dies on category-page architecture, healthcare requires E-E-A-T and compliance-aware content, and local businesses depend on map-pack visibility. We tailor strategy to your vertical rather than running a one-size-fits-all playbook.',
               },
               {
                 q: 'What is included in monthly SEO reporting?',
-                a: 'Every monthly report covers keyword ranking movement across tracked terms, organic traffic and conversion trends from Google Analytics 4, technical fixes completed during the period, content published and indexed, backlinks acquired, and AI search citation status across major engines. All metrics are tied to business outcomes — revenue, leads, or patient inquiries depending on your vertical — not just vanity data like raw impressions or total crawled pages.',
+                a: 'Every monthly report covers keyword ranking movement across tracked terms, organic traffic and conversion trends from Google Analytics 4, technical fixes completed during the period, content published and indexed, backlinks acquired, and AI search citation status across major engines. All metrics are tied to business outcomes - revenue, leads, or patient inquiries depending on your vertical - not just vanity data like raw impressions or total crawled pages.',
               },
               {
                 q: 'Do I need a content budget separate from SEO?',
@@ -676,7 +676,7 @@ export default function SEOLayout({ service }: { service: ServiceData }) {
               },
               {
                 q: 'Can you fix a previous SEO penalty or ranking drop?',
-                a: 'Yes. We start every recovery engagement with a full technical and backlink audit to identify the cause — whether that\'s a manual action, an algorithm update, or a technical regression — before building a remediation plan.',
+                a: 'Yes. We start every recovery engagement with a full technical and backlink audit to identify the cause - whether that\'s a manual action, an algorithm update, or a technical regression - before building a remediation plan.',
               },
             ].map((faq, i) => (
               <div key={i} className="seo-fade py-2">
@@ -703,11 +703,11 @@ export default function SEOLayout({ service }: { service: ServiceData }) {
             <div className="absolute top-0 right-0 w-[300px] h-[300px] bg-vare-purple/[0.05] rounded-full blur-[120px]" />
             <div className="relative z-10">
               <h2 className="text-3xl md:text-5xl font-black text-black dark:text-white mb-6 leading-tight">
-                Ready to Own Page One —{' '}
+                Ready to Own Page One -{' '}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">in Search and AI?</span>
               </h2>
               <p className="text-black/60 dark:text-white/60 max-w-xl mx-auto mb-10 leading-relaxed">
-                We&apos;ll show you the opportunities your competitors in Texas and beyond are missing with a free SEO audit and a no-pressure strategic roadmap — specific to your site, your industry, and your market.
+                We&apos;ll show you the opportunities your competitors in Texas and beyond are missing with a free SEO audit and a no-pressure strategic roadmap - specific to your site, your industry, and your market.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Link href="/contact" className="px-10 py-4 bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light text-white font-bold text-sm rounded-xl hover:shadow-[0_10px_40px_rgba(6,182,212,0.3)] transition-all hover:-translate-y-0.5">
