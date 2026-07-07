@@ -216,6 +216,7 @@ export default function RootLayout({
           <Footer />
           <CustomCursor />
           <Toaster />
+          <SpeedInsights />
         </ThemeProvider>
         <Script
           src="https://widgets.leadconnectorhq.com/loader.js"
