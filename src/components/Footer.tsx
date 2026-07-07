@@ -74,19 +74,22 @@ export default function Footer() {
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6 sm:gap-8 pb-8 border-b border-gray-200 dark:border-white/[0.08]">
           {/* Brand Section */}
           <div className="flex items-center gap-3">
-          <a href="/">
-            <Image
-              src="/logo.png"
-              alt="Vareweb Logo"
-              width={48}
-              height={48}
-              className="w-10 h-10 sm:w-12 sm:h-12 object-contain"
-            />
+            <a href="/">
+              <Image
+                src="/hover-logo-dark.png"
+                alt="VareWeb" width={60} height={60}
+                className=" dark:hidden" priority
+              />
+              <Image
+                src="/hover-logo.png"
+                alt="VareWeb" width={60} height={60}
+                className="object-cover hidden dark:block" priority
+              />
             </a>
-            
-            <div className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#6B2D71] ">
+
+            <div className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#570981] dark:text-white ">
               <a href="/">
-              Vareweb
+                Vareweb
               </a>
             </div>
           </div>
@@ -281,7 +284,7 @@ export default function Footer() {
               className="text-black dark:text-white hover:text-[#6B2D71] transition-colors"
               aria-label="Pinterest"
             >
-           {/*    <SiPinterest size={20} /> */}
+              {/*    <SiPinterest size={20} /> */}
             </a>
           </div>
 

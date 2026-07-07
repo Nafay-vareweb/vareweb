@@ -265,7 +265,7 @@ export default function Navigation() {
               {/* Icon: exits left */}
               <div className="absolute inset-0 flex items-center transition-transform duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] group-hover:-translate-x-full">
                 <Image
-                  src="/hover-logo.png"
+                  src="/hover-logo-dark.png"
                   alt="VareWeb" width={60} height={60}
                   className=" dark:hidden" priority
                 />
