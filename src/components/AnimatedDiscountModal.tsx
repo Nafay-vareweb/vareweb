@@ -189,7 +189,7 @@ export default function AnimatedDiscountModal({
 
               {/* Right Side: Form */}
               <div className="w-full lg:w-1/2 p-6 sm:p-8 lg:p-14 flex flex-col justify-center bg-gradient-to-b from-white to-gray-50 dark:from-[#12081f] dark:to-[#0a0612]">
-                <h3 className="text-2xl sm:text-3xl font-bold text-black dark:text-white mb-6 sm:mb-8">Claim Your Discount</h3>
+                <h3 className="text-2xl sm:text-3xl font-black text-black dark:text-white mb-6 sm:mb-8">Claim Your Discount</h3>
                 
                 <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
                   <div className="space-y-1.5">
