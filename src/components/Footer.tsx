@@ -121,14 +121,14 @@ export default function Footer() {
                   <button
                     type="submit"
                     disabled={isLoading}
-                    className="absolute right-2 top-1/2 transform -translate-y-1/2 text-black dark:text-white hover:text-gray-600 dark:hover:text-gray-300 disabled:opacity-50"
+                    className="absolute right-2 top-1/2 transform -translate-y-1/2 text-black dark:text-white hover:text-black dark:hover:text-gray-300 disabled:opacity-50"
                   >
                     <Send size={18} />
                   </button>
                 </div>
                 <p className="text-xs text-black dark:text-white">
                   By subscribing you agree to our{' '}
-                  <Link href="/privacy" className="underline hover:text-gray-500 dark:hover:text-gray-300">
+                  <Link href="/privacy" className="underline hover:text-black/80 dark:hover:text-gray-300">
                     privacy policy
                   </Link>
                   {' '}and it's terms.

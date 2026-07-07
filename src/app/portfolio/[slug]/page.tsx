@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
@@ -1926,7 +1926,7 @@ export default function CaseStudyPage() {
                     </div>
                     <h2 className="text-2xl font-bold text-black dark:text-white">The Challenge</h2>
                   </div>
-                  <p className="anim-item text-gray-600 dark:text-white/60 text-lg leading-loose opacity-0">
+                  <p className="anim-item text-black dark:text-white/60 text-lg leading-loose opacity-0">
                     {project.challenge}
                   </p>
                 </div>
@@ -1939,7 +1939,7 @@ export default function CaseStudyPage() {
                     </div>
                     <h2 className="text-2xl font-bold text-black dark:text-white">The Solution</h2>
                   </div>
-                  <p className="anim-item text-gray-600 dark:text-white/60 text-lg leading-loose opacity-0">
+                  <p className="anim-item text-black dark:text-white/60 text-lg leading-loose opacity-0">
                     {project.solution}
                   </p>
                 </div>
@@ -1954,7 +1954,7 @@ export default function CaseStudyPage() {
                   </div>
                   <div className="anim-item flex flex-wrap gap-3 opacity-0">
                     {project.techStack.map((tech) => (
-                      <span key={tech} className="px-5 py-2.5 rounded-xl bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/[0.08] text-gray-700 dark:text-white/80 font-medium hover:border-blue-500/30 transition-colors">
+                      <span key={tech} className="px-5 py-2.5 rounded-xl bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/[0.08] text-black dark:text-white/80 font-medium hover:border-blue-500/30 transition-colors">
                         {tech}
                       </span>
                     ))}
@@ -1978,7 +1978,7 @@ export default function CaseStudyPage() {
                         <div className="mt-1 w-5 h-5 rounded-full bg-emerald-500/10 flex items-center justify-center text-emerald-500 flex-shrink-0">
                           <CheckCircle2 className="w-3.5 h-3.5" />
                         </div>
-                        <span className="text-gray-700 dark:text-white/80 font-medium leading-relaxed">
+                        <span className="text-black dark:text-white/80 font-medium leading-relaxed">
                           {result}
                         </span>
                       </li>
@@ -2045,7 +2045,7 @@ export default function CaseStudyPage() {
                       <Sparkles className="w-5 h-5" />
                     </div>
                     <h3 className="text-xl font-bold text-black dark:text-white mb-3">{step.title}</h3>
-                    <p className="text-gray-500 dark:text-white/50 leading-relaxed">{step.description}</p>
+                    <p className="text-black/80 dark:text-white/50 leading-relaxed">{step.description}</p>
                   </div>
                 </div>
               ))}

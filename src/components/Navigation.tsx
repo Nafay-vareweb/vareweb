@@ -92,13 +92,13 @@ function MegaServices({ hoveredIdx, setHoveredIdx }: { hoveredIdx: number; setHo
                       <div className={`w-7 h-7 rounded-md flex items-center justify-center flex-shrink-0 transition-colors ${
                         hoveredIdx === globalIdx
                           ? 'bg-vare-purple text-white'
-                          : 'bg-gray-100 dark:bg-white/[0.06] text-gray-500 dark:text-white/55 group-hover:bg-vare-purple/10 group-hover:text-vare-purple'
+                          : 'bg-gray-100 dark:bg-white/[0.06] text-black/80 dark:text-white/55 group-hover:bg-vare-purple/10 group-hover:text-vare-purple'
                       }`}>
                         <Icon className="w-3.5 h-3.5" />
                       </div>
                       <div className="min-w-0">
                         <p className={`text-[13px] font-semibold leading-snug ${hoveredIdx === globalIdx ? 'text-vare-purple dark:text-vare-purple-light' : 'text-black dark:text-white'}`}>{s.name}</p>
-                        <p className="text-[11px] text-gray-600 dark:text-white/55 leading-snug">{s.desc}</p>
+                        <p className="text-[11px] text-black dark:text-white/55 leading-snug">{s.desc}</p>
                       </div>
                     </Link>
                   );
@@ -111,12 +111,12 @@ function MegaServices({ hoveredIdx, setHoveredIdx }: { hoveredIdx: number; setHo
           <Link href="/services" className="inline-flex items-center gap-1.5 text-xs font-bold text-vare-purple hover:text-vare-purple-light transition-colors uppercase tracking-wider">
             View All Services <ChevronRight className="w-3.5 h-3.5" />
           </Link>
-          <span className="text-[10px] text-gray-500 dark:text-white/45">{servicePages.length} services</span>
+          <span className="text-[10px] text-black/80 dark:text-white/45">{servicePages.length} services</span>
         </div>
       </div>
       {/* Right: live image preview, xl+ only so the lg-only range stays uncluttered */}
       <div className="hidden xl:flex w-[240px] flex-shrink-0 border-l border-gray-100 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.03] p-5 flex-col">
-        <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-gray-500 dark:text-white/50 mb-3">Preview</p>
+        <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-black/80 dark:text-white/50 mb-3">Preview</p>
         <div className="flex-1 rounded-xl overflow-hidden relative bg-gray-200 dark:bg-white/[0.06] min-h-[220px]">
           <img
             key={preview.image}
@@ -141,7 +141,7 @@ function MegaPortfolio({ hoveredIdx, setHoveredIdx }: { hoveredIdx: number; setH
     <div className="grid grid-cols-12 gap-0 min-h-[360px]">
       {/* Left: portfolio links */}
       <div className="col-span-7 p-6">
-        <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-gray-500 dark:text-white/50 mb-4">Case Studies</p>
+        <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-black/80 dark:text-white/50 mb-4">Case Studies</p>
         <div className="grid grid-cols-2 gap-x-4 gap-y-1">
           {portfolioPages.map((p, i) => (
             <Link
@@ -156,7 +156,7 @@ function MegaPortfolio({ hoveredIdx, setHoveredIdx }: { hoveredIdx: number; setH
             >
               <div className="min-w-0">
                 <p className={`text-sm font-semibold leading-tight ${hoveredIdx === i ? 'text-vare-purple dark:text-vare-purple-light' : 'text-black dark:text-white'}`}>{p.name}</p>
-                <p className="text-[11px] text-gray-600 dark:text-white/55">{p.category}</p>
+                <p className="text-[11px] text-black dark:text-white/55">{p.category}</p>
               </div>
             </Link>
           ))}
@@ -169,7 +169,7 @@ function MegaPortfolio({ hoveredIdx, setHoveredIdx }: { hoveredIdx: number; setH
       </div>
       {/* Right: preview image */}
       <div className="col-span-5 bg-gray-50 dark:bg-white/[0.03] border-l border-gray-100 dark:border-white/[0.06] p-5 flex flex-col">
-        <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-gray-500 dark:text-white/50 mb-3">Project Preview</p>
+        <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-black/80 dark:text-white/50 mb-3">Project Preview</p>
         <div className="flex-1 rounded-xl overflow-hidden relative bg-gray-200 dark:bg-white/[0.06]">
           <img
             key={preview.image}
@@ -265,21 +265,21 @@ export default function Navigation() {
               {/* Icon: exits left */}
               <div className="absolute inset-0 flex items-center transition-transform duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] group-hover:-translate-x-full">
                 <Image
-                  src="/vareweb-logo.png"
-                  alt="VareWeb" width={44} height={44}
-                  className="object-contain dark:hidden" priority
+                  src="/hover-logo.png"
+                  alt="VareWeb" width={60} height={60}
+                  className=" dark:hidden" priority
                 />
                 <Image
-                  src="/white-logo.png"
-                  alt="VareWeb" width={44} height={44}
-                  className="object-contain hidden dark:block" priority
+                  src="/hover-logo.png"
+                  alt="VareWeb" width={60} height={60}
+                  className="object-cover hidden dark:block" priority
                 />
               </div>
               {/* Wordmark: enters from right */}
               <div className="absolute inset-0 flex items-center translate-x-full transition-transform duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] group-hover:translate-x-0">
-                <span className="text-[22px] font-black tracking-tight whitespace-nowrap select-none leading-none">
+                <span className="text-[30px] font-black whitespace-nowrap select-none ">
                   <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-pink">V</span>
-                  <span className="text-gray-900 dark:text-white">areWeb</span>
+                  <span className="text-black dark:text-white">areweb</span>
                 </span>
               </div>
             </Link>
@@ -398,8 +398,8 @@ export default function Navigation() {
                           <p className="px-3 py-1 text-[10px] font-bold uppercase tracking-[0.15em] text-vare-purple">{cat.label}</p>
                           {cat.services.map((s) => (
                             <Link key={s.href} href={s.href} onClick={() => setIsOpen(false)}
-                              className="flex items-center gap-2.5 px-3 py-2 text-sm text-gray-600 dark:text-white/60 hover:text-black dark:hover:text-white hover:bg-gray-50 dark:hover:bg-white/[0.06] rounded-lg transition-colors">
-                              <s.icon className="w-4 h-4 text-gray-400 dark:text-white/30 flex-shrink-0" />
+                              className="flex items-center gap-2.5 px-3 py-2 text-sm text-black dark:text-white/60 hover:text-black dark:hover:text-white hover:bg-gray-50 dark:hover:bg-white/[0.06] rounded-lg transition-colors">
+                              <s.icon className="w-4 h-4 text-black/70 dark:text-white/30 flex-shrink-0" />
                               <span>{s.name}</span>
                             </Link>
                           ))}
@@ -415,9 +415,9 @@ export default function Navigation() {
                     <div className="ml-2 mt-1 space-y-0.5 border-l-2 border-vare-purple/20 pl-3">
                       {portfolioPages.map((p) => (
                         <Link key={p.href} href={p.href} onClick={() => setIsOpen(false)}
-                          className="flex items-center justify-between px-3 py-2 text-sm text-gray-600 dark:text-white/60 hover:text-black dark:hover:text-white hover:bg-gray-50 dark:hover:bg-white/[0.06] rounded-lg transition-colors">
+                          className="flex items-center justify-between px-3 py-2 text-sm text-black dark:text-white/60 hover:text-black dark:hover:text-white hover:bg-gray-50 dark:hover:bg-white/[0.06] rounded-lg transition-colors">
                           <span>{p.name}</span>
-                          <span className="text-[10px] text-gray-400 dark:text-white/30">{p.category}</span>
+                          <span className="text-[10px] text-black/70 dark:text-white/30">{p.category}</span>
                         </Link>
                       ))}
                       <Link href="/portfolio" onClick={() => setIsOpen(false)}

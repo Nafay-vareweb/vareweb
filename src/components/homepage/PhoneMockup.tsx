@@ -13,7 +13,7 @@ function InstagramScreen() {
         {['You','Brand','Design','Tech'].map((n,i)=>(
           <div key={n} className="flex-shrink-0 flex flex-col items-center gap-1">
             <div className={`w-14 h-14 rounded-full p-[2px] ${i===0?'bg-gradient-to-tr from-[#EC008C] to-[#633585]':'bg-gradient-to-tr from-yellow-400 via-pink-500 to-purple-500'}`}>
-              <div className="w-full h-full rounded-full bg-white flex items-center justify-center"><span className="text-[9px] font-black text-gray-600">{n}</span></div>
+              <div className="w-full h-full rounded-full bg-white flex items-center justify-center"><span className="text-[9px] font-black text-black">{n}</span></div>
             </div>
           </div>
         ))}
@@ -22,7 +22,7 @@ function InstagramScreen() {
         <div className="flex items-center gap-2 mb-2">
           <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-[#EC008C] to-[#633585]" />
           <span className="text-[11px] font-bold text-black">yourbrand</span>
-          <span className="text-[9px] text-gray-400 ml-auto">2h</span>
+          <span className="text-[9px] text-black/70 ml-auto">2h</span>
         </div>
         <div className="w-full h-40 rounded-xl bg-gradient-to-br from-[#633585]/20 via-[#EC008C]/10 to-[#633585]/5 border border-[#633585]/15 flex items-center justify-center mb-3">
           <div className="text-center"><div className="text-3xl mb-1">🎨</div><p className="text-[#633585] text-[10px] font-bold uppercase tracking-wider">Social Media Design</p></div>

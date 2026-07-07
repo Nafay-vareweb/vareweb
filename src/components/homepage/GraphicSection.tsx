@@ -63,7 +63,7 @@ function SpeedMockup() {
         <div className="w-2.5 h-2.5 rounded-full bg-yellow-400/70" />
         <div className="w-2.5 h-2.5 rounded-full bg-green-400/70" />
         <div className="flex-1 ml-3 h-5 rounded-md bg-gray-200 dark:bg-white/[0.06] flex items-center px-3">
-          <span className="text-[9px] text-gray-400 dark:text-white/30">app.vareweb.com / sprint-04</span>
+          <span className="text-[9px] text-black/70 dark:text-white/30">app.vareweb.com / sprint-04</span>
         </div>
       </div>
 
@@ -72,10 +72,10 @@ function SpeedMockup() {
         <div className="flex items-center justify-between mb-5">
           <div>
             <p className="text-[10px] font-black uppercase tracking-[0.18em] text-vare-purple mb-0.5">Sprint 04</p>
-            <p className="text-[16px] font-black text-gray-900 dark:text-white">Landing Page Redesign</p>
+            <p className="text-[16px] font-black text-black dark:text-white">Landing Page Redesign</p>
           </div>
           <div className="text-right">
-            <p className="text-[9px] text-gray-400 dark:text-white/30 uppercase tracking-wide mb-0.5">Ships in</p>
+            <p className="text-[9px] text-black/70 dark:text-white/30 uppercase tracking-wide mb-0.5">Ships in</p>
             <p className="text-[26px] font-black text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-pink leading-none">4d</p>
           </div>
         </div>
@@ -116,7 +116,7 @@ function SpeedMockup() {
 
                 <span
                   className={`text-[13px] font-semibold flex-1 transition-all duration-300 ${
-                    done ? 'text-gray-900 dark:text-white' : active ? 'text-gray-700 dark:text-white/70' : 'text-gray-300 dark:text-white/20'
+                    done ? 'text-black dark:text-white' : active ? 'text-black dark:text-white/70' : 'text-gray-300 dark:text-white/20'
                   }`}
                 >
                   {stage.label}
@@ -141,8 +141,8 @@ function SpeedMockup() {
             </svg>
           </div>
           <div>
-            <p className="text-[12px] font-bold text-gray-900 dark:text-white">3× faster than traditional agencies</p>
-            <p className="text-[10px] text-gray-400 dark:text-white/35">Prototype to approval in days, not weeks</p>
+            <p className="text-[12px] font-bold text-black dark:text-white">3× faster than traditional agencies</p>
+            <p className="text-[10px] text-black/70 dark:text-white/35">Prototype to approval in days, not weeks</p>
           </div>
         </div>
       </div>
@@ -174,7 +174,7 @@ function ClarityMockup() {
         <div className="w-2.5 h-2.5 rounded-full bg-yellow-400/70" />
         <div className="w-2.5 h-2.5 rounded-full bg-green-400/70" />
         <div className="flex-1 ml-3 h-5 rounded-md bg-gray-200 dark:bg-white/[0.06] flex items-center px-3">
-          <span className="text-[9px] text-gray-400 dark:text-white/30">yoursite.com / home</span>
+          <span className="text-[9px] text-black/70 dark:text-white/30">yoursite.com / home</span>
         </div>
       </div>
 
@@ -255,7 +255,7 @@ function ClarityMockup() {
         <div className="flex gap-2 mt-4 flex-wrap">
           {['⭐ 4.9 / 5', '200+ clients', 'No contracts'].map((t, i) => (
             <div key={i} className="px-2.5 py-1 rounded-lg bg-gray-50 dark:bg-white/[0.04] border border-gray-200 dark:border-white/[0.06]">
-              <span className="text-[9px] font-medium text-gray-500 dark:text-white/40">{t}</span>
+              <span className="text-[9px] font-medium text-black/80 dark:text-white/40">{t}</span>
             </div>
           ))}
         </div>
@@ -269,7 +269,7 @@ function ClarityMockup() {
               className={`flex items-center gap-1.5 transition-opacity ${spot === i ? 'opacity-100' : 'opacity-40'}`}
             >
               <div className={`w-2 h-2 rounded-full ${a.color}`} />
-              <span className="text-[10px] font-bold text-gray-600 dark:text-white/50">{a.label}</span>
+              <span className="text-[10px] font-bold text-black dark:text-white/50">{a.label}</span>
             </button>
           ))}
         </div>
@@ -310,7 +310,7 @@ function GHLMockup() {
         <div className="w-2.5 h-2.5 rounded-full bg-yellow-400/70" />
         <div className="w-2.5 h-2.5 rounded-full bg-green-400/70" />
         <div className="flex-1 ml-3 h-5 rounded-md bg-gray-200 dark:bg-white/[0.06] flex items-center px-3">
-          <span className="text-[9px] text-gray-400 dark:text-white/30">app.gohighlevel.com / dashboard</span>
+          <span className="text-[9px] text-black/70 dark:text-white/30">app.gohighlevel.com / dashboard</span>
         </div>
       </div>
 
@@ -322,7 +322,7 @@ function GHLMockup() {
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
               <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
             </span>
-            <p className="text-[11px] font-black uppercase tracking-[0.15em] text-gray-500 dark:text-white/40">Live CRM</p>
+            <p className="text-[11px] font-black uppercase tracking-[0.15em] text-black/80 dark:text-white/40">Live CRM</p>
           </div>
           <div className="px-2.5 py-1 rounded-lg bg-gradient-to-r from-vare-purple/15 to-vare-pink/15 border border-vare-purple/20">
             <span className="text-[10px] font-black text-vare-purple dark:text-vare-purple-light">⚡ VareWeb Build</span>
@@ -339,7 +339,7 @@ function GHLMockup() {
           ].map((s, i) => (
             <div key={i} className="text-center py-2.5 px-1 rounded-xl bg-gray-50 dark:bg-white/[0.03] border border-gray-100 dark:border-white/[0.05]">
               <p className={`text-[14px] font-black leading-none ${s.cls}`}>{s.val}</p>
-              <p className="text-[8px] text-gray-400 dark:text-white/25 uppercase tracking-wide mt-1 leading-tight">{s.sub}</p>
+              <p className="text-[8px] text-black/70 dark:text-white/25 uppercase tracking-wide mt-1 leading-tight">{s.sub}</p>
             </div>
           ))}
         </div>
@@ -349,8 +349,8 @@ function GHLMockup() {
           {pipelineStages.map((st, i) => (
             <div key={i} className="flex-1 relative">
               <div className={`h-1.5 rounded-full w-full ${st.color} opacity-${phase === 3 && i === 2 ? '100' : '40'} transition-all duration-500`} />
-              <p className="text-[8px] text-gray-400 dark:text-white/30 mt-1 text-center font-bold truncate">{st.label}</p>
-              <p className="text-[10px] font-black text-gray-700 dark:text-white/60 text-center">{st.count}{phase === 3 && i === 2 ? '+1' : ''}</p>
+              <p className="text-[8px] text-black/70 dark:text-white/30 mt-1 text-center font-bold truncate">{st.label}</p>
+              <p className="text-[10px] font-black text-black dark:text-white/60 text-center">{st.count}{phase === 3 && i === 2 ? '+1' : ''}</p>
               {/* Booked flash on phase 3 */}
               {phase === 3 && i === 2 && (
                 <div className="absolute -top-1 -right-1 w-3 h-3 rounded-full bg-vare-purple flex items-center justify-center">
@@ -373,10 +373,10 @@ function GHLMockup() {
             <div className="w-7 h-7 rounded-lg bg-blue-500 flex items-center justify-center flex-shrink-0 text-[13px]">📲</div>
             <div className="min-w-0">
               <div className="flex items-center gap-2">
-                <p className="text-[12px] font-black text-gray-900 dark:text-white">New lead: James Carter</p>
+                <p className="text-[12px] font-black text-black dark:text-white">New lead: James Carter</p>
                 <span className="text-[9px] text-blue-500 font-bold uppercase">Just now</span>
               </div>
-              <p className="text-[10px] text-gray-500 dark:text-white/40">+1 (555) 482-9021 · Source: Facebook Ad — Free Quote</p>
+              <p className="text-[10px] text-black/80 dark:text-white/40">+1 (555) 482-9021 · Source: Facebook Ad — Free Quote</p>
             </div>
           </div>
         </div>
@@ -388,7 +388,7 @@ function GHLMockup() {
             : 'max-h-0 opacity-0 border-transparent'
         }`}>
           <div className="px-3.5 pt-2.5 pb-1 flex items-center gap-2 border-b border-gray-100 dark:border-white/[0.06]">
-            <span className="text-[9px] font-black uppercase tracking-[0.15em] text-gray-400 dark:text-white/30">⚡ Automation fired — 47s</span>
+            <span className="text-[9px] font-black uppercase tracking-[0.15em] text-black/70 dark:text-white/30">⚡ Automation fired — 47s</span>
           </div>
           <div className="divide-y divide-gray-100 dark:divide-white/[0.05]">
             {automations.map((a, i) => (
@@ -402,7 +402,7 @@ function GHLMockup() {
                 <span className="text-[14px]">{a.icon}</span>
                 <div className="min-w-0">
                   <span className={`text-[10px] font-black uppercase tracking-wide ${a.color}`}>{a.label}</span>
-                  <p className="text-[10px] text-gray-500 dark:text-white/35 truncate">{a.detail}</p>
+                  <p className="text-[10px] text-black/80 dark:text-white/35 truncate">{a.detail}</p>
                 </div>
               </div>
             ))}
@@ -421,8 +421,8 @@ function GHLMockup() {
             </svg>
           </div>
           <div>
-            <p className="text-[12px] font-black text-gray-900 dark:text-white">Pipeline updated → <span className="text-vare-purple">Booked</span></p>
-            <p className="text-[9px] text-gray-400 dark:text-white/35">James Carter moved without anyone touching a keyboard</p>
+            <p className="text-[12px] font-black text-black dark:text-white">Pipeline updated → <span className="text-vare-purple">Booked</span></p>
+            <p className="text-[9px] text-black/70 dark:text-white/35">James Carter moved without anyone touching a keyboard</p>
           </div>
         </div>
       </div>
@@ -462,17 +462,17 @@ export default function GraphicSection(): JSX.Element {
         {/* ── Left: text ── */}
         <div className="space-y-6">
           <div>
-            <h2 className="text-3xl lg:text-5xl font-black text-gray-900 dark:text-white leading-tight transition-all duration-300">
+            <h2 className="text-3xl lg:text-5xl font-black text-black dark:text-white leading-tight transition-all duration-300">
               {tabs[active].heading}
             </h2>
           </div>
-          <p className="text-[17px] text-gray-600 dark:text-white/55 leading-[1.8] max-w-xl transition-all duration-300">
+          <p className="text-[17px] text-black dark:text-white/55 leading-[1.8] max-w-xl transition-all duration-300">
             {tabs[active].desc}
           </p>
 
           <ul className="space-y-3">
             {tabs[active].features.map((feature, idx) => (
-              <li key={idx} className="flex items-start gap-3 text-gray-700 dark:text-white/65 text-[15px]">
+              <li key={idx} className="flex items-start gap-3 text-black dark:text-white/65 text-[15px]">
                 <span className="w-5 h-5 rounded-full bg-gradient-to-br from-vare-purple to-vare-pink flex items-center justify-center flex-shrink-0 mt-0.5">
                   <svg width="8" height="7" viewBox="0 0 8 7" fill="none">
                     <path d="M1 3.5L3 5.5L7 1" stroke="white" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
@@ -494,7 +494,7 @@ export default function GraphicSection(): JSX.Element {
                 className={`px-4 py-2 rounded-lg text-[13px] font-bold transition-all duration-200 border focus:outline-none ${
                   active === i
                     ? 'bg-gradient-to-r from-vare-purple to-vare-pink text-white border-transparent shadow-md shadow-vare-purple/20'
-                    : 'bg-transparent text-gray-600 dark:text-white/50 border-gray-200 dark:border-white/10 hover:border-vare-purple/30 hover:text-vare-purple dark:hover:text-vare-purple-light'
+                    : 'bg-transparent text-black dark:text-white/50 border-gray-200 dark:border-white/10 hover:border-vare-purple/30 hover:text-vare-purple dark:hover:text-vare-purple-light'
                 }`}
               >
                 {t.title}

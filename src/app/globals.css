@@ -204,7 +204,6 @@ html:not(.js-ready) .opacity-0 {
     overflow-x: clip;
     width: 100%;
     -webkit-tap-highlight-color: transparent;
-    font-size: 17px;
   }
 
   body {

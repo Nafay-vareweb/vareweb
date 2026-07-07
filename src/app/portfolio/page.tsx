@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { useEffect, useRef, useState, useCallback } from 'react';
 import Link from 'next/link';
@@ -477,7 +477,7 @@ function PortfolioContent() {
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-black dark:text-white mb-4">
                 Our Creative <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Portfolio</span>
               </h2>
-              <p className="max-w-2xl mx-auto text-gray-500 dark:text-white/50 text-lg">
+              <p className="max-w-2xl mx-auto text-black/80 dark:text-white/50 text-lg">
                 Browse through our diverse collection of projects across multiple industries and disciplines.
               </p>
             </div>
@@ -490,7 +490,7 @@ function PortfolioContent() {
                   onClick={() => setActiveFilter(cat)}
                   className={`inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 cursor-pointer ${activeFilter === cat
                       ? 'gradient-purple text-white shadow-lg shadow-purple-500/25 scale-105'
-                      : 'bg-gray-50 dark:bg-white/5 text-gray-500 dark:text-white/50 hover:text-black dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/[0.08] hover:shadow-md border border-gray-200 dark:border-white/[0.08] hover:border-purple-500/30'
+                      : 'bg-gray-50 dark:bg-white/5 text-black/80 dark:text-white/50 hover:text-black dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/[0.08] hover:shadow-md border border-gray-200 dark:border-white/[0.08] hover:border-purple-500/30'
                     }`}
                 >
                   {cat !== 'All' && categoryIcons[cat]}
@@ -561,7 +561,7 @@ function PortfolioContent() {
                     <h3 className="text-lg font-bold text-black dark:text-white group-hover:text-vare-purple-light transition-colors duration-300 leading-tight">
                       {item.title}
                     </h3>
-                    <p className="text-base text-gray-700 dark:text-white/65 mt-2 line-clamp-2 leading-relaxed">
+                    <p className="text-base text-black dark:text-white/65 mt-2 line-clamp-2 leading-relaxed">
                       {item.description}
                     </p>
                   </div>
@@ -572,7 +572,7 @@ function PortfolioContent() {
             {filteredItems.length === 0 && (
               <div className="text-center py-20">
                 <Layout className="w-12 h-12 text-gray-300 dark:text-white/30 mx-auto mb-4" />
-                <p className="text-gray-500 dark:text-white/50 text-lg font-medium">No projects found in this category.</p>
+                <p className="text-black/80 dark:text-white/50 text-lg font-medium">No projects found in this category.</p>
               </div>
             )}
           </div>
@@ -647,7 +647,7 @@ function PortfolioContent() {
             ════════════════════════════════════════ */}
         <section className="py-20 sm:py-24 bg-gray-50 dark:bg-[#0f0820] relative overflow-hidden">
           <div className="text-center mb-10">
-            <p className="text-gray-500 dark:text-white/50 font-medium text-sm uppercase tracking-widest">
+            <p className="text-black/80 dark:text-white/50 font-medium text-sm uppercase tracking-widest">
               Trusted by Industry Leaders
             </p>
           </div>
@@ -667,7 +667,7 @@ function PortfolioContent() {
                   <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-vare-purple to-vare-purple-light flex items-center justify-center text-white font-bold text-xs">
                     {logo.charAt(0)}
                   </div>
-                  <span className="text-gray-500 dark:text-white/50 font-semibold text-sm group-hover:text-vare-purple-light transition-colors duration-300">
+                  <span className="text-black/80 dark:text-white/50 font-semibold text-sm group-hover:text-vare-purple-light transition-colors duration-300">
                     {logo}
                   </span>
                 </div>

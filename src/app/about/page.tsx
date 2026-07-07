@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { useEffect, useRef } from 'react';
 import Link from 'next/link';
@@ -286,17 +286,17 @@ export default function AboutPage() {
                   A Decade of <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple-light to-blue-400">Digital Excellence</span>
                 </h2>
                 <div className="space-y-6">
-                  <p className="story-anim text-gray-500 dark:text-white/50 text-lg leading-relaxed font-medium">
+                  <p className="story-anim text-black/80 dark:text-white/50 text-lg leading-relaxed font-medium">
                     Founded with a singular mission to elevate the standard of the web, Vareweb has evolved from a boutique design house into a global powerhouse of technical innovation.
                   </p>
-                  <p className="story-anim text-gray-600 dark:text-white/60 text-base leading-relaxed">
+                  <p className="story-anim text-black dark:text-white/60 text-base leading-relaxed">
                     Over the years, we have mastered the art of balancing complex engineering with seamless user experiences. Our journey is defined by the 15,000+ success stories we&apos;ve built alongside our partners.
                   </p>
                   <div className="story-anim pt-8 flex items-center gap-6">
                      <div className="flex -space-x-4">
                         {[1,2,3,4].map(i => <div key={i} className="w-12 h-12 rounded-full border-2 border-white bg-zinc-800" />)}
                      </div>
-                     <p className="text-gray-600 dark:text-white/60 text-sm font-bold uppercase tracking-widest">Join 15K+ Success Stories</p>
+                     <p className="text-black dark:text-white/60 text-sm font-bold uppercase tracking-widest">Join 15K+ Success Stories</p>
                   </div>
                 </div>
               </div>

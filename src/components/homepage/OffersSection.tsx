@@ -76,7 +76,7 @@
 //             </h2>
 //           </div>
 //           <div className="lg:w-1/2 lg:pt-12">
-//             <p className="text-gray-700 dark:text-white/60 text-lg md:text-xl font-medium max-w-xl leading-relaxed">
+//             <p className="text-black dark:text-white/60 text-lg md:text-xl font-medium max-w-xl leading-relaxed">
 //               Plenty of agencies can build a website. Very few can design it, market it, and automate the follow up behind it under one roof, with one team accountable for the outcome.
 //             </p>
 //           </div>

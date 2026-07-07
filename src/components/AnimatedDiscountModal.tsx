@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import React, { useState, useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -140,7 +140,7 @@ export default function AnimatedDiscountModal({
               {/* Close Button */}
               <button 
                 onClick={() => setIsOpen(false)}
-                className="absolute top-4 right-4 z-[60] w-10 h-10 sm:w-12 sm:h-12 bg-gray-100 dark:bg-white/[0.08] backdrop-blur-md rounded-full flex items-center justify-center text-gray-500 dark:text-white/50 hover:text-black dark:hover:text-white hover:bg-gray-200 dark:hover:bg-white/10 transition-all border border-gray-200 dark:border-white/[0.08]"
+                className="absolute top-4 right-4 z-[60] w-10 h-10 sm:w-12 sm:h-12 bg-gray-100 dark:bg-white/[0.08] backdrop-blur-md rounded-full flex items-center justify-center text-black/80 dark:text-white/50 hover:text-black dark:hover:text-white hover:bg-gray-200 dark:hover:bg-white/10 transition-all border border-gray-200 dark:border-white/[0.08]"
               >
                 <X className="w-6 h-6" />
               </button>
@@ -193,21 +193,21 @@ export default function AnimatedDiscountModal({
                 
                 <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
                   <div className="space-y-1.5">
-                    <label className="text-xs font-bold text-gray-500 dark:text-white/50 uppercase tracking-widest pl-1">Full Name</label>
-                    <input required type="text" value={formData.name} onChange={handleNameChange} className="w-full bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/[0.08] rounded-2xl px-5 py-4 text-black dark:text-white caret-[#EC008C] placeholder:text-gray-400 dark:placeholder:text-white/30 focus:outline-none focus:border-[#EC008C] focus:ring-1 focus:ring-[#EC008C] transition-all" placeholder="John Doe" />
+                    <label className="text-xs font-bold text-black/80 dark:text-white/50 uppercase tracking-widest pl-1">Full Name</label>
+                    <input required type="text" value={formData.name} onChange={handleNameChange} className="w-full bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/[0.08] rounded-2xl px-5 py-4 text-black dark:text-white caret-[#EC008C] placeholder:text-black/70 dark:placeholder:text-white/30 focus:outline-none focus:border-[#EC008C] focus:ring-1 focus:ring-[#EC008C] transition-all" placeholder="John Doe" />
                   </div>
                   <div className="space-y-1.5">
-                    <label className="text-xs font-bold text-gray-500 dark:text-white/50 uppercase tracking-widest pl-1">Email Address</label>
-                    <input required type="email" value={formData.email} onChange={(e) => setFormData({ ...formData, email: e.target.value })} className="w-full bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/[0.08] rounded-2xl px-5 py-4 text-black dark:text-white caret-cyan-400 placeholder:text-gray-400 dark:placeholder:text-white/30 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-all" placeholder="john@company.com" />
+                    <label className="text-xs font-bold text-black/80 dark:text-white/50 uppercase tracking-widest pl-1">Email Address</label>
+                    <input required type="email" value={formData.email} onChange={(e) => setFormData({ ...formData, email: e.target.value })} className="w-full bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/[0.08] rounded-2xl px-5 py-4 text-black dark:text-white caret-cyan-400 placeholder:text-black/70 dark:placeholder:text-white/30 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-all" placeholder="john@company.com" />
                   </div>
                   <div className="grid grid-cols-2 gap-5">
                     <div className="space-y-1.5">
-                      <label className="text-xs font-bold text-gray-500 dark:text-white/50 uppercase tracking-widest pl-1">Phone</label>
-                      <input required type="tel" value={formatPhone(formData.phone)} onChange={handlePhoneChange} className="w-full bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/[0.08] rounded-2xl px-5 py-4 text-black dark:text-white caret-[#EC008C] placeholder:text-gray-400 dark:placeholder:text-white/30 focus:outline-none focus:border-[#EC008C] focus:ring-1 focus:ring-[#EC008C] transition-all" placeholder="(555) 000-0000" />
+                      <label className="text-xs font-bold text-black/80 dark:text-white/50 uppercase tracking-widest pl-1">Phone</label>
+                      <input required type="tel" value={formatPhone(formData.phone)} onChange={handlePhoneChange} className="w-full bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/[0.08] rounded-2xl px-5 py-4 text-black dark:text-white caret-[#EC008C] placeholder:text-black/70 dark:placeholder:text-white/30 focus:outline-none focus:border-[#EC008C] focus:ring-1 focus:ring-[#EC008C] transition-all" placeholder="(555) 000-0000" />
                     </div>
                     <div className="space-y-1.5">
-                      <label className="text-xs font-bold text-gray-500 dark:text-white/50 uppercase tracking-widest pl-1">Company</label>
-                      <input type="text" value={formData.company} onChange={(e) => setFormData({ ...formData, company: e.target.value })} className="w-full bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/[0.08] rounded-2xl px-5 py-4 text-black dark:text-white caret-cyan-400 placeholder:text-gray-400 dark:placeholder:text-white/30 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-all" placeholder="Your Brand" />
+                      <label className="text-xs font-bold text-black/80 dark:text-white/50 uppercase tracking-widest pl-1">Company</label>
+                      <input type="text" value={formData.company} onChange={(e) => setFormData({ ...formData, company: e.target.value })} className="w-full bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/[0.08] rounded-2xl px-5 py-4 text-black dark:text-white caret-cyan-400 placeholder:text-black/70 dark:placeholder:text-white/30 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-all" placeholder="Your Brand" />
                     </div>
                   </div>
                   <button 
@@ -215,7 +215,7 @@ export default function AnimatedDiscountModal({
                     type="submit" 
                     className={`w-full mt-6 text-white font-black text-sm py-5 rounded-2xl flex items-center justify-center gap-3 transition-all duration-300 relative overflow-hidden ${
                       isSubmitting 
-                        ? 'bg-gray-100 border border-[#EC008C]/30 text-gray-400 scale-95'
+                        ? 'bg-gray-100 border border-[#EC008C]/30 text-black/70 scale-95'
                         : 'bg-gradient-to-r from-cyan-500 to-[#EC008C] hover:opacity-90 hover:scale-[1.02] shadow-[0_10px_30px_rgba(236,0,140,0.3)]'
                     }`}
                   >
@@ -235,7 +235,7 @@ export default function AnimatedDiscountModal({
                     </span>
                   </button>
                 </form>
-                <p className="text-xs text-gray-600 dark:text-white/60 text-center mt-8 px-4 leading-relaxed">
+                <p className="text-xs text-black dark:text-white/60 text-center mt-8 px-4 leading-relaxed">
                   By submitting, you agree to our Terms of Service and Privacy Policy. Your data is strictly confidential.
                 </p>
               </div>

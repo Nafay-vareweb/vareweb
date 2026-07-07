@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import Link from 'next/link';
 import { ArrowLeft, CheckCircle2, Home } from 'lucide-react';
@@ -32,7 +32,7 @@ export default function ThankYouPage() {
             Thank <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple-light to-blue-400">You!</span>
           </h1>
           
-          <p className="text-xl text-gray-600 dark:text-white/60 mb-12 animate-in slide-in-from-bottom-8 duration-700 delay-300 fill-mode-both leading-relaxed">
+          <p className="text-xl text-black dark:text-white/60 mb-12 animate-in slide-in-from-bottom-8 duration-700 delay-300 fill-mode-both leading-relaxed">
             Your submission has been received. Our team is reviewing your details and will get back to you shortly. We're excited to learn more about your vision!
           </p>
 

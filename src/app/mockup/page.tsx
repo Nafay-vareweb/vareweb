@@ -88,7 +88,7 @@ export default function MockupDesignPage() {
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-black dark:text-white mb-4">
             Let's Create Your <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#EC008C] to-[#633585]">Perfect Design</span>
           </h1>
-          <p className="text-lg text-gray-500 dark:text-white/50 max-w-2xl mx-auto">
+          <p className="text-lg text-black/80 dark:text-white/50 max-w-2xl mx-auto">
             Tell us about your vision. Answer a few questions and we'll craft the perfect mockup design tailored to your needs.
           </p>
         </div>
@@ -100,7 +100,7 @@ export default function MockupDesignPage() {
               <Send className="w-7 h-7 text-green-400" />
             </div>
             <h3 className="text-2xl font-bold text-black dark:text-white mb-2">Mockup Request Submitted!</h3>
-            <p className="text-gray-500 dark:text-white/50">We'll review your details and send you a custom mockup design within 48 hours.</p>
+            <p className="text-black/80 dark:text-white/50">We'll review your details and send you a custom mockup design within 48 hours.</p>
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="mockup-form space-y-8">
@@ -126,7 +126,7 @@ export default function MockupDesignPage() {
                 {['Brand Presence', 'Showcase Services / Portfolio', 'Generate Leads / Customer Inquiries', 'Provide Information / Resources', 'Sell Service / Products', 'Other'].map(option => (
                   <label key={option} className="flex items-center gap-3 cursor-pointer">
                     <input type="checkbox" checked={formData.websitePurpose.includes(option)} onChange={() => handleCheckboxChange('websitePurpose', option)} className="w-4 h-4 rounded accent-[#EC008C]" />
-                    <span className="text-gray-700 dark:text-white/80">{option}</span>
+                    <span className="text-black dark:text-white/80">{option}</span>
                   </label>
                 ))}
               </div>
@@ -151,7 +151,7 @@ export default function MockupDesignPage() {
                 {['Contact you', 'Book an Appointment / Reservation', 'Sign up for Newsletter', 'Download Brochure / File', 'Other'].map(option => (
                   <label key={option} className="flex items-center gap-3 cursor-pointer">
                     <input type="checkbox" checked={formData.primaryAction.includes(option)} onChange={() => handleCheckboxChange('primaryAction', option)} className="w-4 h-4 rounded accent-[#EC008C]" />
-                    <span className="text-gray-700 dark:text-white/80">{option}</span>
+                    <span className="text-black dark:text-white/80">{option}</span>
                   </label>
                 ))}
               </div>
@@ -164,7 +164,7 @@ export default function MockupDesignPage() {
                 {['Home', 'About Us', 'Services / Offerings', 'Products', 'Portfolio / Case Studies', 'FAQs', 'Contact', 'Other'].map(option => (
                   <label key={option} className="flex items-center gap-3 cursor-pointer">
                     <input type="checkbox" checked={formData.pagesNeeded.includes(option)} onChange={() => handleCheckboxChange('pagesNeeded', option)} className="w-4 h-4 rounded accent-[#EC008C]" />
-                    <span className="text-gray-700 dark:text-white/80">{option}</span>
+                    <span className="text-black dark:text-white/80">{option}</span>
                   </label>
                 ))}
               </div>
@@ -177,7 +177,7 @@ export default function MockupDesignPage() {
                 {['Yes, all content is ready', 'Some content is ready, need help completing', 'No, I need help with all content', 'Other'].map(option => (
                   <label key={option} className="flex items-center gap-3 cursor-pointer">
                     <input type="radio" name="contentReady" value={option} checked={formData.contentReady === option} onChange={e => setFormData({ ...formData, contentReady: e.target.value })} className="w-4 h-4 accent-[#EC008C]" />
-                    <span className="text-gray-700 dark:text-white/80">{option}</span>
+                    <span className="text-black dark:text-white/80">{option}</span>
                   </label>
                 ))}
               </div>
@@ -202,7 +202,7 @@ export default function MockupDesignPage() {
                 {['Modern', 'Minimal', 'Professional / Corporate', 'Creative / Bold', 'Other'].map(option => (
                   <label key={option} className="flex items-center gap-3 cursor-pointer">
                     <input type="radio" name="designStyle" value={option} checked={formData.designStyle === option} onChange={e => setFormData({ ...formData, designStyle: e.target.value })} className="w-4 h-4 accent-[#EC008C]" />
-                    <span className="text-gray-700 dark:text-white/80">{option}</span>
+                    <span className="text-black dark:text-white/80">{option}</span>
                   </label>
                 ))}
               </div>
@@ -215,7 +215,7 @@ export default function MockupDesignPage() {
                 {['I will provide my own images', 'I need help sourcing stock images', 'I need custom graphics'].map(option => (
                   <label key={option} className="flex items-center gap-3 cursor-pointer">
                     <input type="radio" name="graphicsNeeded" value={option} checked={formData.graphicsNeeded === option} onChange={e => setFormData({ ...formData, graphicsNeeded: e.target.value })} className="w-4 h-4 accent-[#EC008C]" />
-                    <span className="text-gray-700 dark:text-white/80">{option}</span>
+                    <span className="text-black dark:text-white/80">{option}</span>
                   </label>
                 ))}
               </div>

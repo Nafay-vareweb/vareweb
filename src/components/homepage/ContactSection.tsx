@@ -64,35 +64,35 @@ export default function ContactSection() {
               <div className="bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/[0.08] rounded-2xl p-6 shadow-sm dark:shadow-none">
                 <div className="flex items-start gap-4">
                   <div className="flex-none w-12 h-12 rounded-lg bg-gradient-to-br from-[#EC008C]/30 to-[#633585]/20 flex items-center justify-center">
-                    <Mail className="w-5 h-5 text-gray-700 dark:text-white/80" />
+                    <Mail className="w-5 h-5 text-black dark:text-white/80" />
                   </div>
                   <div>
-                    <div className="text-sm text-gray-500 dark:text-white/50 uppercase tracking-wide">Email</div>
-                    <a href="mailto:contact@Vareweb.com" className="font-semibold text-gray-700 dark:text-white/80">contact@Vareweb.com</a>
+                    <div className="text-sm text-black/80 dark:text-white/50 uppercase tracking-wide">Email</div>
+                    <a href="mailto:contact@Vareweb.com" className="font-semibold text-black dark:text-white/80">contact@Vareweb.com</a>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-4 mt-4">
                   <div className="flex-none w-12 h-12 rounded-lg bg-gradient-to-br from-[#EC008C]/30 to-[#633585]/20 flex items-center justify-center">
-                    <Phone className="w-5 h-5 text-gray-700 dark:text-white/80" />
+                    <Phone className="w-5 h-5 text-black dark:text-white/80" />
                   </div>
                   <div>
-                    <div className="text-sm text-gray-500 dark:text-white/50 uppercase tracking-wide">Phone</div>
-                    <a href="tel:+14694666031" className="font-semibold text-gray-700 dark:text-white/80">+1 (469) 466-6031</a>
+                    <div className="text-sm text-black/80 dark:text-white/50 uppercase tracking-wide">Phone</div>
+                    <a href="tel:+14694666031" className="font-semibold text-black dark:text-white/80">+1 (469) 466-6031</a>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-4 mt-4">
                   <div className="flex-none w-12 h-12 rounded-lg bg-gradient-to-br from-[#EC008C]/30 to-[#633585]/20 flex items-center justify-center">
-                    <MapPin className="w-5 h-5 text-gray-700 dark:text-white/80" />
+                    <MapPin className="w-5 h-5 text-black dark:text-white/80" />
                   </div>
                   <div>
-                    <div className="text-sm text-gray-500 dark:text-white/50 uppercase tracking-wide">Address</div>
-                    <a href="https://www.google.com/maps/search/?api=1&query=5400+Preston+Oaks+Rd%2C+Dallas%2C+TX+75254" target="_blank" rel="noreferrer" className="font-semibold text-gray-700 dark:text-white/80">5400 Preston Oaks Rd, Dallas, TX 75254, United States</a>
+                    <div className="text-sm text-black/80 dark:text-white/50 uppercase tracking-wide">Address</div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=5400+Preston+Oaks+Rd%2C+Dallas%2C+TX+75254" target="_blank" rel="noreferrer" className="font-semibold text-black dark:text-white/80">5400 Preston Oaks Rd, Dallas, TX 75254, United States</a>
                   </div>
                 </div>
 
-                <p className="text-gray-500 dark:text-white/50 mt-4">Prefer a quick chat? Use WhatsApp or send a message via the form.</p>
+                <p className="text-black/80 dark:text-white/50 mt-4">Prefer a quick chat? Use WhatsApp or send a message via the form.</p>
               </div>
             </div>
           </div>
@@ -106,14 +106,14 @@ export default function ContactSection() {
                   <Send className="w-7 h-7 text-green-400" />
                 </div>
                 <h3 className="text-2xl font-bold text-black dark:text-white mb-2">Message Sent!</h3>
-                <p className="text-gray-500 dark:text-white/50">We&apos;ll get back to you within 24 hours.</p>
+                <p className="text-black/80 dark:text-white/50">We&apos;ll get back to you within 24 hours.</p>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="relative z-10 space-y-5">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   {fields.map(f => (
                     <div key={f.key} className="relative">
-                      <label className={`absolute left-4 transition-all duration-300 pointer-events-none ${focused === f.key || (form as any)[f.key] ? 'top-2 text-[10px] text-[#EC008C] font-bold uppercase tracking-widest' : 'top-4 text-sm text-gray-500 dark:text-white/50'}`}>
+                      <label className={`absolute left-4 transition-all duration-300 pointer-events-none ${focused === f.key || (form as any)[f.key] ? 'top-2 text-[10px] text-[#EC008C] font-bold uppercase tracking-widest' : 'top-4 text-sm text-black/80 dark:text-white/50'}`}>
                         {f.label}
                       </label>
                       <input
@@ -130,7 +130,7 @@ export default function ContactSection() {
                 </div>
 
                 <div className="relative">
-                  <label className={`absolute left-4 transition-all duration-300 pointer-events-none ${focused === 'message' || form.message ? 'top-2 text-[10px] text-[#EC008C] font-bold uppercase tracking-widest' : 'top-4 text-sm text-gray-500 dark:text-white/50'}`}>Message</label>
+                  <label className={`absolute left-4 transition-all duration-300 pointer-events-none ${focused === 'message' || form.message ? 'top-2 text-[10px] text-[#EC008C] font-bold uppercase tracking-widest' : 'top-4 text-sm text-black/80 dark:text-white/50'}`}>Message</label>
                   <textarea
                     value={form.message}
                     onChange={e => setForm({ ...form, message: e.target.value })}

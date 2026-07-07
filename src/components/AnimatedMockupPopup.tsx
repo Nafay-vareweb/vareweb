@@ -113,7 +113,7 @@ export default function AnimatedMockupPopup() {
             }}
             className="absolute top-6 right-6 z-99 w-10 h-10 rounded-full bg-gray-100 dark:bg-white/[0.08] hover:bg-gray-200 dark:hover:bg-white/10 flex items-center justify-center transition-all duration-300"
           >
-            <X className="w-5 h-5 text-gray-600 dark:text-white/60" />
+            <X className="w-5 h-5 text-black dark:text-white/60" />
           </button>
 
           {/* Content */}
@@ -131,21 +131,21 @@ export default function AnimatedMockupPopup() {
             </h2>
 
             {/* Description */}
-            <p className="text-gray-600 dark:text-white/60 text-center mb-6 text-sm leading-relaxed">
+            <p className="text-black dark:text-white/60 text-center mb-6 text-sm leading-relaxed">
               Tell us your vision and we'll create a stunning mockup design tailored to your business. Answer a few quick questions and watch your idea come to life.
             </p>
 
             {/* Features */}
             <div className="space-y-2 mb-8">
-              <div className="flex items-center gap-2 text-gray-500 dark:text-white/50 text-sm">
+              <div className="flex items-center gap-2 text-black/80 dark:text-white/50 text-sm">
                 <div className="w-1.5 h-1.5 rounded-full bg-[#EC008C]" />
                 <span>Personalized Design Mockup</span>
               </div>
-              <div className="flex items-center gap-2 text-gray-500 dark:text-white/50 text-sm">
+              <div className="flex items-center gap-2 text-black/80 dark:text-white/50 text-sm">
                 <div className="w-1.5 h-1.5 rounded-full bg-[#EC008C]" />
                 <span>24-48 Hour Turnaround</span>
               </div>
-              <div className="flex items-center gap-2 text-gray-500 dark:text-white/50 text-sm">
+              <div className="flex items-center gap-2 text-black/80 dark:text-white/50 text-sm">
                 <div className="w-1.5 h-1.5 rounded-full bg-[#EC008C]" />
                 <span>Zero Obligation</span>
               </div>
@@ -156,13 +156,13 @@ export default function AnimatedMockupPopup() {
               <Link href="/mockup" onClick={() => { try { sessionStorage.setItem('mockup_popup:visited', 'true'); window.dispatchEvent(new Event('mockupPopupStateChanged')); } catch {} }} className="block w-full py-3 px-6 rounded-xl bg-gradient-to-r from-[#EC008C] to-[#633585] text-white font-semibold text-center hover:shadow-lg hover:shadow-[#EC008C]/30 transform hover:-translate-y-0.5 transition-all duration-300 flex items-center justify-center gap-2">
                 Let's Design <ArrowRight className="w-4 h-4" />
               </Link>
-              <button type="button" onClick={handleClose} className="w-full py-3 px-6 rounded-xl bg-gray-100 dark:bg-white/[0.08] border border-gray-200 dark:border-white/[0.08] text-gray-700 dark:text-white/70 font-semibold hover:bg-gray-200 dark:hover:bg-white/10 hover:border-gray-300 dark:hover:border-white/10 transition-all duration-300">
+              <button type="button" onClick={handleClose} className="w-full py-3 px-6 rounded-xl bg-gray-100 dark:bg-white/[0.08] border border-gray-200 dark:border-white/[0.08] text-black dark:text-white/70 font-semibold hover:bg-gray-200 dark:hover:bg-white/10 hover:border-gray-300 dark:hover:border-white/10 transition-all duration-300">
                 Maybe Later
               </button>
             </div>
 
             {/* Footer text */}
-            <p className="text-gray-600 dark:text-white/60 text-xs text-center mt-4">
+            <p className="text-black dark:text-white/60 text-xs text-center mt-4">
               🎨 Limited time offer - Get your mockup in 48 hours!
             </p>
           </div>

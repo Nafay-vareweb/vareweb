@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { useEffect, useRef } from 'react';
 import Link from 'next/link';
@@ -237,7 +237,7 @@ export default function TermsPage() {
                             element.scrollIntoView({ behavior: 'smooth', block: 'start' });
                           }
                         }}
-                        className="block px-3 py-2 text-sm text-gray-600 dark:text-white/60 hover:text-[#a78bfa] hover:bg-gray-100 dark:hover:bg-white/[0.08] rounded-lg transition-all duration-200"
+                        className="block px-3 py-2 text-sm text-black dark:text-white/60 hover:text-[#a78bfa] hover:bg-gray-100 dark:hover:bg-white/[0.08] rounded-lg transition-all duration-200"
                       >
                         {section.title}
                       </a>
@@ -260,7 +260,7 @@ export default function TermsPage() {
                 </h2>
                 <div className="ml-4 sm:ml-6 space-y-4">
                   {section.content.map((paragraph, idx) => (
-                    <p key={idx} className="content-block text-gray-600 dark:text-white/60 leading-relaxed text-[15px]">
+                    <p key={idx} className="content-block text-black dark:text-white/60 leading-relaxed text-[15px]">
                       {paragraph}
                     </p>
                   ))}
@@ -271,14 +271,14 @@ export default function TermsPage() {
                         <MapPin className="w-5 h-5 text-vare-purple-light flex-shrink-0 mt-0.5" />
                         <div>
                           <p className="text-sm font-semibold text-black dark:text-white">Office Address</p>
-                          <p className="text-sm text-gray-600 dark:text-white/60">5400 Preston Oaks Rd, Dallas, TX 75254, USA</p>
+                          <p className="text-sm text-black dark:text-white/60">5400 Preston Oaks Rd, Dallas, TX 75254, USA</p>
                         </div>
                       </div>
                       <div className="flex items-start gap-3">
                         <Phone className="w-5 h-5 text-vare-purple-light flex-shrink-0 mt-0.5" />
                         <div>
                           <p className="text-sm font-semibold text-black dark:text-white">Phone</p>
-                          <a href="tel:+14694666031" className="text-sm text-gray-600 dark:text-white/60 hover:text-[#a78bfa] transition-colors">
+                          <a href="tel:+14694666031" className="text-sm text-black dark:text-white/60 hover:text-[#a78bfa] transition-colors">
                             +1 (469) 466-6031
                           </a>
                         </div>
@@ -287,7 +287,7 @@ export default function TermsPage() {
                         <Mail className="w-5 h-5 text-vare-purple-light flex-shrink-0 mt-0.5" />
                         <div>
                           <p className="text-sm font-semibold text-black dark:text-white">Email</p>
-                          <a href="mailto:legal@Vareweb.com" className="text-sm text-gray-600 dark:text-white/60 hover:text-[#a78bfa] transition-colors">
+                          <a href="mailto:legal@Vareweb.com" className="text-sm text-black dark:text-white/60 hover:text-[#a78bfa] transition-colors">
                             legal@Vareweb.com
                           </a>
                         </div>
@@ -303,7 +303,7 @@ export default function TermsPage() {
 
             {/* Bottom Note */}
             <div className="glass-card rounded-2xl p-6 sm:p-8 text-center">
-              <p className="text-gray-800 dark:text-white/75 text-base leading-relaxed mb-4">
+              <p className="text-black dark:text-white/75 text-base leading-relaxed mb-4">
                 These Terms of Service are effective as of July 1, 2025. By using our services, you acknowledge that you have read, understood, and agree to be bound by these Terms.
               </p>
               <Link

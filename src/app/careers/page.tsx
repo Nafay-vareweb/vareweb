@@ -1,4 +1,4 @@
-﻿'use client'
+'use client'
 
 import { useState, useEffect, useRef } from 'react'
 import { submitCareerForm } from '@/lib/formHandlers'
@@ -525,56 +525,56 @@ export default function CareersPage() {
         <DialogContent className="sm:max-w-2xl max-h-[90vh] overflow-y-auto bg-white dark:bg-[#12081f] border-gray-200 dark:border-white/[0.08] backdrop-blur-xl shadow-2xl shadow-black/50">
           <DialogHeader>
             <DialogTitle className="text-xl text-black dark:text-white">Apply for {selectedJob?.title}</DialogTitle>
-            <DialogDescription className="text-gray-500 dark:text-white/50">{selectedJob?.department} · {selectedJob?.location} · {selectedJob?.type}</DialogDescription>
+            <DialogDescription className="text-black/80 dark:text-white/50">{selectedJob?.department} · {selectedJob?.location} · {selectedJob?.type}</DialogDescription>
           </DialogHeader>
           <form onSubmit={handleSubmitApplication} className="space-y-5 mt-4">
             <div className="space-y-4">
               <h3 className="text-sm font-semibold text-black dark:text-white flex items-center gap-2"><Users className="h-4 w-4 text-vare-purple-light" />Personal Information</h3>
               <div className="grid sm:grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <Label htmlFor="fullName" className="text-gray-700 dark:text-white/80">Full Name *</Label>
-                  <Input id="fullName" required value={form.fullName} onChange={handleNameChange} placeholder="John Doe" className="bg-gray-50 dark:bg-white/5 border-gray-200 dark:border-white/[0.08] text-black dark:text-white placeholder:text-gray-400 dark:placeholder:text-white/30 focus:border-vare-purple-light focus:ring-vare-purple-light/20" />
+                  <Label htmlFor="fullName" className="text-black dark:text-white/80">Full Name *</Label>
+                  <Input id="fullName" required value={form.fullName} onChange={handleNameChange} placeholder="John Doe" className="bg-gray-50 dark:bg-white/5 border-gray-200 dark:border-white/[0.08] text-black dark:text-white placeholder:text-black/70 dark:placeholder:text-white/30 focus:border-vare-purple-light focus:ring-vare-purple-light/20" />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="email" className="text-gray-700 dark:text-white/80">Email *</Label>
-                  <Input id="email" type="email" required value={form.email} onChange={(e) => setForm(p => ({ ...p, email: e.target.value }))} placeholder="john@example.com" className="bg-gray-50 dark:bg-white/5 border-gray-200 dark:border-white/[0.08] text-black dark:text-white placeholder:text-gray-400 dark:placeholder:text-white/30 focus:border-vare-purple-light focus:ring-vare-purple-light/20" />
+                  <Label htmlFor="email" className="text-black dark:text-white/80">Email *</Label>
+                  <Input id="email" type="email" required value={form.email} onChange={(e) => setForm(p => ({ ...p, email: e.target.value }))} placeholder="john@example.com" className="bg-gray-50 dark:bg-white/5 border-gray-200 dark:border-white/[0.08] text-black dark:text-white placeholder:text-black/70 dark:placeholder:text-white/30 focus:border-vare-purple-light focus:ring-vare-purple-light/20" />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="phone" className="text-gray-700 dark:text-white/80">Phone *</Label>
-                  <Input id="phone" required value={formatPhone(form.phone)} onChange={handlePhoneChange} placeholder="(555) 000-0000" className="bg-gray-50 dark:bg-white/5 border-gray-200 dark:border-white/[0.08] text-black dark:text-white placeholder:text-gray-400 dark:placeholder:text-white/30 focus:border-vare-purple-light focus:ring-vare-purple-light/20" />
+                  <Label htmlFor="phone" className="text-black dark:text-white/80">Phone *</Label>
+                  <Input id="phone" required value={formatPhone(form.phone)} onChange={handlePhoneChange} placeholder="(555) 000-0000" className="bg-gray-50 dark:bg-white/5 border-gray-200 dark:border-white/[0.08] text-black dark:text-white placeholder:text-black/70 dark:placeholder:text-white/30 focus:border-vare-purple-light focus:ring-vare-purple-light/20" />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="linkedinUrl" className="text-gray-700 dark:text-white/80">LinkedIn URL</Label>
-                  <Input id="linkedinUrl" value={form.linkedinUrl} onChange={(e) => setForm(p => ({ ...p, linkedinUrl: e.target.value }))} placeholder="https://linkedin.com/in/yourprofile" className="bg-gray-50 dark:bg-white/5 border-gray-200 dark:border-white/[0.08] text-black dark:text-white placeholder:text-gray-400 dark:placeholder:text-white/30 focus:border-vare-purple-light focus:ring-vare-purple-light/20" />
+                  <Label htmlFor="linkedinUrl" className="text-black dark:text-white/80">LinkedIn URL</Label>
+                  <Input id="linkedinUrl" value={form.linkedinUrl} onChange={(e) => setForm(p => ({ ...p, linkedinUrl: e.target.value }))} placeholder="https://linkedin.com/in/yourprofile" className="bg-gray-50 dark:bg-white/5 border-gray-200 dark:border-white/[0.08] text-black dark:text-white placeholder:text-black/70 dark:placeholder:text-white/30 focus:border-vare-purple-light focus:ring-vare-purple-light/20" />
                 </div>
               </div>
             </div>
             <div className="space-y-2">
-              <Label htmlFor="portfolioUrl" className="text-gray-700 dark:text-white/80">Portfolio / Website URL</Label>
-              <Input id="portfolioUrl" value={form.portfolioUrl} onChange={(e) => setForm(p => ({ ...p, portfolioUrl: e.target.value }))} placeholder="https://yourportfolio.com" className="bg-gray-50 dark:bg-white/5 border-gray-200 dark:border-white/[0.08] text-black dark:text-white placeholder:text-gray-400 dark:placeholder:text-white/30 focus:border-vare-purple-light focus:ring-vare-purple-light/20" />
+              <Label htmlFor="portfolioUrl" className="text-black dark:text-white/80">Portfolio / Website URL</Label>
+              <Input id="portfolioUrl" value={form.portfolioUrl} onChange={(e) => setForm(p => ({ ...p, portfolioUrl: e.target.value }))} placeholder="https://yourportfolio.com" className="bg-gray-50 dark:bg-white/5 border-gray-200 dark:border-white/[0.08] text-black dark:text-white placeholder:text-black/70 dark:placeholder:text-white/30 focus:border-vare-purple-light focus:ring-vare-purple-light/20" />
             </div>
             <div className="space-y-4">
               <h3 className="text-sm font-semibold text-black dark:text-white flex items-center gap-2"><FileText className="h-4 w-4 text-vare-purple-light" />Experience & Education</h3>
               <div className="space-y-2">
-                <Label htmlFor="experience" className="text-gray-700 dark:text-white/80">Work Experience *</Label>
-                <Textarea id="experience" required rows={4} value={form.experience} onChange={(e) => setForm(p => ({ ...p, experience: e.target.value }))} placeholder="Describe your relevant work experience..." className="bg-gray-50 dark:bg-white/5 border-gray-200 dark:border-white/[0.08] text-black dark:text-white placeholder:text-gray-400 dark:placeholder:text-white/30 focus:border-vare-purple-light focus:ring-vare-purple-light/20 resize-none" />
+                <Label htmlFor="experience" className="text-black dark:text-white/80">Work Experience *</Label>
+                <Textarea id="experience" required rows={4} value={form.experience} onChange={(e) => setForm(p => ({ ...p, experience: e.target.value }))} placeholder="Describe your relevant work experience..." className="bg-gray-50 dark:bg-white/5 border-gray-200 dark:border-white/[0.08] text-black dark:text-white placeholder:text-black/70 dark:placeholder:text-white/30 focus:border-vare-purple-light focus:ring-vare-purple-light/20 resize-none" />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="education" className="text-gray-700 dark:text-white/80">Education *</Label>
-                <Textarea id="education" required rows={3} value={form.education} onChange={(e) => setForm(p => ({ ...p, education: e.target.value }))} placeholder="Your educational background..." className="bg-gray-50 dark:bg-white/5 border-gray-200 dark:border-white/[0.08] text-black dark:text-white placeholder:text-gray-400 dark:placeholder:text-white/30 focus:border-vare-purple-light focus:ring-vare-purple-light/20 resize-none" />
+                <Label htmlFor="education" className="text-black dark:text-white/80">Education *</Label>
+                <Textarea id="education" required rows={3} value={form.education} onChange={(e) => setForm(p => ({ ...p, education: e.target.value }))} placeholder="Your educational background..." className="bg-gray-50 dark:bg-white/5 border-gray-200 dark:border-white/[0.08] text-black dark:text-white placeholder:text-black/70 dark:placeholder:text-white/30 focus:border-vare-purple-light focus:ring-vare-purple-light/20 resize-none" />
               </div>
             </div>
             <div className="space-y-2">
-              <Label htmlFor="skills" className="text-gray-700 dark:text-white/80">Skills *</Label>
-              <Input id="skills" required value={form.skills} onChange={(e) => setForm(p => ({ ...p, skills: e.target.value }))} placeholder="React, Node.js, TypeScript, UI/UX, etc." className="bg-gray-50 dark:bg-white/5 border-gray-200 dark:border-white/[0.08] text-black dark:text-white placeholder:text-gray-400 dark:placeholder:text-white/30 focus:border-vare-purple-light focus:ring-vare-purple-light/20" />
-              <p className="text-xs text-gray-600 dark:text-white/60">Separate skills with commas</p>
+              <Label htmlFor="skills" className="text-black dark:text-white/80">Skills *</Label>
+              <Input id="skills" required value={form.skills} onChange={(e) => setForm(p => ({ ...p, skills: e.target.value }))} placeholder="React, Node.js, TypeScript, UI/UX, etc." className="bg-gray-50 dark:bg-white/5 border-gray-200 dark:border-white/[0.08] text-black dark:text-white placeholder:text-black/70 dark:placeholder:text-white/30 focus:border-vare-purple-light focus:ring-vare-purple-light/20" />
+              <p className="text-xs text-black dark:text-white/60">Separate skills with commas</p>
             </div>
             <div className="space-y-2">
-              <Label htmlFor="coverLetter" className="text-gray-700 dark:text-white/80">Cover Letter</Label>
-              <Textarea id="coverLetter" rows={5} value={form.coverLetter} onChange={(e) => setForm(p => ({ ...p, coverLetter: e.target.value }))} placeholder="Tell us why you're a great fit for this role..." className="bg-gray-50 dark:bg-white/5 border-gray-200 dark:border-white/[0.08] text-black dark:text-white placeholder:text-gray-400 dark:placeholder:text-white/30 focus:border-vare-purple-light focus:ring-vare-purple-light/20 resize-none" />
+              <Label htmlFor="coverLetter" className="text-black dark:text-white/80">Cover Letter</Label>
+              <Textarea id="coverLetter" rows={5} value={form.coverLetter} onChange={(e) => setForm(p => ({ ...p, coverLetter: e.target.value }))} placeholder="Tell us why you're a great fit for this role..." className="bg-gray-50 dark:bg-white/5 border-gray-200 dark:border-white/[0.08] text-black dark:text-white placeholder:text-black/70 dark:placeholder:text-white/30 focus:border-vare-purple-light focus:ring-vare-purple-light/20 resize-none" />
             </div>
             <div className="flex justify-end gap-3 pt-2">
-              <Button type="button" variant="outline" onClick={() => setShowApplyForm(false)} className="border-gray-200 dark:border-white/[0.08] text-gray-600 dark:text-white/60 hover:bg-gray-100 dark:hover:bg-white/[0.08] hover:text-black dark:hover:text-white">Cancel</Button>
+              <Button type="button" variant="outline" onClick={() => setShowApplyForm(false)} className="border-gray-200 dark:border-white/[0.08] text-black dark:text-white/60 hover:bg-gray-100 dark:hover:bg-white/[0.08] hover:text-black dark:hover:text-white">Cancel</Button>
               <Button type="submit" disabled={submitting} className="bg-vare-purple hover:bg-vare-purple-light text-white">
                 {submitting ? (<><Loader2 className="mr-2 h-4 w-4 animate-spin" />Submitting...</>) : (<><Send className="mr-2 h-4 w-4" />Submit Application</>)}
               </Button>

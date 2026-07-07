@@ -1,4 +1,4 @@
-﻿// 'use client';
+// 'use client';
 // import { useEffect, useRef, useState } from 'react';
 // import gsap from 'gsap';
 // import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -483,7 +483,7 @@
 //           <h2 className="text-5xl md:text-7xl lg:text-8xl font-black text-black dark:text-white mb-8 leading-tight">
 //             Innovative <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#EC008C] to-[#FF48A5]">Solutions</span>
 //           </h2>
-//           <p className="text-gray-600 dark:text-white/40 max-w-2xl mx-auto text-lg md:text-xl font-medium">
+//           <p className="text-black dark:text-white/40 max-w-2xl mx-auto text-lg md:text-xl font-medium">
 //             Propelling brands into the future through elite technical architecture and visionary design.
 //           </p>
 //         </div>
@@ -539,7 +539,7 @@
 //                           </h3>
 //                         </div>
 //                         <p className={`text-base font-medium leading-relaxed transition-all duration-500 ${
-//                           activeIndex === i ? 'text-gray-700 dark:text-white/70 line-clamp-none' : 'text-gray-700 dark:text-white/60 group-hover:text-gray-700 dark:group-hover:text-white/70 line-clamp-2'
+//                           activeIndex === i ? 'text-black dark:text-white/70 line-clamp-none' : 'text-black dark:text-white/60 group-hover:text-black dark:group-hover:text-white/70 line-clamp-2'
 //                         }`}>
 //                           {service.desc}
 //                         </p>
@@ -551,7 +551,7 @@
 //                         <ArrowRight className={`hidden lg:block w-5 h-5 flex-shrink-0 transition-all duration-500 ${
 //                           activeIndex === i
 //                             ? 'text-vare-gold translate-x-1 opacity-100'
-//                             : 'text-gray-600 dark:text-white/40 -translate-x-2 opacity-0 group-hover:opacity-60 group-hover:translate-x-0'
+//                             : 'text-black dark:text-white/40 -translate-x-2 opacity-0 group-hover:opacity-60 group-hover:translate-x-0'
 //                         }`} onClick={(e) => {
 //                           e.stopPropagation();
 //                           router.push(`/services/${service.slug || ''}`);
@@ -559,7 +559,7 @@
                         
 //                         {/* Mobile Toggle Arrow */}
 //                         <div className="lg:hidden w-8 h-8 rounded-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/[0.08] flex items-center justify-center transition-all duration-500">
-//                           <ChevronDown className={`w-5 h-5 text-gray-600 dark:text-white/40 transition-transform duration-500 ${activeIndex === i ? 'rotate-180 text-vare-gold' : ''}`} />
+//                           <ChevronDown className={`w-5 h-5 text-black dark:text-white/40 transition-transform duration-500 ${activeIndex === i ? 'rotate-180 text-vare-gold' : ''}`} />
 //                         </div>
 //                       </div>
 //                     </div>
@@ -588,14 +588,14 @@
 //                         {/* Tags for Mobile */}
 //                         <div className="flex flex-wrap gap-2 mt-12 justify-center">
 //                           {service.tag.split(' • ').map((tag, j) => (
-//                             <span key={j} className="px-3 py-1.5 rounded-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/[0.08] text-gray-600 dark:text-white/40 text-[10px] font-bold uppercase tracking-wider">
+//                             <span key={j} className="px-3 py-1.5 rounded-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/[0.08] text-black dark:text-white/40 text-[10px] font-bold uppercase tracking-wider">
 //                               {tag}
 //                             </span>
 //                           ))}
 //                         </div>
                         
 //                         <button
-//                           className="mt-8 w-full py-4 rounded-xl bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/[0.08] text-gray-600 dark:text-white/50 text-xs font-black uppercase tracking-widest hover:bg-gray-100 dark:hover:bg-white/[0.08] transition-colors"
+//                           className="mt-8 w-full py-4 rounded-xl bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/[0.08] text-black dark:text-white/50 text-xs font-black uppercase tracking-widest hover:bg-gray-100 dark:hover:bg-white/[0.08] transition-colors"
 //                           onClick={(e) => {
 //                             e.stopPropagation();
 //                             router.push(`/services/${service.slug || ''}`);
@@ -631,7 +631,7 @@
 //                       <h3 className="text-3xl font-black text-black dark:text-white text-center mb-4 tracking-tight">
 //                         {services[activeIndex].title}
 //                       </h3>
-//                       <p className="text-gray-700 dark:text-white/65 text-center text-lg leading-relaxed mb-8 max-w-sm">
+//                       <p className="text-black dark:text-white/65 text-center text-lg leading-relaxed mb-8 max-w-sm">
 //                         {services[activeIndex].desc}
 //                       </p>
 
@@ -640,7 +640,7 @@
 //                         {services[activeIndex].tag.split(' • ').map((tag, i) => (
 //                           <span
 //                             key={i}
-//                             className="px-4 py-2 rounded-full bg-gray-100 dark:bg-white/[0.08] border border-gray-200 dark:border-white/[0.08] text-gray-600 dark:text-white/60 text-xs font-bold uppercase tracking-wider hover:bg-gray-200 dark:hover:bg-white/[0.12] transition-colors"
+//                             className="px-4 py-2 rounded-full bg-gray-100 dark:bg-white/[0.08] border border-gray-200 dark:border-white/[0.08] text-black dark:text-white/60 text-xs font-bold uppercase tracking-wider hover:bg-gray-200 dark:hover:bg-white/[0.12] transition-colors"
 //                           >
 //                             {tag}
 //                           </span>
@@ -756,7 +756,7 @@ export default function ServicesSection() {
               Three Pillars.{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-pink">One Growth System.</span>
             </h2>
-            <p className="text-gray-600 dark:text-white/50 text-[15px] leading-[1.75] max-w-lg">
+            <p className="text-black dark:text-white/50 text-[15px] leading-[1.75] max-w-lg">
               Vareweb&apos;s work sits on three pillars: web design, digital marketing, and GoHighLevel automation. Every service below feeds one goal, more qualified leads, converted faster, at a lower cost per sale.
             </p>
           </div>
@@ -777,12 +777,12 @@ export default function ServicesSection() {
                 <div className="w-9 h-9 rounded-xl bg-vare-purple/15 dark:bg-vare-purple/20 border border-vare-purple/25 flex items-center justify-center text-lg">⚡</div>
               </div>
               <h3 className="text-black dark:text-white font-black text-[22px] sm:text-[26px] mb-4 leading-snug">GoHighLevel CRM & Automation</h3>
-              <p className="text-gray-600 dark:text-white/50 text-[16px] leading-[1.8] mb-6 max-w-xl">
+              <p className="text-black dark:text-white/50 text-[16px] leading-[1.8] mb-6 max-w-xl">
                 Our flagship service. GoHighLevel is the CRM we run every automation build on. We configure it to auto reply to new leads within minutes, nurture them by email and SMS, and get them onto your calendar without anyone on your team lifting a finger. Speed to lead wins deals, and automation is how you win every time.
               </p>
               <ul className="space-y-2.5 mb-7">
                 {ghlBullets.map((b, i) => (
-                  <li key={i} className="flex items-start gap-2.5 text-gray-700 dark:text-white/65 text-[15px]">
+                  <li key={i} className="flex items-start gap-2.5 text-black dark:text-white/65 text-[15px]">
                     <span className="text-vare-purple mt-0.5 flex-shrink-0">✓</span>
                     {b}
                   </li>
@@ -804,7 +804,7 @@ export default function ServicesSection() {
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
                 </span>
-                <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-gray-400 dark:text-white/30">Live Workflow</span>
+                <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-black/70 dark:text-white/30">Live Workflow</span>
               </div>
 
               {/* Automation steps */}
@@ -821,7 +821,7 @@ export default function ServicesSection() {
               <div className="border-t border-gray-100 dark:border-white/[0.06] mt-4 mb-4" />
 
               {/* Pipeline performance metrics */}
-              <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-gray-400 dark:text-white/30 mb-3">Pipeline Performance</p>
+              <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-black/70 dark:text-white/30 mb-3">Pipeline Performance</p>
               <div className="grid grid-cols-3 gap-2 mb-5">
                 {[
                   { value: '&lt;3m', label: 'Response', color: 'text-emerald-500' },
@@ -830,7 +830,7 @@ export default function ServicesSection() {
                 ].map((stat, i) => (
                   <div key={i} className="text-center p-3 rounded-lg bg-gray-50 dark:bg-white/[0.03] border border-gray-100 dark:border-white/[0.05]">
                     <p className={`text-[20px] font-black leading-none ${stat.color}`} dangerouslySetInnerHTML={{ __html: stat.value }} />
-                    <p className="text-[9px] text-gray-400 dark:text-white/30 uppercase tracking-wide mt-1">{stat.label}</p>
+                    <p className="text-[9px] text-black/70 dark:text-white/30 uppercase tracking-wide mt-1">{stat.label}</p>
                   </div>
                 ))}
               </div>
@@ -845,8 +845,8 @@ export default function ServicesSection() {
                 ].map((item, i) => (
                   <div key={i}>
                     <div className="flex justify-between mb-1">
-                      <span className="text-[10px] text-gray-500 dark:text-white/35">{item.label}</span>
-                      <span className="text-[10px] font-bold text-gray-600 dark:text-white/50">{item.pct}%</span>
+                      <span className="text-[10px] text-black/80 dark:text-white/35">{item.label}</span>
+                      <span className="text-[10px] font-bold text-black dark:text-white/50">{item.pct}%</span>
                     </div>
                     <div className="h-1.5 rounded-full bg-gray-100 dark:bg-white/[0.06] overflow-hidden">
                       <div className={`h-full rounded-full bg-gradient-to-r ${item.cls}`} style={{ width: `${item.pct}%` }} />
@@ -864,10 +864,10 @@ export default function ServicesSection() {
             <Link key={i} href={`/services/${svc.slug}`} className="group rounded-2xl border border-gray-200 dark:border-white/[0.07] bg-gray-50 dark:bg-white/[0.03] p-6 hover:border-vare-purple/30 dark:hover:border-vare-purple/30 hover:bg-white dark:hover:bg-white/[0.05] transition-all duration-300 flex flex-col">
               <div className="text-2xl mb-4">{svc.icon}</div>
               <h3 className="text-black dark:text-white font-bold text-[16px] mb-3 group-hover:text-vare-purple dark:group-hover:text-vare-purple-light transition-colors">{svc.title}</h3>
-              <p className="text-gray-600 dark:text-white/45 text-[15px] leading-[1.72] mb-4 flex-1">{svc.desc}</p>
+              <p className="text-black dark:text-white/45 text-[15px] leading-[1.72] mb-4 flex-1">{svc.desc}</p>
               <div className="flex flex-wrap gap-2 mt-auto">
                 {svc.tags.map((tag, j) => (
-                  <span key={j} className="px-2.5 py-1 rounded-md bg-gray-100 dark:bg-white/[0.05] border border-gray-200 dark:border-white/[0.06] text-gray-500 dark:text-white/35 text-[10px] font-bold uppercase tracking-wide">{tag}</span>
+                  <span key={j} className="px-2.5 py-1 rounded-md bg-gray-100 dark:bg-white/[0.05] border border-gray-200 dark:border-white/[0.06] text-black/80 dark:text-white/35 text-[10px] font-bold uppercase tracking-wide">{tag}</span>
                 ))}
               </div>
             </Link>

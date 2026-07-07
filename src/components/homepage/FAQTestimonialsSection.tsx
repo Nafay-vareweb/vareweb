@@ -36,11 +36,11 @@ export default function FAQTestimonialsSection() {
                 onClick={() => setOpenIdx(openIdx === i ? null : i)}
                 className="w-full flex items-center justify-between gap-4 px-6 py-5 text-left"
               >
-                <span className={`text-[16px] font-semibold transition-colors ${openIdx === i ? 'text-black dark:text-white' : 'text-gray-700 dark:text-white/75'}`}>{faq.q}</span>
+                <span className={`text-[16px] font-semibold transition-colors ${openIdx === i ? 'text-black dark:text-white' : 'text-black dark:text-white/75'}`}>{faq.q}</span>
                 <ChevronDown className={`w-4 h-4 text-vare-purple flex-shrink-0 transition-transform duration-300 ${openIdx === i ? 'rotate-180' : ''}`} />
               </button>
               <div className={`overflow-hidden transition-all duration-400 ${openIdx === i ? 'max-h-48 opacity-100' : 'max-h-0 opacity-0'}`}>
-                <p className="px-6 pb-5 text-gray-600 dark:text-white/55 text-[16px] leading-[1.75]">{faq.a}</p>
+                <p className="px-6 pb-5 text-black dark:text-white/55 text-[16px] leading-[1.75]">{faq.a}</p>
               </div>
             </div>
           ))}

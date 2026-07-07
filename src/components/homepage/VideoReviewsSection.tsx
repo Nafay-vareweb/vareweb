@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -144,7 +144,7 @@ const videoTestimonials = [
             <h2 className="text-3xl sm:text-5xl font-bold text-black dark:text-white mb-6">
              Real Owners. Real Names. <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#EC008C] to-[#FF48A5]">Real Results.</span>
             </h2>
-            <p className="text-gray-700  dark:text-white/60 max-w-2xl mx-auto text-lg leading-relaxed">
+            <p className="text-black  dark:text-white/60 max-w-2xl mx-auto text-lg leading-relaxed">
              Every quote below is attributed to a named business owner we've worked with, and video testimonials are available on request. We'd rather show you proof than ask you to take our word for it.
             </p>
           </div>

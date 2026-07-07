@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { useEffect, useRef, useState, useCallback, Suspense } from 'react';
 import Link from 'next/link';
@@ -639,7 +639,7 @@ function ContactContent() {
                 <h2 className="text-3xl md:text-5xl font-bold text-black dark:text-white mb-8">
                   Connect <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple-light to-blue-400">With Us</span>
                 </h2>
-                <p className="text-gray-500 dark:text-white/50 text-lg mb-12 leading-relaxed max-w-xl">
+                <p className="text-black/80 dark:text-white/50 text-lg mb-12 leading-relaxed max-w-xl">
                   Follow our journey and stay updated with the latest trends in digital innovation. We're active across all major platforms.
                 </p>
 
@@ -655,7 +655,7 @@ function ContactContent() {
                           <social.icon className="w-6 h-6 text-black dark:text-white" />
                         </div>
                         <h3 className="text-xl font-bold text-black dark:text-white mb-2">{social.name}</h3>
-                        <p className="text-gray-600 dark:text-white/60 text-sm font-medium">{social.followers}</p>
+                        <p className="text-black dark:text-white/60 text-sm font-medium">{social.followers}</p>
                       </div>
                     </div>
                   ))}
@@ -708,7 +708,7 @@ function ContactContent() {
                         <div className="w-8 h-8 rounded-lg bg-gray-100 dark:bg-white/10 flex items-center justify-center">
                           <MapPin className="w-4 h-4 text-black dark:text-white" />
                         </div>
-                        <span className="text-gray-700 dark:text-white/80 font-bold text-sm tracking-tight">Dallas, TX HQ</span>
+                        <span className="text-black dark:text-white/80 font-bold text-sm tracking-tight">Dallas, TX HQ</span>
                       </div>
                     </div>
 

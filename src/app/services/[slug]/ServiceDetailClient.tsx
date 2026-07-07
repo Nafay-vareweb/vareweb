@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
@@ -116,7 +116,7 @@ export default function ServiceDetailClient({ slug }: ServiceDetailClientProps) 
         <main className="min-h-screen flex items-center justify-center bg-white dark:bg-[#0a0612]">
           <div className="text-center">
             <h1 className="text-4xl font-bold text-black dark:text-white mb-4">Service Not Found</h1>
-            <p className="text-gray-500 dark:text-white/50 mb-8">The service you are looking for does not exist.</p>
+            <p className="text-black/80 dark:text-white/50 mb-8">The service you are looking for does not exist.</p>
             <Link href="/services" className="inline-flex items-center px-6 py-3 gradient-purple text-white rounded-xl font-medium hover:shadow-xl hover:shadow-purple-500/20 transition-all duration-300">
               <ArrowRight className="mr-2 w-4 h-4 rotate-180" /> Back to Services
             </Link>
@@ -224,10 +224,10 @@ export default function ServiceDetailClient({ slug }: ServiceDetailClientProps) 
                   Service <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple-light to-blue-400">Architecture</span>
                 </h2>
                 <div className="space-y-8">
-                  <p className="ov-anim text-gray-700 dark:text-white/70 text-lg md:text-xl font-medium leading-relaxed opacity-0">
+                  <p className="ov-anim text-black dark:text-white/70 text-lg md:text-xl font-medium leading-relaxed opacity-0">
                     {service.overviewP1}
                   </p>
-                  <p className="ov-anim text-gray-600 dark:text-white/60 text-base md:text-lg font-medium leading-relaxed opacity-0">
+                  <p className="ov-anim text-black dark:text-white/60 text-base md:text-lg font-medium leading-relaxed opacity-0">
                     {service.overviewP2}
                   </p>
                 </div>
@@ -241,7 +241,7 @@ export default function ServiceDetailClient({ slug }: ServiceDetailClientProps) 
                     </h3>
                     <ul className="space-y-6">
                       {service.highlights.map((h, i) => (
-                        <li key={i} className="flex items-start text-gray-600 dark:text-white/60 group/item">
+                        <li key={i} className="flex items-start text-black dark:text-white/60 group/item">
                           <div className="w-6 h-6 rounded-full bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center mr-4 flex-shrink-0 mt-0.5 group-hover/item:bg-emerald-500/20 transition-colors">
                             <CheckCircle className="w-3.5 h-3.5 text-emerald-500" />
                           </div>
@@ -269,7 +269,7 @@ export default function ServiceDetailClient({ slug }: ServiceDetailClientProps) 
               <h2 className="text-4xl md:text-5xl lg:text-7xl font-black text-black dark:text-white mb-8 ">
                 What You <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-pink">Gain</span>
               </h2>
-              <p className="text-gray-500 dark:text-white/50 max-w-2xl mx-auto text-lg md:text-xl font-medium">
+              <p className="text-black/80 dark:text-white/50 max-w-2xl mx-auto text-lg md:text-xl font-medium">
                 Every aspect of our {service.title.toLowerCase()} suite is engineered for dominance.
               </p>
             </div>
@@ -286,7 +286,7 @@ export default function ServiceDetailClient({ slug }: ServiceDetailClientProps) 
                   <h3 className="text-xl font-black text-black dark:text-white mb-4 group-hover:text-vare-purple-light transition-colors duration-500 tracking-tight leading-tight">
                     {feat.title}
                   </h3>
-                  <p className="text-gray-700 dark:text-white/70 text-base font-medium leading-relaxed">{feat.desc}</p>
+                  <p className="text-black dark:text-white/70 text-base font-medium leading-relaxed">{feat.desc}</p>
                 </div>
               ))}
             </div>
@@ -304,7 +304,7 @@ export default function ServiceDetailClient({ slug }: ServiceDetailClientProps) 
               <h2 className="text-4xl md:text-5xl lg:text-7xl font-black text-black dark:text-white mb-8 ">
                 Operational <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple-light to-blue-400">Framework</span>
               </h2>
-              <p className="text-gray-500 dark:text-white/50 max-w-2xl mx-auto text-lg md:text-xl font-medium">
+              <p className="text-black/80 dark:text-white/50 max-w-2xl mx-auto text-lg md:text-xl font-medium">
                 Our proprietary delivery methodology for elite {service.title} results.
               </p>
             </div>
@@ -320,7 +320,7 @@ export default function ServiceDetailClient({ slug }: ServiceDetailClientProps) 
                       <step.icon className="w-6 h-6 text-white" />
                     </div>
                     <h3 className="text-xl font-black text-black dark:text-white mb-4 tracking-tight leading-tight">{step.title}</h3>
-                    <p className="text-gray-700 dark:text-white/70 text-base font-medium leading-relaxed">{step.desc}</p>
+                    <p className="text-black dark:text-white/70 text-base font-medium leading-relaxed">{step.desc}</p>
                   </div>
                 </div>
               ))}
@@ -367,7 +367,7 @@ export default function ServiceDetailClient({ slug }: ServiceDetailClientProps) 
               <h2 className="text-4xl md:text-5xl lg:text-7xl font-black text-black dark:text-white mb-8 ">
                 Common <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple-light to-blue-400">Questions</span>
               </h2>
-              <p className="text-gray-500 dark:text-white/50 max-w-2xl mx-auto text-lg md:text-xl font-medium">
+              <p className="text-black/80 dark:text-white/50 max-w-2xl mx-auto text-lg md:text-xl font-medium">
                 Deep-domain insights into our {service.title.toLowerCase()} methodology.
               </p>
             </div>
@@ -390,7 +390,7 @@ export default function ServiceDetailClient({ slug }: ServiceDetailClientProps) 
                   <div
                     className={`overflow-hidden transition-all duration-500 ease-in-out ${openFaq === i ? 'max-h-[500px] opacity-100' : 'max-h-0 opacity-0'}`}
                   >
-                    <div className="px-8 pb-8 text-gray-500 dark:text-white/50 text-base md:text-lg font-medium leading-relaxed">
+                    <div className="px-8 pb-8 text-black/80 dark:text-white/50 text-base md:text-lg font-medium leading-relaxed">
                       <div className="pt-2 border-t border-gray-200 dark:border-white/[0.08]">
                         {faq.answer}
                       </div>
@@ -410,13 +410,13 @@ export default function ServiceDetailClient({ slug }: ServiceDetailClientProps) 
 
                <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center relative z-10">
                  <div className="text-left">
-                   <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/[0.08] text-gray-700 dark:text-white/80 text-[10px] font-black uppercase tracking-[0.2em] mb-10">
+                   <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/[0.08] text-black dark:text-white/80 text-[10px] font-black uppercase tracking-[0.2em] mb-10">
                     <Target className="w-4 h-4 text-vare-purple" /> Initiate Engagement
                   </div>
                   <h2 className="text-4xl md:text-6xl font-black text-black dark:text-white mb-8  leading-[0.9]">
                     Ready to Scale <br /><span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-pink">Your Vision?</span>
                   </h2>
-                  <p className="text-gray-500 dark:text-white/50 text-lg font-medium leading-relaxed mb-12 max-w-xl">
+                  <p className="text-black/80 dark:text-white/50 text-lg font-medium leading-relaxed mb-12 max-w-xl">
                     Our {service.title} specialists are standing by to engineer your digital dominance. Let&apos;s architect your success.
                   </p>
                   <div className="flex flex-col sm:flex-row gap-6">
@@ -439,19 +439,19 @@ export default function ServiceDetailClient({ slug }: ServiceDetailClientProps) 
                  <div className="grid grid-cols-2 gap-4">
                     <div className="bg-gray-50 dark:bg-white/5 rounded-2xl p-6 border border-gray-100 dark:border-white/[0.06] text-center group/stat hover:bg-gray-100 dark:hover:bg-white/[0.08] transition-all">
                       <div className="text-3xl font-black text-black dark:text-white mb-1  group-hover/stat:text-vare-purple transition-colors">500+</div>
-                      <div className="text-gray-400 dark:text-white/40 text-[10px] font-black uppercase tracking-widest leading-none">Projects</div>
+                      <div className="text-black/70 dark:text-white/40 text-[10px] font-black uppercase tracking-widest leading-none">Projects</div>
                     </div>
                     <div className="bg-gray-50 dark:bg-white/5 rounded-2xl p-6 border border-gray-100 dark:border-white/[0.06] text-center group/stat hover:bg-gray-100 dark:hover:bg-white/[0.08] transition-all">
                       <div className="text-3xl font-black text-black dark:text-white mb-1  group-hover/stat:text-emerald-500 transition-colors">98%</div>
-                      <div className="text-gray-400 dark:text-white/40 text-[10px] font-black uppercase tracking-widest leading-none">Success</div>
+                      <div className="text-black/70 dark:text-white/40 text-[10px] font-black uppercase tracking-widest leading-none">Success</div>
                     </div>
                     <div className="bg-gray-50 dark:bg-white/5 rounded-2xl p-6 border border-gray-100 dark:border-white/[0.06] text-center group/stat hover:bg-gray-100 dark:hover:bg-white/[0.08] transition-all">
                       <div className="text-3xl font-black text-black dark:text-white mb-1  group-hover/stat:text-blue-400 transition-colors">24h</div>
-                      <div className="text-gray-400 dark:text-white/40 text-[10px] font-black uppercase tracking-widest leading-none">Response</div>
+                      <div className="text-black/70 dark:text-white/40 text-[10px] font-black uppercase tracking-widest leading-none">Response</div>
                     </div>
                     <div className="bg-gray-50 dark:bg-white/5 rounded-2xl p-6 border border-gray-100 dark:border-white/[0.06] text-center group/stat hover:bg-gray-100 dark:hover:bg-white/[0.08] transition-all">
                       <div className="text-3xl font-black text-black dark:text-white mb-1  group-hover/stat:text-vare-purple-light transition-colors">Tier-1</div>
-                      <div className="text-gray-400 dark:text-white/40 text-[10px] font-black uppercase tracking-widest leading-none">Engineers</div>
+                      <div className="text-black/70 dark:text-white/40 text-[10px] font-black uppercase tracking-widest leading-none">Engineers</div>
                     </div>
                  </div>
                </div>
