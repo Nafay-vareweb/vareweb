@@ -9,6 +9,7 @@ import Footer from "@/components/Footer";
 import TitleRotator from "@/components/TitleRotator";
 import ScrollToTop from "@/components/ScrollToTop";
 import { SpeedInsights } from "@vercel/speed-insights/next"
+import { Analytics } from "@vercel/analytics/next"
 
 const inter = Inter({
   variable: "--font-inter",
@@ -223,6 +224,8 @@ export default function RootLayout({
           data-widget-id="69baf7cf88f7833fffd22a37"
           strategy="afterInteractive"
         />
+        <SpeedInsights />
+        <Analytics />
       </body>
     </html>
   );
