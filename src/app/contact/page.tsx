@@ -135,6 +135,16 @@ function ContactContent() {
   const [bookingCaptchaError, setBookingCaptchaError] = useState<boolean>(false);
 
   useEffect(() => {
+    const target = sessionStorage.getItem('scrollTarget');
+    if (target) {
+      sessionStorage.removeItem('scrollTarget');
+      setTimeout(() => {
+        document.getElementById(target)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 400);
+    }
+  }, []);
+
+  useEffect(() => {
     const num1 = Math.floor(Math.random() * 10) + 1;
     const num2 = Math.floor(Math.random() * 10) + 1;
     setCaptchaQuestion(`${num1} + ${num2}`);
@@ -515,8 +525,105 @@ function ContactContent() {
           </div>
         </section>
 
+        {/* ─── In a Hurry? Call Us ─── */}
+        <section id="book" className="relative overflow-hidden bg-gradient-to-br from-purple-50 via-white to-purple-50/30 dark:from-[#06030f] dark:via-[#120640] dark:to-[#0a0520]">
+          {/* Ambient orbs */}
+          <div className="absolute top-[-30%] left-[-10%] w-[500px] h-[500px] rounded-full opacity-10 dark:opacity-25 pointer-events-none"
+            style={{ background: 'radial-gradient(circle,#7c4dbb,transparent 70%)', filter: 'blur(90px)' }} />
+          <div className="absolute bottom-[-30%] right-[-10%] w-[400px] h-[400px] rounded-full opacity-10 dark:opacity-20 pointer-events-none"
+            style={{ background: 'radial-gradient(circle,#ec4899,transparent 70%)', filter: 'blur(70px)' }} />
+
+          <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28">
+            <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
+
+              {/* Animated phone orb */}
+              <div className="relative flex-shrink-0 w-44 h-44 sm:w-56 sm:h-56 flex items-center justify-center">
+                <div className="absolute inset-0 rounded-full border-2 border-emerald-500/20 dark:border-emerald-500/15 animate-ping" style={{ animationDuration: '2.4s' }} />
+                <div className="absolute inset-[12%] rounded-full border-2 border-emerald-500/25 dark:border-emerald-500/20 animate-ping" style={{ animationDuration: '2.4s', animationDelay: '0.4s' }} />
+                <div className="absolute inset-[24%] rounded-full border-2 border-emerald-500/35 dark:border-emerald-500/30 animate-ping" style={{ animationDuration: '2.4s', animationDelay: '0.8s' }} />
+                <div className="absolute inset-[30%] rounded-full border border-gray-300 dark:border-white/10" />
+                <div
+                  className="relative w-24 h-24 sm:w-28 sm:h-28 rounded-full flex items-center justify-center shadow-[0_0_80px_rgba(124,77,187,0.4)] dark:shadow-[0_0_80px_rgba(124,77,187,0.55)]"
+                  style={{ background: 'linear-gradient(135deg,#7c4dbb 0%,#a855f7 50%,#ec4899 100%)' }}
+                >
+                  <Phone className="w-10 h-10 sm:w-12 sm:h-12 text-white" />
+                </div>
+              </div>
+
+              {/* Vertical OR divider — desktop only */}
+              <div className="hidden lg:flex flex-col items-center gap-3 flex-shrink-0">
+                <div className="w-px h-20 bg-gradient-to-b from-transparent via-gray-300 dark:via-white/15 to-transparent" />
+                <span className="w-9 h-9 rounded-full bg-gray-100 dark:bg-white/[0.06] border border-gray-200 dark:border-white/10 flex items-center justify-center text-[10px] font-black text-gray-400 dark:text-white/30 uppercase tracking-widest">or</span>
+                <div className="w-px h-20 bg-gradient-to-b from-transparent via-gray-300 dark:via-white/15 to-transparent" />
+              </div>
+
+              {/* Copy + CTA */}
+              <div className="flex-1 text-center lg:text-left">
+                {/* Live badge */}
+                <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-emerald-500/[0.08] border border-emerald-500/20 mb-7">
+                  <span className="relative flex h-2 w-2 flex-shrink-0">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                    <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+                  </span>
+                  <span className="text-emerald-600 dark:text-emerald-400 text-[10px] font-black uppercase tracking-[0.2em]">Available · Mon–Fri · 9 AM – 6 PM CST</span>
+                </div>
+
+                <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black text-gray-900 dark:text-white leading-[1.05] mb-5">
+                  In a Hurry?<br />
+                  <span style={{
+                    background: 'linear-gradient(135deg,#a855f7,#ec4899,#f59e0b)',
+                    WebkitBackgroundClip: 'text',
+                    WebkitTextFillColor: 'transparent',
+                    backgroundClip: 'text',
+                  }}>
+                    Just Call Us.
+                  </span>
+                </h2>
+
+                <p className="text-gray-600 dark:text-white/45 text-lg leading-relaxed mb-10 max-w-xl mx-auto lg:mx-0">
+                  No voicemail. No holding music. No forms. Real people on the other end — ready to talk about your project right now.
+                </p>
+
+                {/* Buttons row */}
+                <div className="flex flex-col sm:flex-row items-center lg:items-start gap-4">
+                  {/* Click-to-call button */}
+                  <a
+                    href="tel:+14694666031"
+                    className="group relative inline-flex items-center gap-4 px-8 sm:px-10 py-5 rounded-2xl text-white font-black text-xl sm:text-2xl transition-all duration-300 hover:-translate-y-1 overflow-hidden"
+                    style={{ background: 'linear-gradient(135deg,#7c4dbb,#a855f7,#ec4899)', boxShadow: '0 4px 30px rgba(124,77,187,0.35)' }}
+                    onMouseEnter={e => (e.currentTarget.style.boxShadow = '0 8px 50px rgba(124,77,187,0.55)')}
+                    onMouseLeave={e => (e.currentTarget.style.boxShadow = '0 4px 30px rgba(124,77,187,0.35)')}
+                  >
+                    <div className="absolute inset-0 bg-white/10 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700 skew-x-12" />
+                    <Phone className="w-6 h-6 relative z-10 group-hover:rotate-12 transition-transform duration-300" />
+                    <span className="relative z-10 tracking-tight">+1 (469) 466-6031</span>
+                  </a>
+
+                  {/* Scroll-to-calendar button */}
+                  <button
+                    onClick={() => document.getElementById('apointment')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+                    className="group relative inline-flex items-center gap-3 px-8 py-5 rounded-2xl font-black text-xl sm:text-2xl transition-all duration-300 hover:-translate-y-1 overflow-hidden border-2 border-vare-purple/40 dark:border-vare-purple/50 bg-white dark:bg-white/[0.04] text-gray-800 dark:text-white hover:border-vare-purple hover:bg-purple-50 dark:hover:bg-white/[0.08]"
+                  >
+                    <Calendar className="w-6 h-6 text-vare-purple group-hover:scale-110 transition-transform duration-300" />
+                    <span className="tracking-tight">Book a Meeting</span>
+                  </button>
+                </div>
+
+                {/* Response stat */}
+                <div className="flex items-center gap-2 mt-6 justify-center lg:justify-start">
+                  <Zap className="w-3.5 h-3.5 text-amber-500 dark:text-amber-400" />
+                  <span className="text-gray-500 dark:text-white/30 text-xs font-medium">
+                    Avg. response time: <span className="text-gray-700 dark:text-white/55 font-bold">under 2 minutes</span>
+                  </span>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </section>
+
         {/* Booking Section */}
-        <section ref={calendarRef} className="py-24 sm:py-32 bg-background relative overflow-hidden">
+        <section id='apointment' ref={calendarRef} className="py-24 sm:py-32 bg-background relative overflow-hidden">
           <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-black/10 dark:via-white/10 to-transparent" />
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="cal-anim text-center mb-12 opacity-0">

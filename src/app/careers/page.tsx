@@ -34,14 +34,6 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
 import { Badge } from '@/components/ui/badge'
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogDescription,
-} from '@/components/ui/dialog'
-import { Card, CardContent } from '@/components/ui/card'
 import { toast } from 'sonner'
 import Navigation from '@/components/Navigation'
 import PageDecorations from '@/components/PageDecorations'
@@ -74,9 +66,9 @@ const perks = [
 const testimonials = [
   {
     quote: "Joining Vareweb was the best career decision I've made. The growth opportunities are endless and the team is incredibly supportive.",
-    name: 'Alex R.',
+    name: 'Nafay S.',
     role: 'Senior Developer',
-    tenure: '3 years at Vareweb',
+    tenure: '1 years at Vareweb',
   },
   {
     quote: "The remote-first culture here gives me the freedom to do my best work while maintaining a great work-life balance.",
@@ -107,10 +99,13 @@ export default function CareersPage() {
   const [showApplyForm, setShowApplyForm] = useState(false)
   const [submitting, setSubmitting] = useState(false)
   const [expandedJob, setExpandedJob] = useState<string | null>(null)
+  const [step, setStep] = useState(1)
   const [form, setForm] = useState({
     fullName: '', email: '', phone: '', portfolioUrl: '', linkedinUrl: '',
     experience: '', education: '', skills: '', coverLetter: '',
   })
+  const modalRef = useRef<HTMLDivElement>(null)
+  const backdropRef = useRef<HTMLDivElement>(null)
   
   const handlePhoneChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const val = e.target.value.replace(/\D/g, '');
@@ -185,11 +180,53 @@ export default function CareersPage() {
     return () => ctx.revert()
   }, [])
 
-  const handleApply = (job: JobListing) => {
-    setSelectedJob(job)
-    setShowApplyForm(true)
-    setForm({ fullName: '', email: '', phone: '', portfolioUrl: '', linkedinUrl: '', experience: '', education: '', skills: '', coverLetter: '' })
+  const handleApply = (job: JobListing, e: React.MouseEvent) => {
+    // Particle burst from button
+    const rect = (e.currentTarget as HTMLElement).getBoundingClientRect()
+    const cx = rect.left + rect.width / 2
+    const cy = rect.top + rect.height / 2
+    const colors = ['#7c4dbb', '#a855f7', '#ec4899', '#f59e0b', '#06b6d4']
+    for (let i = 0; i < 28; i++) {
+      const p = document.createElement('div')
+      const size = 5 + Math.random() * 8
+      p.style.cssText = `position:fixed;z-index:99999;pointer-events:none;width:${size}px;height:${size}px;border-radius:${Math.random() > 0.5 ? '50%' : '2px'};background:${colors[Math.floor(Math.random() * colors.length)]};left:${cx}px;top:${cy}px;transform:translate(-50%,-50%)`
+      document.body.appendChild(p)
+      const angle = (i / 28) * Math.PI * 2
+      const dist = 60 + Math.random() * 140
+      gsap.to(p, {
+        x: Math.cos(angle) * dist,
+        y: Math.sin(angle) * dist - 40,
+        opacity: 0,
+        scale: 0,
+        rotation: Math.random() * 360,
+        duration: 0.7 + Math.random() * 0.5,
+        ease: 'power2.out',
+        onComplete: () => p.remove(),
+      })
+    }
+    setTimeout(() => {
+      setSelectedJob(job)
+      setStep(1)
+      setForm({ fullName: '', email: '', phone: '', portfolioUrl: '', linkedinUrl: '', experience: '', education: '', skills: '', coverLetter: '' })
+      setShowApplyForm(true)
+    }, 180)
   }
+
+  const closeModal = () => {
+    if (modalRef.current && backdropRef.current) {
+      gsap.to(modalRef.current, { y: 60, opacity: 0, scale: 0.95, duration: 0.3, ease: 'power2.in', onComplete: () => setShowApplyForm(false) })
+      gsap.to(backdropRef.current, { opacity: 0, duration: 0.3 })
+    } else {
+      setShowApplyForm(false)
+    }
+  }
+
+  useEffect(() => {
+    if (showApplyForm && modalRef.current && backdropRef.current) {
+      gsap.fromTo(backdropRef.current, { opacity: 0 }, { opacity: 1, duration: 0.35 })
+      gsap.fromTo(modalRef.current, { y: 80, opacity: 0, scale: 0.88 }, { y: 0, opacity: 1, scale: 1, duration: 0.55, ease: 'back.out(1.5)' })
+    }
+  }, [showApplyForm])
 
   const handleSubmitApplication = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -371,8 +408,8 @@ export default function CareersPage() {
                         >
                           {expandedJob === job.id ? <ChevronUp className="h-6 w-6" /> : <ChevronDown className="h-6 w-6" />}
                         </Button>
-                        <Button 
-                          onClick={() => handleApply(job)} 
+                        <Button
+                          onClick={(e) => handleApply(job, e)}
                           className="h-16 px-10 gradient-purple text-white font-black text-xs uppercase tracking-[0.2em] rounded-2xl hover:shadow-[0_20px_40px_rgba(124,77,187,0.3)] transition-all transform hover:-translate-y-1"
                         >
                           Apply Now <ArrowRight className="ml-2 h-4 w-4" />
@@ -415,14 +452,14 @@ export default function CareersPage() {
               Real stories from the architects of our digital future.
             </p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto ">
             {testimonials.map((testimonial) => (
               <div
                 key={testimonial.name}
-                className="testimonial-card glass-card rounded-[3rem] p-10 hover:bg-white/[0.06] border-gray-200 dark:border-white/5 transition-all duration-700 relative group overflow-hidden"
+                className="testimonial-card glass-card rounded-[3rem] p-10 hover:bg-white/[0.06] border-gray-200 dark:border-white/5 transition-all duration-700 relative group overflow-hidden shadow-2xl"
               >
-                <div className="absolute top-0 left-0 w-24 h-24 bg-gradient-to-br from-vare-purple/10 to-transparent rounded-br-full" />
-                <div className="absolute -top-4 right-10 w-12 h-12 rounded-2xl bg-gradient-to-br from-vare-purple to-vare-purple-light flex items-center justify-center group-hover:rotate-12 transition-transform duration-500">
+                <div className="absolute top-0 left-0 w-24 h-24 bg-gradient-to-br shadow-2xl from-vare-purple/10 to-transparent rounded-br-full" />
+                <div className="absolute -top-4 right-10 w-12 h-12 rounded-2xl bg-gradient-to-br  from-vare-purple to-vare-purple-light flex items-center justify-center group-hover:rotate-12 transition-transform duration-500">
                   <Quote className="w-6 h-6 text-white" />
                 </div>
                 <div className="flex gap-1 mb-8 mt-2">
@@ -520,68 +557,192 @@ export default function CareersPage() {
         </div>
       </section>
 
-      {/* Apply Dialog - must be before Footer for proper layering */}
-      <Dialog open={showApplyForm} onOpenChange={setShowApplyForm}>
-        <DialogContent className="sm:max-w-2xl max-h-[90vh] overflow-y-auto bg-white dark:bg-[#12081f] border-gray-200 dark:border-white/[0.08] backdrop-blur-xl shadow-2xl shadow-black/50">
-          <DialogHeader>
-            <DialogTitle className="text-xl text-black dark:text-white">Apply for {selectedJob?.title}</DialogTitle>
-            <DialogDescription className="text-black/80 dark:text-white/50">{selectedJob?.department} · {selectedJob?.location} · {selectedJob?.type}</DialogDescription>
-          </DialogHeader>
-          <form onSubmit={handleSubmitApplication} className="space-y-5 mt-4">
-            <div className="space-y-4">
-              <h3 className="text-sm font-semibold text-black dark:text-white flex items-center gap-2"><Users className="h-4 w-4 text-vare-purple-light" />Personal Information</h3>
-              <div className="grid sm:grid-cols-2 gap-4">
-                <div className="space-y-2">
-                  <Label htmlFor="fullName" className="text-black dark:text-white/80">Full Name *</Label>
-                  <Input id="fullName" required value={form.fullName} onChange={handleNameChange} placeholder="John Doe" className="bg-gray-50 dark:bg-white/5 border-gray-200 dark:border-white/[0.08] text-black dark:text-white placeholder:text-black/70 dark:placeholder:text-white/30 focus:border-vare-purple-light focus:ring-vare-purple-light/20" />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="email" className="text-black dark:text-white/80">Email *</Label>
-                  <Input id="email" type="email" required value={form.email} onChange={(e) => setForm(p => ({ ...p, email: e.target.value }))} placeholder="john@example.com" className="bg-gray-50 dark:bg-white/5 border-gray-200 dark:border-white/[0.08] text-black dark:text-white placeholder:text-black/70 dark:placeholder:text-white/30 focus:border-vare-purple-light focus:ring-vare-purple-light/20" />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="phone" className="text-black dark:text-white/80">Phone *</Label>
-                  <Input id="phone" required value={formatPhone(form.phone)} onChange={handlePhoneChange} placeholder="(555) 000-0000" className="bg-gray-50 dark:bg-white/5 border-gray-200 dark:border-white/[0.08] text-black dark:text-white placeholder:text-black/70 dark:placeholder:text-white/30 focus:border-vare-purple-light focus:ring-vare-purple-light/20" />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="linkedinUrl" className="text-black dark:text-white/80">LinkedIn URL</Label>
-                  <Input id="linkedinUrl" value={form.linkedinUrl} onChange={(e) => setForm(p => ({ ...p, linkedinUrl: e.target.value }))} placeholder="https://linkedin.com/in/yourprofile" className="bg-gray-50 dark:bg-white/5 border-gray-200 dark:border-white/[0.08] text-black dark:text-white placeholder:text-black/70 dark:placeholder:text-white/30 focus:border-vare-purple-light focus:ring-vare-purple-light/20" />
-                </div>
+      {/* Apply Modal — custom, fully responsive, multi-step */}
+      {showApplyForm && (
+        <div className="fixed inset-0 z-[9998] flex items-center justify-center p-4 sm:p-6">
+          {/* Backdrop */}
+          <div
+            ref={backdropRef}
+            className="absolute inset-0 bg-black/75 backdrop-blur-md"
+            onClick={closeModal}
+          />
+
+          {/* Modal panel */}
+          <div
+            ref={modalRef}
+            className="relative w-full max-w-5xl z-10 rounded-3xl overflow-hidden shadow-[0_32px_80px_rgba(0,0,0,0.7)] border border-white/[0.08]"
+            style={{ background: 'linear-gradient(160deg,#0d0820 0%,#130a28 60%,#0a0612 100%)' }}
+          >
+            {/* Ambient orbs — purely decorative */}
+            <div className="pointer-events-none absolute inset-0 overflow-hidden">
+              <div className="absolute -top-20 -left-20 w-72 h-72 rounded-full opacity-25" style={{ background: 'radial-gradient(circle,#7c4dbb,transparent 70%)', filter: 'blur(60px)' }} />
+              <div className="absolute -bottom-16 -right-16 w-56 h-56 rounded-full opacity-20" style={{ background: 'radial-gradient(circle,#ec4899,transparent 70%)', filter: 'blur(50px)' }} />
+            </div>
+
+            {/* ── Header ── */}
+            <div className="relative px-6 pt-6 pb-5 border-b border-white/[0.07]">
+              {/* Close */}
+              <button
+                onClick={closeModal}
+                className="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/[0.08] hover:bg-white/[0.14] flex items-center justify-center transition-colors"
+              >
+                <svg className="w-4 h-4 text-white/70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg>
+              </button>
+
+              {/* Job info */}
+              <div className="flex flex-wrap gap-2 mb-3">
+                <span className="px-2.5 py-0.5 rounded-full bg-white/[0.07] border border-white/[0.08] text-white/60 text-[10px] font-black uppercase tracking-widest">{selectedJob?.department}</span>
+                <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-widest border ${typeColors[selectedJob?.type ?? ''] || 'bg-white/[0.07] text-white/60 border-white/[0.08]'}`}>{selectedJob?.type}</span>
+              </div>
+              <h2 className="text-xl font-black text-white leading-tight pr-10">{selectedJob?.title}</h2>
+              <p className="text-white/40 text-xs font-medium mt-1 flex items-center gap-1.5">
+                <MapPin className="w-3 h-3" /> {selectedJob?.location}
+              </p>
+
+              {/* Step progress */}
+              <div className="flex items-center gap-2 mt-5">
+                {[
+                  { n: 1, label: 'Info' },
+                  { n: 2, label: 'Journey' },
+                  { n: 3, label: 'Pitch' },
+                ].map(({ n, label }, idx) => (
+                  <div key={n} className="flex items-center gap-2">
+                    <div className="flex flex-col items-center gap-1">
+                      <div className={`w-7 h-7 rounded-full flex items-center justify-center text-[11px] font-black transition-all duration-500 ${
+                        n < step  ? 'bg-emerald-400 text-black shadow-[0_0_12px_rgba(52,211,153,0.5)]' :
+                        n === step ? 'bg-vare-purple text-white shadow-[0_0_16px_rgba(124,77,187,0.6)] ring-2 ring-vare-purple/30' :
+                                     'bg-white/[0.07] text-white/30'
+                      }`}>
+                        {n < step ? '✓' : n}
+                      </div>
+                      <span className={`text-[9px] font-black uppercase tracking-widest transition-colors ${n === step ? 'text-vare-purple-light' : 'text-white/20'}`}>{label}</span>
+                    </div>
+                    {idx < 2 && (
+                      <div className={`h-px w-10 mb-4 transition-all duration-700 ${n < step ? 'bg-emerald-400' : 'bg-white/[0.07]'}`} />
+                    )}
+                  </div>
+                ))}
               </div>
             </div>
-            <div className="space-y-2">
-              <Label htmlFor="portfolioUrl" className="text-black dark:text-white/80">Portfolio / Website URL</Label>
-              <Input id="portfolioUrl" value={form.portfolioUrl} onChange={(e) => setForm(p => ({ ...p, portfolioUrl: e.target.value }))} placeholder="https://yourportfolio.com" className="bg-gray-50 dark:bg-white/5 border-gray-200 dark:border-white/[0.08] text-black dark:text-white placeholder:text-black/70 dark:placeholder:text-white/30 focus:border-vare-purple-light focus:ring-vare-purple-light/20" />
-            </div>
-            <div className="space-y-4">
-              <h3 className="text-sm font-semibold text-black dark:text-white flex items-center gap-2"><FileText className="h-4 w-4 text-vare-purple-light" />Experience & Education</h3>
-              <div className="space-y-2">
-                <Label htmlFor="experience" className="text-black dark:text-white/80">Work Experience *</Label>
-                <Textarea id="experience" required rows={4} value={form.experience} onChange={(e) => setForm(p => ({ ...p, experience: e.target.value }))} placeholder="Describe your relevant work experience..." className="bg-gray-50 dark:bg-white/5 border-gray-200 dark:border-white/[0.08] text-black dark:text-white placeholder:text-black/70 dark:placeholder:text-white/30 focus:border-vare-purple-light focus:ring-vare-purple-light/20 resize-none" />
+
+            {/* ── Form body ── */}
+            <form onSubmit={handleSubmitApplication}>
+              <div className="px-6 py-5 space-y-4">
+
+                {/* STEP 1 — Personal Info */}
+                {step === 1 && (
+                  <>
+                    <p className="text-white/50 text-xs font-black uppercase tracking-[0.2em] flex items-center gap-2 mb-2">
+                      <User className="w-3.5 h-3.5 text-vare-purple-light" /> Personal Information
+                    </p>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <div className="space-y-1.5">
+                        <Label className="text-white/60 text-xs">Full Name <span className="text-vare-pink">*</span></Label>
+                        <Input required value={form.fullName} onChange={handleNameChange} placeholder="John Doe"
+                          className="bg-white/[0.05] border-white/[0.08] text-white placeholder:text-white/20 focus:border-vare-purple/60 focus:bg-white/[0.07] transition-all h-10 text-sm rounded-xl" />
+                      </div>
+                      <div className="space-y-1.5">
+                        <Label className="text-white/60 text-xs">Email <span className="text-vare-pink">*</span></Label>
+                        <Input required type="email" value={form.email} onChange={(e) => setForm(p => ({ ...p, email: e.target.value }))} placeholder="you@example.com"
+                          className="bg-white/[0.05] border-white/[0.08] text-white placeholder:text-white/20 focus:border-vare-purple/60 focus:bg-white/[0.07] transition-all h-10 text-sm rounded-xl" />
+                      </div>
+                      <div className="space-y-1.5">
+                        <Label className="text-white/60 text-xs">Phone <span className="text-vare-pink">*</span></Label>
+                        <Input required value={formatPhone(form.phone)} onChange={handlePhoneChange} placeholder="(555) 000-0000"
+                          className="bg-white/[0.05] border-white/[0.08] text-white placeholder:text-white/20 focus:border-vare-purple/60 focus:bg-white/[0.07] transition-all h-10 text-sm rounded-xl" />
+                      </div>
+                      <div className="space-y-1.5">
+                        <Label className="text-white/60 text-xs">LinkedIn URL</Label>
+                        <Input value={form.linkedinUrl} onChange={(e) => setForm(p => ({ ...p, linkedinUrl: e.target.value }))} placeholder="linkedin.com/in/you"
+                          className="bg-white/[0.05] border-white/[0.08] text-white placeholder:text-white/20 focus:border-vare-purple/60 focus:bg-white/[0.07] transition-all h-10 text-sm rounded-xl" />
+                      </div>
+                    </div>
+                    <div className="space-y-1.5">
+                      <Label className="text-white/60 text-xs">Portfolio / Website</Label>
+                      <Input value={form.portfolioUrl} onChange={(e) => setForm(p => ({ ...p, portfolioUrl: e.target.value }))} placeholder="https://yourportfolio.com"
+                        className="bg-white/[0.05] border-white/[0.08] text-white placeholder:text-white/20 focus:border-vare-purple/60 focus:bg-white/[0.07] transition-all h-10 text-sm rounded-xl" />
+                    </div>
+                  </>
+                )}
+
+                {/* STEP 2 — Experience & Education */}
+                {step === 2 && (
+                  <>
+                    <p className="text-white/50 text-xs font-black uppercase tracking-[0.2em] flex items-center gap-2 mb-2">
+                      <Briefcase className="w-3.5 h-3.5 text-vare-purple-light" /> Your Journey
+                    </p>
+                    <div className="space-y-1.5">
+                      <Label className="text-white/60 text-xs">Work Experience <span className="text-vare-pink">*</span></Label>
+                      <Textarea required rows={4} value={form.experience} onChange={(e) => setForm(p => ({ ...p, experience: e.target.value }))} placeholder="Describe your relevant work experience..."
+                        className="bg-white/[0.05] border-white/[0.08] text-white placeholder:text-white/20 focus:border-vare-purple/60 focus:bg-white/[0.07] transition-all text-sm rounded-xl resize-none" />
+                    </div>
+                    <div className="space-y-1.5">
+                      <Label className="text-white/60 text-xs">Education <span className="text-vare-pink">*</span></Label>
+                      <Textarea required rows={3} value={form.education} onChange={(e) => setForm(p => ({ ...p, education: e.target.value }))} placeholder="Your educational background..."
+                        className="bg-white/[0.05] border-white/[0.08] text-white placeholder:text-white/20 focus:border-vare-purple/60 focus:bg-white/[0.07] transition-all text-sm rounded-xl resize-none" />
+                    </div>
+                  </>
+                )}
+
+                {/* STEP 3 — Skills & Cover Letter */}
+                {step === 3 && (
+                  <>
+                    <p className="text-white/50 text-xs font-black uppercase tracking-[0.2em] flex items-center gap-2 mb-2">
+                      <Zap className="w-3.5 h-3.5 text-vare-purple-light" /> Make Your Case
+                    </p>
+                    <div className="space-y-1.5">
+                      <Label className="text-white/60 text-xs">Skills <span className="text-vare-pink">*</span></Label>
+                      <Input required value={form.skills} onChange={(e) => setForm(p => ({ ...p, skills: e.target.value }))} placeholder="React, Node.js, TypeScript, UI/UX…"
+                        className="bg-white/[0.05] border-white/[0.08] text-white placeholder:text-white/20 focus:border-vare-purple/60 focus:bg-white/[0.07] transition-all h-10 text-sm rounded-xl" />
+                      <p className="text-[10px] text-white/25">Separate with commas</p>
+                    </div>
+                    <div className="space-y-1.5">
+                      <Label className="text-white/60 text-xs">Cover Letter</Label>
+                      <Textarea rows={5} value={form.coverLetter} onChange={(e) => setForm(p => ({ ...p, coverLetter: e.target.value }))} placeholder="Tell us why you're the one for this role…"
+                        className="bg-white/[0.05] border-white/[0.08] text-white placeholder:text-white/20 focus:border-vare-purple/60 focus:bg-white/[0.07] transition-all text-sm rounded-xl resize-none" />
+                    </div>
+                  </>
+                )}
               </div>
-              <div className="space-y-2">
-                <Label htmlFor="education" className="text-black dark:text-white/80">Education *</Label>
-                <Textarea id="education" required rows={3} value={form.education} onChange={(e) => setForm(p => ({ ...p, education: e.target.value }))} placeholder="Your educational background..." className="bg-gray-50 dark:bg-white/5 border-gray-200 dark:border-white/[0.08] text-black dark:text-white placeholder:text-black/70 dark:placeholder:text-white/30 focus:border-vare-purple-light focus:ring-vare-purple-light/20 resize-none" />
+
+              {/* ── Footer buttons ── */}
+              <div className="px-6 pb-6 flex items-center justify-between gap-3">
+                <button
+                  type="button"
+                  onClick={step === 1 ? closeModal : () => setStep(s => s - 1)}
+                  className="flex items-center gap-2 px-5 py-2.5 rounded-xl border border-white/[0.08] text-white/50 hover:text-white hover:border-white/20 text-xs font-black uppercase tracking-widest transition-all"
+                >
+                  {step === 1 ? 'Cancel' : '← Back'}
+                </button>
+
+                {step < 3 ? (
+                  <button
+                    type="button"
+                    onClick={() => setStep(s => s + 1)}
+                    className="flex items-center gap-2 px-7 py-2.5 rounded-xl text-white font-black text-xs uppercase tracking-widest transition-all hover:shadow-[0_0_24px_rgba(124,77,187,0.5)] hover:-translate-y-0.5"
+                    style={{ background: 'linear-gradient(135deg,#7c4dbb,#a855f7,#ec4899)' }}
+                  >
+                    Next <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
+                ) : (
+                  <button
+                    type="submit"
+                    disabled={submitting}
+                    className="flex items-center gap-2 px-7 py-2.5 rounded-xl text-white font-black text-xs uppercase tracking-widest transition-all disabled:opacity-60 hover:shadow-[0_0_24px_rgba(124,77,187,0.5)] hover:-translate-y-0.5"
+                    style={{ background: 'linear-gradient(135deg,#7c4dbb,#a855f7,#ec4899)' }}
+                  >
+                    {submitting ? (
+                      <><Loader2 className="w-3.5 h-3.5 animate-spin" /> Launching…</>
+                    ) : (
+                      <><Send className="w-3.5 h-3.5" /> Submit Application</>
+                    )}
+                  </button>
+                )}
               </div>
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="skills" className="text-black dark:text-white/80">Skills *</Label>
-              <Input id="skills" required value={form.skills} onChange={(e) => setForm(p => ({ ...p, skills: e.target.value }))} placeholder="React, Node.js, TypeScript, UI/UX, etc." className="bg-gray-50 dark:bg-white/5 border-gray-200 dark:border-white/[0.08] text-black dark:text-white placeholder:text-black/70 dark:placeholder:text-white/30 focus:border-vare-purple-light focus:ring-vare-purple-light/20" />
-              <p className="text-xs text-black dark:text-white/60">Separate skills with commas</p>
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="coverLetter" className="text-black dark:text-white/80">Cover Letter</Label>
-              <Textarea id="coverLetter" rows={5} value={form.coverLetter} onChange={(e) => setForm(p => ({ ...p, coverLetter: e.target.value }))} placeholder="Tell us why you're a great fit for this role..." className="bg-gray-50 dark:bg-white/5 border-gray-200 dark:border-white/[0.08] text-black dark:text-white placeholder:text-black/70 dark:placeholder:text-white/30 focus:border-vare-purple-light focus:ring-vare-purple-light/20 resize-none" />
-            </div>
-            <div className="flex justify-end gap-3 pt-2">
-              <Button type="button" variant="outline" onClick={() => setShowApplyForm(false)} className="border-gray-200 dark:border-white/[0.08] text-black dark:text-white/60 hover:bg-gray-100 dark:hover:bg-white/[0.08] hover:text-black dark:hover:text-white">Cancel</Button>
-              <Button type="submit" disabled={submitting} className="bg-vare-purple hover:bg-vare-purple-light text-white">
-                {submitting ? (<><Loader2 className="mr-2 h-4 w-4 animate-spin" />Submitting...</>) : (<><Send className="mr-2 h-4 w-4" />Submit Application</>)}
-              </Button>
-            </div>
-          </form>
-        </DialogContent>
-      </Dialog>
+            </form>
+          </div>
+        </div>
+      )}
 
     </>
   )

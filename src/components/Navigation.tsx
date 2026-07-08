@@ -3,12 +3,13 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { useRouter, usePathname } from 'next/navigation';
 import gsap from 'gsap';
 import { useTheme } from 'next-themes';
 import {
   Menu, X, ChevronDown, ChevronRight, Home, User, Layers, Grid, Tag, FileText, Briefcase,
   Monitor, Smartphone, Search, Zap, ShoppingCart, Globe, PenTool,
-  Sun, Moon, RefreshCw, Palette, Code, Share2, Cloud, Star, MessageSquare,
+  Sun, Moon, RefreshCw, Palette, Code, Share2, Cloud, Star, MessageSquare, Phone,
   type LucideIcon,
 } from 'lucide-react';
 
@@ -201,6 +202,17 @@ export default function Navigation() {
   const mobileMenuRef = useRef<HTMLDivElement>(null);
   const dropdownTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
   const { setTheme, resolvedTheme } = useTheme();
+  const router = useRouter();
+  const pathname = usePathname();
+
+  const handleBookCall = () => {
+    if (pathname === '/contact') {
+      document.getElementById('book')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else {
+      sessionStorage.setItem('scrollTarget', 'book');
+      router.push('/contact');
+    }
+  };
 
   useEffect(() => { setMounted(true); }, []);
 
@@ -329,19 +341,17 @@ export default function Navigation() {
 
             {/* Right: toggle + CTA + mobile */}
             <div className="flex items-center gap-1.5">
-              {mounted && (
-                <button
-                  onClick={toggleTheme}
-                  className={`p-2 rounded-md transition-all duration-200 ${
-                    scrolled
-                      ? 'text-black/60 dark:text-white/60 hover:bg-gray-100 dark:hover:bg-white/[0.06]'
-                      : 'text-black/60 dark:text-white/70 hover:bg-black/5 dark:hover:bg-white/10'
-                  }`}
-                  aria-label="Toggle theme"
-                >
-                  {isDark ? <Sun className="w-[18px] h-[18px]" /> : <Moon className="w-[18px] h-[18px]" />}
-                </button>
-              )}
+              <button
+                onClick={handleBookCall}
+                className="hidden lg:inline-flex items-center gap-2 px-4 py-2 text-[11px] font-bold uppercase tracking-widest rounded-lg border border-black/20 dark:border-white/15 text-black/80 dark:text-white/80 hover:border-vare-purple/50 hover:text-vare-purple dark:hover:text-vare-purple-light transition-all duration-300"
+              >
+                <span className="relative flex h-2 w-2 flex-shrink-0">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+                </span>
+                <Phone className="w-3 h-3" />
+                Book a Call
+              </button>
               <Link
                 href="/contact"
                 className="hidden lg:inline-flex px-5 py-2 text-[11px] font-bold uppercase tracking-widest text-white rounded-lg hover:shadow-[0_0_24px_rgba(236,0,140,0.35)] transform hover:-translate-y-0.5 transition-all duration-300 items-center justify-center"
@@ -357,6 +367,19 @@ export default function Navigation() {
               >
                 {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
               </button>
+                {mounted && (
+                <button
+                  onClick={toggleTheme}
+                  className={`p-2 rounded-md transition-all duration-200 ${
+                    scrolled
+                      ? 'text-black/60 dark:text-white/60 hover:bg-gray-100 dark:hover:bg-white/[0.06]'
+                      : 'text-black/60 dark:text-white/70 hover:bg-black/5 dark:hover:bg-white/10'
+                  }`}
+                  aria-label="Toggle theme"
+                >
+                  {isDark ? <Sun className="w-[18px] h-[18px]" /> : <Moon className="w-[18px] h-[18px]" />}
+                </button>
+              )}  
             </div>
           </div>
         </div>
