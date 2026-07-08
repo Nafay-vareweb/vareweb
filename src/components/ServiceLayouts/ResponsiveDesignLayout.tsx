@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
@@ -6,6 +6,7 @@ import { ServiceData } from '../../app/services/[slug]/data';
 import { CheckCircle, Smartphone, Tablet, Monitor } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import ServiceBlogSection from '../ServiceBlogSection';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -55,7 +56,7 @@ function HeroDeviceSwitcher() {
 }
 
 const breakpointWidths = [
-  { id: 'mobile', label: 'Mobile', px: '375px', cols: 1, w: '30%' },
+  { id: 'mobile', label: '375px', px: '375px', cols: 1, w: '30%' },
   { id: 'tablet', label: 'Tablet', px: '768px', cols: 2, w: '55%' },
   { id: 'laptop', label: 'Laptop', px: '1280px', cols: 3, w: '80%' },
   { id: 'desktop', label: 'Large Desktop', px: '1920px', cols: 4, w: '100%' },
@@ -141,17 +142,19 @@ export default function ResponsiveDesignLayout({ service }: { service: ServiceDa
               </nav>
               <div className="rd-fade mb-8">
                 <span className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em]">
-                  <span className="w-2 h-2 rounded-full bg-vare-purple" />
-                  <span className="text-black/60 dark:text-white/60">Responsive Design</span>
+                  <span className="w-2 h-2 rounded-full bg-vare-purple animate-pulse" />
+                  <span className="text-black/60 dark:text-white/60">Responsive Web Design Services</span>
+                  <span className="text-black/20 dark:text-white/20 mx-1">&middot;</span>
+                  <span className="text-black/60 dark:text-white/60">Dallas, TX</span>
                   <span className="text-black/20 dark:text-white/20 mx-1">&middot;</span>
                   <span className="text-black/60 dark:text-white/60">2026</span>
                 </span>
               </div>
               <h1 className="rd-fade text-[clamp(2rem,4vw,3rem)] font-black text-black dark:text-white leading-[1.08] mb-8">
-                Designed for Every Screen. <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light">Not Just Resized to Fit One.</span>
+                Responsive Web Design Services Built for Every Screen &ndash; <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light">Not Just Resized to Fit One</span>
               </h1>
               <p className="rd-fade text-black/60 dark:text-white/45 text-lg leading-[1.75] mb-10 max-w-[520px]">
-                Genuinely mobile-first responsive design - real tap targets, real breakpoints, and layouts built for how your site actually gets used, not a desktop design technically squeezed into a smaller window.
+                Vareweb delivers responsive website design services for businesses in Texas and across the USA &ndash; genuinely mobile-first, with real tap targets, real breakpoints, and layouts designed for how your site actually gets used, not a desktop build technically squeezed into a smaller window.
               </p>
               <div className="rd-fade flex flex-wrap gap-4 mb-14">
                 <Link href="/contact" className="px-8 py-4 bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light text-white font-bold text-sm rounded-full hover:shadow-[0_10px_40px_rgba(99,53,133,0.35)] transition-all hover:-translate-y-0.5">Get a Free Mobile Audit</Link>
@@ -193,7 +196,7 @@ export default function ResponsiveDesignLayout({ service }: { service: ServiceDa
             <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">
               Watch a Layout <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Reflow in Real Time</span>
             </h2>
-            <p className="text-black/60 dark:text-white/60 mt-4 max-w-xl mx-auto">Click each breakpoint to see how a genuinely responsive layout adapts - not just shrinking, but restructuring columns and content for that screen.</p>
+            <p className="text-black/60 dark:text-white/60 mt-4 max-w-xl mx-auto">Click each breakpoint to see how a genuinely responsive layout adapts &ndash; not just shrinking, but restructuring columns and content for that specific screen. This is the difference between a desktop design that survives mobile and responsive website design services built mobile-first.</p>
           </div>
           <div className="rd-fade"><LiveBreakpointResizer /></div>
         </div>
@@ -206,19 +209,19 @@ export default function ResponsiveDesignLayout({ service }: { service: ServiceDa
             <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
               <span className="w-2 h-2 rounded-full bg-vare-pink" /><span className="text-vare-pink">The Real Problems</span>
             </span>
-            <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">The Six Ways <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">&ldquo;Responsive&rdquo; Sites Still Fail</span></h2>
+            <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">The Six Ways <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">&ldquo;Responsive&rdquo; Sites Still Fail on Mobile</span></h2>
           </div>
           <div className="rd-fade rounded-xl border-l-2 border-vare-purple/30 bg-gray-100 dark:bg-white/[0.03] p-5 mb-10 max-w-2xl">
-            <p className="text-black/75 dark:text-white/65 text-base leading-[1.7]">Most sites that technically pass a &ldquo;responsive&rdquo; check still fail in practice - content squeezed rather than redesigned for mobile, tap targets too small for real fingers, and entire features that quietly disappear below a certain screen width.</p>
+            <p className="text-black/75 dark:text-white/65 text-base leading-[1.7]">Most sites that technically pass a &ldquo;responsive&rdquo; check still fail in practice &ndash; content squeezed rather than redesigned for mobile, tap targets too small for real fingers, and entire features that quietly disappear below a certain screen width. These are the six patterns we find most consistently in mobile audits.</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {[
-              {n:'Pain Point 01',t:'Desktop Design, Just Squeezed Smaller',d:'Technically resizes to fit a phone screen, but the layout, content density, and hierarchy were never actually redesigned for how someone uses a site one-handed on the go.',fix:'Design mobile-first from the start',fixd:', so the mobile layout is a genuine design decision, not a fallback the desktop design happens to survive.'},
-              {n:'Pain Point 02',t:'Tap Targets Too Small for Real Fingers',d:'Buttons and links sized and spaced for a precise mouse cursor, not a fingertip - leading to mis-taps, frustration, and abandoned forms on the device most visitors actually use.',fix:'Design tap targets to real accessibility standards',fixd:', with spacing that accounts for actual finger size, not just visual aesthetics.'},
-              {n:'Pain Point 03',t:'The Awkward Middle Nobody Tested',d:'Looks fine on a phone, looks fine on a desktop, and breaks visibly somewhere in between - the tablet and foldable widths most "responsive" sites never actually get tested against.',fix:'Test real breakpoints, not just two sizes',fixd:', so the layout holds up across the full range of devices people actually use.'},
-              {n:'Pain Point 04',t:'Most Traffic Is Mobile. Most Design Effort Isn\'t.',d:'The majority of visitors arrive on a phone, yet design review, stakeholder feedback, and polish overwhelmingly happen on a desktop monitor - meaning most users never see the version that got the most attention.',fix:'Review and approve the mobile version first',fixd:', treating it as the primary design, not an afterthought to sign off on later.'},
-              {n:'Pain Point 05',t:'Features That Quietly Disappear on Mobile',d:'Filters, comparison tools, or key content present on desktop but silently dropped on smaller screens - a real feature gap, not just a layout adjustment.',fix:'Adapt features for mobile, don\'t remove them',fixd:' - every core function should exist on every screen size, even if the interaction pattern changes.'},
-              {n:'Pain Point 06',t:'Google Is Judging the Mobile Version, Whether You Designed for It or Not',d:'Google\'s mobile-first indexing means the mobile version of your site is what gets crawled and ranked, primarily - a weak mobile experience is now a direct SEO problem, not just a UX complaint.',fix:'Treat mobile performance as an SEO requirement',fixd:', since Google is already evaluating your site that way regardless of design priority.'},
+              {n:'Pain Point 01',t:'Desktop Design, Just Squeezed Smaller',d:'Technically resizes to fit a phone screen, but the layout, content density, and hierarchy were never actually reconsidered for how someone uses a site one-handed on the go. A three-column feature grid shrunken to a 375px viewport isn\'t a mobile experience - it\'s a desktop experience on a smaller stage.',fix:'Design mobile-first from the start, so the mobile layout is a genuine design decision with its own hierarchy and priority order',fixd:' - not a fallback the desktop layout happens to survive when the viewport narrows.'},
+              {n:'Pain Point 02',t:'Tap Targets Too Small for Real Fingers',d:'Buttons and links sized and spaced for a precise mouse cursor, not a fingertip - leading to mis-taps, frustrated form abandonment, and bounce on the device where most visitors arrive. WCAG 2.5.5 recommends a minimum 44x44 CSS pixel touch target. Most "responsive" sites never meet it.',fix:'Design tap targets to real accessibility standards, with spacing that accounts for where most visitors arrive and the real-world variation in how accurately people tap a glass surface',fixd:' - not just visual aesthetics at 1:1 on a desktop monitor.'},
+              {n:'Pain Point 03',t:'The Awkward Middle Nobody Tested',d:'Looks fine on a 375px phone, looks fine on a 1440px desktop, and breaks visibly somewhere in the 600px to 1024px range that most "responsive" sites never actually get tested against - the tablet and foldable widths where real users on iPads and Galaxy Folds live.',fix:'Test the full practical breakpoint range, not just two endpoints. Our responsive web design service covers every real-world width from 375px to 1440px+, with specific design decisions made at each breakpoint',fixd:' rather than hoping CSS auto-layout fills the gap correctly.'},
+              {n:'Pain Point 04',t:'Most Traffic Is Mobile. Most Design Effort Isn\'t.',d:'The majority of visitors arrive on a phone, yet design reviews, stakeholder feedback, and polish hours overwhelmingly happen on a desktop monitor - meaning the version most users actually see never received the most attention. This structural mismatch is baked into most design processes.',fix:'Review and approve the mobile version first at every design milestone',fixd:' - treating it as the primary design deliverable, not an afterthought to sign off on after the desktop has been pixel-polished for three rounds of revisions.'},
+              {n:'Pain Point 05',t:'Features That Quietly Disappear on Smaller Screens',d:'Comparison tables, filter sidebars, product configurators, or key social proof elements present on desktop but silently hidden on mobile via display:none - a real feature gap, not just a layout adjustment. Features hidden from mobile users are also hidden from Google\'s mobile-first crawler.',fix:'Adapt features for every screen size rather than removing them. Every core function should be available on every device, even if the interaction pattern changes from a sidebar panel to a bottom sheet or a collapsible accordion',fixd:'. Responsive website design services built correctly never sacrifice functionality for convenience.'},
+              {n:'Pain Point 06',t:'Google Is Judging the Mobile Version Whether You Designed for It or Not',d:'Since Google moved to mobile-first indexing, Googlebot primarily crawls and evaluates the mobile version of every site it encounters - not the desktop version your team spent three months perfecting. A weak mobile experience is now a direct, measurable SEO problem with ranking consequences, not just a UX complaint from a segment of users.',fix:'Treat mobile performance as an SEO requirement from the first day of design, since Google is already evaluating your site that way',fixd:'. Core Web Vitals scores on mobile - LCP, CLS, and INP - affect organic rankings independently of content quality or link authority.'},
             ].map((p,i) => (
               <div key={i} className="rd-fade rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-white dark:bg-white/[0.02] p-6">
                 <span className="inline-flex px-3 py-1 rounded-full bg-vare-purple/10 text-vare-purple text-[10px] font-bold uppercase tracking-wider mb-4">{p.n}</span>
@@ -244,10 +247,9 @@ export default function ResponsiveDesignLayout({ service }: { service: ServiceDa
               </span>
               <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15] mb-6">&ldquo;Responsive&rdquo; Is a Result. <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Mobile-First Is How You Get There.</span></h2>
               <div className="rounded-xl border-l-2 border-vare-purple/30 bg-gray-100 dark:bg-white/[0.03] p-5 mb-6">
-                <p className="text-black/75 dark:text-white/65 text-base leading-[1.7]">Mobile-first design means designing for the smallest, most constrained screen first, then progressively enhancing the layout for larger screens - the opposite order of how most &ldquo;responsive&rdquo; sites are actually built.</p>
+                <p className="text-black/75 dark:text-white/65 text-base leading-[1.7]">Mobile-first design means designing for the smallest, most constrained screen first, then progressively enhancing the layout for larger screens &ndash; the opposite order from how most &ldquo;responsive&rdquo; sites are actually built. A lot of sites that call themselves responsive were designed for desktop and made to technically &ldquo;work&rdquo; on mobile afterward, by hiding elements, shrinking type, and hoping the layout held together. That order produces exactly the problems most people associate with bad mobile experiences, because mobile was never the design target. It was a constraint to survive.</p>
               </div>
-              <p className="text-black/65 dark:text-white/60 text-base leading-[1.75] mb-4">A lot of sites that call themselves responsive were designed for desktop and made to &ldquo;work&rdquo; on mobile afterward, by hiding elements, shrinking text, and hoping the layout holds together. That order produces exactly the problems most people associate with bad mobile experiences - because mobile was never the design target, just a constraint to survive.</p>
-              <p className="text-black/65 dark:text-white/60 text-base leading-[1.75]">We design in the opposite direction: starting from the smallest screen, where every design decision has to earn its place, then expanding the layout as more space becomes available. The result is a site that feels designed at every size, not patched at the smaller ones.</p>
+              <p className="text-black/65 dark:text-white/60 text-base leading-[1.75]">As a responsive web design company that has built across hundreds of screen configurations, we design in the opposite direction: starting from the smallest screen, where every design decision has to earn its place with no extra space to hide in, then expanding the layout as more space becomes available. The result is a responsive web design service that feels intentionally designed at every breakpoint, not assembled at large and then patched at the smaller ones.</p>
             </div>
             <div className="rd-fade">
               <div className="rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02] overflow-hidden">
@@ -257,9 +259,9 @@ export default function ResponsiveDesignLayout({ service }: { service: ServiceDa
                 </div>
                 {[
                   ['Designed for desktop, shrunk for mobile','Designed for mobile, expanded for desktop'],
-                  ['Tap targets sized for a mouse cursor','Tap targets sized for real fingers'],
-                  ['Tested at two screen sizes','Tested across the full breakpoint range'],
-                  ['Features hidden on smaller screens','Features adapted, never silently removed'],
+                  ['Tap targets sized for a mouse cursor','Tap targets sized for real fingers at 44x44px minimum'],
+                  ['Tested at two screen sizes, maybe three','Tested across the full practical breakpoint range'],
+                  ['Features hidden on smaller screens with display:none','Features adapted for every screen size, never silently removed'],
                 ].map(([gen,vw],i) => (
                   <div key={i} className="grid grid-cols-2 border-b border-gray-100 dark:border-white/[0.04] last:border-0">
                     <div className="px-5 py-4 border-r border-gray-200 dark:border-white/[0.06]"><p className="text-black/60 dark:text-white/55 text-[13px] leading-[1.6]">{gen}</p></div>
@@ -280,7 +282,7 @@ export default function ResponsiveDesignLayout({ service }: { service: ServiceDa
               <span className="w-2 h-2 rounded-full bg-vare-pink" /><span className="text-vare-pink">Built &amp; Tested Across Every Width</span>
             </span>
             <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">The Same Page, <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Designed for Each Screen It Actually Appears On</span></h2>
-            <p className="text-black/60 dark:text-white/60 mt-4">Not just a layout that survives resizing - specific design decisions made at each breakpoint.</p>
+            <p className="text-black/60 dark:text-white/60 mt-4">Not just a layout that survives resizing &ndash; specific design decisions made at each breakpoint. This is what separates a genuine responsive web design agency from a studio that adds a media query at 768px and calls the site responsive.</p>
           </div>
           <div className="rd-fade rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-white dark:bg-white/[0.02] overflow-hidden">
             <div className="hidden md:grid grid-cols-[140px_1fr_1fr] gap-0 px-6 py-4 border-b border-gray-200 dark:border-white/[0.06]">
@@ -289,10 +291,10 @@ export default function ResponsiveDesignLayout({ service }: { service: ServiceDa
               <span className="text-xs font-bold text-black/55 dark:text-white/50 uppercase tracking-widest">Why</span>
             </div>
             {[
-              {bp:'Mobile',px:'< 480px',what:'Single-column layout, stacked navigation, largest tap targets, content prioritized by what matters most.',why:'The most constrained screen forces the clearest priorities - what survives here matters most everywhere.'},
-              {bp:'Tablet',px:'480–1024px',what:'Two-column layouts where appropriate, expanded navigation, adjusted spacing for a larger touch surface.',why:'Tablets are touch devices with more space - not a phone layout stretched, not a desktop layout shrunk.'},
-              {bp:'Laptop',px:'1024–1440px',what:'Multi-column layouts, hover states introduced, full navigation, expanded content density.',why:'The first breakpoint where mouse-and-keyboard interaction patterns genuinely apply.'},
-              {bp:'Large Desktop',px:'1440px+',what:'Constrained max-width content with intentional whitespace, not content stretched edge to edge.',why:'More screen space doesn\'t mean more content per view - readability still has a limit.'},
+              {bp:'Mobile',px:'< 488px',what:'Single-column layout, stacked navigation, largest tap targets, content prioritized by what matters most to a one-handed user making a quick decision.',why:'The most constrained screen forces the clearest priorities - what survives and works well here matters most everywhere else too.'},
+              {bp:'Tablet',px:'480–1024px',what:'Two-column layouts where appropriate, expanded navigation, adjusted spacing for a larger touch surface - including foldable states where applicable.',why:'Tablets and foldables are touch devices with more space - not a phone layout stretched, not a desktop layout shrunk. They need specific design consideration.'},
+              {bp:'Laptop',px:'1024–1448px',what:'Multi-column layouts, hover states introduced deliberately, full navigation, expanded content density appropriate for a seated reading experience.',why:'The first breakpoint where mouse-and-keyboard interaction patterns genuinely apply - hover states, tooltips, and precise clicking all become available here.'},
+              {bp:'Large Desktop',px:'1440px+',what:'Constrained max-width content with intentional whitespace, not content stretched edge-to-edge on a 32-inch monitor.',why:'More screen space doesn\'t mean more content per view - readability still has a limit, and line lengths beyond 70-80 characters reduce comprehension.'},
             ].map((row,i) => (
               <div key={i} className="border-b border-gray-100 dark:border-white/[0.04] last:border-0">
                 <div className="hidden md:grid grid-cols-[140px_1fr_1fr] gap-0 px-6 py-5 items-start">
@@ -320,13 +322,13 @@ export default function ResponsiveDesignLayout({ service }: { service: ServiceDa
                 <span className="w-2 h-2 rounded-full bg-vare-purple" /><span className="text-vare-purple">Mobile-First Indexing</span>
               </span>
               <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15] mb-6">Google Doesn&apos;t See Your Desktop Site. <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">It Sees Your Mobile One.</span></h2>
-              <p className="text-black/65 dark:text-white/60 text-base leading-[1.75] mb-8">Since Google moved to mobile-first indexing, the mobile version of a site is what gets crawled, evaluated, and ranked for most searches - meaning mobile usability issues that once felt like a UX nice-to-have are now a direct, measurable SEO factor.</p>
+              <p className="text-black/65 dark:text-white/60 text-base leading-[1.75] mb-8">Since Google completed its transition to mobile-first indexing, Googlebot primarily crawls and evaluates the mobile version of every site it encounters &ndash; meaning mobile usability issues that once felt like a UX preference are now direct, measurable ranking factors. Strong responsive web design services in Texas and everywhere else must account for this first, not as an optional enhancement.</p>
               <div className="space-y-5">
                 {[
-                  {code:'TAP',t:'Tap Target Sizing',d:'Buttons and links sized to accessibility standards, reducing mis-taps and the frustration that drives bounce.'},
-                  {code:'CWV',t:'Mobile Core Web Vitals',d:'Load time, interactivity, and layout stability benchmarked specifically on mobile, not just desktop.'},
-                  {code:'PAR',t:'Content Parity',d:'The same core content and functionality available on mobile as desktop, since Google indexes what mobile users actually see.'},
-                  {code:'VPT',t:'Proper Viewport Configuration',d:'Correct technical setup so mobile rendering is accurate and consistent, not just visually approximate.'},
+                  {code:'TAP',t:'Tap Target Sizing',d:'Buttons, links, and interactive elements sized to WCAG accessibility standards, reducing mis-taps and the bounce that follows when a visitor tries to click a 20px link with a finger and hits something else twice before giving up.'},
+                  {code:'CWV',t:'Mobile Core Web Vitals',d:'LCP (Largest Contentful Paint), CLS (Cumulative Layout Shift), and INP (Interaction to Next Paint) benchmarked specifically on mobile - the scores Google\'s ranking algorithm uses, not the desktop Lighthouse number that looks better in a report.'},
+                  {code:'PAR',t:'Content Parity',d:'The same core content and functionality available on mobile as on desktop, because Google indexes what the mobile crawler actually sees - content hidden on mobile via display:none doesn\'t just disappear for users, it disappears from the index.'},
+                  {code:'VPT',t:'Proper Viewport Configuration',d:'Correct viewport meta tag configuration, font scaling behavior, and CSS rendering setup so Google\'s mobile crawler sees an accurate representation of the experience - not a zoomed-out desktop layout being reported as mobile-compatible.'},
                 ].map((item,i) => (
                   <div key={i} className="flex items-start gap-3">
                     <div className="w-8 h-8 rounded-full bg-vare-purple/10 flex items-center justify-center flex-shrink-0"><span className="text-[8px] font-black text-vare-purple">{item.code}</span></div>
@@ -340,11 +342,11 @@ export default function ResponsiveDesignLayout({ service }: { service: ServiceDa
                 <p className="text-xs font-bold text-black/55 dark:text-white/50 uppercase tracking-widest mb-5">Mobile Experience Health Check</p>
                 <div className="space-y-0 divide-y divide-gray-100 dark:divide-white/[0.04]">
                   {[
-                    {l:'Mobile Core Web Vitals',v:'All green ✓',c:'text-emerald-500'},
+                    {l:'Mobile Core Web Vitals',v:'All green',c:'text-emerald-500'},
                     {l:'Tap target compliance',v:'100%',c:'text-emerald-500'},
                     {l:'Content parity (mobile vs. desktop)',v:'100%',c:'text-emerald-500'},
                     {l:'Breakpoints tested',v:'12 widths',c:'text-emerald-500'},
-                    {l:'Mobile-first indexing ready',v:'Yes •',c:'text-vare-purple'},
+                    {l:'Mobile-first indexing ready',v:'Yes',c:'text-vare-purple'},
                   ].map((row,i) => (
                     <div key={i} className="flex items-center justify-between py-3.5 first:pt-0 last:pb-0">
                       <span className="text-black/60 dark:text-white/50 text-sm">{row.l}</span>
@@ -365,17 +367,17 @@ export default function ResponsiveDesignLayout({ service }: { service: ServiceDa
             <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
               <span className="w-2 h-2 rounded-full bg-vare-pink" /><span className="text-vare-pink">What&apos;s Included</span>
             </span>
-            <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">A Complete <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Responsive Design Engagement</span></h2>
-            <p className="text-black/60 dark:text-white/60 mt-4">Mobile-first design, real breakpoint testing, and the technical setup that keeps every screen size genuinely usable.</p>
+            <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">A Complete <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Responsive Web Design Service Engagement</span></h2>
+            <p className="text-black/60 dark:text-white/60 mt-4">Mobile-first design, real breakpoint testing, and technical mobile SEO setup &ndash; the three components that make responsive website design services produce sites that actually perform for the majority of visitors who arrive on a phone.</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {[
-              {code:'MFD',t:'Mobile-First Design Process',d:'Design starting from the smallest screen and expanding outward, so mobile is the primary design, not the afterthought.'},
-              {code:'TAP',t:'Touch-Optimized Interactions',d:'Tap targets, spacing, and gestures designed for real fingers on real devices, not a mouse cursor\'s precision.'},
-              {code:'BPT',t:'Full Breakpoint Testing',d:'Layouts tested across the full range of real device widths, not just a phone and a desktop monitor.'},
-              {code:'PAR',t:'Feature & Content Parity',d:'Every core feature and piece of content available on every screen size, adapted to fit, never silently dropped.'},
-              {code:'CWV',t:'Mobile Performance Optimization',d:'Image optimization, lazy loading, and clean code keeping mobile load times fast - the screen most visitors actually use.'},
-              {code:'SEO',t:'Mobile-First Indexing Readiness',d:'Technical setup and content parity built around how Google actually crawls and ranks your site in 2026.'},
+              {code:'MFD',t:'Mobile-First Design Process',d:'Design starting from the smallest screen and expanding outward - so mobile is the primary design with deliberate choices at every breakpoint, not an afterthought that gets ten minutes of attention after the desktop is signed off and "made responsive" the next day.'},
+              {code:'TAP',t:'Touch-Optimized Interactions',d:'Tap targets, spacing, swipe gestures, and interactive patterns designed for how people actually use touchscreens in the real world - not for how those interactions look in a desktop design tool at 100% zoom with a perfectly steady mouse cursor.'},
+              {code:'BPT',t:'Full Breakpoint Testing',d:'Layouts tested across 12 real-world widths including foldable device states, not just the two bookend sizes that most testing covers. The layouts that fail are almost always in the middle range - the 480px to 1024px zone that a phone-and-desktop-only test misses entirely.'},
+              {code:'PAR',t:'Feature and Content Parity',d:'Every core feature and piece of content available on every screen size - adapted to fit the interaction patterns of each device, never silently dropped because adapting it was harder than hiding it with a CSS rule.'},
+              {code:'CWV',t:'Mobile Performance Optimization',d:'Image optimization specifically for mobile bandwidth, aggressive lazy-loading, and clean code architecture keeping load times fast on the screen most of your visitors actually use. Mobile load time isn\'t a nice-to-have metric - it\'s a direct input to both user experience and Google\'s Core Web Vitals ranking signal.'},
+              {code:'SEO',t:'Mobile-First Indexing Readiness',d:'Technical setup and content parity built specifically around how Google\'s mobile crawler evaluates and ranks sites in 2026. A site that\'s well-designed on mobile but hasn\'t been set up correctly for mobile-first indexing is still leaving ranking potential on the table.'},
             ].map((c,i) => (
               <div key={i} className="rd-fade rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-white dark:bg-white/[0.02] p-6">
                 <div className="w-8 h-8 rounded-full bg-vare-purple/10 flex items-center justify-center mb-4"><span className="text-[7px] font-black text-vare-purple">{c.code}</span></div>
@@ -398,10 +400,10 @@ export default function ResponsiveDesignLayout({ service }: { service: ServiceDa
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
             {[
-              {n:'01 / Mobile',t:'Mobile-First Design',d:'Design starts at the smallest screen, forcing the clearest content and feature priorities before any larger layout is considered.'},
-              {n:'02 / Expand',t:'Tablet & Laptop Layouts',d:'The design expands progressively, with deliberate decisions made at each breakpoint, not just a stretched mobile layout.'},
-              {n:'03 / Test',t:'Real Device Testing',d:'Testing across actual phones, tablets, and browsers, not just a browser\'s resize simulator.'},
-              {n:'04 / Verify',t:'Mobile Performance Verification',d:'Core Web Vitals and mobile-first indexing readiness checked before launch, not discovered after.'},
+              {n:'01 / Mobile',t:'Mobile-First Design',d:'Design starts at 375px - the smallest common mobile width - forcing content and feature priorities to be decided before any larger layout is considered. For Texas businesses competing in specific local markets, this step also includes mobile keyword and search intent analysis, since how people search on mobile often differs meaningfully from desktop query patterns.'},
+              {n:'02 / Expand',t:'Tablet and Laptop Layouts',d:'The design expands progressively with deliberate decisions made at tablet (480-1024px) and laptop (1024-1440px) widths - not a stretched mobile layout or a shrunk desktop, but specific design thinking for each context where mouse and touch behaviors differ fundamentally.'},
+              {n:'03 / Test',t:'Real Device Testing',d:'Testing across 50+ real phone, tablet, and foldable device configurations - not just a browser\'s resize simulator. Real devices catch rendering differences between iOS Safari and Android Chrome, actual tap accuracy on glass surfaces, and real-world load times on 4G and 5G networks that a lab environment never replicates accurately.'},
+              {n:'04 / Verify',t:'Mobile Performance Verification',d:'Core Web Vitals benchmarked on mobile specifically, viewport configuration verified, content parity confirmed, and mobile-first indexing readiness checked before any site goes live. The mobile performance report is a deliverable, not a metric discovered after launch when the organic traffic report looks wrong.'},
             ].map((s,i) => (
               <div key={i} className="rd-fade rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02] p-6">
                 <span className="text-vare-purple text-xs font-bold uppercase tracking-[0.15em] mb-3 block">{s.n}</span>
@@ -426,13 +428,13 @@ export default function ResponsiveDesignLayout({ service }: { service: ServiceDa
               <span className="w-2 h-2 rounded-full bg-vare-pink" /><span className="text-vare-pink">Results In The Wild</span>
             </span>
             <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">Real Screens, <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Real Conversions</span></h2>
-            <p className="text-black/60 dark:text-white/60 mt-4">A sample of responsive design engagements across retail, hospitality, and professional services clients.</p>
+            <p className="text-black/60 dark:text-white/60 mt-4">A sample of responsive web design engagements across retail, hospitality, and fashion clients. All numbers are post-launch, measured against verified mobile baselines before the new design went live.</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
             {[
-              {tag:'Furniture & Interior · Redesign',client:'Aurelio Home',s1:'+85%',s1l:'Mobile Conversion Rate',s2:'1.3s',s2l:'Mobile Load Time',q:'"Mobile finally converts as well as desktop, not just gets more traffic."',qa:'Aurelio Home'},
-              {tag:'Hospitality · Reservations',client:'Epicurean Group',s1:'+95%',s1l:'Mobile Reservations',s2:'100%',s2l:'Tap Target Compliance',q:'"Booking a table on a phone finally takes seconds, not several frustrated taps."',qa:'Epicurean Group'},
-              {tag:'Fashion · Shopify',client:'JacketsHive',s1:'+78%',s1l:'Mobile Revenue',s2:'-45%',s2l:'Mobile Bounce Rate',q:'"We didn\'t realize how many mobile shoppers we were losing at checkout."',qa:'JacketsHive'},
+              {tag:'Furniture and Interior · Redesign',client:'Aurelio Home',s1:'+85%',s1l:'Mobile Conversion Rate',s2:'1.3s',s2l:'Mobile Load Time',q:'"Mobile finally converts as well as desktop - not just gets more traffic that bounces."',qa:'Aurelio Home'},
+              {tag:'Hospitality · Reservations',client:'Epicurean Group',s1:'+95%',s1l:'Mobile Reservations',s2:'100%',s2l:'Tap Target Compliance',q:'"Booking a table on a phone finally takes seconds, not several frustrated taps and a form error."',qa:'Epicurean Group'},
+              {tag:'Fashion · Shopify',client:'JacketsHive',s1:'+78%',s1l:'Mobile Revenue',s2:'-45%',s2l:'Mobile Bounce Rate',q:'"We didn\'t realize how many mobile shoppers we were losing at checkout until the audit showed us."',qa:'JacketsHive'},
             ].map((cs,i) => (
               <div key={i} className="rd-fade rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-white dark:bg-white/[0.02] overflow-hidden">
                 <div className="p-5 border-b border-gray-200 dark:border-white/[0.06] bg-gradient-to-br from-gray-100 to-gray-50 dark:from-white/[0.03] dark:to-transparent">
@@ -469,23 +471,27 @@ export default function ResponsiveDesignLayout({ service }: { service: ServiceDa
               <span className="w-2 h-2 rounded-full bg-vare-pink" /><span className="text-vare-pink">Questions &amp; Answers</span>
             </span>
             <h2 className="text-2xl md:text-3xl font-black text-black dark:text-white">Responsive Design <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">FAQ</span></h2>
-            <p className="text-black/60 dark:text-white/60 mt-3 text-sm">Straight answers to the questions we hear most often from new clients.</p>
+            <p className="text-black/60 dark:text-white/60 mt-3 text-sm">Straight answers to what we hear most from clients before starting a responsive web design project.</p>
           </div>
           <div className="divide-y divide-gray-200 dark:divide-white/[0.06]">
             {[
-              {q:'Isn\'t our site already responsive? It resizes fine.',a:'Resizing without breaking is the bare minimum, not the same as being genuinely well-designed for mobile. Most "responsive" sites still have oversized desktop content squeezed into a smaller layout, small tap targets, or features that quietly disappear - a quick audit usually surfaces these clearly.'},
-              {q:'What\'s the actual difference between "responsive" and "mobile-first"?',a:'Responsive describes the result - a layout that adapts across screen sizes. Mobile-first describes the process - designing for the smallest screen first, then expanding. You can build a technically responsive site without ever designing mobile-first, which is exactly how most of the common mobile usability problems happen.'},
-              {q:'How does mobile design actually affect our SEO?',a:'Since Google uses mobile-first indexing, the mobile version of your site is primarily what gets crawled and ranked. Slow mobile load times, poor mobile Core Web Vitals, or content missing on mobile all directly affect rankings, not just mobile user experience.'},
-              {q:'Do you test on real devices or just browser simulators?',a:'Both - browser simulators catch most layout issues quickly, but real device testing catches things simulators miss, like actual tap accuracy, real-world load times on mobile networks, and OS-specific rendering quirks.'},
-              {q:'Can you fix mobile issues on our existing site, or does it need a full rebuild?',a:'It depends on the audit. Some mobile issues are targeted fixes - tap target sizing, content parity, performance. If the underlying structure was never genuinely designed mobile-first, a more substantial rebuild usually delivers better results than patching around the root cause.'},
-              {q:'How many breakpoints do you actually design for?',a:'We design and test across the full practical range - mobile, tablet, laptop, and large desktop - rather than just two or three fixed sizes, since real visitors arrive at a much wider range of actual screen widths than most "responsive" testing accounts for.'},
+              {q:'Isn\'t our site already responsive? It resizes fine.',a:'Resizing without breaking is the bare minimum, not the same as being genuinely well-designed for mobile. Most sites that technically pass a "responsive" check still have oversized desktop content squeezed into a smaller layout, tap targets too small for real fingers, or features that quietly disappear below certain widths. A quick mobile audit usually surfaces these clearly - and they show up directly in your bounce rate on mobile and Google\'s Core Web Vitals score, which affects your organic rankings regardless of how the site looks on a desktop monitor.'},
+              {q:'What is the actual difference between responsive and mobile-first?',a:'Responsive describes the result - a layout that adapts across screen sizes. Mobile-first describes the process - designing for the smallest screen first, then expanding. You can build a technically responsive site without ever designing mobile-first, which is exactly how most common mobile usability problems happen. A responsive web design service built mobile-first starts with the most constrained screen, where every element has to earn its place, then progressively enhances the layout for larger screens. The difference shows up in whether mobile feels designed or just survived.'},
+              {q:'How does mobile design actually affect our SEO?',a:'Since Google moved to mobile-first indexing, the mobile version of your site is what gets crawled and ranked - not the desktop version most people designed for. Slow mobile load times, poor Core Web Vitals scores (LCP, CLS, INP) on mobile, or content that exists on desktop but is hidden on mobile all directly affect search rankings. Responsive website design services built without mobile SEO in mind produce sites that look fine on a desktop and underperform in organic search.'},
+              {q:'Do you test on real devices or just browser simulators?',a:'Both. Browser simulators catch most layout issues quickly and are essential for testing across a broad range of widths efficiently. Real device testing catches what simulators miss - actual tap accuracy on a glass surface, real-world load times on 4G and 5G networks, OS-specific rendering differences between iOS Safari and Android Chrome, and foldable device behavior that a resized browser window cannot replicate. We test across 50+ real device configurations before any responsive web design service project goes live.'},
+              {q:'Can you fix mobile issues on our existing site, or does it need a full rebuild?',a:'It depends on the audit. Some mobile issues are targeted fixes - tap target sizing, content parity gaps, Core Web Vitals optimization, viewport configuration. If the underlying structure was never designed mobile-first and the layout breaks at multiple widths, a more substantial rebuild usually delivers better long-term results and lower ongoing maintenance cost than patching around a root cause the codebase was never designed to handle.'},
+              {q:'How many breakpoints do you actually design for?',a:'We design and test across the full practical range - mobile (375px), tablet (480-1024px), laptop (1024-1440px), and large desktop (1440px+) - rather than just two fixed sizes. Foldable devices add another dimension that a standard two-breakpoint approach misses entirely. Real visitors arrive at a much wider range of actual screen widths than most responsive web design services account for in testing, particularly in the 600px to 900px range where tablet and large-phone users live.'},
+              {q:'Are you a responsive web design company based in Texas?',a:'Yes. Vareweb is a responsive web design company headquartered in Dallas, Texas, delivering responsive web design services to businesses across the state and throughout the USA. We\'ve built and rebuilt responsive sites for clients in Houston, Austin, San Antonio, Fort Worth, and across multiple US markets. If you\'re looking for a responsive web design agency with a real track record and a transparent mobile-first process, reach out for a free mobile audit.'},
+              {q:'What should I look for in a responsive web design agency?',a:'A credible responsive web design agency should be able to show you real device test results, not just Chrome DevTools screenshots. They should have a clear mobile-first design process - meaning they start at the smallest screen, not retrofit mobile at the end of a desktop project. They should benchmark Core Web Vitals specifically on mobile. And they should be able to explain what content parity means for Google\'s mobile-first index and why it matters for your rankings. If an agency can only show you desktop mockups in their portfolio, that is worth questioning.'},
+              {q:'Do you provide responsive web design services in Texas?',a:'Yes. Vareweb provides responsive web design services in Texas for businesses in Dallas-Fort Worth, Houston, Austin, San Antonio, Plano, and surrounding markets, as well as clients throughout the USA. Our responsive web design services in Texas engagements follow exactly the same mobile-first process and real-device testing standard as our national work - there is no tiered approach based on location. Every client gets the same audit depth, the same breakpoint coverage, and the same Core Web Vitals benchmarking at launch.'},
+              {q:'How is a full responsive web design service different from just making a site mobile-friendly?',a:'Making a site mobile-friendly typically means ensuring it doesn\'t break on a phone - a reactive fix applied to an existing design. A full responsive web design service starts from the ground up with mobile as the primary design target. The difference shows up in tap target sizing designed for real fingers, content hierarchy specific to what a mobile user needs first, feature availability across all screen widths, load performance on mobile networks, and Core Web Vitals scores that reflect genuine mobile optimization rather than a desktop site that technically resizes. A mobile-friendly site passes a checkbox. A site built with a proper responsive web design service works well for the majority of your visitors who are actually on a phone.'},
             ].map((faq,i) => (
               <div key={i} className="rd-fade">
                 <button onClick={() => setOpenFaq(openFaq === i ? null : i)} className="w-full flex items-center justify-between gap-4 py-6 text-left">
                   <span className={`text-base font-bold transition-colors ${openFaq === i ? 'text-vare-purple' : 'text-black dark:text-white'}`}>{faq.q}</span>
                   <span className={`text-vare-purple transition-transform duration-300 flex-shrink-0 ${openFaq === i ? 'rotate-45' : ''}`}>+</span>
                 </button>
-                <div className={`overflow-hidden transition-all duration-500 ${openFaq === i ? 'max-h-96 opacity-100 pb-6' : 'max-h-0 opacity-0'}`}>
+                <div className={`overflow-hidden transition-all duration-500 ${openFaq === i ? 'max-h-[32rem] opacity-100 pb-6' : 'max-h-0 opacity-0'}`}>
                   <p className="text-black/60 dark:text-white/60 text-base leading-[1.7]">{faq.a}</p>
                 </div>
               </div>
@@ -494,6 +500,14 @@ export default function ResponsiveDesignLayout({ service }: { service: ServiceDa
         </div>
       </section>
 
+      <ServiceBlogSection
+        keyword="responsive web design"
+        heading="Responsive Design"
+        accentText="Insights"
+        fadeClass="rd-fade"
+        className="bg-gray-50 dark:bg-[#0d1225]/50"
+      />
+
       {/* ─── CTA ─── */}
       <section className="py-20 bg-gray-50 dark:bg-[#0d1225]/50">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -501,8 +515,8 @@ export default function ResponsiveDesignLayout({ service }: { service: ServiceDa
             <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-vare-purple/[0.06] dark:bg-vare-purple/[0.08] rounded-full blur-[150px]" />
             <div className="relative z-10 py-16 sm:py-20 px-8 sm:px-12 md:px-20 text-center">
               <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-8"><span className="w-2 h-2 rounded-full bg-vare-purple" /><span className="text-vare-purple">Start Your Project</span></span>
-              <h2 className="text-4xl md:text-5xl font-black text-black dark:text-white mb-6 leading-[1.15]">Find Out What Mobile Visitors <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light">Are Actually Experiencing</span></h2>
-              <p className="text-black/60 dark:text-white/60 max-w-xl mx-auto mb-10 text-base leading-relaxed">Get a free mobile audit and see exactly where your site breaks down, slows down, or loses visitors on the screen most people actually use.</p>
+              <h2 className="text-4xl md:text-5xl font-black text-black dark:text-white mb-6 leading-[1.15]">Find Out What Mobile Visitors Are Actually <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light">Experiencing on Your Site</span></h2>
+              <p className="text-black/60 dark:text-white/60 max-w-xl mx-auto mb-10 text-base leading-relaxed">Get a free mobile audit and see exactly where your site breaks down, slows down, or loses visitors on the screen most people actually use &ndash; from a Texas-based responsive web design agency that tests on real devices, not just a browser window dragged to the left.</p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Link href="/contact" className="px-10 py-4 bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light text-white font-bold text-sm rounded-full hover:shadow-[0_10px_40px_rgba(99,53,133,0.35)] transition-all hover:-translate-y-0.5">Get a Free Mobile Audit</Link>
                 <Link href="/contact" className="px-10 py-4 bg-transparent text-black/80 dark:text-white/80 font-bold text-sm rounded-full border border-gray-300 dark:border-white/15 hover:bg-gray-100 dark:hover:bg-white/5 transition-all">Talk to Our Team</Link>

@@ -6,6 +6,7 @@ import { ServiceData } from '../../app/services/[slug]/data';
 import { CheckCircle, Users, MousePointerClick, LayoutGrid, Activity, SplitSquareHorizontal } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import ServiceBlogSection from '../ServiceBlogSection';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -450,6 +451,14 @@ export default function UXLayout({ service }: { service: ServiceData }) {
           </div>
         </div>
       </section>
+
+      <ServiceBlogSection
+        keyword="UX design user experience"
+        heading="UX Design"
+        accentText="Insights"
+        fadeClass="ux-fade"
+        className="bg-gray-50 dark:bg-[#0d1225]/50"
+      />
 
       {/* ─── CTA ─── */}
       <section className="py-20 bg-white dark:bg-[#0a0e1a]">

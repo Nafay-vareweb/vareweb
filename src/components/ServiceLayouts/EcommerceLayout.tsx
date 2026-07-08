@@ -6,6 +6,7 @@ import { ServiceData } from '../../app/services/[slug]/data';
 import { CheckCircle, ShoppingCart, Zap, Layers, Package, Truck, Star, Heart, Minus, Plus } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import ServiceBlogSection from '../ServiceBlogSection';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -609,6 +610,14 @@ export default function EcommerceLayout({ service }: { service: ServiceData }) {
           </div>
         </div>
       </section>
+
+      <ServiceBlogSection
+        keyword="ecommerce"
+        heading="eCommerce"
+        accentText="Insights"
+        fadeClass="ec-fade"
+        className="bg-gray-50 dark:bg-[#0d1225]/50"
+      />
 
       {/* ─── CTA ─── */}
       <section className="py-20 bg-white dark:bg-[#0a0e1a]">

@@ -6,6 +6,7 @@ import { ServiceData } from '../../app/services/[slug]/data';
 import { CheckCircle, ChevronDown, Search, MapPin, Home, Star, TrendingUp, Users } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import ServiceBlogSection from '../ServiceBlogSection';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -454,6 +455,14 @@ export default function RealEstateLayout({ service }: { service: ServiceData }) 
           </div>
         </div>
       </section>
+
+      <ServiceBlogSection
+        keyword="real estate SEO"
+        heading="Real Estate"
+        accentText="Insights"
+        fadeClass="re-fade"
+        className="bg-gray-50 dark:bg-[#0d1225]/50"
+      />
 
       {/* ─── CTA ─── */}
       <section className="py-20 bg-gray-50 dark:bg-[#0d1225]/50">

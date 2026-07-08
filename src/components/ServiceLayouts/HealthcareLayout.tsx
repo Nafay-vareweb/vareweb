@@ -6,6 +6,7 @@ import { ServiceData } from '../../app/services/[slug]/data';
 import { CheckCircle, Shield, Activity } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import ServiceBlogSection from '../ServiceBlogSection';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -509,6 +510,13 @@ export default function HealthcareLayout({ service }: { service: ServiceData }) 
           </div>
         </div>
       </section>
+
+      <ServiceBlogSection
+        keyword="healthcare marketing SEO"
+        heading="Healthcare Marketing"
+        accentText="Insights"
+        fadeClass="hc-fade"
+      />
 
       {/* ─── CTA ─── */}
       <section className="py-20 bg-white dark:bg-[#0a0e1a]">

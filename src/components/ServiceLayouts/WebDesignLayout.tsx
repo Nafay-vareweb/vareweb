@@ -6,10 +6,11 @@ import { ServiceData } from '../../app/services/[slug]/data';
 import {
   CheckCircle, ArrowUpRight,
   Palette, Layout, Zap, Eye, Code, Globe, Search, Rocket,
-  Monitor, Smartphone, FileText, Target, Star, Shield,
+  Monitor, Smartphone, Target, Star, Shield,
 } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import ServiceBlogSection from '../ServiceBlogSection';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -19,12 +20,6 @@ export default function WebDesignLayout({ service }: { service: ServiceData }) {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
   const [device, setDevice] = useState<DeviceView>('desktop');
   const sectionRef = useRef<HTMLDivElement>(null);
-
-  const blogPosts = [
-    { title: 'The Web Design Trends in 2026 That Are Actually Worth Adopting', category: 'UI/UX' },
-    { title: 'Why Your Homepage Hero Section Is Probably Losing You Customers', category: 'CRO' },
-    { title: 'Template vs. Custom Build: What Actually Changes for Your Business', category: 'Technical' },
-  ];
 
   const features = [
     {
@@ -153,6 +148,10 @@ export default function WebDesignLayout({ service }: { service: ServiceData }) {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             {/* Left column */}
             <div>
+              <nav className="rd-fade flex items-center gap-2 text-[13px] text-black dark:text-white mb-8">
+                              <Link href="/services" className="hover:text-vare-purple transition-colors">Services</Link><span>/</span><span>Web Design</span><span>/</span>
+                              <span className="text-black dark:text-white">Custom Web Design Services</span>
+                            </nav>
               <div className="wd-fade mb-10">
                 <span className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em]">
                   <span className="w-2 h-2 rounded-full bg-vare-purple animate-pulse" />
@@ -773,34 +772,12 @@ export default function WebDesignLayout({ service }: { service: ServiceData }) {
         </div>
       </section>
 
-      {/* ─── Latest Web Design Insights (Blog) ─── */}
-      <section className="py-24">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="wd-fade flex items-center justify-between mb-12">
-            <div>
-              <span className="text-vare-pink text-[10px] font-bold uppercase tracking-widest mb-4 block">• From Our Blog</span>
-              <h2 className="text-4xl md:text-5xl font-black text-black dark:text-white leading-tight">
-                Web Design <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-pink to-vare-purple-light">Insights</span>
-              </h2>
-            </div>
-            <Link href="/blog" className="hidden sm:inline-flex items-center gap-2 text-vare-pink text-sm font-bold hover:text-vare-pink transition-colors">
-              View All Articles <ArrowUpRight className="w-4 h-4" />
-            </Link>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {blogPosts.map((post, i) => (
-              <Link key={i} href="/blog" className="wd-fade group p-6 rounded-2xl bg-white dark:bg-white/[0.02] shadow-sm dark:shadow-none border border-gray-200 dark:border-white/[0.06] hover:border-vare-pink/20 transition-all">
-                <div className="w-full h-40 rounded-xl bg-gradient-to-br from-vare-pink/10 to-vare-purple-light/5 border border-gray-100 dark:border-white/[0.04] mb-5 flex items-center justify-center">
-                  <FileText className="w-8 h-8 text-vare-pink/30" />
-                </div>
-                <span className="text-vare-pink/60 text-[9px] font-bold uppercase tracking-widest">{post.category}</span>
-                <h3 className="text-black dark:text-white font-bold mt-2 leading-snug group-hover:text-vare-pink transition-colors">{post.title}</h3>
-                <p className="text-black/40 dark:text-white/35 text-xs mt-3">Read article →</p>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
+      <ServiceBlogSection
+        keyword="web design"
+        heading="Web Design"
+        accentText="Insights"
+        fadeClass="wd-fade"
+      />
 
       {/* ─── FAQ ─── */}
       <section className="py-24 sm:py-28">
@@ -838,7 +815,7 @@ export default function WebDesignLayout({ service }: { service: ServiceData }) {
       {/* ─── CTA ─── */}
       <section className="py-24 bg-gray-50 dark:bg-[#0d1225]/50">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="wd-fade p-12 md:p-20 rounded-3xl bg-white dark:bg-gradient-to-br dark:from-[#0d1225] dark:to-[#0a0e1a] border border-gray-200 dark:border-white/[0.06] relative overflow-hidden shadow-sm dark:shadow-none">
+          <div className="wd-fade p-12 md:p-20 rounded-3xl bg-white shadow-2xl dark:bg-gradient-to-br dark:from-[#0d1225] dark:to-[#0a0e1a] border border-gray-200 dark:border-white/[0.06] relative overflow-hidden  dark:shadow-none">
             <div className="absolute top-0 right-0 w-[300px] h-[300px] bg-vare-purple/5 rounded-full blur-[120px]" />
             <div className="relative z-10">
               <h2 className="text-3xl md:text-5xl font-black text-black dark:text-white mb-6 leading-tight">

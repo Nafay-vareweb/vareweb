@@ -1,14 +1,11 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 import { Mail, Instagram, Linkedin, Facebook, X, Send, Phone, MapPin } from 'lucide-react'
-/* import { SiPinterest } from 'react-icons/si' */
 import { Input } from '@/components/ui/input'
-import { Button } from '@/components/ui/button'
-
 import { toast } from 'sonner'
 import { submitNewsletterForm } from '@/lib/formHandlers'
 
@@ -16,6 +13,9 @@ export default function Footer() {
   const pathname = usePathname()
   const [email, setEmail] = useState('')
   const [isLoading, setIsLoading] = useState(false)
+  const [mounted, setMounted] = useState(false)
+
+  useEffect(() => { setMounted(true) }, [])
 
   if (pathname?.startsWith('/admin')) {
     return null
@@ -64,51 +64,87 @@ export default function Footer() {
   }
 
   return (
-    <footer className="relative bg-gray-50 dark:bg-[#0a0612] text-black dark:text-white border-t border-gray-200 dark:border-white/[0.08] font-sans overflow-hidden">
-      {/* Blinking White Particles */}
+    <footer
+      className="relative text-white overflow-hidden font-sans"
+      style={{ background: 'linear-gradient(135deg,#0a0612 0%,#1a0a30 40%,#2a1050 70%,#0f0820 100%)' }}
+    >
+      {/* Background: glowing orbs + twinkling stars */}
       <div className="absolute inset-0 w-full h-full pointer-events-none z-0">
+        <div
+          className="absolute top-[-20%] left-[-10%] w-[600px] h-[600px] rounded-full opacity-20"
+          style={{ background: 'radial-gradient(circle,#7c4dbb 0%,transparent 70%)', filter: 'blur(80px)', animation: 'float-slow 12s ease-in-out infinite' }}
+        />
+        <div
+          className="absolute bottom-[-20%] right-[-10%] w-[500px] h-[500px] rounded-full opacity-15"
+          style={{ background: 'radial-gradient(circle,#ec4899 0%,transparent 70%)', filter: 'blur(80px)', animation: 'float-slow 15s ease-in-out infinite 3s' }}
+        />
+        <div
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] rounded-full opacity-10"
+          style={{ background: 'radial-gradient(circle,#a855f7 0%,transparent 70%)', filter: 'blur(120px)' }}
+        />
+        {mounted && Array.from({ length: 50 }).map((_, i) => (
+          <div
+            key={i}
+            className="absolute rounded-full bg-white"
+            style={{
+              left: `${(i * 37 + 13) % 100}%`,
+              top: `${(i * 53 + 7) % 100}%`,
+              width: `${1 + (i % 3)}px`,
+              height: `${1 + (i % 3)}px`,
+              opacity: 0.15 + (i % 4) * 0.1,
+              animation: `star-twinkle ${1.5 + (i % 3) * 0.7}s ease-in-out infinite`,
+              animationDelay: `${(i * 0.17) % 3}s`,
+            }}
+          />
+        ))}
       </div>
+
       {/* Main Footer Content */}
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-12 lg:py-16">
+
         {/* Header Section */}
-        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6 sm:gap-8 pb-8 border-b border-gray-200 dark:border-white/[0.08]">
-          {/* Brand Section */}
+        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6 sm:gap-8 pb-8 border-b border-white/[0.1]">
+          {/* Brand */}
           <div className="flex items-center gap-3">
             <a href="/">
               <Image
-                src="/hover-logo-dark.png"
-                alt="VareWeb" width={60} height={60}
-                className=" dark:hidden" priority
-              />
-              <Image
                 src="/hover-logo.png"
-                alt="VareWeb" width={60} height={60}
-                className="object-cover hidden dark:block" priority
+                alt="VareWeb"
+                width={60}
+                height={60}
+                className="object-cover"
+                priority
               />
             </a>
-
-            <div className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#570981] dark:text-white ">
-              <a href="/">
-                Vareweb
-              </a>
+            <div className="text-2xl sm:text-3xl lg:text-4xl font-black text-white">
+              <a href="/">Vareweb</a>
             </div>
           </div>
 
-          {/* Tagline Section */}
+          {/* Tagline */}
           <div className="lg:text-right">
-            <p className="text-base sm:text-lg lg:text-xl font-black text-[#6B2D71] max-w-md tracking-tight">
+            <p
+              className="text-base sm:text-lg lg:text-xl font-black max-w-md tracking-tight"
+              style={{
+                background: 'linear-gradient(135deg,#a855f7,#ec4899,#f59e0b)',
+                WebkitBackgroundClip: 'text',
+                WebkitTextFillColor: 'transparent',
+                backgroundClip: 'text',
+              }}
+            >
               TURNING DIGITAL DREAMS INTO REALITY
             </p>
           </div>
         </div>
 
         {/* Content Section */}
-        <div className="py-8 sm:py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-12 border-b border-gray-200 dark:border-white/[0.08]">
-          {/* Newsletter & Contact Section */}
+        <div className="py-8 sm:py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-12 border-b border-white/[0.1]">
+
+          {/* Newsletter & Contact */}
           <div className="lg:col-span-1 flex flex-col gap-8">
             {/* Newsletter */}
             <div>
-              <h3 className="text-xs sm:text-sm font-bold tracking-wide mb-4 text-black dark:text-white">
+              <h3 className="text-xs sm:text-sm font-bold tracking-wide mb-4 text-white/80 uppercase">
                 Subscribe to our newsletter
               </h3>
               <form onSubmit={handleNewsletterSubmit} className="flex flex-col gap-3">
@@ -119,29 +155,30 @@ export default function Footer() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     disabled={isLoading}
-                    className="bg-white text-black placeholder-gray-500 border-0 rounded-full pl-4 pr-12 py-2 text-sm"
+                    className="text-white placeholder-white/40 border border-white/20 rounded-full pl-4 pr-12 py-2 text-sm"
+                    style={{ background: 'rgba(255,255,255,0.08)' }}
                   />
                   <button
                     type="submit"
                     disabled={isLoading}
-                    className="absolute right-2 top-1/2 transform -translate-y-1/2 text-black dark:text-white hover:text-black dark:hover:text-gray-300 disabled:opacity-50"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-white/80 hover:text-white disabled:opacity-40 transition-colors"
                   >
-                    <Send size={18} />
+                    <Send size={16} />
                   </button>
                 </div>
-                <p className="text-xs text-black dark:text-white">
+                <p className="text-xs text-white/80">
                   By subscribing you agree to our{' '}
-                  <Link href="/privacy" className="underline hover:text-black/80 dark:hover:text-gray-300">
+                  <Link href="/privacy" className="underline hover:text-white/70 transition-colors">
                     privacy policy
                   </Link>
-                  {' '}and it's terms.
+                  {' '}and it&apos;s terms.
                 </p>
               </form>
             </div>
 
             {/* Contact Details */}
-            <div className="pt-4 border-t border-gray-200 dark:border-white/[0.08]">
-              <h3 className="text-xs sm:text-sm font-bold tracking-wide mb-6 text-black dark:text-white">
+            <div className="pt-4 border-t border-white/[0.1]">
+              <h3 className="text-xs sm:text-sm font-bold tracking-wide mb-6 text-white/80 uppercase">
                 Contact Details
               </h3>
               <div className="space-y-4">
@@ -155,10 +192,10 @@ export default function Footer() {
                       rel={contact.label === 'Address' ? 'noopener noreferrer' : undefined}
                       className="flex items-start gap-3 hover:opacity-80 transition-opacity group"
                     >
-                      <Icon size={18} className="text-[#6B2D71] mt-1 flex-shrink-0 group-hover:scale-110 transition-transform" />
+                      <Icon size={16} className="text-purple-400 mt-0.5 flex-shrink-0 group-hover:scale-110 transition-transform" />
                       <div>
-                        <p className="text-xs text-black dark:text-white">{contact.label}</p>
-                        <p className="text-xs sm:text-sm font-semibold text-[#6B2D71] hover:text-[#3A1A70] transition-colors break-words">
+                        <p className="text-[11px] text-white">{contact.label}</p>
+                        <p className="text-xs sm:text-sm font-semibold text-purple-300 hover:text-purple-200 transition-colors break-words">
                           {contact.value}
                         </p>
                       </div>
@@ -169,19 +206,19 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Links Section */}
+          {/* Links Columns */}
           <div className="sm:col-span-1 lg:col-span-2 grid grid-cols-2 sm:grid-cols-3 gap-6 sm:gap-8">
-            {/* Column 1 - About */}
+            {/* WHO WE ARE */}
             <div>
-              <h3 className="text-xs sm:text-sm font-bold tracking-wide mb-4 border-b border-gray-200 dark:border-white/[0.08] pb-3 text-black dark:text-white">
-                WHO WE ARE
+              <h3 className="text-[10px] sm:text-xs font-bold tracking-widest mb-4 border-b border-white/[0.1] pb-3 text-white/80 uppercase">
+                Who We Are
               </h3>
               <ul className="space-y-2 sm:space-y-3">
                 {footerLinks.about.map((link) => (
                   <li key={link.label}>
                     <Link
                       href={link.href}
-                      className="text-xs sm:text-sm text-black dark:text-white hover:text-[#6B2D71] transition-colors"
+                      className="text-xs sm:text-sm text-white/80 hover:text-purple-300 transition-colors"
                       target={link.href.startsWith('http') ? '_blank' : undefined}
                     >
                       {link.label}
@@ -191,17 +228,17 @@ export default function Footer() {
               </ul>
             </div>
 
-            {/* Column 2 - Tech & Projects */}
+            {/* OUR WORK */}
             <div>
-              <h3 className="text-xs sm:text-sm font-bold tracking-wide mb-4 border-b border-gray-200 dark:border-white/[0.08] pb-3 text-black dark:text-white">
-                OUR WORK
+              <h3 className="text-[10px] sm:text-xs font-bold tracking-widest mb-4 border-b border-white/[0.1] pb-3 text-white/80 uppercase">
+                Our Work
               </h3>
               <ul className="space-y-2 sm:space-y-3">
                 {footerLinks.technology.map((link) => (
                   <li key={link.label}>
                     <Link
                       href={link.href}
-                      className="text-xs sm:text-sm text-black dark:text-white hover:text-[#6B2D71] transition-colors"
+                      className="text-xs sm:text-sm text-white/80 hover:text-purple-300 transition-colors"
                       target={link.href.startsWith('http') ? '_blank' : undefined}
                     >
                       {link.label}
@@ -211,17 +248,17 @@ export default function Footer() {
               </ul>
             </div>
 
-            {/* Column 3 - Connect */}
+            {/* CONNECT */}
             <div>
-              <h3 className="text-xs sm:text-sm font-bold tracking-wide mb-4 border-b border-gray-200 dark:border-white/[0.08] pb-3 text-black dark:text-white">
-                CONNECT
+              <h3 className="text-[10px] sm:text-xs font-bold tracking-widest mb-4 border-b border-white/[0.1] pb-3 text-white/80 uppercase">
+                Connect
               </h3>
               <ul className="space-y-2 sm:space-y-3">
                 {footerLinks.contact.map((link) => (
                   <li key={link.label}>
                     <Link
                       href={link.href}
-                      className="text-xs sm:text-sm text-black dark:text-white hover:text-[#6B2D71] transition-colors"
+                      className="text-xs sm:text-sm text-white/80 hover:text-purple-300 transition-colors"
                     >
                       {link.label}
                     </Link>
@@ -235,62 +272,37 @@ export default function Footer() {
         {/* Bottom Section */}
         <div className="py-6 sm:py-8 flex flex-col sm:flex-row justify-between items-center gap-4 sm:gap-6">
           {/* Copyright */}
-          <div className="text-xs text-black dark:text-white">
-            © Vareweb {new Date().getFullYear()}
+          <div className="text-xs text-white">
+            &copy; Vareweb {new Date().getFullYear()}. All rights reserved.
           </div>
 
           {/* Social Icons */}
-          <div className="flex gap-4 sm:gap-6">
-            <a
-              href="https://instagram.com/Vareweb"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-black dark:text-white hover:text-[#6B2D71] transition-colors"
-              aria-label="Instagram"
-            >
-              <Instagram size={20} />
-            </a>
-            <a
-              href="https://linkedin.com/company/Vareweb"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-black dark:text-white hover:text-[#6B2D71] transition-colors"
-              aria-label="LinkedIn"
-            >
-              <Linkedin size={20} />
-            </a>
-            <a
-              href="https://facebook.com/Vareweb"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-black dark:text-white hover:text-[#6B2D71] transition-colors"
-              aria-label="Facebook"
-            >
-              <Facebook size={20} />
-            </a>
-            <a
-              href="https://twitter.com/Vareweb"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-black dark:text-white hover:text-[#6B2D71] transition-colors"
-              aria-label="X/Twitter"
-            >
-              <X size={20} />
-            </a>
-            <a
-              href="https://pinterest.com/Vareweb"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-black dark:text-white hover:text-[#6B2D71] transition-colors"
-              aria-label="Pinterest"
-            >
-              {/*    <SiPinterest size={20} /> */}
-            </a>
+          <div className="flex gap-5 sm:gap-6">
+            {[
+              { href: 'https://instagram.com/Vareweb', icon: Instagram, label: 'Instagram' },
+              { href: 'https://linkedin.com/company/Vareweb', icon: Linkedin, label: 'LinkedIn' },
+              { href: 'https://facebook.com/Vareweb', icon: Facebook, label: 'Facebook' },
+              { href: 'https://twitter.com/Vareweb', icon: X, label: 'X/Twitter' },
+            ].map(({ href, icon: Icon, label }) => (
+              <a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={label}
+                className="text-white/80 hover:text-purple-300 transition-colors hover:scale-110 transform duration-200"
+              >
+                <Icon size={18} />
+              </a>
+            ))}
           </div>
 
           {/* Website By */}
-          <div className="text-xs text-black dark:text-white">
-            Website by <a href="/" className="text-[#3A1A70] font-bold hover:underline">Vareweb</a>
+          <div className="text-xs text-white">
+            Website by{' '}
+            <a href="/" className="text-purple-600 font-bold hover:text-purple-300 hover:underline transition-colors">
+              Vareweb
+            </a>
           </div>
         </div>
       </div>

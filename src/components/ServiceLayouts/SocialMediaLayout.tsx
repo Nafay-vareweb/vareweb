@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import ServiceBlogSection from '../ServiceBlogSection';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -652,43 +653,12 @@ export default function SocialMediaLayout({ service }: { service: ServiceData })
         </div>
       </section>
 
-      {/* ─── Blog ─── */}
-      <section className="py-24 sm:py-28">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="sm-fade flex items-center justify-between mb-12">
-            <div>
-              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
-                <span className="w-2 h-2 rounded-full bg-vare-purple" />
-                <span className="text-vare-purple">From The Blog</span>
-              </span>
-              <h2 className="text-4xl md:text-5xl font-black text-black dark:text-white leading-[1.15]">
-                Paid Social{' '}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light ">Insights</span>
-              </h2>
-            </div>
-            <Link href="/blog" className="hidden sm:inline-flex items-center px-6 py-2.5 rounded-full border border-gray-200 dark:border-white/[0.1] text-black/60 dark:text-white/60 text-sm font-semibold hover:bg-gray-50 dark:hover:bg-white/[0.04] transition-all">View All Articles</Link>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            {[
-              { tag: 'TRACKING', tagColor: 'from-vare-purple/20 to-vare-purple-light/10', category: 'CONVERSION TRACKING', title: 'Why Your Meta Pixel Numbers Don\'t Match Your Real Sales', desc: 'What iOS privacy changes broke in browser-based tracking - and why Conversion API is no longer optional.', time: '8 min read' },
-              { tag: 'CREATIVE TESTING', tagColor: 'from-vare-pink/20 to-vare-purple/10', category: 'STRATEGY', title: 'How Many Ad Variants Should You Actually Be Testing?', desc: 'The real math behind creative testing budgets, and why testing too little is more common than testing too much.', time: '6 min read' },
-              { tag: 'PLATFORM STRATEGY', tagColor: 'from-vare-purple-light/20 to-vare-purple/10', category: 'MEDIA BUYING', title: 'Meta vs. TikTok vs. LinkedIn: Where Should Your Budget Actually Go?', desc: 'A practical framework for splitting ad budget across platforms based on funnel stage and customer type.', time: '9 min read' },
-            ].map((post, i) => (
-              <Link key={i} href="/blog" className="sm-fade group rounded-2xl bg-white dark:bg-white/[0.02] shadow-sm dark:shadow-none border border-gray-200 dark:border-white/[0.06] overflow-hidden hover:border-vare-purple/20 transition-all">
-                <div className={`w-full h-36 bg-gradient-to-br ${post.tagColor} flex items-center justify-center`}>
-                  <span className="text-vare-purple text-[10px] font-black uppercase tracking-widest">{post.tag}</span>
-                </div>
-                <div className="p-5">
-                  <span className="text-[9px] font-bold text-black/30 dark:text-white/30 uppercase tracking-widest">{post.category}</span>
-                  <h3 className="text-black dark:text-white font-bold text-base mt-1.5 mb-3 leading-snug group-hover:text-vare-purple transition-colors line-clamp-2">{post.title}</h3>
-                  <p className="text-black/60 dark:text-white/60 text-[13px] leading-[1.7] line-clamp-3 mb-4">{post.desc}</p>
-                  <div className="flex items-center gap-3 text-[10px] text-black/25 dark:text-white/25"><span>{post.time}</span><span>Paid Media Team</span></div>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
+      <ServiceBlogSection
+        keyword="social media advertising"
+        heading="Paid Social"
+        accentText="Insights"
+        fadeClass="sm-fade"
+      />
 
       {/* ─── FAQ ─── */}
       <section className="py-24 sm:py-28 bg-gray-50 dark:bg-[#0d1225]/50">

@@ -5,12 +5,13 @@ import { useTheme } from 'next-themes';
 import Link from 'next/link';
 import { ServiceData } from '../../app/services/[slug]/data';
 import {
-  Search, BarChart3, TrendingUp, Globe, FileText, Share2, Target, Shield,
+  Search, BarChart3, TrendingUp, Globe, Share2, Target, Shield,
   Server, CheckCircle, ArrowRight, ChevronDown, Zap, Eye, Code, BookOpen,
   ArrowUpRight, Star,
 } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import ServiceBlogSection from '../ServiceBlogSection';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -63,12 +64,6 @@ const caseStudies = [
     labels: ['Visibility', 'Backlinks'],
     tags: ['HEALTHCARE', 'TECHNICAL', 'AUTHORITY'],
   },
-];
-
-const blogPosts = [
-  { title: 'How Google\'s AI Overviews Are Reshaping Click-Through Rates', category: 'AI & SEARCH' },
-  { title: 'The Local SEO Checklist Every Multi-Location Business Needs', category: 'LOCAL SEO' },
-  { title: 'Category Page SEO: The Hidden Leverage for eCommerce Sites', category: 'ECOMMERCE SEO' },
 ];
 
 export default function SEOLayout({ service }: { service: ServiceData }) {
@@ -603,33 +598,12 @@ export default function SEOLayout({ service }: { service: ServiceData }) {
         </div>
       </section>
 
-      {/* ─── Latest SEO Insights (Blog) ─── */}
-      <section className="py-24">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="seo-fade flex items-center justify-between mb-12">
-            <div>
-              <span className="text-vare-purple text-[10px] font-bold uppercase tracking-widest mb-4 block">• From Our Blog</span>
-              <h2 className="text-4xl md:text-5xl font-black text-black dark:text-white leading-tight">
-                Latest SEO <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Insights</span>
-              </h2>
-            </div>
-            <Link href="/blog" className="hidden sm:inline-flex items-center gap-2 text-vare-purple text-sm font-bold hover:text-vare-purple-light transition-colors">
-              View All Articles <ArrowUpRight className="w-4 h-4" />
-            </Link>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {blogPosts.map((post, i) => (
-              <Link key={i} href="/blog" className="seo-fade group p-6 rounded-2xl bg-white dark:bg-white/[0.02] shadow-sm dark:shadow-none border border-gray-200 dark:border-white/[0.06] hover:border-vare-purple/20 transition-all">
-                <div className="w-full h-40 rounded-xl bg-gradient-to-br from-vare-purple/10 to-vare-pink/5 border border-gray-100 dark:border-white/[0.04] mb-5 flex items-center justify-center">
-                  <FileText className="w-8 h-8 text-vare-purple/30" />
-                </div>
-                <span className="text-vare-purple/60 text-[9px] font-bold uppercase tracking-widest">{post.category}</span>
-                <h3 className="text-black dark:text-white font-bold mt-2 leading-snug group-hover:text-vare-purple transition-colors">{post.title}</h3>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
+      <ServiceBlogSection
+        keyword="SEO"
+        heading="Latest SEO"
+        accentText="Insights"
+        fadeClass="seo-fade"
+      />
 
       {/* ─── SEO FAQ ─── */}
       <section className="py-24 sm:py-28 bg-gray-50 dark:bg-[#0d1225]/50">

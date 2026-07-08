@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { ServiceData } from '../../app/services/[slug]/data';
 import { ArrowRight, Palette, RotateCw, Smartphone, Tablet, Monitor } from 'lucide-react';
+import ServiceBlogSection from '../ServiceBlogSection';
 
 const PRESETS = ['#8b5cf6', '#06b6d4', '#f97316', '#ef4444', '#10b981', '#0ea5e9'];
 
@@ -65,6 +66,7 @@ export default function PortfolioLayout({ service }: { service: ServiceData }) {
   };
 
   return (
+    <>
     <section className="py-20 bg-white dark:bg-[#0a0612]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start mb-12">
@@ -388,5 +390,11 @@ export default function PortfolioLayout({ service }: { service: ServiceData }) {
         </div>
       </div>
     </section>
+    <ServiceBlogSection
+      keyword="web design portfolio"
+      heading="Web Design"
+      accentText="Insights"
+    />
+    </>
   );
 }

@@ -6,6 +6,7 @@ import { ServiceData } from '../../app/services/[slug]/data';
 import { CheckCircle, Package, Trash2, RefreshCw } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import ServiceBlogSection from '../ServiceBlogSection';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -620,6 +621,14 @@ export default function ShopifyLayout({ service }: { service: ServiceData }) {
           </div>
         </div>
       </section>
+
+      <ServiceBlogSection
+        keyword="Shopify"
+        heading="Shopify"
+        accentText="Insights"
+        fadeClass="sp-fade"
+        className="bg-gray-50 dark:bg-[#0d1225]/50"
+      />
 
       {/* ─── CTA ─── */}
       <section className="py-20 bg-gray-50 dark:bg-[#0d1225]/50">

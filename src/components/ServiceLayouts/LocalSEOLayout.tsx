@@ -6,6 +6,7 @@ import { ServiceData } from '../../app/services/[slug]/data';
 import { CheckCircle, MapPin, ArrowUp } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import ServiceBlogSection from '../ServiceBlogSection';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -549,6 +550,13 @@ export default function LocalSEOLayout({ service }: { service: ServiceData }) {
           </div>
         </div>
       </section>
+
+      <ServiceBlogSection
+        keyword="local SEO"
+        heading="Local SEO"
+        accentText="Insights"
+        fadeClass="ls-fade"
+      />
 
       {/* ─── CTA ─── */}
       <section className="py-20 bg-gray-50 dark:bg-[#0d1225]/50">

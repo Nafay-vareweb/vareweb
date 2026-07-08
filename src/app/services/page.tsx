@@ -517,7 +517,7 @@ export default function ServicesPage() {
               <Layers className="w-4 h-4 mr-2" /> Strategic Solutions
             </span>
             <h1 className="hero-anim text-5xl sm:text-6xl md:text-8xl lg:text-9xl font-black text-black dark:text-white mb-8 opacity-0 tracking-tighter leading-[0.85]">
-              Elite Digital <br /><span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-pink">Engineering</span>
+              Elite Digital <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-pink">Engineering</span>
             </h1>
             <p className="hero-anim max-w-3xl mx-auto text-lg md:text-xl text-black/60 dark:text-white/60 leading-relaxed opacity-0 font-medium">
               We architect sophisticated digital ecosystems that transcend standard development. 
@@ -806,15 +806,15 @@ export default function ServicesPage() {
         {/* Final CTA */}
         <section className="py-24 sm:py-32 bg-background relative overflow-hidden">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
-            <div className="glass-card-accent rounded-[4rem] p-12 sm:p-24 border border-gray-200 dark:border-white/5 relative overflow-hidden group">
+            <div className="glass-card-accent rounded-[4rem] p-12 sm:p-24 border border-gray-300 dark:border-white relative overflow-hidden group">
               <div className="absolute inset-0 bg-gradient-to-br from-vare-purple/10 via-transparent to-vare-pink/5 pointer-events-none opacity-50 group-hover:opacity-100 transition-opacity duration-700" />
               
               <div className="relative z-10">
                 <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-black/90 dark:text-white/90 text-xs font-bold uppercase tracking-widest mb-10">
                   <Target className="w-4 h-4 text-vare-purple" /> Initiate Your Project
                 </div>
-                <h2 className="text-5xl md:text-7xl lg:text-8xl font-black text-black dark:text-white mb-10 tracking-tighter leading-[0.85]">
-                  Ready to Build <br /><span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-pink">The Future?</span>
+                <h2 className="text-5xl md:text-7xl lg:text-8xl font-black text-black dark:text-white mb-10">
+                  Ready to Build <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-pink">The Future?</span>
                 </h2>
                 <p className="text-black/60 dark:text-white/60 text-lg md:text-xl max-w-3xl mx-auto mb-16 font-medium leading-relaxed">
                   Our team of digital architects is ready to transform your vision into an elite digital ecosystem. Let&apos;s start the conversation.

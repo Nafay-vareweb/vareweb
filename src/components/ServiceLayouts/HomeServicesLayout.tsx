@@ -6,6 +6,7 @@ import { ServiceData } from '../../app/services/[slug]/data';
 import { CheckCircle, Search, Phone, MapPin, Wrench, Flame, Droplets, Shield, Clock, AlertTriangle } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import ServiceBlogSection from '../ServiceBlogSection';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -65,7 +66,7 @@ export default function HomeServicesLayout({ service }: { service: ServiceData }
                 SEO for Home Services Built for the Call That Comes in at{' '}<span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light">11pm on a Sunday</span>
               </h1>
               <p className="hs-fade text-black/60 dark:text-white/45 text-lg leading-[1.75] mb-10 max-w-[520px]">
-                Homeowners searching &ldquo;emergency plumber near me&rdquo; at midnight don&apos;t browse past page one. Vareweb delivers local seo for home service contractors across Texas and the USA &mdash; HVAC, plumbing, and roofing companies that need to be in the map pack and at the top of the emergency search results when the call happens, not after it goes to a competitor.
+                Homeowners searching &ldquo;emergency plumber near me&rdquo; at midnight don&apos;t browse past page one. Vareweb delivers local seo for home service contractors across Texas and the USA-HVAC, plumbing, and roofing companies that need to be in the map pack and at the top of the emergency search results when the call happens, not after it goes to a competitor.
               </p>
               <div className="hs-fade flex flex-wrap gap-4 mb-14">
                 <Link href="/contact" className="px-8 py-4 bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light text-white font-bold text-sm rounded-full hover:shadow-[0_10px_40px_rgba(99,53,133,0.35)] transition-all hover:-translate-y-0.5">Get a Free Local SEO Audit</Link>
@@ -229,8 +230,8 @@ export default function HomeServicesLayout({ service }: { service: ServiceData }
                 <span className="w-2 h-2 rounded-full bg-vare-purple" /><span className="text-vare-purple">Our Approach</span>
               </span>
               <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15] mb-6">Nobody Searches &ldquo;HVAC Services.&rdquo; They Search{' '}<span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">&ldquo;Why Is My AC Leaking Water at 8pm.&rdquo;</span></h2>
-              <p className="text-black/65 dark:text-white/60 text-base leading-[1.75] mb-4">Most seo for home services is built around the keywords a business owner would use to describe themselves &mdash; &ldquo;HVAC repair,&rdquo; &ldquo;plumbing company,&rdquo; &ldquo;roofing contractor&rdquo; &mdash; not the words an actual homeowner types in a panic with water on the floor or a ceiling fan that stopped moving in July. That mismatch is why so many contractor sites rank for terms that generate zero calls. We build around real search behavior instead: symptom-level searches, emergency intent, and hyperlocal service-area coverage that matches where your trucks actually go.</p>
-              <p className="text-black/65 dark:text-white/60 text-base leading-[1.75]">As a provider of local seo for home service contractors across Texas and the USA, we understand that the goal isn&apos;t a ranking report &mdash; it&apos;s a full phone and a full calendar. That means emergency pages that turn a midnight search into a morning appointment, seasonal content built far enough ahead to actually rank before peak demand hits, and a review strategy running continuously in the background because map-pack position doesn&apos;t hold without one. Effective hvac contractor seo, seo services for plumbers, and roofing seo services all run on the same underlying logic: win at the search that happens in the moment of actual need.</p>
+              <p className="text-black/65 dark:text-white/60 text-base leading-[1.75] mb-4">Most seo for home services is built around the keywords a business owner would use to describe themselves - &ldquo;HVAC repair,&rdquo; &ldquo;plumbing company,&rdquo; &ldquo;roofing contractor&rdquo; - not the words an actual homeowner types in a panic with water on the floor or a ceiling fan that stopped moving in July. That mismatch is why so many contractor sites rank for terms that generate zero calls. We build around real search behavior instead: symptom-level searches, emergency intent, and hyperlocal service-area coverage that matches where your trucks actually go.</p>
+              <p className="text-black/65 dark:text-white/60 text-base leading-[1.75]">As a provider of local seo for home service contractors across Texas and the USA, we understand that the goal isn&apos;t a ranking report - it&apos;s a full phone and a full calendar. That means emergency pages that turn a midnight search into a morning appointment, seasonal content built far enough ahead to actually rank before peak demand hits, and a review strategy running continuously in the background because map-pack position doesn&apos;t hold without one. Effective hvac contractor seo, seo services for plumbers, and roofing seo services all run on the same underlying logic: win at the search that happens in the moment of actual need.</p>
             </div>
             <div className="hs-fade">
               <div className="rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02] overflow-hidden">
@@ -264,7 +265,7 @@ export default function HomeServicesLayout({ service }: { service: ServiceData }
                 <span className="w-2 h-2 rounded-full bg-vare-purple" /><span className="text-vare-purple">Local Coverage &amp; Trust</span>
               </span>
               <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15] mb-6">Map-Pack Ranking Is Built{' '}<span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">From the Ground Up, Not the Top Down</span></h2>
-              <p className="text-black/65 dark:text-white/60 text-base leading-[1.75] mb-8">The contractors dominating the map pack for &ldquo;near me&rdquo; searches in your market didn&apos;t get there with one strong homepage &mdash; they built genuine, verifiable local presence across every town they serve. For trades where a homeowner is deciding whether to let someone into their house, trust signals aren&apos;t a nice-to-have layered on top of an SEO strategy. They&apos;re the core of why calls convert.</p>
+              <p className="text-black/65 dark:text-white/60 text-base leading-[1.75] mb-8">The contractors dominating the map pack for &ldquo;near me&rdquo; searches in your market didn&apos;t get there with one strong homepage - they built genuine, verifiable local presence across every town they serve. For trades where a homeowner is deciding whether to let someone into their house, trust signals aren&apos;t a nice-to-have layered on top of an SEO strategy. They&apos;re the core of why calls convert.</p>
               <div className="space-y-5">
                 {[
                   {code:'GBP',t:'Google Business Profile Optimization',d:'Categories, service areas, posting cadence, and GBP attribute configuration tuned specifically for map-pack ranking in your trade - not the same settings used for a restaurant or retail shop. GBP optimization is the single highest-leverage action available for local seo for home service contractors.'},
@@ -441,7 +442,7 @@ export default function HomeServicesLayout({ service }: { service: ServiceData }
                 <span className="w-2 h-2 rounded-full bg-vare-purple" /><span className="text-vare-purple">Connected to Follow-Up</span>
               </span>
               <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15] mb-6">Ranking Higher Only Matters{' '}<span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">If the Call Gets Answered</span></h2>
-              <p className="text-black/65 dark:text-white/60 text-base leading-[1.75] mb-8">SEO can get the phone to ring. A missed call still loses the job &mdash; and quietly weakens the engagement signals your map-pack ranking depends on over time. We coordinate directly with our GHL automation team so every call and form fill gets instant follow-up, even after hours when the highest-converting emergency calls typically come in.</p>
+              <p className="text-black/65 dark:text-white/60 text-base leading-[1.75] mb-8">SEO can get the phone to ring. A missed call still loses the job - and quietly weakens the engagement signals your map-pack ranking depends on over time. We coordinate directly with our GHL automation team so every call and form fill gets instant follow-up, even after hours when the highest-converting emergency calls typically come in.</p>
               <div className="space-y-3">
                 {[
                   'Call tracking tied directly to ranking and ad performance so every lead source is attributed correctly',
@@ -513,6 +514,13 @@ export default function HomeServicesLayout({ service }: { service: ServiceData }
         </div>
       </section>
 
+      <ServiceBlogSection
+        keyword="home services SEO plumber HVAC"
+        heading="Home Services SEO"
+        accentText="Insights"
+        fadeClass="hs-fade"
+      />
+
       {/* ─── CTA ─── */}
       <section className="py-20 bg-white dark:bg-[#0a0e1a]">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -521,7 +529,7 @@ export default function HomeServicesLayout({ service }: { service: ServiceData }
             <div className="relative z-10 py-16 sm:py-20 px-8 sm:px-12 md:px-20 text-center">
               <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-8"><span className="w-2 h-2 rounded-full bg-vare-purple" /><span className="text-vare-purple">Start Ranking</span></span>
               <h2 className="text-4xl md:text-5xl font-black text-black dark:text-white mb-6 leading-[1.15]">Find Out What&apos;s Actually{' '}<span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light">Costing You Booked Jobs</span></h2>
-              <p className="text-black/60 dark:text-white/60 max-w-xl mx-auto mb-10 text-base leading-relaxed">Get a free local SEO audit and see exactly which service areas, pages, and technical issues are costing you calls &mdash; from a Texas-based team that builds seo for home services around your actual trade, not a generic contractor template.</p>
+              <p className="text-black/60 dark:text-white/60 max-w-xl mx-auto mb-10 text-base leading-relaxed">Get a free local SEO audit and see exactly which service areas, pages, and technical issues are costing you calls - from a Texas-based team that builds seo for home services around your actual trade, not a generic contractor template.</p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Link href="/contact" className="px-10 py-4 bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light text-white font-bold text-sm rounded-full hover:shadow-[0_10px_40px_rgba(99,53,133,0.35)] transition-all hover:-translate-y-0.5">Get a Free Local SEO Audit</Link>
                 <Link href="/contact" className="px-10 py-4 bg-transparent text-black/80 dark:text-white/80 font-bold text-sm rounded-full border border-gray-300 dark:border-white/15 hover:bg-gray-100 dark:hover:bg-white/5 transition-all">Talk to Our Team</Link>

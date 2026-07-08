@@ -29,7 +29,7 @@ export default function ThankYouPage() {
           </div>
 
           <h1 className="text-5xl md:text-7xl font-black text-black dark:text-white mb-6 animate-in slide-in-from-bottom-8 duration-700 delay-150 fill-mode-both">
-            Thank <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple-light to-blue-400">You!</span>
+            Thank <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple-light to-vare-pink">You!</span>
           </h1>
           
           <p className="text-xl text-black dark:text-white/60 mb-12 animate-in slide-in-from-bottom-8 duration-700 delay-300 fill-mode-both leading-relaxed">
@@ -47,7 +47,7 @@ export default function ThankYouPage() {
             
             <Link 
               href="/portfolio"
-              className="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-vare-purple-light to-blue-500 text-white font-bold hover:shadow-[0_0_30px_rgba(124,77,187,0.5)] transition-all duration-300 flex items-center justify-center gap-3 group"
+              className="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-vare-purple-light to-vare-pink text-white font-bold hover:shadow-[0_0_30px_rgba(124,77,187,0.5)] transition-all duration-300 flex items-center justify-center gap-3 group"
             >
               View Our Work
               <ArrowLeft className="w-5 h-5 rotate-180 group-hover:translate-x-1 transition-transform" />

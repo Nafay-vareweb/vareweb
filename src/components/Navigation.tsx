@@ -196,6 +196,7 @@ export default function Navigation() {
   const [mounted, setMounted] = useState(false);
   const [megaServiceIdx, setMegaServiceIdx] = useState(0);
   const [megaPortfolioIdx, setMegaPortfolioIdx] = useState(0);
+  const [hiddenByFooter, setHiddenByFooter] = useState(false);
   const navRef = useRef<HTMLElement>(null);
   const mobileMenuRef = useRef<HTMLDivElement>(null);
   const dropdownTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -207,6 +208,15 @@ export default function Navigation() {
     const handleScroll = () => {
       setScrolled(window.scrollY > 50);
       setActiveDropdown(null);
+
+      const footer = document.querySelector('footer');
+      if (footer) {
+        const shouldHide = footer.getBoundingClientRect().top < window.innerHeight;
+        setHiddenByFooter(prev => {
+          if (prev !== shouldHide && shouldHide) setIsOpen(false);
+          return shouldHide;
+        });
+      }
     };
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
@@ -217,6 +227,15 @@ export default function Navigation() {
       gsap.fromTo(navRef.current, { y: -100, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: 'power3.out' });
     }
   }, []);
+
+  useEffect(() => {
+    if (!navRef.current) return;
+    if (hiddenByFooter) {
+      gsap.to(navRef.current, { y: '-100%', opacity: 0, duration: 0.35, ease: 'power2.in', overwrite: true });
+    } else {
+      gsap.to(navRef.current, { y: '0%', opacity: 1, duration: 0.4, ease: 'power2.out', overwrite: true });
+    }
+  }, [hiddenByFooter]);
 
   useEffect(() => {
     if (mobileMenuRef.current && isOpen) {
@@ -246,7 +265,7 @@ export default function Navigation() {
     <>
       <nav
         ref={navRef}
-        className={`fixed top-0 left-0 right-0 z-[9999] pointer-events-auto transition-all duration-500 will-change-transform ${scrolled ? 'py-2' : 'py-4'}`}
+        className={`fixed top-0 left-0 right-0 z-[9999] pointer-events-auto transition-[padding] duration-500 will-change-transform ${scrolled ? 'py-2' : 'py-4'}`}
       >
         <div className={`absolute inset-0 transition-all duration-500 pointer-events-none ${
           scrolled

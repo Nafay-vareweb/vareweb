@@ -6,6 +6,7 @@ import { ServiceData } from '../../app/services/[slug]/data';
 import { CheckCircle, ShoppingCart, Package, Shield, Zap, AlertTriangle, Trash2, RefreshCw } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import ServiceBlogSection from '../ServiceBlogSection';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -13,11 +14,8 @@ const pluginList = [
   { name: 'Yoast SEO', status: 'keep', size: '2.1 MB' },
   { name: 'WooCommerce', status: 'keep', size: '8.4 MB' },
   { name: 'Elementor Pro', status: 'remove', size: '12.3 MB', reason: 'Conflicts with checkout' },
-  { name: 'Contact Form 7', status: 'keep', size: '0.4 MB' },
-  { name: 'Slider Revolution', status: 'remove', size: '18.7 MB', reason: 'Unused, slowing load' },
   { name: 'WP Super Cache', status: 'replace', size: '0.8 MB', reason: 'Breaks cart state' },
   { name: 'Jetpack', status: 'remove', size: '14.2 MB', reason: '90% features unused' },
-  { name: 'MonsterInsights', status: 'replace', size: '5.1 MB', reason: 'Replace with lightweight GA' },
 ];
 
 function HeroPluginMockup() {
@@ -101,7 +99,7 @@ function PluginCleanupDemo() {
       <div className="flex items-center justify-between px-6 py-4 border-b border-gray-200 dark:border-white/[0.06] bg-gray-100/50 dark:bg-white/[0.02]">
         <div className="flex items-center gap-3"><Package className="w-4 h-4 text-vare-purple" /><span className="text-sm font-bold text-black dark:text-white">Live Plugin Cleanup</span></div>
         <div className="flex items-center gap-3">
-          <span className="text-xs text-black/55 dark:text-white/50">{cleaned.size} cleaned · {savedMB.toFixed(1)} MB saved</span>
+          <span className="text-xs text-black dark:text-white">{cleaned.size} cleaned · {savedMB.toFixed(1)} MB saved</span>
           {cleaned.size > 0 && <button onClick={resetAll} className="text-[10px] text-vare-purple font-bold hover:underline">Reset</button>}
         </div>
       </div>
@@ -118,8 +116,8 @@ function PluginCleanupDemo() {
                     {isActive ? <div className="w-4 h-4 rounded-full border-2 border-vare-purple border-t-transparent animate-spin" /> : isClean ? <CheckCircle className="w-4 h-4 text-emerald-500" /> : plugin.status === 'keep' ? <CheckCircle className="w-4 h-4 text-emerald-500/50" /> : plugin.status === 'remove' ? <Trash2 className="w-4 h-4 text-red-400" /> : <RefreshCw className="w-4 h-4 text-amber-400" />}
                   </div>
                   <div>
-                    <p className={`text-sm font-bold ${isClean ? 'text-black/30 dark:text-white/20 line-through' : 'text-black dark:text-white'}`}>{plugin.name}</p>
-                    <p className="text-[10px] text-black/25 dark:text-white/15">{plugin.size}{plugin.reason ? ` · ${plugin.reason}` : ''}</p>
+                    <p className={`text-sm font-bold ${isClean ? 'text-black/50 dark:text-white/50 line-through' : 'text-black dark:text-white'}`}>{plugin.name}</p>
+                    <p className="text-[10px] text-black dark:text-white">{plugin.size}{plugin.reason ? ` · ${plugin.reason}` : ''}</p>
                   </div>
                 </div>
                 {!isClean && !isActive && actionable && (
@@ -262,7 +260,7 @@ export default function WooCommerceLayout({ service }: { service: ServiceData })
                   <div className="w-6 h-6 rounded-full bg-vare-purple/10 flex items-center justify-center flex-shrink-0 mt-0.5"><span className="text-[8px] font-black text-vare-purple">FIX</span></div>
                   <p className="text-black/65 dark:text-white/55 text-[13px] leading-[1.6]"><strong className="text-vare-purple">{p.fix}</strong> {p.fixd}</p>
                 </div>
-              </div>
+              </div>  
             ))}
           </div>
         </div>
@@ -560,6 +558,13 @@ export default function WooCommerceLayout({ service }: { service: ServiceData })
           </div>
         </div>
       </section>
+
+      <ServiceBlogSection
+        keyword="WooCommerce"
+        heading="WooCommerce"
+        accentText="Insights"
+        fadeClass="wc-fade"
+      />
 
       {/* ─── CTA ─── */}
       <section className="py-20 bg-white dark:bg-[#0a0e1a]">

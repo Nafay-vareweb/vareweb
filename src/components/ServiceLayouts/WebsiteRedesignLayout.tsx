@@ -6,6 +6,7 @@ import { ServiceData } from '../../app/services/[slug]/data';
 import { CheckCircle, RefreshCw, TrendingUp, TrendingDown } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import ServiceBlogSection from '../ServiceBlogSection';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -496,6 +497,13 @@ export default function WebsiteRedesignLayout({ service }: { service: ServiceDat
           </div>
         </div>
       </section>
+
+      <ServiceBlogSection
+        keyword="website redesign"
+        heading="Website Redesign"
+        accentText="Insights"
+        fadeClass="wr-fade"
+      />
 
       {/* ─── CTA ─── */}
       <section className="py-20 bg-white dark:bg-[#0a0e1a]">

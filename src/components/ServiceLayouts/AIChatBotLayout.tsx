@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ServiceData } from '../../app/services/[slug]/data';
 import { MessageSquare, Mic, Headphones, Play, Pause, Square } from 'lucide-react';
+import ServiceBlogSection from '../ServiceBlogSection';
 
 type Msg = { id: number; role: 'user' | 'bot'; text: string };
 
@@ -511,6 +512,7 @@ export default function AIChatBotLayout({ service }: { service: ServiceData }) {
   }
 
   return (
+    <>
     <section className="py-20 bg-white dark:bg-[#0a0612]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start mb-12">
@@ -675,5 +677,11 @@ export default function AIChatBotLayout({ service }: { service: ServiceData }) {
         </div>
       </div>
     </section>
+    <ServiceBlogSection
+      keyword="AI chatbot automation"
+      heading="AI & Automation"
+      accentText="Insights"
+    />
+    </>
   );
 }

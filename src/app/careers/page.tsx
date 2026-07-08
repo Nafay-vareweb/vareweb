@@ -260,7 +260,7 @@ export default function CareersPage() {
                 </Button>
               </a>
               <a href="#testimonials">
-                <Button size="lg" variant="outline" className="px-10 py-7 border-white/10 text-white font-black text-xs uppercase tracking-[0.2em] rounded-2xl hover:bg-white/5 transition-all">
+                <Button size="lg" variant="outline" className="px-10 py-7 border-black/70 text-black dark:text-white font-black text-xs uppercase tracking-[0.2em] rounded-2xl hover:bg-white/5 transition-all">
                   Our Culture
                 </Button>
               </a>
@@ -296,7 +296,7 @@ export default function CareersPage() {
               <Sparkles className="w-4 h-4 mr-2" /> Global Benefits
             </span>
             <h2 className="text-4xl md:text-6xl font-black text-black dark:text-white mb-8 ">
-              Why You&apos;ll <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple-light to-blue-400">Excel Here</span>
+              Why You&apos;ll <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-pink to-vare-purple">Excel Here</span>
             </h2>
             <p className="text-black/60 dark:text-white/60 max-w-2xl mx-auto text-lg md:text-xl font-medium">
               We provide the tools, the trust, and the trajectory for you to do the best work of your life.
@@ -409,7 +409,7 @@ export default function CareersPage() {
               <Quote className="w-4 h-4 mr-2" /> Insider Voices
             </span>
             <h2 className="text-4xl md:text-6xl font-black text-black dark:text-white mb-8 ">
-              Inside the <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple-light to-blue-400">Vareweb Squad</span>
+              Inside the <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple-light to-vare-pink">Vareweb Squad</span>
             </h2>
             <p className="text-black/60 dark:text-white/60 max-w-2xl mx-auto text-lg md:text-xl font-medium">
               Real stories from the architects of our digital future.
@@ -452,7 +452,7 @@ export default function CareersPage() {
               <Camera className="w-4 h-4 mr-2" /> Visual Log
             </span>
             <h2 className="text-4xl md:text-6xl font-black text-black dark:text-white mb-8  leading-none">
-              Life at <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple-light to-blue-400">Vareweb</span>
+              Life at <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple-light to-vare-pink">Vareweb</span>
             </h2>
             <p className="text-black/60 dark:text-white/60 max-w-2xl mx-auto text-lg md:text-xl font-medium">
               Beyond the code - building culture one moment at a time.
@@ -462,11 +462,11 @@ export default function CareersPage() {
             {galleryItems.map((item) => (
               <div
                 key={item.title}
-                className="gallery-card group relative rounded-[2.5rem] overflow-hidden aspect-[4/3] cursor-pointer glass-card border-gray-200 dark:border-white/5"
+                className="gallery-card group relative rounded-[2.5rem] overflow-hidden aspect-[4/3] cursor-pointer glass-card border-black dark:border-white"
               >
-                <div className={`absolute inset-0 bg-gradient-to-br ${item.gradient} opacity-20 transition-transform duration-700 group-hover:scale-110 group-hover:opacity-40`} />
+                <div className={`absolute inset-0 bg-gradient-to-br ${item.gradient} opacity-80 transition-transform duration-700 group-hover:scale-110 group-hover:opacity-90`} />
                 <div className="absolute inset-0 bg-background/40" />
-                <div className="absolute inset-0 flex items-center justify-center opacity-20 group-hover:opacity-0 transition-opacity duration-500">
+                <div className="absolute inset-0 flex items-center justify-center opacity-80 group-hover:opacity-0 transition-opacity duration-500">
                   <Camera className="w-16 h-16 text-white" />
                 </div>
                 <div className="absolute inset-0 flex items-center justify-center">
@@ -494,8 +494,8 @@ export default function CareersPage() {
               <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-black/90 dark:text-white/90 text-xs font-bold uppercase tracking-widest mb-10">
                 <Target className="w-4 h-4 text-vare-purple" /> Initiate Your Departure
               </div>
-              <h2 className="text-5xl md:text-7xl lg:text-8xl font-black text-black dark:text-white mb-10  leading-[0.85]">
-                Ready to Join <br /><span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-pink">The Frontier?</span>
+              <h2 className="text-5xl md:text-7xl lg:text-8xl font-black text-black dark:text-white mb-10">
+                Ready to Join <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-pink">The Frontier?</span>
               </h2>
               <p className="text-black/60 dark:text-white/60 text-lg md:text-xl max-w-3xl mx-auto mb-16 font-medium leading-relaxed">
                 We are always looking for outlier talent. If you don&apos;t see a perfect match, join our pool for priority notification on future mission-critical roles.
@@ -510,7 +510,7 @@ export default function CareersPage() {
                 </Button>
                 <Link 
                    href="/contact"
-                   className="px-14 py-7 bg-gray-50 dark:bg-white/5 text-black dark:text-white font-black text-sm uppercase tracking-[0.2em] rounded-2xl hover:bg-gray-100 dark:hover:bg-white/10 hover:border-gray-300 dark:hover:border-white/20 transition-all border border-gray-200 dark:border-white/5 flex items-center justify-center gap-4 group min-w-[280px]"
+                   className="px-14 py-7 bg-gray-50 dark:bg-white/5 text-black dark:text-white font-black text-sm uppercase tracking-[0.2em] rounded-2xl hover:bg-gray-100 dark:hover:bg-white/10 hover:border-gray-300 dark:hover:border-white/20 transition-all border border-gray-300 shadow-2xl dark:border-white/5 flex items-center justify-center gap-4 group min-w-[280px]"
                 >
                   General Inquiry <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                 </Link>

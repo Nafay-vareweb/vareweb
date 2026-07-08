@@ -6,6 +6,7 @@ import { ServiceData } from '../../app/services/[slug]/data';
 import { CheckCircle, Globe, Smartphone, CreditCard, Image, Mail, ShoppingBag } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import ServiceBlogSection from '../ServiceBlogSection';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -470,6 +471,13 @@ export default function BrandIdentityLayout({ service }: { service: ServiceData 
           </div>
         </div>
       </section>
+
+      <ServiceBlogSection
+        keyword="brand identity design"
+        heading="Brand Identity"
+        accentText="Insights"
+        fadeClass="bi-fade"
+      />
 
       {/* ─── CTA ─── */}
       <section className="py-20 bg-gray-50 dark:bg-[#0d1225]/50">
