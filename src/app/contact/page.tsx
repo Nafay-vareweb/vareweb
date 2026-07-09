@@ -778,10 +778,10 @@ function ContactContent() {
                   <div className="relative w-48 h-48 rounded-full gradient-purple p-px shadow-[0_0_60px_rgba(124,77,187,0.3)] group-hover:scale-105 transition-transform duration-700">
                     <div className="w-full h-full rounded-full bg-gray-50 dark:bg-[#0a0612] flex items-center justify-center relative overflow-hidden">
                       <div className="absolute inset-0 bg-gradient-to-br from-vare-purple/20 via-transparent to-vare-pink/20" />
-                      <div className="absolute inset-0 opacity-30 bg-[radial-gradient(circle_at_center,rgba(124,77,187,0.15)_1px,transparent_1px)] dark:bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.1)_1px,transparent_1px)] bg-[length:12px_12px]" />
-                      <div className="relative z-10 w-24 h-24 rounded-full border border-gray-200 dark:border-white/10 flex items-center justify-center shadow-inner">
+                      <div className="absolute inset-0 opacity-30 bg-[radial-gradient(circle_at_center,rgba(124,77,187,0.15)_1px,transparent_1px)] dark:bg-[radial-gradient(circle_at_center,rgb(255, 255, 255)_1px,transparent_1px)] bg-[length:12px_12px]" />
+                      <div className="relative z-10 w-24 h-24 rounded-full border border-black dark:border-white/50 flex items-center justify-center shadow-inner">
                         <div className="w-16 h-16 rounded-full gradient-gold flex items-center justify-center animate-pulse">
-                          <Zap className="w-8 h-8 text-white" />
+                          <Zap className="w-8 h-8 text-black dark:text-white" />
                         </div>
                       </div>
                     </div>

@@ -19,14 +19,16 @@ export default function ProjectsSection() {
   }, [activeFilter]);
 
   return (
-    <section className="py-24 sm:py-32 bg-white dark:bg-[#0a0612]">
+    <section className="py-24 sm:py-20 bg-white dark:bg-[#0a0612]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-6">
-          <div className="w-12 h-px bg-gradient-to-r from-transparent via-[#EC008C] to-transparent mx-auto mb-6" />
-          <h2 className="text-sm font-black text-black dark:text-white/50 uppercase tracking-[0.4em] mb-4">Our Projects</h2>
-          <p className="text-3xl sm:text-4xl lg:text-5xl font-black text-black dark:text-white">
-            Projects <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#EC008C] to-[#633585]">That Pay For Themselves</span>
-          </p>
+           <div className="flex items-center justify-center gap-3 mb-6">
+            <div className="h-px w-8 bg-vare-purple/60 dark:bg-[#C8278B]" />
+            <span className="text-vare-purple dark:text-[#C8278B] text-[12px] font-bold uppercase tracking-[0.25em]">Our Projects</span>
+          </div>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-black dark:text-white">
+            Projects <span className="text-transparent bg-clip-text bg-gradient-to-l from-[#EC008C] to-[#853585]">That Pay For Themselves</span>
+          </h2>
         </div>
 
         <div className="flex items-center justify-center mb-6">

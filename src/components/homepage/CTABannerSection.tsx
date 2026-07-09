@@ -5,7 +5,7 @@ import Magnetic from './Magnetic';
 
 export default function CTABannerSection() {
   return (
-    <section className="py-24 sm:py-32 relative overflow-hidden" style={{ background: 'linear-gradient(135deg, #1a0a2e 0%, #633585 50%, #EC008C 100%)' }}>
+    <section className="py-24 sm:py-20 relative overflow-hidden" style={{ background: 'linear-gradient(135deg, #1a0a2e 0%, #633585 50%, #EC008C 100%)' }}>
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute inset-0 opacity-[0.04]" style={{ backgroundImage: 'linear-gradient(rgba(255,255,255,0.15) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.15) 1px, transparent 1px)', backgroundSize: '40px 40px' }} />
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full border border-white/[0.03] pointer-events-none" style={{ animation: 'spin 30s linear infinite' }} />

@@ -742,7 +742,7 @@ const services = [
 
 export default function ServicesSection() {
   return (
-    <section id="services" className="py-24 sm:py-32 bg-white dark:bg-[#0a0612] relative overflow-hidden">
+    <section id="services" className="py-24 sm:py-20 bg-white dark:bg-[#0a0612] relative overflow-hidden">
       <div className="absolute top-0 right-0 w-[700px] h-[700px] bg-vare-purple/5 rounded-full blur-[180px] pointer-events-none" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
         {/* Header */}

@@ -55,7 +55,7 @@ export default function AboutSection() {
   }, []);
 
   return (
-    <section ref={sectionRef} id="about" className="py-24 sm:py-32 bg-white dark:bg-[#0a0612] relative overflow-hidden">
+    <section ref={sectionRef} id="about" className="py-24 sm:py-20 bg-white dark:bg-[#0a0612] relative overflow-hidden">
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute top-1/4 right-0 w-[600px] h-[600px] bg-[#633585]/10 rounded-full blur-[150px]" />
         <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-[#EC008C]/5 rounded-full blur-[120px]" />

@@ -253,7 +253,7 @@ export default function AboutPage() {
       <main>
 
         {/* Hero */}
-        <section ref={heroRef} className="relative pt-32 pb-24 lg:pt-48 lg:pb-36 overflow-hidden mesh-gradient-purple">
+        <section ref={heroRef} className="relative pt-32 pb-20 lg:pt-48 lg:pb-20 overflow-hidden mesh-gradient-purple">
           <div className="absolute inset-0 bg-background/60 backdrop-blur-[2px]" />
           <div className="absolute inset-0">
              <div className="absolute top-20 left-10 w-96 h-96 bg-vare-purple/20 rounded-full blur-[120px] animate-pulse" />
@@ -274,7 +274,7 @@ export default function AboutPage() {
         </section>
 
         {/* Our Story */}
-        <section ref={storyRef} className="py-24 sm:py-32 bg-white dark:bg-[#0a0612] relative overflow-hidden">
+        <section ref={storyRef} className="py-24 sm:py-30 bg-white dark:bg-[#0a0612] relative overflow-hidden">
           <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-vare-purple/5 blur-[120px] rounded-full pointer-events-none -mr-96 -mt-96" />
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
@@ -283,7 +283,7 @@ export default function AboutPage() {
                   <Award className="w-4 h-4 mr-2" /> Our Genesis
                 </span>
                 <h2 className="story-anim text-4xl md:text-6xl font-black text-black dark:text-white mb-10  leading-[1.1]">
-                  A Decade of <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple-light to-blue-400">Digital Excellence</span>
+                  A Decade of <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-pink">Digital Excellence</span>
                 </h2>
                 <div className="space-y-6">
                   <p className="story-anim text-black/80 dark:text-white/50 text-lg leading-relaxed font-medium">
@@ -332,7 +332,7 @@ export default function AboutPage() {
         </section>
 
         {/* Stats */}
-        <section ref={statsRef} className="py-24 sm:py-32 mesh-gradient-dark relative overflow-hidden">
+        <section ref={statsRef} className="py-24 sm:py-20 mesh-gradient-dark relative overflow-hidden">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
               {stats.map((stat, i) => (
@@ -349,14 +349,14 @@ export default function AboutPage() {
         </section>
 
         {/* Our Values */}
-        <section ref={valuesRef} className="py-24 sm:py-32 bg-background relative overflow-hidden">
+        <section ref={valuesRef} className="py-24 sm:py-20 bg-background relative overflow-hidden">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div className="text-center mb-20">
               <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-vare-purple-light text-xs font-bold uppercase tracking-widest mb-6">
                 <Heart className="w-4 h-4 mr-2" /> What Drives Us
               </span>
               <h2 className="text-4xl md:text-6xl font-black text-black dark:text-white mb-8 ">
-                Our Core <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple-light to-blue-400">Values</span>
+                Our Core <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-pink">Values</span>
               </h2>
               <p className="text-black/60 dark:text-white/60 max-w-2xl mx-auto text-lg md:text-xl font-medium">
                 These principles guide every strategic pivot and every line of code we ship.
@@ -380,7 +380,7 @@ export default function AboutPage() {
         </section>
 
         {/* Our Journey - Timeline */}
-        <section ref={timelineRef} className="py-24 sm:py-32 bg-background relative overflow-hidden">
+        <section ref={timelineRef} className="py-24 sm:py-20 bg-background relative overflow-hidden">
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-vare-purple/5 blur-[120px] rounded-full pointer-events-none" />
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div className="text-center mb-20">
@@ -419,7 +419,7 @@ export default function AboutPage() {
         <GlobalFootprintSection />
 
         {/* Awards & Recognition */}
-        <section ref={awardsRef} className="py-24 sm:py-32 mesh-gradient-purple relative overflow-hidden">
+        <section ref={awardsRef} className="py-24 sm:py-20 mesh-gradient-purple relative overflow-hidden">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div className="text-center mb-20">
               <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-vare-purple-light text-xs font-bold uppercase tracking-widest mb-6">
@@ -468,14 +468,14 @@ export default function AboutPage() {
         </section>
 
         {/* Trusted by Industry Leaders - Partners */}
-        <section ref={partnersRef} className="py-24 sm:py-32 bg-background overflow-hidden relative">
+        <section ref={partnersRef} className="py-24 sm:py-20 bg-background overflow-hidden relative">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-20 relative z-10">
             <div className="text-center">
               <span className="partners-header inline-flex items-center px-4 py-1.5 rounded-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-vare-purple-light text-xs font-bold uppercase tracking-widest mb-6 opacity-0">
                 <Shield className="w-4 h-4 mr-2" /> Global Trust
               </span>
               <h2 className="partners-header text-4xl md:text-6xl font-black text-black dark:text-white mb-8 opacity-0 ">
-                Trusted by <br /><span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple-light to-blue-400">Industry Giants</span>
+                Trusted by <br /><span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-pink">Industry Giants</span>
               </h2>
             </div>
           </div>
@@ -529,14 +529,14 @@ export default function AboutPage() {
         </section>
 
         {/* Culture & Work Environment */}
-        <section ref={cultureRef} className="py-24 sm:py-32 mesh-gradient-dark relative overflow-hidden">
+        <section ref={cultureRef} className="py-24 sm:py-20 mesh-gradient-dark relative overflow-hidden">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div className="text-center mb-20">
               <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-vare-purple-light text-xs font-bold uppercase tracking-widest mb-6">
                 <Heart className="w-4 h-4 mr-2" /> Our Spirit
               </span>
               <h2 className="text-4xl md:text-6xl font-black text-black dark:text-white mb-8  leading-none">
-                Life at <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple-light to-blue-400">Vareweb</span>
+                Life at <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-pink">Vareweb</span>
               </h2>
               <p className="text-black/60 dark:text-white/60 max-w-2xl mx-auto text-lg md:text-xl font-medium">
                 Where unbridled creativity meets relentless technical discipline.
@@ -571,8 +571,8 @@ export default function AboutPage() {
                     <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-black/90 dark:text-white/90 text-xs font-bold uppercase tracking-widest mb-10">
                       <Sparkles className="w-4 h-4 text-vare-purple" /> Let&apos;s Architect Your Vision
                     </div>
-                    <h2 className="text-5xl md:text-7xl lg:text-8xl font-black text-black dark:text-white mb-10  leading-[0.85]">
-                      Ready to Build <br /><span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-pink">Something Epic?</span>
+                    <h2 className="text-5xl md:text-7xl lg:text-8xl font-black text-black dark:text-white mb-10 ">
+                      Ready to Build <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-pink">Something Epic?</span>
                     </h2>
                     <p className="text-black/60 dark:text-white/60 text-lg md:text-xl max-w-3xl mx-auto mb-16 font-medium leading-relaxed">
                        From conceptual strategy to elite-tier engineering - we are the team that turns high-stakes digital ambitions into market-leading realities.
@@ -587,7 +587,7 @@ export default function AboutPage() {
                        </Link>
                        <Link 
                          href="/careers" 
-                         className="px-10 py-5 sm:px-14 sm:py-6 bg-gray-50 dark:bg-white/5 text-black dark:text-white font-black text-sm uppercase tracking-[0.2em] rounded-2xl hover:bg-white/10 hover:border-white/20 transition-all border border-gray-200 dark:border-white/5 flex items-center justify-center gap-4 group min-w-[240px]"
+                         className="px-10 py-5 sm:px-14 sm:py-6 bg-gray-50 dark:bg-white/5 text-black dark:text-white font-black text-sm uppercase tracking-[0.2em] rounded-2xl hover:bg-white/10 hover:border-white/20 transition-all border border-black shadow-lg dark:border-white/5 flex items-center justify-center gap-4 group min-w-[240px]"
                        >
                          Join the Squad <Users className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                        </Link>
@@ -643,11 +643,11 @@ function GlobalFootprintSection() {
   }, []);
 
   return (
-    <section ref={sectionRef} className="py-24 bg-background relative overflow-hidden">
+    <section ref={sectionRef} className="py-20 bg-background relative overflow-hidden">
       {/* Background Decor */}
       <div className="absolute inset-0 pointer-events-none opacity-30">
          <div className="absolute top-1/2 left-0 w-[500px] h-[500px] bg-vare-purple/20 rounded-full blur-[120px]" />
-         <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-blue-500/10 rounded-full blur-[120px]" />
+         <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-vare-purple/10 rounded-full blur-[120px]" />
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -656,7 +656,7 @@ function GlobalFootprintSection() {
             <span className="text-xs font-black text-vare-purple-light uppercase tracking-[0.2em]">Global Excellence</span>
           </div>
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-black text-black dark:text-white  mb-6">
-            A Multi-National <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple-light to-blue-400">Powerhouse</span>
+            A Multi-National <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-pink">Powerhouse</span>
           </h2>
           <p className="max-w-2xl mx-auto text-black/70 dark:text-white/70 text-lg">
             Strategically positioned across the globe to combine high-level business strategy with world-class engineering.
@@ -703,25 +703,25 @@ function GlobalFootprintSection() {
           {/* Pakistan Card */}
           <div 
             ref={(el) => { cardsRef.current[1] = el; }}
-            className="glass-card p-8 sm:p-12 rounded-[3rem] relative group overflow-hidden border-blue-500/20"
+            className="glass-card p-8 sm:p-12 rounded-[3rem] relative group overflow-hidden border-vare-purple/20"
           >
             <div className="absolute top-0 right-0 p-8 opacity-5 group-hover:opacity-10 transition-opacity">
-               <Cpu className="w-40 h-40 text-blue-400" />
+               <Cpu className="w-40 h-40 text-vare-purple-light" />
             </div>
 
             <div className="flex items-center gap-6 mb-10">
                <div className="w-20 h-20 rounded-3xl bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 flex items-center justify-center text-5xl shadow-2xl">🇵🇰</div>
                <div>
                   <h3 className="text-3xl font-black text-black dark:text-white">Pakistan</h3>
-                  <p className="text-blue-400 font-black text-sm uppercase tracking-widest">Innovation & Delivery Hub</p>
+                  <p className="text-vare-purple-light font-black text-sm uppercase tracking-widest">Innovation & Delivery Hub</p>
                </div>
             </div>
 
             <div className="space-y-8">
               {[
-                { title: 'Development & Engineering', desc: 'High-performance web architecture, mobile apps, and complex backend systems.', icon: Code, color: 'bg-blue-500/10 text-blue-400' },
-                { title: 'Creative Designing', desc: 'Award-winning UI/UX interfaces, modern branding, and visual storytelling.', icon: Palette, color: 'bg-blue-500/10 text-blue-400' },
-                { title: 'GHL & Automations', desc: 'Intelligent GoHighLevel workflows, sales funnels, and business automation.', icon: Zap, color: 'bg-blue-500/10 text-blue-400' },
+                { title: 'Development & Engineering', desc: 'High-performance web architecture, mobile apps, and complex backend systems.', icon: Code, color: 'bg-vare-purple/20 text-vare-purple-light' },
+                { title: 'Creative Designing', desc: 'Award-winning UI/UX interfaces, modern branding, and visual storytelling.', icon: Palette, color: 'bg-vare-purple/20 text-vare-purple-light' },
+                { title: 'GHL & Automations', desc: 'Intelligent GoHighLevel workflows, sales funnels, and business automation.', icon: Zap, color: 'bg-vare-purple/20 text-vare-purple-light' },
               ].map((item, idx) => (
                 <div key={idx} className="flex gap-5 group/item">
                   <div className={`w-12 h-12 rounded-2xl ${item.color} flex items-center justify-center flex-shrink-0 transition-transform group-hover/item:scale-110`}>

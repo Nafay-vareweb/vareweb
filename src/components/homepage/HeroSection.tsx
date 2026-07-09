@@ -45,7 +45,7 @@ export default function HeroSection() {
 
 
   return (
-    <section id="hero" ref={sectionRef} className="relative min-h-screen flex items-center overflow-hidden pt-32 sm:pt-40" style={{ background: mounted && resolvedTheme === 'dark' ? 'linear-gradient(135deg, #1a0a2e 0%, #2d1252 40%, #633585 100%)' : 'linear-gradient(135deg, #f8f6ff 0%, #ede5ff 40%, #e0d4f5 100%)' }}>
+    <section id="hero" ref={sectionRef} className="relative min-h-screen flex items-center overflow-hidden pt-20 sm:pt-30" style={{ background: mounted && resolvedTheme === 'dark' ? 'linear-gradient(135deg, #1a0a2e 0%, #2d1252 40%, #633585 100%)' : 'linear-gradient(135deg, #f8f6ff 0%, #ede5ff 40%, #e0d4f5 100%)' }}>
     
       <div ref={discountRef} className="hidden lg:flex absolute top-1/2 -translate-y-1/2 opacity-0">
           <button
@@ -54,8 +54,8 @@ export default function HeroSection() {
             className="group relative flex h-[350px] w-12 flex-col items-center justify-center gap-3 rounded-r-2xl rounded-l-none bg-gradient-to-b from-[#EC008C] to-[#633585] text-white font-black cursor-pointer shadow-[0_0_40px_rgba(236,0,140,0.3)] overflow-hidden transition-all hover:shadow-[0_0_60px_rgba(236,0,140,0.45)]"
           >
             <div className="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-10 transition-opacity duration-300" />
-            <span className="relative z-10 text-[11px] uppercase tracking-[0.2em] font-black text-white text-center" style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)' }}>Limited Offer</span>
-            <span className="relative z-10 text-[11px] font-black uppercase tracking-[0.2em] text-white text-center" style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)' }}>Claim 30% OFF</span>
+            <span className="relative z-10 text-[11px] sm-text[11px] uppercase tracking-[0.2em] font-black text-white text-center" style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)' }}>Limited Offer</span>
+            <span className="relative z-10 text-[11px] sm-text[11px] font-black uppercase tracking-[0.2em] text-white text-center" style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)' }}>Claim 30% OFF</span>
             <Sparkles className="relative z-10 w-4 h-4 text-amber-300 animate-pulse" />
           </button>
       </div>
@@ -64,7 +64,7 @@ export default function HeroSection() {
           {/* Left Column */}
           <div className="text-left"> 
             <div ref={badgeRef} className="mb-8 opacity-0 flex flex-wrap gap-4 items-center">
-              <span className="inline-flex items-center space-x-2 px-4 py-2 rounded-full bg-black/[0.05] dark:bg-white/[0.08] backdrop-blur-sm border border-black/[0.08] dark:border-white/[0.12] text-black/80 dark:text-white/90 text-[0.8em]">
+              <span className="inline-flex items-center space-x-2 px-4 py-2 rounded-full bg-black/[0.05] dark:bg-white/[0.08] backdrop-blur-sm border border-black/[0.08] dark:border-white/[0.12] text-black dark:text-white text-[0.7em] sm:text-[0.8em]">
                 <Award className="w-4 h-4 text-[#EC008C]" />
                 <span>Web Design • Digital Marketing • GoHighLevel Automation - Dallas, TX</span>
                 <Sparkles className="w-3 h-3 text-[#EC008C]" />
@@ -80,15 +80,15 @@ export default function HeroSection() {
                 >
                   <div className="absolute inset-0 bg-white/20 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-in-out" />
                   <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-2xl bg-gradient-to-r from-[#EC008C] to-[#633585] -z-10" />
-                  <Tag className="w-5 h-5 text-vare-pink animate-bounce" />
-                  <span className="relative z-10 text-sm sm:text-base tracking-[0.1em] uppercase">Limited Offer: Claim 30% OFF</span>
+                  <Tag className="w-5 h-5 text-white" />
+                  <span className="relative z-10 text-[12px] sm:text-sm tracking-[0.1em] uppercase">Limited Offer: Claim 30% OFF</span>
                   <div className="relative z-10 flex items-center bg-white/10 px-2 py-0.5 rounded-md border border-white/20 ml-2">
-                    <Sparkles className="w-3 h-3 text-vare-pink animate-pulse" />
+                    <Sparkles className="w-3 h-3 text-yellow animate-pulse" />
                   </div>
                 </button>
             </div>
 
-            <h1 ref={headingRef} className="text-[2rem] sm:text-5xl md:text-[3.5rem] lg:text-[3rem] xl:text-[3.2rem] font-black text-black dark:text-white leading-[1.1] mb-8 opacity-0 tracking-tight">
+            <h1 ref={headingRef} className="text-[2.4rem] sm:text-5xl md:text-[3.5rem] lg:text-[3rem] xl:text-[3.2rem] font-black text-black dark:text-white leading-[1.1] mb-8 opacity-0 tracking-tight">
               <span className="block">Websites That Convert.</span>
               <span className="block">Marketing That Ranks.</span>
               <span className="block">Automation That{' '}

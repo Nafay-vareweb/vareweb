@@ -42,7 +42,7 @@ const services = [
     category: 'Design',
     desc: 'We deliver seamless user experiences across all devices. Our responsive designs adapt flawlessly to any screen size, ensuring a consistent, engaging experience for every visitor, no matter how they access your site.',
     desc2: 'From smartphones to large desktop monitors, your website will look and perform beautifully everywhere.',
-    color: 'from-blue-500 to-cyan-500',
+    color: 'from-vare-purple to-cyan-500',
     features: [
       'Mobile-first design methodology',
       'Fluid grid layouts and flexible images',
@@ -122,7 +122,7 @@ const services = [
     category: 'AI & Automation',
     desc: 'Unlock the full potential of GoHighLevel with our expert development and automation services. We build custom workflows, pipelines, and integrations that supercharge your lead generation, nurturing, and conversion processes.',
     desc2: 'From CRM customization to automated follow-up sequences, we help you leverage GHL to create a fully automated marketing machine that runs 24/7.',
-    color: 'from-sky-500 to-blue-600',
+    color: 'from-vare-purple to-vare-pink',
     features: [
       'Custom CRM configuration and pipeline setup',
       'Automated workflow and trigger building',
@@ -235,7 +235,7 @@ const services = [
     category: 'Digital Marketing',
     desc: 'Thin provider bios Google won\'t trust. Department pages competing with each other. Reviews scattered across five platforms. We fix the healthcare-specific SEO problems generic agencies miss.',
     desc2: 'From medical E-E-A-T compliance to multi-location architecture, we build the authority that drives patient bookings.',
-    color: 'from-cyan-500 to-blue-500',
+    color: 'from-cyan-500 to-teal-500',
     features: [
       'Medical E-E-A-T compliance & provider bios',
       'Department page cannibalization fixes',
@@ -558,7 +558,7 @@ export default function ServicesPage() {
                 The Solutions Hub
               </span>
               <h2 className="text-4xl md:text-5xl lg:text-6xl font-black text-black dark:text-white mb-8 tracking-tighter">
-                Comprehensive <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple-light to-blue-400">Digital Architecture</span>
+                Comprehensive <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-pink">Digital Architecture</span>
               </h2>
               <p className="text-black/60 dark:text-white/60 max-w-2xl mx-auto text-lg md:text-xl font-medium leading-relaxed">
                 We deliver a paradigm shift in digital execution, blending creative supremacy with Tier-1 technical performance.
@@ -646,7 +646,7 @@ export default function ServicesPage() {
                 The Engine
               </span>
               <h2 className="text-4xl md:text-5xl lg:text-6xl font-black text-black dark:text-white mb-8 tracking-tighter">
-                Our <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple-light to-blue-400">Technology Stack</span>
+                Our <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-pink">Technology Stack</span>
               </h2>
               <p className="text-black/60 dark:text-white/60 max-w-2xl mx-auto text-lg md:text-xl font-medium">
                 We leverage a Tier-1 modular tech stack designed for peak performance and infinite scalability.
@@ -777,7 +777,7 @@ export default function ServicesPage() {
                 Global Sector Expertise
               </span>
               <h2 className="text-4xl md:text-5xl lg:text-6xl font-black text-black dark:text-white mb-8 tracking-tighter">
-                Industries <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple-light to-blue-400">We Serve</span>
+                Industries <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-pink">We Serve</span>
               </h2>
               <p className="text-black/60 dark:text-white/60 max-w-2xl mx-auto text-lg md:text-xl font-medium">
                 Deep-domain intelligence across the world's most critical sectors.

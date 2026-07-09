@@ -46,7 +46,7 @@ export default function ContactSection() {
   ];
 
   return (
-    <section ref={ref} id="contact" className="py-24 sm:py-32 bg-white dark:bg-[#0a0612] relative overflow-hidden">
+    <section ref={ref} id="contact" className="py-24 sm:py-20 bg-white dark:bg-[#0a0612] relative overflow-hidden">
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute top-0 left-1/2 w-[800px] h-[800px] -translate-x-1/2 bg-[#633585]/8 rounded-full blur-[200px]" />
       </div>

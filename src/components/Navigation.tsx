@@ -46,14 +46,12 @@ const serviceCategories = [
 const servicePages = serviceCategories.flatMap(c => c.services);
 
 const portfolioPages = [
-  { name: 'E-Commerce Platform', href: '/portfolio/e-commerce-platform', category: 'eCommerce', image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&q=80' },
-  { name: 'Brand Identity System', href: '/portfolio/brand-identity-system', category: 'Branding', image: 'https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=600&q=80' },
-  { name: 'SaaS Dashboard', href: '/portfolio/saas-dashboard', category: 'UI/UX', image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80' },
-  { name: 'Mobile Banking App', href: '/portfolio/mobile-banking-app', category: 'Mobile', image: 'https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=600&q=80' },
-  { name: 'Restaurant Chain', href: '/portfolio/restaurant-chain-website', category: 'Web Design', image: 'https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=600&q=80' },
-  { name: 'Real Estate Portal', href: '/portfolio/real-estate-portal', category: 'Web Design', image: 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=600&q=80' },
-  { name: 'Healthcare Platform', href: '/portfolio/healthcare-platform', category: 'Web + Mobile', image: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=600&q=80' },
-  { name: 'Fashion Brand', href: '/portfolio/fashion-brand-redesign', category: 'Branding', image: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=600&q=80' },
+  { name: 'Solstice Dental', href: '/portfolio/solstice-dental', category: 'SEO', icon: Search, gradient: 'from-cyan-500 to-emerald-600', stat: '+312% organic traffic', image: 'https://images.unsplash.com/photo-1629909615184-74f495363b67?auto=format&fit=crop&w=600&q=80' },
+  { name: 'Pulse Fit', href: '/portfolio/pulse-fit', category: 'Mobile App', icon: Smartphone, gradient: 'from-blue-600 to-teal-500', stat: '4.8★ · 120K downloads', image: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=600&q=80' },
+  { name: 'Aurelio Home', href: '/portfolio/aurelio-home', category: 'Web Design', icon: Globe, gradient: 'from-amber-500 to-rose-700', stat: '+210% organic traffic', image: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=600&q=80' },
+  { name: 'GHL · Meridian Roofing', href: '/portfolio/ghl-automation-meridian-roofing', category: 'GHL Automation', icon: Zap, gradient: 'from-violet-700 to-pink-600', stat: '+312% booked appts', image: 'https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=600&q=80' },
+  { name: 'E-Commerce Platform', href: '/portfolio/e-commerce-platform', category: 'eCommerce', icon: ShoppingCart, gradient: 'from-purple-700 to-indigo-700', stat: '+150% conversion rate', image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&q=80' },
+  { name: 'Brand Identity System', href: '/portfolio/brand-identity-system', category: 'Branding', icon: Star, gradient: 'from-sky-500 to-cyan-600', stat: '12 sub-brands unified', image: 'https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=600&q=80' },
 ];
 
 const navLinks = [
@@ -65,7 +63,7 @@ const navLinks = [
   { name: 'Careers', href: '/careers' },
 ];
 
-function MegaServices({ hoveredIdx, setHoveredIdx }: { hoveredIdx: number; setHoveredIdx: (i: number) => void }) {
+function MegaServices({ hoveredIdx, setHoveredIdx, activePath }: { hoveredIdx: number; setHoveredIdx: (i: number) => void; activePath: string }) {
   const preview = servicePages[hoveredIdx] ?? servicePages[0];
   return (
     <div className="flex flex-col xl:flex-row min-h-[380px]">
@@ -79,28 +77,31 @@ function MegaServices({ hoveredIdx, setHoveredIdx }: { hoveredIdx: number; setHo
                 {cat.services.map((s) => {
                   const Icon = s.icon;
                   const globalIdx = servicePages.indexOf(s);
+                  const isActive = activePath === s.href;
+                  const isHighlighted = hoveredIdx === globalIdx || isActive;
                   return (
                     <Link
                       key={s.href}
                       href={s.href}
                       onMouseEnter={() => setHoveredIdx(globalIdx)}
                       className={`flex items-center gap-2.5 px-2.5 py-2 rounded-lg transition-all duration-150 group ${
-                        hoveredIdx === globalIdx
+                        isHighlighted
                           ? 'bg-vare-purple/5 dark:bg-vare-purple/10'
                           : 'hover:bg-gray-50 dark:hover:bg-white/[0.04]'
                       }`}
                     >
                       <div className={`w-7 h-7 rounded-md flex items-center justify-center flex-shrink-0 transition-colors ${
-                        hoveredIdx === globalIdx
+                        isHighlighted
                           ? 'bg-vare-purple text-white'
                           : 'bg-gray-100 dark:bg-white/[0.06] text-black/80 dark:text-white/55 group-hover:bg-vare-purple/10 group-hover:text-vare-purple'
                       }`}>
                         <Icon className="w-3.5 h-3.5" />
                       </div>
-                      <div className="min-w-0">
-                        <p className={`text-[13px] font-semibold leading-snug ${hoveredIdx === globalIdx ? 'text-vare-purple dark:text-vare-purple-light' : 'text-black dark:text-white'}`}>{s.name}</p>
+                      <div className="min-w-0 flex-1">
+                        <p className={`text-[13px] font-semibold leading-snug ${isHighlighted ? 'text-vare-purple dark:text-vare-purple-light' : 'text-black dark:text-white'}`}>{s.name}</p>
                         <p className="text-[11px] text-black dark:text-white/55 leading-snug">{s.desc}</p>
                       </div>
+                      {isActive && <span className="ml-auto w-1.5 h-1.5 rounded-full bg-vare-purple flex-shrink-0" />}
                     </Link>
                   );
                 })}
@@ -136,41 +137,51 @@ function MegaServices({ hoveredIdx, setHoveredIdx }: { hoveredIdx: number; setHo
   );
 }
 
-function MegaPortfolio({ hoveredIdx, setHoveredIdx }: { hoveredIdx: number; setHoveredIdx: (i: number) => void }) {
+function MegaPortfolio({ hoveredIdx, setHoveredIdx, activePath }: { hoveredIdx: number; setHoveredIdx: (i: number) => void; activePath: string }) {
   const preview = portfolioPages[hoveredIdx];
   return (
     <div className="grid grid-cols-12 gap-0 min-h-[360px]">
       {/* Left: portfolio links */}
       <div className="col-span-7 p-6">
-        <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-black/80 dark:text-white/50 mb-4">Case Studies</p>
-        <div className="grid grid-cols-2 gap-x-4 gap-y-1">
-          {portfolioPages.map((p, i) => (
-            <Link
-              key={p.href}
-              href={p.href}
-              onMouseEnter={() => setHoveredIdx(i)}
-              className={`flex items-center gap-3 px-3 py-3 rounded-lg transition-all duration-150 ${
-                hoveredIdx === i
-                  ? 'bg-vare-purple/5 dark:bg-vare-purple/10'
-                  : 'hover:bg-gray-50 dark:hover:bg-white/[0.04]'
-              }`}
-            >
-              <div className="min-w-0">
-                <p className={`text-sm font-semibold leading-tight ${hoveredIdx === i ? 'text-vare-purple dark:text-vare-purple-light' : 'text-black dark:text-white'}`}>{p.name}</p>
-                <p className="text-[11px] text-black dark:text-white/55">{p.category}</p>
-              </div>
-            </Link>
-          ))}
+        <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-black/55 dark:text-white/40 mb-4">Featured Case Studies</p>
+        <div className="grid grid-cols-2 gap-x-3 gap-y-1">
+          {portfolioPages.map((p, i) => {
+            const Icon = p.icon;
+            const isActive = activePath === p.href;
+            const isHighlighted = hoveredIdx === i || isActive;
+            return (
+              <Link
+                key={p.href}
+                href={p.href}
+                onMouseEnter={() => setHoveredIdx(i)}
+                className={`flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all duration-150 ${
+                  isHighlighted
+                    ? 'bg-vare-purple/5 dark:bg-vare-purple/10'
+                    : 'hover:bg-gray-50 dark:hover:bg-white/[0.04]'
+                }`}
+              >
+                <div className={`w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0 bg-gradient-to-br ${p.gradient} transition-opacity duration-150 ${isHighlighted ? 'opacity-100 shadow-sm' : 'opacity-65'}`}>
+                  <Icon className="w-4 h-4 text-white" />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <p className={`text-[13px] font-semibold leading-tight ${isHighlighted ? 'text-vare-purple dark:text-vare-purple-light' : 'text-black dark:text-white'}`}>{p.name}</p>
+                  <p className="text-[10px] text-black/45 dark:text-white/35 leading-snug mt-0.5">{p.category}</p>
+                </div>
+                {isActive && <span className="ml-auto w-1.5 h-1.5 rounded-full bg-vare-purple flex-shrink-0" />}
+              </Link>
+            );
+          })}
         </div>
-        <div className="mt-4 pt-3 border-t border-gray-100 dark:border-white/[0.06]">
+        <div className="mt-4 pt-3 border-t border-gray-100 dark:border-white/[0.06] flex items-center justify-between">
           <Link href="/portfolio" className="inline-flex items-center gap-1.5 text-xs font-bold text-vare-purple hover:text-vare-purple-light transition-colors uppercase tracking-wider">
             View Full Portfolio <ChevronRight className="w-3.5 h-3.5" />
           </Link>
+          <span className="text-[10px] text-black/35 dark:text-white/25">{portfolioPages.length} featured projects</span>
         </div>
       </div>
       {/* Right: preview image */}
       <div className="col-span-5 bg-gray-50 dark:bg-white/[0.03] border-l border-gray-100 dark:border-white/[0.06] p-5 flex flex-col">
-        <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-black/80 dark:text-white/50 mb-3">Project Preview</p>
+        <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-black/55 dark:text-white/40 mb-3">Project Preview</p>
         <div className="flex-1 rounded-xl overflow-hidden relative bg-gray-200 dark:bg-white/[0.06]">
           <img
             key={preview.image}
@@ -178,10 +189,16 @@ function MegaPortfolio({ hoveredIdx, setHoveredIdx }: { hoveredIdx: number; setH
             alt={preview.name}
             className="absolute inset-0 w-full h-full object-cover transition-opacity duration-300"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
           <div className="absolute bottom-0 left-0 right-0 p-4">
-            <p className="text-white text-sm font-bold">{preview.name}</p>
-            <span className="inline-block mt-1 px-2 py-0.5 rounded-full bg-white/20 text-white text-[10px] font-semibold">{preview.category}</span>
+            <p className="text-white text-sm font-bold leading-tight">{preview.name}</p>
+            <div className="flex items-center gap-2 mt-1.5 flex-wrap">
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/20 backdrop-blur-sm text-white text-[10px] font-semibold">
+                {React.createElement(preview.icon, { className: 'w-2.5 h-2.5' })}
+                {preview.category}
+              </span>
+              <span className="text-white/85 text-[10px] font-bold">{preview.stat}</span>
+            </div>
           </div>
         </div>
       </div>
@@ -261,8 +278,14 @@ export default function Navigation() {
   const openDropdown = (name: string) => {
     if (dropdownTimeout.current) clearTimeout(dropdownTimeout.current);
     setActiveDropdown(name);
-    if (name === 'Services') setMegaServiceIdx(0);
-    if (name === 'Portfolio') setMegaPortfolioIdx(0);
+    if (name === 'Services') {
+      const idx = servicePages.findIndex(s => s.href === pathname);
+      setMegaServiceIdx(idx >= 0 ? idx : 0);
+    }
+    if (name === 'Portfolio') {
+      const idx = portfolioPages.findIndex(p => p.href === pathname);
+      setMegaPortfolioIdx(idx >= 0 ? idx : 0);
+    }
   };
 
   const closeDropdown = () => {
@@ -284,25 +307,25 @@ export default function Navigation() {
             ? 'bg-white/90 dark:bg-[#0a0612]/90 backdrop-blur-xl shadow-[0_2px_16px_rgba(0,0,0,0.06)] dark:shadow-[0_2px_16px_rgba(0,0,0,0.4)] border-b border-gray-200/80 dark:border-white/[0.06]'
             : 'bg-transparent'
         }`} />
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-20 pointer-events-auto">
+        <div className="max-w-7xl mx-auto px-2 sm:px-6 lg:px-2 relative z-20 pointer-events-auto">
           <div className="flex items-center justify-between h-16">
             {/* Logo — slides out, wordmark slides in on hover */}
             <Link
               href="/"
               aria-label="VareWeb home"
               className="flex-shrink-0 group relative flex items-center overflow-hidden"
-              style={{ width: 136, height: 44 }}
+              style={{ width: 136, height: 50 }}
             >
               {/* Icon: exits left */}
               <div className="absolute inset-0 flex items-center transition-transform duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] group-hover:-translate-x-full">
                 <Image
                   src="/hover-logo-dark.png"
-                  alt="VareWeb" width={60} height={60}
+                  alt="VareWeb" width={70} height={70}
                   className=" dark:hidden" priority
                 />
                 <Image
                   src="/hover-logo.png"
-                  alt="VareWeb" width={60} height={60}
+                  alt="VareWeb" width={70} height={70}
                   className="object-cover hidden dark:block" priority
                 />
               </div>
@@ -317,7 +340,9 @@ export default function Navigation() {
 
             {/* Desktop Nav Links */}
             <div className="hidden lg:flex items-center gap-0.5">
-              {navLinks.map((link) => (
+              {navLinks.map((link) => {
+                const isActive = link.href === '/' ? pathname === '/' : pathname.startsWith(link.href);
+                return (
                 <div
                   key={link.name}
                   className="relative"
@@ -330,13 +355,14 @@ export default function Navigation() {
                       scrolled
                         ? 'text-black dark:text-white/90 hover:text-vare-purple dark:hover:text-vare-purple-light hover:bg-gray-100 dark:hover:bg-white/[0.06]'
                         : 'text-black dark:text-white/90 hover:text-black dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10'
-                    } ${activeDropdown === link.name ? (scrolled ? 'text-vare-purple bg-gray-100 dark:bg-white/[0.06]' : 'text-vare-purple dark:text-white bg-black/5 dark:bg-white/10') : ''}`}
+                    } ${(activeDropdown === link.name || isActive) ? (scrolled ? 'text-vare-purple bg-gray-100 dark:bg-white/[0.06]' : 'text-vare-purple dark:text-white bg-black/5 dark:bg-white/10') : ''}`}
                   >
                     <span>{link.name}</span>
                     {link.mega && <ChevronDown className={`w-3 h-3 transition-transform duration-200 ${activeDropdown === link.name ? 'rotate-180' : ''}`} />}
                   </Link>
                 </div>
-              ))}
+                );
+              })}
             </div>
 
             {/* Right: toggle + CTA + mobile */}
@@ -394,10 +420,10 @@ export default function Navigation() {
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-2">
               <div className="bg-white dark:bg-[#12081f] rounded-2xl shadow-2xl shadow-black/10 dark:shadow-black/40 border border-gray-200 dark:border-white/[0.08] overflow-hidden animate-[scaleIn_0.15s_ease-out] origin-top">
                 {activeDropdown === 'Services' && (
-                  <MegaServices hoveredIdx={megaServiceIdx} setHoveredIdx={setMegaServiceIdx} />
+                  <MegaServices hoveredIdx={megaServiceIdx} setHoveredIdx={setMegaServiceIdx} activePath={pathname} />
                 )}
                 {activeDropdown === 'Portfolio' && (
-                  <MegaPortfolio hoveredIdx={megaPortfolioIdx} setHoveredIdx={setMegaPortfolioIdx} />
+                  <MegaPortfolio hoveredIdx={megaPortfolioIdx} setHoveredIdx={setMegaPortfolioIdx} activePath={pathname} />
                 )}
               </div>
             </div>

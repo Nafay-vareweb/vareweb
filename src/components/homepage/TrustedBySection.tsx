@@ -56,7 +56,7 @@ export default function TrustedBySection() {
   const allCo = [...companies, ...companies, ...companies, ...companies];
 
   return (
-    <section ref={sectionRef} className="py-20 sm:py-28 bg-gray-50 dark:bg-[#0f0820] overflow-hidden relative">
+    <section ref={sectionRef} className="py-20 sm:py-20 bg-gray-50 dark:bg-[#0f0820] overflow-hidden relative">
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-[#633585]/10 rounded-full blur-[120px] opacity-50" />
         <div className="absolute bottom-0 right-1/4 w-[600px] h-[600px] bg-[#EC008C]/5 rounded-full blur-[150px] opacity-50" />
