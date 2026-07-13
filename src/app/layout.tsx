@@ -6,7 +6,6 @@ import { Toaster } from "@/components/ui/toaster";
 import { ThemeProvider } from "@/components/theme-provider";
 import CustomCursor from "@/components/CustomCursor";
 import Footer from "@/components/Footer";
-import TitleRotator from "@/components/TitleRotator";
 import ScrollToTop from "@/components/ScrollToTop";
 import { SpeedInsights } from "@vercel/speed-insights/next"
 import { Analytics } from "@vercel/analytics/next"
@@ -28,23 +27,11 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://Vareweb.com"),
   title: {
-    default: "Vareweb - Premium Web Design & Digital Agency | Dallas, TX",
+    default: "Vareweb - Digital Agency | Dallas, TX",
     template: "%s | Vareweb",
   },
   description:
     "Award-winning digital agency in Dallas delivering creative branding, stunning websites, SEO, eCommerce, and automated growth solutions that drive real results.",
-  keywords: [
-    "web design agency Dallas",
-    "web development company",
-    "digital agency",
-    "branding agency",
-    "SEO services",
-    "eCommerce development",
-    "custom web design",
-    "logo design",
-    "GoHighLevel automation",
-    "UI UX design",
-  ],
   authors: [{ name: "Vareweb", url: "https://Vareweb.com" }],
   creator: "Vareweb",
   publisher: "Vareweb",
@@ -213,7 +200,6 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           <ScrollToTop />
-          <TitleRotator />
           {children}
           <Footer />
           <CustomCursor />

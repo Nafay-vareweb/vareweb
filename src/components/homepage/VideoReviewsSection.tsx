@@ -14,7 +14,6 @@ const videoTestimonials = [
   {
     name: 'Lisa Jo Davis',
     role: 'Founder, Healing Light With Lisa Jo',
-    quote: 'Vareweb transformed our online presence completely. Our conversion rates doubled within the first month of launching the new site.',
     gradient: 'from-purple-500 to-indigo-600',
     videoUrl: 'https://res.cloudinary.com/dahmphiup/video/upload/v1775840925/lisa-jo-davis-review_aey8d0.mp4',
     thumbnailImage: 'https://res.cloudinary.com/dahmphiup/image/upload/v1775842368/Untitled_2_b19sk4.webp',
@@ -23,7 +22,6 @@ const videoTestimonials = [
   {
     name: 'Rachel Kennard',
     role: 'Co-founder, Exotic Dent Works',
-    quote: 'The team at Vareweb understood our vision perfectly. They delivered a website that exceeded all our expectations.',
     gradient: 'from-blue-500 to-teal-500',
     videoUrl: 'https://res.cloudinary.com/dahmphiup/video/upload/v1775840971/Webiste-Review-Vareweb_xpxdq4.mp4',
     thumbnailImage: 'https://res.cloudinary.com/dahmphiup/image/upload/v1775842368/Poster_t5l9wy.webp',
@@ -32,7 +30,6 @@ const videoTestimonials = [
   {
     name: 'Jarmaine Parris',
     role: 'Founder, StyleHub',
-    quote: 'Working with Vareweb was the best investment we made for our brand. The ROI has been incredible.',
     gradient: 'from-teal-400 to-emerald-500',
     videoUrl: 'https://res.cloudinary.com/dahmphiup/video/upload/v1775840959/client-review_qkmuzs.mp4',
     thumbnailImage: 'https://res.cloudinary.com/dahmphiup/image/upload/v1775842369/frame-1-6_ppejbp.png',
@@ -41,7 +38,7 @@ const videoTestimonials = [
   {
     name: 'Tony Kennard',
     role: 'Co-founder, Exotic Dent Works',
-    quote: 'Their technical expertise combined with creative design skills makes Vareweb stand out from every other agency we\'ve worked with.',
+
     gradient: 'from-orange-500 to-red-500',
     videoUrl: 'https://res.cloudinary.com/dahmphiup/video/upload/v1775840962/uri_ifs___V_o8R7B_lFsXs6X-6wLepRp3U3oQR4Lb1mu2ndNiCCZyk_e5748p.mp4',
     thumbnailImage: 'https://res.cloudinary.com/dahmphiup/image/upload/v1775842370/tony_osxvwr.png',
@@ -50,7 +47,6 @@ const videoTestimonials = [
   {
     name: 'Todd Garner',
     role: 'Co-founder, Viara Journeys',
-    quote: 'From concept to launch, Vareweb was professional, responsive, and delivered beyond what we imagined possible.',
     gradient: 'from-pink-500 to-purple-500',
     videoUrl: 'https://res.cloudinary.com/dahmphiup/video/upload/v1775840936/Todd-Garner-Review_neylgu.mp4',
     thumbnailImage: 'https://res.cloudinary.com/dahmphiup/image/upload/v1775842368/Untitled-4_epbgn8.webp',
@@ -59,7 +55,7 @@ const videoTestimonials = [
   {
     name: 'Tiya Hopewell Cooper',
     role: 'Owner, Thompson Restaurants',
-    quote: 'Our online orders increased by 300% after Vareweb redesigned our website. Absolutely phenomenal work.',
+ 
     gradient: 'from-indigo-500 to-blue-600',
     videoUrl: 'https://res.cloudinary.com/dahmphiup/video/upload/v1775840937/WhatsApp-Video-2025-11-22-at-01.11.35_567e97a3_ifyjnw.mp4',
     thumbnailImage: 'https://res.cloudinary.com/dahmphiup/image/upload/v1775842368/frame-1_7_ogum5g.png',
@@ -68,7 +64,7 @@ const videoTestimonials = [
   {
     name: 'Bob Bowden',
     role: 'Founder Dino West Aventures',
-    quote: 'Our online orders increased by 300% after Vareweb redesigned our website. Absolutely phenomenal work.',
+
     gradient: 'from-indigo-500 to-blue-600',
     videoUrl: 'https://res.cloudinary.com/dahmphiup/video/upload/v1775840924/dino-west-review_lf3byr.mp4',
     thumbnailImage: 'https://res.cloudinary.com/dahmphiup/image/upload/v1775842368/dino-west-review_q8gueu.jpg',
@@ -77,7 +73,6 @@ const videoTestimonials = [
   {
     name: 'Peggie Smith',
     role: 'Founder ArtisticCreations',
-    quote: 'Our online orders increased by 300% after Vareweb redesigned our website. Absolutely phenomenal work.',
     gradient: 'from-indigo-500 to-blue-600',
     videoUrl: 'https://res.cloudinary.com/dahmphiup/video/upload/v1775843185/you_how_Vareweb_has_1_1_wdab1l.mp4',
     thumbnailImage: 'https://res.cloudinary.com/dahmphiup/image/upload/v1775842993/peggi_iqldfi.webp',
@@ -194,9 +189,6 @@ const videoTestimonials = [
                           <p className="text-white/80 text-[8px] sm:text-[11px] uppercase tracking-widest truncate">{video.role}</p>
                         </div>
                       </div>
-                      <p className="text-white/90 text-[10px] sm:text-sm leading-relaxed line-clamp-2 sm:line-clamp-3 italic">
-                        &ldquo;{video.quote}&rdquo;
-                      </p>
                     </div>
 
                     {/* Duration Badge */}

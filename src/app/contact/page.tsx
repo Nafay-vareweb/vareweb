@@ -19,7 +19,7 @@ import {
 gsap.registerPlugin(ScrollTrigger);
 
 const contactInfo = [
-  { icon: Mail, label: 'Email Us', value: 'contact@Vareweb.com', href: 'mailto:contact@Vareweb.com', desc: 'We respond within 24 hours' },
+  { icon: Mail, label: 'Email Us', value: 'contact@vareweb.com', href: 'mailto:contact@Vareweb.com', desc: 'We respond within 24 hours' },
   { icon: Phone, label: 'Call Us', value: '+1 (469) 466-6031', href: 'tel:+14694666031', desc: 'Mon-Fri 9am-6pm CST' },
   { icon: MapPin, label: 'Visit Us', value: '5400 Preston Oaks Rd, Dallas, TX 75254, USA', href: 'https://maps.app.goo.gl/VWgp48NrKJArhH6i7', desc: 'By appointment only' },
 ];
