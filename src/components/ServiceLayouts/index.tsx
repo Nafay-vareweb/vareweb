@@ -2,7 +2,8 @@ import PortfolioLayout from './PortfolioLayout';
 import SEOLayout from './SEOLayout';
 import EcommerceLayout from './EcommerceLayout';
 import UXLayout from './UXLayout';
-import AIChatBotLayout from './AIChatBotLayout';
+import AIChatBotFullLayout from './AIChatBotFullLayout';
+import AIVoiceAgentFullLayout from './AIVoiceAgentFullLayout';
 import SocialMediaLayout from './SocialMediaLayout';
 import WebDesignLayout from './WebDesignLayout';
 import GHLLayout from './GHLLayout';
@@ -23,7 +24,8 @@ const layouts: Record<string, any> = {
   seo: SEOLayout,
   ecommerce: EcommerceLayout,
   ux: UXLayout,
-  ai: AIChatBotLayout,
+  ai: AIChatBotFullLayout,
+  aivoice: AIVoiceAgentFullLayout,
   social: SocialMediaLayout,
   webdesign: WebDesignLayout,
   ghl: GHLLayout,

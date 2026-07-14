@@ -129,7 +129,7 @@ export default function ServiceDetailClient({ slug }: ServiceDetailClientProps) 
   const ServiceIcon = service.icon;
 
   // Full-page layout variants replace the entire default template
-  const isFullPageLayout = service.layoutVariant === 'seo' || service.layoutVariant === 'webdesign' || service.layoutVariant === 'ghl' || service.layoutVariant === 'social' || service.layoutVariant === 'mobileapp' || service.layoutVariant === 'ecommerce' || service.layoutVariant === 'realestate' || service.layoutVariant === 'healthcare' || service.layoutVariant === 'homeservices' || service.layoutVariant === 'ecommerceseo' || service.layoutVariant === 'woocommerce' || service.layoutVariant === 'shopify' || service.layoutVariant === 'websiteredesign' || service.layoutVariant === 'localseo' || service.layoutVariant === 'responsivedesign' || service.layoutVariant === 'ux' || service.layoutVariant === 'brandidentity';
+  const isFullPageLayout = service.layoutVariant === 'seo' || service.layoutVariant === 'webdesign' || service.layoutVariant === 'ghl' || service.layoutVariant === 'social' || service.layoutVariant === 'ai' || service.layoutVariant === 'aivoice' || service.layoutVariant === 'mobileapp' || service.layoutVariant === 'ecommerce' || service.layoutVariant === 'realestate' || service.layoutVariant === 'healthcare' || service.layoutVariant === 'homeservices' || service.layoutVariant === 'ecommerceseo' || service.layoutVariant === 'woocommerce' || service.layoutVariant === 'shopify' || service.layoutVariant === 'websiteredesign' || service.layoutVariant === 'localseo' || service.layoutVariant === 'responsivedesign' || service.layoutVariant === 'ux' || service.layoutVariant === 'brandidentity';
 
   if (isFullPageLayout && Variant) {
     return (

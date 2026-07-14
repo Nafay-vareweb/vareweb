@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { useMemo, useState } from 'react';
 import { portfolioItems } from '@/app/portfolio/data';
 
-const FILTERS = ['All', 'Web Design', 'eCommerce', 'UI/UX Design', 'Branding', 'Mobile Apps', 'SEO'];
+const FILTERS = ['All', 'Web Design', 'eCommerce', 'Mobile Apps', 'GHL Automation'];
 
 function matchesFilter(item: any, filter: string) {
   if (filter === 'All') return true;
@@ -45,8 +45,6 @@ export default function ProjectsSection() {
           </div>
         </div>
 
-        <div className="mb-6 text-center text-sm text-black dark:text-white/50">Showing <span className="text-black dark:text-white font-semibold">{filtered.length}</span> projects - filter: <span className="text-black dark:text-white font-semibold">{activeFilter}</span></div>
-
         {filtered.length === 0 ? (
           <div className="rounded-2xl p-8 bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/[0.08] text-center">
             <p className="text-black/80 dark:text-white/50">No projects found for <span className="text-black dark:text-white font-semibold">{activeFilter}</span>.</p>
@@ -54,13 +52,28 @@ export default function ProjectsSection() {
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
             {filtered.map((item) => {
-              const img = item.gallery && item.gallery.length > 0 ? item.gallery[0] : undefined;
+              const img = item.coverImage || (item.gallery && item.gallery.length > 0 ? item.gallery[0] : undefined);
               return (
                 <Link key={item.slug} href={`/portfolio/${item.slug}`} className="group block rounded-2xl overflow-hidden border border-gray-200 dark:border-white/[0.08] bg-white dark:bg-white/[0.04] hover:shadow-2xl transition-shadow">
-                  <div
-                    className="relative h-48 bg-cover bg-center"
-                    style={{ backgroundImage: img ? `linear-gradient(180deg, rgba(0,0,0,0.35), rgba(0,0,0,0.6)), url(${img})` : item.pattern }}
-                  >
+                  <div className={`relative h-48 overflow-hidden ${!img ? `bg-gradient-to-br ${item.gradient}` : ''}`}>
+                    {img ? (
+                      <>
+                        <img
+                          src={img}
+                          alt={item.title}
+                          className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-black/25" />
+                      </>
+                    ) : (
+                      <>
+                        <div className="absolute inset-0" style={{ background: item.pattern }} />
+                        <div className="absolute top-5 left-5 right-5">
+                          <div className="w-7 h-1.5 rounded-full bg-white/20 mb-1.5" />
+                          <div className="w-2/3 h-1 rounded-full bg-white/10" />
+                        </div>
+                      </>
+                    )}
                     <div className="absolute inset-0 p-4 flex flex-col justify-between">
                       <div className="flex items-center gap-2">
                         <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-white/70 text-black">{item.categories[0]}</span>

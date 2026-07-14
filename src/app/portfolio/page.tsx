@@ -17,7 +17,6 @@ import {
   Award,
   ChevronRight,
   Globe,
-  Palette,
   Smartphone,
   ShoppingCart,
   Layers,
@@ -37,18 +36,16 @@ gsap.registerPlugin(ScrollTrigger);
 const filterCategories = [
   'All',
   'Web Design',
-  'Branding',
   'eCommerce',
   'Mobile Apps',
-  'UI/UX Design',
+  'GHL Automation',
 ];
 
 const categoryIcons: Record<string, React.ReactNode> = {
   'Web Design': <Globe className="w-3.5 h-3.5" />,
-  'Branding': <Palette className="w-3.5 h-3.5" />,
   'eCommerce': <ShoppingCart className="w-3.5 h-3.5" />,
   'Mobile Apps': <Smartphone className="w-3.5 h-3.5" />,
-  'UI/UX Design': <Layers className="w-3.5 h-3.5" />,
+  'GHL Automation': <Zap className="w-3.5 h-3.5" />,
 };
 
 
@@ -384,18 +381,31 @@ function PortfolioContent() {
               <div className="featured-anim grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-start">
                 {/* Left: Featured Image */}
                 <Link href={`/portfolio/${portfolioItems[0].slug}`} className="relative group block">
-                  <div className={`relative aspect-[4/3] rounded-3xl overflow-hidden bg-gradient-to-br ${portfolioItems[0].gradient} shadow-2xl shadow-purple-500/15`}>
-                    {/* Pattern overlay */}
-                    <div
-                      className="absolute inset-0"
-                      style={{
-                        background: portfolioItems[0].pattern,
-                      }}
-                    />
-                    {/* Decorative shapes */}
-                    <div className="absolute top-8 left-8 w-32 h-32 border border-white/10 rounded-2xl rotate-12 group-hover:rotate-6 transition-transform duration-700" />
-                    <div className="absolute bottom-12 right-12 w-24 h-24 border border-white/10 rounded-full group-hover:scale-110 transition-transform duration-700" />
-                    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-40 h-40 bg-white/5 rounded-3xl -rotate-6 group-hover:rotate-0 transition-transform duration-700" />
+                  <div className={`relative aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl shadow-purple-500/15 ${portfolioItems[0].coverImage ? 'bg-gray-900' : `bg-gradient-to-br ${portfolioItems[0].gradient}`}`}>
+                    {portfolioItems[0].coverImage ? (
+                      <>
+                        <img
+                          src={portfolioItems[0].coverImage}
+                          alt={portfolioItems[0].title}
+                          className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-black/25" />
+                      </>
+                    ) : (
+                      <>
+                        {/* Pattern overlay */}
+                        <div
+                          className="absolute inset-0"
+                          style={{
+                            background: portfolioItems[0].pattern,
+                          }}
+                        />
+                        {/* Decorative shapes */}
+                        <div className="absolute top-8 left-8 w-32 h-32 border border-white/10 rounded-2xl rotate-12 group-hover:rotate-6 transition-transform duration-700" />
+                        <div className="absolute bottom-12 right-12 w-24 h-24 border border-white/10 rounded-full group-hover:scale-110 transition-transform duration-700" />
+                        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-40 h-40 bg-white/5 rounded-3xl -rotate-6 group-hover:rotate-0 transition-transform duration-700" />
+                      </>
+                    )}
                     {/* Featured label */}
                     <div className="absolute top-6 left-6">
                       <span className="px-4 py-1.5 rounded-full bg-white/20 backdrop-blur-sm text-white text-xs font-semibold uppercase tracking-wider">
@@ -508,24 +518,37 @@ function PortfolioContent() {
                   className="portfolio-card group block"
                 >
                   {/* Card Image Area */}
-                  <div className={`relative aspect-[4/3] rounded-2xl overflow-hidden bg-gradient-to-br ${item.gradient} shadow-lg hover:shadow-2xl hover:shadow-purple-500/15 transition-all duration-500 transform hover:-translate-y-1`}>
-                    {/* Pattern overlay */}
-                    <div className="absolute inset-0" style={{ background: item.pattern }} />
+                  <div className={`relative aspect-[4/3] rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl hover:shadow-purple-500/15 transition-all duration-500 transform hover:-translate-y-1 ${item.coverImage ? 'bg-gray-900' : `bg-gradient-to-br ${item.gradient}`}`}>
+                    {item.coverImage ? (
+                      <>
+                        <img
+                          src={item.coverImage}
+                          alt={item.title}
+                          className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/5 to-black/20" />
+                      </>
+                    ) : (
+                      <>
+                        {/* Pattern overlay */}
+                        <div className="absolute inset-0" style={{ background: item.pattern }} />
 
-                    {/* Decorative UI mockup shapes */}
-                    <div className="absolute top-6 left-6 right-6">
-                      <div className="w-8 h-2 rounded-full bg-white/20 mb-2" />
-                      <div className="w-2/3 h-1.5 rounded-full bg-white/10 mb-1" />
-                      <div className="w-1/2 h-1.5 rounded-full bg-white/10" />
-                    </div>
-                    <div className="absolute bottom-6 left-6 right-6">
-                      <div className="h-16 rounded-lg bg-white/10 border border-white/10 mb-3" />
-                      <div className="flex gap-2">
-                        <div className="w-10 h-10 rounded-lg bg-white/15" />
-                        <div className="w-10 h-10 rounded-lg bg-white/15" />
-                        <div className="flex-1 h-10 rounded-lg bg-white/20" />
-                      </div>
-                    </div>
+                        {/* Decorative UI mockup shapes */}
+                        <div className="absolute top-6 left-6 right-6">
+                          <div className="w-8 h-2 rounded-full bg-white/20 mb-2" />
+                          <div className="w-2/3 h-1.5 rounded-full bg-white/10 mb-1" />
+                          <div className="w-1/2 h-1.5 rounded-full bg-white/10" />
+                        </div>
+                        <div className="absolute bottom-6 left-6 right-6">
+                          <div className="h-16 rounded-lg bg-white/10 border border-white/10 mb-3" />
+                          <div className="flex gap-2">
+                            <div className="w-10 h-10 rounded-lg bg-white/15" />
+                            <div className="w-10 h-10 rounded-lg bg-white/15" />
+                            <div className="flex-1 h-10 rounded-lg bg-white/20" />
+                          </div>
+                        </div>
+                      </>
+                    )}
 
                     {/* Category badge */}
                     <div className="absolute top-4 right-4">

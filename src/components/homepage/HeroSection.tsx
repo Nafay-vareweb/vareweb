@@ -119,11 +119,9 @@ export default function HeroSection() {
                   { url: 'https://res.cloudinary.com/dahmphiup/image/upload/v1776812740/01B77B-1_nqirtc.webp', alt: 'DesignRush', href: 'https://www.designrush.com/agency/profile/vareweb' },
                   { url: 'https://res.cloudinary.com/dahmphiup/image/upload/v1776812740/01B77B_yqigsn.webp', alt: 'Clutch', href: 'https://www.clutch.co/profile/vareweb' },
                 ].map(b => (
-      
-                    <a href={b.href} target="_blank" rel="noopener noreferrer" className="px-3 py-2 rounded-lg bg-black/[0.03] dark:bg-white/[0.06] border border-black/[0.06] dark:border-white/[0.08] hover:bg-black/[0.06] dark:hover:bg-white/[0.1] transition-colors">
+                    <a key={b.alt} href={b.href} target="_blank" rel="noopener noreferrer" className="px-3 py-2 rounded-lg bg-black/[0.03] dark:bg-white/[0.06] border border-black/[0.06] dark:border-white/[0.08] hover:bg-black/[0.06] dark:hover:bg-white/[0.1] transition-colors">
                       <img src={b.url} alt={b.alt} className="w-28 h-auto rounded-sm" />
                     </a>
-                 
                 ))}
               </div>
             </div>
