@@ -18,7 +18,7 @@ const serviceCategories = [
     { name: 'Custom Web Design', href: '/services/custom-web-design', icon: Monitor, desc: 'Bespoke, pixel-perfect websites', image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&q=80' },
     { name: 'Responsive Design', href: '/services/responsive-web-design', icon: Smartphone, desc: 'Flawless on every device', image: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=600&q=80' },
     { name: 'Website Redesign', href: '/services/website-redesign', icon: RefreshCw, desc: 'Modernize your digital presence', image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80' },
-    { name: 'UX/UI Design', href: '/services/ux-ui-design', icon: Palette, desc: 'Research-driven interfaces', image: 'https://images.unsplash.com/photo-1586717791821-3f44a563eb4c?auto=format&fit=crop&w=600&q=80' },
+    { name: 'UI/UX Design', href: '/services/ui-ux-design', icon: Palette, desc: 'Research-driven interfaces', image: 'https://images.unsplash.com/photo-1586717791821-3f44a563eb4c?auto=format&fit=crop&w=600&q=80' },
     { name: 'Brand Identity', href: '/services/brand-identity-design', icon: Star, desc: 'Logos & brand systems', image: 'https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=600&q=80' },
   ]},
   { label: 'Web Development', services: [
@@ -33,13 +33,13 @@ const serviceCategories = [
     { name: 'eCommerce SEO', href: '/services/ecommerce-seo', icon: Search, desc: 'Category & feed optimization', image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=600&q=80' },
     { name: 'Real Estate SEO', href: '/services/real-estate-seo', icon: Search, desc: 'Agents & brokerages ranked', image: 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=600&q=80' },
     { name: 'Healthcare SEO', href: '/services/healthcare-seo', icon: Search, desc: 'Medical E-E-A-T & map pack', image: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=600&q=80' },
-    { name: 'Home Services SEO', href: '/services/home-services-seo', icon: Search, desc: 'HVAC, plumbing & roofing', image: 'https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=600&q=80' },
+    { name: 'Home Services SEO', href: '/services/seo-for-home-services', icon: Search, desc: 'HVAC, plumbing & roofing', image: 'https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=600&q=80' },
     { name: 'Social Media', href: '/services/social-media-management', icon: Share2, desc: 'Grow your audience', image: 'https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=600&q=80' },
   ]},
   { label: 'AI & Automation', services: [
-    { name: 'GHL Automation', href: '/services/ghl-development', icon: Zap, desc: 'GoHighLevel workflows', image: 'https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=600&q=80' },
-    { name: 'AI Chatbots', href: '/services/ai-chat-bot', icon: MessageSquare, desc: 'Conversational AI agents', image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=600&q=80' },
-    { name: 'AI Voice Agents', href: '/services/ai-voice-agent', icon: Phone, desc: '24/7 AI phone receptionist', image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=600&q=80' },
+    { name: 'GHL Automation', href: '/services/gohighlevel-automation', icon: Zap, desc: 'GoHighLevel workflows', image: 'https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=600&q=80' },
+    { name: 'AI Chatbots', href: '/services/ai-chatbot-development', icon: MessageSquare, desc: 'Conversational AI agents', image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=600&q=80' },
+    { name: 'AI Voice Agents', href: '/services/ai-voice-agent-development', icon: Phone, desc: '24/7 AI phone receptionist', image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=600&q=80' },
   ]},
 ];
 

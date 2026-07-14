@@ -81,8 +81,8 @@ export const servicesData: ServiceData[] = [
       { question: 'Do you provide hosting and domain setup?', answer: 'Yes, we offer comprehensive hosting solutions including domain registration, SSL certificate setup, email configuration, and ongoing server management. We recommend and set up the best hosting infrastructure for your specific needs and traffic requirements.' },
       { question: 'Will my website be optimized for search engines?', answer: 'Absolutely. SEO is baked into our design and development process from day one. We implement semantic HTML, optimized meta tags, structured data markup, fast loading speeds, mobile responsiveness, and clean URL structures to give your site the best possible search engine visibility.' },
     ],
-    metaTitle: 'Custom Web Design Services | Vareweb',
-    metaDesc: 'Bespoke, pixel-perfect web design tailored to your brand. 100% custom websites with unlimited revisions, mobile-first responsive design, and SEO-optimized architecture.',
+    metaTitle: 'Custom Web Design Services for Businesses | Vareweb',
+    metaDesc: 'Vareweb delivers custom web design services for small businesses, B2B companies and enterprises, creating responsive websites built to convert and grow.',
   },
 
   // 2 ── Responsive Web Design
@@ -118,8 +118,8 @@ export const servicesData: ServiceData[] = [
       { question: 'How do you test across so many different devices?', answer: 'We maintain a device lab with the most popular iPhones, Android phones, iPads, and desktop monitors. We also use cloud-based testing platforms like BrowserStack to cover hundreds of additional device and browser combinations, ensuring comprehensive coverage.' },
       { question: 'Does responsive design affect my SEO rankings?', answer: 'Yes, positively. Google uses mobile-first indexing, meaning it primarily uses the mobile version of your site for ranking and indexing. A well-built responsive design improves Core Web Vitals, reduces bounce rates, and increases engagement - all of which directly benefit your search rankings.' },
     ],
-    metaTitle: 'Responsive Web Design Services | Vareweb',
-    metaDesc: 'Mobile-first responsive web design that delivers flawless experiences on every device. Tested on 50+ real devices with sub-2-second load times.',
+    metaTitle: 'Responsive Web Design Services for Every Screen - Vareweb',
+    metaDesc: 'Vareweb delivers responsive web design services that create fast, user-friendly websites built to work smoothly across mobiles, tablets and desktops.',
   },
 
   // 3 ── Website Redesign
@@ -155,14 +155,14 @@ export const servicesData: ServiceData[] = [
       { question: 'How do you handle the redesign without causing downtime?', answer: 'We build the new site in a staging environment while your current site remains live. When everything is ready, we perform a seamless switch with proper DNS propagation and redirect implementation. Most clients experience zero downtime.' },
       { question: 'What if I only want to redesign certain pages?', answer: 'We offer flexible staged redesign options. We can prioritize high-traffic or high-conversion pages first, then progressively redesign the rest of the site. This approach lets you see measurable improvements quickly while managing budget effectively.' },
     ],
-    metaTitle: 'Website Redesign Services | Vareweb',
-    metaDesc: 'Modernize your website with a professional redesign that preserves SEO equity, improves conversions, and delivers a stunning contemporary user experience.',
+    metaTitle: 'Website Redesign Services That Refresh And Convert | Vareweb',
+    metaDesc: 'Vareweb provides professional website redesign services that improve usability, mobile performance and conversions while modernizing outdated websites.',
   },
 
   // 4 ── UX/UI Design
   {
-    slug: 'ux-ui-design',
-    title: 'UX/UI Design',
+    slug: 'ui-ux-design',
+    title: 'UI/UX Design',
     layoutVariant: 'ux',
     badge: 'User-Centered',
     icon: Palette,
@@ -193,8 +193,8 @@ export const servicesData: ServiceData[] = [
       { question: 'Can you work with our existing brand guidelines?', answer: 'Absolutely. We can extend your existing brand guidelines into a comprehensive digital design system. If your brand needs refreshing, we can evolve it thoughtfully to maintain recognition while modernizing the visual identity for digital contexts.' },
       { question: 'How do you ensure accessibility compliance?', answer: 'We design and test against WCAG 2.1 AA standards throughout the process. This includes proper color contrast ratios (4.5:1 minimum), keyboard navigation support, screen reader compatibility, focus management, and ARIA labeling. We also provide VPAT documentation when needed.' },
     ],
-    metaTitle: 'UX/UI Design Services | Vareweb',
-    metaDesc: 'Research-driven UX/UI design with user testing, interactive prototyping, and accessible design systems. Create interfaces that delight users and drive conversions.',
+    metaTitle: 'UI/UX Design Services for Better Digital Experiences | Vareweb',
+    metaDesc: 'Vareweb provides UI/UX design services for websites and digital products, creating intuitive interfaces that improve usability, engagement and conversions.',
   },
 
   // 5 ── Search Engine Optimization
@@ -230,8 +230,8 @@ export const servicesData: ServiceData[] = [
       { question: 'What is included in monthly SEO reporting?', answer: 'Our monthly reports include keyword ranking changes, organic traffic trends, top-performing pages, conversion data, backlink acquisition summary, technical health score, competitor benchmarking, and a prioritized action plan for the upcoming month.' },
       { question: 'Will SEO work conflict with my paid advertising?', answer: 'Not at all - SEO and PPC complement each other perfectly. SEO builds long-term organic visibility while PPC provides immediate results. Our integrated approach ensures both channels work together, sharing keyword data and conversion insights for maximum ROI across your entire digital marketing strategy.' },
     ],
-    metaTitle: 'SEO Services | Vareweb',
-    metaDesc: 'Data-driven search engine optimization with technical audits, content strategy, link building, and monthly reporting. Drive qualified organic traffic that converts.',
+    metaTitle: 'Professional SEO Services for Google & AI Search - Vareweb',
+    metaDesc: 'Vareweb delivers professional SEO services, AEO and GEO strategies that improve rankings across Google and AI search engines and attract qualified traffic.',
   },
 
   // 6 ── eCommerce Design & Development
@@ -267,13 +267,13 @@ export const servicesData: ServiceData[] = [
       { question: 'How do you handle abandoned cart recovery?', answer: 'We implement automated abandoned cart email sequences triggered at strategic intervals (1 hour, 24 hours, 72 hours), exit-intent popups with discount offers, and retargeting pixel integration for social media advertising. Our clients typically recover 10-15% of abandoned carts.' },
       { question: 'Will my store be fast enough to handle high traffic?', answer: 'Absolutely. We build stores with scalability in mind, using CDN integration, database optimization, caching strategies, and cloud infrastructure that can handle traffic spikes during sales events, product launches, and holiday seasons without performance degradation.' },
     ],
-    metaTitle: 'eCommerce Development Services | Vareweb',
-    metaDesc: 'Custom eCommerce design and development with secure payments, inventory management, and conversion optimization. Build online stores that drive sales.',
+    metaTitle: 'Ecommerce Web Development Services Built to Sell - Vareweb',
+    metaDesc: 'Vareweb delivers custom eCommerce web design and Ecommerce web development services for Shopify and WooCommerce stores built to convert, scale and grow online.',
   },
 
   // 8 ── GHL Development
   {
-    slug: 'ghl-development',
+    slug: 'gohighlevel-automation',
     title: 'GHL (GoHighLevel) Development & Automation',
     layoutVariant: 'ghl',
     badge: 'Business Automation',
@@ -304,13 +304,13 @@ export const servicesData: ServiceData[] = [
       { question: 'What kind of automations can you build in GHL?', answer: 'We build virtually any automation GHL supports - lead nurturing sequences, appointment scheduling workflows, review request systems, referral programs, course enrollment triggers, payment processing sequences, and complex multi-condition branching logic based on any contact field or behavior.' },
       { question: 'Can you integrate GHL with tools not in its native marketplace?', answer: 'Yes. We use webhooks, REST APIs, and middleware platforms like Zapier and Make to connect GHL with virtually any external tool. We have built custom integrations with accounting software, ERPs, proprietary databases, and industry-specific platforms.' },
     ],
-    metaTitle: 'GoHighLevel Development & Automation | Vareweb',
-    metaDesc: 'Custom GoHighLevel automation, funnel builds, and integrations that streamline operations and accelerate growth. Unlock the full power of GHL.',
+    metaTitle: 'GoHighLevel Automation Services To Simply Lead Management - Vareweb',
+    metaDesc: 'Vareweb provides GoHighLevel automation services for CRM setup, lead follow-up, booking workflows and integrations that simplify lead management.',
   },
 
   // NEW ── AI Chat & Voice Bots
   {
-    slug: 'ai-chat-bot',
+    slug: 'ai-chatbot-development',
     title: 'AI Chatbot Development',
     layoutVariant: 'ai',
     badge: 'Conversational AI',
@@ -339,13 +339,13 @@ export const servicesData: ServiceData[] = [
       { question: 'Can the bot handle complex, multi-turn conversations?', answer: 'Yes - we design contextual state management and slot-filling patterns to handle multi-turn flows reliably. Complex logic can be model-assisted and backed by deterministic rules where needed.' },
       { question: 'Do you integrate with our CRM and helpdesk?', answer: 'Yes - we integrate with HubSpot, Salesforce, GoHighLevel, Zendesk, and most major CRM and helpdesk platforms so every conversation syncs to the systems your team already works from.' },
     ],
-    metaTitle: 'AI Chatbot Development Services | Vareweb',
-    metaDesc: 'Custom AI chatbot development that answers, qualifies, and converts website visitors 24/7. Trained on your business content, integrated with your CRM and helpdesk.',
+    metaTitle: 'AI Chatbot Development Services for 24/7 Support - Vareweb',
+    metaDesc: 'Vareweb provides custom AI chatbot development services with CRM integrations, automated workflows and 24/7 conversational support.',
   },
 
   // 8b ── AI Voice Agent Development
   {
-    slug: 'ai-voice-agent',
+    slug: 'ai-voice-agent-development',
     title: 'AI Voice Agent Development',
     layoutVariant: 'aivoice',
     badge: 'AI Voice Agents',
@@ -375,8 +375,8 @@ export const servicesData: ServiceData[] = [
       { question: 'Can an AI voice agent handle both inbound and outbound calls?', answer: 'Yes. The same AI voice agent platform handles inbound call handling and outbound campaigns. Most businesses start with inbound to cover missed calls and after-hours gaps, then extend the same system to outbound lead follow-up campaigns.' },
       { question: 'How natural does an AI voice agent actually sound in 2026?', answer: 'AI voice agents built on platforms like ElevenLabs, OpenAI Realtime, and Deepgram are indistinguishable from human agents in most call scenarios. They handle natural pauses, interruptions, and regional accents without breaking the conversation.' },
     ],
-    metaTitle: 'AI Voice Agent Development Services | Vareweb',
-    metaDesc: 'Custom AI voice agents that answer every call, book appointments, and run as your 24/7 AI receptionist. Inbound, outbound, CRM and telephony integration.',
+    metaTitle: 'AI Voice Agent Development Services for Smarter Calls - Vareweb',
+    metaDesc: 'Vareweb develops custom AI voice agents and voice bots that answer calls, qualify leads, book appointments and connect with your CRM and workflows.',
   },
 
   // 9 ── Mobile App Development
@@ -449,8 +449,8 @@ export const servicesData: ServiceData[] = [
       { question: 'Do you handle negative comments and crisis situations?', answer: 'Yes. We have established protocols for handling negative comments, complaints, and potential crisis situations. We respond promptly, professionally, and in alignment with your brand voice. For serious issues, we immediately escalate to your designated contact with recommended response strategies.' },
       { question: 'Can I approve content before it is published?', answer: 'Absolutely. All content goes through our internal creative review and is submitted to you for approval before publishing. We use collaborative content calendars where you can review, request changes, and approve every post before it goes live.' },
     ],
-    metaTitle: 'Social Media Management Services | Vareweb',
-    metaDesc: 'Professional social media management with content creation, community engagement, analytics reporting, and growth strategy across all major platforms.',
+    metaTitle: 'Social Media Management Services for Brand Growth - Vareweb',
+    metaDesc: 'Vareweb provides social media management services covering content strategy, publishing, community engagement and performance reporting.',
   },
 
   // 12 ── Brand Identity & Logo Design
@@ -486,8 +486,8 @@ export const servicesData: ServiceData[] = [
       { question: 'Can you redesign my existing brand identity?', answer: 'Yes. Brand redesigns are one of our specialties. We conduct a thorough analysis of your current brand equity, identify what works and what does not, and evolve the identity to be more contemporary while maintaining recognition. This includes logo evolution, not just a complete replacement.' },
       { question: 'Do you include brand voice and messaging?', answer: 'Yes. Our brand identity service includes a comprehensive messaging framework covering brand tagline, mission and vision statements, value propositions, elevator pitch, brand voice guidelines (tone, language, and style), and key messaging pillars for different audiences and situations.' },
     ],
-    metaTitle: 'Brand Identity & Logo Design Services | Vareweb',
-    metaDesc: 'Professional brand identity and logo design with strategic positioning, comprehensive brand guidelines, and complete collateral packages. Build a brand that lasts.',
+    metaTitle: 'Brand Identity Design Services - Vareweb',
+    metaDesc: 'Vareweb provides brand identity design services, including logo design, color, typography and brand guidelines, to create a consistent and memorable brand.',
   },
 
   // 15 ── Real Estate SEO
@@ -525,8 +525,8 @@ export const servicesData: ServiceData[] = [
       { question: 'How long before we see ranking improvements?', answer: 'Map-pack and Google Business Profile improvements can show movement within 4 to 8 weeks. Organic content and authority-building gains typically compound over 3 to 6 months, depending on competition in your specific market.' },
       { question: 'Will this work alongside our paid ads or current website?', answer: 'Yes. SEO improvements often improve paid landing page quality scores too, and our SEO and web design teams coordinate directly if you run both engagements with us.' },
     ],
-    metaTitle: 'Real Estate SEO Services | Vareweb',
-    metaDesc: 'SEO for real estate agents, brokerages, and property managers. Neighborhood pages, map-pack visibility, listing schema, and lead-tied reporting.',
+    metaTitle: 'SEO Services for Real Estate Leads And Visibility - Vareweb',
+    metaDesc: 'Vareweb delivers SEO services for real estate agents, investors and companies, improving local rankings, organic visibility and qualified lead generation.',
   },
 
   // 16 ── Healthcare SEO
@@ -564,13 +564,13 @@ export const servicesData: ServiceData[] = [
       { question: 'How do you handle negative reviews as part of SEO?', answer: 'We don\'t remove legitimate reviews - that\'s neither possible nor appropriate. Instead, we build a steady, current review generation strategy so a handful of older negative reviews don\'t dominate your overall rating, and flag any reviews that may violate platform policies for formal dispute.' },
       { question: 'How long before we see ranking improvements?', answer: 'Provider bio and credential fixes can show local ranking movement within 4 to 8 weeks. Content authority and review-based gains typically compound over 3 to 6 months, depending on your specialty\'s competition level.' },
     ],
-    metaTitle: 'Healthcare SEO Services | Vareweb',
-    metaDesc: 'SEO for healthcare providers, clinics, and hospital systems. Medical E-E-A-T compliance, provider credential structuring, and patient-tied reporting.',
+    metaTitle: 'Healthcare SEO Services to Reach More Patients - Vareweb',
+    metaDesc: 'Vareweb delivers healthcare SEO services that improve medical search visibility, strengthen local rankings and help clinics connect with more patients.',
   },
 
   // 17 ── Home Services SEO
   {
-    slug: 'home-services-seo',
+    slug: 'seo-for-home-services',
     title: 'Home Services SEO',
     badge: 'SEO',
     icon: Search,
@@ -603,8 +603,8 @@ export const servicesData: ServiceData[] = [
       { question: 'How long before we see ranking improvements?', answer: 'Google Business Profile and map-pack improvements can show movement within 4 to 6 weeks. Service-area page rankings and broader organic gains typically compound over 3 to 6 months, depending on competition in your market.' },
       { question: 'Do you also handle missed-call follow-up or just rankings?', answer: 'Our SEO engagement focuses on rankings and visibility, but we work directly alongside our GHL automation team for missed-call text-back and follow-up - many clients run both, since ranking improvements are wasted if calls aren\'t answered.' },
     ],
-    metaTitle: 'Home Services SEO | HVAC, Plumbing & Roofing SEO | Vareweb',
-    metaDesc: 'Local SEO for HVAC, plumbing, and roofing contractors. Map-pack visibility, service area pages, emergency intent optimization, and call-tied reporting.',
+    metaTitle: 'SEO for Home Services to Generate More Calls - Vareweb',
+    metaDesc: 'Vareweb provides SEO for home services, helping HVAC, plumbing and roofing companies rank locally, attract qualified leads and generate more calls.',
   },
 
   // 18 ── eCommerce SEO
@@ -640,8 +640,8 @@ export const servicesData: ServiceData[] = [
       { question: 'Can you fix our Google Merchant Center disapprovals?', answer: 'Yes. Feed audits and fixes are part of our standard eCommerce SEO engagement.' },
       { question: 'How long before we see ranking improvements?', answer: 'Technical fixes can show movement within 4 to 8 weeks. Content and link-building gains compound over 3 to 6 months.' },
     ],
-    metaTitle: 'eCommerce SEO Services | Vareweb',
-    metaDesc: 'SEO for online stores. Category page optimization, Merchant Center feed management, product schema, and revenue-tied reporting.',
+    metaTitle: 'SEO Services for eCommerce Rankings And Revenue - Vareweb',
+    metaDesc: 'Vareweb provides SEO services for eCommerce websites, improving category and product rankings, technical health, Shopping visibility and organic revenue',
   },
 
   // 19 ── WooCommerce Development
@@ -679,8 +679,8 @@ export const servicesData: ServiceData[] = [
       { question: 'How many plugins will our store actually need?', answer: 'Far fewer than most existing WooCommerce sites have - usually 10 to 15 well-chosen, well-maintained plugins covering genuine needs, with custom code handling anything a plugin would otherwise do redundantly or poorly.' },
       { question: 'Do you handle ongoing updates and security after launch?', answer: 'Yes - ongoing maintenance packages cover scheduled updates, security monitoring, and backups, since self-hosted WordPress requires active maintenance in a way Shopify doesn\'t.' },
     ],
-    metaTitle: 'WooCommerce Development Services | Vareweb',
-    metaDesc: 'Custom WooCommerce development with clean plugin architecture, optimized hosting, and ongoing maintenance. WordPress eCommerce done right.',
+    metaTitle: 'WooCommerce Website Development Services - Vareweb',
+    metaDesc: 'Vareweb provides WooCommerce website development services with custom themes, lean plugin stacks, secure integrations and performance-focused builds.',
   },
 
   // 20 ── Shopify Development
@@ -715,11 +715,11 @@ export const servicesData: ServiceData[] = [
       { question: 'Why is our current Shopify store so slow?', answer: 'In our experience, it\'s almost always app bloat - too many apps each injecting their own scripts - combined with a theme that\'s been patched past what it was built to handle. A theme and app audit usually identifies the specific cause quickly.' },
       { question: 'Can you fully customize our checkout?', answer: 'On standard Shopify, checkout customization is genuinely limited by the platform - we won\'t promise changes that aren\'t actually possible. On Shopify Plus, checkout.liquid and checkout extensibility open up significantly more customization, which we can scope if that level of control matters to your business.' },
       { question: 'Can you migrate us from WooCommerce to Shopify?', answer: 'Yes. We handle full product, customer, and content migration along with redirect mapping to protect your existing SEO rankings through the transition.' },
-      { question: 'How many apps will our store actually need?', answer: 'Far fewer than most existing Shopify stores have. We typically consolidate to 6–10 well-chosen apps, with lightweight custom code handling anything an app would otherwise do poorly or redundantly.' },
+      { question: 'How many apps will our store actually need?', answer: 'Far fewer than most existing Shopify stores have. We typically consolidate to 6-10 well-chosen apps, with lightweight custom code handling anything an app would otherwise do poorly or redundantly.' },
       { question: 'Do you handle ongoing theme and app maintenance?', answer: 'Yes - ongoing maintenance packages cover theme updates, app compatibility monitoring, and performance checks, since even Shopify\'s managed platform requires active theme-level care.' },
     ],
-    metaTitle: 'Shopify Development Services | Vareweb',
-    metaDesc: 'Custom Shopify and Shopify Plus development with clean Liquid themes, app consolidation, and Online Store 2.0 architecture.',
+    metaTitle: 'Shopify Development Services for Scalable Stores  - Vareweb',
+    metaDesc: 'Vareweb provides Shopify development services, including custom store design, theme development, app integrations, migrations and performance optimization.',
   },
 
   // 21 ── Local SEO
@@ -757,7 +757,7 @@ export const servicesData: ServiceData[] = [
       { question: 'Can you help with reviews, or just rankings?', answer: 'Both - we build a consistent review generation system and help with response management, since review volume and recency are direct local ranking factors, not just a reputation nice-to-have. We never generate fake reviews or pay for them.' },
       { question: 'Does this work for any industry?', answer: 'Yes - local SEO fundamentals apply across industries, though execution details vary. We tailor category selection, content, and citation strategy to your specific business type rather than running an identical playbook for every client.' },
     ],
-    metaTitle: 'Local SEO Services | Vareweb',
-    metaDesc: 'Local SEO with Google Business Profile management, citation building, location pages, and map-pack visibility for single and multi-location businesses.',
+    metaTitle: 'Local SEO Services to Rank Higher on Google Maps - Vareweb',
+    metaDesc: 'Vareweb provides local SEO services, Google Business Profile optimization and citation management to improve map rankings and attract more local customers.',
   },
 ];

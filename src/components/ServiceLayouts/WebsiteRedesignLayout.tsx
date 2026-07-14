@@ -115,7 +115,7 @@ export default function WebsiteRedesignLayout({ service }: { service: ServiceDat
                 </span>
               </div>
               <h1 className="wr-fade text-[clamp(2rem,4vw,3rem)] font-black text-black dark:text-white leading-[1.08] mb-8">
-                Your Site Still &ldquo;Works.&rdquo; <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light">Our Website Redesign Services Fix What It&apos;s Actually Costing You.</span>
+                Your Site Still "Works." <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light">Our Website Redesign Services Fix What It&apos;s Actually Costing You.</span>
               </h1>
               <p className="wr-fade text-black/60 dark:text-white/45 text-lg leading-[1.75] mb-10 max-w-[520px]">
                 A professional website redesign built around what&apos;s actually losing you conversions and visibility - including the AI-search shift that has quietly made a lot of 2020-era sites invisible to how people search in 2026. Vareweb delivers website redesigning services for businesses in Dallas and across Texas and the USA, with zero average SEO equity lost across 110+ redesigns.
@@ -194,7 +194,7 @@ export default function WebsiteRedesignLayout({ service }: { service: ServiceDat
             <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">The Six Reasons <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Businesses Finally Redesign</span></h2>
           </div>
           <div className="wr-fade rounded-xl border-l-2 border-vare-purple/30 bg-gray-100 dark:bg-white/[0.03] p-5 mb-10 max-w-2xl">
-            <p className="text-black/75 dark:text-white/65 text-base leading-[1.7]">Most businesses delay a website redesign service far longer than they should - usually because the site technically &ldquo;still works&rdquo; while quietly losing conversions, visibility, and credibility in ways that are easy to ignore until a competitor&apos;s site makes the gap obvious.</p>
+            <p className="text-black/75 dark:text-white/65 text-base leading-[1.7]">Most businesses delay a website redesign service far longer than they should - usually because the site technically "still works" while quietly losing conversions, visibility, and credibility in ways that are easy to ignore until a competitor&apos;s site makes the gap obvious.</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {[

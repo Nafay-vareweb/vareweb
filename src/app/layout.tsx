@@ -7,9 +7,8 @@ import { ThemeProvider } from "@/components/theme-provider";
 import CustomCursor from "@/components/CustomCursor";
 import Footer from "@/components/Footer";
 import ScrollToTop from "@/components/ScrollToTop";
-import { SpeedInsights } from "@vercel/speed-insights/next"
-import { Analytics } from "@vercel/analytics/next"
-
+import { SpeedInsights } from "@vercel/speed-insights/next";
+import { Analytics } from "@vercel/analytics/next";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -24,26 +23,41 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
+const metaTitle =
+  "Web Design, Digital Marketing & GoHighLevel Agency | Vareweb";
+
+const metaDescription =
+  "Vareweb builds conversion-focused websites, digital marketing campaigns and GoHighLevel automation systems that attract leads and support business growth.";
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://Vareweb.com"),
+  metadataBase: new URL("https://vareweb.com"),
+
   title: {
-    default: "Vareweb - Digital Agency | Dallas, TX",
+    default: metaTitle,
     template: "%s | Vareweb",
   },
-  description:
-    "Award-winning digital agency in Dallas delivering creative branding, stunning websites, SEO, eCommerce, and automated growth solutions that drive real results.",
-  authors: [{ name: "Vareweb", url: "https://Vareweb.com" }],
+
+  description: metaDescription,
+
+  authors: [
+    {
+      name: "Vareweb",
+      url: "https://vareweb.com",
+    },
+  ],
+
   creator: "Vareweb",
   publisher: "Vareweb",
+
   icons: {
     icon: "/logo.png",
     apple: "/logo.png",
   },
+
   openGraph: {
-    title: "Vareweb - Premium Web Design & Digital Agency | Dallas, TX",
-    description:
-      "Award-winning digital agency in Dallas delivering creative branding, stunning websites, SEO, and automated growth solutions.",
-    url: "https://Vareweb.com",
+    title: metaTitle,
+    description: metaDescription,
+    url: "https://vareweb.com",
     siteName: "Vareweb",
     type: "website",
     locale: "en_US",
@@ -52,16 +66,18 @@ export const metadata: Metadata = {
         url: "/Vareweb-logo.png",
         width: 1200,
         height: 630,
-        alt: "Vareweb - Premium Web Design & Digital Agency",
+        alt: "Vareweb Web Design, Digital Marketing and GoHighLevel Agency",
       },
     ],
   },
+
   twitter: {
     card: "summary_large_image",
-    title: "Vareweb - Premium Web Design & Digital Agency",
-    description:
-      "Award-winning digital agency delivering creative branding, stunning websites, and automated growth solutions.",
+    title: metaTitle,
+    description: metaDescription,
+    images: ["/Vareweb-logo.png"],
   },
+
   robots: {
     index: false,
     follow: false,
@@ -73,26 +89,31 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
+
   alternates: {
-    canonical: "https://Vareweb.com",
+    canonical: "https://vareweb.com",
   },
 };
 
 const organizationSchema = {
   "@context": "https://schema.org",
   "@type": ["LocalBusiness", "ProfessionalService"],
-  "@id": "https://Vareweb.com/#organization",
+  "@id": "https://vareweb.com/#organization",
+
   name: "Vareweb",
-  url: "https://Vareweb.com",
+  url: "https://vareweb.com",
+
   logo: {
     "@type": "ImageObject",
-    url: "https://Vareweb.com/logo.png",
+    url: "https://vareweb.com/logo.png",
     width: 200,
     height: 60,
   },
-  image: "https://Vareweb.com/Vareweb-logo.png",
-  description:
-    "Award-winning digital agency in Dallas delivering creative branding, stunning websites, SEO, eCommerce, and automated growth solutions that drive real results.",
+
+  image: "https://vareweb.com/Vareweb-logo.png",
+
+  description: metaDescription,
+
   address: {
     "@type": "PostalAddress",
     streetAddress: "5400 Preston Oaks Rd",
@@ -101,46 +122,114 @@ const organizationSchema = {
     postalCode: "75254",
     addressCountry: "US",
   },
+
   geo: {
     "@type": "GeoCoordinates",
     latitude: 32.9483,
     longitude: -96.8306,
   },
+
   telephone: "+14694666031",
-  email: "contact@Vareweb.com",
+  email: "contact@vareweb.com",
+
   sameAs: [
     "https://instagram.com/Vareweb",
     "https://linkedin.com/company/Vareweb",
     "https://facebook.com/Vareweb",
     "https://twitter.com/Vareweb",
   ],
+
   priceRange: "$$",
+
   openingHoursSpecification: [
     {
       "@type": "OpeningHoursSpecification",
-      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      dayOfWeek: [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+      ],
       opens: "09:00",
       closes: "18:00",
     },
   ],
+
   areaServed: [
-    { "@type": "Country", name: "United States" },
-    { "@type": "AdministrativeArea", name: "Worldwide" },
+    {
+      "@type": "Country",
+      name: "United States",
+    },
+    {
+      "@type": "AdministrativeArea",
+      name: "Worldwide",
+    },
   ],
+
   hasOfferCatalog: {
     "@type": "OfferCatalog",
-    name: "Digital Services",
+    name: "Web Design, Digital Marketing and Automation Services",
     itemListElement: [
-      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Custom Web Design" } },
-      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Search Engine Optimization" } },
-      { "@type": "Offer", itemOffered: { "@type": "Service", name: "eCommerce Development" } },
-      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Mobile App Development" } },
-      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Brand Identity Design" } },
-      { "@type": "Offer", itemOffered: { "@type": "Service", name: "GoHighLevel Automation" } },
+      {
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: "Custom Web Design",
+        },
+      },
+      {
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: "Digital Marketing",
+        },
+      },
+      {
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: "Search Engine Optimization",
+        },
+      },
+      {
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: "eCommerce Development",
+        },
+      },
+      {
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: "Mobile App Development",
+        },
+      },
+      {
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: "Brand Identity Design",
+        },
+      },
+      {
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: "GoHighLevel Automation",
+        },
+      },
     ],
   },
-  foundingDate: "2020",
-  numberOfEmployees: { "@type": "QuantitativeValue", value: 50 },
+
+  foundingDate: "2022",
+
+  numberOfEmployees: {
+    "@type": "QuantitativeValue",
+    value: 50,
+  },
+
   aggregateRating: {
     "@type": "AggregateRating",
     ratingValue: "4.9",
@@ -153,16 +242,24 @@ const organizationSchema = {
 const websiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  "@id": "https://Vareweb.com/#website",
+  "@id": "https://vareweb.com/#website",
+
   name: "Vareweb",
-  url: "https://Vareweb.com",
-  description: "Award-winning digital agency in Dallas delivering creative branding, stunning websites, and automated growth solutions.",
-  publisher: { "@id": "https://Vareweb.com/#organization" },
+  alternateName: "Vareweb Digital Agency",
+  url: "https://vareweb.com",
+
+  description: metaDescription,
+
+  publisher: {
+    "@id": "https://vareweb.com/#organization",
+  },
+
   potentialAction: {
     "@type": "SearchAction",
     target: {
       "@type": "EntryPoint",
-      urlTemplate: "https://Vareweb.com/blog?search={search_term_string}",
+      urlTemplate:
+        "https://vareweb.com/blog?search={search_term_string}",
     },
     "query-input": "required name=search_term_string",
   },
@@ -176,20 +273,39 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link rel="dns-prefetch" href="https://widgets.leadconnectorhq.com" />
-        <script
-          dangerouslySetInnerHTML={{ __html: `document.documentElement.classList.add('js-ready')` }}
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
         />
+
+        <link
+          rel="dns-prefetch"
+          href="https://widgets.leadconnectorhq.com"
+        />
+
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "document.documentElement.classList.add('js-ready')",
+          }}
+        />
+
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(organizationSchema),
+          }}
         />
+
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(websiteSchema),
+          }}
         />
       </head>
+
       <body
         className={`${inter.variable} ${jetbrainsMono.variable} antialiased bg-background text-foreground`}
       >
@@ -200,19 +316,22 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           <ScrollToTop />
+
           {children}
+
           <Footer />
           <CustomCursor />
           <Toaster />
           <SpeedInsights />
         </ThemeProvider>
+
         <Script
           src="https://widgets.leadconnectorhq.com/loader.js"
           data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js"
           data-widget-id="69baf7cf88f7833fffd22a37"
           strategy="afterInteractive"
         />
-        <SpeedInsights />
+
         <Analytics />
       </body>
     </html>
