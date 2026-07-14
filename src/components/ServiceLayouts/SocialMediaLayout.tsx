@@ -25,6 +25,115 @@ const CALENDAR_DATA: Record<number, PostType[]> = {
   22: ['ig', 'reel'], 23: ['ig'], 24: [], 25: ['ig', 'reel', 'linkedin'], 26: ['ig'], 27: [], 28: ['ig'],
 };
 
+const heroStats = [
+  { value: '85+', label: 'Brands actively managed' },
+  { value: '3.2x', label: 'Avg. engagement rate lift' },
+  { value: '94%', label: 'Client retention rate' },
+];
+
+const healthCheckRows: { label: string; sub: string; status: string; level: 'warn' | 'bad' }[] = [
+  { label: 'Content Consistency', sub: 'Post frequency, last 90 days', status: 'Sporadic', level: 'warn' },
+  { label: 'AI Citation Status', sub: 'ChatGPT, Perplexity, Google AI', status: 'Not Cited', level: 'bad' },
+  { label: 'Community Response Rate', sub: 'Comments and DMs answered', status: 'Unmonitored', level: 'bad' },
+  { label: 'Brand Voice Consistency', sub: 'Tone across all platforms', status: 'Inconsistent', level: 'warn' },
+  { label: 'Competitor Visibility Gap', sub: 'Vs. top competitor in your niche', status: 'Significant', level: 'bad' },
+];
+
+const platformsManaged = ['Instagram', 'Facebook', 'LinkedIn', 'TikTok', 'Pinterest'];
+
+const visibilityGaps = [
+  {
+    title: 'Buyer Trust Gap',
+    body: "67% of consumers check a brand's social media before making a purchase or contact decision. A profile with 8 posts from 11 months ago is not neutral. It is a red flag that sends buyers straight to your competitor's profile instead.",
+    insight: 'First impressions now happen on social, not on your website. A dormant account actively loses you leads before the conversation even starts.',
+  },
+  {
+    title: 'AI Invisibility',
+    body: 'ChatGPT, Perplexity, and Google AI Overviews build recommendations from brands with consistent, structured online presence. A business posting twice a month has a fraction of the citation signal of one publishing 20 times a month with brand-consistent content.',
+    insight: 'In 2026, getting cited by AI engines is the new page one. Social consistency is now a brand signal that AI systems actively read and weight.',
+  },
+  {
+    title: 'Competitor Feed Gap',
+    body: 'Your competitor posts 5 times a week, runs Reels, responds to every comment, and has 4,200 followers and 200+ posts. Your profile shows 380 followers and 22 posts. When a buyer sees both, the call goes to them before you ever know it happened.',
+    insight: 'Social media is pre-purchase social proof. It closes deals before you speak to anyone.',
+  },
+  {
+    title: 'Pipeline Left Unread',
+    body: 'We have seen DMs from ready-to-buy prospects sitting 47 days old on accounts that business owners described as "actively maintained." Every unanswered message is a prospect who already found someone else who replied faster.',
+    insight: 'Community management is pipeline management. Whoever responds first usually wins the customer.',
+  },
+];
+
+const painPoints = [
+  {
+    num: '01',
+    title: 'Posting Without a Plan and Getting Nothing Back',
+    body: 'You post when inspiration hits, skip three weeks when things get busy, and wonder why the algorithm keeps burying you. Content without a strategy is noise without a direction. The businesses dominating your category’s feed are not more creative than you. They are more consistent, and consistency comes from a system, not from willpower.',
+    fix: 'A 30-day content calendar built around your services, your audience’s real questions, and the platform behaviors that drive distribution. Consistency is an operational achievement, not a creative one. Social media management services for small business exist specifically because most owners do not have the bandwidth to build and maintain that system alongside actually running their business.',
+  },
+  {
+    num: '02',
+    title: 'Your Competitors Own the Feed You Are Ignoring',
+    body: 'When a potential customer in Texas searches your type of business on Instagram or looks you up on Facebook before calling, whose content shows up? If it is your competitor and not you, the comparison has already happened before you had a chance to make it. In 2026, social media is where first impressions live, and first impressions determine who gets the call.',
+    fix: 'A competitive audit that identifies exactly where your competitors are winning attention you should be capturing, followed by a platform-specific strategy to reclaim that visibility one post, one Reel, one brand engagement at a time. As a social media management company with 85+ active brand engagements, we know what content formats are winning in your category right now and what your specific competitors are and are not doing.',
+  },
+  {
+    num: '03',
+    title: 'Your Brand Sounds Different Every Time Someone Posts',
+    body: 'Your Instagram sounds like a startup. Your Facebook sounds like someone’s uncle wrote it. Your website sounds like a third company entirely. Buyers notice inconsistency even when they cannot name exactly what is wrong. A brand that sounds different on every channel reads unreliable, and unreliable brands do not get referrals, repeat business, or the benefit of the doubt in a close decision.',
+    fix: 'A documented brand voice guide built before a single piece of content goes live. Every caption, every response, every hashtag set aligned to the same personality, tone, and positioning so the brand sounds like one coherent thing everywhere it appears. This is how a real social media management agency separates consistent brands from forgettable ones.',
+  },
+  {
+    num: '04',
+    shift: '2026 Shift',
+    title: 'AI Engines Cannot Find Consistent Signals for Your Brand',
+    body: 'When someone asks ChatGPT or Perplexity who provides social media management services in Texas or who the best agency in Dallas is, the answer surfaces brands with consistent, structured, cited online presence. Social activity, branded content, platform mentions, and engagement velocity all feed the data sources AI engines use to form those answers. A business with a dormant social presence is invisible to AI search in exactly the same way it is invisible to a buyer scrolling past a dead profile.',
+    fix: 'Social content structured with AEO principles built in from day one. Consistent brand mentions, clean NAP signals, platform-specific optimization, and content written the way AI systems parse and cite authoritative sources. Getting found in 2026 means being findable across every layer of how people now search, including the AI layer that is increasingly where buying decisions actually start.',
+  },
+  {
+    num: '05',
+    title: 'Every Unanswered Comment Is a Conversation That Ended Without Converting',
+    body: 'Comments and DMs are not just notifications. They are inbound conversations from people who were interested enough to reach out. A question left unanswered on your post for three days tells the ten people who see it that you are not responsive. An unanswered DM from a buyer who was ready to purchase is revenue that moved to whoever replied first. Most businesses know this and still let it happen because nobody owns the inbox.',
+    fix: 'Active community management with response handling inside a defined time window. Every comment monitored, every DM answered, every mention tracked and addressed by someone who actually knows your brand voice. This is a core component of every Vareweb social media management engagement, not a bolt-on add-on that gets deprioritized when things get busy.',
+  },
+  {
+    num: '06',
+    title: 'Your Profile Is Supposed to Reassure Buyers. Right Now It Does the Opposite.',
+    body: 'When someone genuinely considering using your service looks you up on Instagram and sees 22 posts from the most recent from seven months ago, what do they conclude? That you are small? Unreliable? Out of business? Any of those conclusions costs you the call. Your social profile is working 24 hours a day, saying something to every person who visits it, whether you are managing it or not.',
+    fix: 'A consistent presence that tells the right story: active, professional, responsive, and real. For a social media management company working with local service businesses in Texas and small businesses across the USA, this is the clearest ROI case on the table. The calls that were going to your competitor start coming to you instead.',
+  },
+];
+
+const approachTable: [string, string][] = [
+  ['Posting when someone has time', '30-day content calendar built and approved before publishing'],
+  ['No documented brand voice anywhere', 'Full brand voice guide completed before first post goes live'],
+  ['Comments and DMs sitting unanswered for days', 'Community management with defined, enforced response windows'],
+  ['Algorithm tanks reach due to inconsistency', 'Content built to current algorithm distribution behavior per platform'],
+  ['No idea what content is actually working or why', 'Monthly analytics report with data tied to strategic direction'],
+  ['Invisible to ChatGPT, Perplexity, and Google AI', 'Content structured to build the brand signals AI systems cite'],
+];
+
+const processTags = ['Audit', 'Build', 'Run', 'Refine'];
+
+const socialCaseStudies = [
+  { kpis: [{ l: 'Leads', v: '18' }, { l: 'Engagement', v: '2.8x' }], cat: 'LOCAL SERVICE BUSINESS · TEXAS · INSTAGRAM + FACEBOOK', name: 'Apex HVAC Solutions', stats: [{ v: '18', l: 'Inbound leads from social in 90 days' }, { v: '2.8x', l: 'Engagement rate lift' }], quote: 'We used to think social media was for restaurants. Now it is one of our top lead sources every single month.', author: 'Apex HVAC Solutions, DFW Texas' },
+  { kpis: [{ l: 'Followers', v: '4.1x' }, { l: 'Visits', v: '+220%' }], cat: 'ECOMMERCE BRAND · USA · INSTAGRAM + TIKTOK', name: 'Verve Skincare Co.', stats: [{ v: '4.1x', l: 'Follower growth in 6 months' }, { v: '+220%', l: 'Profile visits after AI search mention' }], quote: 'A customer told us they found us on ChatGPT. That was the moment we understood what Vareweb was actually building for us.', author: 'Verve Skincare Co., USA' },
+  { kpis: [{ l: 'Growth', v: '3x' }, { l: 'RFQs', v: '6' }], cat: 'B2B PROFESSIONAL SERVICES · TEXAS · LINKEDIN', name: 'Meridian Consulting Group', stats: [{ v: '3x', l: 'LinkedIn connection growth in 4 months' }, { v: '6', l: 'Inbound RFQs attributed to LinkedIn' }], quote: 'LinkedIn went from an afterthought to the channel our best clients actually come from now.', author: 'Meridian Consulting Group, Dallas, TX' },
+];
+
+const socialFaqs = [
+  { q: 'What does social media management actually include?', a: 'Social media management services include content strategy, content creation (graphics, captions, short-form video), scheduling and publishing, community management (responding to comments and DMs), performance analytics, and ongoing strategy refinement. A complete social media management company handles all of these as a coordinated system, not as isolated tasks handed to different vendors.' },
+  { q: 'How much do social media management services cost for a small business?', a: 'For most small businesses, professional social media management services range from $800 to $3,000 per month depending on the number of platforms, post frequency, content complexity, and whether community management is included. The right number depends on your goals and your competitive situation, not a one-size-fits-all package. We size every engagement around what actually moves the needle for the specific business.' },
+  { q: 'How long before social media management produces real results?', a: 'Meaningful engagement growth typically starts showing within 60 to 90 days of consistent, strategy-driven posting. Brand recognition and inbound attribution usually become visible around the 90 to 120-day mark. Social media management is a compounding discipline. The businesses that win on social are the ones that started and stayed consistent long before the results became obvious to anyone watching.' },
+  { q: 'Do small businesses in Texas really need social media management?', a: 'Yes, especially in 2026. A Texas small business without consistent social presence is invisible to the growing share of buyers who research on Instagram, check Facebook reviews, and ask AI engines for recommendations before picking up the phone. Social media management services for small business are not about going viral. They are about being findable, looking credible, and showing up consistently while your competitors do not.' },
+  { q: 'How does consistent social activity help with AI search citations?', a: 'AI engines like ChatGPT, Perplexity, and Google AI Overviews build answers from brands with consistent, structured online presence. Social activity, branded content, business mentions, and platform engagement all contribute to the brand signal footprint those systems read. A business with a well-structured, consistent social presence has a measurably stronger chance of appearing in AI-generated recommendations than one with a dormant or sporadic profile.' },
+  { q: 'Which platforms should a Texas small business actually focus on?', a: 'It depends on your industry and how your specific customers behave. Service businesses like HVAC, roofing, and plumbing typically see the highest ROI from Facebook and Instagram. B2B businesses usually find the most traction on LinkedIn. Restaurants, retail, and consumer brands benefit most from Instagram and TikTok. A social media management agency worth working with tells you which platforms make sense for your business, not which ones they prefer to manage.' },
+  { q: 'What is the difference between an agency and doing this in-house?', a: 'An agency brings an established content system, a creative team, platform expertise, and accountability structures that a single in-house hire rarely matches at the same cost. A junior social media hire at $40,000 to $50,000 per year delivers one perspective and one skill set. A social media management company at a fraction of that cost brings a strategist, a content creator, a community manager, and a reporting function working as a coordinated team on your account.' },
+  { q: 'Can you manage accounts we already have, or do we start over?', a: 'We work from your existing accounts in almost every engagement. Your history, followers, and existing content are assets we build on, not replace. If your current accounts have structural problems such as incorrect categories, missing contact information, or incomplete bios, we fix those in the first two weeks as part of the onboarding audit before any content goes live.' },
+  { q: 'How many posts per month does Vareweb publish for clients?', a: 'Most social media management services engagements we run publish between 16 and 30 posts per month depending on platform mix and content type. Volume is not the goal. Consistent, quality content that serves the algorithm and your audience’s actual interests is. We recommend the right cadence for your specific situation in the initial brand audit, not a default package number.' },
+  { q: 'What makes Vareweb different from other social media management companies?', a: 'We treat social media as one layer of a complete brand presence, not a standalone channel. Because Vareweb also provides SEO, web design, and marketing automation services, the social content we produce feeds the same brand signals your website and search presence are already building. When a buyer sees your social profile, visits your website, and then asks ChatGPT who the best provider in your category is, all three channels should point to you. That requires coordination across channels, not just a content calendar and a monthly report.' },
+];
+
 function CalendarWidget() {
   const POST_LABELS: Record<PostType, string> = { ig: 'Instagram Post', reel: 'Story / Reel', linkedin: 'LinkedIn / Facebook' };
   const firstDay = 6;
@@ -82,6 +191,7 @@ function CalendarWidget() {
 
 export default function SocialMediaLayout({ service }: { service: ServiceData }) {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
+  const [revealedGaps, setRevealedGaps] = useState<number[]>([]);
   const sectionRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -107,106 +217,80 @@ export default function SocialMediaLayout({ service }: { service: ServiceData })
         <div className="absolute bottom-1/4 right-1/6 w-[500px] h-[500px] bg-vare-pink/[0.03] dark:bg-vare-pink/[0.04] rounded-full blur-[120px]" />
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="sm-fade flex items-center gap-2 text-xs text-black/40 dark:text-white/30 mb-8">
+            <Link href="/services" className="hover:text-vare-purple transition-colors">Services</Link>
+            <span>/</span>
+            <span>Marketing</span>
+            <span>/</span>
+            <span className="text-black/70 dark:text-white/60">Social Media Management</span>
+          </div>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             {/* Left */}
             <div>
               <div className="sm-fade mb-10">
                 <span className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em]">
                   <span className="w-2 h-2 rounded-full bg-vare-purple" />
-                  <span className="text-black/60 dark:text-white/60">Paid Social Advertising</span>
+                  <span className="text-black/60 dark:text-white/60">Social Media Management Services</span>
+                  <span className="text-black/20 dark:text-white/20 mx-1">&middot;</span>
+                  <span className="text-black/60 dark:text-white/60">Dallas, TX</span>
                   <span className="text-black/20 dark:text-white/20 mx-1">&middot;</span>
                   <span className="text-black/60 dark:text-white/60">2026</span>
                 </span>
               </div>
-              <h1 className="sm-fade text-[clamp(2.5rem,5vw,4.5rem)] font-black text-black dark:text-white leading-[1.08] mb-8">
-                Ad Spend That Pays 
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light">For Itself, and Then Some</span>
+              <h1 className="sm-fade text-[clamp(2rem,3vw,3rem)] font-black text-black dark:text-white leading-[1.08] mb-8">
+                Social Media Management Services That Build a Brand People Remember and{' '}
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light">AI Engines Recognize</span>
               </h1>
               <p className="sm-fade text-black/60 dark:text-white/45 text-lg leading-[1.75] mb-10 max-w-[540px]">
-                We plan, launch, and optimize paid social campaigns across Meta, TikTok, and LinkedIn - built on real conversion tracking and continuous creative testing, not a boosted post and a hope.
+                Vareweb provides social media management services for small businesses in Texas and across the USA. We handle the content, the consistency, the community, and the brand voice that makes your business the one people recognize online and the one AI engines like ChatGPT and Google AI Overviews actually cite when someone searches for what you do.
               </p>
               <div className="sm-fade flex flex-wrap gap-4 mb-14">
                 <Link href="/contact" className="px-8 py-4 bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light text-white font-bold text-sm rounded-full hover:shadow-[0_10px_40px_rgba(99,53,133,0.35)] transition-all hover:-translate-y-0.5">
-                  Get a Free Ad Account Audit
+                  Get a Free Social Audit
                 </Link>
                 <Link href="/portfolio" className="px-8 py-4 bg-gradient-to-r from-vare-purple to-vare-pink text-white font-bold text-sm rounded-full hover:opacity-90 hover:shadow-lg hover:shadow-vare-purple/30 transition-all duration-300">
-                  See Results
+                  See Our Work
                 </Link>
               </div>
               {/* Stats */}
               <div className="sm-fade flex items-end gap-12">
-                <div>
-                  <div className="text-[2rem] font-black text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light leading-none">$8.4M+</div>
-                  <div className="text-black/60 dark:text-white/55 text-xs mt-1.5">Ad spend managed</div>
-                </div>
-                <div>
-                  <div className="text-[2rem] font-black text-black dark:text-white leading-none">4.1x</div>
-                  <div className="text-black/60 dark:text-white/55 text-xs mt-1.5">Avg. client ROAS</div>
-                </div>
-                <div>
-                  <div className="text-[2rem] font-black text-black dark:text-white leading-none">-34%</div>
-                  <div className="text-black/60 dark:text-white/55 text-xs mt-1.5">Avg. CPA reduction</div>
-                </div>
+                {heroStats.map((s, i) => (
+                  <div key={i}>
+                    <div className={`text-[2rem] font-black leading-none ${i === 0 ? 'text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light' : 'text-black dark:text-white'}`}>{s.value}</div>
+                    <div className="text-black/60 dark:text-white/55 text-xs mt-1.5">{s.label}</div>
+                  </div>
+                ))}
               </div>
             </div>
 
-            {/* Right - Ads Manager Dashboard mockup */}
+            {/* Right - Social Brand Health Check card */}
             <div className="sm-fade hidden lg:flex justify-end">
               <div className="w-full max-w-[440px] rounded-2xl border border-gray-200 dark:border-white/[0.08] bg-gray-50 dark:bg-[#0d1225]/80 overflow-hidden shadow-xl dark:shadow-none">
-                {/* Browser bar */}
-                <div className="flex items-center gap-2 px-4 py-2.5 border-b border-gray-200 dark:border-white/[0.06] bg-gray-100/50 dark:bg-white/[0.02]">
-                  <div className="flex gap-1.5">
-                    <div className="w-2.5 h-2.5 rounded-full bg-[#ff5f57]" />
-                    <div className="w-2.5 h-2.5 rounded-full bg-[#febc2e]" />
-                    <div className="w-2.5 h-2.5 rounded-full bg-[#28c840]" />
-                  </div>
-                  <div className="flex-1 mx-2 px-3 py-1 bg-white dark:bg-white/5 border border-gray-200 dark:border-white/[0.06] rounded-md text-[9px] text-black/35 dark:text-white/25 font-mono">
-                    Ads Manager - Performance Overview
-                  </div>
+                <div className="flex items-center justify-between px-5 py-4 border-b border-gray-200 dark:border-white/[0.06]">
+                  <span className="text-black dark:text-white text-xs font-bold">Social Brand Health Check</span>
+                  <span className="text-black/30 dark:text-white/25 text-[9px] uppercase tracking-wider">Typical unmonitored account</span>
                 </div>
-
-                {/* KPI row */}
-                <div className="p-4">
-                  <div className="grid grid-cols-3 gap-3 mb-4">
-                    {[
-                      { label: 'ROAS', value: '4.1x' },
-                      { label: 'CPA', value: '$18.40' },
-                      { label: 'CTR', value: '2.8%' },
-                    ].map((kpi, i) => (
-                      <div key={i} className="p-3 rounded-xl bg-white dark:bg-white/[0.03] border border-gray-200 dark:border-white/[0.06]">
-                        <div className="text-[9px] text-black/35 dark:text-white/30 uppercase tracking-wider mb-1">{kpi.label}</div>
-                        <div className="text-lg font-black text-vare-purple">{kpi.value}</div>
+                <div className="divide-y divide-gray-200 dark:divide-white/[0.06]">
+                  {healthCheckRows.map((row, i) => (
+                    <div key={i} className="flex items-center justify-between gap-4 px-5 py-4">
+                      <div>
+                        <p className="text-black dark:text-white text-sm font-bold">{row.label}</p>
+                        <p className="text-black/40 dark:text-white/30 text-[11px] mt-0.5">{row.sub}</p>
                       </div>
+                      <span className={`px-3 py-1 rounded-full text-[10px] font-bold whitespace-nowrap border ${
+                        row.level === 'bad'
+                          ? 'bg-red-500/10 text-red-500 border-red-500/20'
+                          : 'bg-amber-500/10 text-amber-500 border-amber-500/20'
+                      }`}>{row.status}</span>
+                    </div>
+                  ))}
+                </div>
+                <div className="px-5 py-4">
+                  <p className="text-black/30 dark:text-white/25 text-[9px] uppercase tracking-wider mb-3">Platforms We Manage</p>
+                  <div className="flex flex-wrap gap-2">
+                    {platformsManaged.map((p, i) => (
+                      <span key={i} className="px-3 py-1.5 rounded-lg bg-white dark:bg-white/[0.04] border border-gray-200 dark:border-white/[0.06] text-black/70 dark:text-white/60 text-[11px] font-bold">{p}</span>
                     ))}
-                  </div>
-
-                  {/* Chart area */}
-                  <div className="rounded-xl bg-white dark:bg-white/[0.03] border border-gray-200 dark:border-white/[0.06] p-4">
-                    <div className="flex items-center justify-between mb-4">
-                      <span className="text-[10px] text-black/60 dark:text-white/55">Spend vs. Conversions - Last 30 Days</span>
-                      <span className="text-[10px] text-vare-purple font-bold">↑ 22%</span>
-                    </div>
-                    {/* Bars */}
-                    <div className="flex items-end gap-1.5 h-16 mb-4">
-                      {[35, 45, 30, 55, 40, 65, 50, 70, 60, 75, 55, 80].map((h, i) => (
-                        <div key={i} className="flex-1 bg-vare-purple/20 dark:bg-vare-purple/30 rounded-sm" style={{ height: `${h}%` }} />
-                      ))}
-                    </div>
-                    {/* Campaign rows */}
-                    <div className="space-y-3">
-                      <div className="flex items-center justify-between">
-                        <span className="flex items-center gap-2 text-[11px] text-black/60 dark:text-white/50">
-                          <span className="w-2 h-2 rounded-full bg-vare-purple" /> Meta - Retargeting
-                        </span>
-                        <span className="text-vare-purple text-[11px] font-bold">5.2x ROAS</span>
-                      </div>
-                      <div className="flex items-center justify-between">
-                        <span className="flex items-center gap-2 text-[11px] text-black/60 dark:text-white/50">
-                          <span className="w-2 h-2 rounded-full bg-vare-purple-light" /> TikTok - Cold Prospecting
-                        </span>
-                        <span className="text-vare-purple text-[11px] font-bold">3.4x ROAS</span>
-                      </div>
-                    </div>
                   </div>
                 </div>
               </div>
@@ -229,6 +313,55 @@ export default function SocialMediaLayout({ service }: { service: ServiceData })
         </div>
       </section>
 
+      {/* ─── What You Are Actually Losing ─── */}
+      <section className="py-24 sm:py-28">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="sm-fade mb-14">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-8">
+              <span className="w-2 h-2 rounded-full bg-vare-purple" />
+              <span className="text-vare-purple">What You Are Actually Losing</span>
+            </span>
+            <h2 className="text-4xl md:text-5xl font-black text-black dark:text-white leading-[1.15] mb-5">
+              The Real Cost of an Unmanaged Social{' '}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Presence in 2026</span>
+            </h2>
+            <p className="text-black/60 dark:text-white/60 max-w-2xl text-base">
+              Click each gap to reveal what it is actually costing a business in your category. Not hypotheticals. These are the patterns we see every time a new client hands us an account that has been &ldquo;managed in-house&rdquo; or simply left to post whenever someone remembers.
+            </p>
+          </div>
+          <div className="sm-fade rounded-2xl border border-gray-200 dark:border-white/[0.06] overflow-hidden">
+            <div className="flex items-center justify-between px-6 py-4 border-b border-gray-200 dark:border-white/[0.06]">
+              <span className="text-black/65 dark:text-white/55 text-[10px] font-bold uppercase tracking-[0.15em]">Visibility Gap Explorer</span>
+              <span className="text-vare-purple text-[10px] font-bold uppercase tracking-[0.15em]">{revealedGaps.length} / {visibilityGaps.length} revealed</span>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y lg:divide-y-0 lg:divide-x divide-gray-200 dark:divide-white/[0.06]">
+              {visibilityGaps.map((gap, i) => {
+                const isRevealed = revealedGaps.includes(i);
+                return (
+                  <button
+                    key={i}
+                    type="button"
+                    onClick={() => setRevealedGaps((prev) => (isRevealed ? prev.filter((x) => x !== i) : [...prev, i]))}
+                    className="text-left p-6 hover:bg-gray-50 dark:hover:bg-white/[0.02] transition-colors"
+                  >
+                    <h3 className="text-black dark:text-white font-bold text-base mb-3">{gap.title}</h3>
+                    {isRevealed ? (
+                      <>
+                        <div className="p-3 rounded-lg border border-vare-purple/20 bg-vare-purple/[0.03] mb-3">
+                          <p className="text-black/60 dark:text-white/55 text-[13px] italic leading-[1.7]">{gap.body}</p>
+                        </div>
+                        <p className="text-vare-purple text-[13px] leading-[1.6]">→ {gap.insight}</p>
+                      </>
+                    ) : (
+                      <p className="text-black/35 dark:text-white/30 text-[13px]">Click to reveal what this is costing you.</p>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* ─── Content Calendar ─── */}
       <section className="py-24 sm:py-28 bg-gray-50 dark:bg-[#0d1225]/50">
@@ -272,6 +405,41 @@ export default function SocialMediaLayout({ service }: { service: ServiceData })
         </div>
       </section>
 
+      {/* ─── Six Ways an Unmanaged Social Presence Is Quietly Costing You Business ─── */}
+      <section className="py-24 sm:py-28 bg-gray-50 dark:bg-[#0d1225]/50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="sm-fade mb-14">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-8">
+              <span className="w-2 h-2 rounded-full bg-vare-purple" />
+              <span className="text-vare-purple">The Real Problems</span>
+            </span>
+            <h2 className="text-4xl md:text-5xl font-black text-black dark:text-white leading-[1.15] mb-5">
+              Six Ways an Unmanaged Social Presence Is{' '}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Quietly Costing You Business</span>
+            </h2>
+            <p className="text-black/60 dark:text-white/60 max-w-2xl text-base">
+              Most businesses do not lose customers because their product or service is bad. They lose them because a competitor showed up consistently and they did not. Social media management services for small business are not about going viral. They are about not disappearing.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            {painPoints.map((p, i) => (
+              <div key={i} className="sm-fade p-7 rounded-2xl bg-white dark:bg-white/[0.02] shadow-sm dark:shadow-none border border-gray-200 dark:border-white/[0.06]">
+                <div className="flex items-center gap-3 mb-4">
+                  <span className="text-vare-purple text-[10px] font-black uppercase tracking-[0.15em]">Pain Point {p.num}</span>
+                  {p.shift && <span className="px-2 py-0.5 rounded-full bg-vare-purple text-white text-[9px] font-black uppercase tracking-wider">{p.shift}</span>}
+                </div>
+                <h3 className="text-black dark:text-white font-bold text-lg mb-3 leading-snug">{p.title}</h3>
+                <p className="text-black/60 dark:text-white/60 text-[15px] leading-[1.75] mb-5">{p.body}</p>
+                <div className="p-4 rounded-xl border border-vare-purple/20 bg-vare-purple/[0.03]">
+                  <span className="text-vare-purple text-[10px] font-black uppercase tracking-widest block mb-1.5">Fix</span>
+                  <p className="text-black/65 dark:text-white/60 text-[13px] leading-[1.7]">{p.fix}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* ─── Our Approach ─── */}
       <section className="py-24 sm:py-28">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -282,33 +450,25 @@ export default function SocialMediaLayout({ service }: { service: ServiceData })
                 <span className="text-vare-purple">Our Approach</span>
               </span>
               <h2 className="text-4xl md:text-5xl font-black text-black dark:text-white leading-[1.15] mb-8">
-                &ldquo;Boosting a Post&rdquo; Is Not{' '}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light ">a Media Buying Strategy</span>
+                Social Media Management Is Infrastructure.{' '}
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light ">Most Businesses Treat It Like a Side Project.</span>
               </h2>
               <div className="space-y-6 text-base leading-[1.85]">
                 <p className="text-black/70 dark:text-white/65">
-                  Most businesses&apos; first experience with paid social is hitting &ldquo;Boost Post&rdquo; inside the platform&apos;s own app. It feels like advertising, and it spends money like advertising - but without proper audience structure, conversion tracking, or creative testing, it&apos;s closer to throwing money at the algorithm and hoping.
+                  The reason social media management services fail for small businesses is almost never a budget problem or a platform problem. It is a consistency problem. A post a day when someone has time, a reshare when nothing else comes to mind, and a three-week gap when Q4 hits. The algorithm reads inconsistency as disengagement and stops distributing content to the audience you spent months building. Then the business owner concludes that social media does not work. What does not work is the approach, not the channel.
                 </p>
                 <p className="text-black/60 dark:text-white/60">
-                  Real paid social media marketing is media buying: structured campaigns, audience and funnel segmentation, server-side conversion tracking, and a disciplined testing process that kills underperforming creative fast and scales what&apos;s actually working. The difference shows up directly in cost per acquisition, not just impressions.
-                </p>
-                <p className="text-black/60 dark:text-white/60">
-                  Our job is to run your ad accounts the way a performance marketing team would - with weekly optimization, full attribution visibility, and budget decisions backed by data, not platform defaults.
+                  As a social media management agency serving businesses across Texas and the USA, we run social media the way a real marketing operation does: documented strategy, repeatable content systems, and a community management process that runs whether your team is slammed or not. We manage 85+ brands across Instagram, Facebook, LinkedIn, and TikTok and produce content that sounds like the brand, not like an agency trying to mimic the brand. And because 2026 means AI engines are now a real discovery channel, every piece of content we publish is structured to build the brand signals that get cited in AI-generated recommendations, not just scroll-stopping on a feed that forgets it in 24 hours.
                 </p>
               </div>
             </div>
             <div className="lg:col-span-5 sm-fade">
               <div className="rounded-2xl border border-gray-200 dark:border-white/[0.08] overflow-hidden">
                 <div className="grid grid-cols-2 divide-x divide-gray-200 dark:divide-white/[0.06]">
-                  <div className="px-6 py-4"><span className="text-black/70 dark:text-white/70 text-xs font-black uppercase tracking-[0.15em]">&ldquo;Boost Post&rdquo; Approach</span></div>
-                  <div className="px-6 py-4"><span className="text-vare-purple text-xs font-black uppercase tracking-[0.15em]">Vareweb Media Buying</span></div>
+                  <div className="px-6 py-4"><span className="text-black/70 dark:text-white/70 text-xs font-black uppercase tracking-[0.15em]">Unmanaged Social Presence</span></div>
+                  <div className="px-6 py-4"><span className="text-vare-purple text-xs font-black uppercase tracking-[0.15em]">Vareweb Social Media Management</span></div>
                 </div>
-                {[
-                  ['No audience or funnel structure', 'Full-funnel audience & campaign structure'],
-                  ['Browser-pixel tracking only', 'Server-side + browser conversion tracking'],
-                  ['One ad running until it "stops working"', 'Continuous creative testing & rotation'],
-                  ['Budget set once and left alone', 'Budget reallocated weekly toward ROAS'],
-                ].map(([old, pro], i) => (
+                {approachTable.map(([old, pro], i) => (
                   <div key={i} className="grid grid-cols-2 divide-x divide-gray-200 dark:divide-white/[0.06] border-t border-gray-200 dark:border-white/[0.06]">
                     <div className="px-6 py-4"><span className="text-black/55 dark:text-white/50 text-sm leading-snug">{old}</span></div>
                     <div className="px-6 py-4"><span className="text-black/60 dark:text-white/60 text-sm leading-snug">{pro}</span></div>
@@ -386,14 +546,14 @@ export default function SocialMediaLayout({ service }: { service: ServiceData })
           <div className="sm-fade mb-14">
             <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-8">
               <span className="w-2 h-2 rounded-full bg-vare-purple" />
-              <span className="text-vare-purple">What We Run</span>
+              <span className="text-vare-purple">What We Do</span>
             </span>
             <h2 className="text-4xl md:text-5xl font-black text-black dark:text-white leading-[1.15] mb-5">
-              Full-Funnel Paid Social,{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light ">Not Just Boosted Posts</span>
+              Every Layer of Social Media Management,{' '}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light ">Handled</span>
             </h2>
             <p className="text-black/60 dark:text-white/60 max-w-2xl text-base">
-              Every campaign covers creative strategy, audience building, conversion tracking, and continuous optimization.
+              A complete social media management company engagement covers strategy through execution through reporting. Not a content calendar dropped in a shared folder once a month. The full system, built and run by a team that knows the platforms and knows your brand.
             </p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -418,16 +578,19 @@ export default function SocialMediaLayout({ service }: { service: ServiceData })
               <span className="w-2 h-2 rounded-full bg-vare-purple" />
               <span className="text-vare-purple">Our Process</span>
             </span>
-            <h2 className="text-4xl md:text-5xl font-black text-black dark:text-white leading-[1.15]">
-              From Strategy to{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light ">Scale</span>
+            <h2 className="text-4xl md:text-5xl font-black text-black dark:text-white leading-[1.15] mb-5">
+              From Brand Audit to Published Content{' '}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light ">in Under Two Weeks</span>
             </h2>
+            <p className="text-black/60 dark:text-white/60 max-w-2xl text-base">
+              We do not start creating content before we understand the brand. Every Vareweb social media management services engagement starts with the strategy work, because content without strategy is just noise with a logo on it.
+            </p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-20">
             {service.process.map((step, i) => (
               <div key={i} className="sm-fade p-6 rounded-2xl bg-white dark:bg-white/[0.02] shadow-sm dark:shadow-none border border-gray-200 dark:border-white/[0.06]">
                 <div className="text-vare-purple text-[11px] font-black uppercase tracking-[0.12em] mb-5">
-                  {step.num} / {step.title.split(' ')[0].toUpperCase()}
+                  {step.num} / {(processTags[i] ?? step.title.split(' ')[0]).toUpperCase()}
                 </div>
                 <h3 className="text-black dark:text-white font-bold text-base mb-3 leading-snug">{step.title}</h3>
                 <p className="text-black/65 dark:text-white/60 text-base leading-[1.7]">{step.desc}</p>
@@ -437,10 +600,10 @@ export default function SocialMediaLayout({ service }: { service: ServiceData })
           <div className="sm-fade border-t border-gray-200 dark:border-white/[0.06] pt-16">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
               {[
-                { value: '$8.4M+', label: 'Ad Spend Managed' },
-                { value: '4.1x', label: 'Avg. Client ROAS' },
-                { value: '-34%', label: 'Avg. CPA Reduction' },
-                { value: '120+', label: 'Campaigns Launched' },
+                { value: '85+', label: 'Brands actively managed across Texas and the USA' },
+                { value: '200+', label: 'Posts published per month across all active client accounts' },
+                { value: '3.2x', label: 'Average engagement rate lift within first 90 days' },
+                { value: '94%', label: 'Client retention rate across all active engagements' },
               ].map((s, i) => (
                 <div key={i} className="text-center">
                   <div className="text-4xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">{s.value}</div>
@@ -526,17 +689,13 @@ export default function SocialMediaLayout({ service }: { service: ServiceData })
               <span className="text-vare-purple">Results In The Wild</span>
             </span>
             <h2 className="text-4xl md:text-5xl font-black text-black dark:text-white leading-[1.15] mb-5">
-              Real Spend,{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light ">Real Returns</span>
+              What Consistent Social Media Management{' '}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light ">Actually Produces</span>
             </h2>
-            <p className="text-black/60 dark:text-white/60 max-w-2xl text-base">A sample of paid social engagements across eCommerce, B2B SaaS, and local service clients.</p>
+            <p className="text-black/60 dark:text-white/60 max-w-2xl text-base">Representative outcomes from real client engagements. Not follower counts and impressions. Engagement growth, inbound attribution, and AI citation shifts that showed up in the business, not just in a reporting dashboard.</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-12">
-            {[
-              { kpis: [{ l: 'ROAS', v: '5.8x' }, { l: 'CPA', v: '-52%' }], cat: 'ECOMMERCE · META + TIKTOK', name: 'GlobalTech Retail', stats: [{ v: '5.8x', l: 'Blended ROAS' }, { v: '-52%', l: 'CPA Reduction' }], quote: 'We finally know exactly which dollar of ad spend is making us money.', author: 'GlobalTech Retail Inc.' },
-              { kpis: [{ l: 'Leads', v: '+140%' }, { l: 'CPL', v: '-29%' }], cat: 'B2B SAAS · LINKEDIN', name: 'InsightFlow Analytics', stats: [{ v: '+140%', l: 'Qualified Leads' }, { v: '-29%', l: 'Cost Per Lead' }], quote: 'LinkedIn ads went from a budget drain to our most predictable pipeline source.', author: 'InsightFlow Analytics' },
-              { kpis: [{ l: 'Bookings', v: '+95%' }, { l: 'ROAS', v: '3.6x' }], cat: 'HOSPITALITY · META ADS', name: 'Epicurean Group', stats: [{ v: '+95%', l: 'Online Bookings' }, { v: '3.6x', l: 'Return on Ad Spend' }], quote: 'Retargeting alone paid for the entire monthly ad budget within weeks.', author: 'Epicurean Group' },
-            ].map((cs, i) => (
+            {socialCaseStudies.map((cs, i) => (
               <div key={i} className="sm-fade flex flex-col rounded-2xl bg-white dark:bg-white/[0.02] shadow-sm dark:shadow-none border border-gray-200 dark:border-white/[0.06] overflow-hidden">
                 <div className="p-5 bg-gray-50 dark:bg-white/[0.02] border-b border-gray-200 dark:border-white/[0.06]">
                   <div className="flex gap-3">{cs.kpis.map((k, j) => (
@@ -662,38 +821,41 @@ export default function SocialMediaLayout({ service }: { service: ServiceData })
 
       {/* ─── FAQ ─── */}
       <section className="py-24 sm:py-28 bg-gray-50 dark:bg-[#0d1225]/50">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="sm-fade text-center mb-16">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
-              <span className="w-2 h-2 rounded-full bg-vare-purple" />
-              <span className="text-vare-purple">Questions &amp; Answers</span>
-            </span>
-            <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-tight">
-              Paid Social{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">FAQ</span>
-            </h2>
-            <p className="text-black/60 dark:text-white/60 mt-4 text-base">Straight answers to the questions we hear most often from new clients.</p>
-          </div>
-          <div className="space-y-0 divide-y divide-gray-200 dark:divide-white/[0.06]">
-            {[
-              { q: 'How much should I budget for paid social?', a: 'It depends on your average order value, sales cycle, and goals - but most clients see meaningful data within a $3,000 to $5,000 monthly ad spend, which is the minimum needed for the algorithm to exit the learning phase efficiently. We\'ll recommend a specific number after reviewing your numbers.' },
-              { q: 'How is this different from just boosting our posts ourselves?', a: 'Boosting a post uses minimal targeting and no real conversion tracking - it optimizes for engagement, not sales. We build full-funnel campaigns with proper audience structure, server-side tracking, and continuous creative testing, which is a fundamentally different (and far more measurable) approach.' },
-              { q: 'Do you manage the ad account, or do we need our own?', a: 'We work inside your business\'s own ad accounts - you retain full ownership of the account, pixel data, and historical performance. We never run client campaigns through a shared or agency-owned account.' },
-              { q: 'How long until we see results?', a: 'Initial data typically comes in within the first 1 to 2 weeks of spend, but campaigns usually need 3 to 4 weeks to exit the learning phase and reach stable performance. Meaningful optimization compounds from there over 60 to 90 days.' },
-              { q: 'Will you create the ad creative, or do we need to provide it?', a: 'We produce ad creative - static, video, and UGC-style - as part of the engagement. If you have existing brand or product footage, we\'ll incorporate it; if not, we handle production from concept to final asset.' },
-              { q: 'What\'s a realistic ROAS to expect?', a: 'It varies significantly by industry, margin, and average order value - a realistic target for one business might be a poor result for another. We\'ll set a specific, honest benchmark based on your numbers rather than quoting an industry-wide average that may not apply to you.' },
-              { q: 'Can this work alongside our SEO or organic social engagement?', a: 'Yes, and it typically performs better when it does. Paid social drives immediate, trackable traffic while SEO and organic social build longer-term brand recognition - and shared first-party data across channels improves targeting on the paid side. Our teams coordinate directly when you run multiple engagements with us.' },
-            ].map((faq, i) => (
-              <div key={i} className="sm-fade py-2">
-                <button onClick={() => setOpenFaq(openFaq === i ? null : i)} className="w-full flex items-center justify-between gap-4 py-5 text-left group">
-                  <h3 className={`font-bold text-base transition-colors ${openFaq === i ? 'text-vare-purple' : 'text-black/80 dark:text-white/80 group-hover:text-vare-purple'}`}>{faq.q}</h3>
-                  <span className={`text-vare-purple text-xl leading-none flex-shrink-0 transition-transform duration-300 ${openFaq === i ? 'rotate-45' : ''}`}>+</span>
-                </button>
-                <div className={`overflow-hidden transition-all duration-300 ease-in-out ${openFaq === i ? 'max-h-[400px] opacity-100 pb-5' : 'max-h-0 opacity-0'}`}>
-                  <p className="text-black/60 dark:text-white/60 text-base leading-[1.8]">{faq.a}</p>
-                </div>
-              </div>
-            ))}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
+            <div className="sm-fade">
+              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
+                <span className="w-2 h-2 rounded-full bg-vare-purple" />
+                <span className="text-vare-purple">Questions and Answers</span>
+              </span>
+              <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-tight mb-4">
+                Straight Answers on{' '}
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Social Media Management</span>
+              </h2>
+              <p className="text-black/60 dark:text-white/60 text-base leading-relaxed">The questions we get asked most often before a new client decides to work with us as their social media management agency. Answered the way we would answer them in a call, not with the vague non-answers most agency FAQ pages give you.</p>
+            </div>
+            <div className="space-y-3">
+              {socialFaqs.map((faq, i) => {
+                const isOpen = openFaq === i;
+                return (
+                  <div key={i} className="sm-fade rounded-2xl border border-gray-200 dark:border-white/[0.08] bg-white dark:bg-white/[0.02] overflow-hidden">
+                    <button
+                      type="button"
+                      onClick={() => setOpenFaq(isOpen ? null : i)}
+                      className="w-full flex items-center justify-between gap-4 px-6 py-5 text-left"
+                    >
+                      <h3 className="text-black dark:text-white font-bold text-sm sm:text-base">{faq.q}</h3>
+                      <span className="w-7 h-7 rounded-full border border-gray-200 dark:border-white/10 flex items-center justify-center flex-shrink-0 text-vare-purple">
+                        <ChevronDown className={`w-4 h-4 transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`} />
+                      </span>
+                    </button>
+                    {isOpen && (
+                      <p className="px-6 pb-5 text-black/65 dark:text-white/60 text-sm leading-[1.8]">{faq.a}</p>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
           </div>
         </div>
       </section>
@@ -706,27 +868,29 @@ export default function SocialMediaLayout({ service }: { service: ServiceData })
             <div className="relative z-10 py-16 sm:py-20 px-8 sm:px-12 md:px-20 text-center">
               <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-8">
                 <span className="w-2 h-2 rounded-full bg-vare-purple" />
-                <span className="text-vare-purple">Start Scaling</span>
+                <span className="text-vare-purple">Start Today</span>
               </span>
               <h2 className="text-4xl md:text-5xl font-black text-black dark:text-white mb-6 leading-[1.15]">
-                Stop Guessing.{' '}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light ">Start Tracking ROAS.</span>
+                Your Competitors Are Showing Up Consistently.{' '}
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light ">You Should Be Too.</span>
               </h2>
               <p className="text-black/60 dark:text-white/60 max-w-xl mx-auto mb-10 text-base leading-relaxed">
-                Get a free ad account audit and see exactly where your current campaigns are leaking budget - and what fixing it could be worth.
+                Get a free social brand audit and find out exactly where your current presence is losing you visibility, credibility, and leads before the next buyer decides between you and someone who posts every week.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center mb-10">
                 <Link href="/contact" className="px-10 py-4 bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light text-white font-bold text-sm rounded-full hover:shadow-[0_10px_40px_rgba(99,53,133,0.35)] transition-all hover:-translate-y-0.5">
-                  Get a Free Ad Account Audit
+                  Get a Free Social Brand Audit
                 </Link>
                 <Link href="/contact" className="px-10 py-4 bg-transparent text-black/80 dark:text-white/80 font-bold text-sm rounded-full border border-gray-300 dark:border-white/15 hover:bg-gray-100 dark:hover:bg-white/5 transition-all">
                   Talk to Our Team
                 </Link>
               </div>
-              <div className="flex items-center justify-center gap-6 sm:gap-10 text-black/30 dark:text-white/25 text-[13px]">
-                <span>Free Account Audit</span>
-                <span>Transparent Reporting</span>
-                <span>No Long-Term Lock-In</span>
+              <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 sm:gap-x-10 text-black/40 dark:text-white/30 text-[13px]">
+                {['Free brand audit included', 'No long-term lock-in', 'Transparent monthly reporting', '85+ brands actively managed'].map((item, i) => (
+                  <span key={i} className="inline-flex items-center gap-1.5">
+                    <CheckCircle className="w-3.5 h-3.5 text-emerald-500" /> {item}
+                  </span>
+                ))}
               </div>
             </div>
           </div>

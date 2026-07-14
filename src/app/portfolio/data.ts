@@ -6,6 +6,7 @@ export interface PortfolioItem {
   description: string;
   gradient: string;
   pattern: string;
+  coverImage?: string;
   challenge: string;
   solution: string;
   results: string[];
@@ -59,6 +60,7 @@ export const portfolioItems: PortfolioItem[] = [
     description: 'From a sketch on a napkin to 120,000 downloads.',
     gradient: 'from-blue-600 via-cyan-600 to-teal-600',
     pattern: 'radial-gradient(circle at 40% 60%, rgba(255,255,255,0.06) 0%, transparent 50%)',
+    coverImage: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&q=80&w=1200',
     challenge: 'Pulse Fit came to us with a business plan and a vision for a smarter way to track strength training - but no app, no backend, and no existing user base. Here\'s how we built it from a blank screen to a top-rated fitness app.',
     solution: 'We started with clickable prototypes, not code - testing the core logging flow with real lifters before committing to a single screen of production work. We built Pulse Fit in React Native, sharing one codebase across iOS and Android while still hitting native performance on the screens that mattered most.',
     results: ['120K+ downloads in 6 months', '4.8★ App Store rating', '41% Day-30 user retention', '99.8% crash-free sessions'],
@@ -89,6 +91,7 @@ export const portfolioItems: PortfolioItem[] = [
     description: 'A dated storefront became Aurelio\'s best salesperson.',
     gradient: 'from-amber-600 via-orange-700 to-rose-800',
     pattern: 'radial-gradient(circle at 30% 70%, rgba(255,255,255,0.06) 0%, transparent 50%)',
+    coverImage: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&q=80&w=1200',
     challenge: 'Aurelio Home, a Dallas-based furniture and interior design brand, came to us with a five-year-old WordPress site that no longer matched the quality of their showroom - or their prices. Here\'s how we rebuilt it from the ground up.',
     solution: 'We rebuilt the site from the ground up on Webflow with a custom CMS, focusing on visual storytelling, product photography integration, and a seamless quote-request flow.',
     results: ['+210% organic traffic within 90 days', '+65% quote requests from the website', 'Page load time dropped from 8s to 1.4s', 'Bounce rate reduced by 48%'],
@@ -111,372 +114,7 @@ export const portfolioItems: PortfolioItem[] = [
       role: 'Founder, Aurelio Home'
     }
   },
-  {
-    slug: 'e-commerce-platform',
-    title: 'E-Commerce Platform',
-    categories: ['Web Design', 'eCommerce'],
-    featured: true,
-    description: 'Full-featured online store with seamless checkout and inventory management.',
-    gradient: 'from-vare-purple via-purple-700 to-indigo-800',
-    pattern: 'radial-gradient(circle at 20% 80%, rgba(255,255,255,0.08) 0%, transparent 50%), radial-gradient(circle at 80% 20%, rgba(255,255,255,0.05) 0%, transparent 50%)',
-    challenge: 'The client needed a scalable e-commerce solution that could handle high traffic volumes while maintaining a lightning-fast user experience and complex inventory logic.',
-    solution: 'We implemented a custom Next.js storefront integrated with a robust headless backend, featuring optimized image delivery, a state-of-the-art caching strategy, and an intuitive checkout flow.',
-    results: [
-      '150% increase in conversion rate',
-      '40% reduction in bounce rate',
-      'Under 1s page load times globally',
-    ],
-    client: 'GlobalTech Retail Inc.',
-    techStack: ['Next.js', 'TypeScript', 'TailwindCSS', 'GSAP', 'Sanity CMS', 'Stripe'],
-    process: [
-      { step: '01', title: 'Discovery', description: 'In-depth analysis of user behavior and legacy system bottlenecks.' },
-      { step: '02', title: 'Design', description: 'Crafting a high-conversion UX and a modern, high-fashion aesthetic.' },
-      { step: '03', title: 'Development', description: 'Building a lightning-fast frontend with optimized asset delivery.' },
-      { step: '04', title: 'Launch', description: 'Seamless migration of 2M+ users and performance monitoring.' },
-    ],
-    gallery: [
-      'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=1200',
-      'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&q=80&w=1200',
-      'https://images.unsplash.com/photo-1556740758-90de374c12ad?auto=format&fit=crop&q=80&w=1200'
-    ],
-    testimonial: {
-      quote: "Vare CRM didn't just rebuild our site; they completely transformed our digital business model and customer engagement.",
-      author: 'Sarah Jenkins',
-      role: 'Head of eCommerce, GlobalTech'
-    }
-  },
-  {
-    slug: 'brand-identity-system',
-    title: 'Brand Identity System',
-    categories: ['Branding'],
-    featured: true,
-    description: 'Complete brand overhaul including logo, typography, and visual guidelines.',
-    gradient: 'from-sky-500 via-blue-600 to-cyan-600',
-    pattern: 'radial-gradient(circle at 30% 70%, rgba(255,255,255,0.1) 0%, transparent 50%)',
-    challenge: 'A legacy software company felt their visual identity no longer reflected their innovative cloud-native products, leading to a disconnect with younger developers.',
-    solution: 'We developed a modern, vibrant brand system that emphasizes speed and clarity, including a dynamic logo system, a custom type-scale, and a comprehensive digital style guide.',
-    results: [
-      'Unified 12 sub-brands under one identity',
-      '200% increase in social media engagement',
-      'Positive feedback from 95% of internal stakeholders',
-    ],
-    client: 'NovaCloud Systems',
-    techStack: ['Adobe CC', 'Figma', 'React', 'TailwindCSS'],
-    process: [
-      { step: '01', title: 'Strategy', description: 'Defining the brand pillars and messaging for a technical audience.' },
-      { step: '02', title: 'Design', description: 'Iterative logo and visual system development.' },
-      { step: '03', title: 'Guidelines', description: 'Creating a robust design system for digital and print.' },
-      { step: '04', title: 'Rollout', description: 'Internal team training and public brand launch.' },
-    ],
-    gallery: [
-      'https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&q=80&w=1200',
-      'https://images.unsplash.com/photo-1586717791821-3f44a563eb4c?auto=format&fit=crop&q=80&w=1200'
-    ],
-    testimonial: {
-      quote: "Our new identity perfectly captures the energy of our engineering teams. We've never felt more aligned.",
-      author: 'Mark Zhao',
-      role: 'CEO, NovaCloud'
-    }
-  },
-  {
-    slug: 'saas-dashboard',
-    title: 'SaaS Dashboard',
-    categories: ['Web Design', 'UI/UX Design'],
-    featured: true,
-    description: 'Intuitive analytics dashboard for a leading SaaS company with real-time data.',
-    gradient: 'from-emerald-500 via-teal-600 to-cyan-700',
-    pattern: 'radial-gradient(circle at 60% 40%, rgba(255,255,255,0.08) 0%, transparent 50%)',
-    challenge: 'Users were overwhelmed by complex data visualizations and struggled to find key business insights quickly in the old interface.',
-    solution: 'We prioritized information hierarchy and added customizable widgets, allowing users to tailor their view to their specific KPIs while maintaining a clean, professional aesthetic.',
-    results: [
-      '35% reduction in customer support tickets',
-      'Average time-to-insight reduced by 60%',
-      'Daily active users increased by 25%',
-    ],
-    client: 'InsightFlow Analytics',
-    techStack: ['Next.js', 'D3.js', 'Radix UI', 'Framer Motion'],
-    process: [
-      { step: '01', title: 'Audit', description: 'Reviewing user heatmaps to identify friction points.' },
-      { step: '02', title: 'Wireframing', description: 'Testing high-level dashboard layouts for clarity.' },
-      { step: '03', title: 'Interactive UX', description: 'Building responsive charts and real-time updates.' },
-      { step: '04', title: 'Validation', description: 'Beta testing with core users to refine workflows.' },
-    ],
-    gallery: [
-      'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=1200',
-      'https://images.unsplash.com/photo-1551033406-611cf9a28f67?auto=format&fit=crop&q=80&w=1200'
-    ]
-  },
-  {
-    slug: 'mobile-banking-app',
-    title: 'Mobile Banking App',
-    categories: ['Mobile Apps'],
-    description: 'Secure and user-friendly banking application for iOS and Android platforms.',
-    gradient: 'from-amber-500 via-orange-500 to-red-500',
-    pattern: 'radial-gradient(circle at 70% 30%, rgba(255,255,255,0.1) 0%, transparent 50%)',
-    challenge: 'Transitioning a traditional bank to a mobile-first experience required balancing strict security requirements with a seamless, modern user interface.',
-    solution: 'We built a high-performance React Native app with biometric authentication, real-time transaction tracking, and a simplified peer-to-peer payment system.',
-    results: [
-      '4.8 star average rating on App Store',
-      'Over 1 million active monthly users',
-      '99.9% crash-free sessions',
-    ],
-    client: 'Heritage Trust Bank',
-    techStack: ['React Native', 'Node.js', 'Biometrics API', 'AWS'],
-    process: [
-      { step: '01', title: 'Security First', description: 'Establishing encryption and compliance protocols.' },
-      { step: '02', title: 'UX/UI', description: 'Designing high-trust visual language and intuitive nav.' },
-      { step: '03', title: 'App Dev', description: 'Building performance-optimized mobile features.' },
-      { step: '04', title: 'Testing', description: 'Extensive penetration testing and user QA.' },
-    ],
-    gallery: [
-      'https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&q=80&w=1200'
-    ]
-  },
-  {
-    slug: 'restaurant-chain-website',
-    title: 'Restaurant Chain Website',
-    categories: ['Web Design'],
-    description: 'Multi-location restaurant website with online ordering and table reservations.',
-    gradient: 'from-rose-500 via-pink-500 to-fuchsia-600',
-    pattern: 'radial-gradient(circle at 40% 60%, rgba(255,255,255,0.08) 0%, transparent 50%)',
-    challenge: 'A national restaurant chain needed a unified platform for 50+ locations that allowed for local menu management and global brand consistency.',
-    solution: 'We developed a multi-tenant CMS architecture with location-based dynamic routing and an integrated real-time reservation system.',
-    results: [
-      '300% increase in online reservations',
-      'Direct online ordering revenue grew by 45%',
-      'Average session duration increased by 80%',
-    ],
-    client: 'Epicurean Group',
-    techStack: ['Next.js', 'Strapi CMS', 'React Query'],
-    process: [
-      { step: '01', title: 'Discovery', description: 'Analyzing multi-location operations and ordering flows.' },
-      { step: '02', title: 'CMS Design', description: 'Building a flexible backend for regional managers.' },
-      { step: '03', title: 'Ordering UX', description: 'Streamlining the menu-to-checkout journey.' },
-      { step: '04', title: 'Integration', description: 'Connecting POS systems and reservation APIs.' },
-    ],
-    gallery: [
-      'https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&q=80&w=1200'
-    ]
-  },
-  {
-    slug: 'real-estate-portal',
-    title: 'Real Estate Portal',
-    categories: ['Web Design', 'eCommerce'],
-    featured: true,
-    description: 'Property listing platform with advanced search and virtual tour capabilities.',
-    gradient: 'from-indigo-600 via-violet-600 to-purple-700',
-    pattern: 'radial-gradient(circle at 25% 75%, rgba(255,255,255,0.08) 0%, transparent 50%)',
-    challenge: 'Property seekers needed a more immersive way to view high-end luxury listings without physical site visits.',
-    solution: 'We integrated 3D virtual tour technology directly into the search results and added an AI-powered property matching algorithm.',
-    results: [
-      'Property inquiries increased by 50%',
-      'International lead generation up by 40%',
-      'Average visit duration grew to 12 minutes',
-    ],
-    client: 'Vanguard Realty',
-    techStack: ['Next.js', 'Three.js', 'Google Maps API'],
-    process: [
-      { step: '01', title: 'Research', description: 'Understanding global luxury buyer search behaviors.' },
-      { step: '02', title: 'Immersive Design', description: 'Integrating 3D modeling into property cards.' },
-      { step: '03', title: 'Search UX', description: 'Building advanced filters and mapping tools.' },
-      { step: '04', title: 'Launch', description: 'Phased rollout and lead-tracking integration.' },
-    ],
-    gallery: [
-      'https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&q=80&w=1200'
-    ]
-  },
-  {
-    slug: 'healthcare-platform',
-    title: 'Healthcare Platform',
-    categories: ['Web Design', 'Mobile Apps'],
-    description: 'Comprehensive telemedicine and patient management platform.',
-    gradient: 'from-teal-400 via-emerald-500 to-green-600',
-    pattern: 'radial-gradient(circle at 80% 20%, rgba(255,255,255,0.1) 0%, transparent 50%)',
-    challenge: 'Providers needed a secure way to manage patients while patients required a simplified interface for booking and post-care tracking.',
-    solution: 'We designed a dual-portal system with HIPAA-compliant data storage, real-time video consultations, and integrated billing.',
-    results: [
-      '95% patient satisfaction rating',
-      'Provider administrative work reduced by 30%',
-      'Telehealth adoption increased by 400%',
-    ],
-    client: 'CareSync Medical',
-    techStack: ['React', 'Node.js', 'WebRTC', 'Firebase'],
-    process: [
-      { step: '01', title: 'Compliance', description: 'Setting up HIPAA-secure cloud infrastructure.' },
-      { step: '02', title: 'Portal Design', description: 'UX for both medical providers and patients.' },
-      { step: '03', title: 'Video Engine', description: 'Optimizing low-latency telehealth consultations.' },
-      { step: '04', title: 'EHR Sync', description: 'Integrating with existing hospital record systems.' },
-    ],
-    gallery: []
-  },
-  {
-    slug: 'fashion-brand-redesign',
-    title: 'Fashion Brand Redesign',
-    categories: ['Branding', 'eCommerce'],
-    description: 'Luxury fashion eCommerce with 3D product visualization and AR try-on.',
-    gradient: 'from-slate-700 via-gray-800 to-zinc-900',
-    pattern: 'radial-gradient(circle at 50% 50%, rgba(255,255,255,0.06) 0%, transparent 50%)',
-    challenge: 'A luxury brand wanted to bridge the gap between in-store and online shopping experiences during a global brand refresh.',
-    solution: 'We paired cinematic storytelling with AR technology, allowing users to "try on" accessories using their mobile device camera.',
-    results: [
-      'Product return rate decreased by 20%',
-      'Average order value increased by 15%',
-      'Won Gold at the International Web Design Awards',
-    ],
-    client: 'Lumière Paris',
-    techStack: ['Next.js', '8th Wall AR', 'Shopify Plus'],
-    process: [
-      { step: '01', title: 'Moodboard', description: 'Defining the editorial aesthetic for the digital store.' },
-      { step: '02', title: 'Ar Dev', description: 'Prototyping realistic 3D accessory try-ons.' },
-      { step: '03', title: 'Commerce', description: 'Building the Shopify-integrated high-speed store.' },
-      { step: '04', title: 'Global Launch', description: 'Coordinated rollout across 15 fashion regions.' },
-    ],
-    gallery: []
-  },
-  {
-    slug: 'fintech-dashboard',
-    title: 'FinTech Dashboard',
-    categories: ['UI/UX Design', 'Web Design'],
-    description: 'Real-time financial analytics and portfolio management dashboard.',
-    gradient: 'from-blue-600 via-indigo-600 to-violet-600',
-    pattern: 'radial-gradient(circle at 35% 65%, rgba(255,255,255,0.08) 0%, transparent 50%)',
-    challenge: 'Retail investors found existing financial tools too complex, leading to low retention and high churn.',
-    solution: 'We focused on clear data visualizations and simplified the onboarding process with interactive tooltips and guided walkthroughs.',
-    results: [
-      'Customer churn rate decreased by 25%',
-      'Mobile app engagement increased by 60%',
-      'Net Promoter Score (NPS) improved by 35 points',
-    ],
-    client: 'CapitalEdge',
-    techStack: ['React', 'Highcharts', 'Auth0'],
-    process: [
-      { step: '01', title: 'User Research', description: 'Interviewing retail investors about data pain points.' },
-      { step: '02', title: 'Visualisation', description: 'Designing high-density but clear data components.' },
-      { step: '03', title: 'Security', description: 'Implementing multi-factor auth and data privacy.' },
-      { step: '04', title: 'Scale', description: 'Optimizing graph rendering for tens of thousands of users.' },
-    ],
-    gallery: []
-  },
-  {
-    slug: 'travel-booking-app',
-    title: 'Travel Booking App',
-    categories: ['Mobile Apps', 'eCommerce'],
-    description: 'Full-service travel booking with AI-powered recommendations.',
-    gradient: 'from-cyan-500 via-sky-500 to-blue-500',
-    pattern: 'radial-gradient(circle at 65% 35%, rgba(255,255,255,0.1) 0%, transparent 50%)',
-    challenge: 'The client wanted to disrupt the crowded travel market by offering hyper-personalized itineraries powered by machine learning.',
-    solution: 'We built a data-driven mobile experience that learns from user behavior to suggest destinations, flights, and accommodations.',
-    results: [
-      'AI-driven bookings accounted for 40% of revenue',
-      'User retention rate stabilized at 65% after 12 months',
-      'Named "Editor\'s Choice" on the Play Store',
-    ],
-    client: 'Wanderlust AI',
-    techStack: ['React Native', 'TensorFlow.js', 'GraphQL'],
-    process: [
-      { step: '01', title: 'Data Strategy', description: 'Determining the recommendation engine parameters.' },
-      { step: '02', title: 'Mobile UX', description: 'Simplified travel discovery and booking flows.' },
-      { step: '03', title: 'Integration', description: 'Connecting global flight and hotel APIs.' },
-      { step: '04', title: 'Optimization', description: 'Caching and speed optimization for on-the-go users.' },
-    ],
-    gallery: []
-  },
-  {
-    slug: 'crypto-exchange',
-    title: 'Crypto Exchange',
-    categories: ['Web Design', 'UI/UX Design'],
-    description: 'Secure cryptocurrency trading platform with advanced charting tools.',
-    gradient: 'from-purple-600 via-violet-500 to-indigo-500',
-    pattern: 'radial-gradient(circle at 45% 55%, rgba(255,255,255,0.08) 0%, transparent 50%)',
-    challenge: 'A group of traders needed a platform that combined high-speed trade execution with an interface that didn\'t sacrifice usability for complexity.',
-    solution: 'We implemented a custom trading engine with WebSocket-driven real-time updates and a modular, drag-and-drop workspace layout.',
-    results: [
-      'Handles $100M+ in daily trading volume',
-      'Achieved 10ms latency for order execution',
-      'User base grew to 250k in 6 months',
-    ],
-    client: 'Nexus Trading',
-    techStack: ['React', 'Next.js', 'WebSockets', 'Go'],
-    process: [
-      { step: '01', title: 'Architecture', description: 'High-availability backend and frontend scaling.' },
-      { step: '02', title: 'Trading UX', description: 'Design for efficiency and real-time visualization.' },
-      { step: '03', title: 'Core Dev', description: 'Building the low-latency trade engine.' },
-      { step: '04', title: 'Testing', description: 'Heavy financial load and stress testing.' },
-    ],
-    gallery: []
-  },
-  {
-    slug: 'fitness-app-design',
-    title: 'Fitness App Design',
-    categories: ['Mobile Apps', 'UI/UX Design'],
-    description: 'Workout tracking and nutrition planning with wearable integration.',
-    gradient: 'from-lime-500 via-green-500 to-emerald-600',
-    pattern: 'radial-gradient(circle at 75% 25%, rgba(255,255,255,0.1) 0%, transparent 50%)',
-    challenge: 'Existing fitness apps were failing to keep users motivated past the first month.',
-    solution: 'We integrated social gamification and a unique virtual coaching system that adapts to user progress and feedback.',
-    results: [
-      '90-day user retention increased by 45%',
-      'Community participation grew by 200%',
-      'Integration with over 50 wearable devices',
-    ],
-    client: 'Strive Fitness',
-    techStack: ['Flutter', 'Google Fit SDK', 'Apple HealthKit'],
-    process: [
-      { step: '01', title: 'Research', description: 'Studying psychological triggers for exercise habituation.' },
-      { step: '02', title: 'Gamification', description: 'Design of badges, levels, and social competitions.' },
-      { step: '03', title: 'Integration', description: 'Deep health-platform data syncing.' },
-      { step: '04', title: 'Beta Testing', description: 'Validating engagement cycles with test users.' },
-    ],
-    gallery: []
-  },
-  {
-    slug: 'corporate-website',
-    title: 'Corporate Website',
-    categories: ['Web Design', 'Branding'],
-    description: 'Enterprise-level corporate site with multilingual support and CMS.',
-    gradient: 'from-slate-600 via-blue-700 to-indigo-800',
-    pattern: 'radial-gradient(circle at 30% 70%, rgba(255,255,255,0.06) 0%, transparent 50%)',
-    challenge: 'A global logistics firm needed a centralized platform that could support 20 languages and different content for each region.',
-    solution: 'We built a headless CMS architecture with global content localization and a robust permissions system for regional editors.',
-    results: [
-      'Site load time improved by 60% globally',
-      'Content update time reduced from days to minutes',
-      'SEO rankings increased for international keywords',
-    ],
-    client: 'Global Logistics Corp',
-    techStack: ['Next.js', 'Contentful', 'GraphQL'],
-    process: [
-      { step: '01', title: 'Sitemap', description: 'Defining the complex global navigation and region logic.' },
-      { step: '02', title: 'UX Design', description: 'Crafting the high-trust, professional visual brand.' },
-      { step: '03', title: 'headless Dev', description: 'Building the localization-aware frontend.' },
-      { step: '04', title: 'SEO Review', description: 'Optimizing technical SEO for multiple regions.' },
-    ],
-    gallery: []
-  },
-  {
-    slug: 'food-delivery-platform',
-    title: 'Food Delivery Platform',
-    categories: ['Mobile Apps', 'eCommerce'],
-    description: 'On-demand food delivery with real-time tracking and driver management.',
-    gradient: 'from-red-500 via-rose-500 to-pink-500',
-    pattern: 'radial-gradient(circle at 55% 45%, rgba(255,255,255,0.08) 0%, transparent 50%)',
-    challenge: 'A startup food delivery service needed to automate the coordination between restaurants, drivers, and customers to reduce late deliveries.',
-    solution: 'We developed an AI routing engine that optimizes delivery paths in real-time based on traffic and order volume.',
-    results: [
-      'Average delivery time reduced by 25%',
-      'Order volume grew by 20% month-over-month',
-      'Driver efficiency increased by 35%',
-    ],
-    client: 'QuickBite Delivery',
-    techStack: ['React Native', 'Node.js', 'Mapbox API'],
-    process: [
-      { step: '01', title: 'Discovery', description: 'Workflow mapping with actual delivery drivers.' },
-      { step: '02', title: 'Algorithm Dev', description: 'Building the real-time AI routing engine.' },
-      { step: '03', title: 'Mobile Dev', description: 'Developing separate apps for orders and drivers.' },
-      { step: '04', title: 'Optimization', description: 'Fine-tuning the dispatch logic for speed.' },
-    ],
-    gallery: []
-  },
+
   {
     slug: 'ghl-automation-meridian-roofing',
     title: 'GHL Automation - Meridian Roofing',
@@ -505,52 +143,117 @@ export const portfolioItems: PortfolioItem[] = [
       role: 'Owner, Meridian Roofing'
     }
   },
+
   {
-    slug: 'edtech-platform',
-    title: 'EdTech Platform',
-    categories: ['Web Design', 'UI/UX Design'],
-    description: 'Interactive learning management system with live classes and assessments.',
-    gradient: 'from-violet-600 via-purple-500 to-fuchsia-500',
-    pattern: 'radial-gradient(circle at 20% 80%, rgba(255,255,255,0.08) 0%, transparent 50%)',
-    challenge: 'The shift to remote learning revealed a need for a more engaging, interactive classroom experience that worked on low-bandwidth connections.',
-    solution: 'We implemented a custom video streaming solution with low-latency interactive whiteboards and offline-ready learning modules.',
-    results: [
-      'Student course completion rate up by 40%',
-      'Platform usage increased by 300% in one year',
-      'Successfully scaled to support 500k concurrent users',
-    ],
-    client: 'EduStream Interactive',
-    techStack: ['Next.js', 'Socket.io', 'Mux Video'],
+    slug: 'ghl-automation-yola-fawaz-chiropractic',
+    title: 'GHL Automation - Dr. Yola Fawaz Chiropractic',
+    categories: ['GHL Automation'],
+    featured: true,
+    description: 'From voicemail and no-shows to a chiropractic practice running on autopilot.',
+    gradient: 'from-vare-purple via-purple-700 to-vare-pink',
+    pattern: 'radial-gradient(circle at 30% 70%, rgba(255,255,255,0.06) 0%, transparent 50%)',
+    challenge: 'Dr. Yola Fawaz was losing new patients to voicemail, spending Friday afternoons chasing appointment confirmations, and watching a database of former patients collect dust with no re-engagement plan.',
+    solution: 'We built a GoHighLevel automation system that responds to every patient inquiry in 90 seconds, cut no-shows from 22% to 6%, and generated 76 new Google reviews in six months without anyone having to ask.',
+    results: ['77% more booked new patient appointments in 90 days', '90-second average patient inquiry response time', '$172K revenue tracked through GHL pipelines', '76 new Google reviews in six months'],
+    client: 'Dr. Yola Fawaz, DC',
+    techStack: ['GoHighLevel', 'CRM Automation', 'SMS/Email Sequences', 'Patient Reactivation', 'Reputation Management', 'Twilio'],
     process: [
-      { step: '01', title: 'Pedagogy', description: 'Reviewing educational methods for online engagement.' },
-      { step: '02', title: 'Video Dev', description: 'Low-latency streaming optimizations.' },
-      { step: '03', title: 'LMS UX', description: 'Simplifying teacher and student dashboards.' },
-      { step: '04', title: 'Scale', description: 'Migrating to a robust cloud infrastructure.' },
+      { step: '01', title: 'Sub-Account Setup, Phone Auth & HIPAA Configuration', description: 'GHL sub-account provisioned with clinic branding, phone number verified through Twilio, and HIPAA-conscious messaging guidelines established.' },
+      { step: '02', title: 'CRM Pipeline + Patient Segmentation Built', description: 'Five-stage patient pipeline built with all existing patient records imported and tagged by status.' },
+      { step: '03', title: 'Missed Call Text-Back + Booking Calendar + Reminder Sequence', description: 'Missed Call Text-Back workflow and three-touch appointment reminder sequence built and tested.' },
+      { step: '04', title: 'Reactivation Campaign + Review Request Automation Live', description: 'Patient reactivation sequences and post-visit review request automation built, tested, and launched.' },
+      { step: '05', title: 'Full QA, Go-Live & Team Training', description: 'End-to-end quality assurance across all workflows, front desk and owner training, and 7-day active monitoring at go-live.' },
     ],
-    gallery: []
+    gallery: [],
+    testimonial: {
+      quote: 'Before Vareweb built our GHL system, we were losing new patients to voicemail without knowing it, and my front desk was spending Friday afternoons calling patients to confirm Monday appointments by hand. Now the system handles all of that automatically.',
+      author: 'Dr. Yola Fawaz, DC',
+      role: 'Owner, Fawaz Chiropractic & Wellness, Plano, TX'
+    }
   },
+
   {
-    slug: 'luxury-brand-website',
-    title: 'Luxury Brand Website',
-    categories: ['Branding', 'eCommerce'],
-    description: 'Premium brand experience with cinematic storytelling and curated shopping.',
-    gradient: 'from-amber-600 via-yellow-600 to-orange-600',
-    pattern: 'radial-gradient(circle at 60% 40%, rgba(255,255,255,0.1) 0%, transparent 50%)',
-    challenge: 'A luxury watchmaker needed an online presence that matched the artisanal craftsmanship and exclusivity of their physical timepieces.',
-    solution: 'We combined high-definition video, interactive 3D watch modeling, and a personalized concierge shopping experience.',
-    results: [
-      'Digital direct-to-consumer sales grew by 60%',
-      'Average time on site increased to 15 minutes',
-      'Strongly strengthened global brand prestige',
-    ],
-    client: 'Aurum Timepieces',
-    techStack: ['Next.js', 'Framer Motion', 'Shopify'],
+    slug: 'woocommerce-jackets-collection',
+    title: 'JacketsCollection - WooCommerce Build',
+    categories: ['eCommerce'],
+    featured: true,
+    description: 'From zero platform to a 220-product WooCommerce store, live in 8 weeks.',
+    gradient: 'from-vare-purple via-purple-700 to-vare-pink',
+    pattern: 'radial-gradient(circle at 30% 70%, rgba(255,255,255,0.06) 0%, transparent 50%)',
+    coverImage: '/portfolio/jackets-collection/hero-black-leather.png',
+    challenge: 'JacketsCollection had the inventory, the brand, and the demand for a specialty pop-culture jacket catalog spanning superhero, gaming, movie, and cosplay lines - but no platform built to hold it. WooCommerce\'s default taxonomy could not express both the conventional apparel structure and the character/franchise structure cleanly, and the mobile-first, sub-3-second performance target had to be designed in from the architecture level.',
+    solution: 'We designed and built a complete WordPress + WooCommerce storefront from scratch: a custom product taxonomy for character and franchise attributes, a thumbnail mega-menu spanning 15+ categories, a mobile-first UX with swipe galleries and sticky add-to-cart, a performance architecture built around WebP, Cloudflare CDN and fragment caching, and full WooCommerce SEO with product and breadcrumb schema.',
+    results: ['220+ products live across 15+ categories at launch', '2.3s average page load vs. 4-8s WordPress default', '2.6% site-wide conversion rate', '62% of orders now placed on mobile'],
+    client: 'JacketsCollection',
+    techStack: ['WordPress', 'WooCommerce', 'Elementor Pro', 'Slider Revolution', 'Cloudflare CDN', 'Yoast SEO'],
     process: [
-      { step: '01', title: 'Heritage Strategy', description: 'Translating artisanal feel into digital form.' },
-      { step: '02', title: 'Storytelling UI', description: 'Cinematic layout and content design.' },
-      { step: '03', title: 'Commerce Flow', description: 'High-touch concierge shopping integration.' },
-      { step: '04', title: 'Brand Launch', description: 'Global unveiling in major watch markets.' },
+      { step: '01', title: 'Catalog Mapping & Architecture Planning', description: 'Full inventory of every category, product type, and variant structure, with custom taxonomy designed before a single theme file was opened.' },
+      { step: '02', title: 'Mobile-First Wireframes & Visual Direction', description: 'Every page type wireframed at 390px first, then extended to desktop, with a design system documented for the full build.' },
+      { step: '03', title: 'WooCommerce Build & Full Integration', description: 'Fresh WordPress + WooCommerce install with custom taxonomy, 14 integrated plugins, and Slider Revolution campaigns - all tested in staging before the 220-product catalog upload.' },
+      { step: '04', title: 'SEO Setup, QA & Go-Live', description: 'Structured data validated, all 40+ megamenu links tested manually, Core Web Vitals confirmed green, and launched within a 4-hour maintenance window.' },
     ],
-    gallery: []
+    gallery: [],
+    testimonial: {
+      quote: 'Vareweb built everything from the ground up and the platform handled it without breaking a sweat. The navigation actually makes sense for a catalog like ours, where half the products are organized around characters and franchises rather than just jacket types. Customers can find what they came for, the site loads fast, and we have full control over campaigns and pricing without needing a developer every time we want to change something. That was the brief. That is what we got.',
+      author: 'JacketsCollection Team',
+      role: 'Owner, JacketsCollection · jacketscollection.com'
+    }
   },
+
+  {
+    slug: 'shopify-viking-coffee-co',
+    title: 'Viking Coffee Co - Shopify Build',
+    categories: ['eCommerce'],
+    featured: true,
+    description: 'A roast-to-order coffee brand, built on Shopify in 6 weeks.',
+    gradient: 'from-vare-purple via-purple-700 to-vare-pink',
+    pattern: 'radial-gradient(circle at 30% 70%, rgba(255,255,255,0.06) 0%, transparent 50%)',
+    coverImage: '/portfolio/viking-coffee/hero-flag.webp',
+    challenge: 'Viking Coffee Co was not a simple product upload project. The store needed to support coffee bags, bundles, subscriptions, wholesale inquiries, merch, brand content, reviews, limited-release messaging, and a free-shipping threshold - all as one confident Shopify experience instead of separate pages stitched together.',
+    solution: 'We built the Shopify storefront around the commercial structure of the business: a navigation built for shopper intent, a coffee product page system with structured education, subscription and reorder UX, coffee-specific collection discovery, a structured wholesale lead funnel, and trust signals placed close to every purchase decision.',
+    results: ['$75+ free-shipping threshold built into the cart', '10 core coffee products configured at launch', '3 roast discovery paths built into the store', '2 founder-led brand story sections integrated into UX'],
+    client: 'Viking Coffee Co',
+    techStack: ['Shopify', 'Shopify Checkout', 'Liquid', 'Shop Pay', 'Subscription UX', 'GA4'],
+    process: [
+      { step: '01', title: 'Brand, Catalog & Store Architecture', description: 'Mapped the product catalog, roast categories, subscription model, wholesale requirements, merch, brand content, and guarantee language before development began.' },
+      { step: '02', title: 'Mobile-First Shopify UX Design', description: 'Designed around how customers shop coffee: roast level, flavor preference, brewing method, subscription intent, or wholesale requirement.' },
+      { step: '03', title: 'Shopify Development & Theme Build', description: 'Built the approved storefront using a lean theme layer, custom Liquid where needed, and minimal third-party scripts so the store stayed fast and easy to update.' },
+      { step: '04', title: 'QA, Tracking & Go-Live', description: 'Tested the store like a customer: mobile checkout, product variants, subscription paths, cart incentives, form submissions, analytics, and SEO basics.' },
+    ],
+    gallery: [],
+    testimonial: {
+      quote: 'This was the kind of Shopify build where the goal was not to make the brand look generic. The photography, tone, and mission already had character. Our job was to make that character easier to buy from: better roast discovery, cleaner product pages, stronger subscriptions, and a wholesale path that captures serious local business leads.',
+      author: 'Vareweb Project Note',
+      role: 'Shopify development case study'
+    }
+  },
+
+  {
+    slug: 'viara-journeys-wordpress-web-design',
+    title: 'Viara Journeys - WordPress Travel Website',
+    categories: ['Web Design'],
+    featured: true,
+    description: 'A brochure-style travel site rebuilt into a lead-ready WordPress experience.',
+    gradient: 'from-vare-purple via-purple-700 to-vare-pink',
+    pattern: 'radial-gradient(circle at 30% 70%, rgba(255,255,255,0.06) 0%, transparent 50%)',
+    coverImage: '/portfolio/viara-journeys/desktop-capture.jpg',
+    challenge: 'Viara Journeys needed more than a pretty travel website. The site had to turn destination inspiration into real enquiries, explain interline and cruise travel clearly, surface founder credibility, and make the "request a quote" journey obvious on desktop and mobile.',
+    solution: 'We rebuilt the WordPress site around request-a-quote behavior: a lead-focused UX with CTAs placed across the header, hero, destinations, and service pages, a manageable WordPress CMS structure, a mobile-first layout, an SEO-ready destination architecture, a trust layer surfacing reviews and founder credibility, and a lean performance setup.',
+    results: ['2.8s performance budget for the homepage build', '6 lead paths built across the site', '80+ destinations positioned in the site architecture', '4.9 review rating and 21 reviews brought into the enquiry journey'],
+    client: 'Viara Journeys',
+    techStack: ['WordPress', 'Elementor', 'Lead-focused UX', 'Mobile-first Layout', 'SEO Structure', 'Performance Optimization'],
+    process: [
+      { step: '01', title: 'Discovery & Journey Mapping', description: 'Mapped the visitor journey from destination interest to quote request, including audience review and CTA placement planning.' },
+      { step: '02', title: 'Visual System', description: 'Created a warm, premium travel aesthetic with a travel-inspired color palette and premium image-led layout.' },
+      { step: '03', title: 'Development', description: 'Built the site on WordPress with reusable content blocks, quote/contact sections, and mobile-first templates.' },
+      { step: '04', title: 'QA & Optimization', description: 'Checked page speed, mobile layouts, enquiry links, contact actions, SEO basics, and live publishing before launch.' },
+    ],
+    gallery: [],
+    testimonial: {
+      quote: 'A travel website should not just show beautiful places. It should make the visitor feel that the person behind the journey is experienced, reachable, and capable of handling every detail.',
+      author: 'Vareweb Project Note',
+      role: 'WordPress web design case study'
+    }
+  },
+
 ];

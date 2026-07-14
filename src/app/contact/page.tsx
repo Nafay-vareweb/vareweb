@@ -10,18 +10,62 @@ import Navigation from '@/components/Navigation';
 import PageDecorations from '@/components/PageDecorations';
 import { submitContactForm, submitBookingForm } from '@/lib/formHandlers';
 import {
-  Mail, Phone, MapPin, Send, CheckCircle2,
-  MessageCircle, Clock, ArrowRight, Calendar,
-  ChevronLeft, ChevronRight, Zap,
+  Mail, Phone, MapPin, CheckCircle2,
+  Clock, ArrowRight, Calendar,
+  ChevronLeft, ChevronRight, ChevronDown, Zap,
   Facebook, Twitter, Linkedin, Instagram,
+  Star, FileText, Search, Lock,
 } from 'lucide-react';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const contactInfo = [
-  { icon: Mail, label: 'Email Us', value: 'contact@vareweb.com', href: 'mailto:contact@Vareweb.com', desc: 'We respond within 24 hours' },
-  { icon: Phone, label: 'Call Us', value: '+1 (469) 466-6031', href: 'tel:+14694666031', desc: 'Mon-Fri 9am-6pm CST' },
-  { icon: MapPin, label: 'Visit Us', value: '5400 Preston Oaks Rd, Dallas, TX 75254, USA', href: 'https://maps.app.goo.gl/VWgp48NrKJArhH6i7', desc: 'By appointment only' },
+const heroChecklist = [
+  'Response within 1 business day',
+  'Free strategy session included',
+  'No commitment required',
+  "We'll tell you if we're not the right fit",
+];
+
+const glanceRows: { label: string; value: string; highlight?: 'orange' | 'green' }[] = [
+  { label: 'Response Time', value: 'Within 1 Business Day', highlight: 'orange' },
+  { label: 'Strategy Call Duration', value: '30 to 45 Minutes' },
+  { label: 'Base Location', value: 'Dallas, TX · USA' },
+  { label: 'Clients Served', value: '200+ across 15+ countries', highlight: 'green' },
+  { label: 'Business Hours', value: 'Mon – Fri, 9am – 6pm CST' },
+  { label: 'Cost of Strategy Call', value: 'Free, Always', highlight: 'green' },
+];
+
+const contactDetailsCard = [
+  { icon: Mail, label: 'Email', value: 'contact@vareweb.com', href: 'mailto:contact@Vareweb.com' },
+  { icon: Phone, label: 'Phone', value: '+1 (469) 466-6031', href: 'tel:+14694666031' },
+  { icon: MapPin, label: 'Headquarters', value: '5400 Preston Oaks Rd, Dallas, TX 75254, USA', href: 'https://maps.app.goo.gl/VWgp48NrKJArhH6i7' },
+  { icon: Star, label: 'Average Rating', value: '4.9 / 5.0 · 94% Retention', href: undefined },
+];
+
+const directContactRows = [
+  { icon: Mail, title: 'Email Us Directly', value: 'contact@vareweb.com', href: 'mailto:contact@Vareweb.com' },
+  { icon: Phone, title: 'Call Us', value: '+1 (469) 466-6031 · Mon–Fri, 9am-6pm CST', href: 'tel:+14694666031' },
+  { icon: Linkedin, title: 'Connect on LinkedIn', value: 'linkedin.com/company/vareweb', href: 'https://linkedin.com/company/Vareweb' },
+];
+
+const businessHoursRows = [
+  { day: 'Monday – Friday', hours: '9:00 AM – 6:00 PM' },
+  { day: 'Saturday', hours: 'Closed' },
+  { day: 'Sunday', hours: 'Closed' },
+];
+
+const nextSteps = [
+  { icon: FileText, number: '01', tag: 'Submit', title: 'Fill In the Form Above', desc: 'Takes about 2 to 3 minutes. The more detail you give us about the project and the outcome you are after, the more specific and useful our response will be. There are no wrong answers and no fields designed to trap you into a sales conversation.' },
+  { icon: Search, number: '02', tag: 'Review', title: 'We Review and Respond Within 1 Business Day', desc: 'A real person on the Vareweb team reads your submission and responds with a genuine assessment: what we can do, how we would approach it, and what we would need from you to get started. If we are not the right fit, we will say so directly and tell you why.' },
+  { icon: Phone, number: '03', tag: 'Connect', title: 'Free 30-Minute Strategy Call', desc: 'If the initial response looks promising on both sides, we book a 30 to 45 minute strategy call. Video or phone, your choice. No commitment required. The goal of that call is to give you a clear picture of what the engagement would look like, what it would cost, and whether Vareweb is genuinely the right team for the project.' },
+];
+
+const contactFaqs = [
+  { q: 'Do you work with businesses outside the USA?', a: 'Yes. Vareweb has active clients across 15+ countries including the UK, UAE, Saudi Arabia, Canada, Australia, and others. All strategy and client communication runs through our Dallas team, and all project meetings happen over video call. Time zone differences are managed by our distributed team structure and have never been a barrier to delivery quality.' },
+  { q: 'I am not sure which service I need. Is that okay?', a: 'Completely fine. Select "Not Sure Yet" in the service dropdown and describe your situation or the outcome you are trying to reach. The strategy call is specifically designed for conversations where the right service is not yet clear. We map your current digital situation, identify the gaps, and recommend the highest-impact starting point rather than defaulting to the most expensive option on the menu.' },
+  { q: 'What is the minimum project size Vareweb works with?', a: 'We do not publish a formal minimum, but practically speaking, single-service projects typically start around $1,500. Logo and brand identity, landing pages, and basic SEO audits fall within that range. The strategy call will surface what makes sense for your specific situation. If a project genuinely does not warrant our involvement, we will tell you that rather than take on work that is not right for the engagement model we run.' },
+  { q: 'How long does a typical project take?', a: 'It depends entirely on the service and scope. A logo design and brand identity package typically takes 2 to 3 weeks. A full custom website takes 4 to 8 weeks depending on complexity. SEO and social media management are ongoing monthly engagements. AI chatbot and voice agent builds take 3 to 6 weeks from brief to live. We give specific timelines in writing before any work begins, not estimates that change later.' },
+  { q: 'What if the project does not go as planned?', a: 'Every Vareweb engagement includes a clearly documented scope, revision rounds, and a defined delivery process. If something is not right, we fix it. Our 94% client retention rate reflects the fact that problems get resolved rather than ignored. If a project encounters a genuine disagreement that cannot be resolved, we have a clear process for handling it. We have built 300+ projects and that process has almost never been needed, but it exists and we stand behind it.' },
 ];
 
 const categoryToService: Record<string, string> = {
@@ -120,7 +164,11 @@ function ContactContent() {
   const [selectedTime, setSelectedTime] = useState<string | null>(null);
   const [booking, setBooking] = useState(false);
   const [bookingSuccess, setBookingSuccess] = useState(false);
-  const [formData, setFormData] = useState({ fullName: '', email: '', phone: '', serviceType: 'Web Design', message: '' });
+  const [formData, setFormData] = useState({
+    fullName: '', lastName: '', email: '', phone: '', serviceType: 'Web Design', message: '',
+    company: '', website: '', budget: '', timeline: '', howFound: '',
+  });
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
   const router = useRouter();
 
   // Captcha states
@@ -177,8 +225,16 @@ function ContactContent() {
     setFormData({ ...formData, fullName: val });
   };
 
+  const handleLastNameChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const val = e.target.value.replace(/[^a-zA-Z\s]/g, ''); // only alphabets and spaces
+    setFormData({ ...formData, lastName: val });
+  };
+
   const timeSlots = ['9:00 AM', '10:00 AM', '11:00 AM', '1:00 PM', '2:00 PM', '3:00 PM', '4:00 PM', '5:00 PM'];
-  const serviceOptions = ['Web Design', 'Logo Design', 'Digital Marketing', 'SEO Optimization', 'eCommerce', 'Custom Software', 'Mobile App Development', 'GHL Development & Automation'];
+  const serviceOptions = ['Web Design', 'Logo Design', 'Digital Marketing', 'SEO Optimization', 'eCommerce', 'Custom Software', 'Mobile App Development', 'GHL Development & Automation', 'Not Sure Yet'];
+  const budgetOptions = ['Under $1,500', '$1,500 – $5,000', '$5,000 – $15,000', '$15,000 – $50,000', '$50,000+'];
+  const timelineOptions = ['ASAP', 'Within 1 Month', '1 to 3 Months', '3 to 6 Months', 'Just Exploring'];
+  const howFoundOptions = ['Google Search', 'Referral', 'Social Media', 'LinkedIn', 'Other'];
 
   const getDaysInMonth = (month: number, year: number) => new Date(year, month + 1, 0).getDate();
   const getFirstDayOfMonth = (month: number, year: number) => new Date(year, month, 1).getDay();
@@ -302,11 +358,18 @@ function ContactContent() {
     setSending(true);
 
     const data = {
-      name: formData.fullName,
+      name: `${formData.fullName} ${formData.lastName}`.trim(),
       email: formData.email,
       phone: formData.phone,
+      business: formData.company || undefined,
       serviceType: currentService,
-      message: formData.message,
+      message: [
+        formData.message,
+        formData.website && `Current Website: ${formData.website}`,
+        formData.budget && `Approximate Budget: ${formData.budget}`,
+        formData.timeline && `Ideal Start Timeline: ${formData.timeline}`,
+        formData.howFound && `How They Found Us: ${formData.howFound}`,
+      ].filter(Boolean).join('\n'),
       selectedPackage: packageVisible ? (selectedPackage || undefined) : undefined,
       selectedPrice: packageVisible ? (selectedPrice || undefined) : undefined,
     };
@@ -334,16 +397,49 @@ function ContactContent() {
             <div className="absolute top-20 left-10 w-72 h-72 bg-purple-500/[0.04] dark:bg-purple-500/10 rounded-full blur-3xl" />
             <div className="absolute bottom-20 right-10 w-96 h-96 bg-purple-400/[0.04] dark:bg-purple-400/10 rounded-full blur-3xl" />
           </div>
-          <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <span className="hero-anim inline-flex items-center px-3 py-1 rounded-full bg-gray-100 dark:bg-white/10 border border-gray-200 dark:border-white/10 text-black/70 dark:text-white/90 text-sm font-medium mb-6 opacity-0">
-              <MessageCircle className="w-4 h-4 mr-1.5" /> Get In Touch
-            </span>
-            <h1 className="hero-anim text-4xl sm:text-5xl md:text-6xl font-bold text-black dark:text-white mb-6 opacity-0">
-              Let&apos;s <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-pink">Talk</span>
-            </h1>
-            <p className="hero-anim max-w-2xl mx-auto text-lg text-black/70 dark:text-white/70 leading-relaxed opacity-0">
-              Have a project in mind? We would love to hear about it. Reach out and let&apos;s discuss how we can help bring your vision to life.
-            </p>
+          <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+              <div>
+                <span className="hero-anim inline-flex items-center px-4 py-1.5 rounded-full bg-gray-100 dark:bg-white/10 border border-gray-200 dark:border-white/10 text-black/70 dark:text-white/90 text-xs font-bold uppercase tracking-widest mb-6 opacity-0">
+                  <span className="w-1.5 h-1.5 rounded-full bg-vare-purple mr-2" /> Contact Vareweb &nbsp;·&nbsp; Dallas, TX
+                </span>
+                <h1 className="hero-anim text-4xl sm:text-5xl md:text-6xl font-bold text-black dark:text-white mb-6 opacity-0 leading-[1.1]">
+                  Let&apos;s Start With a <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-pink">Conversation, Not a Contract.</span>
+                </h1>
+                <p className="hero-anim text-lg text-black/70 dark:text-white/70 leading-relaxed opacity-0 mb-10">
+                  Tell us what you are building or what is not working. We will come back to you within one business day with a genuine assessment of how we can help, or an honest note if we are not the right fit. No pitch deck. No pressure. No sales sequence in your inbox.
+                </p>
+                <div className="hero-anim opacity-0 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {heroChecklist.map((item, i) => (
+                    <div key={i} className="flex items-center gap-2.5 px-4 py-3 rounded-xl glass-card border border-gray-200 dark:border-white/10">
+                      <CheckCircle2 className="w-4 h-4 text-emerald-500 flex-shrink-0" />
+                      <span className="text-black/80 dark:text-white/80 text-sm font-medium">{item}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="hero-anim opacity-0 glass-card rounded-3xl border border-gray-200 dark:border-white/10 overflow-hidden shadow-2xl">
+                <div className="flex items-center justify-between px-6 py-4 border-b border-gray-200 dark:border-white/10">
+                  <span className="text-black/70 dark:text-white/70 text-sm font-bold">Vareweb &nbsp;·&nbsp; At a Glance</span>
+                  <span className="inline-flex items-center gap-1.5 text-emerald-500 text-[11px] font-bold uppercase tracking-widest">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" /> Accepting New Clients
+                  </span>
+                </div>
+                <div className="divide-y divide-gray-200 dark:divide-white/10">
+                  {glanceRows.map((row, i) => (
+                    <div key={i} className="flex items-center justify-between px-6 py-4">
+                      <span className="text-black/60 dark:text-white/60 text-sm">{row.label}</span>
+                      <span className={`text-sm font-bold ${
+                        row.highlight === 'orange' ? 'text-orange-500 dark:text-orange-400' :
+                        row.highlight === 'green' ? 'text-emerald-600 dark:text-emerald-400' :
+                        'text-black dark:text-white'
+                      }`}>{row.value}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -352,47 +448,17 @@ function ContactContent() {
           <div className="absolute inset-0 bg-background/50 backdrop-blur-3xl" />
 
           <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 xl:gap-24">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 xl:gap-16">
 
-              {/* Left Column: Info & Socials */}
-              <div className="lg:col-span-5 space-y-12">
-                <div className="contact-detail opacity-0">
-                  <h2 className="text-3xl font-bold text-black dark:text-white mb-6">Contact Information</h2>
-                  <p className="text-black/60 dark:text-white/60 text-lg mb-10 leading-relaxed">
-                    Ready to take your digital presence to the next level? Connect with us via any of these channels or fill out the form.
-                  </p>
-
-                  <div className="space-y-6">
-                    {contactInfo.map((item, i) => (
-                      <a
-                        key={i}
-                        href={item.href}
-                        className="flex items-start gap-5 p-6 rounded-2xl glass-card border border-gray-200 dark:border-white/5 hover:border-vare-purple-light/20 hover:bg-gray-50 dark:hover:bg-white/[0.08] transition-all duration-300 group"
-                      >
-                        <div className="w-12 h-12 rounded-xl gradient-purple flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
-                          <item.icon className="w-6 h-6 text-white" />
-                        </div>
-                        <div>
-                          <p className="text-black/60 dark:text-white/60 text-xs font-bold uppercase tracking-widest mb-1">{item.label}</p>
-                          <p className="text-lg text-black dark:text-white font-semibold mb-1">{item.value}</p>
-                          <p className="text-black/70 dark:text-white/65 text-sm">{item.desc}</p>
-                        </div>
-                      </a>
-                    ))}
-                  </div>
-                </div>
-
-              </div>
-
-              {/* Right Column: Contact Form */}
+              {/* Left Column: Project Form */}
               <div className="lg:col-span-7">
                 <div className="contact-form glass-card rounded-3xl p-8 md:p-12 border border-white/10 shadow-2xl relative overflow-hidden">
                   <div className="absolute top-0 right-0 w-64 h-64 bg-vare-purple/10 blur-[100px] -mr-32 -mt-32" />
 
                   <div className="relative z-10">
                     <div className="mb-10">
-                      <h2 className="text-2xl md:text-3xl font-bold text-black dark:text-white mb-3">Send a Message</h2>
-                      <p className="text-black/70 dark:text-white/65">Drop us a line and we&apos;ll get back to you within 24 business hours.</p>
+                      <h2 className="text-2xl md:text-3xl font-bold text-black dark:text-white mb-3">Tell Us About Your Project</h2>
+                      <p className="text-black/70 dark:text-white/65">Fill in what you can. The more context you give us, the more useful our first response will be. Required fields are marked with an asterisk.</p>
                     </div>
 
                     {sent ? (
@@ -425,49 +491,115 @@ function ContactContent() {
                         )}
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                           <div className="space-y-2">
-                            <label className="text-sm font-semibold text-black/70 dark:text-white/70 ml-1">Full Name</label>
-                            <input name="name" value={formData.fullName} onChange={handleNameChange} required className={formInputClass} placeholder="John Doe" />
+                            <label className="text-sm font-semibold text-black/70 dark:text-white/70 ml-1">First Name <span className="text-orange-500">*</span></label>
+                            <input name="name" value={formData.fullName} onChange={handleNameChange} required className={formInputClass} placeholder="Daniel" />
                           </div>
                           <div className="space-y-2">
-                            <label className="text-sm font-semibold text-black/70 dark:text-white/70 ml-1">Email Address</label>
-                            <input name="email" value={formData.email} onChange={(e) => setFormData({ ...formData, email: e.target.value })} type="email" required className={formInputClass} placeholder="john@example.com" />
+                            <label className="text-sm font-semibold text-black/70 dark:text-white/70 ml-1">Last Name <span className="text-orange-500">*</span></label>
+                            <input name="lastName" value={formData.lastName} onChange={handleLastNameChange} required className={formInputClass} placeholder="Richards" />
                           </div>
                         </div>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                           <div className="space-y-2">
-                            <label className="text-sm font-semibold text-black/70 dark:text-white/70 ml-1">Phone Number</label>
-                            <input name="phone" value={formatPhone(formData.phone)} onChange={handlePhoneChange} required className={formInputClass} placeholder="+1 (555) 000-0000" />
+                            <label className="text-sm font-semibold text-black/70 dark:text-white/70 ml-1">Email Address <span className="text-orange-500">*</span></label>
+                            <input name="email" value={formData.email} onChange={(e) => setFormData({ ...formData, email: e.target.value })} type="email" required className={formInputClass} placeholder="daniel@yourbusiness.com" />
                           </div>
                           <div className="space-y-2">
-                            <label className="text-sm font-semibold text-black/70 dark:text-white/70 ml-1">Inquiry Type</label>
+                            <label className="text-sm font-semibold text-black/70 dark:text-white/70 ml-1">Phone Number <span className="text-black/40 dark:text-white/30 font-normal">Optional</span></label>
+                            <input name="phone" value={formatPhone(formData.phone)} onChange={handlePhoneChange} className={formInputClass} placeholder="+1 (469) 000-0000" />
+                          </div>
+                        </div>
+                        <div className="space-y-2">
+                          <label className="text-sm font-semibold text-black/70 dark:text-white/70 ml-1">Business or Company Name <span className="text-black/40 dark:text-white/30 font-normal">Optional</span></label>
+                          <input name="company" value={formData.company} onChange={(e) => setFormData({ ...formData, company: e.target.value })} className={formInputClass} placeholder="Acme Corp" />
+                        </div>
+                        <div className="space-y-2">
+                          <label className="text-sm font-semibold text-black/70 dark:text-white/70 ml-1">Current Website <span className="text-black/40 dark:text-white/30 font-normal">Optional</span></label>
+                          <input name="website" value={formData.website} onChange={(e) => setFormData({ ...formData, website: e.target.value })} className={formInputClass} placeholder="https://yourbusiness.com" />
+                          <p className="text-black/40 dark:text-white/30 text-xs ml-1">Leave blank if you do not have one yet.</p>
+                        </div>
+                        <div className="space-y-2">
+                          <label className="text-sm font-semibold text-black/70 dark:text-white/70 ml-1">Which Service Are You Interested In? <span className="text-orange-500">*</span></label>
+                          <div className="relative">
+                            <select
+                              name="service"
+                              value={currentService}
+                              onChange={(e) => {
+                                setCurrentService(e.target.value);
+                                setPackageVisible(false);
+                              }}
+                              required
+                              className={`${formInputClass} appearance-none pr-10`}
+                            >
+                              <option value="" disabled className="bg-white dark:bg-[#1a1028] text-black/40 dark:text-white/40">Select a service...</option>
+                              {serviceOptions.map(opt => <option key={opt} value={opt} className="bg-white dark:bg-[#1a1028] text-black dark:text-white">{opt}</option>)}
+                            </select>
+                            <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-black/30 dark:text-white/40">
+                              <ArrowRight className="w-4 h-4 rotate-90" />
+                            </div>
+                          </div>
+                        </div>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                          <div className="space-y-2">
+                            <label className="text-sm font-semibold text-black/70 dark:text-white/70 ml-1">Approximate Budget <span className="text-black/40 dark:text-white/30 font-normal">Optional</span></label>
                             <div className="relative">
-                              <select 
-                                name="service" 
-                                value={currentService}
-                                onChange={(e) => {
-                                  setCurrentService(e.target.value);
-                                  setPackageVisible(false);
-                                }}
+                              <select
+                                value={formData.budget}
+                                onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
                                 className={`${formInputClass} appearance-none pr-10`}
                               >
-                                {serviceOptions.map(opt => <option key={opt} value={opt} className="bg-white dark:bg-[#1a1028] text-black dark:text-white">{opt}</option>)}
+                                <option value="" className="bg-white dark:bg-[#1a1028] text-black/40 dark:text-white/40">Select a range...</option>
+                                {budgetOptions.map(opt => <option key={opt} value={opt} className="bg-white dark:bg-[#1a1028] text-black dark:text-white">{opt}</option>)}
                               </select>
-                              <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-white/40">
+                              <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-black/30 dark:text-white/40">
+                                <ArrowRight className="w-4 h-4 rotate-90" />
+                              </div>
+                            </div>
+                          </div>
+                          <div className="space-y-2">
+                            <label className="text-sm font-semibold text-black/70 dark:text-white/70 ml-1">Ideal Start Timeline <span className="text-black/40 dark:text-white/30 font-normal">Optional</span></label>
+                            <div className="relative">
+                              <select
+                                value={formData.timeline}
+                                onChange={(e) => setFormData({ ...formData, timeline: e.target.value })}
+                                className={`${formInputClass} appearance-none pr-10`}
+                              >
+                                <option value="" className="bg-white dark:bg-[#1a1028] text-black/40 dark:text-white/40">Select a timeline...</option>
+                                {timelineOptions.map(opt => <option key={opt} value={opt} className="bg-white dark:bg-[#1a1028] text-black dark:text-white">{opt}</option>)}
+                              </select>
+                              <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-black/30 dark:text-white/40">
                                 <ArrowRight className="w-4 h-4 rotate-90" />
                               </div>
                             </div>
                           </div>
                         </div>
                         <div className="space-y-2">
-                          <label className="text-sm font-semibold text-black/70 dark:text-white/70 ml-1">Project Details</label>
-                          <textarea name="message" value={formData.message} onChange={(e) => setFormData({ ...formData, message: e.target.value })} rows={5} className={`${formInputClass} resize-none`} placeholder="Tell us about your project..." />
+                          <label className="text-sm font-semibold text-black/70 dark:text-white/70 ml-1">Tell Us About Your Project <span className="text-orange-500">*</span></label>
+                          <textarea name="message" value={formData.message} onChange={(e) => setFormData({ ...formData, message: e.target.value })} rows={5} required className={`${formInputClass} resize-none`} placeholder="What are you trying to build or fix? What does success look like for this project? Any specific challenges or context that would help us understand your situation." />
+                          <p className="text-black/40 dark:text-white/30 text-xs ml-1">The more you share, the more useful our first response will be. There are no wrong answers here.</p>
+                        </div>
+                        <div className="space-y-2">
+                          <label className="text-sm font-semibold text-black/70 dark:text-white/70 ml-1">How Did You Find Us? <span className="text-black/40 dark:text-white/30 font-normal">Optional</span></label>
+                          <div className="relative">
+                            <select
+                              value={formData.howFound}
+                              onChange={(e) => setFormData({ ...formData, howFound: e.target.value })}
+                              className={`${formInputClass} appearance-none pr-10`}
+                            >
+                              <option value="" className="bg-white dark:bg-[#1a1028] text-black/40 dark:text-white/40">Select an option...</option>
+                              {howFoundOptions.map(opt => <option key={opt} value={opt} className="bg-white dark:bg-[#1a1028] text-black dark:text-white">{opt}</option>)}
+                            </select>
+                            <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-black/30 dark:text-white/40">
+                              <ArrowRight className="w-4 h-4 rotate-90" />
+                            </div>
+                          </div>
                         </div>
                         <div className="space-y-2">
                           <label className="text-sm font-semibold text-black/70 dark:text-white/70 ml-1">Security Check: What is {captchaQuestion}?</label>
-                          <input 
-                            required 
-                            className={`${formInputClass} ${captchaError ? 'border-red-500' : ''}`} 
-                            placeholder="Answer" 
+                          <input
+                            required
+                            className={`${formInputClass} ${captchaError ? 'border-red-500' : ''}`}
+                            placeholder="Answer"
                             value={userCaptcha}
                             onChange={(e) => {
                               setUserCaptcha(e.target.value.replace(/\D/g, ''));
@@ -488,15 +620,125 @@ function ContactContent() {
                             </>
                           ) : (
                             <>
-                              <Send className="w-5 h-5 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
-                              <span>Submit Inquiry</span>
+                              <span>Send My Project Details</span>
+                              <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                             </>
                           )}
                         </button>
+                        <p className="flex items-center justify-center gap-1.5 text-black/40 dark:text-white/30 text-xs">
+                          <Lock className="w-3 h-3" /> Your information is kept private and never shared or sold to third parties.
+                        </p>
                       </form>
                     )}
                   </div>
                 </div>
+              </div>
+
+              {/* Right Column: Contact Details & Info */}
+              <div className="lg:col-span-5 space-y-6">
+
+                {/* Contact Details Card */}
+                <div className="contact-detail opacity-0 glass-card rounded-2xl border border-gray-200 dark:border-white/10 p-6">
+                  <p className="text-black/40 dark:text-white/30 text-[10px] font-bold uppercase tracking-widest mb-5">Contact Details</p>
+                  <div className="space-y-5">
+                    {contactDetailsCard.map((item, i) => {
+                      const Content = (
+                        <div className="flex items-center gap-4">
+                          <div className="w-9 h-9 rounded-lg bg-vare-purple/10 flex items-center justify-center flex-shrink-0 text-vare-purple-light">
+                            <item.icon className="w-4 h-4" />
+                          </div>
+                          <div>
+                            <p className="text-black/40 dark:text-white/30 text-[10px] font-bold uppercase tracking-widest mb-0.5">{item.label}</p>
+                            <p className="text-black dark:text-white text-sm font-semibold">{item.value}</p>
+                          </div>
+                        </div>
+                      );
+                      return item.href ? (
+                        <a key={i} href={item.href} className="block hover:opacity-80 transition-opacity">{Content}</a>
+                      ) : (
+                        <div key={i}>{Content}</div>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* Business Hours Card */}
+                <div className="contact-detail opacity-0 glass-card rounded-2xl border border-gray-200 dark:border-white/10 p-6">
+                  <div className="flex items-center justify-between mb-5">
+                    <p className="text-black/40 dark:text-white/30 text-[10px] font-bold uppercase tracking-widest">Business Hours (CST)</p>
+                    <span className="px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-500 text-[10px] font-bold uppercase tracking-widest">Open Now</span>
+                  </div>
+                  <div className="space-y-3">
+                    {businessHoursRows.map((row, i) => (
+                      <div key={i} className="flex items-center justify-between text-sm">
+                        <span className="text-black/60 dark:text-white/50">{row.day}</span>
+                        <span className={`font-semibold ${row.hours === 'Closed' ? 'text-black/40 dark:text-white/30' : 'text-black dark:text-white'}`}>{row.hours}</span>
+                      </div>
+                    ))}
+                  </div>
+                  <p className="text-black/40 dark:text-white/30 text-xs leading-relaxed mt-5 pt-5 border-t border-gray-200 dark:border-white/10">
+                    Delivery team (Pakistan) operates 24/7 across time zones. Urgent project matters are handled continuously.
+                  </p>
+                </div>
+
+                {/* Location Card */}
+                <div className="contact-detail opacity-0 glass-card rounded-2xl border border-gray-200 dark:border-white/10 overflow-hidden">
+                  <div className="flex items-center justify-between px-6 pt-6 pb-4">
+                    <p className="text-black/40 dark:text-white/30 text-[10px] font-bold uppercase tracking-widest">Our Location &nbsp;·&nbsp; Dallas, TX</p>
+                    <a href="https://maps.app.goo.gl/VWgp48NrKJArhH6i7" target="_blank" rel="noopener noreferrer" className="text-vare-purple-light text-xs font-bold hover:underline flex items-center gap-1">
+                      Get Directions <ArrowRight className="w-3 h-3" />
+                    </a>
+                  </div>
+                  <a
+                    href="https://maps.app.goo.gl/VWgp48NrKJArhH6i7"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="relative block h-36 group"
+                  >
+                    <div className="absolute inset-0 grayscale invert-[0.9] opacity-60 pointer-events-none">
+                      <iframe
+                        width="100%"
+                        height="100%"
+                        frameBorder="0"
+                        scrolling="no"
+                        marginHeight={0}
+                        marginWidth={0}
+                        src="https://maps.google.com/maps?q=5400%20Preston%20Oaks%20Rd,%20Dallas,%20TX%2075254,%20USA&t=&z=14&ie=UTF8&iwloc=&output=embed"
+                        title="Vareweb Dallas Location"
+                      />
+                    </div>
+                    <div className="absolute inset-0 flex items-center justify-center bg-black/0 group-hover:bg-black/10 transition-colors">
+                      <span className="px-3 py-1.5 bg-black/60 backdrop-blur-md rounded-full text-white text-[10px] font-bold uppercase tracking-widest">Open in Maps</span>
+                    </div>
+                  </a>
+                  <p className="px-6 py-4 text-black/50 dark:text-white/40 text-xs">5400 Preston Oaks Rd, Dallas, TX 75254, USA</p>
+                </div>
+
+                {/* Prefer Direct Card */}
+                <div className="contact-detail opacity-0 glass-card rounded-2xl border border-gray-200 dark:border-white/10 p-6">
+                  <p className="text-black/40 dark:text-white/30 text-[10px] font-bold uppercase tracking-widest mb-5">Prefer to Reach Out Directly?</p>
+                  <div className="space-y-2">
+                    {directContactRows.map((row, i) => (
+                      <a
+                        key={i}
+                        href={row.href}
+                        className="flex items-center justify-between gap-3 p-3 rounded-xl hover:bg-gray-50 dark:hover:bg-white/[0.06] transition-colors group"
+                      >
+                        <div className="flex items-center gap-3 min-w-0">
+                          <div className="w-9 h-9 rounded-lg bg-gray-100 dark:bg-white/5 flex items-center justify-center flex-shrink-0 text-black dark:text-white">
+                            <row.icon className="w-4 h-4" />
+                          </div>
+                          <div className="min-w-0">
+                            <p className="text-black dark:text-white text-sm font-bold">{row.title}</p>
+                            <p className="text-black/50 dark:text-white/40 text-xs truncate">{row.value}</p>
+                          </div>
+                        </div>
+                        <ChevronRight className="w-4 h-4 text-black/20 dark:text-white/20 group-hover:translate-x-0.5 transition-transform flex-shrink-0" />
+                      </a>
+                    ))}
+                  </div>
+                </div>
+
               </div>
             </div>
           </div>
@@ -506,21 +748,60 @@ function ContactContent() {
         <section className="py-24 relative overflow-hidden mesh-gradient-gold">
           <div className="absolute inset-0 bg-background/40" />
           <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h2 className="text-3xl md:text-4xl font-bold text-black dark:text-white mb-16">What Happens <span className="text-vare-purple">Next?</span></h2>
+            <p className="text-vare-purple font-bold uppercase tracking-widest text-xs mb-4">What Happens Next</p>
+            <h2 className="text-3xl md:text-4xl font-bold text-black dark:text-white mb-6">Three Steps From Your Form to a Clear Plan</h2>
+            <p className="text-black/60 dark:text-white/60 max-w-2xl mx-auto text-lg mb-16 leading-relaxed">
+              No mystery about what happens after you submit. Here is exactly what the next 48 hours look like.
+            </p>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {[
-                { icon: Send, title: 'Submission', desc: 'We receive your inquiry and review your project requirements within 24 hours.' },
-                { icon: MessageCircle, title: 'Consultation', desc: 'We schedule a call to deep dive into your vision and technical needs.' },
-                { icon: CheckCircle2, title: 'Transformation', desc: 'Receive a tailored roadmap and proposal to bring your project to life.' }
-              ].map((step, i) => (
-                <div key={i} className="group p-8 rounded-3xl glass-card border border-gray-200 dark:border-white/5 hover:border-vare-purple/20 transition-all duration-500">
-                  <div className="w-16 h-16 rounded-2xl bg-gray-50 dark:bg-white/5 flex items-center justify-center mx-auto mb-8 text-vare-purple border border-gray-200 dark:border-white/5 group-hover:scale-110 transition-transform">
+              {nextSteps.map((step, i) => (
+                <div key={i} className="group p-8 rounded-3xl glass-card border border-gray-200 dark:border-white/5 hover:border-vare-purple/20 transition-all duration-500 text-left">
+                  <p className="text-vare-purple font-black text-xs uppercase tracking-[0.2em] mb-4">{step.number} / {step.tag}</p>
+                  <div className="w-16 h-16 rounded-2xl bg-gray-50 dark:bg-white/5 flex items-center justify-center mb-8 text-vare-purple border border-gray-200 dark:border-white/5 group-hover:scale-110 transition-transform">
                     <step.icon className="w-8 h-8" />
                   </div>
                   <h3 className="text-xl font-bold text-black dark:text-white mb-4">{step.title}</h3>
                   <p className="text-black/70 dark:text-white/65 leading-relaxed">{step.desc}</p>
                 </div>
               ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ─── Mini FAQ ─── */}
+        <section className="py-24 relative overflow-hidden bg-background">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
+              <div>
+                <p className="text-vare-purple font-bold uppercase tracking-widest text-xs mb-4">Before You Submit</p>
+                <h2 className="text-3xl md:text-4xl font-bold text-black dark:text-white mb-6">Common Questions About Working With Vareweb</h2>
+                <p className="text-black/60 dark:text-white/60 text-lg leading-relaxed">
+                  The things people usually want to know before filling out a contact form. Answered directly.
+                </p>
+              </div>
+
+              <div className="space-y-3">
+                {contactFaqs.map((item, i) => {
+                  const isOpen = openFaq === i;
+                  return (
+                    <div key={i} className="rounded-2xl glass-card border border-gray-200 dark:border-white/10 overflow-hidden">
+                      <button
+                        type="button"
+                        onClick={() => setOpenFaq(isOpen ? null : i)}
+                        className="w-full flex items-center justify-between gap-4 px-6 py-5 text-left"
+                      >
+                        <h3 className="text-black dark:text-white font-bold text-base">{item.q}</h3>
+                        <span className="w-7 h-7 rounded-full border border-gray-200 dark:border-white/10 flex items-center justify-center flex-shrink-0 text-vare-purple">
+                          <ChevronDown className={`w-4 h-4 transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`} />
+                        </span>
+                      </button>
+                      {isOpen && (
+                        <p className="px-6 pb-5 text-black/65 dark:text-white/60 text-sm leading-relaxed">{item.a}</p>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
             </div>
           </div>
         </section>

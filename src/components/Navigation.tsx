@@ -8,8 +8,8 @@ import gsap from 'gsap';
 import { useTheme } from 'next-themes';
 import {
   Menu, X, ChevronDown, ChevronRight, Home, User, Layers, Grid, Tag, FileText, Briefcase,
-  Monitor, Smartphone, Search, Zap, ShoppingCart, Globe, PenTool,
-  Sun, Moon, RefreshCw, Palette, Code, Share2, Cloud, Star, MessageSquare, Phone,
+  Monitor, Smartphone, Search, Zap, ShoppingCart, PenTool,
+  Sun, Moon, RefreshCw, Palette, Code, Share2, Star, MessageSquare, Phone,
   type LucideIcon,
 } from 'lucide-react';
 
@@ -26,7 +26,6 @@ const serviceCategories = [
     { name: 'Shopify Development', href: '/services/shopify-development', icon: ShoppingCart, desc: 'Clean Liquid theme builds', image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=600&q=80' },
     { name: 'WooCommerce Development', href: '/services/woocommerce-development', icon: Code, desc: 'WordPress eCommerce done right', image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80' },
     { name: 'Mobile Apps', href: '/services/mobile-app-development', icon: Smartphone, desc: 'iOS & Android apps', image: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=600&q=80' },
-    { name: 'Hosting', href: '/services/hosting-solutions', icon: Cloud, desc: '99.99% uptime infra', image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80' },
   ]},
   { label: 'Digital Marketing', services: [
     { name: 'SEO Optimization', href: '/services/search-engine-optimization', icon: Search, desc: 'Dominate search rankings', image: 'https://images.unsplash.com/photo-1562577309-4932fdd64cd1?auto=format&fit=crop&w=600&q=80' },
@@ -39,26 +38,18 @@ const serviceCategories = [
   ]},
   { label: 'AI & Automation', services: [
     { name: 'GHL Automation', href: '/services/ghl-development', icon: Zap, desc: 'GoHighLevel workflows', image: 'https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=600&q=80' },
-    { name: 'AI Chat & Voice Bots', href: '/services/ai-chat-bot', icon: MessageSquare, desc: 'Conversational AI agents', image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=600&q=80' },
+    { name: 'AI Chatbots', href: '/services/ai-chat-bot', icon: MessageSquare, desc: 'Conversational AI agents', image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=600&q=80' },
+    { name: 'AI Voice Agents', href: '/services/ai-voice-agent', icon: Phone, desc: '24/7 AI phone receptionist', image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=600&q=80' },
   ]},
 ];
 
 const servicePages = serviceCategories.flatMap(c => c.services);
 
-const portfolioPages = [
-  { name: 'Solstice Dental', href: '/portfolio/solstice-dental', category: 'SEO', icon: Search, gradient: 'from-cyan-500 to-emerald-600', stat: '+312% organic traffic', image: 'https://images.unsplash.com/photo-1629909615184-74f495363b67?auto=format&fit=crop&w=600&q=80' },
-  { name: 'Pulse Fit', href: '/portfolio/pulse-fit', category: 'Mobile App', icon: Smartphone, gradient: 'from-blue-600 to-teal-500', stat: '4.8★ · 120K downloads', image: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=600&q=80' },
-  { name: 'Aurelio Home', href: '/portfolio/aurelio-home', category: 'Web Design', icon: Globe, gradient: 'from-amber-500 to-rose-700', stat: '+210% organic traffic', image: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=600&q=80' },
-  { name: 'GHL · Meridian Roofing', href: '/portfolio/ghl-automation-meridian-roofing', category: 'GHL Automation', icon: Zap, gradient: 'from-violet-700 to-pink-600', stat: '+312% booked appts', image: 'https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=600&q=80' },
-  { name: 'E-Commerce Platform', href: '/portfolio/e-commerce-platform', category: 'eCommerce', icon: ShoppingCart, gradient: 'from-purple-700 to-indigo-700', stat: '+150% conversion rate', image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&q=80' },
-  { name: 'Brand Identity System', href: '/portfolio/brand-identity-system', category: 'Branding', icon: Star, gradient: 'from-sky-500 to-cyan-600', stat: '12 sub-brands unified', image: 'https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=600&q=80' },
-];
-
 const navLinks = [
   { name: 'Home', href: '/' },
   { name: 'About', href: '/about' },
   { name: 'Services', href: '/services', mega: 'services' as const },
-  { name: 'Portfolio', href: '/portfolio', mega: 'portfolio' as const },
+  { name: 'Portfolio', href: '/portfolio' },
   { name: 'Blog', href: '/blog' },
   { name: 'Careers', href: '/careers' },
 ];
@@ -137,75 +128,6 @@ function MegaServices({ hoveredIdx, setHoveredIdx, activePath }: { hoveredIdx: n
   );
 }
 
-function MegaPortfolio({ hoveredIdx, setHoveredIdx, activePath }: { hoveredIdx: number; setHoveredIdx: (i: number) => void; activePath: string }) {
-  const preview = portfolioPages[hoveredIdx];
-  return (
-    <div className="grid grid-cols-12 gap-0 min-h-[360px]">
-      {/* Left: portfolio links */}
-      <div className="col-span-7 p-6">
-        <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-black/55 dark:text-white/40 mb-4">Featured Case Studies</p>
-        <div className="grid grid-cols-2 gap-x-3 gap-y-1">
-          {portfolioPages.map((p, i) => {
-            const Icon = p.icon;
-            const isActive = activePath === p.href;
-            const isHighlighted = hoveredIdx === i || isActive;
-            return (
-              <Link
-                key={p.href}
-                href={p.href}
-                onMouseEnter={() => setHoveredIdx(i)}
-                className={`flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all duration-150 ${
-                  isHighlighted
-                    ? 'bg-vare-purple/5 dark:bg-vare-purple/10'
-                    : 'hover:bg-gray-50 dark:hover:bg-white/[0.04]'
-                }`}
-              >
-                <div className={`w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0 bg-gradient-to-br ${p.gradient} transition-opacity duration-150 ${isHighlighted ? 'opacity-100 shadow-sm' : 'opacity-65'}`}>
-                  <Icon className="w-4 h-4 text-white" />
-                </div>
-                <div className="min-w-0 flex-1">
-                  <p className={`text-[13px] font-semibold leading-tight ${isHighlighted ? 'text-vare-purple dark:text-vare-purple-light' : 'text-black dark:text-white'}`}>{p.name}</p>
-                  <p className="text-[10px] text-black/45 dark:text-white/35 leading-snug mt-0.5">{p.category}</p>
-                </div>
-                {isActive && <span className="ml-auto w-1.5 h-1.5 rounded-full bg-vare-purple flex-shrink-0" />}
-              </Link>
-            );
-          })}
-        </div>
-        <div className="mt-4 pt-3 border-t border-gray-100 dark:border-white/[0.06] flex items-center justify-between">
-          <Link href="/portfolio" className="inline-flex items-center gap-1.5 text-xs font-bold text-vare-purple hover:text-vare-purple-light transition-colors uppercase tracking-wider">
-            View Full Portfolio <ChevronRight className="w-3.5 h-3.5" />
-          </Link>
-          <span className="text-[10px] text-black/35 dark:text-white/25">{portfolioPages.length} featured projects</span>
-        </div>
-      </div>
-      {/* Right: preview image */}
-      <div className="col-span-5 bg-gray-50 dark:bg-white/[0.03] border-l border-gray-100 dark:border-white/[0.06] p-5 flex flex-col">
-        <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-black/55 dark:text-white/40 mb-3">Project Preview</p>
-        <div className="flex-1 rounded-xl overflow-hidden relative bg-gray-200 dark:bg-white/[0.06]">
-          <img
-            key={preview.image}
-            src={preview.image}
-            alt={preview.name}
-            className="absolute inset-0 w-full h-full object-cover transition-opacity duration-300"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
-          <div className="absolute bottom-0 left-0 right-0 p-4">
-            <p className="text-white text-sm font-bold leading-tight">{preview.name}</p>
-            <div className="flex items-center gap-2 mt-1.5 flex-wrap">
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/20 backdrop-blur-sm text-white text-[10px] font-semibold">
-                {React.createElement(preview.icon, { className: 'w-2.5 h-2.5' })}
-                {preview.category}
-              </span>
-              <span className="text-white/85 text-[10px] font-bold">{preview.stat}</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 export default function Navigation() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -213,7 +135,6 @@ export default function Navigation() {
   const [mobileAccordion, setMobileAccordion] = useState<string | null>(null);
   const [mounted, setMounted] = useState(false);
   const [megaServiceIdx, setMegaServiceIdx] = useState(0);
-  const [megaPortfolioIdx, setMegaPortfolioIdx] = useState(0);
   const [hiddenByFooter, setHiddenByFooter] = useState(false);
   const navRef = useRef<HTMLElement>(null);
   const mobileMenuRef = useRef<HTMLDivElement>(null);
@@ -281,10 +202,6 @@ export default function Navigation() {
     if (name === 'Services') {
       const idx = servicePages.findIndex(s => s.href === pathname);
       setMegaServiceIdx(idx >= 0 ? idx : 0);
-    }
-    if (name === 'Portfolio') {
-      const idx = portfolioPages.findIndex(p => p.href === pathname);
-      setMegaPortfolioIdx(idx >= 0 ? idx : 0);
     }
   };
 
@@ -411,7 +328,7 @@ export default function Navigation() {
         </div>
 
         {/* Mega Dropdown Panels */}
-        {activeDropdown && (activeDropdown === 'Services' || activeDropdown === 'Portfolio') && (
+        {activeDropdown === 'Services' && (
           <div
             className="absolute left-0 right-0 top-full"
             onMouseEnter={keepDropdown}
@@ -419,12 +336,7 @@ export default function Navigation() {
           >
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-2">
               <div className="bg-white dark:bg-[#12081f] rounded-2xl shadow-2xl shadow-black/10 dark:shadow-black/40 border border-gray-200 dark:border-white/[0.08] overflow-hidden animate-[scaleIn_0.15s_ease-out] origin-top">
-                {activeDropdown === 'Services' && (
-                  <MegaServices hoveredIdx={megaServiceIdx} setHoveredIdx={setMegaServiceIdx} activePath={pathname} />
-                )}
-                {activeDropdown === 'Portfolio' && (
-                  <MegaPortfolio hoveredIdx={megaPortfolioIdx} setHoveredIdx={setMegaPortfolioIdx} activePath={pathname} />
-                )}
+                <MegaServices hoveredIdx={megaServiceIdx} setHoveredIdx={setMegaServiceIdx} activePath={pathname} />
               </div>
             </div>
           </div>
@@ -476,21 +388,6 @@ export default function Navigation() {
                       <Link href="/services" onClick={() => setIsOpen(false)}
                         className="block px-3 py-2 text-sm font-semibold text-vare-purple">
                         View All Services →
-                      </Link>
-                    </div>
-                  )}
-                  {link.mega === 'portfolio' && mobileAccordion === 'Portfolio' && (
-                    <div className="ml-2 mt-1 space-y-0.5 border-l-2 border-vare-purple/20 pl-3">
-                      {portfolioPages.map((p) => (
-                        <Link key={p.href} href={p.href} onClick={() => setIsOpen(false)}
-                          className="flex items-center justify-between px-3 py-2 text-sm text-black dark:text-white/60 hover:text-black dark:hover:text-white hover:bg-gray-50 dark:hover:bg-white/[0.06] rounded-lg transition-colors">
-                          <span>{p.name}</span>
-                          <span className="text-[10px] text-black/70 dark:text-white/30">{p.category}</span>
-                        </Link>
-                      ))}
-                      <Link href="/portfolio" onClick={() => setIsOpen(false)}
-                        className="block px-3 py-2 text-sm font-semibold text-vare-purple">
-                        View Full Portfolio →
                       </Link>
                     </div>
                   )}

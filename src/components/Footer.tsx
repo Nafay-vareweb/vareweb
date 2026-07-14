@@ -22,7 +22,7 @@ export default function Footer() {
   }
 
   const contactDetails = [
-    { icon: Mail, label: 'Email', value: 'contact@Vareweb.com', href: 'mailto:contact@Vareweb.com' },
+    { icon: Mail, label: 'Email', value: 'contact@vareweb.com', href: 'mailto:contact@vareweb.com' },
     { icon: Phone, label: 'Phone', value: '+1 (469) 466-6031', href: 'tel:+14694666031' },
     { icon: MapPin, label: 'Address', value: '5400 Preston Oaks Rd, Dallas, TX 75254, USA', href: 'https://maps.app.goo.gl/VWgp48NrKJArhH6i7' },
   ]
@@ -109,7 +109,7 @@ export default function Footer() {
             <a href="/">
               <Image
                 src="/hover-logo.png"
-                alt="VareWeb"
+                alt="Vareweb"
                 width={60}
                 height={60}
                 className="object-cover"
