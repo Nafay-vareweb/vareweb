@@ -5,8 +5,8 @@ export const metadata: Metadata = {
   description:
     'Your submission has been received. Vareweb will reach out within 24 to 48 hours with your exclusive offer.',
   robots: {
-    index: false,
-    follow: false,
+    index: true,
+    follow: true,
   },
 };
 

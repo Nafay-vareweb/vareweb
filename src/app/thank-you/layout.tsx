@@ -5,8 +5,8 @@ export const metadata: Metadata = {
   description:
     'Thank you for contacting Vareweb. Our team will review your submission and get back to you within 24 hours.',
   robots: {
-    index: false,
-    follow: false,
+    index: true,
+    follow: true,
   },
 };
 

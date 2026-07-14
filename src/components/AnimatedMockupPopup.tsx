@@ -28,13 +28,20 @@ export default function AnimatedMockupPopup() {
         setHasShown(true);
         // persist that we've shown the popup this session
         try { sessionStorage.setItem('mockup_popup:hasShown', 'true'); sessionStorage.setItem('mockup_popup:closed', 'false'); window.dispatchEvent(new Event('mockupPopupStateChanged')); } catch {}
-        gsap.fromTo('.mockup-popup', { scale: 0.8, opacity: 0, y: 50 }, { scale: 1, opacity: 1, y: 0, duration: 0.6, ease: 'back.out' });
       }
     };
 
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, [isVisible, hasShown, isClosed]);
+
+  // Animate the popup in once it has actually mounted (avoids GSAP querying
+  // for `.mockup-popup` before React has committed the DOM node)
+  useEffect(() => {
+    if (isVisible && popupRef.current) {
+      gsap.fromTo(popupRef.current, { scale: 0.8, opacity: 0, y: 50 }, { scale: 1, opacity: 1, y: 0, duration: 0.6, ease: 'back.out' });
+    }
+  }, [isVisible]);
 
   // Disable scroll when popup is visible
   useEffect(() => {
@@ -61,7 +68,6 @@ export default function AnimatedMockupPopup() {
       setIsVisible(true);
       setIsClosed(false);
       try { sessionStorage.setItem('mockup_popup:closed', 'false'); window.dispatchEvent(new Event('mockupPopupStateChanged')); } catch {}
-      gsap.fromTo('.mockup-popup', { scale: 0.8, opacity: 0, y: 50 }, { scale: 1, opacity: 1, y: 0, duration: 0.5, ease: 'back.out' });
     };
 
     window.addEventListener('openMockupPopup', openHandler as EventListener);

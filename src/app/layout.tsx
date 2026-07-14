@@ -7,8 +7,6 @@ import { ThemeProvider } from "@/components/theme-provider";
 import CustomCursor from "@/components/CustomCursor";
 import Footer from "@/components/Footer";
 import ScrollToTop from "@/components/ScrollToTop";
-import { SpeedInsights } from "@vercel/speed-insights/next";
-import { Analytics } from "@vercel/analytics/next";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -50,8 +48,8 @@ export const metadata: Metadata = {
   publisher: "Vareweb",
 
   icons: {
-    icon: "/logo.png",
-    apple: "/logo.png",
+    icon: "/hover-logo.png",
+    apple: "/hover-logo.png",
   },
 
   openGraph: {
@@ -79,11 +77,11 @@ export const metadata: Metadata = {
   },
 
   robots: {
-    index: false,
-    follow: false,
+    index: true,
+    follow: true,
     googleBot: {
-      index: false,
-      follow: false,
+      index: true,
+      follow: true,
       "max-video-preview": -1,
       "max-image-preview": "large",
       "max-snippet": -1,
@@ -322,7 +320,6 @@ export default function RootLayout({
           <Footer />
           <CustomCursor />
           <Toaster />
-          <SpeedInsights />
         </ThemeProvider>
 
         <Script
@@ -331,8 +328,6 @@ export default function RootLayout({
           data-widget-id="69baf7cf88f7833fffd22a37"
           strategy="afterInteractive"
         />
-
-        <Analytics />
       </body>
     </html>
   );
