@@ -19,6 +19,7 @@ import ContactSection from '@/components/homepage/ContactSection';
 import CTABannerSection from '@/components/homepage/CTABannerSection';
 import { getPublishedBlogPosts } from '@/lib/blog';
 
+
 export const revalidate = 300;
 
 export default async function HomePage() {
