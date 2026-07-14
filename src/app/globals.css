@@ -734,24 +734,6 @@ html:has(:target) {
   scroll-behavior: smooth;
 }
 
-/* Custom cursor - hide default on hover-capable devices */
-@media (hover: hover) and (pointer: fine) {
-  html {
-    cursor: none;
-  }
-
-  a,
-  button,
-  input,
-  textarea,
-  select,
-  [role="button"],
-  summary,
-  .cursor-pointer {
-    cursor: none;
-  }
-}
-
 /* Performance: GPU layer promotion for animated elements */
 .section-header,
 .service-card,
@@ -1058,27 +1040,6 @@ html {
     scroll-behavior: auto !important;
   }
 
-  .custom-cursor-dot,
-  .custom-cursor-ring {
-    display: none !important;
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    html {
-      cursor: auto;
-    }
-
-    a,
-    button,
-    input,
-    textarea,
-    select,
-    [role="button"],
-    summary,
-    .cursor-pointer {
-      cursor: pointer;
-    }
-  }
 }
 
 /* AI Chat waveform & wave animations */

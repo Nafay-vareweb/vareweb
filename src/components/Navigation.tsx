@@ -56,7 +56,7 @@ const navLinks = [
 function MegaServices({ hoveredIdx, setHoveredIdx, activePath }: { hoveredIdx: number; setHoveredIdx: (i: number) => void; activePath: string }) {
   const preview = servicePages[hoveredIdx] ?? servicePages[0];
   return (
-    <div className="flex flex-col xl:flex-row min-h-[380px]">
+    <div className="flex flex-col xl:flex-row w-full min-h-[380px]">
       {/* Left: categorized service links */}
       <div className="flex-1 p-6">
         <div className="grid grid-cols-2 md:grid-cols-2 xl:grid-cols-4 gap-x-6 gap-y-6">
@@ -69,6 +69,7 @@ function MegaServices({ hoveredIdx, setHoveredIdx, activePath }: { hoveredIdx: n
                   const globalIdx = servicePages.indexOf(s);
                   const isActive = activePath === s.href;
                   const isHighlighted = hoveredIdx === globalIdx || isActive;
+                  
                   return (
                     <Link
                       key={s.href}
@@ -107,7 +108,7 @@ function MegaServices({ hoveredIdx, setHoveredIdx, activePath }: { hoveredIdx: n
         </div>
       </div>
       {/* Right: live image preview, xl+ only so the lg-only range stays uncluttered */}
-      <div className="hidden xl:flex w-[240px] flex-shrink-0 border-l border-gray-100 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.03] p-5 flex-col">
+      <div className="hidden xl:flex w-[250px] flex-shrink-0 border-l border-gray-100 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.03] p-5 flex-col">
         <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-black/80 dark:text-white/50 mb-3">Preview</p>
         <div className="flex-1 rounded-xl overflow-hidden relative bg-gray-200 dark:bg-white/[0.06] min-h-[220px]">
           <img
@@ -136,6 +137,7 @@ export default function Navigation() {
   const [megaServiceIdx, setMegaServiceIdx] = useState(0);
   const [hiddenByFooter, setHiddenByFooter] = useState(false);
   const navRef = useRef<HTMLElement>(null);
+  const megaPanelRef = useRef<HTMLDivElement>(null);
   const mobileMenuRef = useRef<HTMLDivElement>(null);
   const dropdownTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
   const { setTheme, resolvedTheme } = useTheme();
@@ -191,6 +193,21 @@ export default function Navigation() {
       gsap.fromTo(mobileMenuRef.current, { x: '100%', opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, ease: 'power3.out' });
     }
   }, [isOpen]);
+
+  // Close the mega dropdown when clicking anywhere outside the visible panel itself
+  // (not the full-width invisible wrapper — that would miss clicks beside the card)
+  useEffect(() => {
+    if (!activeDropdown) return;
+    const handleClickOutside = (e: MouseEvent) => {
+      const target = e.target as Node;
+      if (megaPanelRef.current && !megaPanelRef.current.contains(target)) {
+        if (dropdownTimeout.current) clearTimeout(dropdownTimeout.current);
+        setActiveDropdown(null);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, [activeDropdown]);
 
   const isDark = resolvedTheme === 'dark';
   const toggleTheme = () => setTheme(isDark ? 'light' : 'dark');
@@ -333,7 +350,7 @@ export default function Navigation() {
             onMouseEnter={keepDropdown}
             onMouseLeave={closeDropdown}
           >
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-2">
+            <div ref={megaPanelRef} className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-2">
               <div className="bg-white dark:bg-[#12081f] rounded-2xl shadow-2xl shadow-black/10 dark:shadow-black/40 border border-gray-200 dark:border-white/[0.08] overflow-hidden animate-[scaleIn_0.15s_ease-out] origin-top">
                 <MegaServices hoveredIdx={megaServiceIdx} setHoveredIdx={setMegaServiceIdx} activePath={pathname} />
               </div>

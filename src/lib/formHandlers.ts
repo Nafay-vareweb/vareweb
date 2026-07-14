@@ -3,7 +3,13 @@
  * Every form in the site imports from here — no inline fetch calls in components.
  */
 
+// Not a secret in practice: this module has no 'use server' directive and is
+// imported by client components, so it ships in the browser bundle and the
+// webhook call happens via client-side fetch — visible in the Network tab
+// regardless. Must use NEXT_PUBLIC_ so Next.js actually inlines it client-side;
+// a bare process.env.GHL_WEBHOOK_URL would be stripped and silently undefined here.
 const GHL_WEBHOOK_URL =
+  process.env.NEXT_PUBLIC_GHL_WEBHOOK_URL ||
   'https://services.leadconnectorhq.com/hooks/rx99tBGBqZ4vdz7759JW/webhook-trigger/02be28b2-2526-46fd-9d71-e1cbfd36f657';
 
 // ─── Internal helpers ─────────────────────────────────────────────────────────

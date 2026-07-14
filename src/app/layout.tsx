@@ -314,11 +314,10 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           <ScrollToTop />
+          <CustomCursor />
 
           {children}
-
           <Footer />
-          <CustomCursor />
           <Toaster />
         </ThemeProvider>
 
