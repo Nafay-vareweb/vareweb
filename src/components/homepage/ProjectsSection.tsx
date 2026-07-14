@@ -50,7 +50,7 @@ export default function ProjectsSection() {
             <p className="text-black/80 dark:text-white/50">No projects found for <span className="text-black dark:text-white font-semibold">{activeFilter}</span>.</p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-6">
             {filtered.map((item) => {
               const img = item.coverImage || (item.gallery && item.gallery.length > 0 ? item.gallery[0] : undefined);
               return (

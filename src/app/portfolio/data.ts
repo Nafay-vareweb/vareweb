@@ -27,124 +27,6 @@ export interface PortfolioItem {
 
 export const portfolioItems: PortfolioItem[] = [
   {
-    slug: 'solstice-dental',
-    title: 'Solstice Dental',
-    categories: ['SEO'],
-    featured: true,
-    description: 'From page 3 to #1, in eight months.',
-    gradient: 'from-cyan-600 via-teal-600 to-emerald-600',
-    pattern: 'radial-gradient(circle at 30% 70%, rgba(255,255,255,0.06) 0%, transparent 50%)',
-    challenge: 'Solstice Dental had a strong practice and an invisible website. Here\'s the technical audit, content strategy, and link program that took their highest-value keywords from page three to the top of page one - and what it did to new patient bookings.',
-    solution: 'We built a topical authority map across every service Solstice offers, fixed the technical issues actively suppressing their existing pages, and ran a disciplined link-building program targeting genuine dental and local authority sites.',
-    results: ['312% organic traffic growth', '47 page-1 keyword rankings', '+185% new patient inquiries', '89 referring domains earned'],
-    client: 'Solstice Dental',
-    techStack: ['Technical SEO', 'Content Strategy', 'Link Building', 'Schema Markup', 'Google Search Console', 'Ahrefs'],
-    process: [
-      { step: '01', title: 'Technical & Competitive Audit', description: 'Full-site crawl, keyword cannibalization mapping, and a competitor gap analysis.' },
-      { step: '02', title: 'Technical Fixes & Site Restructure', description: '301 redirect mapping to resolve cannibalization, schema implementation, and a full site architecture rebuild.' },
-      { step: '03', title: 'Content Production & Internal Linking', description: 'Service and location pages rewritten around real search intent.' },
-      { step: '04', title: 'Link Building & Authority Growth', description: 'Ongoing outreach campaign building 89 referring domains from genuinely relevant dental, healthcare, and local Dallas sources.' },
-    ],
-    gallery: [],
-    testimonial: {
-      quote: 'We\'d spent years assuming patients just weren\'t searching for dentists in our area. The truth was they were searching constantly - they just couldn\'t find us. Vareweb didn\'t just fix our rankings, they fixed a blind spot in how we understood our own business.',
-      author: 'Dr. Priya Nair',
-      role: 'Owner, Solstice Dental'
-    }
-  },
-  {
-    slug: 'pulse-fit',
-    title: 'Pulse Fit',
-    categories: ['Mobile Apps'],
-    featured: true,
-    description: 'From a sketch on a napkin to 120,000 downloads.',
-    gradient: 'from-blue-600 via-cyan-600 to-teal-600',
-    pattern: 'radial-gradient(circle at 40% 60%, rgba(255,255,255,0.06) 0%, transparent 50%)',
-    coverImage: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&q=80&w=1200',
-    challenge: 'Pulse Fit came to us with a business plan and a vision for a smarter way to track strength training - but no app, no backend, and no existing user base. Here\'s how we built it from a blank screen to a top-rated fitness app.',
-    solution: 'We started with clickable prototypes, not code - testing the core logging flow with real lifters before committing to a single screen of production work. We built Pulse Fit in React Native, sharing one codebase across iOS and Android while still hitting native performance on the screens that mattered most.',
-    results: ['120K+ downloads in 6 months', '4.8★ App Store rating', '41% Day-30 user retention', '99.8% crash-free sessions'],
-    client: 'Pulse Fit',
-    techStack: ['React Native', 'Firebase', 'TypeScript', 'Figma', 'TestFlight', 'Play Console'],
-    process: [
-      { step: '01', title: 'Discovery & Product Strategy', description: 'Founder workshops, competitor teardown, and technical feasibility scoping.' },
-      { step: '02', title: 'Prototyping & User Testing', description: 'Clickable prototypes tested with real gym-goers, refining the core logging flow three times.' },
-      { step: '03', title: 'UI Design & Design System', description: 'A full design system built for both platforms, with the live workout logger getting disproportionate design attention.' },
-      { step: '04', title: 'Development & Backend Build', description: 'React Native build alongside a Firebase backend, with weekly TestFlight and Play Console beta builds.' },
-    ],
-    gallery: [
-      'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&q=80&w=1200',
-      'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&q=80&w=1200',
-      'https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&q=80&w=1200',
-    ],
-    testimonial: {
-      quote: 'We came to Vareweb with a notebook full of ideas and no app at all. Six months later we had something that felt genuinely better than the apps we used to recommend to our own clients.',
-      author: 'Marcus Webb',
-      role: 'Co-Founder, Pulse Fit'
-    }
-  },
-  {
-    slug: 'aurelio-home',
-    title: 'Aurelio Home',
-    categories: ['Web Design'],
-    featured: true,
-    description: 'A dated storefront became Aurelio\'s best salesperson.',
-    gradient: 'from-amber-600 via-orange-700 to-rose-800',
-    pattern: 'radial-gradient(circle at 30% 70%, rgba(255,255,255,0.06) 0%, transparent 50%)',
-    coverImage: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&q=80&w=1200',
-    challenge: 'Aurelio Home, a Dallas-based furniture and interior design brand, came to us with a five-year-old WordPress site that no longer matched the quality of their showroom - or their prices. Here\'s how we rebuilt it from the ground up.',
-    solution: 'We rebuilt the site from the ground up on Webflow with a custom CMS, focusing on visual storytelling, product photography integration, and a seamless quote-request flow.',
-    results: ['+210% organic traffic within 90 days', '+65% quote requests from the website', 'Page load time dropped from 8s to 1.4s', 'Bounce rate reduced by 48%'],
-    client: 'Aurelio Home',
-    techStack: ['Webflow', 'Custom CMS', 'GSAP', 'Figma', 'Google Analytics 4', 'Cloudflare'],
-    process: [
-      { step: '01', title: 'Discovery', description: 'Showroom visit, competitor audit, and customer journey mapping.' },
-      { step: '02', title: 'Design', description: 'High-fidelity Figma mockups with editorial-style layouts.' },
-      { step: '03', title: 'Development', description: 'Webflow build with custom CMS collections.' },
-      { step: '04', title: 'Launch', description: 'SEO migration, 301 redirects, and performance monitoring.' },
-    ],
-    gallery: [
-      'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&q=80&w=1200',
-      'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&q=80&w=1200',
-      'https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&q=80&w=1200',
-    ],
-    testimonial: {
-      quote: 'The new site finally feels like walking into our showroom. Customers tell us they already know what they want before they visit.',
-      author: 'Marco Aurelio',
-      role: 'Founder, Aurelio Home'
-    }
-  },
-
-  {
-    slug: 'ghl-automation-meridian-roofing',
-    title: 'GHL Automation - Meridian Roofing',
-    categories: ['GHL Automation'],
-    featured: true,
-    description: 'From missed calls to a fully automated lead machine.',
-    gradient: 'from-vare-purple via-purple-700 to-vare-pink',
-    pattern: 'radial-gradient(circle at 30% 70%, rgba(255,255,255,0.06) 0%, transparent 50%)',
-    challenge: 'Meridian Roofing was losing leads they never knew they had. Storm-season ad campaigns were driving inquiries, but with a 4–6 hour average response time and no CRM pipeline, competitors were closing jobs Meridian had already paid to generate.',
-    solution: 'We built a complete GHL automation system covering instant lead response, a 7-stage CRM pipeline, appointment booking sequences, a digital proposal flow, and an automated reputation engine - all going live in 6 weeks.',
-    results: ['312% more booked appointments in 90 days', '47s average lead response time', '$284K revenue tracked through GHL pipelines', '89 new Google reviews in 6 months'],
-    client: 'Meridian Roofing',
-    techStack: ['GoHighLevel', 'CRM Automation', 'SMS/Email Sequences', 'Funnel Builder', 'Reputation Management', 'Webhook Integrations'],
-    process: [
-      { step: '01', title: 'Account Setup & Audit', description: 'GHL account configuration, existing tool audit, and system architecture planning.' },
-      { step: '02', title: 'CRM Pipeline & Stage Logic', description: 'Built a 7-stage pipeline from New Lead to Job Complete with ownership and notification rules.' },
-      { step: '03', title: 'Automation Sequences', description: 'Lead response, follow-up, appointment reminder, and review request sequences built and tested.' },
-      { step: '04', title: 'Funnel & Proposal Flow', description: 'Custom landing pages and digital proposal delivery with automated follow-up cadences.' },
-      { step: '05', title: 'Integrations & Testing', description: 'Webhook triggers, calendar sync, and end-to-end sequence testing with real lead data.' },
-      { step: '06', title: 'Go-Live & Team Training', description: 'Full team onboarding, recorded walkthroughs, and live support through the first week.' },
-    ],
-    gallery: [],
-    testimonial: {
-      quote: 'Before Vareweb set up our GHL system, we were losing jobs we didn\'t even know we\'d lost. Now every lead gets a response in under a minute, our team knows exactly what stage every deal is in, and the reviews just come in automatically.',
-      author: 'Marcus Reid',
-      role: 'Owner, Meridian Roofing'
-    }
-  },
-
-  {
     slug: 'ghl-automation-yola-fawaz-chiropractic',
     title: 'GHL Automation - Dr. Yola Fawaz Chiropractic',
     categories: ['GHL Automation'],
@@ -253,6 +135,60 @@ export const portfolioItems: PortfolioItem[] = [
       quote: 'A travel website should not just show beautiful places. It should make the visitor feel that the person behind the journey is experienced, reachable, and capable of handling every detail.',
       author: 'Vareweb Project Note',
       role: 'WordPress web design case study'
+    }
+  },
+
+  {
+    slug: 'sehat-door-seo',
+    title: 'Sehat Door - Local Healthcare SEO',
+    categories: ['SEO'],
+    featured: true,
+    description: 'From low local visibility to a local healthcare acquisition channel.',
+    gradient: 'from-vare-purple via-purple-700 to-vare-pink',
+    pattern: 'radial-gradient(circle at 30% 70%, rgba(255,255,255,0.06) 0%, transparent 50%)',
+    challenge: 'Sehat Door was positioned for a high-intent market - doctor at home, female doctor home visits, physiotherapy at home, elderly care, and online consultation - but the SEO structure needed sharper intent mapping. Key services were not fully separated into high-value landing pages, trust signals were not consistently connected to local search intent, and YMYL articles needed a stronger medical review framework to compete responsibly.',
+    solution: 'We treated Sehat Door as a YMYL brand first and a local lead-generation campaign second: a technical SEO cleanup, a local search system built around Google Business Profile, a YMYL blog calendar with doctor and physiotherapist author attribution, and off-page authority built carefully through healthcare directories and local citations.',
+    results: ['268% organic click growth over 6 months', '31 page-one keyword rankings', '174% appointment enquiry lift', '48 referring domains acquired'],
+    client: 'Sehat Door',
+    techStack: ['Technical SEO', 'Google Business Profile', 'YMYL Content Strategy', 'Local Citations', 'Backlink Outreach', 'Schema Markup'],
+    process: [
+      { step: '01', title: 'Technical SEO & Local Competitor Audit', description: 'Full crawl, indexation review, title and heading audit, page duplication review, schema gap check, and competitor mapping.' },
+      { step: '02', title: 'Service Page Restructure', description: 'Rebuilt the SEO logic around general physician visits, female doctor at home, physiotherapy at home, elderly care, and online consultations.' },
+      { step: '03', title: 'YMYL Blog Calendar & Internal Linking', description: 'Published medically safer education content with author attribution, disclaimers, and links back to service pages.' },
+      { step: '04', title: 'GBP, Citations & Backlinks', description: 'Optimized GBP service data, added weekly local posts, corrected NAP consistency, and earned healthcare/local backlinks.' },
+    ],
+    gallery: [],
+    testimonial: {
+      quote: 'Vareweb helped us understand that healthcare SEO is not about publishing more pages. It is about building trust at every search touchpoint: service pages, doctor profiles, blogs, Google Business Profile, reviews, and local authority.',
+      author: 'Sehat Door Team',
+      role: 'Home Healthcare Brand'
+    }
+  },
+
+  {
+    slug: 'josie-owusu-realty-seo',
+    title: 'Josie Owusu Realty - Real Estate SEO',
+    categories: ['SEO'],
+    featured: true,
+    description: 'From a thin brochure site to a 250-page real estate search roadmap.',
+    gradient: 'from-vare-purple via-purple-700 to-vare-pink',
+    pattern: 'radial-gradient(circle at 30% 70%, rgba(255,255,255,0.06) 0%, transparent 50%)',
+    challenge: 'Josie Owusu Realty had the right local focus but not enough search surface area - most high-intent real estate searches are not homepage searches, and the old site structure left too much weight on a few broad pages. That made it harder to rank for city, property-type, and buyer-education searches across Gwinnett County.',
+    solution: 'We built a full organic real estate SEO system: meta tag and search-intent cleanup, buyer-focused blog publishing around real questions, backlinks built without risky shortcuts, and a 250-page listing expansion roadmap spanning city, community, property-type, and buyer/seller pages.',
+    results: ['42 tracked keyword gains across buyer and local intent terms', '58 authority links built from real estate and local citation sources', '250-page listing expansion roadmap mapped', '2.4s homepage performance target met'],
+    client: 'Josie Owusu Realty',
+    techStack: ['On-Page SEO', 'Meta Tag Optimization', 'Content Strategy', 'Backlink Outreach', 'E-E-A-T Content', 'Site Architecture'],
+    process: [
+      { step: '01', title: 'SEO Audit & Keyword Map', description: 'Reviewed the existing site, crawl structure, metadata, and Gwinnett County competitor SERPs, then built the first keyword map.' },
+      { step: '02', title: 'On-Page Optimization', description: 'Updated meta tags, headings, homepage copy, service sections, and internal linking to make every page more specific and crawlable.' },
+      { step: '03', title: 'Blog Publishing & Topic Clusters', description: 'Published real estate guides around first-time buyer intent, property taxes, down payments, new construction, and city comparisons.' },
+      { step: '04', title: 'Backlinks & Authority Building', description: 'Built a backlink campaign across real estate, local business, homeowner, and community sources with natural anchor distribution.' },
+    ],
+    gallery: [],
+    testimonial: {
+      quote: 'The real estate market was there. Buyers were already searching. Our job was to make sure Josie Owusu Realty had enough useful pages, enough search clarity, and enough authority for Google to understand where the brand should show up.',
+      author: 'Vareweb SEO Team',
+      role: 'Real Estate SEO Campaign Note'
     }
   },
 
