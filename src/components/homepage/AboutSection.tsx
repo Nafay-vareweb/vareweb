@@ -9,7 +9,7 @@ const stats = [
   { icon: Target, num: 200, suffix: '+', label: 'Projects Completed' },
   { icon: Users, num: 98, suffix: '%', label: 'Client Satisfaction' },
   { icon: Globe, num: 15, suffix: '+', label: 'Countries Served' },
-  { icon: TrendingUp, num: 5, suffix: 'M+', label: 'Revenue Generated', prefix: '$' },
+  { icon: TrendingUp, num: 12, suffix: 'M+', label: 'Revenue Generated', prefix: '$' },
 ];
   const skills = [
     'Strategic Branding',
@@ -22,25 +22,78 @@ const stats = [
     'Creative Excellence',
   ];
 
-function AnimatedCounter({ target, prefix = '', suffix = '' }: { target: number; prefix?: string; suffix?: string }) {
-  const [val, setVal] = useState(0);
+function AnimatedCounter({
+  target,
+  prefix = '',
+  suffix = '',
+}: {
+  target: number;
+  prefix?: string;
+  suffix?: string;
+}) {
+  // Render the real number in the initial HTML
+  const [val, setVal] = useState(target);
   const ref = useRef<HTMLDivElement>(null);
+
   useEffect(() => {
-    if (!ref.current) return;
-    const ctx = gsap.context(() => {
-      ScrollTrigger.create({
-        trigger: ref.current,
-        start: 'top 85%',
-        once: true,
-        onEnter: () => {
-          const obj = { v: 0 };
-          gsap.to(obj, { v: target, duration: 2, ease: 'power2.out', onUpdate: () => setVal(Math.round(obj.v)) });
-        },
-      });
+    const element = ref.current;
+
+    if (!element) return;
+
+    // Keep the final value for users who prefer reduced animation
+    const prefersReducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
+
+    if (prefersReducedMotion) {
+      setVal(target);
+      return;
+    }
+
+    const counter = { value: 0 };
+    let tween: gsap.core.Tween | undefined;
+
+    const trigger = ScrollTrigger.create({
+      trigger: element,
+      start: 'top 85%',
+      once: true,
+
+      onEnter: () => {
+        setVal(0);
+
+        tween = gsap.to(counter, {
+          value: target,
+          duration: 2,
+          ease: 'power2.out',
+
+          onUpdate: () => {
+            setVal(Math.round(counter.value));
+          },
+
+          onComplete: () => {
+            // Ensure it always finishes on the exact target
+            setVal(target);
+          },
+        });
+      },
     });
-    return () => ctx.revert();
+
+    return () => {
+      trigger.kill();
+      tween?.kill();
+    };
   }, [target]);
-  return <div ref={ref} className="text-3xl sm:text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-[#EC008C] to-[#633585]">{prefix}{val}{suffix}</div>;
+
+  return (
+    <div
+      ref={ref}
+      className="text-3xl sm:text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-[#EC008C] to-[#633585]"
+    >
+      {prefix}
+      {val}
+      {suffix}
+    </div>
+  );
 }
 
 export default function AboutSection() {
