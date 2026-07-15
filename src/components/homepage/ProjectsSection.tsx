@@ -87,15 +87,15 @@ export default function ProjectsSection() {
                         <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-white/70 text-black">{item.categories[0]}</span>
                       </div>
                       <div className="text-white drop-shadow-md">
-                        <h3 className="text-lg font-bold leading-tight group-hover:text-[#EC008C] dark:text-white">{item.title}</h3>
+                        <h3 className="text-lg font-bold text-white leading-tight group-hover:text-pink-400 dark:text-white">{item.title}</h3>
                       </div>
                     </div>
                   </div>
                   <div className="p-4">
-                    <p className="text-sm text-black/80 dark:text-white/50 mb-3">{item.description}</p>
+                    <p className="text-sm text-black/80 dark:text-white/80 mb-3">{item.description}</p>
                     <div className="flex items-center justify-between">
-                      <span className="text-xs text-black dark:text-white/50">{item.client}</span>
-                      <span className="text-xs text-black dark:text-white/50">{item.techStack?.slice(0,2).join(' • ')}</span>
+                      <span className="text-xs text-black dark:text-white/80">{item.client}</span>
+                      <span className="text-xs text-black dark:text-white/80">{item.techStack?.slice(0,2).join(' • ')}</span>
                     </div>
                   </div>
                 </Link>

@@ -85,17 +85,19 @@ const socialMedia = [
     icon: Facebook,
     name: 'Facebook',
     description: 'Follow us for updates',
-    followers: '15K+ Followers',
+    followers: '25K+ Followers',
     color: 'from-blue-600 to-blue-700',
     hoverShadow: 'hover:shadow-blue-500/25',
+    link: 'https://www.facebook.com/vareweb',
   },
   {
     icon: Twitter,
     name: 'Twitter / X',
     description: 'Latest news & tips',
-    followers: '8K+ Followers',
+    followers: '4K+ Followers',
     color: 'from-gray-700 to-gray-800',
     hoverShadow: 'hover:shadow-gray-500/25',
+    link: 'https://twitter.com/vareweb',
   },
   {
     icon: Linkedin,
@@ -104,14 +106,16 @@ const socialMedia = [
     followers: '12K+ Connections',
     color: 'from-blue-700 to-blue-800',
     hoverShadow: 'hover:shadow-blue-600/25',
+    link: 'https://www.linkedin.com/company/vareweb',
   },
   {
     icon: Instagram,
     name: 'Instagram',
     description: 'Behind the scenes',
-    followers: '20K+ Followers',
+    followers: '5K+ Followers',
     color: 'from-pink-500 via-purple-500 to-orange-400',
     hoverShadow: 'hover:shadow-pink-500/25',
+    link: 'https://www.instagram.com/vareweb',
   },
 ];
 
@@ -1033,8 +1037,12 @@ function ContactContent() {
 
                 <div className="social-grid grid grid-cols-2 gap-4">
                   {socialMedia.map((social) => (
-                    <div
+                    <a
                       key={social.name}
+                      href={social.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={social.name}
                       className="social-card group relative p-8 rounded-3xl overflow-hidden cursor-pointer transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl opacity-0"
                     >
                       <div className={`absolute inset-0 bg-gradient-to-br ${social.color} opacity-10 group-hover:opacity-20 transition-opacity duration-500`} />
@@ -1045,7 +1053,7 @@ function ContactContent() {
                         <h3 className="text-xl font-bold text-black dark:text-white mb-2">{social.name}</h3>
                         <p className="text-black dark:text-white/60 text-sm font-medium">{social.followers}</p>
                       </div>
-                    </div>
+                    </a>
                   ))}
                 </div>
               </div>

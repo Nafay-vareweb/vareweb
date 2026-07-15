@@ -45,10 +45,7 @@ export default function NewsletterPage() {
             <ArrowLeft className="w-4 h-4 group-hover:-translate-x-0.5 transition-transform" />
             Back to Home
           </Link>
-          <Link href="/" className="text-base font-black tracking-tight" aria-label="Vareweb home">
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-pink">V</span>
-            <span className="text-foreground">areweb</span>
-          </Link>
+         
         </div>
       </header>
 

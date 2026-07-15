@@ -200,6 +200,24 @@ html:not(.js-ready) .opacity-0 {
     @apply border-border outline-ring/50;
   }
 
+  /* Native <button>s default to an arrow cursor (not pointer) in
+     Chrome/Edge/Safari, unlike <a> tags. Set the sane default here once
+     instead of adding cursor-pointer to every button individually. */
+  button:not(:disabled),
+  [role="button"]:not(:disabled),
+  input[type="submit"]:not(:disabled),
+  input[type="button"]:not(:disabled),
+  input[type="reset"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  [role="button"][aria-disabled="true"],
+  input[type="submit"]:disabled,
+  input[type="button"]:disabled {
+    cursor: not-allowed;
+  }
+
   html {
     overflow-x: clip;
     width: 100%;

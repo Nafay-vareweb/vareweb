@@ -15,11 +15,14 @@ const GHL_WEBHOOK_URL =
 // ─── Internal helpers ─────────────────────────────────────────────────────────
 
 async function postJSON(url: string, body: Record<string, unknown>): Promise<void> {
-  await fetch(url, {
+  const res = await fetch(url, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(body),
   });
+  if (!res.ok) {
+    throw new Error(`POST ${url} failed: ${res.status}`);
+  }
 }
 
 async function postGHL(body: Record<string, unknown>): Promise<void> {
@@ -147,7 +150,18 @@ export interface NewsletterPayload {
 
 export async function submitNewsletterForm(data: NewsletterPayload): Promise<FormResult> {
   try {
-    await postJSON('/api/newsletter', { email: data.email });
+    const payload = {
+      email: data.email,
+      serviceType: 'Newsletter Signup',
+      message: 'Newsletter subscription request',
+    };
+    const results = await Promise.allSettled([
+      postJSON('/api/newsletter', payload),
+      postGHL(payload),
+    ]);
+    if (results.every((r) => r.status === 'rejected')) {
+      throw new Error('Both newsletter delivery paths failed');
+    }
     return { ok: true };
   } catch (err) {
     console.error('[submitNewsletterForm]', err);
@@ -214,7 +228,7 @@ export interface CareerFormPayload {
 
 export async function submitCareerForm(data: CareerFormPayload): Promise<FormResult> {
   try {
-    await postJSON('/api/careers/apply', {
+    const payload = {
       fullName:     data.fullName,
       email:        data.email,
       phone:        data.phone        ?? '',
@@ -224,7 +238,21 @@ export async function submitCareerForm(data: CareerFormPayload): Promise<FormRes
       education:    data.education    ?? '',
       skills:       data.skills       ?? '',
       coverLetter:  data.coverLetter  ?? '',
-    });
+    };
+    const ghlPayload = {
+      name: data.fullName,
+      email: data.email,
+      phone: data.phone ?? '',
+      serviceType: 'Career Application',
+      message: data.coverLetter ?? '',
+    };
+    const results = await Promise.allSettled([
+      postJSON('/api/careers/apply', payload),
+      postGHL(ghlPayload),
+    ]);
+    if (results.every((r) => r.status === 'rejected')) {
+      throw new Error('Both career application delivery paths failed');
+    }
     return { ok: true };
   } catch (err) {
     console.error('[submitCareerForm]', err);
