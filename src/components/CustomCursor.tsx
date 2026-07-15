@@ -13,6 +13,7 @@ const CURSOR_COLORS = [
   '#f59e0b', // vare-gold
 ];
 
+
 // Builds a normal arrow-shaped cursor (not a custom dot/ring) as a data-URI
 // SVG so the browser renders its native pointer, just recoloured. The
 // hotspot (3 1) lines up with the tip of the arrow, matching how a real
