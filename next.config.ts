@@ -37,6 +37,14 @@ const nextConfig: NextConfig = {
     ],
   },
 
+  async rewrites() {
+    return [
+      // /blogs (and /blogs/[slug]) route to the existing /app/blog directory
+      { source: '/blogs', destination: '/blog' },
+      { source: '/blogs/:slug', destination: '/blog/:slug' },
+    ];
+  },
+
   async headers() {
     return [
       // Global security headers for all routes

@@ -1,4 +1,4 @@
-const WP_API_URL = process.env.NEXT_PUBLIC_WORDPRESS_API_URL || 'https://vareweb.com/wp-json/wp/v2';
+const WP_API_URL = process.env.NEXT_PUBLIC_WORDPRESS_API_URL || 'https://vareweb.com/Blogs/wp-json/wp/v2';
 
 export type WPPost = {
   id: number;

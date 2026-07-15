@@ -1,5 +1,7 @@
 "use client";
 import React, { useState } from "react";
+import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
 import PageDecorations from "@/components/PageDecorations";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
@@ -29,11 +31,29 @@ export default function NewsletterPage() {
   };
 
   return (
-    <div className="relative min-h-[70vh] flex flex-col justify-center items-center bg-background overflow-hidden">
+    <div className="relative min-h-screen flex flex-col bg-background overflow-hidden">
       <PageDecorations />
       <div className="absolute inset-0 z-0 mesh-gradient-purple pointer-events-none" aria-hidden="true" />
-      <main className="relative z-10 w-full flex flex-col items-center px-4 sm:px-6 lg:px-8 py-24 sm:py-32">
-        <Badge className="glass-effect mb-6 px-5 py-2 text-base font-semibold tracking-wide flex items-center gap-2">
+
+      {/* Minimal header - just a way back, no full mega-menu for this focused page */}
+      <header className="relative z-20 w-full border-b border-black/[0.06] dark:border-white/[0.06]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+          <Link
+            href="/"
+            className="group inline-flex items-center gap-2 text-sm font-semibold text-black/60 dark:text-white/60 hover:text-vare-purple dark:hover:text-vare-purple-light transition-colors"
+          >
+            <ArrowLeft className="w-4 h-4 group-hover:-translate-x-0.5 transition-transform" />
+            Back to Home
+          </Link>
+          <Link href="/" className="text-base font-black tracking-tight" aria-label="Vareweb home">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-pink">V</span>
+            <span className="text-foreground">areweb</span>
+          </Link>
+        </div>
+      </header>
+
+      <main className="relative z-10 flex-1 w-full flex flex-col items-center justify-center px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+        <Badge className="glass-effect text-black mb-6 px-5 py-2 text-base font-semibold tracking-wide flex items-center gap-2">
           <span role="img" aria-label="star">🌟</span> Stay Updated
         </Badge>
         <h1 className="hero-anim text-5xl sm:text-6xl lg:text-7xl font-black text-foreground leading-[0.85] text-center mb-6">
@@ -46,7 +66,7 @@ export default function NewsletterPage() {
           onSubmit={handleSubmit}
           className="form-anim glass-card-accent rounded-[2.5rem] max-w-xl w-full mx-auto flex flex-col gap-6 p-10 sm:p-16 lg:p-20 shadow-xl border border-white/10 backdrop-blur-xl"
         >
-          <label htmlFor="newsletter-email" className="text-sm font-semibold text-white/90 mb-1">
+          <label htmlFor="newsletter-email" className="text-sm font-semibold text-black/90 mb-1">
             Email Address
           </label>
           <Input
@@ -56,7 +76,7 @@ export default function NewsletterPage() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             disabled={isLoading}
-            className="border-white/10 bg-white/5 text-white placeholder:text-white/30 rounded-xl px-4 py-3 text-base focus:ring-2 focus:ring-primary/20 focus:border-primary"
+            className="border-black/10 bg-black/5 text-black placeholder:text-black/30 rounded-xl px-4 py-3 text-base focus:ring-2 focus:ring-primary/20 focus:border-primary"
             required
           />
           <Button
@@ -66,9 +86,9 @@ export default function NewsletterPage() {
           >
             {isLoading ? "Subscribing..." : "Subscribe"}
           </Button>
-          <p className="text-xs text-white/50 text-center mt-2">
+          <p className="text-xs text-black/50 text-center mt-2">
             By subscribing you agree to our {" "}
-            <a href="/privacy" className="underline hover:text-white/80">privacy policy</a>.
+            <a href="/privacy" className="underline hover:text-black/80">privacy policy</a>.
           </p>
         </form>
         <ul className="form-anim grid grid-cols-1 sm:grid-cols-2 gap-6 mt-12 max-w-2xl w-full">
