@@ -362,7 +362,7 @@ function PortfolioContent() {
         {/* ════════════════════════════════════════
             2. FEATURED PROJECT SHOWCASE
             ════════════════════════════════════════ */}
-        <section ref={featuredRef} className="py-28 sm:py-32 mesh-gradient-dark relative">
+        <section ref={featuredRef} className="py-20 sm:py-24 mesh-gradient-dark relative">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="featured-anim text-center mb-16">
               <span className="inline-flex items-center px-4 py-1.5 rounded-full glass-effect text-[#a78bfa] text-xs font-bold uppercase tracking-widest mb-6 border border-gray-200 dark:border-white/10">
@@ -473,7 +473,7 @@ function PortfolioContent() {
         {/* ════════════════════════════════════════
             3. PORTFOLIO GRID WITH FILTERS
             ════════════════════════════════════════ */}
-        <section id="portfolio-grid" ref={gridSectionRef} className="py-28 sm:py-32 bg-white dark:bg-[#0a0612] relative">
+        <section id="portfolio-grid" ref={gridSectionRef} className="py-20 sm:py-24 bg-white dark:bg-[#0a0612] relative">
           {/* Subtle top gradient */}
           <div className="absolute top-0 left-0 right-0 h-24 bg-gradient-to-b from-white dark:from-[#0a0612] to-transparent pointer-events-none" />
 
@@ -593,10 +593,17 @@ function PortfolioContent() {
             </div>
 
             {filteredItems.length === 0 && (
-              <div className="text-center py-20">
-                <Layout className="w-12 h-12 text-gray-300 dark:text-white/30 mx-auto mb-4" />
-                <p className="text-black/80 dark:text-white/50 text-lg font-medium">No projects found in this category.</p>
-              </div>
+                <div className="rounded-2xl p-8 bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/[0.08] text-center">
+  <h3 className="text-2xl font-bold text-black dark:text-white mb-3">
+      Your Next Success Story Starts Here.
+  </h3>
+
+  <p className="text-black/70 dark:text-white/60 max-w-2xl mx-auto leading-relaxed">
+    No featured <span className="font-semibold">{activeFilter}</span> projects yet -
+    because we're saving this spot for yours. Let's build something exceptional
+    that delivers real results and deserves to be showcased.
+  </p>
+</div>
             )}
           </div>
         </section>
@@ -604,7 +611,7 @@ function PortfolioContent() {
         {/* ════════════════════════════════════════
             4. RESULTS & IMPACT SECTION
             ════════════════════════════════════════ */}
-        <section ref={statsRef} className="py-28 sm:py-32 mesh-gradient-dark relative overflow-hidden">
+        <section ref={statsRef} className="py-20 sm:py-24 mesh-gradient-dark relative overflow-hidden">
           {/* Background decorations */}
           <div className="absolute inset-0 pointer-events-none">
             <div className="absolute top-0 left-0 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl" />
@@ -670,7 +677,7 @@ function PortfolioContent() {
             ════════════════════════════════════════ */}
         <section className="py-20 sm:py-24 bg-gray-50 dark:bg-[#0f0820] relative overflow-hidden">
           <div className="text-center mb-10">
-            <p className="text-black/80 dark:text-white/50 font-medium text-sm uppercase tracking-widest">
+            <p className="text-black/80 font-black dark:text-white/50 text-sm uppercase tracking-widest">
               Trusted by Industry Leaders
             </p>
           </div>
@@ -702,7 +709,7 @@ function PortfolioContent() {
         {/* ════════════════════════════════════════
             6. CTA SECTION
             ════════════════════════════════════════ */}
-        <section ref={ctaRef} className="py-28 sm:py-32 mesh-gradient-purple relative overflow-hidden">
+        <section ref={ctaRef} className="py-20 sm:py-24 mesh-gradient-purple relative overflow-hidden">
           {/* Decorative elements */}
           <div className="absolute inset-0 pointer-events-none">
             <div className="absolute top-10 right-10 w-72 h-72 bg-purple-500/5 rounded-full blur-3xl" />
@@ -734,7 +741,7 @@ function PortfolioContent() {
               </Link>
               <Link
                 href="/services"
-                className="inline-flex items-center px-8 py-4 text-base font-semibold text-vare-purple-light glass-card border-2 border-gray-200 dark:border-white/[0.08] rounded-xl hover:border-purple-500/30 hover:shadow-lg transform hover:-translate-y-1 transition-all duration-300"
+                className="inline-flex items-center px-8 py-4 text-base font-semibold text-vare-purple-light dark:text-white glass-card border-2 border-black/50 dark:border-white/[0.1] rounded-xl hover:border-purple-500/30 hover:shadow-lg transform hover:-translate-y-1 transition-all duration-300"
               >
                 View Our Services
                 <ChevronRight className="ml-1 w-4 h-4" />

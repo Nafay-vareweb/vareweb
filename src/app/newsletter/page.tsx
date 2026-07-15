@@ -72,16 +72,16 @@ export default function NewsletterPage() {
           </p>
         </form>
         <ul className="form-anim grid grid-cols-1 sm:grid-cols-2 gap-6 mt-12 max-w-2xl w-full">
-          <li className="glass-effect rounded-2xl p-6 flex items-center gap-3 text-white/90">
+          <li className="glass-effect rounded-2xl p-6 flex items-center gap-3 text-black/90">
             <span role="img" aria-label="check">✅</span> Early access to new features
           </li>
-          <li className="glass-effect rounded-2xl p-6 flex items-center gap-3 text-white/90">
+          <li className="glass-effect rounded-2xl p-6 flex items-center gap-3 text-black/90">
             <span role="img" aria-label="check">✅</span> Exclusive discounts & offers
           </li>
-          <li className="glass-effect rounded-2xl p-6 flex items-center gap-3 text-white/90">
+          <li className="glass-effect rounded-2xl p-6 flex items-center gap-3 text-black/90">
             <span role="img" aria-label="check">✅</span> Digital marketing tips
           </li>
-          <li className="glass-effect rounded-2xl p-6 flex items-center gap-3 text-white/90">
+          <li className="glass-effect rounded-2xl p-6 flex items-center gap-3 text-black/90">
             <span role="img" aria-label="check">✅</span> No spam, unsubscribe anytime
           </li>
         </ul>

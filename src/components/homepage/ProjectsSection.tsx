@@ -47,8 +47,16 @@ export default function ProjectsSection() {
 
         {filtered.length === 0 ? (
           <div className="rounded-2xl p-8 bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/[0.08] text-center">
-            <p className="text-black/80 dark:text-white/50">No projects found for <span className="text-black dark:text-white font-semibold">{activeFilter}</span>.</p>
-          </div>
+  <h3 className="text-2xl font-bold text-black dark:text-white mb-3">
+      Your Next Success Story Starts Here.
+  </h3>
+
+  <p className="text-black/70 dark:text-white/60 max-w-2xl mx-auto leading-relaxed">
+    No featured <span className="font-semibold">{activeFilter}</span> projects yet -
+    because we're saving this spot for yours. Let's build something exceptional
+    that delivers real results and deserves to be showcased.
+  </p>
+</div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-6">
             {filtered.map((item) => {

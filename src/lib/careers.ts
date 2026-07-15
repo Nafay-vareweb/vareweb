@@ -11,7 +11,10 @@ export type JobListing = {
   isActive: boolean;
 };
 
+// No open roles right now. Previous listings kept below (commented out) so
+// they're easy to restore/edit next time hiring reopens.
 export const staticJobs: JobListing[] = [
+  /*
   {
     id: '1',
     title: 'Senior Frontend Developer',
@@ -72,6 +75,7 @@ export const staticJobs: JobListing[] = [
     requirements: 'At least 3 years of full stack experience. Proficiency with Node.js, React/Next.js, PostgreSQL or MySQL. Experience with cloud services (AWS, Vercel). Understanding of API design and database optimization.',
     isActive: true,
   },
+  */
 ];
 
 export function getActiveJobs(): JobListing[] {

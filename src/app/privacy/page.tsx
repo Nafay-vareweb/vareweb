@@ -220,24 +220,26 @@ export default function PrivacyPage() {
       <main className="min-h-screen flex flex-col">
 
         {/* Hero */}
-        <section ref={heroRef} className="relative pt-32 pb-20 overflow-hidden bg-gradient-to-br from-[#5b21b6] via-[#7c3aed] to-[#9333ea] dark:from-[#2a1050] dark:via-[#3a1a70] dark:to-[#5b2d9e]">
+        <section ref={heroRef} className="relative pt-32 pb-20 overflow-hidden bg-gradient-to-b from-gray-50 via-white to-white dark:from-[#1a0a2e] dark:via-[#2a1050] dark:to-[#1a0a2e]">
           <div className="absolute inset-0">
             <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(255,255,255,0.12),transparent_50%)] dark:bg-[radial-gradient(ellipse_at_top_right,rgba(123,77,187,0.3),transparent_50%)]" />
             <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,rgba(0,0,0,0.15),transparent_50%)] dark:bg-[radial-gradient(ellipse_at_bottom_left,rgba(58,26,112,0.4),transparent_50%)]" />
             <div className="absolute top-20 left-10 w-72 h-72 bg-white/10 dark:bg-purple-500/10 rounded-full blur-3xl" />
             <div className="absolute bottom-10 right-10 w-96 h-96 bg-white/10 dark:bg-purple-400/10 rounded-full blur-3xl" />
           </div>
+
+
           <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <span className="hero-anim inline-flex items-center px-3 py-1 rounded-full bg-white/15 border border-white/25 text-white/90 text-sm font-medium mb-6 opacity-0">
+            <span className="hero-anim inline-flex items-center px-3 py-1 rounded-full bg-white/15 border border-black/50 dark:border-white/50 text-black/90 dark:text-white/90 text-sm font-medium mb-6 opacity-0">
               <Shield className="w-4 h-4 mr-1.5" /> Legal
             </span>
-            <h1 className="hero-anim text-4xl sm:text-5xl md:text-6xl font-bold text-white mb-6 opacity-0">
-              Privacy <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-pink">Policy</span>
+            <h1 className="hero-anim text-4xl sm:text-5xl md:text-6xl font-bold text-black dark:text-white mb-6 opacity-0">
+              Privacy <span className="text-transparent bg-clip-text bg-vare-pink">Policy</span>
             </h1>
-            <p className="hero-anim max-w-2xl mx-auto text-lg text-white/70 leading-relaxed opacity-0">
+            <p className="hero-anim max-w-2xl mx-auto text-lg text-black/70 dark:text-white/70 leading-relaxed opacity-0">
               Your privacy is important to us. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website or use our services.
             </p>
-            <p className="hero-anim mt-6 text-sm text-white/50 opacity-0">
+            <p className="hero-anim mt-6 text-sm text-black/70 dark:text-white/70 opacity-0">
               Last Updated: July 1, 2025
             </p>
           </div>

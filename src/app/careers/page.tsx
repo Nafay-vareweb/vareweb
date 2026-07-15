@@ -93,6 +93,146 @@ const galleryItems = [
   { title: 'Team Building Day', gradient: 'from-indigo-600 to-violet-500' },
 ]
 
+type TeamMsg = { id: number; name: string; color: string; text: string }
+
+const teamChatScript: Omit<TeamMsg, 'id'>[] = [
+  { name: 'Sarah · Design', color: 'from-vare-pink to-rose-400', text: 'Just shipped the new dashboard redesign 🎉' },
+  { name: 'Marcus · Engineering', color: 'from-blue-500 to-cyan-400', text: 'Demo looked incredible, great work team' },
+  { name: 'Priya · Marketing', color: 'from-emerald-500 to-teal-400', text: 'Friday town hall in 10 - grab your coffee ☕' },
+  { name: 'You', color: 'from-vare-purple to-vare-purple-light', text: 'Excited to be part of this 👋' },
+]
+
+// Live "team chat" mockup for the hero's right side - browser-chrome frame
+// with a self-playing typing animation, matching the demo-mockup pattern
+// used across the site's service pages.
+function HeroTeamChatMockup() {
+  const [messages, setMessages] = useState<TeamMsg[]>([])
+  const [typing, setTyping] = useState(false)
+  const [typingName, setTypingName] = useState<string | null>(null)
+  const scrollRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    let cancelled = false
+    const timers: number[] = []
+    const wait = (ms: number) =>
+      new Promise<void>((res) => {
+        const id = window.setTimeout(() => res(), ms)
+        timers.push(id as unknown as number)
+      })
+
+    async function run() {
+      let id = 0
+      for (const m of teamChatScript) {
+        if (cancelled) return
+        setTyping(true)
+        setTypingName(m.name)
+        await wait(550)
+        if (cancelled) return
+        setTyping(false)
+        setTypingName(null)
+
+        const newId = ++id
+        setMessages((prev) => [...prev, { id: newId, name: m.name, color: m.color, text: '' }])
+
+        const chars = Array.from(m.text)
+        for (let i = 0; i < chars.length; i++) {
+          if (cancelled) return
+          await wait(22)
+          if (cancelled) return
+          setMessages((prev) => prev.map((msg) => (msg.id === newId ? { ...msg, text: msg.text + chars[i] } : msg)))
+        }
+        await wait(500)
+      }
+    }
+    run()
+
+    return () => {
+      cancelled = true
+      timers.forEach((t) => window.clearTimeout(t))
+    }
+  }, [])
+
+  useEffect(() => {
+    const el = scrollRef.current
+    if (el) el.scrollTop = el.scrollHeight
+  }, [messages, typing])
+
+  return (
+    <div className="animate-hero relative mx-auto w-full max-w-md lg:max-w-none">
+      <div className="w-full rounded-2xl border border-gray-200 dark:border-white/[0.08] bg-white dark:bg-[#0d1225]/80 overflow-hidden shadow-2xl">
+        {/* Browser chrome */}
+        <div className="flex items-center gap-2 px-4 py-2.5 border-b border-gray-200 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02]">
+          <div className="flex gap-1.5">
+            <div className="w-2.5 h-2.5 rounded-full bg-[#ff5f57]" />
+            <div className="w-2.5 h-2.5 rounded-full bg-[#febc2e]" />
+            <div className="w-2.5 h-2.5 rounded-full bg-[#28c840]" />
+          </div>
+          <div className="flex-1 mx-2 px-3 py-1 bg-white dark:bg-white/5 border border-gray-200 dark:border-white/[0.06] rounded-md text-[9px] text-black/35 dark:text-white/30 font-mono text-center truncate">
+            vareweb.com/team &mdash; #general
+          </div>
+        </div>
+
+        <div className="p-4 sm:p-5">
+          <div className="flex items-center justify-between mb-4">
+            <div className="flex items-center gap-2">
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+              </span>
+              <span className="text-black dark:text-white text-xs font-bold">Team is online</span>
+            </div>
+            <Badge className="bg-gray-100 dark:bg-white/5 text-black/50 dark:text-white/50 border-gray-200 dark:border-white/10 text-[10px] font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-full">
+              Remote
+            </Badge>
+          </div>
+
+          <div ref={scrollRef} className="space-y-3.5 h-[220px] sm:h-[260px] overflow-y-auto pr-1">
+            {messages.map((m) => (
+              <div key={m.id} className="flex gap-2.5 items-start">
+                <div className={`w-7 h-7 rounded-full bg-gradient-to-br ${m.color} flex items-center justify-center flex-shrink-0`}>
+                  <span className="text-white text-[9px] font-black">{m.name[0]}</span>
+                </div>
+                <div className="min-w-0">
+                  <p className="text-[10px] font-bold text-black/40 dark:text-white/35 mb-1">{m.name}</p>
+                  <div className="inline-block rounded-xl rounded-tl-sm bg-gray-100 dark:bg-white/[0.06] px-3 py-2 text-[13px] text-black dark:text-white/90 leading-snug">
+                    {m.text}
+                  </div>
+                </div>
+              </div>
+            ))}
+            {typing && (
+              <div className="flex gap-2.5 items-start">
+                <div className="w-7 h-7 rounded-full bg-gray-200 dark:bg-white/10 flex items-center justify-center flex-shrink-0">
+                  <span className="text-black/40 dark:text-white/40 text-[9px] font-black">{typingName?.[0]}</span>
+                </div>
+                <div className="rounded-xl rounded-tl-sm bg-gray-100 dark:bg-white/[0.06] px-3 py-2.5 flex items-center gap-1">
+                  <span className="dot-pulse inline-block w-1.5 h-1.5 rounded-full bg-black/30 dark:bg-white/40" />
+                  <span className="dot-pulse inline-block w-1.5 h-1.5 rounded-full bg-black/20 dark:bg-white/30" />
+                  <span className="dot-pulse inline-block w-1.5 h-1.5 rounded-full bg-black/10 dark:bg-white/20" />
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+
+        <div className="p-3.5 sm:p-4 border-t border-gray-200 dark:border-white/[0.06] flex items-center gap-2.5 sm:gap-3">
+          <input
+            readOnly
+            value="Say hi to the team..."
+            className="flex-1 min-w-0 px-3 py-2.5 rounded-xl bg-gray-50 dark:bg-white/[0.03] border border-gray-200 dark:border-white/[0.06] text-black/35 dark:text-white/25 text-xs"
+          />
+          <a
+            href="#testimonials"
+            className="flex-shrink-0 px-4 py-2.5 rounded-xl gradient-purple text-white text-[11px] sm:text-xs font-bold whitespace-nowrap hover:shadow-lg hover:shadow-vare-purple/30 transition-shadow"
+          >
+            Meet the Team
+          </a>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 export default function CareersPage() {
   const [jobs] = useState<JobListing[]>(getActiveJobs() as any)
   const [selectedJob, setSelectedJob] = useState<JobListing | null>(null)
@@ -275,33 +415,37 @@ export default function CareersPage() {
         </div>
         
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-32">
-          <div className="max-w-4xl">
-            <Badge className="animate-hero bg-white/5 text-black/90 border-black/10 dark:text-white/90 dark:border-white/10 mb-8 px-5 py-2 text-xs font-black uppercase tracking-[0.2em] rounded-full">
-              <Briefcase className="h-3.5 w-3.5 mr-2 text-vare-purple-light" />
-              Global Opportunities
-            </Badge>
-            <h1 className="animate-hero text-5xl sm:text-7xl lg:text-8xl font-black text-black dark:text-white leading-[0.85] mb-8 ">
-              Build the <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-pink">
-                Next Era
-              </span>
-            </h1>
-            <p className="animate-hero text-lg md:text-xl text-black/70 dark:text-white/70 mb-12 max-w-xl leading-relaxed font-medium">
-              Join a collective of elite engineers, designers, and visionaries. We don&apos;t just fill roles; we architect career legacies.
-            </p>
-            <div className="animate-hero flex flex-wrap gap-6">
-              <a href="#openings">
-                <Button size="lg" className="group relative px-10 py-7 gradient-purple text-white font-black text-xs uppercase tracking-[0.2em] rounded-2xl hover:shadow-[0_20px_40px_rgba(124,77,187,0.3)] transition-all transform hover:-translate-y-1 overflow-hidden">
-                  <span className="relative z-10">Explore Openings</span>
-                  <div className="absolute inset-0 bg-white/10 translate-y-full group-hover:translate-y-0 transition-transform duration-500" />
-                </Button>
-              </a>
-              <a href="#testimonials">
-                <Button size="lg" variant="outline" className="px-10 py-7 border-black/70 text-black dark:text-white font-black text-xs uppercase tracking-[0.2em] rounded-2xl hover:bg-white/5 transition-all">
-                  Our Culture
-                </Button>
-              </a>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-12 items-center">
+            <div className="max-w-4xl">
+              <Badge className="animate-hero bg-white/5 text-black/90 border-black/10 dark:text-white/90 dark:border-white/10 mb-8 px-5 py-2 text-xs font-black uppercase tracking-[0.2em] rounded-full">
+                <Briefcase className="h-3.5 w-3.5 mr-2 text-vare-purple-light" />
+                Global Opportunities
+              </Badge>
+              <h1 className="animate-hero text-5xl sm:text-7xl lg:text-8xl font-black text-black dark:text-white leading-[0.85] mb-8 ">
+                Build the <br />
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-pink">
+                  Next Era
+                </span>
+              </h1>
+              <p className="animate-hero text-lg md:text-xl text-black/70 dark:text-white/70 mb-12 max-w-xl leading-relaxed font-medium">
+                Join a collective of elite engineers, designers, and visionaries. We don&apos;t just fill roles; we architect career legacies.
+              </p>
+              <div className="animate-hero flex flex-wrap gap-6">
+                <a href="#openings">
+                  <Button size="lg" className="group relative px-10 py-7 gradient-purple text-white font-black text-xs uppercase tracking-[0.2em] rounded-2xl hover:shadow-[0_20px_40px_rgba(124,77,187,0.3)] transition-all transform hover:-translate-y-1 overflow-hidden">
+                    <span className="relative z-10">Explore Openings</span>
+                    <div className="absolute inset-0 bg-white/10 translate-y-full group-hover:translate-y-0 transition-transform duration-500" />
+                  </Button>
+                </a>
+                <a href="#testimonials">
+                  <Button size="lg" variant="outline" className="px-10 py-7 border-black/70 text-black dark:text-white font-black text-xs uppercase tracking-[0.2em] rounded-2xl hover:bg-white/5 transition-all">
+                    Our Culture
+                  </Button>
+                </a>
+              </div>
             </div>
+
+            <HeroTeamChatMockup />
           </div>
         </div>
       </section>
@@ -369,7 +513,7 @@ export default function CareersPage() {
           {jobs.length === 0 ? (
             <div className="text-center py-24 glass-card rounded-[3rem] border-gray-200 dark:border-white/5 border-dashed border-2">
               <Briefcase className="h-20 w-20 text-black/5 dark:text-white/5 mx-auto mb-8" />
-              <h3 className="text-3xl font-black text-black dark:text-white mb-4 tracking-tight">No Open Missions Currently</h3>
+              <h3 className="text-3xl font-black text-black dark:text-white mb-4 tracking-tight">We don&apos;t have any open jobs right now</h3>
               <p className="text-black/30 dark:text-white/30 max-w-md mx-auto mb-12 font-medium uppercase text-xs tracking-widest">Register for the talent pool below</p>
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 max-w-4xl mx-auto px-10">
                 {['Engineering', 'Design', 'Marketing', 'Systems'].map((dept) => (

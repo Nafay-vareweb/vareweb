@@ -528,7 +528,7 @@ export default function ServicesPage() {
         </section>
 
         {/* Filter Tabs */}
-        <section className="sticky top-20 z-30 bg-white/90 dark:bg-[#0a0e1a]/90 backdrop-blur-xl border-b border-gray-200 dark:border-white/[0.06]">
+        <section className="bg-white/90 dark:bg-[#0a0e1a]/90 backdrop-blur-xl border-b border-gray-200 dark:border-white/[0.06]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex items-center gap-2 py-3 overflow-x-auto hide-scrollbar">
               {serviceCategories.map((cat) => (

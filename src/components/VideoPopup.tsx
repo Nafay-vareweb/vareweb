@@ -10,7 +10,7 @@ interface VideoPopupProps {
   video: {
     name: string;
     role: string;
-    quote: string;
+    quote?: string;
     videoUrl: string;
     gradient: string;
     profileImage: string;
@@ -44,7 +44,7 @@ function VideoPopup({ isOpen, onClose, video }: VideoPopupProps) {
 
       <div
         ref={contentRef}
-        className="relative z-10 w-full max-w-lg rounded-2xl overflow-hidden border border-gray-200 dark:border-white/[0.08] bg-white dark:bg-[#0f0820] shadow-2xl grid grid-cols-1 sm:grid-cols-2"
+        className="relative z-10 w-full max-w-3xl rounded-2xl overflow-hidden border border-gray-200 dark:border-white/[0.08] bg-white dark:bg-[#0f0820] shadow-2xl grid grid-cols-1 sm:grid-cols-2"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close */}
@@ -53,8 +53,8 @@ function VideoPopup({ isOpen, onClose, video }: VideoPopupProps) {
         </button>
 
         {/* Video */}
-        <div className="bg-gray-50 dark:bg-black/30 flex items-center justify-center p-5 sm:p-6 min-h-[560px] sm:min-h-[300px]">
-          <div className="w-[340px] sm:w-[350px] aspect-[9/16] rounded-2xl overflow-hidden border-2 border-gray-200 dark:border-white/10 shadow-lg">
+        <div className="bg-gray-50 dark:bg-black/30 flex items-center justify-center p-5 sm:p-6 min-h-[580px] sm:min-h-[300px]">
+          <div className="w-[360px] sm:w-[360px] aspect-[9/16] rounded-2xl overflow-hidden border-2 border-gray-200 dark:border-white/10 shadow-lg">
             <video ref={videoRef} src={video.videoUrl} controls autoPlay preload="auto" className="w-full h-full object-cover" controlsList="nodownload" />
           </div>
         </div>
@@ -62,20 +62,16 @@ function VideoPopup({ isOpen, onClose, video }: VideoPopupProps) {
         {/* Info */}
         <div className="flex flex-col justify-center p-5 sm:p-6 gap-4">
           <div className="flex items-center gap-2.5">
-            <img src={video.profileImage} alt={video.name} className="w-9 h-9 rounded-lg object-cover border border-gray-200 dark:border-white/10" />
+            <img src={video.profileImage} alt={video.name} className="w-12 h-12 rounded-lg object-cover border border-gray-200 dark:border-white/10" />
             <div>
-              <p className="text-black dark:text-white font-bold text-[13px] leading-tight">{video.name}</p>
-              <p className="text-vare-purple text-[8px] font-bold uppercase tracking-[0.1em] mt-0.5">{video.role}</p>
+              <p className="text-black dark:text-white font-bold text-[18px] leading-tight">{video.name}</p>
+              <p className="text-vare-purple text-[12px] font-bold uppercase tracking-[0.1em] mt-0.5">{video.role}</p>
             </div>
           </div>
 
-          <div className="border-l-2 border-vare-purple/25 pl-3">
-            <p className="text-black/50 dark:text-white/50 text-[11px] leading-[1.6] italic">&ldquo;{video.quote}&rdquo;</p>
-          </div>
-
           <div className="flex items-center gap-2 pt-3 border-t border-gray-100 dark:border-white/[0.06]">
-            <div className="flex">{[1,2,3,4,5].map(i => <span key={i} className="text-amber-400 text-[9px]">★</span>)}</div>
-            <span className="text-vare-purple text-[8px] font-bold uppercase tracking-wider">Verified Client</span>
+            <div className="flex">{[1,2,3,4,5].map(i => <span key={i} className="text-amber-400 text-[16px]">★</span>)}</div>
+            <span className="text-vare-purple text-[15px] font-bold uppercase tracking-wider">Verified Client</span>
           </div>
         </div>
       </div>

@@ -47,9 +47,9 @@ export default function Footer() {
   const footerLinks = {
     about: [
       { label: 'Who We Are', href: '/about' },
-      { label: 'Our Mission', href: '/about#mission' },
       { label: 'Join Our Team', href: '/careers' },
       { label: 'Press & Media', href: '/blog' },
+       { label: 'What Clients Say', href: '/#client-reviews' },
     ],
     technology: [
       { label: 'What We Build', href: '/services' },
@@ -214,17 +214,33 @@ export default function Footer() {
                 Who We Are
               </h3>
               <ul className="space-y-2 sm:space-y-3">
-                {footerLinks.about.map((link) => (
-                  <li key={link.label}>
-                    <Link
-                      href={link.href}
-                      className="text-xs sm:text-sm text-white/80 hover:text-purple-300 transition-colors"
-                      target={link.href.startsWith('http') ? '_blank' : undefined}
-                    >
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
+                {footerLinks.about.map((link) => {
+                  const isSectionLink = link.href.startsWith('/#')
+                  const sectionId = isSectionLink ? link.href.slice(2) : null
+                  return (
+                    <li key={link.label}>
+                      <Link
+                        href={isSectionLink ? '/' : link.href}
+                        onClick={
+                          isSectionLink
+                            ? (e) => {
+                                if (pathname === '/') {
+                                  e.preventDefault()
+                                  document.getElementById(sectionId!)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                                } else {
+                                  sessionStorage.setItem('scrollTarget', sectionId!)
+                                }
+                              }
+                            : undefined
+                        }
+                        className="text-xs sm:text-sm text-white/80 hover:text-purple-300 transition-colors"
+                        target={link.href.startsWith('http') ? '_blank' : undefined}
+                      >
+                        {link.label}
+                      </Link>
+                    </li>
+                  )
+                })}
               </ul>
             </div>
 

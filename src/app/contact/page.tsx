@@ -404,7 +404,7 @@ function ContactContent() {
                   <span className="w-1.5 h-1.5 rounded-full bg-vare-purple mr-2" /> Contact Vareweb &nbsp;·&nbsp; Dallas, TX
                 </span>
                 <h1 className="hero-anim text-4xl sm:text-5xl md:text-6xl font-bold text-black dark:text-white mb-6 opacity-0 leading-[1.1]">
-                  Let&apos;s Start With a <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-pink">Conversation, Not a Contract.</span>
+                  Let&apos;s Start With a <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-pink dark:text-vare-pink">Conversation, Not a Contract.</span>
                 </h1>
                 <p className="hero-anim text-lg text-black/70 dark:text-white/70 leading-relaxed opacity-0 mb-10">
                   Tell us what you are building or what is not working. We will come back to you within one business day with a genuine assessment of how we can help, or an honest note if we are not the right fit. No pitch deck. No pressure. No sales sequence in your inbox.
