@@ -49,7 +49,7 @@ const navLinks = [
   { name: 'About', href: '/about' },
   { name: 'Services', href: '/services', mega: 'services' as const },
   { name: 'Portfolio', href: '/portfolio' },
-  { name: 'Blog', href: '/blog' },
+  { name: 'Blog', href: '/blogs' },
   { name: 'Careers', href: '/careers' },
 ];
 
