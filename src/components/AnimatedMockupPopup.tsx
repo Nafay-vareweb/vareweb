@@ -133,7 +133,7 @@ export default function AnimatedMockupPopup() {
 
             {/* Heading */}
             <h2 className="text-2xl sm:text-3xl font-black text-black dark:text-white text-center mb-3 leading-tight">
-              Get Your <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#EC008C] to-[#633585]">Mockup Design</span>
+              Get Your <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#EC008C] to-[#633585]">Website Mockup Design</span>
             </h2>
 
             {/* Description */}

@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { getPublishedBlogBySlug } from '@/lib/blog';
-import { getAllPostSlugs } from '@/lib/wordpress';
+import { getPublishedBlogBySlug, getAllPostSlugs } from '@/lib/blog';
 import BlogPostClient from '@/app/blog/BlogPostClient';
 
 export const revalidate = 300;
@@ -33,7 +32,7 @@ export async function generateMetadata({
   return {
     title: blog.title,
     description,
-    authors: [{ name: (blog as any).authorName || 'Vareweb Team', url: 'https://Vareweb.com' }],
+    authors: [{ name: blog.authorName || 'Vareweb Team', url: 'https://Vareweb.com' }],
     alternates: {
       canonical: `https://Vareweb.com/blog/${slug}`,
     },
@@ -47,8 +46,8 @@ export async function generateMetadata({
       ...(blog.featuredImage && {
         images: [{ url: blog.featuredImage, width: 1200, height: 630, alt: blog.title }],
       }),
-      ...((blog as any).publishedAt && {
-        publishedTime: new Date((blog as any).publishedAt).toISOString(),
+      ...(blog.publishedAt && {
+        publishedTime: new Date(blog.publishedAt).toISOString(),
       }),
     },
     twitter: {
@@ -78,15 +77,15 @@ export default async function BlogPostPage({
     ...(blog.featuredImage && {
       image: { '@type': 'ImageObject', url: blog.featuredImage },
     }),
-    ...((blog as any).publishedAt && {
-      datePublished: new Date((blog as any).publishedAt).toISOString(),
+    ...(blog.publishedAt && {
+      datePublished: new Date(blog.publishedAt).toISOString(),
     }),
-    ...((blog as any).updatedAt && {
-      dateModified: new Date((blog as any).updatedAt).toISOString(),
+    ...(blog.updatedAt && {
+      dateModified: new Date(blog.updatedAt).toISOString(),
     }),
     author: {
       '@type': 'Person',
-      name: (blog as any).authorName || 'Vareweb Team',
+      name: blog.authorName || 'Vareweb Team',
       url: 'https://Vareweb.com',
     },
     publisher: {
@@ -116,6 +115,19 @@ export default async function BlogPostPage({
     ],
   };
 
+  const faqSchema =
+    blog.faqs.length > 0
+      ? {
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: blog.faqs.map((faq) => ({
+            '@type': 'Question',
+            name: faq.question,
+            acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+          })),
+        }
+      : null;
+
   return (
     <>
       <script
@@ -126,6 +138,12 @@ export default async function BlogPostPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
+      {faqSchema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        />
+      )}
       <BlogPostClient blog={blog} recentBlogs={recentBlogs} />
     </>
   );

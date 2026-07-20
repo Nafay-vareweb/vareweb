@@ -196,9 +196,12 @@ import {
   ChevronRight,
   ChevronDown,
   Linkedin,
-  ExternalLink,
+  Twitter,
+  Globe,
+  Github,
   Clock,
   ListTree,
+  type LucideIcon,
 } from 'lucide-react';
 import { BlogPost } from '@/lib/blog';
 
@@ -318,6 +321,44 @@ export default function BlogPostClient({ blog, recentBlogs }: BlogPostClientProp
     }
     setMobileTocOpen(false);
   };
+
+  const socialLinks = useMemo(() => {
+    const links: { href: string; label: string; icon: LucideIcon; colorClass: string }[] = [];
+    const s = blog.authorSocials;
+    if (s?.linkedin) {
+      links.push({
+        href: s.linkedin,
+        label: 'LinkedIn',
+        icon: Linkedin,
+        colorClass: 'bg-blue-50 dark:bg-blue-500/10 border-blue-200 dark:border-blue-500/20 text-blue-600 dark:text-blue-400',
+      });
+    }
+    if (s?.twitter) {
+      links.push({
+        href: s.twitter,
+        label: 'X / Twitter',
+        icon: Twitter,
+        colorClass: 'bg-sky-50 dark:bg-sky-500/10 border-sky-200 dark:border-sky-500/20 text-sky-600 dark:text-sky-400',
+      });
+    }
+    if (s?.website) {
+      links.push({
+        href: s.website,
+        label: 'Website',
+        icon: Globe,
+        colorClass: 'bg-emerald-50 dark:bg-emerald-500/10 border-emerald-200 dark:border-emerald-500/20 text-emerald-600 dark:text-emerald-400',
+      });
+    }
+    if (s?.github) {
+      links.push({
+        href: s.github,
+        label: 'GitHub',
+        icon: Github,
+        colorClass: 'bg-gray-100 dark:bg-white/10 border-gray-200 dark:border-white/20 text-gray-700 dark:text-gray-300',
+      });
+    }
+    return links;
+  }, [blog.authorSocials]);
 
   const h2Headings = headings.filter((x) => x.level === 2);
 
@@ -478,12 +519,20 @@ export default function BlogPostClient({ blog, recentBlogs }: BlogPostClientProp
                 dangerouslySetInnerHTML={{ __html: contentWithIds }}
               />
 
-              {/* Author Box (matching WordPress style) */}
+              {/* Author Box */}
               <div className="mt-16 pt-8 border-t border-gray-200 dark:border-white/[0.06]">
                 <div className="flex items-start gap-5 p-6 rounded-xl bg-gray-50 dark:bg-white/[0.03] border border-gray-200 dark:border-white/[0.06]">
-                  <div className="w-16 h-16 rounded-full bg-gradient-to-br from-vare-purple to-vare-purple-light flex items-center justify-center text-white text-2xl font-bold flex-shrink-0">
-                    {blog.authorName ? blog.authorName.charAt(0).toUpperCase() : 'V'}
-                  </div>
+                  {blog.authorAvatar ? (
+                    <img
+                      src={blog.authorAvatar}
+                      alt={blog.authorName || 'Author'}
+                      className="w-16 h-16 rounded-full object-cover flex-shrink-0 border border-gray-200 dark:border-white/[0.08]"
+                    />
+                  ) : (
+                    <div className="w-16 h-16 rounded-full bg-gradient-to-br from-vare-purple to-vare-purple-light flex items-center justify-center text-white text-2xl font-bold flex-shrink-0">
+                      {blog.authorName ? blog.authorName.charAt(0).toUpperCase() : 'V'}
+                    </div>
+                  )}
                   <div className="flex-1 min-w-0">
                     <p className="text-[11px] font-bold uppercase tracking-widest text-black/35 dark:text-white/35 mb-1">
                       Written by
@@ -492,17 +541,24 @@ export default function BlogPostClient({ blog, recentBlogs }: BlogPostClientProp
                       {blog.authorName || 'Vareweb Team'}
                     </h3>
                     <p className="text-black/75 dark:text-white/70 text-base leading-relaxed mt-1 mb-4">
-                      Expert contributor at Vareweb with deep knowledge in web design, SEO, and digital strategy.
-                      Helping brands grow through technology and creative solutions.
+                      {blog.authorBio ||
+                        `${blog.authorName || 'The Vareweb team'} contributes articles on web design, SEO, and digital strategy for Vareweb.`}
                     </p>
-                    <div className="flex gap-2">
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-blue-50 dark:bg-blue-500/10 border border-blue-200 dark:border-blue-500/20 text-blue-600 dark:text-blue-400 text-xs font-medium">
-                        <Linkedin className="w-3 h-3" /> LinkedIn
-                      </span>
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-green-50 dark:bg-green-500/10 border border-green-200 dark:border-green-500/20 text-green-600 dark:text-green-400 text-xs font-medium">
-                        <ExternalLink className="w-3 h-3" /> Google Scholar
-                      </span>
-                    </div>
+                    {socialLinks.length > 0 && (
+                      <div className="flex flex-wrap gap-2">
+                        {socialLinks.map(({ href, label, icon: Icon, colorClass }) => (
+                          <a
+                            key={label}
+                            href={href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-medium transition-opacity hover:opacity-80 ${colorClass}`}
+                          >
+                            <Icon className="w-3 h-3" /> {label}
+                          </a>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 </div>
               </div>

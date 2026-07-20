@@ -1,0 +1,38 @@
+import { SignJWT, jwtVerify } from 'jose';
+
+// Pure JWT sign/verify only — no bcrypt/Prisma imports here, because this
+// module also runs inside src/middleware.ts on the Edge runtime, which
+// cannot use Node-only APIs.
+
+export const ADMIN_SESSION_COOKIE = 'vareweb_admin_session';
+const SESSION_DURATION = '7d';
+
+function getSecretKey() {
+  const secret = process.env.JWT_SECRET;
+  if (!secret) throw new Error('JWT_SECRET environment variable is not set');
+  return new TextEncoder().encode(secret);
+}
+
+export interface AdminSessionPayload {
+  sub: string; // AdminUser id
+  email: string;
+}
+
+export async function signAdminSession(payload: AdminSessionPayload): Promise<string> {
+  return new SignJWT({ email: payload.email })
+    .setProtectedHeader({ alg: 'HS256' })
+    .setSubject(payload.sub)
+    .setIssuedAt()
+    .setExpirationTime(SESSION_DURATION)
+    .sign(getSecretKey());
+}
+
+export async function verifyAdminSession(token: string): Promise<AdminSessionPayload | null> {
+  try {
+    const { payload } = await jwtVerify(token, getSecretKey());
+    if (!payload.sub || typeof payload.email !== 'string') return null;
+    return { sub: payload.sub, email: payload.email };
+  } catch {
+    return null;
+  }
+}

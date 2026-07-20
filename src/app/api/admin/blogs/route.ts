@@ -1,0 +1,65 @@
+import { NextRequest, NextResponse } from 'next/server';
+import { z } from 'zod';
+import { prisma } from '@/lib/prisma';
+import type { Prisma } from '@/generated/prisma/client';
+import { slugify, uniqueSlug } from '@/lib/server/slug';
+import { withErrorHandling } from '@/lib/server/apiHandler';
+
+export const GET = withErrorHandling(async (req: NextRequest) => {
+  const { searchParams } = new URL(req.url);
+  const status = searchParams.get('status');
+
+  const posts = await prisma.blogPost.findMany({
+    where: status === 'DRAFT' || status === 'PUBLISHED' ? { status } : undefined,
+    orderBy: { updatedAt: 'desc' },
+    include: { author: { select: { id: true, name: true, avatarUrl: true } } },
+  });
+  return NextResponse.json({ ok: true, posts });
+});
+
+// `content` blocks are structurally validated by the admin block editor on
+// the client — here we just require it to be an array so malformed payloads
+// can't reach the database.
+const schema = z.object({
+  title: z.string().trim().min(1),
+  slug: z.string().trim().optional(),
+  excerpt: z.string().trim().optional(),
+  content: z.array(z.any()).default([]),
+  featuredImage: z.string().trim().optional(),
+  category: z.string().trim().optional(),
+  tags: z.string().trim().optional(),
+  status: z.enum(['DRAFT', 'PUBLISHED']).default('DRAFT'),
+  metaTitle: z.string().trim().optional(),
+  metaDescription: z.string().trim().optional(),
+  authorId: z.string().trim().optional(),
+});
+
+export const POST = withErrorHandling(async (req: NextRequest) => {
+  const body = await req.json().catch(() => null);
+  const parsed = schema.safeParse(body);
+  if (!parsed.success) {
+    return NextResponse.json({ ok: false, error: 'Please provide at least a title.' }, { status: 400 });
+  }
+  const data = parsed.data;
+
+  const baseSlug = slugify(data.slug || data.title);
+  const slug = await uniqueSlug(baseSlug, async (s) => Boolean(await prisma.blogPost.findUnique({ where: { slug: s } })));
+
+  const post = await prisma.blogPost.create({
+    data: {
+      title: data.title,
+      slug,
+      excerpt: data.excerpt || null,
+      content: data.content as Prisma.InputJsonValue,
+      featuredImage: data.featuredImage || null,
+      category: data.category || null,
+      tags: data.tags || null,
+      status: data.status,
+      metaTitle: data.metaTitle || null,
+      metaDescription: data.metaDescription || null,
+      authorId: data.authorId || null,
+      publishedAt: data.status === 'PUBLISHED' ? new Date() : null,
+    },
+  });
+  return NextResponse.json({ ok: true, post }, { status: 201 });
+});

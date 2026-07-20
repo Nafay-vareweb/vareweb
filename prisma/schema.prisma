@@ -1,0 +1,89 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model AdminUser {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  name         String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Author {
+  id        String     @id @default(cuid())
+  name      String
+  slug      String     @unique
+  avatarUrl String?
+  bio       String?    @db.Text
+  email     String?
+  linkedin  String?
+  twitter   String?
+  website   String?
+  github    String?
+  posts     BlogPost[]
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+}
+
+enum PostStatus {
+  DRAFT
+  PUBLISHED
+}
+
+model BlogPost {
+  id              String     @id @default(cuid())
+  slug            String     @unique
+  title           String
+  excerpt         String?    @db.Text
+  // Ordered block array (see src/lib/blocks/types.ts) — source of truth for content
+  content         Json
+  featuredImage   String?
+  category        String?
+  tags            String?
+  status          PostStatus @default(DRAFT)
+  metaTitle       String?
+  metaDescription String?
+  authorId        String?
+  author          Author?    @relation(fields: [authorId], references: [id], onDelete: SetNull)
+  publishedAt     DateTime?
+  createdAt       DateTime   @default(now())
+  updatedAt       DateTime   @updatedAt
+
+  @@index([authorId])
+  @@index([status, publishedAt])
+}
+
+enum LeadType {
+  CONTACT
+  APPOINTMENT
+  NEWSLETTER
+  MOCKUP
+  CAREER
+}
+
+model Lead {
+  id        String   @id @default(cuid())
+  type      LeadType
+  name      String?
+  email     String?
+  phone     String?
+  payload   Json
+  ghlSynced Boolean  @default(false)
+  emailSent Boolean  @default(false)
+  status    String   @default("new")
+  createdAt DateTime @default(now())
+
+  @@index([type, createdAt])
+}

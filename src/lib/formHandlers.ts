@@ -1,32 +1,29 @@
 /**
  * Centralized form submission handlers.
  * Every form in the site imports from here — no inline fetch calls in components.
+ *
+ * Each of these just POSTs to our own /api/* route, which is the one place
+ * that persists the submission, forwards it to GoHighLevel, and sends the
+ * notification email server-side (see src/app/api/*\/route.ts,
+ * src/lib/server/leads.ts and src/lib/server/ghl.ts).
  */
 
-// Not a secret in practice: this module has no 'use server' directive and is
-// imported by client components, so it ships in the browser bundle and the
-// webhook call happens via client-side fetch — visible in the Network tab
-// regardless. Must use NEXT_PUBLIC_ so Next.js actually inlines it client-side;
-// a bare process.env.GHL_WEBHOOK_URL would be stripped and silently undefined here.
-const GHL_WEBHOOK_URL =
-  process.env.NEXT_PUBLIC_GHL_WEBHOOK_URL ||
-  'https://services.leadconnectorhq.com/hooks/rx99tBGBqZ4vdz7759JW/webhook-trigger/02be28b2-2526-46fd-9d71-e1cbfd36f657';
+// ─── Internal helper ──────────────────────────────────────────────────────────
 
-// ─── Internal helpers ─────────────────────────────────────────────────────────
-
-async function postJSON(url: string, body: Record<string, unknown>): Promise<void> {
-  const res = await fetch(url, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(body),
-  });
-  if (!res.ok) {
-    throw new Error(`POST ${url} failed: ${res.status}`);
+async function postJSON(url: string, body: Record<string, unknown>): Promise<FormResult> {
+  try {
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    });
+    const data = (await res.json().catch(() => null)) as FormResult | null;
+    if (!data) return { ok: false, error: 'Submission failed. Please try again.' };
+    return data;
+  } catch (err) {
+    console.error(`[formHandlers] POST ${url} failed`, err);
+    return { ok: false, error: 'Submission failed. Please try again.' };
   }
-}
-
-async function postGHL(body: Record<string, unknown>): Promise<void> {
-  await postJSON(GHL_WEBHOOK_URL, body);
 }
 
 // ─── Shared result type ───────────────────────────────────────────────────────
@@ -53,26 +50,16 @@ export interface ContactFormPayload {
 }
 
 export async function submitContactForm(data: ContactFormPayload): Promise<FormResult> {
-  try {
-    const payload = {
-      name: data.name,
-      email: data.email,
-      phone: data.phone ?? '',
-      company: data.business ?? '',
-      serviceType: data.serviceType ?? 'General Inquiry',
-      message: data.message ?? '',
-      ...(data.selectedPackage ? { selectedPackage: data.selectedPackage } : {}),
-      ...(data.selectedPrice   ? { selectedPrice:   data.selectedPrice   } : {}),
-    };
-    await Promise.allSettled([
-      postJSON('/api/contact', payload),
-      postGHL(payload),
-    ]);
-    return { ok: true };
-  } catch (err) {
-    console.error('[submitContactForm]', err);
-    return { ok: false, error: 'Submission failed. Please try again.' };
-  }
+  return postJSON('/api/contact', {
+    name: data.name,
+    email: data.email,
+    phone: data.phone ?? '',
+    company: data.business ?? '',
+    serviceType: data.serviceType ?? 'General Inquiry',
+    message: data.message ?? '',
+    ...(data.selectedPackage ? { selectedPackage: data.selectedPackage } : {}),
+    ...(data.selectedPrice ? { selectedPrice: data.selectedPrice } : {}),
+  });
 }
 
 // ─── 2. Booking / Appointment form ───────────────────────────────────────────
@@ -89,25 +76,15 @@ export interface BookingFormPayload {
 }
 
 export async function submitBookingForm(data: BookingFormPayload): Promise<FormResult> {
-  try {
-    const payload = {
-      name: data.name,
-      email: data.email,
-      phone: data.phone ?? '',
-      serviceType: data.serviceType ?? 'Appointment Booking',
-      message: data.message ?? '',
-      preferredDate: data.preferredDate ?? '',
-      preferredTime: data.preferredTime ?? '',
-    };
-    await Promise.allSettled([
-      postJSON('/api/appointments', payload),
-      postGHL(payload),
-    ]);
-    return { ok: true };
-  } catch (err) {
-    console.error('[submitBookingForm]', err);
-    return { ok: false, error: 'Booking failed. Please try again.' };
-  }
+  return postJSON('/api/appointments', {
+    name: data.name,
+    email: data.email,
+    phone: data.phone ?? '',
+    serviceType: data.serviceType ?? 'Appointment Booking',
+    message: data.message ?? '',
+    preferredDate: data.preferredDate ?? '',
+    preferredTime: data.preferredTime ?? '',
+  });
 }
 
 // ─── 3. Discount modal form ───────────────────────────────────────────────────
@@ -121,24 +98,14 @@ export interface DiscountFormPayload {
 }
 
 export async function submitDiscountForm(data: DiscountFormPayload): Promise<FormResult> {
-  try {
-    const payload = {
-      name: data.name,
-      email: data.email,
-      phone: data.phone ?? '',
-      company: data.company ?? '',
-      serviceType: '30% OFF Modal Discount',
-      message: 'Claiming 30% Off Promotion',
-    };
-    await Promise.allSettled([
-      postJSON('/api/contact', payload),
-      postGHL(payload),
-    ]);
-    return { ok: true };
-  } catch (err) {
-    console.error('[submitDiscountForm]', err);
-    return { ok: false, error: 'Submission failed. Please try again.' };
-  }
+  return postJSON('/api/contact', {
+    name: data.name,
+    email: data.email,
+    phone: data.phone ?? '',
+    company: data.company ?? '',
+    serviceType: '30% OFF Modal Discount',
+    message: 'Claiming 30% Off Promotion',
+  });
 }
 
 // ─── 4. Newsletter subscription ───────────────────────────────────────────────
@@ -149,24 +116,11 @@ export interface NewsletterPayload {
 }
 
 export async function submitNewsletterForm(data: NewsletterPayload): Promise<FormResult> {
-  try {
-    const payload = {
-      email: data.email,
-      serviceType: 'Newsletter Signup',
-      message: 'Newsletter subscription request',
-    };
-    const results = await Promise.allSettled([
-      postJSON('/api/newsletter', payload),
-      postGHL(payload),
-    ]);
-    if (results.every((r) => r.status === 'rejected')) {
-      throw new Error('Both newsletter delivery paths failed');
-    }
-    return { ok: true };
-  } catch (err) {
-    console.error('[submitNewsletterForm]', err);
-    return { ok: false, error: 'Subscription failed. Please try again.' };
-  }
+  return postJSON('/api/newsletter', {
+    email: data.email,
+    serviceType: 'Newsletter Signup',
+    message: 'Newsletter subscription request',
+  });
 }
 
 // ─── 5. Free mockup request ───────────────────────────────────────────────────
@@ -192,23 +146,7 @@ export interface MockupFormPayload {
 }
 
 export async function submitMockupForm(data: MockupFormPayload): Promise<FormResult> {
-  try {
-    const ghlPayload = {
-      name: data.fullName,
-      email: data.email,
-      phone: data.phone ?? '',
-      serviceType: 'Free Mockup Request',
-      message: data.businessDescription ?? '',
-    };
-    await Promise.allSettled([
-      postJSON('/api/mockup', { ...data, name: data.fullName, serviceType: 'Free Mockup Request' }),
-      postGHL(ghlPayload),
-    ]);
-    return { ok: true };
-  } catch (err) {
-    console.error('[submitMockupForm]', err);
-    return { ok: false, error: 'Submission failed. Please try again.' };
-  }
+  return postJSON('/api/mockup', { ...data, name: data.fullName, serviceType: 'Free Mockup Request' });
 }
 
 // ─── 6. Career / Job application ─────────────────────────────────────────────
@@ -227,35 +165,15 @@ export interface CareerFormPayload {
 }
 
 export async function submitCareerForm(data: CareerFormPayload): Promise<FormResult> {
-  try {
-    const payload = {
-      fullName:     data.fullName,
-      email:        data.email,
-      phone:        data.phone        ?? '',
-      portfolioUrl: data.portfolioUrl ?? '',
-      linkedinUrl:  data.linkedinUrl  ?? '',
-      experience:   data.experience   ?? '',
-      education:    data.education    ?? '',
-      skills:       data.skills       ?? '',
-      coverLetter:  data.coverLetter  ?? '',
-    };
-    const ghlPayload = {
-      name: data.fullName,
-      email: data.email,
-      phone: data.phone ?? '',
-      serviceType: 'Career Application',
-      message: data.coverLetter ?? '',
-    };
-    const results = await Promise.allSettled([
-      postJSON('/api/careers/apply', payload),
-      postGHL(ghlPayload),
-    ]);
-    if (results.every((r) => r.status === 'rejected')) {
-      throw new Error('Both career application delivery paths failed');
-    }
-    return { ok: true };
-  } catch (err) {
-    console.error('[submitCareerForm]', err);
-    return { ok: false, error: 'Application failed. Please try again.' };
-  }
+  return postJSON('/api/careers/apply', {
+    fullName: data.fullName,
+    email: data.email,
+    phone: data.phone ?? '',
+    portfolioUrl: data.portfolioUrl ?? '',
+    linkedinUrl: data.linkedinUrl ?? '',
+    experience: data.experience ?? '',
+    education: data.education ?? '',
+    skills: data.skills ?? '',
+    coverLetter: data.coverLetter ?? '',
+  });
 }

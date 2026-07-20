@@ -5,16 +5,6 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowUpRight, FileText } from 'lucide-react';
 
-interface WPPost {
-  slug: string;
-  title: { rendered: string };
-  excerpt: { rendered: string };
-  _embedded?: {
-    'wp:featuredmedia'?: Array<{ source_url: string }>;
-    'wp:term'?: Array<Array<{ name: string }>>;
-  };
-}
-
 interface BlogCard {
   slug: string;
   title: string;
@@ -31,47 +21,14 @@ interface Props {
   className?: string;
 }
 
-const WP_API = process.env.NEXT_PUBLIC_WORDPRESS_API_URL || 'https://vareweb.com/wp-json/wp/v2';
-
-function stripHtml(html: string): string {
-  return html
-    .replace(/<[^>]+>/g, '')
-    .replace(/\[.*?\]/g, '')
-    .replace(/&[a-zA-Z]+;/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
-}
-
-function mapPost(p: WPPost): BlogCard {
-  const terms = p._embedded?.['wp:term'] ?? [];
-  const category = terms[0]?.[0]?.name ?? 'Article';
-  const imageUrl = p._embedded?.['wp:featuredmedia']?.[0]?.source_url ?? null;
-  return {
-    slug: p.slug,
-    title: stripHtml(p.title?.rendered ?? ''),
-    excerpt: stripHtml(p.excerpt?.rendered ?? '').slice(0, 150),
-    category,
-    imageUrl,
-  };
-}
-
 async function fetchBlogPosts(keyword?: string): Promise<BlogCard[]> {
-  const latest = `${WP_API}/posts?per_page=3&_embed=true&status=publish&orderby=date&order=desc`;
-  const url = keyword
-    ? `${WP_API}/posts?search=${encodeURIComponent(keyword)}&per_page=3&_embed=true&status=publish`
-    : latest;
+  const params = new URLSearchParams({ limit: '3' });
+  if (keyword) params.set('search', keyword);
   try {
-    const res = await fetch(url);
+    const res = await fetch(`/api/blog/recent?${params.toString()}`);
     if (!res.ok) throw new Error('fetch failed');
-    const data = (await res.json()) as WPPost[];
-    if (data.length > 0) return data.map(mapPost);
-    if (keyword) {
-      const fallbackRes = await fetch(latest);
-      if (!fallbackRes.ok) return [];
-      const fallbackData = (await fallbackRes.json()) as WPPost[];
-      return fallbackData.map(mapPost);
-    }
-    return [];
+    const data = await res.json();
+    return data.ok ? (data.posts as BlogCard[]) : [];
   } catch {
     return [];
   }
