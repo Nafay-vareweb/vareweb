@@ -91,7 +91,7 @@ export default function AuthorForm({ initial }: { initial: AuthorFormValue }) {
               if (f) handleAvatarUpload(f);
               e.target.value = '';
             }}
-            className="text-xs"
+            className="text-xs text-muted-foreground file:border-0 file:bg-[#fff] file:text-sm file:cursor-pointer file:underline"
           />
         </div>
         <div className="space-y-1">

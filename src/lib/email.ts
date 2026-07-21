@@ -26,7 +26,7 @@ export const sendNotificationEmail = async ({ subject, html }: EmailPayload) => 
 
     const info = await transporter.sendMail({
       from: `"VareWeb Notifications" <${process.env.SMTP_USER}>`,
-      to: 'dev.vareweb@gmail.com'  ,
+      to: process.env.SMTP_USER, // Replace with your email or a list of recipients,
       subject: subject,
       html: html,
     });
@@ -120,7 +120,7 @@ export const generateEmailHTML = (title: string, content: string) => `
 <body>
   <div class="container">
     <div class="header">
-      <img src="${process.env.NEXT_PUBLIC_APP_URL || 'https://varedigital.com'}/vareweb-logo.png" alt="VareWeb" style="max-height: 50px; width: auto;" />
+      <img src="${process.env.NEXT_PUBLIC_APP_URL || 'https://varedigital.com'}/hover-logo.png" alt="VareWeb" style="max-height: 50px; width: auto;" />
     </div>
     <div class="content">
       <h2 class="title">${title}</h2>
