@@ -2,12 +2,12 @@ import nodemailer from 'nodemailer';
 
 // Create a reusable transporter object using the default SMTP transport
 export const transporter = nodemailer.createTransport({
-  host: process.env.SMTP_HOST || 'smtp.gmail.com',
+  host: process.env.SMTP_HOST || 'smtp.titan.email',
   port: parseInt(process.env.SMTP_PORT || '587'),
   secure: process.env.SMTP_SECURE === 'true', // true for 465, false for other ports
   auth: {
-    user: process.env.SMTP_USER, 
-    pass: process.env.SMTP_PASS, 
+    user: process.env.SMTP_USER,
+    pass: process.env.SMTP_PASS,
   },
 });
 
@@ -23,15 +23,18 @@ export const sendNotificationEmail = async ({ subject, html }: EmailPayload) => 
       console.warn('⚠️ SMTP credentials not found in environment variables. Skipping email notification.');
       return false;
     }
-    
 
     const info = await transporter.sendMail({
       from: `"VareWeb Notifications" <${process.env.SMTP_USER}>`,
-      to: process.env.SMTP_USER, // Replace with your email or a list of recipients,
+      // Where notifications land — deliberately NOT the same as SMTP_USER.
+      // SMTP_USER is whichever mailbox is doing the *sending*; this is who
+      // actually reads leads day to day, and shouldn't change just because
+      // the sending account changes.
+      to: process.env.NOTIFICATION_EMAIL_TO || 'contact@vareweb.com',
       subject: subject,
       html: html,
     });
-    
+
     console.log('Message sent: %s', info.messageId);
     return true;
   } catch (error) {
