@@ -23,6 +23,7 @@ export const sendNotificationEmail = async ({ subject, html }: EmailPayload) => 
       console.warn('⚠️ SMTP credentials not found in environment variables. Skipping email notification.');
       return false;
     }
+    
 
     const info = await transporter.sendMail({
       from: `"VareWeb Notifications" <${process.env.SMTP_USER}>`,
