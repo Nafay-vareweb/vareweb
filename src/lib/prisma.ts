@@ -5,10 +5,29 @@ import { PrismaMariaDb } from '@prisma/adapter-mariadb';
 
 // Prisma 7 requires an explicit driver adapter — there is no schema-level
 // datasource url anymore. The mariadb driver speaks MySQL's wire protocol,
-// so it works against Hostinger MySQL too, and it accepts a plain
-// connection string (the same DATABASE_URL used by `prisma db push`).
+// so it works against Hostinger MySQL too.
+//
+// Deliberately parsed into an options object rather than handed to
+// PrismaMariaDb as a raw "mysql://..." string: the mariadb driver's own
+// string parser only accepts a "mariadb://" scheme, and passing "mysql://"
+// straight through silently breaks in production's bundled build (it
+// happened to work in `next dev`, but failed in `next build` with
+// "error parsing connection string, format must be 'mariadb://...'").
+// Parsing it ourselves sidesteps that scheme check entirely.
+function parseDatabaseUrl(databaseUrl: string) {
+  const url = new URL(databaseUrl);
+  return {
+    host: url.hostname,
+    port: url.port ? Number(url.port) : 3306,
+    user: decodeURIComponent(url.username),
+    password: decodeURIComponent(url.password),
+    database: url.pathname.replace(/^\//, ''),
+    connectionLimit: 5,
+  };
+}
+
 function createPrismaClient() {
-  const adapter = new PrismaMariaDb(process.env.DATABASE_URL ?? '');
+  const adapter = new PrismaMariaDb(parseDatabaseUrl(process.env.DATABASE_URL ?? ''));
   return new PrismaClient({ adapter });
 }
 
