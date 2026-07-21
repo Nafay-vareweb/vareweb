@@ -13,6 +13,17 @@ import { PrismaMariaDb } from '@prisma/adapter-mariadb';
 // straight through silently breaks in production's bundled build ("error
 // parsing connection string, format must be 'mariadb://...'").
 function parseDatabaseUrl(databaseUrl: string) {
+  if (!databaseUrl) {
+    // A bare "Invalid URL" from new URL('') is meaningless to debug against —
+    // this is almost always a missing DATABASE_URL in the server's actual
+    // environment (not just a code issue), most commonly because .env is
+    // gitignored and was never created directly on the deploy target.
+    throw new Error(
+      'DATABASE_URL is not set. If this is happening in production, create a .env file ' +
+        '(or set it via your host\'s environment-variables panel) directly on that server — ' +
+        'it is gitignored, so it never travels with a git-based deploy.'
+    );
+  }
   const url = new URL(databaseUrl);
   return {
     host: url.hostname,

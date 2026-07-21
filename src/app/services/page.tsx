@@ -118,7 +118,7 @@ const services = [
   {
     icon: Workflow,
     title: 'GHL (GoHighLevel) Development & Automation',
-    slug: 'ghl-development',
+    slug: 'gohighlevel-automation',
     category: 'AI & Automation',
     desc: 'Unlock the full potential of GoHighLevel with our expert development and automation services. We build custom workflows, pipelines, and integrations that supercharge your lead generation, nurturing, and conversion processes.',
     desc2: 'From CRM customization to automated follow-up sequences, we help you leverage GHL to create a fully automated marketing machine that runs 24/7.',
