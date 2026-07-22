@@ -54,7 +54,7 @@ server.log
 /skills/
 /src/generated/prisma
 
-# user-uploaded images: public/uploads is a symlink (created by
-# scripts/ensure-uploads-dir.js on postinstall) to a folder outside the
-# project tree, so a fresh deploy checkout never wipes real uploads.
-/public/uploads
+# user-uploaded images: served by src/app/uploads/[...path]/route.ts from
+# outside public/ (see src/lib/server/uploadsDir.ts) so deploys never touch
+# them. This is only the local-dev fallback location.
+/uploads-storage

@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
 import BlogPostForm, { type BlogPostFormValue } from '@/components/admin/BlogPostForm';
+import { isoToDatetimeLocal } from '@/lib/datetimeLocal';
 
 export default function EditBlogPostPage() {
   const params = useParams<{ id: string }>();
@@ -31,6 +32,7 @@ export default function EditBlogPostPage() {
           metaTitle: p.metaTitle ?? '',
           metaDescription: p.metaDescription ?? '',
           authorId: p.authorId ?? '',
+          publishedAt: isoToDatetimeLocal(p.publishedAt),
         });
       })
       .catch(() => setNotFound(true));
