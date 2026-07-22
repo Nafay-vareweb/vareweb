@@ -55,6 +55,13 @@ export interface DividerBlock {
   type: 'divider';
 }
 
+export interface HtmlBlock {
+  id: string;
+  type: 'html';
+  /** Raw HTML, sanitized (script/style/event-handlers stripped) before render. */
+  html: string;
+}
+
 export type Block =
   | ParagraphBlock
   | HeadingBlock
@@ -63,7 +70,8 @@ export type Block =
   | ListBlock
   | TableBlock
   | FaqBlock
-  | DividerBlock;
+  | DividerBlock
+  | HtmlBlock;
 
 export const BLOCK_TYPE_LABELS: Record<Block['type'], string> = {
   paragraph: 'Paragraph',
@@ -75,6 +83,7 @@ export const BLOCK_TYPE_LABELS: Record<Block['type'], string> = {
   table: 'Table',
   faq: 'FAQ',
   divider: 'Divider',
+  html: 'HTML',
 };
 
 let counter = 0;
@@ -103,5 +112,7 @@ export function emptyBlock(type: Block['type']): Block {
       return { id, type, items: [{ question: '', answer: '' }] };
     case 'divider':
       return { id, type };
+    case 'html':
+      return { id, type, html: '' };
   }
 }

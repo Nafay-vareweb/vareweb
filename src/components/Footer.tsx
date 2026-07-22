@@ -48,7 +48,7 @@ export default function Footer() {
     about: [
       { label: 'Who We Are', href: '/about' },
       { label: 'Join Our Team', href: '/careers' },
-      { label: 'Press & Media', href: '/blog' },
+      { label: 'Press & Media', href: '/blogs' },
        { label: 'What Clients Say', href: '/#client-reviews' },
     ],
     technology: [

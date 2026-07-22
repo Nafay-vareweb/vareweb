@@ -76,7 +76,7 @@ export default function BlogsListPage() {
                   <div className="flex items-center justify-end gap-1">
                     {post.status === 'PUBLISHED' && (
                       <Link
-                        href={`/blog/${post.slug}`}
+                        href={`/blogs/${post.slug}`}
                         target="_blank"
                         className="p-1.5 rounded hover:bg-muted text-muted-foreground"
                         aria-label="View"

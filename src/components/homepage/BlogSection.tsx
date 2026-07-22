@@ -29,7 +29,7 @@ export default function BlogSection({ posts }: BlogSectionProps) {
           {posts.map((post) => (
             <Link
               key={post.id}
-              href={`/blog/${post.slug}`}
+              href={`/blogs/${post.slug}`}
               className="group flex flex-col shadow-xl rounded-2xl overflow-hidden border border-gray-300 dark:border-white/[0.1] bg-white dark:bg-white/[0.04] hover:border-[#EC008C]/30 hover:shadow-xl transition-all duration-300"
             >
               {/* Thumbnail */}
@@ -62,7 +62,7 @@ export default function BlogSection({ posts }: BlogSectionProps) {
         </div>
 
         <div className="mt-10 text-center">
-          <Link href="/blog" className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-gradient-to-r from-[#EC008C] to-[#633585] text-white font-semibold hover:opacity-90 transition-opacity">
+          <Link href="/blogs" className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-gradient-to-r from-[#EC008C] to-[#633585] text-white font-semibold hover:opacity-90 transition-opacity">
             Visit our blog
           </Link>
         </div>

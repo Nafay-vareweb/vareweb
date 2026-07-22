@@ -37,9 +37,19 @@ const nextConfig: NextConfig = {
     ],
   },
 
+  async redirects() {
+    return [
+      // /blogs is now the canonical public URL — send old /blog links there
+      // permanently so search engines consolidate on the new path.
+      { source: '/blog', destination: '/blogs', permanent: true },
+      { source: '/blog/:slug', destination: '/blogs/:slug', permanent: true },
+    ];
+  },
+
   async rewrites() {
     return [
       // /blogs (and /blogs/[slug]) route to the existing /app/blog directory
+      // — the folder stays put, only the public-facing URL changes.
       { source: '/blogs', destination: '/blog' },
       { source: '/blogs/:slug', destination: '/blog/:slug' },
     ];

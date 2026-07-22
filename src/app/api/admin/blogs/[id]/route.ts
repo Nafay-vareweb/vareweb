@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
+import { revalidatePath } from 'next/cache';
 import { prisma } from '@/lib/prisma';
 import type { Prisma } from '@/generated/prisma/client';
 import { slugify, uniqueSlug } from '@/lib/server/slug';
@@ -66,13 +67,30 @@ export const PATCH = withErrorHandling(async (req: NextRequest, { params }: { pa
       ...(willPublishNow ? { publishedAt: new Date() } : {}),
     },
   });
+
+  // Refresh the listing page plus both the old and new slug's post page —
+  // otherwise publish/edit/unpublish wouldn't show up until the next
+  // periodic revalidation (or a full redeploy for the listing page).
+  revalidatePath('/blog');
+  revalidatePath('/blogs');
+  revalidatePath(`/blog/${post.slug}`);
+  revalidatePath(`/blogs/${post.slug}`);
+  if (slug !== existing.slug) {
+    revalidatePath(`/blog/${existing.slug}`);
+    revalidatePath(`/blogs/${existing.slug}`);
+  }
+
   return NextResponse.json({ ok: true, post });
 });
 
 export const DELETE = withErrorHandling(async (_req: NextRequest, { params }: { params: Promise<{ id: string }> }) => {
   const { id } = await params;
   try {
-    await prisma.blogPost.delete({ where: { id } });
+    const deleted = await prisma.blogPost.delete({ where: { id } });
+    revalidatePath('/blog');
+    revalidatePath('/blogs');
+    revalidatePath(`/blog/${deleted.slug}`);
+    revalidatePath(`/blogs/${deleted.slug}`);
     return NextResponse.json({ ok: true });
   } catch {
     return NextResponse.json({ ok: false, error: 'Post not found.' }, { status: 404 });

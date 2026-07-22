@@ -128,7 +128,7 @@ export default function BlogPostForm({ initial }: { initial: BlogPostFormValue }
               </Button>
             </div>
             {value.status === 'PUBLISHED' && value.slug && (
-              <Link href={`/blog/${value.slug}`} target="_blank" className="block text-xs text-vare-purple hover:underline">
+              <Link href={`/blogs/${value.slug}`} target="_blank" className="block text-xs text-vare-purple hover:underline">
                 View live post →
               </Link>
             )}

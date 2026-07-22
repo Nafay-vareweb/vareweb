@@ -2,18 +2,23 @@ import type { Metadata } from 'next';
 import BlogListingClient from '@/app/blog/BlogListingClient';
 import { getPublishedBlogPosts } from '@/lib/blog';
 
+// Without this the listing page is fully static (built once, cached forever)
+// while the admin API's revalidatePath calls cover instant updates on
+// publish/edit/delete — this is just the periodic safety net.
+export const revalidate = 60;
+
 export const metadata: Metadata = {
   title: 'Blog - Web Design, SEO & Digital Marketing Insights | Vareweb',
   description:
     'Expert articles on web design, SEO, digital marketing, branding, and technology from the Vareweb team. Actionable insights to help your business grow online.',
   alternates: {
-    canonical: 'https://Vareweb.com/blog',
+    canonical: 'https://vareweb.com/blogs',
   },
   openGraph: {
     title: 'Blog - Web Design, SEO & Digital Marketing Insights | Vareweb',
     description:
       'Actionable web design, SEO, and digital marketing insights from the Vareweb team. Grow your business online.',
-    url: 'https://Vareweb.com/blog',
+    url: 'https://vareweb.com/blogs',
     type: 'website',
     locale: 'en_US',
     siteName: 'Vareweb',

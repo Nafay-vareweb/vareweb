@@ -257,7 +257,7 @@ const websiteSchema = {
     target: {
       "@type": "EntryPoint",
       urlTemplate:
-        "https://vareweb.com/blog?search={search_term_string}",
+        "https://vareweb.com/blogs?search={search_term_string}",
     },
     "query-input": "required name=search_term_string",
   },

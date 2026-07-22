@@ -52,7 +52,7 @@
 //         {/* Hero */}
 //         <div className="relative pt-28 pb-16 bg-gray-50 dark:bg-[#0f0820] border-b border-gray-200 dark:border-white/[0.06]">
 //           <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-//             <Link href="/blog" className="blog-animate inline-flex items-center text-black/60 dark:text-white/60 hover:text-black dark:hover:text-white text-sm mb-6 transition-colors opacity-0">
+//             <Link href="/blogs" className="blog-animate inline-flex items-center text-black/60 dark:text-white/60 hover:text-black dark:hover:text-white text-sm mb-6 transition-colors opacity-0">
 //               <ArrowLeft className="mr-1.5 w-4 h-4" /> Back to Blog
 //             </Link>
 //             {blog.category && (
@@ -153,7 +153,7 @@
 //                   <h4 className="text-xs font-bold text-black/60 dark:text-white/60 uppercase tracking-widest mb-4">Recent Posts</h4>
 //                   <div className="space-y-4">
 //                     {recentBlogs.map((post) => (
-//                       <Link href={`/blog/${post.slug}`} key={post.id} className="group flex gap-3">
+//                       <Link href={`/blogs/${post.slug}`} key={post.id} className="group flex gap-3">
 //                         <div className="w-16 h-16 rounded-lg overflow-hidden flex-shrink-0 border border-gray-200 dark:border-white/[0.06]">
 //                           {post.featuredImage ? (
 //                             <img src={post.featuredImage} alt={post.title} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" />
@@ -168,7 +168,7 @@
 //                       </Link>
 //                     ))}
 //                   </div>
-//                   <Link href="/blog" className="mt-5 flex items-center justify-center w-full py-2.5 rounded-lg bg-white dark:bg-white/[0.04] border border-gray-200 dark:border-white/[0.06] text-black/70 dark:text-white/65 hover:text-black dark:hover:text-white text-xs font-medium transition-colors">
+//                   <Link href="/blogs" className="mt-5 flex items-center justify-center w-full py-2.5 rounded-lg bg-white dark:bg-white/[0.04] border border-gray-200 dark:border-white/[0.06] text-black/70 dark:text-white/65 hover:text-black dark:hover:text-white text-xs font-medium transition-colors">
 //                     View All Posts <ChevronRight className="w-3 h-3 ml-1" />
 //                   </Link>
 //                 </div>
@@ -411,7 +411,7 @@ export default function BlogPostClient({ blog, recentBlogs }: BlogPostClientProp
           <div className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-vare-purple/10 blur-3xl" />
           <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <Link
-              href="/blog"
+              href="/blogs"
               className="blog-animate inline-flex items-center text-black/60 dark:text-white/60 hover:text-black dark:hover:text-white text-sm mb-6 transition-colors opacity-0"
             >
               <ArrowLeft className="mr-1.5 w-4 h-4" /> Back to Blog
@@ -618,7 +618,7 @@ export default function BlogPostClient({ blog, recentBlogs }: BlogPostClientProp
                       Recent Posts
                     </span>
                     <Link
-                      href="/blog"
+                      href="/blogs"
                       className="text-[10px] font-bold text-vare-purple hover:text-vare-purple-light transition-colors uppercase tracking-wider"
                     >
                       View All →
@@ -628,7 +628,7 @@ export default function BlogPostClient({ blog, recentBlogs }: BlogPostClientProp
                   <div className="divide-y divide-gray-100 dark:divide-white/[0.05]">
                     {recentBlogs.map((post, idx) => (
                       <Link
-                        href={`/blog/${post.slug}`}
+                        href={`/blogs/${post.slug}`}
                         key={post.id}
                         className="group relative flex gap-0 overflow-hidden transition-all duration-300 hover:bg-vare-purple/[0.03] dark:hover:bg-vare-purple/[0.06]"
                       >
@@ -674,7 +674,7 @@ export default function BlogPostClient({ blog, recentBlogs }: BlogPostClientProp
                   {/* Footer CTA */}
                   <div className="p-3">
                     <Link
-                      href="/blog"
+                      href="/blogs"
                       className="flex items-center justify-center gap-1.5 w-full py-2.5 rounded-lg text-[11px] font-bold text-white uppercase tracking-wider transition-all duration-300 hover:shadow-lg hover:shadow-vare-purple/25 hover:opacity-90"
                       style={{ background: 'linear-gradient(135deg, #633585, #EC008C)' }}
                     >
