@@ -16,9 +16,13 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   const pathname = usePathname();
   const router = useRouter();
   const [email, setEmail] = useState<string | null>(null);
-  const [checked, setChecked] = useState(false);
 
   useEffect(() => {
+    // The server-side proxy already gates this route on every request, so
+    // this call is a redundant safety net (e.g. a cookie that expired while
+    // the tab was open) — it must never block the initial render on a DB
+    // round-trip, or the dashboard appears to hang for however long that
+    // request takes.
     fetch('/api/admin/auth/me')
       .then(async (res) => {
         if (!res.ok) {
@@ -28,21 +32,13 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         const data = await res.json();
         if (data.ok) {
           setEmail(data.user.email);
-          setChecked(true);
         } else {
           router.replace(`/admin/login?redirect=${encodeURIComponent(pathname)}`);
         }
       })
-      .catch(() => {
-        router.replace(`/admin/login?redirect=${encodeURIComponent(pathname)}`);
-      });
+      .catch(() => {});
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-
-  // Server-side proxy already gates this route; this is a client-side
-  // safety net so the dashboard never flashes on screen for an
-  // unauthenticated session (e.g. stale cached HTML, a misconfigured proxy).
-  if (!checked) return null;
 
   const handleLogout = async () => {
     await fetch('/api/admin/auth/logout', { method: 'POST' });

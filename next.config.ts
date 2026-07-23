@@ -76,6 +76,18 @@ const nextConfig: NextConfig = {
           { key: 'X-Content-Type-Options', value: 'nosniff' },
         ],
       },
+      // Belt-and-suspenders on top of `dynamic = 'force-dynamic'` in
+      // src/app/admin/layout.tsx: explicitly forbid any shared cache (CDN,
+      // reverse proxy) or browser from ever storing an admin page/API
+      // response, since every one of them is gated by a session cookie.
+      {
+        source: '/admin/:path*',
+        headers: [{ key: 'Cache-Control', value: 'no-store, must-revalidate' }],
+      },
+      {
+        source: '/api/admin/:path*',
+        headers: [{ key: 'Cache-Control', value: 'no-store, must-revalidate' }],
+      },
     ];
   },
 };
