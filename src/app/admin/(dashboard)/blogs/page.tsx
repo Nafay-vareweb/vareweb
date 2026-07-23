@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { Plus, Pencil, Trash2, ExternalLink } from 'lucide-react';
+import { useRouter } from 'next/navigation';
+import { Plus, Pencil, Trash2, ExternalLink, Copy } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 interface PostRow {
@@ -15,7 +16,9 @@ interface PostRow {
 }
 
 export default function BlogsListPage() {
+  const router = useRouter();
   const [posts, setPosts] = useState<PostRow[] | null>(null);
+  const [duplicatingId, setDuplicatingId] = useState<string | null>(null);
 
   const load = () => {
     fetch('/api/admin/blogs')
@@ -31,6 +34,23 @@ export default function BlogsListPage() {
     if (!window.confirm(`Delete "${title}"? This can't be undone.`)) return;
     await fetch(`/api/admin/blogs/${id}`, { method: 'DELETE' });
     load();
+  };
+
+  const handleDuplicate = async (id: string) => {
+    setDuplicatingId(id);
+    try {
+      const res = await fetch(`/api/admin/blogs/${id}/duplicate`, { method: 'POST' });
+      const data = await res.json();
+      if (data.ok) {
+        router.push(`/admin/blogs/${data.post.id}/edit`);
+      } else {
+        window.alert(data.error || 'Failed to duplicate post.');
+        setDuplicatingId(null);
+      }
+    } catch {
+      window.alert('Failed to duplicate post.');
+      setDuplicatingId(null);
+    }
   };
 
   return (
@@ -87,6 +107,15 @@ export default function BlogsListPage() {
                     <Link href={`/admin/blogs/${post.id}/edit`} className="p-1.5 rounded hover:bg-muted text-muted-foreground" aria-label="Edit">
                       <Pencil className="w-3.5 h-3.5" />
                     </Link>
+                    <button
+                      onClick={() => handleDuplicate(post.id)}
+                      disabled={duplicatingId === post.id}
+                      className="p-1.5 rounded hover:bg-muted text-muted-foreground disabled:opacity-40"
+                      aria-label="Duplicate"
+                      title="Duplicate"
+                    >
+                      <Copy className="w-3.5 h-3.5" />
+                    </button>
                     <button
                       onClick={() => handleDelete(post.id, post.title)}
                       className="p-1.5 rounded hover:bg-muted text-muted-foreground hover:text-destructive"
