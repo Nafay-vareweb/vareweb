@@ -40,7 +40,10 @@ export const POST = withErrorHandling(async (req: NextRequest) => {
     secure: process.env.NODE_ENV === 'production',
     sameSite: 'lax',
     path: '/',
-    maxAge: 60 * 60 * 24 * 7, // 7 days
+    // No maxAge/expires on purpose: a session cookie that the browser drops
+    // when it's fully closed, instead of persisting a login for a week.
+    // The JWT itself still carries a 12h hard expiry (session.ts) as a
+    // backstop for browsers that restore sessions across restarts.
   });
   return res;
 });

@@ -5,7 +5,10 @@ import { SignJWT, jwtVerify } from 'jose';
 // cannot use Node-only APIs.
 
 export const ADMIN_SESSION_COOKIE = 'vareweb_admin_session';
-const SESSION_DURATION = '7d';
+// Server-side hard cap on top of the cookie being a session cookie (see
+// login/route.ts) — belt-and-suspenders in case a browser restores a
+// previous session on relaunch instead of dropping it on close.
+const SESSION_DURATION = '12h';
 
 function getSecretKey() {
   const secret = process.env.JWT_SECRET;
