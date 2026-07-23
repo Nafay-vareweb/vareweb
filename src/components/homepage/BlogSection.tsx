@@ -54,7 +54,16 @@ export default function BlogSection({ posts }: BlogSectionProps) {
 
                 <div className="flex items-center justify-between text-[11px] text-black/80 dark:text-white/35 pt-3 border-t border-gray-100 dark:border-white/[0.06]">
                   <span>{post.authorName || 'Vareweb'}</span>
-                  <span>{post.publishedAt ? new Date(post.publishedAt).toLocaleDateString() : ''}</span>
+                  <span>
+                    {post.publishedAt
+                      ? new Date(post.publishedAt).toLocaleDateString('en-US', {
+                          year: 'numeric',
+                          month: 'short',
+                          day: 'numeric',
+                          timeZone: 'UTC',
+                        })
+                      : ''}
+                  </span>
                 </div>
               </div>
             </Link>

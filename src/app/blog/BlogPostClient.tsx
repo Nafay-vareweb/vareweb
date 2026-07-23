@@ -304,10 +304,14 @@ export default function BlogPostClient({ blog, recentBlogs }: BlogPostClientProp
 
   const formatDate = (dateStr?: string) => {
     if (!dateStr) return '';
+    // timeZone must be pinned — see BlogListingClient's formatDate for why
+    // (otherwise server vs. browser timezone can disagree on the calendar
+    // day and trigger a hydration mismatch, React error #418).
     return new Date(dateStr).toLocaleDateString('en-US', {
       year: 'numeric',
       month: 'long',
       day: 'numeric',
+      timeZone: 'UTC',
     });
   };
 

@@ -57,7 +57,11 @@ export default function BlogListingClient({ blogs }: BlogListingClientProps) {
 
   const formatDate = (dateStr?: string) => {
     if (!dateStr) return '';
-    return new Date(dateStr).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+    // timeZone must be pinned — without it this formats in whatever zone the
+    // code happens to run in, which differs between the server (SSR/SSG) and
+    // the visitor's browser and can flip the calendar day, producing a
+    // hydration text mismatch (React error #418) for dates near midnight UTC.
+    return new Date(dateStr).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
   };
 
   const loadMore = (cat: string) => {
