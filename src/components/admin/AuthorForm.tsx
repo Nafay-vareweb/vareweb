@@ -18,6 +18,7 @@ export interface AuthorFormValue {
   twitter: string;
   website: string;
   github: string;
+  googleScholarUrl: string;
 }
 
 export default function AuthorForm({ initial }: { initial: AuthorFormValue }) {
@@ -136,6 +137,14 @@ export default function AuthorForm({ initial }: { initial: AuthorFormValue }) {
           <div className="space-y-1">
             <label className="text-xs text-muted-foreground">GitHub URL</label>
             <Input value={value.github} onChange={(e) => set('github', e.target.value)} placeholder="https://github.com/…" />
+          </div>
+          <div className="space-y-1">
+            <label className="text-xs text-muted-foreground">Google Scholar URL</label>
+            <Input
+              value={value.googleScholarUrl}
+              onChange={(e) => set('googleScholarUrl', e.target.value)}
+              placeholder="https://scholar.google.com/citations?user=…"
+            />
           </div>
         </div>
       </div>

@@ -14,9 +14,10 @@ export type BlogPost = {
   tags: string;
   featuredImage: string;
   authorName: string;
+  authorSlug: string;
   authorAvatar: string;
   authorBio: string;
-  authorSocials: { linkedin?: string; twitter?: string; website?: string; github?: string };
+  authorSocials: { linkedin?: string; twitter?: string; website?: string; github?: string; googleScholarUrl?: string };
   faqs: { question: string; answer: string }[];
   publishedAt: string;
   updatedAt: string;
@@ -39,6 +40,7 @@ function mapPost(post: PostWithAuthor): BlogPost {
     tags: post.tags ?? '',
     featuredImage: post.featuredImage ?? '',
     authorName: post.author?.name || 'Vareweb Team',
+    authorSlug: post.author?.slug ?? '',
     authorAvatar: post.author?.avatarUrl ?? '',
     authorBio: post.author?.bio ?? '',
     authorSocials: {
@@ -46,6 +48,7 @@ function mapPost(post: PostWithAuthor): BlogPost {
       twitter: post.author?.twitter ?? undefined,
       website: post.author?.website ?? undefined,
       github: post.author?.github ?? undefined,
+      googleScholarUrl: post.author?.googleScholarUrl ?? undefined,
     },
     faqs: blocksToFaqPairs(blocks),
     publishedAt: (post.publishedAt ?? post.createdAt).toISOString(),

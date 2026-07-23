@@ -184,7 +184,7 @@
 
 'use client';
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -199,6 +199,7 @@ import {
   Twitter,
   Globe,
   Github,
+  GraduationCap,
   Clock,
   ListTree,
   type LucideIcon,
@@ -213,6 +214,16 @@ type BlogPostClientProps = {
 };
 
 type Heading = { id: string; text: string; level: number };
+
+/** Author name/avatar wrapper: links to their profile when we have a slug, plain text otherwise (e.g. the "Vareweb Team" fallback has no author record). */
+function AuthorByline({ slug, className, children }: { slug?: string; className?: string; children: ReactNode }) {
+  if (!slug) return <span className={className}>{children}</span>;
+  return (
+    <Link href={`/authors/${slug}`} className={className}>
+      {children}
+    </Link>
+  );
+}
 
 export default function BlogPostClient({ blog, recentBlogs }: BlogPostClientProps) {
   const contentRef = useRef<HTMLDivElement>(null);
@@ -361,6 +372,14 @@ export default function BlogPostClient({ blog, recentBlogs }: BlogPostClientProp
         colorClass: 'bg-gray-100 dark:bg-white/10 border-gray-200 dark:border-white/20 text-gray-700 dark:text-gray-300',
       });
     }
+    if (s?.googleScholarUrl) {
+      links.push({
+        href: s.googleScholarUrl,
+        label: 'Google Scholar',
+        icon: GraduationCap,
+        colorClass: 'bg-red-50 dark:bg-red-500/10 border-red-200 dark:border-red-500/20 text-red-600 dark:text-red-400',
+      });
+    }
     return links;
   }, [blog.authorSocials]);
 
@@ -437,12 +456,15 @@ export default function BlogPostClient({ blog, recentBlogs }: BlogPostClientProp
 
             <div className="blog-animate flex flex-wrap items-center gap-x-5 gap-y-3 text-sm text-black/60 dark:text-white/60 opacity-0">
               {blog.authorName && (
-                <span className="flex items-center gap-2 font-medium text-black/70 dark:text-white/70">
+                <AuthorByline
+                  slug={blog.authorSlug}
+                  className="flex items-center gap-2 font-medium text-black/70 dark:text-white/70 hover:text-vare-purple dark:hover:text-vare-purple transition-colors"
+                >
                   <div className="w-7 h-7 rounded-full bg-gradient-to-br from-vare-purple to-vare-purple-light flex items-center justify-center text-white text-xs font-bold">
                     {blog.authorName.charAt(0).toUpperCase()}
                   </div>
                   {blog.authorName}
-                </span>
+                </AuthorByline>
               )}
               <span className="flex items-center gap-1.5">
                 <Calendar className="w-3.5 h-3.5" />
@@ -542,7 +564,9 @@ export default function BlogPostClient({ blog, recentBlogs }: BlogPostClientProp
                       Written by
                     </p>
                     <h3 className="text-lg font-bold text-black dark:text-white">
-                      {blog.authorName || 'Vareweb Team'}
+                      <AuthorByline slug={blog.authorSlug} className="hover:text-vare-purple dark:hover:text-vare-purple transition-colors">
+                        {blog.authorName || 'Vareweb Team'}
+                      </AuthorByline>
                     </h3>
                     <p className="text-black/75 dark:text-white/70 text-base leading-relaxed mt-1 mb-4">
                       {blog.authorBio ||

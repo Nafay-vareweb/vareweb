@@ -26,6 +26,7 @@ export async function GET(req: NextRequest) {
         ...(search
           ? {
               OR: [
+                { category: { contains: search } },
                 { title: { contains: search } },
                 { excerpt: { contains: search } },
                 { tags: { contains: search } },

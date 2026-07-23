@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next';
 import { servicesData } from '@/app/services/[slug]/data';
 import { portfolioItems } from '@/app/portfolio/data';
 import { getPublishedBlogPosts } from '@/lib/blog';
+import { getAllAuthorSlugs } from '@/lib/authors';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = 'https://vareweb.com';
@@ -53,5 +54,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // Blog API unavailable — skip blog posts in sitemap
   }
 
-  return [...staticPages, ...servicePages, ...portfolioPages, ...blogPages];
+  let authorPages: MetadataRoute.Sitemap = [];
+  try {
+    const slugs = await getAllAuthorSlugs();
+    authorPages = slugs.map((slug) => ({
+      url: `${baseUrl}/authors/${slug}`,
+      lastModified: now,
+      changeFrequency: 'weekly' as const,
+      priority: 0.4,
+    }));
+  } catch {
+    // Author API unavailable — skip author pages in sitemap
+  }
+
+  return [...staticPages, ...servicePages, ...portfolioPages, ...blogPages, ...authorPages];
 }

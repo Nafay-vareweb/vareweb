@@ -32,6 +32,7 @@ model Author {
   twitter   String?
   website   String?
   github    String?
+  googleScholarUrl String?
   posts     BlogPost[]
   createdAt DateTime   @default(now())
   updatedAt DateTime   @updatedAt
