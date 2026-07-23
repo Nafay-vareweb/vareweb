@@ -51,20 +51,34 @@ export default function AuthorForm({ initial }: { initial: AuthorFormValue }) {
     }
     setSaving(true);
     setError(null);
-    const url = value.id ? `/api/admin/authors/${value.id}` : '/api/admin/authors';
-    const method = value.id ? 'PATCH' : 'POST';
-    const res = await fetch(url, {
-      method,
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(value),
-    });
-    const data = await res.json();
-    setSaving(false);
-    if (!data.ok) {
-      setError(data.error || 'Failed to save.');
-      return;
+    try {
+      const url = value.id ? `/api/admin/authors/${value.id}` : '/api/admin/authors';
+      const method = value.id ? 'PATCH' : 'POST';
+      const res = await fetch(url, {
+        method,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(value),
+      });
+
+      const raw = await res.text();
+      let data: { ok?: boolean; error?: string } = {};
+      try {
+        data = raw ? JSON.parse(raw) : {};
+      } catch {
+        setError(`Server rejected the request (${res.status}). Try again in a moment.`);
+        return;
+      }
+
+      if (!res.ok || !data.ok) {
+        setError(data.error || `Failed to save (${res.status}).`);
+        return;
+      }
+      router.push('/admin/authors');
+    } catch {
+      setError('Network error — the request never reached the server. Check your connection and try again.');
+    } finally {
+      setSaving(false);
     }
-    router.push('/admin/authors');
   };
 
   return (

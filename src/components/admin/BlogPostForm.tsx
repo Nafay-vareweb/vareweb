@@ -86,23 +86,45 @@ export default function BlogPostForm({ initial }: { initial: BlogPostFormValue }
     }
     setSaving(true);
     setError(null);
-    const { publishedAt, ...rest } = value;
-    const publishedAtIso = datetimeLocalToIso(publishedAt);
-    const payload = { ...rest, status, ...(publishedAtIso ? { publishedAt: publishedAtIso } : {}) };
-    const url = value.id ? `/api/admin/blogs/${value.id}` : '/api/admin/blogs';
-    const method = value.id ? 'PATCH' : 'POST';
-    const res = await fetch(url, {
-      method,
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-    });
-    const data = await res.json();
-    setSaving(false);
-    if (!data.ok) {
-      setError(data.error || 'Failed to save.');
-      return;
+    try {
+      const { publishedAt, ...rest } = value;
+      const publishedAtIso = datetimeLocalToIso(publishedAt);
+      const payload = { ...rest, status, ...(publishedAtIso ? { publishedAt: publishedAtIso } : {}) };
+      const url = value.id ? `/api/admin/blogs/${value.id}` : '/api/admin/blogs';
+      const method = value.id ? 'PATCH' : 'POST';
+      const res = await fetch(url, {
+        method,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+
+      // The response isn't always our own JSON error envelope — a proxy/WAF
+      // in front of the app can intercept the request and return a plain
+      // 403/502 error page instead. Read as text first so that case shows a
+      // real message instead of an uncaught "Unexpected token" crash that
+      // leaves the button stuck in its saving state forever.
+      const raw = await res.text();
+      let data: { ok?: boolean; error?: string } = {};
+      try {
+        data = raw ? JSON.parse(raw) : {};
+      } catch {
+        setError(
+          `Server rejected the request (${res.status}). This usually means a security/proxy layer in ` +
+            `front of the site blocked it, not the app itself — try again, or shorten the content if it persists.`
+        );
+        return;
+      }
+
+      if (!res.ok || !data.ok) {
+        setError(data.error || `Failed to save (${res.status}).`);
+        return;
+      }
+      router.push('/admin/blogs');
+    } catch {
+      setError('Network error — the request never reached the server. Check your connection and try again.');
+    } finally {
+      setSaving(false);
     }
-    router.push('/admin/blogs');
   };
 
   return (
