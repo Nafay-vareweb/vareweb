@@ -16,16 +16,33 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   const pathname = usePathname();
   const router = useRouter();
   const [email, setEmail] = useState<string | null>(null);
+  const [checked, setChecked] = useState(false);
 
   useEffect(() => {
     fetch('/api/admin/auth/me')
       .then(async (res) => {
-        if (!res.ok) return;
+        if (!res.ok) {
+          router.replace(`/admin/login?redirect=${encodeURIComponent(pathname)}`);
+          return;
+        }
         const data = await res.json();
-        if (data.ok) setEmail(data.user.email);
+        if (data.ok) {
+          setEmail(data.user.email);
+          setChecked(true);
+        } else {
+          router.replace(`/admin/login?redirect=${encodeURIComponent(pathname)}`);
+        }
       })
-      .catch(() => {});
+      .catch(() => {
+        router.replace(`/admin/login?redirect=${encodeURIComponent(pathname)}`);
+      });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // Server-side proxy already gates this route; this is a client-side
+  // safety net so the dashboard never flashes on screen for an
+  // unauthenticated session (e.g. stale cached HTML, a misconfigured proxy).
+  if (!checked) return null;
 
   const handleLogout = async () => {
     await fetch('/api/admin/auth/logout', { method: 'POST' });
