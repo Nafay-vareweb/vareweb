@@ -5,7 +5,6 @@ import Link from 'next/link';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Navigation from '@/components/Navigation';
-import PageDecorations from '@/components/PageDecorations';
 import { FileText, ArrowRight, Mail, Phone, MapPin } from 'lucide-react';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -186,7 +185,6 @@ export default function TermsPage() {
   return (
     <>
       <Navigation />
-      <PageDecorations />
       <main className="min-h-screen flex flex-col">
 
         {/* Hero */}

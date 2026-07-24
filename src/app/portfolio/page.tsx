@@ -5,7 +5,6 @@ import Link from 'next/link';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Navigation from '@/components/Navigation';
-import PageDecorations from '@/components/PageDecorations';
 import { portfolioItems, type PortfolioItem } from './data';
 import {
   ArrowRight,
@@ -312,7 +311,6 @@ function PortfolioContent() {
   return (
     <>
       <Navigation />
-      <PageDecorations />
       <main className="overflow-hidden">
 
 

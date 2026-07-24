@@ -5,7 +5,6 @@ import Link from 'next/link';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Navigation from '@/components/Navigation';
-import PageDecorations from '@/components/PageDecorations';
 import {
   Monitor, Smartphone, RefreshCw, Palette, Search, ShoppingCart,
   ArrowRight, Layers, Code, Zap, TrendingUp, CheckCircle,
@@ -502,7 +501,6 @@ export default function ServicesPage() {
   return (
     <>
       <Navigation />
-      <PageDecorations />
       <main>
 
         {/* Hero */}

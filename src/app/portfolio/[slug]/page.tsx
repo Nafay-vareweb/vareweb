@@ -6,7 +6,6 @@ import { useParams, notFound } from 'next/navigation';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Navigation from '@/components/Navigation';
-import PageDecorations from '@/components/PageDecorations';
 import {
   ArrowLeft,
   ArrowRight,
@@ -83,7 +82,6 @@ export default function CaseStudyPage() {
     return (
       <>
         <Navigation />
-        <PageDecorations />
         <main className="min-h-screen bg-white dark:bg-[#0a0e1a] overflow-hidden">
           <CustomCaseStudy />
         </main>
@@ -94,7 +92,6 @@ export default function CaseStudyPage() {
   return (
     <>
       <Navigation />
-      <PageDecorations />
       <main className="min-h-screen bg-white dark:bg-[#0a0e1a] overflow-hidden">
 
         {/* ═══ Default Hero (data-driven case studies) ═══ */}

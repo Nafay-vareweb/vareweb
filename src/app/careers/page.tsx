@@ -36,7 +36,6 @@ import { Textarea } from '@/components/ui/textarea'
 import { Badge } from '@/components/ui/badge'
 import { toast } from 'sonner'
 import Navigation from '@/components/Navigation'
-import PageDecorations from '@/components/PageDecorations'
 import { getActiveJobs } from '@/lib/careers'
 
 
@@ -404,7 +403,6 @@ export default function CareersPage() {
   return (
     <>
       <Navigation />
-      <PageDecorations />
 
       {/* Hero */}
       <section ref={heroRef} className="relative min-h-[90vh] flex items-center mesh-gradient-purple overflow-hidden">
