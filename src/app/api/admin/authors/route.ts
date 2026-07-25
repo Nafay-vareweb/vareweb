@@ -18,6 +18,7 @@ const schema = z.object({
   twitter: z.string().trim().optional(),
   website: z.string().trim().optional(),
   github: z.string().trim().optional(),
+  googleScholarUrl: z.string().trim().optional(),
 });
 
 export const POST = withErrorHandling(async (req: NextRequest) => {
@@ -43,6 +44,7 @@ export const POST = withErrorHandling(async (req: NextRequest) => {
       twitter: data.twitter || null,
       website: data.website || null,
       github: data.github || null,
+      googleScholarUrl: data.googleScholarUrl || null,
     },
   });
   return NextResponse.json({ ok: true, author }, { status: 201 });

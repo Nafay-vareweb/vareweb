@@ -5,7 +5,6 @@ import Link from 'next/link';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Navigation from '@/components/Navigation';
-import PageDecorations from '@/components/PageDecorations';
 import {
   ArrowRight, Users, Heart, Briefcase, Globe, Sparkles, Code, Palette, Zap, Cpu,
   Target, Shield, Search, Star, CheckCircle2, Handshake, TrendingUp, Mail,
@@ -294,7 +293,6 @@ export default function AboutPage() {
   return (
     <>
       <Navigation />
-      <PageDecorations />
       <main>
 
         {/* Hero */}

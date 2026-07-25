@@ -3,13 +3,15 @@ import { randomUUID } from 'crypto';
 import { mkdir, writeFile } from 'fs/promises';
 import path from 'path';
 import sharp from 'sharp';
+import { getUploadsDir } from '@/lib/server/uploadsDir';
 
 // Protected by src/middleware.ts (everything under /api/admin requires a
 // valid admin session). Shared by the block editor's image blocks, the
 // featured-image picker, and author avatars — `kind` just controls the max
 // dimension we resize down to.
 //
-// Written straight to public/uploads on local disk: safe here because the
+// Written to a folder outside public/ (see getUploadsDir) and served back
+// out by src/app/uploads/[...path]/route.ts — safe here because the
 // Hostinger deployment runs a persistent Node process (not serverless), so
 // the filesystem survives between requests and restarts.
 
@@ -65,7 +67,7 @@ export async function POST(req: NextRequest) {
   const now = new Date();
   const year = String(now.getFullYear());
   const month = String(now.getMonth() + 1).padStart(2, '0');
-  const dir = path.join(process.cwd(), 'public', 'uploads', year, month);
+  const dir = path.join(getUploadsDir(), year, month);
 
   try {
     await mkdir(dir, { recursive: true });

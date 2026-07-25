@@ -92,7 +92,7 @@
 //   {
 //     icon: Target,
 //     title: 'GHL Implementation',
-//     slug: 'ghl-development',
+//     slug: 'gohighlevel-automation',
 //     desc: 'Set up and optimize GoHighLevel systems for client acquisition, lead nurturing, and automated follow-up.',
 //     color: 'from-blue-500 to-cyan-500',
 //     tag: 'CRM • WORKFLOWS',
@@ -789,7 +789,7 @@ export default function ServicesSection() {
                 ))}
               </ul>
               <Link
-                href="/services/ghl-development"
+                href="/services/gohighlevel-automation"
                 className="inline-flex items-center px-6 py-3 rounded-xl bg-gradient-to-r from-vare-purple to-vare-pink text-white text-[13px] font-bold hover:opacity-90 transition-opacity mt-auto self-start"
               >
                 Automate My Follow Up

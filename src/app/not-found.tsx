@@ -125,7 +125,7 @@ export default function NotFound() {
             {[
               { label: 'Services', href: '/services' },
               { label: 'Portfolio', href: '/portfolio' },
-              { label: 'Blog', href: '/blog' },
+              { label: 'Blog', href: '/blogs' },
               { label: 'Contact', href: '/contact' },
               { label: 'Careers', href: '/careers' },
             ].map((link) => (

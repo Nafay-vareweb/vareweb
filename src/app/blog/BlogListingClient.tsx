@@ -57,7 +57,11 @@ export default function BlogListingClient({ blogs }: BlogListingClientProps) {
 
   const formatDate = (dateStr?: string) => {
     if (!dateStr) return '';
-    return new Date(dateStr).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+    // timeZone must be pinned — without it this formats in whatever zone the
+    // code happens to run in, which differs between the server (SSR/SSG) and
+    // the visitor's browser and can flip the calendar day, producing a
+    // hydration text mismatch (React error #418) for dates near midnight UTC.
+    return new Date(dateStr).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
   };
 
   const loadMore = (cat: string) => {
@@ -92,7 +96,7 @@ export default function BlogListingClient({ blogs }: BlogListingClientProps) {
         {featured && (
           <section className="py-12 bg-white dark:bg-[#0a0e1a]">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-              <Link href={`/blog/${featured.slug}`} className="group block rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02] overflow-hidden hover:border-vare-purple/20 transition-all">
+              <Link href={`/blogs/${featured.slug}`} className="group block rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02] overflow-hidden hover:border-vare-purple/20 transition-all">
                 <div className="grid grid-cols-1 lg:grid-cols-2">
                   <div className="aspect-[16/10] lg:aspect-auto overflow-hidden">
                     {featured.featuredImage ? (
@@ -270,7 +274,7 @@ export default function BlogListingClient({ blogs }: BlogListingClientProps) {
 function BlogCard({ blog, formatDate }: { blog: BlogPost; formatDate: (d?: string) => string }) {
   return (
     <Link
-      href={`/blog/${blog.slug}`}
+      href={`/blogs/${blog.slug}`}
       className="group block rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-white dark:bg-white/[0.02] overflow-hidden hover:border-vare-purple/20 hover:shadow-lg dark:hover:shadow-none transition-all"
     >
       <div className="aspect-[16/10] overflow-hidden relative">

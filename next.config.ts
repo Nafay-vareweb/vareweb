@@ -37,9 +37,19 @@ const nextConfig: NextConfig = {
     ],
   },
 
+  async redirects() {
+    return [
+      // /blogs is now the canonical public URL — send old /blog links there
+      // permanently so search engines consolidate on the new path.
+      { source: '/blog', destination: '/blogs', permanent: true },
+      { source: '/blog/:slug', destination: '/blogs/:slug', permanent: true },
+    ];
+  },
+
   async rewrites() {
     return [
       // /blogs (and /blogs/[slug]) route to the existing /app/blog directory
+      // — the folder stays put, only the public-facing URL changes.
       { source: '/blogs', destination: '/blog' },
       { source: '/blogs/:slug', destination: '/blog/:slug' },
     ];
@@ -65,6 +75,18 @@ const nextConfig: NextConfig = {
           { key: 'Cache-Control', value: 'public, max-age=31536000, immutable' },
           { key: 'X-Content-Type-Options', value: 'nosniff' },
         ],
+      },
+      // Belt-and-suspenders on top of `dynamic = 'force-dynamic'` in
+      // src/app/admin/layout.tsx: explicitly forbid any shared cache (CDN,
+      // reverse proxy) or browser from ever storing an admin page/API
+      // response, since every one of them is gated by a session cookie.
+      {
+        source: '/admin/:path*',
+        headers: [{ key: 'Cache-Control', value: 'no-store, must-revalidate' }],
+      },
+      {
+        source: '/api/admin/:path*',
+        headers: [{ key: 'Cache-Control', value: 'no-store, must-revalidate' }],
       },
     ];
   },

@@ -12,6 +12,7 @@ import {
   Table2,
   HelpCircle,
   Minus,
+  Code2,
   type LucideIcon,
 } from 'lucide-react';
 import type { Block } from '@/lib/blocks/types';
@@ -26,6 +27,7 @@ const OPTIONS: { type: Block['type']; label: string; icon: LucideIcon }[] = [
   { type: 'table', label: 'Table', icon: Table2 },
   { type: 'faq', label: 'FAQ', icon: HelpCircle },
   { type: 'divider', label: 'Divider', icon: Minus },
+  { type: 'html', label: 'HTML', icon: Code2 },
 ];
 
 interface Props {

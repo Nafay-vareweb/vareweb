@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
+import { revalidatePath } from 'next/cache';
 import { prisma } from '@/lib/prisma';
 import type { Prisma } from '@/generated/prisma/client';
 import { slugify, uniqueSlug } from '@/lib/server/slug';
@@ -24,6 +25,7 @@ const schema = z.object({
   metaTitle: z.string().trim().optional(),
   metaDescription: z.string().trim().optional(),
   authorId: z.string().trim().nullable().optional(),
+  publishedAt: z.string().trim().optional(),
 });
 
 export const PATCH = withErrorHandling(async (req: NextRequest, { params }: { params: Promise<{ id: string }> }) => {
@@ -49,6 +51,15 @@ export const PATCH = withErrorHandling(async (req: NextRequest, { params }: { pa
 
   const willPublishNow = data.status === 'PUBLISHED' && existing.status !== 'PUBLISHED';
 
+  // An explicit date from the editor always wins (lets admins backdate or
+  // schedule a post); otherwise keep the existing auto-stamp-on-first-publish
+  // behavior so posts that never touch this field work as before.
+  const publishedAtUpdate = data.publishedAt
+    ? new Date(data.publishedAt)
+    : willPublishNow
+      ? new Date()
+      : undefined;
+
   const post = await prisma.blogPost.update({
     where: { id },
     data: {
@@ -63,16 +74,33 @@ export const PATCH = withErrorHandling(async (req: NextRequest, { params }: { pa
       ...(data.metaTitle !== undefined ? { metaTitle: data.metaTitle || null } : {}),
       ...(data.metaDescription !== undefined ? { metaDescription: data.metaDescription || null } : {}),
       ...(data.authorId !== undefined ? { authorId: data.authorId || null } : {}),
-      ...(willPublishNow ? { publishedAt: new Date() } : {}),
+      ...(publishedAtUpdate ? { publishedAt: publishedAtUpdate } : {}),
     },
   });
+
+  // Refresh the listing page plus both the old and new slug's post page —
+  // otherwise publish/edit/unpublish wouldn't show up until the next
+  // periodic revalidation (or a full redeploy for the listing page).
+  revalidatePath('/blog');
+  revalidatePath('/blogs');
+  revalidatePath(`/blog/${post.slug}`);
+  revalidatePath(`/blogs/${post.slug}`);
+  if (slug !== existing.slug) {
+    revalidatePath(`/blog/${existing.slug}`);
+    revalidatePath(`/blogs/${existing.slug}`);
+  }
+
   return NextResponse.json({ ok: true, post });
 });
 
 export const DELETE = withErrorHandling(async (_req: NextRequest, { params }: { params: Promise<{ id: string }> }) => {
   const { id } = await params;
   try {
-    await prisma.blogPost.delete({ where: { id } });
+    const deleted = await prisma.blogPost.delete({ where: { id } });
+    revalidatePath('/blog');
+    revalidatePath('/blogs');
+    revalidatePath(`/blog/${deleted.slug}`);
+    revalidatePath(`/blogs/${deleted.slug}`);
     return NextResponse.json({ ok: true });
   } catch {
     return NextResponse.json({ ok: false, error: 'Post not found.' }, { status: 404 });

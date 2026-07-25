@@ -1,7 +1,6 @@
 ﻿'use client';
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import Navigation from '@/components/Navigation';
 import { CheckCircle2, ArrowRight, Sparkles, Star, Rocket, Zap } from 'lucide-react';
 
 export default function CongratulationsPage() {
@@ -68,7 +67,6 @@ export default function CongratulationsPage() {
 
   return (
     <>
-     <Navigation />
     <div className="min-h-screen relative overflow-hidden flex flex-col items-center justify-center px-4 py-16" style={{background:'linear-gradient(135deg,#0a0612 0%,#1a0a30 40%,#2a1050 70%,#0f0820 100%)'}}>
       <canvas ref={canvasRef} className="fixed inset-0 pointer-events-none" style={{zIndex:2}}/>
       <div className="fixed inset-0 overflow-hidden pointer-events-none" style={{zIndex:1}}>

@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
+import { revalidatePath } from 'next/cache';
 import { prisma } from '@/lib/prisma';
 import type { Prisma } from '@/generated/prisma/client';
 import { slugify, uniqueSlug } from '@/lib/server/slug';
@@ -32,6 +33,7 @@ const schema = z.object({
   metaTitle: z.string().trim().optional(),
   metaDescription: z.string().trim().optional(),
   authorId: z.string().trim().optional(),
+  publishedAt: z.string().trim().optional(),
 });
 
 export const POST = withErrorHandling(async (req: NextRequest) => {
@@ -58,8 +60,20 @@ export const POST = withErrorHandling(async (req: NextRequest) => {
       metaTitle: data.metaTitle || null,
       metaDescription: data.metaDescription || null,
       authorId: data.authorId || null,
-      publishedAt: data.status === 'PUBLISHED' ? new Date() : null,
+      publishedAt: data.publishedAt
+        ? new Date(data.publishedAt)
+        : data.status === 'PUBLISHED'
+          ? new Date()
+          : null,
     },
   });
+
+  if (post.status === 'PUBLISHED') {
+    revalidatePath('/blog');
+    revalidatePath('/blogs');
+    revalidatePath(`/blog/${slug}`);
+    revalidatePath(`/blogs/${slug}`);
+  }
+
   return NextResponse.json({ ok: true, post }, { status: 201 });
 });

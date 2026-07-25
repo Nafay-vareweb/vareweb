@@ -8,7 +8,9 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
 import BlockEditor from '@/components/admin/BlockEditor/BlockEditor';
-import type { Block } from '@/lib/blocks/types';
+import { emptyBlock, type Block, type HtmlBlock } from '@/lib/blocks/types';
+import { sanitizeBlockHtml } from '@/lib/blocks/sanitize';
+import { datetimeLocalToIso } from '@/lib/datetimeLocal';
 
 export interface BlogPostFormValue {
   id?: string;
@@ -23,6 +25,8 @@ export interface BlogPostFormValue {
   metaTitle: string;
   metaDescription: string;
   authorId: string;
+  /** datetime-local input value (browser-local time), '' = not set. */
+  publishedAt: string;
 }
 
 interface AuthorOption {
@@ -37,6 +41,8 @@ export default function BlogPostForm({ initial }: { initial: BlogPostFormValue }
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [uploadingFeatured, setUploadingFeatured] = useState(false);
+  const [contentTab, setContentTab] = useState<'content' | 'html'>('content');
+  const [htmlDraft, setHtmlDraft] = useState('');
 
   useEffect(() => {
     fetch('/api/admin/authors')
@@ -64,6 +70,15 @@ export default function BlogPostForm({ initial }: { initial: BlogPostFormValue }
     }
   };
 
+  const insertHtmlBlock = () => {
+    if (!htmlDraft.trim()) return;
+    const block = emptyBlock('html') as HtmlBlock;
+    block.html = htmlDraft;
+    set('content', [...value.content, block]);
+    setHtmlDraft('');
+    setContentTab('content');
+  };
+
   const save = async (status: 'DRAFT' | 'PUBLISHED') => {
     if (!value.title.trim()) {
       setError('Title is required.');
@@ -71,21 +86,45 @@ export default function BlogPostForm({ initial }: { initial: BlogPostFormValue }
     }
     setSaving(true);
     setError(null);
-    const payload = { ...value, status };
-    const url = value.id ? `/api/admin/blogs/${value.id}` : '/api/admin/blogs';
-    const method = value.id ? 'PATCH' : 'POST';
-    const res = await fetch(url, {
-      method,
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-    });
-    const data = await res.json();
-    setSaving(false);
-    if (!data.ok) {
-      setError(data.error || 'Failed to save.');
-      return;
+    try {
+      const { publishedAt, ...rest } = value;
+      const publishedAtIso = datetimeLocalToIso(publishedAt);
+      const payload = { ...rest, status, ...(publishedAtIso ? { publishedAt: publishedAtIso } : {}) };
+      const url = value.id ? `/api/admin/blogs/${value.id}` : '/api/admin/blogs';
+      const method = value.id ? 'PATCH' : 'POST';
+      const res = await fetch(url, {
+        method,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+
+      // The response isn't always our own JSON error envelope — a proxy/WAF
+      // in front of the app can intercept the request and return a plain
+      // 403/502 error page instead. Read as text first so that case shows a
+      // real message instead of an uncaught "Unexpected token" crash that
+      // leaves the button stuck in its saving state forever.
+      const raw = await res.text();
+      let data: { ok?: boolean; error?: string } = {};
+      try {
+        data = raw ? JSON.parse(raw) : {};
+      } catch {
+        setError(
+          `Server rejected the request (${res.status}). This usually means a security/proxy layer in ` +
+            `front of the site blocked it, not the app itself — try again, or shorten the content if it persists.`
+        );
+        return;
+      }
+
+      if (!res.ok || !data.ok) {
+        setError(data.error || `Failed to save (${res.status}).`);
+        return;
+      }
+      router.push('/admin/blogs');
+    } catch {
+      setError('Network error — the request never reached the server. Check your connection and try again.');
+    } finally {
+      setSaving(false);
     }
-    router.push('/admin/blogs');
   };
 
   return (
@@ -111,8 +150,59 @@ export default function BlogPostForm({ initial }: { initial: BlogPostFormValue }
             rows={2}
           />
           <div className="rounded-xl border bg-background p-4">
-            <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground mb-3">Content</p>
-            <BlockEditor blocks={value.content} onChange={(blocks) => set('content', blocks)} />
+            <div className="flex items-center gap-1 mb-3 border-b">
+              <button
+                type="button"
+                onClick={() => setContentTab('content')}
+                className={`px-3 py-1.5 text-xs font-bold uppercase tracking-widest border-b-2 -mb-px transition-colors ${
+                  contentTab === 'content'
+                    ? 'border-vare-purple text-foreground'
+                    : 'border-transparent text-muted-foreground hover:text-foreground'
+                }`}
+              >
+                Content
+              </button>
+              <button
+                type="button"
+                onClick={() => setContentTab('html')}
+                className={`px-3 py-1.5 text-xs font-bold uppercase tracking-widest border-b-2 -mb-px transition-colors ${
+                  contentTab === 'html'
+                    ? 'border-vare-purple text-foreground'
+                    : 'border-transparent text-muted-foreground hover:text-foreground'
+                }`}
+              >
+                HTML
+              </button>
+            </div>
+
+            {contentTab === 'content' ? (
+              <BlockEditor blocks={value.content} onChange={(blocks) => set('content', blocks)} />
+            ) : (
+              <div className="space-y-2">
+                <textarea
+                  value={htmlDraft}
+                  onChange={(e) => setHtmlDraft(e.target.value)}
+                  placeholder="<div>Paste or write raw HTML here…</div>"
+                  rows={8}
+                  spellCheck={false}
+                  className="w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm font-mono leading-relaxed focus:outline-none focus:ring-1 focus:ring-ring resize-y"
+                />
+                {htmlDraft.trim() && (
+                  <div
+                    className="rounded-md border border-dashed border-input px-3 py-2 prose prose-sm dark:prose-invert max-w-none overflow-x-auto"
+                    dangerouslySetInnerHTML={{ __html: sanitizeBlockHtml(htmlDraft) }}
+                  />
+                )}
+                <div className="flex items-center justify-between gap-3">
+                  <span className="text-[10px] text-muted-foreground">
+                    Inserts as a new block at the end of Content, formatted with the post's normal typography.
+                  </span>
+                  <Button type="button" size="sm" onClick={insertHtmlBlock} disabled={!htmlDraft.trim()} className="flex-shrink-0">
+                    Insert into content
+                  </Button>
+                </div>
+              </div>
+            )}
           </div>
         </div>
 
@@ -128,10 +218,22 @@ export default function BlogPostForm({ initial }: { initial: BlogPostFormValue }
               </Button>
             </div>
             {value.status === 'PUBLISHED' && value.slug && (
-              <Link href={`/blog/${value.slug}`} target="_blank" className="block text-xs text-vare-purple hover:underline">
+              <Link href={`/blogs/${value.slug}`} target="_blank" className="block text-xs text-vare-purple hover:underline">
                 View live post →
               </Link>
             )}
+            <div className="space-y-1 pt-1 border-t">
+              <label className="text-xs text-muted-foreground">Published date</label>
+              <Input
+                type="datetime-local"
+                value={value.publishedAt}
+                onChange={(e) => set('publishedAt', e.target.value)}
+                className="text-xs"
+              />
+              <p className="text-[10px] text-muted-foreground">
+                Leave blank to use the moment you publish. Set it to backdate or schedule the displayed date.
+              </p>
+            </div>
           </div>
 
           <div className="rounded-xl border bg-background p-4 space-y-3">

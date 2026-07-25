@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next';
 import { servicesData } from '@/app/services/[slug]/data';
 import { portfolioItems } from '@/app/portfolio/data';
 import { getPublishedBlogPosts } from '@/lib/blog';
+import { getAllAuthorSlugs } from '@/lib/authors';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = 'https://vareweb.com';
@@ -13,7 +14,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${baseUrl}/services`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${baseUrl}/portfolio`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${baseUrl}/contact`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${baseUrl}/blog`, lastModified: now, changeFrequency: 'daily', priority: 0.8 },
+    { url: `${baseUrl}/blogs`, lastModified: now, changeFrequency: 'daily', priority: 0.8 },
     { url: `${baseUrl}/pricing`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${baseUrl}/careers`, lastModified: now, changeFrequency: 'weekly', priority: 0.6 },
     { url: `${baseUrl}/mockup`, lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
@@ -40,7 +41,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   try {
     const posts = await getPublishedBlogPosts(500);
     blogPages = (posts || []).map((post: any) => ({
-      url: `${baseUrl}/blog/${post.slug}`,
+      url: `${baseUrl}/blogs/${post.slug}`,
       lastModified: post.publishedAt
         ? new Date(post.publishedAt).toISOString()
         : post.date
@@ -53,5 +54,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // Blog API unavailable — skip blog posts in sitemap
   }
 
-  return [...staticPages, ...servicePages, ...portfolioPages, ...blogPages];
+  let authorPages: MetadataRoute.Sitemap = [];
+  try {
+    const slugs = await getAllAuthorSlugs();
+    authorPages = slugs.map((slug) => ({
+      url: `${baseUrl}/authors/${slug}`,
+      lastModified: now,
+      changeFrequency: 'weekly' as const,
+      priority: 0.4,
+    }));
+  } catch {
+    // Author API unavailable — skip author pages in sitemap
+  }
+
+  return [...staticPages, ...servicePages, ...portfolioPages, ...blogPages, ...authorPages];
 }

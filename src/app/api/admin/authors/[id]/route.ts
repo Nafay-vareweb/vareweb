@@ -19,6 +19,7 @@ const schema = z.object({
   twitter: z.string().trim().optional(),
   website: z.string().trim().optional(),
   github: z.string().trim().optional(),
+  googleScholarUrl: z.string().trim().optional(),
 });
 
 export const PATCH = withErrorHandling(async (req: NextRequest, { params }: { params: Promise<{ id: string }> }) => {
@@ -42,6 +43,7 @@ export const PATCH = withErrorHandling(async (req: NextRequest, { params }: { pa
         ...(data.twitter !== undefined ? { twitter: data.twitter || null } : {}),
         ...(data.website !== undefined ? { website: data.website || null } : {}),
         ...(data.github !== undefined ? { github: data.github || null } : {}),
+        ...(data.googleScholarUrl !== undefined ? { googleScholarUrl: data.googleScholarUrl || null } : {}),
       },
     });
     return NextResponse.json({ ok: true, author });

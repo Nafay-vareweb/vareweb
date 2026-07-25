@@ -18,13 +18,26 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   const [email, setEmail] = useState<string | null>(null);
 
   useEffect(() => {
+    // The server-side proxy already gates this route on every request, so
+    // this call is a redundant safety net (e.g. a cookie that expired while
+    // the tab was open) — it must never block the initial render on a DB
+    // round-trip, or the dashboard appears to hang for however long that
+    // request takes.
     fetch('/api/admin/auth/me')
       .then(async (res) => {
-        if (!res.ok) return;
+        if (!res.ok) {
+          router.replace(`/admin/login?redirect=${encodeURIComponent(pathname)}`);
+          return;
+        }
         const data = await res.json();
-        if (data.ok) setEmail(data.user.email);
+        if (data.ok) {
+          setEmail(data.user.email);
+        } else {
+          router.replace(`/admin/login?redirect=${encodeURIComponent(pathname)}`);
+        }
       })
       .catch(() => {});
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const handleLogout = async () => {

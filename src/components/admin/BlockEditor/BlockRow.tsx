@@ -12,6 +12,7 @@ import QuoteBlockEditor from './blocks/QuoteBlockEditor';
 import ListBlockEditor from './blocks/ListBlockEditor';
 import TableBlockEditor from './blocks/TableBlockEditor';
 import FaqBlockEditor from './blocks/FaqBlockEditor';
+import HtmlBlockEditor from './blocks/HtmlBlockEditor';
 
 interface Props {
   block: Block;
@@ -75,6 +76,8 @@ function renderEditor(block: Block, onChange: (block: Block) => void) {
       return <FaqBlockEditor block={block} onChange={onChange} />;
     case 'divider':
       return <div className="h-px bg-border my-2" />;
+    case 'html':
+      return <HtmlBlockEditor block={block} onChange={onChange} />;
     default:
       return null;
   }

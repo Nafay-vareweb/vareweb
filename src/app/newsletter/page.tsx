@@ -2,7 +2,6 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
-import PageDecorations from "@/components/PageDecorations";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -32,7 +31,6 @@ export default function NewsletterPage() {
 
   return (
     <div className="relative min-h-screen flex flex-col bg-background overflow-hidden">
-      <PageDecorations />
       <div className="absolute inset-0 z-0 mesh-gradient-purple pointer-events-none" aria-hidden="true" />
 
       {/* Minimal header - just a way back, no full mega-menu for this focused page */}

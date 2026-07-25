@@ -1,5 +1,5 @@
 import type { Block } from './types';
-import { sanitizeInlineHtml } from './sanitize';
+import { sanitizeInlineHtml, sanitizeBlockHtml } from './sanitize';
 
 function escapeHtml(str: string): string {
   return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -68,6 +68,8 @@ function renderBlock(block: Block): string {
     }
     case 'divider':
       return '<hr />';
+    case 'html':
+      return sanitizeBlockHtml(block.html).trim();
     default:
       return '';
   }

@@ -67,7 +67,7 @@ export default function ServiceBlogSection({
             </h2>
           </div>
           <Link
-            href="/blog"
+            href="/blogs"
             className="hidden sm:inline-flex items-center gap-2 text-vare-purple text-sm font-bold hover:text-vare-purple-light transition-colors"
           >
             View All Articles <ArrowUpRight className="w-4 h-4" />
@@ -91,7 +91,7 @@ export default function ServiceBlogSection({
             posts.map((post, i) => (
               <Link
                 key={i}
-                href={`/blog/${post.slug}`}
+                href={`/blogs/${post.slug}`}
                 className={`${fadeClass} group p-6 rounded-2xl bg-white dark:bg-white/[0.02] shadow-sm dark:shadow-none border border-gray-300 dark:border-white/[1] shadow-2xl hover:border-vare-purple/20 transition-all`}
               >
                 <div className="relative w-full h-40 rounded-xl overflow-hidden bg-gradient-to-br from-vare-purple/10 to-vare-pink/5 border border-gray-100 dark:border-white/[0.04] mb-5 flex items-center justify-center">

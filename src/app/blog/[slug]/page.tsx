@@ -32,14 +32,14 @@ export async function generateMetadata({
   return {
     title: blog.title,
     description,
-    authors: [{ name: blog.authorName || 'Vareweb Team', url: 'https://Vareweb.com' }],
+    authors: [{ name: blog.authorName || 'Vareweb Team', url: 'https://vareweb.com' }],
     alternates: {
-      canonical: `https://Vareweb.com/blog/${slug}`,
+      canonical: `https://vareweb.com/blogs/${slug}`,
     },
     openGraph: {
       title: blog.title,
       description,
-      url: `https://Vareweb.com/blog/${slug}`,
+      url: `https://vareweb.com/blogs/${slug}`,
       type: 'article',
       locale: 'en_US',
       siteName: 'Vareweb',
@@ -73,7 +73,7 @@ export default async function BlogPostPage({
     '@type': 'BlogPosting',
     headline: blog.title,
     description: blog.excerpt || '',
-    url: `https://Vareweb.com/blog/${slug}`,
+    url: `https://vareweb.com/blogs/${slug}`,
     ...(blog.featuredImage && {
       image: { '@type': 'ImageObject', url: blog.featuredImage },
     }),
@@ -86,21 +86,21 @@ export default async function BlogPostPage({
     author: {
       '@type': 'Person',
       name: blog.authorName || 'Vareweb Team',
-      url: 'https://Vareweb.com',
+      url: 'https://vareweb.com',
     },
     publisher: {
       '@type': 'Organization',
-      '@id': 'https://Vareweb.com/#organization',
+      '@id': 'https://vareweb.com/#organization',
       name: 'Vareweb',
-      logo: { '@type': 'ImageObject', url: 'https://Vareweb.com/logo.png' },
+      logo: { '@type': 'ImageObject', url: 'https://vareweb.com/logo.png' },
     },
     mainEntityOfPage: {
       '@type': 'WebPage',
-      '@id': `https://Vareweb.com/blog/${slug}`,
+      '@id': `https://vareweb.com/blogs/${slug}`,
     },
     isPartOf: {
       '@type': 'Blog',
-      '@id': 'https://Vareweb.com/blog',
+      '@id': 'https://vareweb.com/blogs',
       name: 'Vareweb Blog',
     },
   };
@@ -109,9 +109,9 @@ export default async function BlogPostPage({
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://Vareweb.com' },
-      { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://Vareweb.com/blog' },
-      { '@type': 'ListItem', position: 3, name: blog.title, item: `https://Vareweb.com/blog/${slug}` },
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://vareweb.com' },
+      { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://vareweb.com/blogs' },
+      { '@type': 'ListItem', position: 3, name: blog.title, item: `https://vareweb.com/blogs/${slug}` },
     ],
   };
 

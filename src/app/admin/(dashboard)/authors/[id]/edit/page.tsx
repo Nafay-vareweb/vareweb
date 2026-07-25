@@ -28,6 +28,7 @@ export default function EditAuthorPage() {
           twitter: a.twitter ?? '',
           website: a.website ?? '',
           github: a.github ?? '',
+          googleScholarUrl: a.googleScholarUrl ?? '',
         });
       })
       .catch(() => setNotFound(true));

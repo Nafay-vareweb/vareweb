@@ -52,7 +52,7 @@
 //         {/* Hero */}
 //         <div className="relative pt-28 pb-16 bg-gray-50 dark:bg-[#0f0820] border-b border-gray-200 dark:border-white/[0.06]">
 //           <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-//             <Link href="/blog" className="blog-animate inline-flex items-center text-black/60 dark:text-white/60 hover:text-black dark:hover:text-white text-sm mb-6 transition-colors opacity-0">
+//             <Link href="/blogs" className="blog-animate inline-flex items-center text-black/60 dark:text-white/60 hover:text-black dark:hover:text-white text-sm mb-6 transition-colors opacity-0">
 //               <ArrowLeft className="mr-1.5 w-4 h-4" /> Back to Blog
 //             </Link>
 //             {blog.category && (
@@ -153,7 +153,7 @@
 //                   <h4 className="text-xs font-bold text-black/60 dark:text-white/60 uppercase tracking-widest mb-4">Recent Posts</h4>
 //                   <div className="space-y-4">
 //                     {recentBlogs.map((post) => (
-//                       <Link href={`/blog/${post.slug}`} key={post.id} className="group flex gap-3">
+//                       <Link href={`/blogs/${post.slug}`} key={post.id} className="group flex gap-3">
 //                         <div className="w-16 h-16 rounded-lg overflow-hidden flex-shrink-0 border border-gray-200 dark:border-white/[0.06]">
 //                           {post.featuredImage ? (
 //                             <img src={post.featuredImage} alt={post.title} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" />
@@ -168,7 +168,7 @@
 //                       </Link>
 //                     ))}
 //                   </div>
-//                   <Link href="/blog" className="mt-5 flex items-center justify-center w-full py-2.5 rounded-lg bg-white dark:bg-white/[0.04] border border-gray-200 dark:border-white/[0.06] text-black/70 dark:text-white/65 hover:text-black dark:hover:text-white text-xs font-medium transition-colors">
+//                   <Link href="/blogs" className="mt-5 flex items-center justify-center w-full py-2.5 rounded-lg bg-white dark:bg-white/[0.04] border border-gray-200 dark:border-white/[0.06] text-black/70 dark:text-white/65 hover:text-black dark:hover:text-white text-xs font-medium transition-colors">
 //                     View All Posts <ChevronRight className="w-3 h-3 ml-1" />
 //                   </Link>
 //                 </div>
@@ -184,7 +184,7 @@
 
 'use client';
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -199,6 +199,7 @@ import {
   Twitter,
   Globe,
   Github,
+  GraduationCap,
   Clock,
   ListTree,
   type LucideIcon,
@@ -213,6 +214,16 @@ type BlogPostClientProps = {
 };
 
 type Heading = { id: string; text: string; level: number };
+
+/** Author name/avatar wrapper: links to their profile when we have a slug, plain text otherwise (e.g. the "Vareweb Team" fallback has no author record). */
+function AuthorByline({ slug, className, children }: { slug?: string; className?: string; children: ReactNode }) {
+  if (!slug) return <span className={className}>{children}</span>;
+  return (
+    <Link href={`/authors/${slug}`} className={className}>
+      {children}
+    </Link>
+  );
+}
 
 export default function BlogPostClient({ blog, recentBlogs }: BlogPostClientProps) {
   const contentRef = useRef<HTMLDivElement>(null);
@@ -304,10 +315,14 @@ export default function BlogPostClient({ blog, recentBlogs }: BlogPostClientProp
 
   const formatDate = (dateStr?: string) => {
     if (!dateStr) return '';
+    // timeZone must be pinned — see BlogListingClient's formatDate for why
+    // (otherwise server vs. browser timezone can disagree on the calendar
+    // day and trigger a hydration mismatch, React error #418).
     return new Date(dateStr).toLocaleDateString('en-US', {
       year: 'numeric',
       month: 'long',
       day: 'numeric',
+      timeZone: 'UTC',
     });
   };
 
@@ -355,6 +370,14 @@ export default function BlogPostClient({ blog, recentBlogs }: BlogPostClientProp
         label: 'GitHub',
         icon: Github,
         colorClass: 'bg-gray-100 dark:bg-white/10 border-gray-200 dark:border-white/20 text-gray-700 dark:text-gray-300',
+      });
+    }
+    if (s?.googleScholarUrl) {
+      links.push({
+        href: s.googleScholarUrl,
+        label: 'Google Scholar',
+        icon: GraduationCap,
+        colorClass: 'bg-red-50 dark:bg-red-500/10 border-red-200 dark:border-red-500/20 text-red-600 dark:text-red-400',
       });
     }
     return links;
@@ -411,7 +434,7 @@ export default function BlogPostClient({ blog, recentBlogs }: BlogPostClientProp
           <div className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-vare-purple/10 blur-3xl" />
           <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <Link
-              href="/blog"
+              href="/blogs"
               className="blog-animate inline-flex items-center text-black/60 dark:text-white/60 hover:text-black dark:hover:text-white text-sm mb-6 transition-colors opacity-0"
             >
               <ArrowLeft className="mr-1.5 w-4 h-4" /> Back to Blog
@@ -433,12 +456,15 @@ export default function BlogPostClient({ blog, recentBlogs }: BlogPostClientProp
 
             <div className="blog-animate flex flex-wrap items-center gap-x-5 gap-y-3 text-sm text-black/60 dark:text-white/60 opacity-0">
               {blog.authorName && (
-                <span className="flex items-center gap-2 font-medium text-black/70 dark:text-white/70">
+                <AuthorByline
+                  slug={blog.authorSlug}
+                  className="flex items-center gap-2 font-medium text-black/70 dark:text-white/70 hover:text-vare-purple dark:hover:text-vare-purple transition-colors"
+                >
                   <div className="w-7 h-7 rounded-full bg-gradient-to-br from-vare-purple to-vare-purple-light flex items-center justify-center text-white text-xs font-bold">
                     {blog.authorName.charAt(0).toUpperCase()}
                   </div>
                   {blog.authorName}
-                </span>
+                </AuthorByline>
               )}
               <span className="flex items-center gap-1.5">
                 <Calendar className="w-3.5 h-3.5" />
@@ -538,7 +564,9 @@ export default function BlogPostClient({ blog, recentBlogs }: BlogPostClientProp
                       Written by
                     </p>
                     <h3 className="text-lg font-bold text-black dark:text-white">
-                      {blog.authorName || 'Vareweb Team'}
+                      <AuthorByline slug={blog.authorSlug} className="hover:text-vare-purple dark:hover:text-vare-purple transition-colors">
+                        {blog.authorName || 'Vareweb Team'}
+                      </AuthorByline>
                     </h3>
                     <p className="text-black/75 dark:text-white/70 text-base leading-relaxed mt-1 mb-4">
                       {blog.authorBio ||
@@ -618,7 +646,7 @@ export default function BlogPostClient({ blog, recentBlogs }: BlogPostClientProp
                       Recent Posts
                     </span>
                     <Link
-                      href="/blog"
+                      href="/blogs"
                       className="text-[10px] font-bold text-vare-purple hover:text-vare-purple-light transition-colors uppercase tracking-wider"
                     >
                       View All →
@@ -628,7 +656,7 @@ export default function BlogPostClient({ blog, recentBlogs }: BlogPostClientProp
                   <div className="divide-y divide-gray-100 dark:divide-white/[0.05]">
                     {recentBlogs.map((post, idx) => (
                       <Link
-                        href={`/blog/${post.slug}`}
+                        href={`/blogs/${post.slug}`}
                         key={post.id}
                         className="group relative flex gap-0 overflow-hidden transition-all duration-300 hover:bg-vare-purple/[0.03] dark:hover:bg-vare-purple/[0.06]"
                       >
@@ -674,7 +702,7 @@ export default function BlogPostClient({ blog, recentBlogs }: BlogPostClientProp
                   {/* Footer CTA */}
                   <div className="p-3">
                     <Link
-                      href="/blog"
+                      href="/blogs"
                       className="flex items-center justify-center gap-1.5 w-full py-2.5 rounded-lg text-[11px] font-bold text-white uppercase tracking-wider transition-all duration-300 hover:shadow-lg hover:shadow-vare-purple/25 hover:opacity-90"
                       style={{ background: 'linear-gradient(135deg, #633585, #EC008C)' }}
                     >

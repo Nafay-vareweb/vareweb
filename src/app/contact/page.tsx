@@ -7,7 +7,6 @@ import { useSearchParams, useRouter } from 'next/navigation';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Navigation from '@/components/Navigation';
-import PageDecorations from '@/components/PageDecorations';
 import { submitContactForm, submitBookingForm } from '@/lib/formHandlers';
 import {
   Mail, Phone, MapPin, CheckCircle2,
@@ -390,7 +389,6 @@ function ContactContent() {
   return (
     <>
       <Navigation />
-      <PageDecorations />
       <main>
 
         {/* Hero */}

@@ -18,6 +18,7 @@ export interface AuthorFormValue {
   twitter: string;
   website: string;
   github: string;
+  googleScholarUrl: string;
 }
 
 export default function AuthorForm({ initial }: { initial: AuthorFormValue }) {
@@ -51,20 +52,34 @@ export default function AuthorForm({ initial }: { initial: AuthorFormValue }) {
     }
     setSaving(true);
     setError(null);
-    const url = value.id ? `/api/admin/authors/${value.id}` : '/api/admin/authors';
-    const method = value.id ? 'PATCH' : 'POST';
-    const res = await fetch(url, {
-      method,
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(value),
-    });
-    const data = await res.json();
-    setSaving(false);
-    if (!data.ok) {
-      setError(data.error || 'Failed to save.');
-      return;
+    try {
+      const url = value.id ? `/api/admin/authors/${value.id}` : '/api/admin/authors';
+      const method = value.id ? 'PATCH' : 'POST';
+      const res = await fetch(url, {
+        method,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(value),
+      });
+
+      const raw = await res.text();
+      let data: { ok?: boolean; error?: string } = {};
+      try {
+        data = raw ? JSON.parse(raw) : {};
+      } catch {
+        setError(`Server rejected the request (${res.status}). Try again in a moment.`);
+        return;
+      }
+
+      if (!res.ok || !data.ok) {
+        setError(data.error || `Failed to save (${res.status}).`);
+        return;
+      }
+      router.push('/admin/authors');
+    } catch {
+      setError('Network error — the request never reached the server. Check your connection and try again.');
+    } finally {
+      setSaving(false);
     }
-    router.push('/admin/authors');
   };
 
   return (
@@ -91,7 +106,7 @@ export default function AuthorForm({ initial }: { initial: AuthorFormValue }) {
               if (f) handleAvatarUpload(f);
               e.target.value = '';
             }}
-            className="text-xs"
+            className="text-xs text-muted-foreground file:border-0 file:bg-[#fff] file:text-sm file:cursor-pointer file:underline"
           />
         </div>
         <div className="space-y-1">
@@ -122,6 +137,14 @@ export default function AuthorForm({ initial }: { initial: AuthorFormValue }) {
           <div className="space-y-1">
             <label className="text-xs text-muted-foreground">GitHub URL</label>
             <Input value={value.github} onChange={(e) => set('github', e.target.value)} placeholder="https://github.com/…" />
+          </div>
+          <div className="space-y-1">
+            <label className="text-xs text-muted-foreground">Google Scholar URL</label>
+            <Input
+              value={value.googleScholarUrl}
+              onChange={(e) => set('googleScholarUrl', e.target.value)}
+              placeholder="https://scholar.google.com/citations?user=…"
+            />
           </div>
         </div>
       </div>

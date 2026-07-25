@@ -29,3 +29,25 @@ export function sanitizeInlineHtml(html: string): string {
 
   return out;
 }
+
+// Broader sanitizer for the "HTML" block — admins paste arbitrary markup
+// (embeds, custom-formatted sections) and it's dropped into the public page
+// largely as-is. Only /api/admin/* routes (see src/middleware.ts) can write
+// this, but we still strip script execution vectors as defense in depth in
+// case an admin session is ever compromised.
+export function sanitizeBlockHtml(html: string): string {
+  if (!html) return '';
+
+  let out = html.replace(/<(script|style)[^>]*>[\s\S]*?<\/\1>/gi, '');
+
+  // Strip event-handler attributes (onclick=, onerror=, ...).
+  out = out.replace(/\son[a-z]+\s*=\s*"[^"]*"/gi, '');
+  out = out.replace(/\son[a-z]+\s*=\s*'[^']*'/gi, '');
+  out = out.replace(/\son[a-z]+\s*=\s*[^\s>]+/gi, '');
+
+  // Neutralize javascript:/vbscript: URIs in href/src.
+  out = out.replace(/(href|src)(\s*=\s*)"\s*(javascript|vbscript):[^"]*"/gi, '$1$2"#"');
+  out = out.replace(/(href|src)(\s*=\s*)'\s*(javascript|vbscript):[^']*'/gi, "$1$2'#'");
+
+  return out;
+}

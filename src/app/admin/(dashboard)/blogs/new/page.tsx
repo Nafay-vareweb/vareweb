@@ -17,6 +17,7 @@ export default function NewBlogPostPage() {
         metaTitle: '',
         metaDescription: '',
         authorId: '',
+        publishedAt: '',
       }}
     />
   );
