@@ -49,7 +49,7 @@ const categoryIcons: Record<string, React.ReactNode> = {
 
 
 
-const stats = [
+export const stats = [
   { value: 200, suffix: '+', label: 'Projects Completed', icon: <Layers className="w-6 h-6" /> },
   { value: 98, suffix: '%', label: 'Client Satisfaction', icon: <Award className="w-6 h-6" /> },
   { value: 15, suffix: '+', label: 'Industries Served', icon: <Globe className="w-6 h-6" /> },

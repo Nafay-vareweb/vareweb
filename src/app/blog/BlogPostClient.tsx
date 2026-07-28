@@ -186,6 +186,7 @@
 
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Navigation from '@/components/Navigation';
@@ -521,8 +522,15 @@ export default function BlogPostClient({ blog, recentBlogs }: BlogPostClientProp
             <article className="blog-animate opacity-0 min-w-0">
               {/* Featured Image */}
               {blog.featuredImage && (
-                <div className="mb-10 rounded-xl overflow-hidden border border-gray-200 dark:border-white/[0.06]">
-                  <img src={blog.featuredImage} alt={blog.title} className="w-full h-auto" />
+                <div className="mb-10 rounded-xl overflow-hidden border border-gray-200 dark:border-white/[0.06] relative aspect-[16/9]">
+                  <Image
+                    src={blog.featuredImage}
+                    alt={blog.title}
+                    fill
+                    sizes="(min-width: 1024px) 800px, 100vw"
+                    priority
+                    className="object-cover"
+                  />
                 </div>
               )}
 

@@ -13,7 +13,17 @@ export const GET = withErrorHandling(async (req: NextRequest) => {
   const posts = await prisma.blogPost.findMany({
     where: status === 'DRAFT' || status === 'PUBLISHED' ? { status } : undefined,
     orderBy: { updatedAt: 'desc' },
-    include: { author: { select: { id: true, name: true, avatarUrl: true } } },
+    // List view only ever renders these fields — skip `content` (the full
+    // block JSON) and the other detail-only columns to keep this cheap as
+    // the blog grows.
+    select: {
+      id: true,
+      title: true,
+      slug: true,
+      status: true,
+      updatedAt: true,
+      author: { select: { id: true, name: true } },
+    },
   });
   return NextResponse.json({ ok: true, posts });
 });

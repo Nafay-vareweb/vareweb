@@ -1,9 +1,10 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { LayoutDashboard, FileText, Users, Inbox, LogOut, ExternalLink } from 'lucide-react';
+import { toast } from 'sonner';
 
 const NAV = [
   { href: '/admin', label: 'Dashboard', icon: LayoutDashboard, exact: true },
@@ -12,10 +13,89 @@ const NAV = [
   { href: '/admin/leads', label: 'Leads', icon: Inbox, exact: false },
 ];
 
+const LEAD_TYPE_LABELS: Record<string, string> = {
+  CONTACT: 'Contact form',
+  APPOINTMENT: 'Appointment booking',
+  NEWSLETTER: 'Newsletter signup',
+  MOCKUP: 'Mockup request',
+  CAREER: 'Career application',
+};
+
+interface LeadNotification {
+  id: string;
+  type: string;
+  name: string | null;
+  email: string | null;
+}
+
+// Polls for new form submissions so an admin browsing anywhere in the
+// dashboard gets notified without needing the Leads tab open. The Leads page
+// itself does its own (independent) polling to refresh its list — this only
+// tracks which lead ids have already been surfaced, so it survives client-side
+// navigation between admin pages for as long as this layout stays mounted.
+const LEAD_POLL_MS = 20_000;
+
+function useNewLeadNotifications(pathname: string) {
+  const [unseenCount, setUnseenCount] = useState(0);
+  const knownIds = useRef<Set<string> | null>(null); // null until the first poll seeds a baseline
+  // Derived rather than synced via an effect: viewing the Leads page always
+  // means zero unread, no matter what the last poll set unseenCount to.
+  const visibleCount = pathname.startsWith('/admin/leads') ? 0 : unseenCount;
+
+  useEffect(() => {
+    let cancelled = false;
+
+    const poll = async () => {
+      try {
+        const res = await fetch('/api/admin/leads');
+        const data = await res.json();
+        if (cancelled || !data.ok) return;
+        const current: LeadNotification[] = data.leads;
+
+        if (knownIds.current === null) {
+          // First poll after the dashboard loads — establish the baseline
+          // silently instead of notifying about the entire lead history.
+          knownIds.current = new Set(current.map((l) => l.id));
+          return;
+        }
+
+        const fresh = current.filter((l) => !knownIds.current!.has(l.id));
+        if (fresh.length === 0) return;
+        fresh.forEach((l) => knownIds.current!.add(l.id));
+
+        if (fresh.length === 1) {
+          const l = fresh[0];
+          toast.success(LEAD_TYPE_LABELS[l.type] ?? 'New submission', {
+            description: l.name || l.email || undefined,
+          });
+        } else {
+          toast.success(`${fresh.length} new form submissions`);
+        }
+
+        // visibleCount derives back to 0 while on the Leads page regardless
+        // of this update, so no need to branch on the current path here.
+        setUnseenCount((c) => c + fresh.length);
+      } catch {
+        // Transient network hiccup — next poll retries.
+      }
+    };
+
+    poll();
+    const interval = setInterval(poll, LEAD_POLL_MS);
+    return () => {
+      cancelled = true;
+      clearInterval(interval);
+    };
+  }, []);
+
+  return visibleCount;
+}
+
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
   const [email, setEmail] = useState<string | null>(null);
+  const newLeadsCount = useNewLeadNotifications(pathname);
 
   useEffect(() => {
     // The server-side proxy already gates this route on every request, so
@@ -66,6 +146,15 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                 }`}
               >
                 <Icon className="w-4 h-4" /> {label}
+                {href === '/admin/leads' && newLeadsCount > 0 && (
+                  <span
+                    className={`ml-auto px-1.5 py-0.5 rounded-full text-[10px] font-bold leading-none ${
+                      active ? 'bg-white/20 text-white' : 'bg-vare-purple text-white'
+                    }`}
+                  >
+                    {newLeadsCount > 99 ? '99+' : newLeadsCount}
+                  </span>
+                )}
               </Link>
             );
           })}

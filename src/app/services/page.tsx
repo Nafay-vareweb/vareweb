@@ -15,9 +15,9 @@ import {
 
 gsap.registerPlugin(ScrollTrigger);
 
-const serviceCategories = ['All', 'Design', 'Web Development', 'Digital Marketing', 'AI & Automation'];
+export const serviceCategories = ['All', 'Design', 'Web Development', 'Digital Marketing', 'AI & Automation'];
 
-const services = [
+export const services = [
   {
     icon: Monitor,
     title: 'Custom Web Design',

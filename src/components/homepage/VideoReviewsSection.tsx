@@ -6,11 +6,7 @@ import { Play, Star, ChevronLeft, ChevronRight, Quote } from 'lucide-react';
 import VideoPopup from '../VideoPopup';
 gsap.registerPlugin(ScrollTrigger);
 
-export default function VideoReviewsSection() {
-  const ref = useRef<HTMLElement>(null);
-  const [active, setActive] = useState(0);
-
-const videoTestimonials = [
+export const videoTestimonials = [
   {
     name: 'Lisa Jo Davis',
     role: 'Founder, Healing Light With Lisa Jo',
@@ -80,6 +76,9 @@ const videoTestimonials = [
   },
 ];
 
+export default function VideoReviewsSection() {
+  const ref = useRef<HTMLElement>(null);
+  const [active, setActive] = useState(0);
   const sectionRef = useRef<HTMLElement>(null);
   const headerRef = useRef<HTMLDivElement>(null);
   const cardsRef = useRef<(HTMLDivElement | null)[]>([]);

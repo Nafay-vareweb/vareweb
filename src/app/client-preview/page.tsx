@@ -1,0 +1,356 @@
+'use client';
+
+import { useEffect, useRef, useState } from 'react';
+import Image from 'next/image';
+import Link from 'next/link';
+import { useTheme } from 'next-themes';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { Sun, Moon, Star, Play, Quote, ArrowUpRight, ArrowRight } from 'lucide-react';
+import { reviews } from '@/components/homepage/TestimonialsSection';
+import { videoTestimonials } from '@/components/homepage/VideoReviewsSection';
+import { services, serviceCategories } from '@/app/services/page';
+import { portfolioItems } from '@/app/portfolio/data';
+import { stats } from '@/app/portfolio/page';
+import VideoPopup from '@/components/VideoPopup';
+
+gsap.registerPlugin(ScrollTrigger);
+
+function Stars({ count }: { count: number }) {
+  return (
+    <div className="flex gap-0.5">
+      {Array.from({ length: count }).map((_, i) => (
+        <Star key={i} className="w-4 h-4 text-amber-400 fill-amber-400" />
+      ))}
+    </div>
+  );
+}
+
+function SectionHeading({ eyebrow, title }: { eyebrow: string; title: string }) {
+  return (
+    <div className="reveal text-center mb-10 sm:mb-14">
+      <p className="text-xs font-bold uppercase tracking-[0.2em] text-vare-purple dark:text-vare-purple-light mb-3">
+        {eyebrow}
+      </p>
+      <h2 className="text-3xl sm:text-4xl font-black text-black dark:text-white">{title}</h2>
+    </div>
+  );
+}
+
+const CARD_HOVER =
+  'transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-black/5 dark:hover:shadow-none hover:border-vare-purple/40 dark:hover:border-vare-purple-light/40';
+
+export default function ClientPreviewPage() {
+  const { resolvedTheme, setTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  const isDark = mounted && resolvedTheme === 'dark';
+
+  const [selectedVideo, setSelectedVideo] = useState<(typeof videoTestimonials)[0] | null>(null);
+  const [videoOpen, setVideoOpen] = useState(false);
+  const [activeCategory, setActiveCategory] = useState('All');
+
+  const containerRef = useRef<HTMLDivElement>(null);
+  const serviceGridRef = useRef<HTMLDivElement>(null);
+
+  const openVideo = (video: (typeof videoTestimonials)[0]) => {
+    setSelectedVideo(video);
+    setVideoOpen(true);
+  };
+
+  const filteredServices =
+    activeCategory === 'All' ? services : services.filter((s) => s.category === activeCategory);
+
+  // Section fade-ups, card stagger-ins, and the count-up stats — all scroll
+  // triggered, mirroring the reveal style already used on the main site's
+  // homepage sections instead of inventing a different motion language.
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.utils.toArray<HTMLElement>('.reveal').forEach((el) => {
+        gsap.fromTo(
+          el,
+          { y: 30, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.7, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 85%' } }
+        );
+      });
+
+      gsap.utils.toArray<HTMLElement>('.reveal-grid').forEach((grid) => {
+        const cards = grid.querySelectorAll('.reveal-card');
+        gsap.fromTo(
+          cards,
+          { y: 24, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.6,
+            stagger: 0.08,
+            ease: 'power3.out',
+            scrollTrigger: { trigger: grid, start: 'top 85%' },
+          }
+        );
+      });
+
+      gsap.utils.toArray<HTMLElement>('.stat-number').forEach((el) => {
+        const target = parseFloat(el.dataset.value || '0');
+        const prefix = el.dataset.prefix || '';
+        const suffix = el.dataset.suffix || '';
+        const counter = { val: 0 };
+        gsap.to(counter, {
+          val: target,
+          duration: 1.6,
+          ease: 'power2.out',
+          scrollTrigger: { trigger: el, start: 'top 90%' },
+          onUpdate: () => {
+            el.textContent = `${prefix}${Math.round(counter.val)}${suffix}`;
+          },
+        });
+      });
+    }, containerRef);
+    return () => ctx.revert();
+  }, []);
+
+  // Filtering the services grid re-triggers its own fade-in stagger (not
+  // scroll-tied) so clicking a category feels responsive right away instead
+  // of relying on the one-time scroll reveal above.
+  useEffect(() => {
+    if (!serviceGridRef.current) return;
+    const cards = serviceGridRef.current.querySelectorAll('.reveal-card');
+    const ctx = gsap.context(() => {
+      gsap.fromTo(cards, { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, stagger: 0.04, ease: 'power2.out' });
+    });
+    return () => ctx.revert();
+  }, [activeCategory]);
+
+  return (
+    <div ref={containerRef} className="min-h-screen bg-white dark:bg-[#0a0612] overflow-x-hidden">
+      {/* Minimal header — logo + theme toggle only, no site navigation on purpose */}
+      <header className="sticky top-0 z-40 border-b border-black/[0.06] dark:border-white/[0.08] bg-white/90 dark:bg-[#0a0612]/90 backdrop-blur-md">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+          <span className="text-lg font-black text-black dark:text-white">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-pink">V</span>areweb
+          </span>
+          <button
+            type="button"
+            onClick={() => setTheme(isDark ? 'light' : 'dark')}
+            aria-label="Toggle theme"
+            className="w-9 h-9 flex items-center justify-center rounded-full border border-black/10 dark:border-white/15 text-black dark:text-white hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
+          >
+            {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+          </button>
+        </div>
+      </header>
+
+      {/* Hero */}
+      <section className="relative overflow-hidden px-4 sm:px-6 pt-16 pb-12 sm:pt-24 sm:pb-16">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -top-24 -left-24 w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-vare-purple/25 dark:bg-vare-purple/20 blur-3xl animate-[float-slow_9s_ease-in-out_infinite]"
+        />
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -top-10 -right-16 w-64 h-64 sm:w-80 sm:h-80 rounded-full bg-vare-pink/25 dark:bg-vare-pink/20 blur-3xl animate-[float_7s_ease-in-out_infinite]"
+          style={{ animationDelay: '1.2s' }}
+        />
+        <div
+          aria-hidden
+          className="pointer-events-none absolute top-24 left-1/2 -translate-x-1/2 w-56 h-56 rounded-full bg-vare-gold/20 blur-3xl animate-[glow-pulse_5s_ease-in-out_infinite]"
+          style={{ animationDelay: '0.6s' }}
+        />
+        <div className="relative max-w-4xl mx-auto text-center">
+          <span className="reveal inline-flex items-center px-4 py-1.5 rounded-full bg-black/[0.04] dark:bg-white/[0.08] border border-black/[0.08] dark:border-white/[0.12] text-xs font-semibold uppercase tracking-wider text-black dark:text-white mb-6">
+            Prepared exclusively for you
+          </span>
+          <h1 className="reveal text-4xl sm:text-5xl md:text-6xl font-black text-black dark:text-white leading-tight mb-6">
+            A closer look at Vareweb
+          </h1>
+          <p className="reveal text-base sm:text-lg text-black dark:text-white max-w-2xl mx-auto">
+            Real projects, real clients, and the results we&apos;ve delivered — our services, case
+            studies, and reviews, all in one place.
+          </p>
+        </div>
+      </section>
+
+      {/* Stats */}
+      <section className="px-4 sm:px-6 pb-16 sm:pb-24">
+        <div className="reveal-grid max-w-5xl mx-auto grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6">
+          {stats.map((s) => (
+            <div
+              key={s.label}
+              className={`reveal-card rounded-2xl border border-black/[0.08] dark:border-white/[0.1] p-5 sm:p-6 text-center ${CARD_HOVER}`}
+            >
+              <div className="flex justify-center text-vare-purple dark:text-vare-purple-light mb-3">{s.icon}</div>
+              <p
+                className="stat-number text-2xl sm:text-3xl font-black text-black dark:text-white"
+                data-value={s.value}
+                data-prefix={s.prefix ?? ''}
+                data-suffix={s.suffix ?? ''}
+              >
+                {s.prefix}0{s.suffix}
+              </p>
+              <p className="text-xs sm:text-sm text-black dark:text-white mt-1">{s.label}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Case studies */}
+      <section className="px-4 sm:px-6 py-16 sm:py-24 bg-black/[0.02] dark:bg-white/[0.03]">
+        <div className="max-w-6xl mx-auto">
+          <SectionHeading eyebrow="Case Studies" title="Proven results for real businesses" />
+          <div className="reveal-grid grid sm:grid-cols-2 gap-6">
+            {portfolioItems.map((item) => (
+              <div
+                key={item.slug}
+                className={`reveal-card rounded-2xl border border-black/[0.08] dark:border-white/[0.1] bg-white dark:bg-white/[0.02] p-6 sm:p-7 flex flex-col ${CARD_HOVER}`}
+              >
+                <p className="text-xs font-bold uppercase tracking-wider text-vare-purple dark:text-vare-purple-light mb-2">
+                  {item.client}
+                </p>
+                <h3 className="text-xl font-bold text-black dark:text-white mb-2">{item.title}</h3>
+                <p className="text-sm text-black dark:text-white mb-4">{item.description}</p>
+                <ul className="space-y-1.5 mb-5">
+                  {item.results.slice(0, 3).map((r) => (
+                    <li key={r} className="flex items-start gap-2 text-sm text-black dark:text-white">
+                      <ArrowUpRight className="w-4 h-4 text-vare-purple dark:text-vare-purple-light flex-shrink-0 mt-0.5" />
+                      <span>{r}</span>
+                    </li>
+                  ))}
+                </ul>
+                {item.testimonial && (
+                  <div className="mt-auto pt-5 border-t border-black/[0.06] dark:border-white/[0.08]">
+                    <p className="text-sm italic text-black dark:text-white mb-2">
+                      &ldquo;{item.testimonial.quote}&rdquo;
+                    </p>
+                    <p className="text-xs font-semibold text-black dark:text-white">
+                      {item.testimonial.author} <span className="font-normal">— {item.testimonial.role}</span>
+                    </p>
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Services */}
+      <section className="px-4 sm:px-6 py-16 sm:py-24">
+        <div className="max-w-6xl mx-auto">
+          <SectionHeading eyebrow="What We Do" title="Services built around your goals" />
+          <div className="reveal flex flex-wrap justify-center gap-2 mb-10">
+            {serviceCategories.map((cat) => (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => setActiveCategory(cat)}
+                className={`px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wide transition-colors ${
+                  activeCategory === cat
+                    ? 'bg-gradient-to-r from-vare-purple to-vare-pink text-white'
+                    : 'bg-black/[0.04] dark:bg-white/[0.08] text-black dark:text-white hover:bg-black/[0.08] dark:hover:bg-white/[0.14]'
+                }`}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
+          <div ref={serviceGridRef} className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {filteredServices.map((service) => {
+              const Icon = service.icon;
+              return (
+                <div
+                  key={service.slug}
+                  className={`reveal-card rounded-2xl border border-black/[0.08] dark:border-white/[0.1] p-6 ${CARD_HOVER}`}
+                >
+                  <div
+                    className={`w-11 h-11 rounded-xl bg-gradient-to-br ${service.color} flex items-center justify-center mb-4`}
+                  >
+                    <Icon className="w-5 h-5 text-white" />
+                  </div>
+                  <h3 className="text-base font-bold text-black dark:text-white mb-1.5">{service.title}</h3>
+                  <p className="text-sm text-black dark:text-white">{service.desc}</p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Client reviews */}
+      <section className="px-4 sm:px-6 py-16 sm:py-24 bg-black/[0.02] dark:bg-white/[0.03]">
+        <div className="max-w-6xl mx-auto">
+          <SectionHeading eyebrow="Client Reviews" title="What clients say about working with us" />
+          <div className="reveal-grid grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {reviews.map((review) => (
+              <div
+                key={review.name}
+                className={`reveal-card rounded-2xl border border-black/[0.08] dark:border-white/[0.1] bg-white dark:bg-white/[0.02] p-6 flex flex-col ${CARD_HOVER}`}
+              >
+                <Stars count={review.rating} />
+                <Quote className="w-5 h-5 text-black/20 dark:text-white/20 my-3" />
+                <p className="text-sm text-black dark:text-white mb-4 flex-1">{review.fullText}</p>
+                <div className="flex items-center gap-3">
+                  <span
+                    className={`w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0 ${review.avatarBg} ${review.avatarText}`}
+                  >
+                    {review.initial}
+                  </span>
+                  <p className="text-sm font-semibold text-black dark:text-white">{review.name}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Video reviews */}
+      <section className="px-4 sm:px-6 py-16 sm:py-24">
+        <div className="max-w-6xl mx-auto">
+          <SectionHeading eyebrow="Video Reviews" title="Hear it straight from our clients" />
+          <div className="reveal-grid grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
+            {videoTestimonials.map((video) => (
+              <button
+                key={video.name}
+                type="button"
+                onClick={() => openVideo(video)}
+                className={`reveal-card group relative aspect-[9/12] rounded-2xl overflow-hidden text-left border border-black/10 dark:border-white/10 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-black/20 hover:border-vare-purple/50 dark:hover:border-vare-purple-light/50`}
+              >
+                <div className={`absolute inset-0 bg-gradient-to-br ${video.gradient}`} />
+                <Image
+                  src={video.thumbnailImage}
+                  alt={video.name}
+                  fill
+                  sizes="(min-width: 1024px) 22vw, (min-width: 640px) 30vw, 45vw"
+                  className="object-cover opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent" />
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <span className="w-12 h-12 rounded-full bg-white/95 flex items-center justify-center shadow-lg group-hover:scale-110 group-hover:shadow-vare-pink/40 transition-all duration-300">
+                    <Play className="w-5 h-5 text-black fill-black ml-0.5" />
+                  </span>
+                </div>
+                <div className="absolute bottom-0 left-0 right-0 p-3.5">
+                  <p className="text-sm font-semibold text-white leading-tight">{video.name}</p>
+                  <p className="text-xs text-white/80 mt-0.5">{video.role}</p>
+                </div>
+              </button>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Closing */}
+      <footer className="px-4 sm:px-6 py-14 border-t border-black/[0.06] dark:border-white/[0.08] text-center">
+        <p className="text-sm text-black dark:text-white">
+          Thank you for taking the time to review our work.
+        </p>
+        <p className="text-sm font-semibold text-black dark:text-white mt-1">
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-pink">V</span>areweb
+          {' '}· contact@vareweb.com
+        </p>
+      </footer>
+
+      {selectedVideo && (
+        <VideoPopup isOpen={videoOpen} onClose={() => setVideoOpen(false)} video={selectedVideo} />
+      )}
+    </div>
+  );
+}

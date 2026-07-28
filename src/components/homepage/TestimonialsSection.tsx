@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { ChevronLeft, ChevronRight, Star } from 'lucide-react';
 
-const reviews = [
+export const reviews = [
   {
     name: 'Peter Risko',
     initial: 'P',

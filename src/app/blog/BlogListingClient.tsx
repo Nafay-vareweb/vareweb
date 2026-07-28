@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, useMemo } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Navigation from '@/components/Navigation';
@@ -98,9 +99,16 @@ export default function BlogListingClient({ blogs }: BlogListingClientProps) {
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <Link href={`/blogs/${featured.slug}`} className="group block rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02] overflow-hidden hover:border-vare-purple/20 transition-all">
                 <div className="grid grid-cols-1 lg:grid-cols-2">
-                  <div className="aspect-[16/10] lg:aspect-auto overflow-hidden">
+                  <div className="aspect-[16/10] lg:aspect-auto relative overflow-hidden">
                     {featured.featuredImage ? (
-                      <img src={featured.featuredImage} alt={featured.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                      <Image
+                        src={featured.featuredImage}
+                        alt={featured.title}
+                        fill
+                        sizes="(min-width: 1024px) 50vw, 100vw"
+                        priority
+                        className="object-cover group-hover:scale-105 transition-transform duration-700"
+                      />
                     ) : (
                       <div className="w-full h-full min-h-[250px] bg-gradient-to-br from-vare-purple/10 to-vare-purple-light/5 flex items-center justify-center">
                         <FileText className="w-16 h-16 text-vare-purple/20" />
@@ -279,7 +287,13 @@ function BlogCard({ blog, formatDate }: { blog: BlogPost; formatDate: (d?: strin
     >
       <div className="aspect-[16/10] overflow-hidden relative">
         {blog.featuredImage ? (
-          <img src={blog.featuredImage} alt={blog.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+          <Image
+            src={blog.featuredImage}
+            alt={blog.title}
+            fill
+            sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+            className="object-cover group-hover:scale-105 transition-transform duration-500"
+          />
         ) : (
           <div className="w-full h-full bg-gradient-to-br from-vare-purple/10 to-vare-purple-light/5 flex items-center justify-center">
             <FileText className="w-10 h-10 text-vare-purple/20" />
