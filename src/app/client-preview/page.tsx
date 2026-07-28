@@ -61,6 +61,8 @@ export default function ClientPreviewPage() {
 
   const containerRef = useRef<HTMLDivElement>(null);
   const serviceGridRef = useRef<HTMLDivElement>(null);
+  const ctaRef = useRef<HTMLElement>(null);
+  const [headerHidden, setHeaderHidden] = useState(false);
 
   const openVideo = (video: (typeof videoTestimonials)[0]) => {
     setSelectedVideo(video);
@@ -70,6 +72,18 @@ export default function ClientPreviewPage() {
   const scrollToSection = (id: string) => {
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
+
+  // Sticky header tucks itself away once the closing CTA scrolls into view,
+  // so it doesn't sit on top of the "Get in Touch" button at the very end.
+  useEffect(() => {
+    const cta = ctaRef.current;
+    if (!cta) return;
+    const observer = new IntersectionObserver(([entry]) => setHeaderHidden(entry.isIntersecting), {
+      threshold: 0.15,
+    });
+    observer.observe(cta);
+    return () => observer.disconnect();
+  }, []);
 
   const filteredServices =
     activeCategory === 'All' ? services : services.filter((s) => s.category === activeCategory);
@@ -135,10 +149,14 @@ export default function ClientPreviewPage() {
   }, [activeCategory]);
 
   return (
-    <div ref={containerRef} className="min-h-screen bg-white dark:bg-[#0a0612] overflow-x-hidden">
+    <div ref={containerRef} className="min-h-screen bg-white dark:bg-[#0a0612]">
       {/* Header — same hover-swap logo as the main site nav, in-page section
           links so a client can see what's covered, and a way to reach out. */}
-      <header className="sticky top-0 z-40 border-b border-black/[0.06] dark:border-white/[0.08] bg-white/90 dark:bg-[#0a0612]/90 backdrop-blur-md">
+      <header
+        className={`sticky top-0 z-40 border-b border-black/[0.06] dark:border-white/[0.08] bg-white/90 dark:bg-[#0a0612]/90 backdrop-blur-md transition-transform duration-300 ease-in-out ${
+          headerHidden ? '-translate-y-full' : 'translate-y-0'
+        }`}
+      >
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
           <Link
             href="/"
@@ -397,7 +415,10 @@ export default function ClientPreviewPage() {
       </section>
 
       {/* Closing */}
-      <footer className="px-4 sm:px-6 py-16 border-t border-black/[0.06] dark:border-white/[0.08] text-center">
+      <footer
+        ref={ctaRef}
+        className="px-4 sm:px-6 py-16 border-t border-black/[0.06] dark:border-white/[0.08] text-center"
+      >
         <p className="text-sm text-black dark:text-white mb-6">
           Thank you for taking the time to review our work.
         </p>
