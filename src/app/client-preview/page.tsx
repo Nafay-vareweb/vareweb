@@ -40,6 +40,15 @@ function SectionHeading({ eyebrow, title }: { eyebrow: string; title: string }) 
 const CARD_HOVER =
   'transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-black/5 dark:hover:shadow-none hover:border-vare-purple/40 dark:hover:border-vare-purple-light/40';
 
+// In-page section links shown in the header, so a client can see at a glance
+// what's covered instead of just scrolling blind.
+const SECTION_LINKS = [
+  { id: 'case-studies', label: 'Case Studies' },
+  { id: 'services', label: 'Services' },
+  { id: 'reviews', label: 'Reviews' },
+  { id: 'video-reviews', label: 'Video Reviews' },
+];
+
 export default function ClientPreviewPage() {
   const { resolvedTheme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
@@ -56,6 +65,10 @@ export default function ClientPreviewPage() {
   const openVideo = (video: (typeof videoTestimonials)[0]) => {
     setSelectedVideo(video);
     setVideoOpen(true);
+  };
+
+  const scrollToSection = (id: string) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
   const filteredServices =
@@ -123,20 +136,66 @@ export default function ClientPreviewPage() {
 
   return (
     <div ref={containerRef} className="min-h-screen bg-white dark:bg-[#0a0612] overflow-x-hidden">
-      {/* Minimal header — logo + theme toggle only, no site navigation on purpose */}
+      {/* Header — same hover-swap logo as the main site nav, in-page section
+          links so a client can see what's covered, and a way to reach out. */}
       <header className="sticky top-0 z-40 border-b border-black/[0.06] dark:border-white/[0.08] bg-white/90 dark:bg-[#0a0612]/90 backdrop-blur-md">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-          <span className="text-lg font-black text-black dark:text-white">
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-pink">V</span>areweb
-          </span>
-          <button
-            type="button"
-            onClick={() => setTheme(isDark ? 'light' : 'dark')}
-            aria-label="Toggle theme"
-            className="w-9 h-9 flex items-center justify-center rounded-full border border-black/10 dark:border-white/15 text-black dark:text-white hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+          <Link
+            href="/"
+            aria-label="Vareweb home"
+            className="flex-shrink-0 group relative flex items-center overflow-hidden"
+            style={{ width: 122, height: 48 }}
           >
-            {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-          </button>
+            {/* Icon: exits left on hover */}
+            <div className="absolute inset-0 flex items-center transition-transform duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] group-hover:-translate-x-full">
+              <Image src="/hover-logo-dark.png" alt="Vareweb" width={62} height={62} className="dark:hidden" priority />
+              <Image
+                src="/hover-logo.png"
+                alt="Vareweb"
+                width={62}
+                height={62}
+                className="object-cover hidden dark:block"
+                priority
+              />
+            </div>
+            {/* Wordmark: enters from right on hover */}
+            <div className="absolute inset-0 flex items-center translate-x-full transition-transform duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] group-hover:translate-x-0">
+              <span className="text-2xl font-black whitespace-nowrap select-none">
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-pink">V</span>
+                <span className="text-black dark:text-white">areweb</span>
+              </span>
+            </div>
+          </Link>
+
+          <nav className="hidden md:flex items-center gap-6">
+            {SECTION_LINKS.map((s) => (
+              <button
+                key={s.id}
+                type="button"
+                onClick={() => scrollToSection(s.id)}
+                className="text-sm font-medium text-black dark:text-white hover:text-vare-purple dark:hover:text-vare-purple-light transition-colors"
+              >
+                {s.label}
+              </button>
+            ))}
+          </nav>
+
+          <div className="flex items-center gap-2 sm:gap-3">
+            <button
+              type="button"
+              onClick={() => setTheme(isDark ? 'light' : 'dark')}
+              aria-label="Toggle theme"
+              className="w-9 h-9 flex items-center justify-center rounded-full border border-black/10 dark:border-white/15 text-black dark:text-white hover:bg-black/5 dark:hover:bg-white/10 transition-colors flex-shrink-0"
+            >
+              {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+            </button>
+            <Link
+              href="/contact"
+              className="inline-flex items-center px-4 py-2 rounded-full text-sm font-semibold text-white bg-gradient-to-r from-vare-purple to-vare-pink hover:shadow-lg hover:shadow-vare-pink/25 transition-shadow whitespace-nowrap"
+            >
+              Contact
+            </Link>
+          </div>
         </div>
       </header>
 
@@ -194,7 +253,7 @@ export default function ClientPreviewPage() {
       </section>
 
       {/* Case studies */}
-      <section className="px-4 sm:px-6 py-16 sm:py-24 bg-black/[0.02] dark:bg-white/[0.03]">
+      <section id="case-studies" className="scroll-mt-20 px-4 sm:px-6 py-16 sm:py-24 bg-black/[0.02] dark:bg-white/[0.03]">
         <div className="max-w-6xl mx-auto">
           <SectionHeading eyebrow="Case Studies" title="Proven results for real businesses" />
           <div className="reveal-grid grid sm:grid-cols-2 gap-6">
@@ -233,7 +292,7 @@ export default function ClientPreviewPage() {
       </section>
 
       {/* Services */}
-      <section className="px-4 sm:px-6 py-16 sm:py-24">
+      <section id="services" className="scroll-mt-20 px-4 sm:px-6 py-16 sm:py-24">
         <div className="max-w-6xl mx-auto">
           <SectionHeading eyebrow="What We Do" title="Services built around your goals" />
           <div className="reveal flex flex-wrap justify-center gap-2 mb-10">
@@ -275,7 +334,7 @@ export default function ClientPreviewPage() {
       </section>
 
       {/* Client reviews */}
-      <section className="px-4 sm:px-6 py-16 sm:py-24 bg-black/[0.02] dark:bg-white/[0.03]">
+      <section id="reviews" className="scroll-mt-20 px-4 sm:px-6 py-16 sm:py-24 bg-black/[0.02] dark:bg-white/[0.03]">
         <div className="max-w-6xl mx-auto">
           <SectionHeading eyebrow="Client Reviews" title="What clients say about working with us" />
           <div className="reveal-grid grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -302,7 +361,7 @@ export default function ClientPreviewPage() {
       </section>
 
       {/* Video reviews */}
-      <section className="px-4 sm:px-6 py-16 sm:py-24">
+      <section id="video-reviews" className="scroll-mt-20 px-4 sm:px-6 py-16 sm:py-24">
         <div className="max-w-6xl mx-auto">
           <SectionHeading eyebrow="Video Reviews" title="Hear it straight from our clients" />
           <div className="reveal-grid grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
@@ -338,11 +397,18 @@ export default function ClientPreviewPage() {
       </section>
 
       {/* Closing */}
-      <footer className="px-4 sm:px-6 py-14 border-t border-black/[0.06] dark:border-white/[0.08] text-center">
-        <p className="text-sm text-black dark:text-white">
+      <footer className="px-4 sm:px-6 py-16 border-t border-black/[0.06] dark:border-white/[0.08] text-center">
+        <p className="text-sm text-black dark:text-white mb-6">
           Thank you for taking the time to review our work.
         </p>
-        <p className="text-sm font-semibold text-black dark:text-white mt-1">
+        <Link
+          href="/contact"
+          className="group inline-flex items-center justify-center px-8 py-3.5 text-sm font-semibold text-white rounded-xl hover:shadow-2xl hover:shadow-vare-pink/25 transform hover:-translate-y-1 transition-all duration-300"
+          style={{ background: 'linear-gradient(135deg, #EC008C, #633585)' }}
+        >
+          Get in Touch <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
+        </Link>
+        <p className="text-sm font-semibold text-black dark:text-white mt-6">
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-pink">V</span>areweb
           {' '}· contact@vareweb.com
         </p>
