@@ -235,9 +235,9 @@ function ContactContent() {
 
   const timeSlots = ['9:00 AM', '10:00 AM', '11:00 AM', '1:00 PM', '2:00 PM', '3:00 PM', '4:00 PM', '5:00 PM'];
   const serviceOptions = ['Web Design', 'Logo Design', 'Digital Marketing', 'SEO Optimization', 'eCommerce', 'Custom Software', 'Mobile App Development', 'GHL Development & Automation', 'Not Sure Yet'];
-  const budgetOptions = ['Under $1,500', '$1,500 – $5,000', '$5,000 – $15,000', '$15,000 – $50,000', '$50,000+'];
+  const budgetOptions = ['Under $500','$500 – $1,000', '$1,500 – $5,000', '$5,000 – $15,000', '$15,000 – $50,000', '$50,000+'];
   const timelineOptions = ['ASAP', 'Within 1 Month', '1 to 3 Months', '3 to 6 Months', 'Just Exploring'];
-  const howFoundOptions = ['Google Search', 'Referral', 'Social Media', 'LinkedIn', 'Other'];
+  const howFoundOptions = ['Google Search', 'Referral', 'Social Media', 'LinkedIn', 'Pigeon','Other'];
 
   const getDaysInMonth = (month: number, year: number) => new Date(year, month + 1, 0).getDate();
   const getFirstDayOfMonth = (month: number, year: number) => new Date(year, month, 1).getDay();

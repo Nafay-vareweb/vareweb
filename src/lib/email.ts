@@ -124,7 +124,7 @@ export const generateEmailHTML = (title: string, content: string) => `
 <body>
   <div class="container">
     <div class="header">
-      <img src="${process.env.NEXT_PUBLIC_APP_URL || 'https://varedigital.com'}/hover-logo.png" alt="VareWeb" style="max-height: 50px; width: auto;" />
+      <img src="${process.env.NEXT_PUBLIC_APP_URL || 'https://vareweb.com'}/hover-logo.png" alt="VareWeb" style="max-height: 50px; width: auto;" />
     </div>
     <div class="content">
       <h2 class="title">${title}</h2>
