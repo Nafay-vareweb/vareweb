@@ -114,7 +114,7 @@ const socialMedia = [
     followers: '5K+ Followers',
     color: 'from-pink-500 via-purple-500 to-orange-400',
     hoverShadow: 'hover:shadow-pink-500/25',
-    link: 'https://www.instagram.com/vareweb',
+    link: 'https://www.instagram.com/vareweb.us',
   },
 ];
 
