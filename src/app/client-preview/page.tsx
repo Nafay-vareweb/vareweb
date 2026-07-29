@@ -429,12 +429,21 @@ export default function ClientPreviewPage() {
           >
             {/* Icon: exits left on hover */}
             <div className="absolute inset-0 flex items-center transition-transform duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] group-hover:-translate-x-full">
-              <Image src="/hover-logo-dark.png" alt="Vareweb" width={62} height={62} className="dark:hidden" priority />
+              <Image
+                src="/hover-logo-dark.png"
+                alt="Vareweb"
+                width={62}
+                height={62}
+                style={{ width: 'auto', height: 'auto' }}
+                className="dark:hidden"
+                priority
+              />
               <Image
                 src="/hover-logo.png"
                 alt="Vareweb"
                 width={62}
                 height={62}
+                style={{ width: 'auto', height: 'auto' }}
                 className="object-cover hidden dark:block"
                 priority
               />

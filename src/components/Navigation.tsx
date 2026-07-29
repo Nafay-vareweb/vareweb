@@ -254,11 +254,13 @@ export default function Navigation() {
                 <Image
                   src="/hover-logo-dark.png"
                   alt="VareWeb" width={70} height={70}
+                  style={{ width: 'auto', height: 'auto' }}
                   className=" dark:hidden" priority
                 />
                 <Image
                   src="/hover-logo.png"
                   alt="VareWeb" width={70} height={70}
+                  style={{ width: 'auto', height: 'auto' }}
                   className="object-cover hidden dark:block" priority
                 />
               </div>

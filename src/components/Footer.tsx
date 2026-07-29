@@ -112,6 +112,7 @@ export default function Footer() {
                 alt="Vareweb"
                 width={60}
                 height={60}
+                style={{ width: 'auto', height: 'auto' }}
                 className="object-cover"
                 priority
               />

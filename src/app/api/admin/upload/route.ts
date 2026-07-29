@@ -1,19 +1,18 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { randomUUID } from 'crypto';
-import { mkdir, writeFile } from 'fs/promises';
-import path from 'path';
 import sharp from 'sharp';
-import { getUploadsDir } from '@/lib/server/uploadsDir';
+import type { UploadApiResponse } from 'cloudinary';
+import { cloudinary } from '@/lib/cloudinary';
 
-// Protected by src/middleware.ts (everything under /api/admin requires a
-// valid admin session). Shared by the block editor's image blocks, the
+// Protected by src/proxy.ts (everything under /api/admin requires a valid
+// admin session). Shared by the block editor's image blocks, the
 // featured-image picker, and author avatars — `kind` just controls the max
 // dimension we resize down to.
 //
-// Written to a folder outside public/ (see getUploadsDir) and served back
-// out by src/app/uploads/[...path]/route.ts — safe here because the
-// Hostinger deployment runs a persistent Node process (not serverless), so
-// the filesystem survives between requests and restarts.
+// Uploaded straight to Cloudinary rather than local disk: Vercel's
+// serverless functions have no persistent filesystem across requests or
+// deploys, so anything written to disk here would be gone before the next
+// request could ever read it back.
 
 const MAX_UPLOAD_BYTES = 8 * 1024 * 1024; // 8MB
 
@@ -22,6 +21,19 @@ const MAX_WIDTH: Record<string, number> = {
   featured: 1920,
   avatar: 512,
 };
+
+function uploadToCloudinary(buffer: Buffer, publicId: string): Promise<UploadApiResponse> {
+  return new Promise((resolve, reject) => {
+    const stream = cloudinary.uploader.upload_stream(
+      { public_id: publicId, resource_type: 'image', format: 'webp', overwrite: false },
+      (err, result) => {
+        if (err || !result) return reject(err ?? new Error('Cloudinary upload failed'));
+        resolve(result);
+      }
+    );
+    stream.end(buffer);
+  });
+}
 
 export async function POST(req: NextRequest) {
   let form: FormData;
@@ -48,17 +60,12 @@ export async function POST(req: NextRequest) {
   const inputBuffer = Buffer.from(await file.arrayBuffer());
 
   let output: Buffer;
-  let width: number | undefined;
-  let height: number | undefined;
   try {
     output = await sharp(inputBuffer)
       .rotate() // respect EXIF orientation before stripping metadata
       .resize({ width: maxWidth, withoutEnlargement: true })
       .webp({ quality: 82 })
       .toBuffer();
-    const meta = await sharp(output).metadata();
-    width = meta.width;
-    height = meta.height;
   } catch (err) {
     console.error('[upload] image processing failed', err);
     return NextResponse.json({ ok: false, error: 'Could not process this image.' }, { status: 400 });
@@ -67,15 +74,13 @@ export async function POST(req: NextRequest) {
   const now = new Date();
   const year = String(now.getFullYear());
   const month = String(now.getMonth() + 1).padStart(2, '0');
-  const dir = path.join(getUploadsDir(), year, month);
+  const publicId = `vareweb/${kind}/${year}/${month}/${randomUUID()}`;
 
   try {
-    await mkdir(dir, { recursive: true });
-    const filename = `${randomUUID()}.webp`;
-    await writeFile(path.join(dir, filename), output);
-    return NextResponse.json({ ok: true, url: `/uploads/${year}/${month}/${filename}`, width, height });
+    const result = await uploadToCloudinary(output, publicId);
+    return NextResponse.json({ ok: true, url: result.secure_url, width: result.width, height: result.height });
   } catch (err) {
-    console.error('[upload] failed to write file', err);
+    console.error('[upload] Cloudinary upload failed', err);
     return NextResponse.json({ ok: false, error: 'Could not save the uploaded image.' }, { status: 500 });
   }
 }
