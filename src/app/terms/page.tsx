@@ -107,7 +107,7 @@ const termsSections = [
     content: [
       'Vareweb reserves the right to update or modify these Terms at any time. Changes will be effective immediately upon posting the revised Terms on our website at Vareweb.com. The "Last Updated" date at the top of this page will be revised accordingly.',
       'For existing clients with active projects, material changes to these Terms will be communicated via email at least fifteen (15) days before they take effect. Continued use of our services after the effective date constitutes acceptance of the modified Terms.',
-      'We encourage all users to periodically review these Terms to stay informed of any updates. If you have questions about changes to these Terms, please contact us at legal@Vareweb.com.',
+      'We encourage all users to periodically review these Terms to stay informed of any updates. If you have questions about changes to these Terms, please contact us at contact@vareweb.com.',
     ],
   },
   {
@@ -285,8 +285,8 @@ export default function TermsPage() {
                         <Mail className="w-5 h-5 text-vare-purple-light flex-shrink-0 mt-0.5" />
                         <div>
                           <p className="text-sm font-semibold text-black dark:text-white">Email</p>
-                          <a href="mailto:legal@Vareweb.com" className="text-sm text-black dark:text-white/60 hover:text-[#a78bfa] transition-colors">
-                            legal@Vareweb.com
+                          <a href="mailto:contact@vareweb.com" className="text-sm text-black dark:text-white/60 hover:text-[#a78bfa] transition-colors">
+                            contact@vareweb.com
                           </a>
                         </div>
                       </div>

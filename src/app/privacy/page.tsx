@@ -120,14 +120,14 @@ const privacySections = [
       'Lodge a complaint with a supervisory authority or data protection agency if you believe that our processing of your personal information violates applicable data protection laws.',
     ],
     closing: [
-      'To exercise any of these rights, please contact us at privacy@Vareweb.com. We will respond to your request within thirty (30) days, or as required by applicable law. We may ask for verification of your identity before processing your request to protect against unauthorized access.',
+      'To exercise any of these rights, please contact us at contact@vareweb.com. We will respond to your request within thirty (30) days, or as required by applicable law. We may ask for verification of your identity before processing your request to protect against unauthorized access.',
     ],
   },
   {
     id: 'children',
     title: '8. Children\'s Privacy',
     content: [
-      'Vareweb\'s services are not directed to individuals under the age of 16. We do not knowingly collect personal information from children under 16 years of age. If you are a parent or guardian and become aware that your child has provided us with personal information without your consent, please contact us immediately at privacy@Vareweb.com.',
+      'Vareweb\'s services are not directed to individuals under the age of 16. We do not knowingly collect personal information from children under 16 years of age. If you are a parent or guardian and become aware that your child has provided us with personal information without your consent, please contact us immediately at contact@vareweb.com.',
       'Upon receiving verifiable notice that we have collected personal information from a child under the age of 16, we will take prompt steps to delete such information from our systems and records. If we discover that a child under 16 has provided us with personal information, we will delete that information as quickly as commercially feasible.',
     ],
   },
@@ -333,8 +333,8 @@ export default function PrivacyPage() {
                         <Mail className="w-5 h-5 text-vare-purple-light flex-shrink-0 mt-0.5" />
                         <div>
                           <p className="text-sm font-semibold text-black dark:text-white">Email</p>
-                          <a href="mailto:privacy@Vareweb.com" className="text-sm text-black dark:text-white/60 hover:text-[#a78bfa] transition-colors">
-                            privacy@Vareweb.com
+                          <a href="mailto:contact@vareweb.com" className="text-sm text-black dark:text-white/60 hover:text-[#a78bfa] transition-colors">
+                            contact@vareweb.com
                           </a>
                         </div>
                       </div>
