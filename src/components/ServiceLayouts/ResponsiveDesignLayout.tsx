@@ -7,6 +7,7 @@ import { CheckCircle, Smartphone, Tablet, Monitor } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import ServiceBlogSection from '../ServiceBlogSection';
+import ServiceCaseStudiesSection from '../ServiceCaseStudiesSection';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -420,48 +421,13 @@ export default function ResponsiveDesignLayout({ service }: { service: ServiceDa
         </div>
       </section>
 
-      {/* ─── Results In The Wild ─── */}
-      <section className="py-24 sm:py-28 bg-gray-50 dark:bg-[#0d1225]/50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="rd-fade mb-12 max-w-2xl">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
-              <span className="w-2 h-2 rounded-full bg-vare-pink" /><span className="text-vare-pink">Results In The Wild</span>
-            </span>
-            <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">Real Screens, <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Real Conversions</span></h2>
-            <p className="text-black/60 dark:text-white/60 mt-4">A sample of responsive web design engagements across retail, hospitality, and fashion clients. All numbers are post-launch, measured against verified mobile baselines before the new design went live.</p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
-            {[
-              {tag:'Furniture and Interior · Redesign',client:'Aurelio Home',s1:'+85%',s1l:'Mobile Conversion Rate',s2:'1.3s',s2l:'Mobile Load Time',q:'"Mobile finally converts as well as desktop - not just gets more traffic that bounces."',qa:'Aurelio Home'},
-              {tag:'Hospitality · Reservations',client:'Epicurean Group',s1:'+95%',s1l:'Mobile Reservations',s2:'100%',s2l:'Tap Target Compliance',q:'"Booking a table on a phone finally takes seconds, not several frustrated taps and a form error."',qa:'Epicurean Group'},
-              {tag:'Fashion · Shopify',client:'JacketsHive',s1:'+78%',s1l:'Mobile Revenue',s2:'-45%',s2l:'Mobile Bounce Rate',q:'"We didn\'t realize how many mobile shoppers we were losing at checkout until the audit showed us."',qa:'JacketsHive'},
-            ].map((cs,i) => (
-              <div key={i} className="rd-fade rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-white dark:bg-white/[0.02] overflow-hidden">
-                <div className="p-5 border-b border-gray-200 dark:border-white/[0.06] bg-gradient-to-br from-gray-100 to-gray-50 dark:from-white/[0.03] dark:to-transparent">
-                  <div className="grid grid-cols-3 gap-2">
-                    <div className="rounded-md bg-gray-200 dark:bg-white/[0.04] border border-gray-300 dark:border-white/[0.06] aspect-[2/3]" />
-                    <div className="rounded-md bg-gray-200 dark:bg-white/[0.04] border border-gray-300 dark:border-white/[0.06] aspect-[2/3]" />
-                    <div className="rounded-md bg-gray-200 dark:bg-white/[0.04] border border-gray-300 dark:border-white/[0.06] aspect-[2/3]" />
-                  </div>
-                </div>
-                <div className="p-5">
-                  <span className="text-vare-purple text-xs font-bold uppercase tracking-[0.15em]">{cs.tag}</span>
-                  <h3 className="text-black dark:text-white font-bold text-base mt-1 mb-4">{cs.client}</h3>
-                  <div className="flex gap-6 mb-4">
-                    <div><span className="text-vare-purple text-xl font-black">{cs.s1}</span><p className="text-black/55 dark:text-white/50 text-xs mt-0.5">{cs.s1l}</p></div>
-                    <div><span className="text-vare-purple text-xl font-black">{cs.s2}</span><p className="text-black/55 dark:text-white/50 text-xs mt-0.5">{cs.s2l}</p></div>
-                  </div>
-                  <div className="pt-4 border-t border-gray-100 dark:border-white/[0.04]">
-                    <p className="text-black/60 dark:text-white/55 text-[13px] italic leading-[1.6]">{cs.q}</p>
-                    <p className="text-black/55 dark:text-white/45 text-xs mt-2">- {cs.qa}</p>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-          <div className="text-center"><Link href="/portfolio" className="inline-flex px-8 py-4 bg-gradient-to-r from-vare-purple to-vare-pink text-white font-bold text-sm rounded-full hover:opacity-90 hover:shadow-lg hover:shadow-vare-purple/30 transition-all duration-300">View All Case Studies</Link></div>
-        </div>
-      </section>
+      <ServiceCaseStudiesSection
+        keywords={['Web Design']}
+        heading="Web Design"
+        accentText="Case Studies"
+        fadeClass="rd-fade"
+        className="bg-gray-50 dark:bg-[#0d1225]/50"
+      />
 
       {/* ─── FAQ ─── */}
       <section className="py-24 sm:py-28 bg-white dark:bg-[#0a0e1a]">

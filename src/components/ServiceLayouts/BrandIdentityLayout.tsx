@@ -7,6 +7,7 @@ import { CheckCircle, Globe, Smartphone, CreditCard, Image, Mail, ShoppingBag } 
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import ServiceBlogSection from '../ServiceBlogSection';
+import ServiceCaseStudiesSection from '../ServiceCaseStudiesSection';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -400,46 +401,12 @@ export default function BrandIdentityLayout({ service }: { service: ServiceData 
         </div>
       </section>
 
-      {/* Results In The Wild */}
-      <section className="py-24 sm:py-28 bg-gray-50 dark:bg-[#0d1225]/50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bi-fade mb-12 max-w-2xl">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
-              <span className="w-2 h-2 rounded-full bg-vare-pink" /><span className="text-vare-pink">Results In The Wild</span>
-            </span>
-            <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">Real Brands, <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Consistent Everywhere</span></h2>
-            <p className="text-black/60 dark:text-white/60 mt-4">A sample of brand identity engagements across hospitality, fragrance, and professional services clients. Numbers are post-launch, measured against verified baselines before the new brand rolled out.</p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
-            {[
-              {tag:'Hospitality · Full Rebrand',client:'Epicurean Group',s1:'+120%',s1l:'Online Reservations',s2:'4.9/5',s2l:'Customer Rating',q:'"Customers recognize us now before they even read the name."',qa:'Epicurean Group'},
-              {tag:'Fragrance · New Brand',client:'Amazing Creation Perfumes',s1:'+125%',s1l:'Online Revenue',s2:'0',s2l:'Inconsistent Touchpoints',q:'"Our packaging, site, and social all finally look like one brand."',qa:'Amazing Creation Perfumes'},
-              {tag:'Agency · Refresh',client:'Right Media',s1:'+65%',s1l:'Qualified Inquiries',s2:'1',s2l:'Documented Brand Guide',q:'"Every new team member just opens the brand guide instead of guessing."',qa:'Right Media'},
-            ].map((cs,i) => (
-              <div key={i} className="bi-fade rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-white dark:bg-white/[0.02] overflow-hidden">
-                <div className="p-5 border-b border-gray-200 dark:border-white/[0.06] bg-gradient-to-br from-gray-100 to-gray-50 dark:from-white/[0.03] dark:to-transparent h-[100px] flex items-center justify-center gap-4">
-                  <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-vare-purple to-vare-pink opacity-70" />
-                  <div className="w-14 h-14 rounded-full bg-gradient-to-br from-vare-purple via-vare-pink to-cyan-400 opacity-70" />
-                  <div className="w-6 h-6 rounded bg-gradient-to-br from-vare-purple to-vare-purple-light opacity-70" />
-                </div>
-                <div className="p-5">
-                  <span className="text-vare-purple text-xs font-bold uppercase tracking-[0.15em]">{cs.tag}</span>
-                  <h3 className="text-black dark:text-white font-bold text-base mt-1 mb-4">{cs.client}</h3>
-                  <div className="flex gap-6 mb-4">
-                    <div><span className="text-vare-purple text-xl font-black">{cs.s1}</span><p className="text-black/55 dark:text-white/50 text-xs mt-0.5">{cs.s1l}</p></div>
-                    <div><span className="text-vare-purple text-xl font-black">{cs.s2}</span><p className="text-black/55 dark:text-white/50 text-xs mt-0.5">{cs.s2l}</p></div>
-                  </div>
-                  <div className="pt-4 border-t border-gray-100 dark:border-white/[0.04]">
-                    <p className="text-black/60 dark:text-white/55 text-[13px] italic leading-[1.6]">{cs.q}</p>
-                    <p className="text-black/55 dark:text-white/45 text-xs mt-2">- {cs.qa}</p>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-          <div className="text-center"><Link href="/portfolio" className="inline-flex px-8 py-4 bg-gradient-to-r from-vare-purple to-vare-pink text-white font-bold text-sm rounded-full hover:opacity-90 hover:shadow-lg hover:shadow-vare-purple/30 transition-all duration-300">View All Case Studies</Link></div>
-        </div>
-      </section>
+      <ServiceCaseStudiesSection
+        heading="Brand Identity"
+        accentText="Case Studies"
+        fadeClass="bi-fade"
+        className="bg-gray-50 dark:bg-[#0d1225]/50"
+      />
 
       {/* FAQ */}
       <section className="py-24 sm:py-28 bg-white dark:bg-[#0a0e1a]">

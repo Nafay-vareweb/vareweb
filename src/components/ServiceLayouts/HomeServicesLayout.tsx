@@ -7,6 +7,7 @@ import { CheckCircle, Search, Phone, MapPin, Wrench, Flame, Droplets, Shield, Cl
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import ServiceBlogSection from '../ServiceBlogSection';
+import ServiceCaseStudiesSection from '../ServiceCaseStudiesSection';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -391,47 +392,11 @@ export default function HomeServicesLayout({ service }: { service: ServiceData }
         </div>
       </section>
 
-      {/* ─── Results In The Wild ─── */}
-      <section className="py-24 sm:py-28 bg-gray-50 dark:bg-[#0d1225]/50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="hs-fade mb-12 max-w-2xl">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
-              <span className="w-2 h-2 rounded-full bg-vare-pink" /><span className="text-vare-pink">Results In The Wild</span>
-            </span>
-            <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">Real Trucks.{' '}<span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Real Booked Jobs.</span></h2>
-            <p className="text-black/60 dark:text-white/60 mt-4">A sample of home services SEO engagements across HVAC, plumbing, and roofing clients in Texas and across the USA. All numbers are post-engagement, measured against verified baselines.</p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
-            {[
-              {mock:{rank:'1',name:'Apex Home Services',sub:'Was unranked locally'},tag:'HVAC · Multi-Town Coverage',client:'Apex Home Services',s1:'+45%',s1l:'Booked Jobs',s2:'<1min',s2l:'Response Time',q:'"We stopped losing after-hours calls to competitors the week this went live."',qa:'Apex Home Services'},
-              {mock:{rank:'1',name:'City Wide Plumbing Co.',sub:'Was #18 locally'},tag:'Plumbing · Emergency Service',client:'City Wide Plumbing Co.',s1:'+210%',s1l:'Emergency Call Volume',s2:'4.9★',s2l:'Avg. Review Rating',q:'"Our emergency line rings constantly now, and we know exactly why."',qa:'City Wide Plumbing Co.'},
-              {mock:{rank:'2',name:'Summit Roofing and Exteriors',sub:'Was page 3'},tag:'Roofing · Storm Restoration',client:'Summit Roofing and Exteriors',s1:'+95%',s1l:'Estimate Requests',s2:'+62',s2l:'Job Photos Published',q:'"Homeowners tell us they trusted us before we even showed up, because of the photos."',qa:'Summit Roofing and Exteriors'},
-            ].map((cs,i) => (
-              <div key={i} className="hs-fade rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-white dark:bg-white/[0.02] overflow-hidden">
-                <div className="p-5 border-b border-gray-200 dark:border-white/[0.06] bg-gradient-to-br from-gray-100 to-gray-50 dark:from-white/[0.03] dark:to-transparent">
-                  <div className="rounded-xl border border-gray-200 dark:border-white/[0.06] bg-white dark:bg-white/[0.02] p-4 flex items-center gap-3">
-                    <div className="w-7 h-7 rounded-full bg-vare-purple text-white flex items-center justify-center text-xs font-black">{cs.mock.rank}</div>
-                    <div><p className="text-black dark:text-white text-sm font-bold">{cs.mock.name}</p><p className="text-black/55 dark:text-white/50 text-xs">{cs.mock.sub}</p></div>
-                  </div>
-                </div>
-                <div className="p-5">
-                  <span className="text-vare-purple text-xs font-bold uppercase tracking-[0.15em]">{cs.tag}</span>
-                  <h3 className="text-black dark:text-white font-bold text-base mt-1 mb-4">{cs.client}</h3>
-                  <div className="flex gap-6 mb-4">
-                    <div><span className="text-vare-purple text-xl font-black">{cs.s1}</span><p className="text-black/55 dark:text-white/50 text-xs mt-0.5">{cs.s1l}</p></div>
-                    <div><span className="text-vare-purple text-xl font-black">{cs.s2}</span><p className="text-black/55 dark:text-white/50 text-xs mt-0.5">{cs.s2l}</p></div>
-                  </div>
-                  <div className="pt-4 border-t border-gray-100 dark:border-white/[0.04]">
-                    <p className="text-black/60 dark:text-white/55 text-[13px] leading-[1.6]">{cs.q}</p>
-                    <p className="text-black/55 dark:text-white/45 text-xs mt-2">- {cs.qa}</p>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-          <div className="text-center"><Link href="/portfolio" className="inline-flex px-8 py-4 bg-gradient-to-r from-vare-purple to-vare-pink text-white font-bold text-sm rounded-full hover:opacity-90 hover:shadow-lg hover:shadow-vare-purple/30 transition-all duration-300">View All Case Studies</Link></div>
-        </div>
-      </section>
+      <ServiceCaseStudiesSection
+        heading="Home Services"
+        accentText="Case Studies"
+        fadeClass="hs-fade"
+      />
 
       {/* ─── Connected to Follow-Up ─── */}
       <section className="py-24 sm:py-28 bg-white dark:bg-[#0a0e1a]">

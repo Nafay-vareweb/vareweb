@@ -11,6 +11,7 @@ import {
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import ServiceBlogSection from '../ServiceBlogSection';
+import ServiceCaseStudiesSection from '../ServiceCaseStudiesSection';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -147,36 +148,6 @@ const approachTable: [string, string][] = [
 ];
 
 const processTags = ['Map', 'Build', 'Test', 'Scale'];
-
-const ghlCaseStudies = [
-  {
-    trigger: { tag: 'IN', tagColor: 'bg-vare-purple', title: 'Missed Call', sub: 'Instant Text-Back Sequence' },
-    cat: 'HOME SERVICES · HVAC · DALLAS, TX',
-    name: 'Apex Home Services',
-    stats: [{ value: '+45%', label: 'Booked jobs (all 90 days)' }, { value: '<60s', label: 'Lead response time' }],
-    beforeAfter: 'Before: After-hours calls went to voicemail and were lost. No follow-up system, no pipeline visibility, no review automation. After: Missed Call Text-Back captures every after-hours inquiry, a 5-step SMS sequence converts prospects to booked jobs, and automated review requests fire after every closed service call.',
-    quote: 'We stopped losing after-hours calls to competitors the week this went live. First month, we booked 14 jobs that would have just gone cold.',
-    author: 'Apex Home Services, Dallas, TX',
-  },
-  {
-    trigger: { tag: 'CAL', tagColor: 'bg-vare-pink', title: 'Open House Lead', sub: 'Nurture Sequence' },
-    cat: 'REAL ESTATE · BROKERAGE · TEXAS',
-    name: 'Vanguard Realty Group',
-    stats: [{ value: '3x', label: 'Faster lead response' }, { value: '70+', label: 'Leads nurtured per month' }],
-    beforeAfter: 'Before: Open house leads collected on paper or a clipboard, entered manually into a spreadsheet, followed up sporadically. Most went cold within 72 hours. After: Every lead captured digitally, entered into GHL instantly, and enrolled in a 14-day nurture sequence that runs with no manual input from the agents.',
-    quote: 'Leads from open houses actually get followed up now instead of going cold in a notebook. The pipeline finally shows us where every prospect actually is.',
-    author: 'Vanguard Realty Group, Texas',
-  },
-  {
-    trigger: { tag: 'RMD', tagColor: 'bg-vare-purple-light', title: 'Appointment Booked', sub: 'Reminder Sequence' },
-    cat: 'HEALTHCARE · DENTAL · USA',
-    name: 'Bright Smile Dental Group',
-    stats: [{ value: '-38%', label: 'No-show rate reduction' }, { value: '+22%', label: 'Recall bookings' }],
-    beforeAfter: 'Before: Staff manually called patients to confirm appointments, wrote recall notes on paper charts, and sent requests by hand when time allowed. After: Automated confirmation, 24hr reminder, and 2hr reminder for every appointment. Recall sequences trigger automatically at 6 months. Review requests fire 2 hours post-appointment.',
-    quote: 'Our front desk got 12 hours back per week once the reminder and recall workflows ran themselves. The no-show drop paid for the entire build in under 30 days.',
-    author: 'Bright Smile Dental Group, USA',
-  },
-];
 
 const ghlFaqs = [
   { q: 'What does GoHighLevel automation actually do for a small business?', a: 'GoHighLevel automation handles the repetitive but revenue-critical parts of your sales and follow-up process automatically. When a lead submits a form, GHL responds via SMS or email within seconds without anyone touching their phone. It books appointments, sends reminders, moves leads through your pipeline based on their actual actions, requests reviews after jobs are completed, and tracks everything in one place. The result is consistent, fast follow-up at any scale without adding headcount.' },
@@ -695,71 +666,12 @@ export default function GHLLayout({ service }: { service: ServiceData }) {
         </div>
       </section>
 
-      {/* ─── Results In The Wild ─── */}
-      <section className="py-24 sm:py-28">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="ghl-fade mb-14">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-8">
-              <span className="w-2 h-2 rounded-full bg-vare-purple" />
-              <span className="text-vare-purple">Results In The Wild</span>
-            </span>
-            <h2 className="text-4xl md:text-5xl font-black text-black dark:text-white leading-[1.15] mb-5">
-              Built, Launched,{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light ">and Producing Results</span>
-            </h2>
-            <p className="text-black/60 dark:text-white/60 max-w-2xl text-base leading-relaxed">
-              Real GoHighLevel automation builds across home services, real estate, and healthcare. Not impressions and open rates. Booked jobs, response times, and revenue outcomes that were directly attributable to the automation system going live.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-12">
-            {ghlCaseStudies.map((cs, i) => (
-              <div key={i} className="ghl-fade flex flex-col rounded-2xl bg-white dark:bg-white/[0.02] shadow-sm dark:shadow-none border border-gray-200 dark:border-white/[0.06] overflow-hidden">
-                {/* Trigger card */}
-                <div className="p-5 bg-gray-50 dark:bg-white/[0.02] border-b border-gray-200 dark:border-white/[0.06]">
-                  <div className="flex items-center gap-3">
-                    <div className={`w-9 h-9 rounded-lg ${cs.trigger.tagColor} flex items-center justify-center flex-shrink-0`}>
-                      <span className="text-white text-[8px] font-black">{cs.trigger.tag}</span>
-                    </div>
-                    <div>
-                      <p className="text-black dark:text-white text-sm font-bold">{cs.trigger.title}</p>
-                      <p className="text-black/60 dark:text-white/55 text-xs">{cs.trigger.sub}</p>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Content */}
-                <div className="p-6 flex flex-col flex-1">
-                  <div className="text-xs text-vare-purple uppercase tracking-[0.15em] font-bold mb-2">{cs.cat}</div>
-                  <h3 className="text-black dark:text-white font-bold text-xl mb-6">{cs.name}</h3>
-
-                  <div className="flex items-end gap-6 mb-6">
-                    {cs.stats.map((s, j) => (
-                      <div key={j}>
-                        <div className="text-2xl font-black text-vare-purple leading-none">{s.value}</div>
-                        <div className="text-black/25 dark:text-white/25 text-[10px] mt-1">{s.label}</div>
-                      </div>
-                    ))}
-                  </div>
-
-                  <p className="text-black/55 dark:text-white/50 text-[12px] leading-[1.7] mb-5">{cs.beforeAfter}</p>
-
-                  <div className="mt-auto pt-5 border-t border-gray-100 dark:border-white/[0.05]">
-                    <p className="text-black/60 dark:text-white/60 text-[13px] leading-[1.7]  mb-2">&ldquo;{cs.quote}&rdquo;</p>
-                    <p className="text-black/55 dark:text-white/50 text-xs">- {cs.author}</p>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="ghl-fade text-center">
-            <Link href="/portfolio" className="inline-flex items-center px-8 py-4 bg-gradient-to-r from-vare-purple to-vare-pink text-white font-bold text-sm rounded-full hover:opacity-90 hover:shadow-lg hover:shadow-vare-purple/30 transition-all duration-300">
-              View All Case Studies
-            </Link>
-          </div>
-        </div>
-      </section>
+      <ServiceCaseStudiesSection
+        keywords={['GHL Automation']}
+        heading="GHL & Automation"
+        accentText="Case Studies"
+        fadeClass="ghl-fade"
+      />
 
       {/* ─── Use Cases ─── */}
       <section className="py-24 sm:py-28 bg-gray-50 dark:bg-[#0d1225]/50">

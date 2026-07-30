@@ -12,6 +12,7 @@ import {
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import ServiceBlogSection from '../ServiceBlogSection';
+import ServiceCaseStudiesSection from '../ServiceCaseStudiesSection';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -43,27 +44,6 @@ const stats = [
   { value: '340%', label: 'Avg. Traffic Growth' },
   { value: '92%', label: 'Client Retention' },
   { value: '4.9/5', label: 'Client Satisfaction' },
-];
-
-const caseStudies = [
-  {
-    name: 'GlobalTech Retail Redesign',
-    stats: ['+150%', '+82'],
-    labels: ['Traffic', 'Keywords'],
-    tags: ['WEB DESIGN', 'ECOMMERCE', 'SEO'],
-  },
-  {
-    name: 'Vanguard Realty Listings Portal',
-    stats: ['+185%', '+62'],
-    labels: ['Leads', 'Rankings'],
-    tags: ['REAL ESTATE', 'LOCAL SEO', 'CONTENT'],
-  },
-  {
-    name: 'CareSync Medical Platform',
-    stats: ['+140%', '120+'],
-    labels: ['Visibility', 'Backlinks'],
-    tags: ['HEALTHCARE', 'TECHNICAL', 'AUTHORITY'],
-  },
 ];
 
 export default function SEOLayout({ service }: { service: ServiceData }) {
@@ -460,85 +440,12 @@ export default function SEOLayout({ service }: { service: ServiceData }) {
         </div>
       </section>
 
-      {/* ─── Real Results, Real Revenue ─── */}
-      <section className="py-24 sm:py-28">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Header */}
-          <div className="seo-fade mb-14">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-8">
-              <span className="w-2 h-2 rounded-full bg-vare-purple" />
-              <span className="text-vare-purple">Performance Portfolio</span>
-            </span>
-            <h2 className="text-4xl md:text-5xl font-black text-black dark:text-white  mb-5">
-              Real Results,{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light ">Real Revenue</span>
-            </h2>
-            <p className="text-black/60 dark:text-white/60 max-w-2xl text-base leading-relaxed">
-              A sample of ranking and revenue outcomes delivered across eCommerce, real estate, and healthcare engagements.
-            </p>
-          </div>
-
-          {/* 3 Case Study Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-12">
-            {[
-              {
-                tag: 'ECOMMERCE · SEO',
-                name: 'GlobalTech Retail Redesign',
-                desc: 'Full technical SEO overhaul plus category page rebuild for a multi-category online retailer.',
-                stats: [{ value: '+210%', label: 'Organic Revenue' }, { value: '+95', label: 'Page 1 Keywords' }],
-                quote: 'Our organic channel went from an afterthought to our top revenue driver in under six months.',
-                author: 'GlobalTech Retail Inc.',
-              },
-              {
-                tag: 'REAL ESTATE · LOCAL SEO',
-                name: 'Vanguard Realty Listings Portal',
-                desc: 'Neighborhood-level landing pages and local map-pack strategy across 12 metro markets.',
-                stats: [{ value: '+185%', label: 'Qualified Leads' }, { value: '+62', label: 'Map-Pack Rankings' }],
-                quote: 'We\'re now the top-ranked agency in three of our core neighborhoods.',
-                author: 'Vanguard Realty',
-              },
-              {
-                tag: 'HEALTHCARE · E-E-A-T',
-                name: 'CareSync Medical Platform',
-                desc: 'E-E-A-T content rebuild and provider schema rollout for a HIPAA-compliant telehealth platform.',
-                stats: [{ value: '+160%', label: 'Patient Inquiries' }, { value: '100K+', label: 'Monthly Sessions' }],
-                quote: 'Vareweb understood the compliance constraints and still delivered aggressive growth.',
-                author: 'CareSync Medical',
-              },
-            ].map((cs, i) => (
-              <div key={i} className="seo-fade flex flex-col p-7 rounded-2xl bg-white dark:bg-white/[0.02] shadow-sm dark:shadow-none border border-gray-200 dark:border-white/[0.06]">
-                {/* Tag */}
-                <div className="text-xs text-vare-purple uppercase tracking-[0.15em] font-bold mb-3">{cs.tag}</div>
-                {/* Name */}
-                <h3 className="text-black dark:text-white font-bold text-xl mb-3">{cs.name}</h3>
-                {/* Description */}
-                <p className="text-black/65 dark:text-white/60 text-base leading-[1.7] mb-6">{cs.desc}</p>
-                {/* Stats */}
-                <div className="flex items-end gap-6 mb-6">
-                  {cs.stats.map((s, j) => (
-                    <div key={j}>
-                      <div className="text-2xl font-black text-vare-purple leading-none">{s.value}</div>
-                      <div className="text-black/25 dark:text-white/25 text-[10px] mt-1">{s.label}</div>
-                    </div>
-                  ))}
-                </div>
-                {/* Quote */}
-                <div className="mt-auto pt-5 border-t border-gray-100 dark:border-white/[0.05]">
-                  <p className="text-black/60 dark:text-white/60 text-[13px] leading-[1.7]  mb-2">&ldquo;{cs.quote}&rdquo;</p>
-                  <p className="text-black/55 dark:text-white/50 text-xs">- {cs.author}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* CTA */}
-          <div className="seo-fade text-center">
-            <Link href="/portfolio" className="inline-flex items-center px-8 py-4 bg-gradient-to-r from-vare-purple to-vare-pink text-white font-bold text-sm rounded-full hover:opacity-90 hover:shadow-lg hover:shadow-vare-purple/30 transition-all duration-300">
-              View All Case Studies
-            </Link>
-          </div>
-        </div>
-      </section>
+      <ServiceCaseStudiesSection
+        keywords={['SEO']}
+        heading="Real Results,"
+        accentText="Real Revenue"
+        fadeClass="seo-fade"
+      />
 
       {/* ─── Optimized for Google and the AI Engines ─── */}
       <section className="py-24 sm:py-28 bg-gray-50 dark:bg-[#0d1225]/50">

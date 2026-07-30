@@ -7,6 +7,7 @@ import { ChevronDown, CheckCircle2, Mic, Play, Pause, Square } from 'lucide-reac
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import ServiceBlogSection from '../ServiceBlogSection';
+import ServiceCaseStudiesSection from '../ServiceCaseStudiesSection';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -171,33 +172,6 @@ const integrationGroups = [
   { label: 'Booking', items: ['Calendly', 'Google Calendar', 'Acuity', 'Jane App', 'Cal.com', 'Microsoft Outlook'] },
   { label: 'Helpdesk', items: ['Zendesk', 'Freshdesk', 'Intercom', 'HelpScout', 'ServiceNow'] },
   { label: 'Post-Call', items: ['Twilio SMS', 'GHL Workflows', 'SendGrid', 'Slack', 'Google Reviews API'] },
-];
-
-const voiceCaseStudies = [
-  {
-    cat: 'DENTAL PRACTICE · TEXAS · AI RECEPTIONIST',
-    name: 'Bright Smile Dental Group',
-    stats: [{ value: '+47%', label: 'New patient bookings in 60 days' }, { value: '3.1x', label: 'More Google reviews in 90 days' }],
-    beforeAfter: 'Before: Front desk answered calls when available, sent after-hours calls to voicemail, and asked for reviews sporadically. 34% of after-hours calls resulted in lost new patients. After: Full AI receptionist deployment covering inbound handling, appointment booking, and 60-second post-call review requests via SMS. The practice now books new patients at 10pm without any staff involvement.',
-    quote: 'We were losing new patients every night to voicemail. The AI receptionist fixed that the day it went live. And the reviews started coming in like we\'d never seen before.',
-    author: 'Bright Smile Dental Group, Dallas TX',
-  },
-  {
-    cat: 'HOME SERVICES · HVAC · INBOUND + AFTER-HOURS',
-    name: 'Apex Climate Solutions',
-    stats: [{ value: '+38%', label: 'Service calls booked monthly' }, { value: '$0', label: 'Overtime receptionist cost' }],
-    beforeAfter: 'Before: After-hours HVAC emergencies went to voicemail. High-urgency callers in the DFW summer heat called competitors who answered. After: AI voice agent handling all inbound calls, instantly triaging urgency, booking emergency slots for same-day jobs, and routing non-urgent requests to next-available slots. The highest-value service calls now get answered first every time.',
-    quote: 'We were losing our highest-ticket jobs to whoever happened to pick up the phone. Now we pick up every single time and book the job before the caller thinks to call anyone else.',
-    author: 'Apex Climate Solutions, Dallas TX',
-  },
-  {
-    cat: 'INSURANCE AGENCY · OUTBOUND FOLLOW-UP · USA',
-    name: 'Meridian Insurance Group',
-    stats: [{ value: '4.8x', label: 'Lead follow-up call volume' }, { value: '+29%', label: 'Quote-to-call conversion rate' }],
-    beforeAfter: 'Before: A list of 200 monthly inbound leads getting followed up by two agents. Realistically 40 to 50 calls made per week. Most leads went cold before the first contact. After: An outbound AI voice bot development services build dialing the full lead list within 24 hours of inquiry, qualifying interest and readiness, and transferring hot leads directly to agents. Agents now spend all their time on interested prospects, not dialing cold lists.',
-    quote: 'Our agents used to spend half their time dialing leads who weren\'t ready. The AI handles that qualifying layer and our agents start every call with someone who already said they\'re interested.',
-    author: 'Meridian Insurance Group, USA',
-  },
 ];
 
 const voiceFaqs = [
@@ -1183,55 +1157,11 @@ export default function AIVoiceAgentFullLayout({ service }: { service: ServiceDa
         </div>
       </section>
 
-      {/* ─── Results In The Wild ─── */}
-      <section className="py-24 sm:py-28">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="av-fade mb-14">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-8">
-              <span className="w-2 h-2 rounded-full bg-vare-purple" />
-              <span className="text-vare-purple">Results In The Wild</span>
-            </span>
-            <h2 className="text-4xl md:text-5xl font-black text-black dark:text-white leading-[1.15] mb-5">
-              Custom AI Voice Agents That Produced{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Measurable Business Outcomes</span>
-            </h2>
-            <p className="text-black/60 dark:text-white/60 max-w-2xl text-base leading-relaxed">
-              Not deflection rates and average handle times in a report nobody reads. Real outcomes from real deployments: revenue recovered from after-hours calls, staff hours returned to revenue-generating work, and review velocity that changed local search rankings within 90 days.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-12">
-            {voiceCaseStudies.map((cs, i) => (
-              <div key={i} className="av-fade flex flex-col p-6 rounded-2xl bg-white dark:bg-white/[0.02] shadow-sm dark:shadow-none border border-gray-200 dark:border-white/[0.06]">
-                <div className="text-xs text-vare-purple uppercase tracking-[0.15em] font-bold mb-2">{cs.cat}</div>
-                <h3 className="text-black dark:text-white font-bold text-xl mb-6">{cs.name}</h3>
-
-                <div className="flex items-end gap-6 mb-6">
-                  {cs.stats.map((s, j) => (
-                    <div key={j}>
-                      <div className="text-2xl font-black text-vare-purple leading-none">{s.value}</div>
-                      <div className="text-black/25 dark:text-white/25 text-[10px] mt-1">{s.label}</div>
-                    </div>
-                  ))}
-                </div>
-
-                <p className="text-black/55 dark:text-white/50 text-[12px] leading-[1.7] mb-5">{cs.beforeAfter}</p>
-
-                <div className="mt-auto pt-5 border-t border-gray-100 dark:border-white/[0.05]">
-                  <p className="text-black/60 dark:text-white/60 text-[13px] leading-[1.7] mb-2">&ldquo;{cs.quote}&rdquo;</p>
-                  <p className="text-black/55 dark:text-white/50 text-xs">- {cs.author}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="av-fade text-center">
-            <Link href="/portfolio" className="inline-flex items-center px-8 py-4 bg-gradient-to-r from-vare-purple to-vare-purple-light text-white font-bold text-sm rounded-full hover:opacity-90 hover:shadow-lg hover:shadow-vare-purple/30 transition-all duration-300">
-              View All Case Studies
-            </Link>
-          </div>
-        </div>
-      </section>
+      <ServiceCaseStudiesSection
+        heading="AI Voice Agent"
+        accentText="Case Studies"
+        fadeClass="av-fade"
+      />
 
       {/* ─── Conversational AI Demo (embedded voice widget + its own blog section) ─── */}
       <VoiceDemoWidget service={service} />

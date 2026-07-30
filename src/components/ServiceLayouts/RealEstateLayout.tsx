@@ -7,6 +7,7 @@ import { CheckCircle, ChevronDown, Search, MapPin, Home, Star, TrendingUp, Users
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import ServiceBlogSection from '../ServiceBlogSection';
+import ServiceCaseStudiesSection from '../ServiceCaseStudiesSection';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -339,47 +340,13 @@ export default function RealEstateLayout({ service }: { service: ServiceData }) 
         </div>
       </section>
 
-      {/* ─── Results In The Wild ─── */}
-      <section className="py-24 sm:py-28 bg-white dark:bg-[#0a0e1a]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="re-fade mb-12 max-w-2xl">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
-              <span className="w-2 h-2 rounded-full bg-vare-pink" /><span className="text-vare-pink">Results In The Wild</span>
-            </span>
-            <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">Real Markets.{' '}<span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Real Showings.</span></h2>
-            <p className="text-black dark:text-white/60 mt-4">A sample of real estate SEO engagements across individual agents, brokerages, and property management clients. All numbers are post-engagement, measured against verified baselines before the work started.</p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
-            {[
-              {mock:{rank:'1',name:'Vanguard Realty Group',sub:'Was #19 in map pack',bc:'bg-emerald-500/10 text-emerald-500'},tag:'Brokerage · Multi-Agent',client:'Vanguard Realty Group',s1:'+220%',s1l:'Organic Lead Volume',s2:'3x',s2l:'Map-Pack Rankings',q:'"We\'re now the top-ranked brokerage in three of our core neighborhoods."',qa:'Vanguard Realty Group'},
-              {mock:{rank:'2',name:'AirDXB Properties',sub:'Was unranked locally',bc:'bg-vare-purple/10 text-vare-purple'},tag:'Property Management · Dubai',client:'AirDXB',s1:'+150%',s1l:'Rental Inquiry Volume',s2:'4.8',s2l:'Avg. Tendev Rating',q:'"Our rental inquiries finally match the quality of the properties we manage."',qa:'AirDXB Properties'},
-              {mock:{rank:'1',name:'Sandy Beach Residences',sub:'Was page 6+',bc:'bg-emerald-500/10 text-emerald-500'},tag:'New Construction · Resort',client:'Sandy Beach Resort',s1:'+90%',s1l:'Pre-Sale Lead Inquiries',s2:'#1',s2l:'Core Community Keyword',q:'"We were ranking for the community name before a single unit was finished."',qa:'Sandy Beach Residences'},
-            ].map((cs,i) => (
-              <div key={i} className="re-fade rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02] overflow-hidden">
-                <div className="p-5 border-b border-gray-200 dark:border-white/[0.06] bg-gradient-to-br from-gray-100 to-gray-50 dark:from-white/[0.03] dark:to-transparent">
-                  <div className="rounded-xl border border-gray-200 dark:border-white/[0.06] bg-white dark:bg-white/[0.02] p-4 flex items-center gap-3">
-                    <div className="w-7 h-7 rounded-full bg-vare-purple text-white flex items-center justify-center text-xs font-black">{cs.mock.rank}</div>
-                    <div><p className="text-black dark:text-white text-sm font-bold">{cs.mock.name}</p><p className="text-black/55 dark:text-white/50 text-xs">{cs.mock.sub}</p></div>
-                  </div>
-                </div>
-                <div className="p-5">
-                  <span className="text-vare-purple text-xs font-bold uppercase tracking-[0.15em]">{cs.tag}</span>
-                  <h3 className="text-black dark:text-white font-bold text-base mt-1 mb-4">{cs.client}</h3>
-                  <div className="flex gap-6 mb-4">
-                    <div><span className="text-vare-purple text-xl font-black">{cs.s1}</span><p className="text-black/55 dark:text-white/50 text-xs mt-0.5">{cs.s1l}</p></div>
-                    <div><span className="text-vare-purple text-xl font-black">{cs.s2}</span><p className="text-black/55 dark:text-white/50 text-xs mt-0.5">{cs.s2l}</p></div>
-                  </div>
-                  <div className="pt-4 border-t border-gray-100 dark:border-white/[0.04]">
-                    <p className="text-black/60 dark:text-white/55 text-[13px]  leading-[1.6]">{cs.q}</p>
-                    <p className="text-black/55 dark:text-white/45 text-xs mt-2">- {cs.qa}</p>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-          <div className="text-center"><Link href="/portfolio" className="inline-flex px-8 py-4 bg-gradient-to-r from-vare-purple to-vare-pink text-white font-bold text-sm rounded-full hover:opacity-90 hover:shadow-lg hover:shadow-vare-purple/30 transition-all duration-300">View All Case Studies</Link></div>
-        </div>
-      </section>
+      <ServiceCaseStudiesSection
+        keywords={['real estate', 'realty']}
+        heading="Real Estate"
+        accentText="Case Studies"
+        fadeClass="re-fade"
+        className="bg-gray-50 dark:bg-[#0d1225]/50"
+      />
 
       {/* ─── Optimized for Search & AI ─── */}
       <section className="py-24 sm:py-28 bg-gray-50 dark:bg-[#0d1225]/50">
