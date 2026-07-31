@@ -477,11 +477,11 @@ export default function SehatDoorCaseStudy() {
             <div className="h-px flex-1 bg-gray-200 dark:bg-white/[0.06]" />
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-            <Link href="/portfolio/solstice-dental" className="group block rounded-2xl border border-gray-200 dark:border-white/[0.08] bg-white dark:bg-white/[0.02] p-8 hover:border-vare-purple/40 hover:shadow-xl hover:shadow-vare-purple/[0.06] transition-all duration-300">
+            <Link href="/portfolio/josie-owusu-realty-seo" className="group block rounded-2xl border border-gray-200 dark:border-white/[0.08] bg-white dark:bg-white/[0.02] p-8 hover:border-vare-purple/40 hover:shadow-xl hover:shadow-vare-purple/[0.06] transition-all duration-300">
               <div className="w-full h-1 rounded-full bg-gradient-to-r from-vare-purple to-vare-pink mb-7" />
               <span className="text-vare-purple text-[11px] font-black uppercase tracking-[0.2em]">SEO</span>
-              <h3 className="text-black dark:text-white font-black text-[22px] mt-2 mb-2 group-hover:text-vare-purple transition-colors">Solstice Dental</h3>
-              <p className="text-black/50 dark:text-white/45 text-[14px] mb-7 leading-relaxed">From page 3 to #1 in eight months. 312% organic traffic growth and 185% more new patient inquiries.</p>
+              <h3 className="text-black dark:text-white font-black text-[22px] mt-2 mb-2 group-hover:text-vare-purple transition-colors">Josie Owusu Realty</h3>
+              <p className="text-black/50 dark:text-white/45 text-[14px] mb-7 leading-relaxed">From a thin brochure site to a 250-page real estate search roadmap, with 42 tracked keyword gains.</p>
               <span className="inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-vare-purple to-vare-pink text-white text-sm font-bold rounded-full group-hover:opacity-90 group-hover:shadow-lg group-hover:shadow-vare-purple/30 transition-all duration-300">
                 View Case Study <ArrowRight className="w-4 h-4" />
               </span>
