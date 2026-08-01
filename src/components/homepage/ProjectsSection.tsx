@@ -1,5 +1,6 @@
 'use client';
 import Link from 'next/link';
+import Image from 'next/image';
 import { useMemo, useState } from 'react';
 import { portfolioItems } from '@/app/portfolio/data';
 
@@ -66,10 +67,12 @@ export default function ProjectsSection() {
                   <div className={`relative h-48 overflow-hidden ${!img ? `bg-gradient-to-br ${item.gradient}` : ''}`}>
                     {img ? (
                       <>
-                        <img
+                        <Image
                           src={img}
                           alt={item.title}
-                          className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                          fill
+                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                          className="object-cover transition-transform duration-500 group-hover:scale-105"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-black/25" />
                       </>

@@ -246,6 +246,13 @@ export default function PrivacyPage() {
         {/* Content */}
         <section ref={contentRef} className="flex-1 py-16 md:py-24 bg-white dark:bg-[#0a0612]">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            {/* Legal Entity Notice */}
+            <div className="glass-card rounded-2xl p-6 sm:p-8 mb-8 border-l-4 border-vare-purple">
+              <p className="text-black dark:text-white/80 text-[15px] leading-relaxed">
+                <strong className="text-black dark:text-white">VrdApps LLC</strong>, a Wyoming limited liability company (hereinafter referred to as &ldquo;Vareweb&rdquo;), is the entity that owns and operates this website and provides the services described in this Privacy Policy.
+              </p>
+            </div>
+
             {/* Table of Contents */}
             <div className="glass-card rounded-2xl p-6 sm:p-8 mb-12">
               <h2 className="text-lg font-bold text-black dark:text-white mb-4 flex items-center gap-2">
