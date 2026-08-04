@@ -289,7 +289,7 @@ function ContactContent() {
     });
     if (result.ok) {
       setBookingSuccess(true);
-      router.push('/thank-you');
+      router.push('/thank-you?source=booking');
     } else {
       alert(result.error ?? 'Failed to book appointment. Please try again.');
     }
@@ -379,7 +379,7 @@ function ContactContent() {
     const result = await submitContactForm(data);
     if (result.ok) {
       setSent(true);
-      router.push('/thank-you');
+      router.push('/thank-you?source=contact');
     } else {
       alert(result.error ?? 'Something went wrong. Please try again.');
     }

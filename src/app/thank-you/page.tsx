@@ -1,12 +1,35 @@
 'use client';
 
+import { Suspense, useEffect } from 'react';
 import Link from 'next/link';
+import { useSearchParams } from 'next/navigation';
 import { ArrowLeft, CheckCircle2, Home } from 'lucide-react';
 import Navigation from '@/components/Navigation';
+import { fbqTrack } from '@/lib/fbpixel';
+
+const sourceToContentName: Record<string, string> = {
+  contact: 'Contact Form',
+  booking: 'Appointment Booking',
+  careers: 'Job Application',
+};
+
+function ThankYouTracking() {
+  const searchParams = useSearchParams();
+
+  useEffect(() => {
+    const source = searchParams.get('source') ?? '';
+    fbqTrack('Lead', { content_name: sourceToContentName[source] ?? 'Form Submission' });
+  }, [searchParams]);
+
+  return null;
+}
 
 export default function ThankYouPage() {
   return (
     <>
+      <Suspense fallback={null}>
+        <ThankYouTracking />
+      </Suspense>
       <Navigation />
       <div className="relative min-h-screen bg-white dark:bg-[#0a0612] flex items-center justify-center overflow-hidden">
         {/* Background Effects */}

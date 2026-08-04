@@ -7,6 +7,7 @@ import { ThemeProvider } from "@/components/theme-provider";
 import CustomCursor from "@/components/CustomCursor";
 import Footer from "@/components/Footer";
 import ScrollToTop from "@/components/ScrollToTop";
+import FacebookPixel from "@/components/FacebookPixel";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -308,6 +309,8 @@ export default function RootLayout({
         className={`${inter.variable} ${jetbrainsMono.variable} antialiased bg-background text-foreground`}
         suppressHydrationWarning
       >
+        <FacebookPixel />
+
         <ThemeProvider
           attribute="class"
           defaultTheme="light"

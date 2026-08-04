@@ -8,6 +8,7 @@ import { Mail, Instagram, Linkedin, Facebook, X, Send, Phone, MapPin } from 'luc
 import { Input } from '@/components/ui/input'
 import { toast } from 'sonner'
 import { submitNewsletterForm } from '@/lib/formHandlers'
+import { fbqTrack } from '@/lib/fbpixel'
 
 export default function Footer() {
   const pathname = usePathname()
@@ -37,6 +38,7 @@ export default function Footer() {
     const result = await submitNewsletterForm({ email })
     if (result.ok) {
       toast.success('Successfully subscribed to our newsletter!')
+      fbqTrack('Subscribe', { content_name: 'Newsletter Signup' })
       setEmail('')
     } else {
       toast.error(result.error ?? 'Failed to subscribe. Please try again.')

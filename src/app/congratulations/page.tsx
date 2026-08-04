@@ -2,11 +2,16 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { CheckCircle2, ArrowRight, Sparkles, Star, Rocket, Zap } from 'lucide-react';
+import { fbqTrack } from '@/lib/fbpixel';
 
 export default function CongratulationsPage() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [mounted, setMounted] = useState(false);
   useEffect(() => { setMounted(true); }, []);
+
+  useEffect(() => {
+    fbqTrack('Lead', { content_name: '30% Discount Promo' });
+  }, []);
 
   useEffect(() => {
     if (!mounted) return;

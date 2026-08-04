@@ -4,6 +4,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Send, ChevronDown } from 'lucide-react';
 import { submitMockupForm } from '@/lib/formHandlers';
+import { fbqTrack } from '@/lib/fbpixel';
 gsap.registerPlugin(ScrollTrigger);
 
 export default function MockupDesignPage() {
@@ -53,6 +54,7 @@ export default function MockupDesignPage() {
     const result = await submitMockupForm(formData);
     if (result.ok) {
       setSubmitted(true);
+      fbqTrack('Lead', { content_name: 'Free Mockup Request' });
       setFormData({
         businessDescription: '',
         websitePurpose: [],

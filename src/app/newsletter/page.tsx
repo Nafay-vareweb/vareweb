@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { submitNewsletterForm } from "@/lib/formHandlers";
+import { fbqTrack } from "@/lib/fbpixel";
 
 export default function NewsletterPage() {
   const [email, setEmail] = useState("");
@@ -22,6 +23,7 @@ export default function NewsletterPage() {
     const result = await submitNewsletterForm({ email });
     if (result.ok) {
       toast.success("You're subscribed! Welcome to the Vareweb newsletter.");
+      fbqTrack('Subscribe', { content_name: 'Newsletter Signup' });
       setEmail("");
     } else {
       toast.error(result.error ?? "Something went wrong. Please try again.");
