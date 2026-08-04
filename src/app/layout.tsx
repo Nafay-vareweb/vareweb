@@ -143,13 +143,7 @@ const organizationSchema = {
   openingHoursSpecification: [
     {
       "@type": "OpeningHoursSpecification",
-      dayOfWeek: [
-        "Monday",
-        "Tuesday",
-        "Wednesday",
-        "Thursday",
-        "Friday",
-      ],
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
       opens: "09:00",
       closes: "18:00",
     },
@@ -257,8 +251,7 @@ const websiteSchema = {
     "@type": "SearchAction",
     target: {
       "@type": "EntryPoint",
-      urlTemplate:
-        "https://vareweb.com/blogs?search={search_term_string}",
+      urlTemplate: "https://vareweb.com/blogs?search={search_term_string}",
     },
     "query-input": "required name=search_term_string",
   },
@@ -272,21 +265,22 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        <meta
+          name="facebook-domain-verification"
+          content="3ilf8my47etxos75yban30gamj9qxw"
+        />
+
         <link
           rel="preconnect"
           href="https://fonts.gstatic.com"
           crossOrigin="anonymous"
         />
 
-        <link
-          rel="dns-prefetch"
-          href="https://widgets.leadconnectorhq.com"
-        />
+        <link rel="dns-prefetch" href="https://widgets.leadconnectorhq.com" />
 
         <script
           dangerouslySetInnerHTML={{
-            __html:
-              "document.documentElement.classList.add('js-ready')",
+            __html: "document.documentElement.classList.add('js-ready')",
           }}
         />
 
