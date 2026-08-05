@@ -15,9 +15,9 @@ import {
 
 gsap.registerPlugin(ScrollTrigger);
 
-const serviceCategories = ['All', 'Design', 'Web Development', 'Digital Marketing', 'AI & Automation'];
+export const serviceCategories = ['All', 'Design', 'Web Development', 'Digital Marketing', 'AI & Automation'];
 
-const services = [
+export const services = [
   {
     icon: Monitor,
     title: 'Custom Web Design',
@@ -69,7 +69,7 @@ const services = [
   {
     icon: Palette,
     title: 'UX/UI Design',
-    slug: 'ux-ui-design',
+    slug: 'ui-ux-design',
     category: 'Design',
     desc: 'Our UX/UI design process is rooted in research and user psychology. We create intuitive interfaces that delight users, reduce friction, and guide visitors seamlessly toward conversion points.',
     desc2: 'We combine beautiful aesthetics with data-driven design decisions to maximize your digital impact.',
@@ -133,7 +133,7 @@ const services = [
   {
     icon: MessageSquare,
     title: 'AI Chatbot Development',
-    slug: 'ai-chat-bot',
+    slug: 'ai-chatbot-development',
     category: 'AI & Automation',
     desc: 'Custom AI chatbot development services that answer, qualify, and convert website visitors - from a single-site FAQ bot to a full enterprise deployment with CRM and helpdesk integration.',
     desc2: 'Trained on your actual business content, deployed across every channel your customers already use.',
@@ -150,7 +150,7 @@ const services = [
   {
     icon: Mic,
     title: 'AI Voice Agent Development',
-    slug: 'ai-voice-agent',
+    slug: 'ai-voice-agent-development',
     category: 'AI & Automation',
     desc: 'Custom AI voice agents that answer every call, book appointments, and run as your 24/7 AI receptionist - inbound, outbound, and everything in between.',
     desc2: 'Telephony and CRM integration live from day one, so the agent takes action, not just answers.',
@@ -247,7 +247,7 @@ const services = [
   {
     icon: Wrench,
     title: 'Home Services SEO',
-    slug: 'home-services-seo',
+    slug: 'seo-for-home-services',
     category: 'Digital Marketing',
     desc: 'Local SEO for HVAC, plumbing, and roofing companies built around how homeowners actually search - "emergency plumber near me," not "plumbing services." We get the phone ringing.',
     desc2: 'Map-pack visibility, service area pages, seasonal content calendars, and call-tied reporting that shows booked jobs, not just rankings.',

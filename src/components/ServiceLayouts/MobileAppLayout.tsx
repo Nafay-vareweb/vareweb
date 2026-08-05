@@ -10,6 +10,7 @@ import {
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import ServiceBlogSection from '../ServiceBlogSection';
+import ServiceCaseStudiesSection from '../ServiceCaseStudiesSection';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -398,74 +399,12 @@ export default function MobileAppLayout({ service }: { service: ServiceData }) {
         </div>
       </section>
 
-      {/* ─── Results In The Wild ─── */}
-      <section className="py-24 sm:py-28">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="ma-fade mb-14">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-8">
-              <span className="w-2 h-2 rounded-full bg-vare-purple" />
-              <span className="text-vare-purple">Results In The Wild</span>
-            </span>
-            <h2 className="text-4xl md:text-5xl font-black text-black dark:text-white leading-[1.15] mb-5">
-              Built, Shipped,{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light ">and Downloaded</span>
-            </h2>
-            <p className="text-black/60 dark:text-white/60 max-w-2xl text-base">A sample of mobile app engagements across eCommerce, healthcare, and hospitality clients.</p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-12">
-            {[
-              {
-                cat: 'ECOMMERCE · iOS + ANDROID',
-                name: 'GlobalTech Retail',
-                stats: [{ v: '120K+', l: 'Downloads' }, { v: '4.8★', l: 'Store Rating' }],
-                quote: 'Mobile is now our highest-retention sales channel, by a wide margin.',
-                author: 'GlobalTech Retail Inc.',
-              },
-              {
-                cat: 'HEALTHCARE · CROSS-PLATFORM',
-                name: 'CareSync Medical',
-                stats: [{ v: '85K+', l: 'Active Patients' }, { v: '4.6★', l: 'Store Rating' }],
-                quote: 'Patients book and manage appointments without ever calling the front desk now.',
-                author: 'CareSync Medical',
-              },
-              {
-                cat: 'HOSPITALITY · iOS NATIVE',
-                name: 'Epicurean Group',
-                stats: [{ v: '+65%', l: 'Repeat Reservations' }, { v: '4.9★', l: 'Store Rating' }],
-                quote: 'Our loyalty program finally lives somewhere customers actually open.',
-                author: 'Epicurean Group',
-              },
-            ].map((cs, i) => (
-              <div key={i} className="ma-fade flex flex-col rounded-2xl bg-white dark:bg-white/[0.02] shadow-sm dark:shadow-none border border-gray-200 dark:border-white/[0.06] overflow-hidden">
-                <div className="p-6 bg-gray-50 dark:bg-white/[0.02] border-b border-gray-200 dark:border-white/[0.06] flex items-center justify-center h-36">
-                  <div className="w-16 h-28 rounded-2xl bg-gray-200 dark:bg-white/[0.06] border border-gray-300 dark:border-white/[0.08] flex items-center justify-center">
-                    <Smartphone className="w-6 h-6 text-black/15 dark:text-white/15" />
-                  </div>
-                </div>
-                <div className="p-6 flex flex-col flex-1">
-                  <div className="text-xs text-vare-purple uppercase tracking-[0.15em] font-bold mb-2">{cs.cat}</div>
-                  <h3 className="text-black dark:text-white font-bold text-xl mb-6">{cs.name}</h3>
-                  <div className="flex items-end gap-6 mb-6">
-                    {cs.stats.map((s, j) => (
-                      <div key={j}>
-                        <div className="text-2xl font-black text-vare-purple leading-none">{s.v}</div>
-                        <div className="text-black/25 dark:text-white/25 text-[10px] mt-1">{s.l}</div>
-                      </div>
-                    ))}
-                  </div>
-                  <div className="mt-auto pt-5 border-t border-gray-100 dark:border-white/[0.05]">
-                    <p className="text-black/60 dark:text-white/60 text-[13px] leading-[1.7]  mb-2">&ldquo;{cs.quote}&rdquo;</p>
-                    <p className="text-black/55 dark:text-white/50 text-xs">- {cs.author}</p>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-          <div className="ma-fade text-center">
-            <Link href="/portfolio" className="inline-flex items-center px-8 py-4 bg-gradient-to-r from-vare-purple to-vare-pink text-white font-bold text-sm rounded-full hover:opacity-90 hover:shadow-lg hover:shadow-vare-purple/30 transition-all duration-300">View All Case Studies</Link>
-          </div>
-        </div>
-      </section>
+      <ServiceCaseStudiesSection
+        heading="App Development"
+        accentText="Case Studies"
+        fadeClass="ma-fade"
+        className="bg-gray-50 dark:bg-[#0d1225]/50"
+      />
 
       {/* ─── Connected To Growth ─── */}
       <section className="py-24 sm:py-28 bg-gray-50 dark:bg-[#0d1225]/50">

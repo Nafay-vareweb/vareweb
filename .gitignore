@@ -53,8 +53,3 @@ server.log
 # Skills directory
 /skills/
 /src/generated/prisma
-
-# user-uploaded images: served by src/app/uploads/[...path]/route.ts from
-# outside public/ (see src/lib/server/uploadsDir.ts) so deploys never touch
-# them. This is only the local-dev fallback location.
-/uploads-storage

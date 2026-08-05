@@ -7,6 +7,7 @@ import { CheckCircle, MapPin, ArrowUp } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import ServiceBlogSection from '../ServiceBlogSection';
+import ServiceCaseStudiesSection from '../ServiceCaseStudiesSection';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -438,47 +439,12 @@ export default function LocalSEOLayout({ service }: { service: ServiceData }) {
         </div>
       </section>
 
-      {/* ─── Results In The Wild ─── */}
-      <section className="py-24 sm:py-28 bg-white dark:bg-[#0a0e1a]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="ls-fade mb-12 max-w-2xl">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
-              <span className="w-2 h-2 rounded-full bg-vare-pink" /><span className="text-vare-pink">Results In The Wild</span>
-            </span>
-            <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">Real Neighborhoods. <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Real Foot Traffic.</span></h2>
-            <p className="text-black/60 dark:text-white/60 mt-4">A sample of local SEO engagements across med spa, dental, and home services clients - single-location and multi-location. All numbers are post-engagement, measured against verified pre-engagement baselines.</p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
-            {[
-              {mock:{name:'Spoken Med Spa',sub:'Was Unranked Locally',badge:'1'},tag:'MED SPA · SINGLE LOCATION',client:'Spoken Med Spa',s1:'+195%',s1l:'Map Pack Impressions',s2:'4.9',s2l:'Avg. Review Rating',q:'"We finally show up for searches happening two blocks from our door."',qa:'Spoken Med Spa'},
-              {mock:{name:'Bright Smile Dental Group',sub:'Was #18 Locally',badge:'1'},tag:'DENTAL · MULTI LOCATION',client:'Bright Smile Dental Group',s1:'+185%',s1l:'New Patient Inquiries',s2:'98%',s2l:'NAP Consistency Score',q:'"Every location finally ranks on its own instead of just our main office."',qa:'Bright Smile Dental Group'},
-              {mock:{name:'Apex Home Services',sub:'Was Unranked Locally',badge:'1'},tag:'HOME SERVICES · SERVICE AREA',client:'Apex Home Services',s1:'+45%',s1l:'Booked Jobs',s2:'3x',s2l:'Map Pack Indexes',q:'"Our Google Business Profile actually works for us now instead of just existing."',qa:'Apex Home Services'},
-            ].map((cs,i) => (
-              <div key={i} className="ls-fade rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02] overflow-hidden">
-                <div className="p-5 border-b border-gray-200 dark:border-white/[0.06] bg-gradient-to-br from-gray-100 to-gray-50 dark:from-white/[0.03] dark:to-transparent">
-                  <div className="rounded-xl border border-gray-200 dark:border-white/[0.06] bg-white dark:bg-white/[0.02] p-4 flex items-center gap-3">
-                    <div className="w-7 h-7 rounded-full bg-vare-purple text-white flex items-center justify-center text-xs font-black">{cs.mock.badge}</div>
-                    <div><p className="text-black dark:text-white text-sm font-bold">{cs.mock.name}</p><p className="text-black/55 dark:text-white/50 text-xs">{cs.mock.sub}</p></div>
-                  </div>
-                </div>
-                <div className="p-5">
-                  <span className="text-vare-purple text-xs font-bold uppercase tracking-[0.15em]">{cs.tag}</span>
-                  <h3 className="text-black dark:text-white font-bold text-base mt-1 mb-4">{cs.client}</h3>
-                  <div className="flex gap-6 mb-4">
-                    <div><span className="text-vare-purple text-xl font-black">{cs.s1}</span><p className="text-black/55 dark:text-white/50 text-xs mt-0.5">{cs.s1l}</p></div>
-                    <div><span className="text-vare-purple text-xl font-black">{cs.s2}</span><p className="text-black/55 dark:text-white/50 text-xs mt-0.5">{cs.s2l}</p></div>
-                  </div>
-                  <div className="pt-4 border-t border-gray-100 dark:border-white/[0.04]">
-                    <p className="text-black/60 dark:text-white/55 text-[13px] italic leading-[1.6]">{cs.q}</p>
-                    <p className="text-black/55 dark:text-white/45 text-xs mt-2">- {cs.qa}</p>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-          <div className="text-center"><Link href="/portfolio" className="inline-flex px-8 py-4 bg-gradient-to-r from-vare-purple to-vare-pink text-white font-bold text-sm rounded-full hover:opacity-90 hover:shadow-lg hover:shadow-vare-purple/30 transition-all duration-300">View All Case Studies</Link></div>
-        </div>
-      </section>
+      <ServiceCaseStudiesSection
+        keywords={['SEO']}
+        heading="Local SEO"
+        accentText="Case Studies"
+        fadeClass="ls-fade"
+      />
 
       {/* ─── Local Visibility Extends Into AI Assistants ─── */}
       <section className="py-24 sm:py-28 bg-gray-50 dark:bg-[#0d1225]/50">

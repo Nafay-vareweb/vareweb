@@ -7,6 +7,7 @@ import { ChevronDown, CheckCircle2 } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import ServiceBlogSection from '../ServiceBlogSection';
+import ServiceCaseStudiesSection from '../ServiceCaseStudiesSection';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -163,33 +164,6 @@ const integrationGroups = [
   { label: 'eCommerce', items: ['Shopify', 'WooCommerce', 'BigCommerce', 'Stripe', 'Magento'] },
   { label: 'Channels', items: ['Webchat', 'WhatsApp', 'SMS / Twilio', 'Facebook Messenger', 'Telegram', 'Slack'] },
   { label: 'AI Models', items: ['OpenAI GPT-4', 'Anthropic Claude', 'Dialogflow', 'Rasa'] },
-];
-
-const aiCaseStudies = [
-  {
-    cat: 'ECOMMERCE · APPAREL · USA',
-    name: 'Foundry Clothing Co.',
-    stats: [{ value: '74%', label: 'Support queries resolved by bot' }, { value: '+31%', label: 'Conversion on bot-assisted visits' }],
-    beforeAfter: 'Before: 3 support staff managing 400+ tickets per week, 60% of them return status and sizing questions. After: A custom AI chatbot trained on their product catalog, return policy, and order management API handles 74% of incoming queries automatically. Support staff now focus on complex cases and VIP customers, not sizing charts.',
-    quote: 'Our support team was burning out answering the same ten questions every day. The bot took those ten questions off the table entirely.',
-    author: 'Foundry Clothing Co., USA',
-  },
-  {
-    cat: 'HEALTHCARE · MED SPA · TEXAS',
-    name: 'Lumina Med Spa',
-    stats: [{ value: '3.2x', label: 'Consultation bookings from website' }, { value: '67%', label: 'After-hours bookings captured' }],
-    beforeAfter: 'Before: Website traffic was strong but booking conversion was low. Visitors had treatment questions the static FAQ could not answer accurately, so they left without booking. After: A conversational AI chatbot trained on their full treatment menu, pricing FAQs, and candidacy questions. Integrated with their booking system. 67% of new consultation bookings now happen between 8pm and 9am.',
-    quote: 'We were getting traffic but losing people before they booked. The chatbot answered the question that was standing between them and the appointment.',
-    author: 'Lumina Med Spa, Dallas TX',
-  },
-  {
-    cat: 'SAAS · B2B · USA',
-    name: 'Stackwise Analytics',
-    stats: [{ value: '+48%', label: 'Trial-to-demo conversion rate' }, { value: '12h', label: 'Weekly support hours recovered' }],
-    beforeAfter: 'Before: Trial users hitting onboarding friction emailed support or churned silently. Demo requests came through a generic contact form with 24 to 48 hour response times. After: An enterprise AI chatbot development service build covering trial onboarding support, in-app FAQ handling, and a lead qualification flow that books demos directly with the right sales rep based on company size and use case.',
-    quote: 'The bot qualifies inbound demo requests better than our SDR form did. People arrive on the call already understanding what we do and why it fits their stack.',
-    author: 'Stackwise Analytics, USA',
-  },
 ];
 
 const aiFaqs = [
@@ -853,55 +827,11 @@ export default function AIChatBotFullLayout({ service }: { service: ServiceData 
         </div>
       </section>
 
-      {/* ─── Results In The Wild ─── */}
-      <section className="py-24 sm:py-28">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="ai-fade mb-14">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-8">
-              <span className="w-2 h-2 rounded-full bg-vare-purple" />
-              <span className="text-vare-purple">Results In The Wild</span>
-            </span>
-            <h2 className="text-4xl md:text-5xl font-black text-black dark:text-white leading-[1.15] mb-5">
-              Custom AI Chatbot Development Services That{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light ">Produced Real Business Outcomes</span>
-            </h2>
-            <p className="text-black/60 dark:text-white/60 max-w-2xl text-base leading-relaxed">
-              Not session counts and deflection rates in a dashboard that nobody acts on. Real outcomes: support hours recovered, leads captured, booking rates improved, and revenue attributed to conversations the bot handled alone.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-12">
-            {aiCaseStudies.map((cs, i) => (
-              <div key={i} className="ai-fade flex flex-col p-6 rounded-2xl bg-white dark:bg-white/[0.02] shadow-sm dark:shadow-none border border-gray-200 dark:border-white/[0.06]">
-                <div className="text-xs text-vare-purple uppercase tracking-[0.15em] font-bold mb-2">{cs.cat}</div>
-                <h3 className="text-black dark:text-white font-bold text-xl mb-6">{cs.name}</h3>
-
-                <div className="flex items-end gap-6 mb-6">
-                  {cs.stats.map((s, j) => (
-                    <div key={j}>
-                      <div className="text-2xl font-black text-vare-purple leading-none">{s.value}</div>
-                      <div className="text-black/25 dark:text-white/25 text-[10px] mt-1">{s.label}</div>
-                    </div>
-                  ))}
-                </div>
-
-                <p className="text-black/55 dark:text-white/50 text-[12px] leading-[1.7] mb-5">{cs.beforeAfter}</p>
-
-                <div className="mt-auto pt-5 border-t border-gray-100 dark:border-white/[0.05]">
-                  <p className="text-black/60 dark:text-white/60 text-[13px] leading-[1.7] mb-2">&ldquo;{cs.quote}&rdquo;</p>
-                  <p className="text-black/55 dark:text-white/50 text-xs">- {cs.author}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="ai-fade text-center">
-            <Link href="/portfolio" className="inline-flex items-center px-8 py-4 bg-gradient-to-r from-vare-purple to-vare-pink text-white font-bold text-sm rounded-full hover:opacity-90 hover:shadow-lg hover:shadow-vare-purple/30 transition-all duration-300">
-              View All Case Studies
-            </Link>
-          </div>
-        </div>
-      </section>
+      <ServiceCaseStudiesSection
+        heading="AI & Automation"
+        accentText="Case Studies"
+        fadeClass="ai-fade"
+      />
 
       {/* ─── Conversational AI Demo (embedded widget + its own blog section) ─── */}
       <ChatDemoWidget service={service} />

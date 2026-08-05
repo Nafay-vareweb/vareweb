@@ -7,6 +7,7 @@ import { CheckCircle, ShoppingCart, Zap, Layers, Package, Truck, Star, Heart, Mi
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import ServiceBlogSection from '../ServiceBlogSection';
+import ServiceCaseStudiesSection from '../ServiceCaseStudiesSection';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -497,44 +498,13 @@ export default function EcommerceLayout({ service }: { service: ServiceData }) {
         </div>
       </section>
 
-      {/* ─── Results In The Wild ─── */}
-      <section className="py-24 sm:py-28 bg-gray-50 dark:bg-[#0d1225]/50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="ec-fade mb-12 max-w-2xl">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
-              <span className="w-2 h-2 rounded-full bg-vare-pink" /><span className="text-vare-pink">Results In The Wild</span>
-            </span>
-            <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">Real Stores. Real Revenue. <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Across Shopify and WooCommerce.</span></h2>
-            <p className="text-black dark:text-white/60 mt-4">Work from our ecommerce web design services team across fashion, home goods, and B2B clients - built on both Shopify and WordPress/WooCommerce. All numbers are post-launch, measured against verified pre-launch baselines.</p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
-            {[
-              {tag:'DTC Fashion · Shopify',client:'GlobalTech Retail',s1:'+210%',s1l:'Online Revenue',s2:'1.1s',s2l:'Avg. Load Time',q:'"The new store finally loads as fast as it converts."',qa:'GlobalTech Retail Inc.'},
-              {tag:'Home Goods · WooCommerce',client:'Egyptian Bedding Store',s1:'+140%',s1l:'Organic Revenue',s2:'+96',s2l:'Page 1 Keywords',q:'"Our buying guides now show up in AI answers, not just Google."',qa:'Egyptian Bedding Store'},
-              {tag:'Outerwear · Shopify',client:'JacketsHive',s1:'+95%',s1l:'Peak Season Revenue',s2:'4.8/5',s2l:'Customer Rating',q:'"Checkout abandonment dropped the moment the new flow went live."',qa:'JacketsHive'},
-            ].map((cs,i) => (
-              <div key={i} className="ec-fade rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-white dark:bg-white/[0.02] overflow-hidden">
-                <div className="p-5 border-b border-gray-200 dark:border-white/[0.06] bg-gradient-to-br from-gray-100 to-gray-50 dark:from-white/[0.03] dark:to-transparent">
-                  <div className="grid grid-cols-3 gap-2">{[1,2,3].map(n => <div key={n} className="aspect-[4/3] rounded-lg bg-gray-200 dark:bg-white/[0.04] border border-gray-300 dark:border-white/[0.06]" />)}</div>
-                </div>
-                <div className="p-5">
-                  <span className="text-vare-purple text-xs font-bold uppercase tracking-[0.15em]">{cs.tag}</span>
-                  <h3 className="text-black dark:text-white font-bold text-base mt-1 mb-4">{cs.client}</h3>
-                  <div className="flex gap-6 mb-4">
-                    <div><span className="text-vare-purple text-xl font-black">{cs.s1}</span><p className="text-black/55 dark:text-white/50 text-xs mt-0.5">{cs.s1l}</p></div>
-                    <div><span className="text-vare-purple text-xl font-black">{cs.s2}</span><p className="text-black/55 dark:text-white/50 text-xs mt-0.5">{cs.s2l}</p></div>
-                  </div>
-                  <div className="pt-4 border-t border-gray-100 dark:border-white/[0.04]">
-                    <p className="text-black dark:text-white/55 text-[13px] italic leading-[1.6]">{cs.q}</p>
-                    <p className="text-black/55 dark:text-white/45 text-xs mt-2">- {cs.qa}</p>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-          <div className="text-center"><Link href="/portfolio" className="inline-flex px-8 py-4 bg-gradient-to-r from-vare-purple to-vare-pink text-white font-bold text-sm rounded-full hover:opacity-90 hover:shadow-lg hover:shadow-vare-purple/30 transition-all duration-300">View All Case Studies</Link></div>
-        </div>
-      </section>
+      <ServiceCaseStudiesSection
+        keywords={['eCommerce']}
+        heading="eCommerce"
+        accentText="Case Studies"
+        fadeClass="ec-fade"
+        className="bg-gray-50 dark:bg-[#0d1225]/50"
+      />
 
       {/* ─── Connected to Growth ─── */}
       <section className="py-24 sm:py-28 bg-white dark:bg-[#0a0e1a]">

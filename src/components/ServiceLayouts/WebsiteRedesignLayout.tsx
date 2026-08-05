@@ -7,6 +7,7 @@ import { CheckCircle, RefreshCw, TrendingUp, TrendingDown } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import ServiceBlogSection from '../ServiceBlogSection';
+import ServiceCaseStudiesSection from '../ServiceCaseStudiesSection';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -421,47 +422,12 @@ export default function WebsiteRedesignLayout({ service }: { service: ServiceDat
         </div>
       </section>
 
-      {/* ─── Results In The Wild ─── */}
-      <section className="py-24 sm:py-28 bg-white dark:bg-[#0a0e1a]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="wr-fade mb-12 max-w-2xl">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
-              <span className="w-2 h-2 rounded-full bg-vare-pink" /><span className="text-vare-pink">Results In The Wild</span>
-            </span>
-            <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">Real Redesigns, <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Zero Rankings Lost</span></h2>
-            <p className="text-black/60 dark:text-white/60 mt-4">A sample of redesign engagements across retail, hospitality, and professional services clients.</p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
-            {[
-              {mock:{name:'Aurelio Home',sub:'5 year old site',badge:'Relaunched'},tag:'Furniture & Interior · Redesign',client:'Aurelio Home',s1:'+178%',s1l:'Conversion Rate',s2:'0%',s2l:'Ranking Loss',q:'"We kept every bit of SEO equity we\'d spent five years building."',qa:'Aurelio Home'},
-              {mock:{name:'Epicurean Group',sub:'Brand had outgrown the site',badge:'Relaunched'},tag:'Hospitality · Redesign',client:'Epicurean Group',s1:'+120%',s1l:'Online Reservations',s2:'+18%',s2l:'Organic Traffic, Post-Launch',q:'"The new site actually grew our rankings instead of just protecting them."',qa:'Epicurean Group'},
-              {mock:{name:'Right Media',sub:'Outdated agency site',badge:'Relaunched'},tag:'Agency · AEO-Focused Rebuild',client:'Right Media',s1:'+65%',s1l:'Qualified Inquiries',s2:'Cited',s2l:'In AI Overview Results',q:'"We\'re now showing up in AI search results we weren\'t even on the map for before."',qa:'Right Media'},
-            ].map((cs,i) => (
-              <div key={i} className="wr-fade rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02] overflow-hidden">
-                <div className="p-5 border-b border-gray-200 dark:border-white/[0.06] bg-gradient-to-br from-gray-100 to-gray-50 dark:from-white/[0.03] dark:to-transparent">
-                  <div className="rounded-xl border border-gray-200 dark:border-white/[0.06] bg-white dark:bg-white/[0.02] p-4 flex items-center justify-between">
-                    <div><p className="text-black dark:text-white text-sm font-bold">{cs.mock.name}</p><p className="text-black/55 dark:text-white/50 text-xs">{cs.mock.sub}</p></div>
-                    <span className="px-3 py-1 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-500">{cs.mock.badge}</span>
-                  </div>
-                </div>
-                <div className="p-5">
-                  <span className="text-vare-purple text-xs font-bold uppercase tracking-[0.15em]">{cs.tag}</span>
-                  <h3 className="text-black dark:text-white font-bold text-base mt-1 mb-4">{cs.client}</h3>
-                  <div className="flex gap-6 mb-4">
-                    <div><span className="text-vare-purple text-xl font-black">{cs.s1}</span><p className="text-black/55 dark:text-white/50 text-xs mt-0.5">{cs.s1l}</p></div>
-                    <div><span className="text-vare-purple text-xl font-black">{cs.s2}</span><p className="text-black/55 dark:text-white/50 text-xs mt-0.5">{cs.s2l}</p></div>
-                  </div>
-                  <div className="pt-4 border-t border-gray-100 dark:border-white/[0.04]">
-                    <p className="text-black/60 dark:text-white/55 text-[13px] italic leading-[1.6]">{cs.q}</p>
-                    <p className="text-black/55 dark:text-white/45 text-xs mt-2">- {cs.qa}</p>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-          <div className="text-center"><Link href="/portfolio" className="inline-flex px-8 py-4 bg-gradient-to-r from-vare-purple to-vare-pink text-white font-bold text-sm rounded-full hover:opacity-90 hover:shadow-lg hover:shadow-vare-purple/30 transition-all duration-300">View All Case Studies</Link></div>
-        </div>
-      </section>
+      <ServiceCaseStudiesSection
+        keywords={['Web Design']}
+        heading="Website Redesign"
+        accentText="Case Studies"
+        fadeClass="wr-fade"
+      />
 
       {/* ─── FAQ ─── */}
       <section className="py-24 sm:py-28 bg-gray-50 dark:bg-[#0d1225]/50">

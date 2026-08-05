@@ -30,6 +30,7 @@ export default function HeroSection() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
+<<<<<<< HEAD
       const tl = gsap.timeline({ delay: 0.5 });
       tl.fromTo(
         badgeRef.current,
@@ -72,6 +73,16 @@ export default function HeroSection() {
         { x: 0, opacity: 1, scale: 1, duration: 1, ease: "power4.out" },
         "-=0.5",
       );
+=======
+      const tl = gsap.timeline();
+      tl.fromTo(badgeRef.current, { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: 'power3.out' });
+      tl.fromTo(headingRef.current, { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: 'power3.out' }, '-=0.3');
+      tl.fromTo(subRef.current, { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: 'power3.out' }, '-=0.4');
+      tl.fromTo(ctaRef.current, { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: 'power3.out' }, '-=0.3');
+      tl.fromTo(trustRef.current, { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: 'power3.out' }, '-=0.2');
+      tl.fromTo(discountRef.current, { x: -30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.8, ease: 'back.out(1.7)' }, '-=1');
+      tl.fromTo(phoneRef.current, { x: 80, opacity: 0, scale: 0.95 }, { x: 0, opacity: 1, scale: 1, duration: 1, ease: 'power4.out' }, '-=0.5');
+>>>>>>> 05411e6b04e52ea59cd4001167634903cf97ca45
     });
     return () => ctx.revert();
   }, []);

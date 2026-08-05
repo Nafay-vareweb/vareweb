@@ -11,6 +11,7 @@ import {
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import ServiceBlogSection from '../ServiceBlogSection';
+import ServiceCaseStudiesSection from '../ServiceCaseStudiesSection';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -114,12 +115,6 @@ const approachTable: [string, string][] = [
 ];
 
 const processTags = ['Audit', 'Build', 'Run', 'Refine'];
-
-const socialCaseStudies = [
-  { kpis: [{ l: 'Leads', v: '18' }, { l: 'Engagement', v: '2.8x' }], cat: 'LOCAL SERVICE BUSINESS · TEXAS · INSTAGRAM + FACEBOOK', name: 'Apex HVAC Solutions', stats: [{ v: '18', l: 'Inbound leads from social in 90 days' }, { v: '2.8x', l: 'Engagement rate lift' }], quote: 'We used to think social media was for restaurants. Now it is one of our top lead sources every single month.', author: 'Apex HVAC Solutions, DFW Texas' },
-  { kpis: [{ l: 'Followers', v: '4.1x' }, { l: 'Visits', v: '+220%' }], cat: 'ECOMMERCE BRAND · USA · INSTAGRAM + TIKTOK', name: 'Verve Skincare Co.', stats: [{ v: '4.1x', l: 'Follower growth in 6 months' }, { v: '+220%', l: 'Profile visits after AI search mention' }], quote: 'A customer told us they found us on ChatGPT. That was the moment we understood what Vareweb was actually building for us.', author: 'Verve Skincare Co., USA' },
-  { kpis: [{ l: 'Growth', v: '3x' }, { l: 'RFQs', v: '6' }], cat: 'B2B PROFESSIONAL SERVICES · TEXAS · LINKEDIN', name: 'Meridian Consulting Group', stats: [{ v: '3x', l: 'LinkedIn connection growth in 4 months' }, { v: '6', l: 'Inbound RFQs attributed to LinkedIn' }], quote: 'LinkedIn went from an afterthought to the channel our best clients actually come from now.', author: 'Meridian Consulting Group, Dallas, TX' },
-];
 
 const socialFaqs = [
   { q: 'What does social media management actually include?', a: 'Social media management services include content strategy, content creation (graphics, captions, short-form video), scheduling and publishing, community management (responding to comments and DMs), performance analytics, and ongoing strategy refinement. A complete social media management company handles all of these as a coordinated system, not as isolated tasks handed to different vendors.' },
@@ -680,50 +675,11 @@ export default function SocialMediaLayout({ service }: { service: ServiceData })
         </div>
       </section>
 
-      {/* ─── Results In The Wild ─── */}
-      <section className="py-24 sm:py-28 bg-gray-50 dark:bg-[#0d1225]/50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="sm-fade mb-14">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-8">
-              <span className="w-2 h-2 rounded-full bg-vare-purple" />
-              <span className="text-vare-purple">Results In The Wild</span>
-            </span>
-            <h2 className="text-4xl md:text-5xl font-black text-black dark:text-white leading-[1.15] mb-5">
-              What Consistent Social Media Management{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light ">Actually Produces</span>
-            </h2>
-            <p className="text-black/60 dark:text-white/60 max-w-2xl text-base">Representative outcomes from real client engagements. Not follower counts and impressions. Engagement growth, inbound attribution, and AI citation shifts that showed up in the business, not just in a reporting dashboard.</p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-12">
-            {socialCaseStudies.map((cs, i) => (
-              <div key={i} className="sm-fade flex flex-col rounded-2xl bg-white dark:bg-white/[0.02] shadow-sm dark:shadow-none border border-gray-200 dark:border-white/[0.06] overflow-hidden">
-                <div className="p-5 bg-gray-50 dark:bg-white/[0.02] border-b border-gray-200 dark:border-white/[0.06]">
-                  <div className="flex gap-3">{cs.kpis.map((k, j) => (
-                    <div key={j} className="px-3 py-2 rounded-lg bg-white dark:bg-white/[0.04] border border-gray-200 dark:border-white/[0.06]">
-                      <div className="text-[8px] text-black/30 dark:text-white/25 uppercase">{k.l}</div>
-                      <div className="text-base font-black text-vare-purple">{k.v}</div>
-                    </div>
-                  ))}</div>
-                </div>
-                <div className="p-6 flex flex-col flex-1">
-                  <div className="text-xs text-vare-purple uppercase tracking-[0.15em] font-bold mb-2">{cs.cat}</div>
-                  <h3 className="text-black dark:text-white font-bold text-xl mb-6">{cs.name}</h3>
-                  <div className="flex items-end gap-6 mb-6">{cs.stats.map((s, j) => (
-                    <div key={j}><div className="text-2xl font-black text-vare-purple leading-none">{s.v}</div><div className="text-black/25 dark:text-white/25 text-[10px] mt-1">{s.l}</div></div>
-                  ))}</div>
-                  <div className="mt-auto pt-5 border-t border-gray-100 dark:border-white/[0.05]">
-                    <p className="text-black/60 dark:text-white/60 text-[13px] leading-[1.7]  mb-2">&ldquo;{cs.quote}&rdquo;</p>
-                    <p className="text-black/55 dark:text-white/50 text-xs">- {cs.author}</p>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-          <div className="sm-fade text-center">
-            <Link href="/portfolio" className="inline-flex items-center px-8 py-4 bg-gradient-to-r from-vare-purple to-vare-pink text-white font-bold text-sm rounded-full hover:opacity-90 hover:shadow-lg hover:shadow-vare-purple/30 transition-all duration-300">View All Case Studies</Link>
-          </div>
-        </div>
-      </section>
+      <ServiceCaseStudiesSection
+        heading="Paid Social"
+        accentText="Case Studies"
+        fadeClass="sm-fade"
+      />
 
       {/* ─── Connected To Marketing ─── */}
       <section className="py-24 sm:py-28">

@@ -253,12 +253,14 @@ export default function Navigation() {
               <div className="absolute inset-0 flex items-center transition-transform duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] group-hover:-translate-x-full">
                 <Image
                   src="/hover-logo-dark.png"
-                  alt="VareWeb" width={70} height={70}
+                  alt="VareWeb" width={60} height={60}
+                  style={{ width: 'auto', height: 'auto' }}
                   className=" dark:hidden" priority
                 />
                 <Image
                   src="/hover-logo.png"
-                  alt="VareWeb" width={70} height={70}
+                  alt="VareWeb" width={60} height={60}
+                  style={{ width: 'auto', height: 'auto' }}
                   className="object-cover hidden dark:block" priority
                 />
               </div>

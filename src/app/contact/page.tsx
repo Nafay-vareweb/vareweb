@@ -35,14 +35,14 @@ const glanceRows: { label: string; value: string; highlight?: 'orange' | 'green'
 ];
 
 const contactDetailsCard = [
-  { icon: Mail, label: 'Email', value: 'contact@vareweb.com', href: 'mailto:contact@Vareweb.com' },
+  { icon: Mail, label: 'Email', value: 'contact@vareweb.com', href: 'mailto:contact@vareweb.com' },
   { icon: Phone, label: 'Phone', value: '+1 (469) 466-6031', href: 'tel:+14694666031' },
   { icon: MapPin, label: 'Headquarters', value: '5400 Preston Oaks Rd, Dallas, TX 75254, USA', href: 'https://maps.app.goo.gl/VWgp48NrKJArhH6i7' },
   { icon: Star, label: 'Average Rating', value: '4.9 / 5.0 · 94% Retention', href: undefined },
 ];
 
 const directContactRows = [
-  { icon: Mail, title: 'Email Us Directly', value: 'contact@vareweb.com', href: 'mailto:contact@Vareweb.com' },
+  { icon: Mail, title: 'Email Us Directly', value: 'contact@vareweb.com', href: 'mailto:contact@vareweb.com' },
   { icon: Phone, title: 'Call Us', value: '+1 (469) 466-6031 · Mon–Fri, 9am-6pm CST', href: 'tel:+14694666031' },
   { icon: Linkedin, title: 'Connect on LinkedIn', value: 'linkedin.com/company/vareweb', href: 'https://linkedin.com/company/Vareweb' },
 ];
@@ -114,7 +114,7 @@ const socialMedia = [
     followers: '5K+ Followers',
     color: 'from-pink-500 via-purple-500 to-orange-400',
     hoverShadow: 'hover:shadow-pink-500/25',
-    link: 'https://www.instagram.com/vareweb',
+    link: 'https://www.instagram.com/vareweb.us',
   },
 ];
 
@@ -235,9 +235,9 @@ function ContactContent() {
 
   const timeSlots = ['9:00 AM', '10:00 AM', '11:00 AM', '1:00 PM', '2:00 PM', '3:00 PM', '4:00 PM', '5:00 PM'];
   const serviceOptions = ['Web Design', 'Logo Design', 'Digital Marketing', 'SEO Optimization', 'eCommerce', 'Custom Software', 'Mobile App Development', 'GHL Development & Automation', 'Not Sure Yet'];
-  const budgetOptions = ['Under $1,500', '$1,500 – $5,000', '$5,000 – $15,000', '$15,000 – $50,000', '$50,000+'];
+  const budgetOptions = ['Under $500','$500 – $1,000', '$1,500 – $5,000', '$5,000 – $15,000', '$15,000 – $50,000', '$50,000+'];
   const timelineOptions = ['ASAP', 'Within 1 Month', '1 to 3 Months', '3 to 6 Months', 'Just Exploring'];
-  const howFoundOptions = ['Google Search', 'Referral', 'Social Media', 'LinkedIn', 'Other'];
+  const howFoundOptions = ['Google Search', 'Referral', 'Social Media', 'LinkedIn', 'Pigeon','Other'];
 
   const getDaysInMonth = (month: number, year: number) => new Date(year, month + 1, 0).getDate();
   const getFirstDayOfMonth = (month: number, year: number) => new Date(year, month, 1).getDay();
@@ -833,7 +833,7 @@ function ContactContent() {
                 </div>
               </div>
 
-              {/* Vertical OR divider — desktop only */}
+              {/* Vertical OR divider - desktop only */}
               <div className="hidden lg:flex flex-col items-center gap-3 flex-shrink-0">
                 <div className="w-px h-20 bg-gradient-to-b from-transparent via-gray-300 dark:via-white/15 to-transparent" />
                 <span className="w-9 h-9 rounded-full bg-gray-100 dark:bg-white/[0.06] border border-gray-200 dark:border-white/10 flex items-center justify-center text-[10px] font-black text-gray-400 dark:text-white/30 uppercase tracking-widest">or</span>
@@ -864,7 +864,7 @@ function ContactContent() {
                 </h2>
 
                 <p className="text-gray-600 dark:text-white/45 text-lg leading-relaxed mb-10 max-w-xl mx-auto lg:mx-0">
-                  No voicemail. No holding music. No forms. Real people on the other end — ready to talk about your project right now.
+                  No voicemail. No holding music. No forms. Real people on the other end - ready to talk about your project right now.
                 </p>
 
                 {/* Buttons row */}
@@ -1082,7 +1082,7 @@ function ContactContent() {
                         <div className="w-8 h-8 rounded-lg gradient-purple flex items-center justify-center">
                           <Mail className="w-4 h-4 text-white" />
                         </div>
-                        <span className="text-black dark:text-white font-bold text-sm tracking-tight text-glow">contact@Vareweb.com</span>
+                        <span className="text-black dark:text-white font-bold text-sm tracking-tight text-glow">contact@vareweb.com</span>
                       </div>
                     </div>
 

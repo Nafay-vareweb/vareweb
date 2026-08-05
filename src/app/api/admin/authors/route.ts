@@ -5,7 +5,10 @@ import { slugify, uniqueSlug } from '@/lib/server/slug';
 import { withErrorHandling } from '@/lib/server/apiHandler';
 
 export const GET = withErrorHandling(async () => {
-  const authors = await prisma.author.findMany({ orderBy: { name: 'asc' } });
+  const authors = await prisma.author.findMany({
+    orderBy: { name: 'asc' },
+    select: { id: true, name: true, avatarUrl: true, email: true },
+  });
   return NextResponse.json({ ok: true, authors });
 });
 

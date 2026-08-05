@@ -1,16 +1,13 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
+import Image from 'next/image';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Play, Star, ChevronLeft, ChevronRight, Quote } from 'lucide-react';
 import VideoPopup from '../VideoPopup';
 gsap.registerPlugin(ScrollTrigger);
 
-export default function VideoReviewsSection() {
-  const ref = useRef<HTMLElement>(null);
-  const [active, setActive] = useState(0);
-
-const videoTestimonials = [
+export const videoTestimonials = [
   {
     name: 'Lisa Jo Davis',
     role: 'Founder, Healing Light With Lisa Jo',
@@ -80,6 +77,9 @@ const videoTestimonials = [
   },
 ];
 
+export default function VideoReviewsSection() {
+  const ref = useRef<HTMLElement>(null);
+  const [active, setActive] = useState(0);
   const sectionRef = useRef<HTMLElement>(null);
   const headerRef = useRef<HTMLDivElement>(null);
   const cardsRef = useRef<(HTMLDivElement | null)[]>([]);
@@ -161,10 +161,12 @@ const videoTestimonials = [
                   {/* Vertical Thumbnail Area (9:16) */}
                   <div className="relative aspect-[9/16] overflow-hidden bg-gradient-to-br from-[#1a1128] to-[#0a0612]">
                     {/* Thumbnail Image */}
-                    <img 
-                      src={video.thumbnailImage} 
+                    <Image
+                      src={video.thumbnailImage}
                       alt={video.name}
-                      className="absolute inset-0 w-full h-full object-cover"
+                      fill
+                      sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                      className="object-cover"
                     />
                     {/* Overlay Gradient */}
                     <div className="absolute inset-0 bg-gradient-to-t from-[#0a0612] via-transparent to-transparent opacity-40" />
@@ -179,11 +181,15 @@ const videoTestimonials = [
                     {/* Bottom Info Overlay */}
                     <div className="absolute inset-x-0 bottom-0 p-3 sm:p-6 bg-gradient-to-t from-[#0a0612] via-[#0a0612]/80 to-transparent">
                       <div className="flex items-center gap-2 sm:gap-3 mb-2 sm:mb-4">
-                        <img
-                          src={video.profileImage}
-                          alt={video.name}
-                          className="w-7 h-7 sm:w-10 sm:h-10 rounded-full object-cover border border-white/20 shadow-lg"
-                        />
+                        <div className="relative w-7 h-7 sm:w-10 sm:h-10 rounded-full overflow-hidden border border-white/20 shadow-lg flex-shrink-0">
+                          <Image
+                            src={video.profileImage}
+                            alt={video.name}
+                            fill
+                            sizes="40px"
+                            className="object-cover"
+                          />
+                        </div>
                         <div className="overflow-hidden">
                           <h4 className="text-white font-bold text-[11px] sm:text-sm truncate">{video.name}</h4>
                           <p className="text-white/80 text-[8px] sm:text-[11px] uppercase tracking-widest truncate">{video.role}</p>

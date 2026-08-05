@@ -11,6 +11,7 @@ import {
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import ServiceBlogSection from '../ServiceBlogSection';
+import ServiceCaseStudiesSection from '../ServiceCaseStudiesSection';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -570,83 +571,12 @@ export default function WebDesignLayout({ service }: { service: ServiceData }) {
         </div>
       </section>
 
-      {/* ─── Selected Work ─── */}
-      <section className="py-24 sm:py-28">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="wd-fade mb-14">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-8">
-              <span className="w-2 h-2 rounded-full bg-vare-pink" />
-              <span className="text-vare-pink">Selected Work</span>
-            </span>
-            <h2 className="text-4xl md:text-5xl font-black text-black dark:text-white leading-[1.15] mb-5">
-              Designed, Built,{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-pink">and Shipped</span>
-            </h2>
-            <p className="text-black/60 dark:text-white/60 max-w-2xl text-base leading-relaxed">
-              A sample of recent web design engagements across eCommerce, SaaS, and service-based brands. Every number is post-launch, measured against the verified baseline before the new site went live.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-12">
-            {[
-              {
-                tag: 'ECOMMERCE · REDESIGN',
-                name: 'GlobalTech Retail',
-                stats: [{ value: '+150%', label: 'Revenue' }, { value: '-60%', label: 'Bounce Rate' }],
-                quote: 'The new site finally looks and performs like the brand we actually are.',
-                author: 'GlobalTech Retail Inc.',
-              },
-              {
-                tag: 'SAAS · DASHBOARD',
-                name: 'InsightFlow Analytics',
-                stats: [{ value: '+90%', label: 'Trial Signups' }, { value: '4.8/5', label: 'Usability Rating' }],
-                quote: 'Our product finally has a front end that matches how powerful it actually is.',
-                author: 'InsightFlow Analytics',
-              },
-              {
-                tag: 'HOSPITALITY · BRAND SITE',
-                name: 'Epicurean Group',
-                stats: [{ value: '+120%', label: 'Online Reservations' }, { value: '-45%', label: 'Page Load Time' }],
-                quote: 'Reservations through the site doubled within the first quarter post-launch.',
-                author: 'Epicurean Group',
-              },
-            ].map((cs, i) => (
-              <div key={i} className="wd-fade flex flex-col p-7 rounded-2xl bg-white dark:bg-white/[0.02] shadow-sm dark:shadow-none border border-gray-200 dark:border-white/[0.06]">
-                <div className="rounded-xl bg-gray-100 dark:bg-[#0d1225] border border-gray-200 dark:border-white/[0.06] p-4 mb-6 overflow-hidden">
-                  <div className="flex items-center gap-1.5 mb-3">
-                    <div className="w-2 h-2 rounded-full bg-black/10 dark:bg-white/15" />
-                    <div className="w-2 h-2 rounded-full bg-black/10 dark:bg-white/15" />
-                    <div className="w-2 h-2 rounded-full bg-black/10 dark:bg-white/15" />
-                  </div>
-                  <div className="h-2.5 bg-black/10 dark:bg-white/15 rounded w-2/3 mb-2" />
-                  <div className="h-2 bg-black/5 dark:bg-white/8 rounded w-full mb-1.5" />
-                  <div className="h-2 bg-black/5 dark:bg-white/8 rounded w-5/6" />
-                </div>
-                <div className="text-[10px] text-vare-pink uppercase tracking-[0.15em] font-bold mb-2">{cs.tag}</div>
-                <h3 className="text-black dark:text-white font-bold text-xl mb-6">{cs.name}</h3>
-                <div className="flex items-end gap-6 mb-6">
-                  {cs.stats.map((s, j) => (
-                    <div key={j}>
-                      <div className="text-2xl font-black text-vare-purple leading-none">{s.value}</div>
-                      <div className="text-black/25 dark:text-white/25 text-[10px] mt-1">{s.label}</div>
-                    </div>
-                  ))}
-                </div>
-                <div className="mt-auto pt-5 border-t border-gray-100 dark:border-white/[0.05]">
-                  <p className="text-black/60 dark:text-white/60 text-[13px] leading-[1.7] italic mb-2">&ldquo;{cs.quote}&rdquo;</p>
-                  <p className="text-black/55 dark:text-white/50 text-xs">- {cs.author}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="wd-fade text-center">
-            <Link href="/portfolio" className="inline-flex items-center px-8 py-3.5 rounded-full border border-gray-200 dark:border-white/[0.1] text-black/80 dark:text-white/80 text-sm font-semibold hover:bg-gray-50 dark:hover:bg-white/[0.04] transition-all">
-              View Full Portfolio
-            </Link>
-          </div>
-        </div>
-      </section>
+      <ServiceCaseStudiesSection
+        keywords={['Web Design']}
+        heading="Web Design"
+        accentText="Case Studies"
+        fadeClass="wd-fade"
+      />
 
       {/* ─── Built To Be Found ─── */}
       <section className="py-24 sm:py-28 bg-gray-50 dark:bg-[#0d1225]/50">

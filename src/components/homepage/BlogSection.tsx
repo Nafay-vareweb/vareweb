@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { ArrowRight } from 'lucide-react';
 import { BlogPost } from '@/lib/blog';
 
@@ -33,10 +34,21 @@ export default function BlogSection({ posts }: BlogSectionProps) {
               className="group flex flex-col shadow-xl rounded-2xl overflow-hidden border border-gray-300 dark:border-white/[0.1] bg-white dark:bg-white/[0.04] hover:border-[#EC008C]/30 hover:shadow-xl transition-all duration-300"
             >
               {/* Thumbnail */}
-              <div
-                className="relative h-48 bg-cover bg-center flex-shrink-0"
-                style={{ backgroundImage: post.featuredImage ? `linear-gradient(180deg, rgba(0,0,0,0.08), rgba(0,0,0,0.35)), url(${post.featuredImage})` : 'linear-gradient(135deg,#1a0a2e,#633585)' }}
-              >
+              <div className="relative h-48 flex-shrink-0 overflow-hidden">
+                {post.featuredImage ? (
+                  <>
+                    <Image
+                      src={post.featuredImage}
+                      alt={post.title}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 33vw"
+                      className="object-cover"
+                    />
+                    <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg, rgba(0,0,0,0.08), rgba(0,0,0,0.35))' }} />
+                  </>
+                ) : (
+                  <div className="absolute inset-0" style={{ background: 'linear-gradient(135deg,#1a0a2e,#633585)' }} />
+                )}
                 <div className="absolute inset-0 p-4 flex items-end">
                   <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-vare-purple/80 text-white">Blog</span>
                 </div>

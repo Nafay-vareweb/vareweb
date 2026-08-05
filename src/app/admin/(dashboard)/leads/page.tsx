@@ -36,20 +36,102 @@ const TYPE_TAG_STYLES: Record<string, string> = {
 
 const FILTERS = ['ALL', 'CONTACT', 'APPOINTMENT', 'NEWSLETTER', 'MOCKUP', 'CAREER'];
 
+// Fields already shown separately above the divider (name in the row header,
+// email/phone in the expanded section) — hidden here to avoid repeating them.
+const OMIT_KEYS = new Set(['name', 'email', 'phone']);
+
+function humanizeKey(key: string): string {
+  const spaced = key.replace(/([A-Z])/g, ' $1').replace(/[_-]+/g, ' ').trim();
+  return spaced.charAt(0).toUpperCase() + spaced.slice(1);
+}
+
+function formatValue(value: unknown): string {
+  if (value === null || value === undefined) return '';
+  if (typeof value === 'string') return value;
+  if (typeof value === 'number' || typeof value === 'boolean') return String(value);
+  return JSON.stringify(value);
+}
+
+// The contact form (src/app/contact/page.tsx) appends these as extra
+// "Label: value" lines onto the free-text message — bolded here so they read
+// as distinct fields instead of blending into the visitor's own text.
+const KNOWN_LINE_LABELS = ['Current Website', 'Approximate Budget', 'Ideal Start Timeline', 'How They Found Us'];
+const LABELED_LINE = new RegExp(`^(${KNOWN_LINE_LABELS.join('|')}):\\s?(.*)$`);
+
+function FormattedValue({ value }: { value: string }) {
+  const lines = value.split('\n');
+  return (
+    <p className="text-sm break-words">
+      {lines.map((line, i) => {
+        const match = line.match(LABELED_LINE);
+        return (
+          <span key={i}>
+            {match ? (
+              <>
+                <strong>{match[1]}:</strong> {match[2]}
+              </>
+            ) : (
+              line
+            )}
+            {i < lines.length - 1 && <br />}
+          </span>
+        );
+      })}
+    </p>
+  );
+}
+
+// Every /api form route stores its own free-form shape in `payload` (see
+// src/lib/server/leads.ts) — this renders whatever keys are actually present
+// instead of hardcoding a template per lead type.
+function PayloadDetails({ payload }: { payload: Record<string, unknown> }) {
+  const entries = Object.entries(payload).filter(
+    ([key, value]) => !OMIT_KEYS.has(key) && formatValue(value).trim() !== ''
+  );
+  if (entries.length === 0) return null;
+
+  return (
+    <div className="mt-2 p-3 rounded-lg bg-muted space-y-2">
+      {entries.map(([key, value]) => (
+        <div key={key}>
+          <p className="text-xs font-semibold text-muted-foreground">{humanizeKey(key)}</p>
+          <FormattedValue value={formatValue(value)} />
+        </div>
+      ))}
+    </div>
+  );
+}
+
+// Keeps the list current without a manual refresh (see the "goes stale until
+// I reload" issue this fixes) — a lead submitted while this page is open
+// would otherwise never appear until the tab is reloaded.
+const POLL_MS = 20_000;
+
 export default function LeadsPage() {
   const [leads, setLeads] = useState<LeadRow[] | null>(null);
   const [filter, setFilter] = useState('ALL');
   const [expanded, setExpanded] = useState<string | null>(null);
   const [deletingId, setDeletingId] = useState<string | null>(null);
 
-  const load = () => {
-    fetch('/api/admin/leads')
-      .then((r) => r.json())
-      .then((d) => setLeads(d.ok ? d.leads : []));
+  const load = async () => {
+    try {
+      const res = await fetch('/api/admin/leads');
+      const data = await res.json();
+      if (data.ok) {
+        setLeads(data.leads);
+      }
+      // A transient failure (bad response, momentary DB hiccup) intentionally
+      // leaves the list as-is rather than clearing it to empty — the next
+      // poll retries on its own.
+    } catch {
+      // Network error — same reasoning, just retry on the next tick.
+    }
   };
 
   useEffect(() => {
     load();
+    const interval = setInterval(load, POLL_MS);
+    return () => clearInterval(interval);
   }, []);
 
   const counts = (leads ?? []).reduce<Record<string, number>>((acc, l) => {
@@ -150,9 +232,7 @@ export default function LeadsPage() {
                       <Phone className="w-3.5 h-3.5" /> {lead.phone}
                     </p>
                   )}
-                  <pre className="mt-2 p-3 rounded-lg bg-muted text-xs overflow-x-auto whitespace-pre-wrap">
-                    {JSON.stringify(lead.payload, null, 2)}
-                  </pre>
+                  <PayloadDetails payload={lead.payload} />
                 </div>
               )}
             </div>
