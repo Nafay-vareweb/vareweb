@@ -67,21 +67,21 @@ export default function AnimatedDiscountModal({
     e.preventDefault();
     setIsSubmitting(true);
     
-    await submitDiscountForm({
+    const result = await submitDiscountForm({
       name: formData.name,
       email: formData.email,
       phone: formData.phone,
       company: formData.company,
     });
-    
+
     // Simulate processing, then launch rocket
     setTimeout(() => {
       setIsOpen(false);
       setShowRocketAnim(true);
-      
+
       // Rocket flies for ~4 seconds, then boom/redirect
       setTimeout(() => {
-        router.push('/congratulations');
+        router.push(`/congratulations${result.eventId ? `?eid=${encodeURIComponent(result.eventId)}` : ''}`);
         setTimeout(() => {
             setShowRocketAnim(false);
             setIsSubmitting(false);

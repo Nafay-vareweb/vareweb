@@ -18,7 +18,8 @@ function ThankYouTracking() {
 
   useEffect(() => {
     const source = searchParams.get('source') ?? '';
-    fbqTrack('Lead', { content_name: sourceToContentName[source] ?? 'Form Submission' });
+    const eventId = searchParams.get('eid') ?? undefined;
+    fbqTrack('Lead', { content_name: sourceToContentName[source] ?? 'Form Submission' }, eventId);
   }, [searchParams]);
 
   return null;

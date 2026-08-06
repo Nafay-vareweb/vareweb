@@ -6,16 +6,18 @@ import { renderFields } from '@/lib/server/emailTemplates';
 
 // Also used by the "30% off" discount modal (AnimatedDiscountModal.tsx),
 // which posts the same shape with a fixed serviceType/message.
-const schema = z.object({
-  name: z.string().trim().min(1),
-  email: z.string().trim().email(),
-  phone: z.string().trim().optional(),
-  company: z.string().trim().optional(),
-  serviceType: z.string().trim().optional(),
-  message: z.string().trim().optional(),
-  selectedPackage: z.string().trim().optional(),
-  selectedPrice: z.string().trim().optional(),
-});
+const schema = z
+  .object({
+    name: z.string().trim().min(1),
+    email: z.string().trim().email(),
+    phone: z.string().trim().optional(),
+    company: z.string().trim().optional(),
+    serviceType: z.string().trim().optional(),
+    message: z.string().trim().optional(),
+    selectedPackage: z.string().trim().optional(),
+    selectedPrice: z.string().trim().optional(),
+  })
+  .passthrough(); // formHandlers also injects event_id/fbp/fbc/event_source_url for Meta CAPI
 
 export async function POST(req: NextRequest) {
   let body: unknown;
@@ -54,7 +56,7 @@ export async function POST(req: NextRequest) {
     payload: data,
     emailSubject: `New Contact Form: ${data.name}`,
     emailHtml,
-  });
+  }, req);
 
   return NextResponse.json(result, { status: result.ok ? 200 : 500 });
 }

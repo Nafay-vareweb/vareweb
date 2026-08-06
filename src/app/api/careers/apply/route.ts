@@ -4,17 +4,19 @@ import { submitLead, LeadType } from '@/lib/server/leads';
 import { generateEmailHTML } from '@/lib/email';
 import { renderFields } from '@/lib/server/emailTemplates';
 
-const schema = z.object({
-  fullName: z.string().trim().min(1),
-  email: z.string().trim().email(),
-  phone: z.string().trim().optional(),
-  portfolioUrl: z.string().trim().optional(),
-  linkedinUrl: z.string().trim().optional(),
-  experience: z.string().trim().optional(),
-  education: z.string().trim().optional(),
-  skills: z.string().trim().optional(),
-  coverLetter: z.string().trim().optional(),
-});
+const schema = z
+  .object({
+    fullName: z.string().trim().min(1),
+    email: z.string().trim().email(),
+    phone: z.string().trim().optional(),
+    portfolioUrl: z.string().trim().optional(),
+    linkedinUrl: z.string().trim().optional(),
+    experience: z.string().trim().optional(),
+    education: z.string().trim().optional(),
+    skills: z.string().trim().optional(),
+    coverLetter: z.string().trim().optional(),
+  })
+  .passthrough(); // formHandlers also injects event_id/fbp/fbc/event_source_url for Meta CAPI
 
 export async function POST(req: NextRequest) {
   let body: unknown;
@@ -54,7 +56,7 @@ export async function POST(req: NextRequest) {
     payload: data,
     emailSubject: `New Career Application: ${data.fullName}`,
     emailHtml,
-  });
+  }, req);
 
   return NextResponse.json(result, { status: result.ok ? 200 : 500 });
 }

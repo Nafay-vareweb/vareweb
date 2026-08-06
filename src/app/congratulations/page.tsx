@@ -1,17 +1,25 @@
 ﻿'use client';
-import { useEffect, useRef, useState } from 'react';
+import { Suspense, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import { useSearchParams } from 'next/navigation';
 import { CheckCircle2, ArrowRight, Sparkles, Star, Rocket, Zap } from 'lucide-react';
 import { fbqTrack } from '@/lib/fbpixel';
+
+function CongratulationsTracking() {
+  const searchParams = useSearchParams();
+
+  useEffect(() => {
+    const eventId = searchParams.get('eid') ?? undefined;
+    fbqTrack('Lead', { content_name: '30% Discount Promo' }, eventId);
+  }, [searchParams]);
+
+  return null;
+}
 
 export default function CongratulationsPage() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [mounted, setMounted] = useState(false);
   useEffect(() => { setMounted(true); }, []);
-
-  useEffect(() => {
-    fbqTrack('Lead', { content_name: '30% Discount Promo' });
-  }, []);
 
   useEffect(() => {
     if (!mounted) return;
@@ -72,6 +80,9 @@ export default function CongratulationsPage() {
 
   return (
     <>
+    <Suspense fallback={null}>
+      <CongratulationsTracking />
+    </Suspense>
     <div className="min-h-screen relative overflow-hidden flex flex-col items-center justify-center px-4 py-16" style={{background:'linear-gradient(135deg,#0a0612 0%,#1a0a30 40%,#2a1050 70%,#0f0820 100%)'}}>
       <canvas ref={canvasRef} className="fixed inset-0 pointer-events-none" style={{zIndex:2}}/>
       <div className="fixed inset-0 overflow-hidden pointer-events-none" style={{zIndex:1}}>

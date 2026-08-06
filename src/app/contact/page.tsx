@@ -60,11 +60,61 @@ const nextSteps = [
 ];
 
 const contactFaqs = [
-  { q: 'Do you work with businesses outside the USA?', a: 'Yes. Vareweb has active clients across 15+ countries including the UK, UAE, Saudi Arabia, Canada, Australia, and others. All strategy and client communication runs through our Dallas team, and all project meetings happen over video call. Time zone differences are managed by our distributed team structure and have never been a barrier to delivery quality.' },
-  { q: 'I am not sure which service I need. Is that okay?', a: 'Completely fine. Select "Not Sure Yet" in the service dropdown and describe your situation or the outcome you are trying to reach. The strategy call is specifically designed for conversations where the right service is not yet clear. We map your current digital situation, identify the gaps, and recommend the highest-impact starting point rather than defaulting to the most expensive option on the menu.' },
-  { q: 'What is the minimum project size Vareweb works with?', a: 'We do not publish a formal minimum, but practically speaking, single-service projects typically start around $1,500. Logo and brand identity, landing pages, and basic SEO audits fall within that range. The strategy call will surface what makes sense for your specific situation. If a project genuinely does not warrant our involvement, we will tell you that rather than take on work that is not right for the engagement model we run.' },
-  { q: 'How long does a typical project take?', a: 'It depends entirely on the service and scope. A logo design and brand identity package typically takes 2 to 3 weeks. A full custom website takes 4 to 8 weeks depending on complexity. SEO and social media management are ongoing monthly engagements. AI chatbot and voice agent builds take 3 to 6 weeks from brief to live. We give specific timelines in writing before any work begins, not estimates that change later.' },
-  { q: 'What if the project does not go as planned?', a: 'Every Vareweb engagement includes a clearly documented scope, revision rounds, and a defined delivery process. If something is not right, we fix it. Our 94% client retention rate reflects the fact that problems get resolved rather than ignored. If a project encounters a genuine disagreement that cannot be resolved, we have a clear process for handling it. We have built 300+ projects and that process has almost never been needed, but it exists and we stand behind it.' },
+  {
+    q: 'How much does a website cost?',
+    a: 'Every business has different goals, so we don\'t believe in one-size-fits-all pricing. During your free consultation, we\'ll discuss your objectives, timeline, and investment range to recommend the solution that delivers the most value for your budget. You\'ll receive transparent pricing with no hidden fees or surprise costs.',
+  },
+  {
+    q: 'Do I have to sign a long-term contract?',
+    a: 'We believe long-term partnerships should be earned through results—not locked in through complicated contracts. During your consultation, we\'ll explain exactly how our plans work so you can decide what\'s best for your business. We value transparency and want you to feel confident every step of the way.',
+  },
+  {
+    q: 'What exactly is included?',
+    a: 'Every business has different goals, so the exact solution depends on your needs. Depending on the plan you choose, your package may include:',
+    list: [
+      'Custom High-Converting Website',
+      'CRM & Lead Management',
+      'AI Lead Follow-Up',
+      'Missed Call Text Back',
+      'Online Appointment Booking',
+      'Review & Reputation Management',
+      'Website Hosting & Maintenance',
+      'Ongoing Support & Growth Consulting',
+    ],
+    extra: 'During your consultation, we\'ll recommend the best solution based on your business goals—not a one-size-fits-all package.',
+  },
+  {
+    q: 'How long does it take to launch?',
+    a: 'Most projects are launched within 7–14 business days, depending on the complexity of your website and how quickly we receive your content and feedback. Our goal is to get your business online—and generating leads—as quickly as possible without compromising quality.',
+  },
+  {
+    q: 'Is Vareweb a good fit for my business?',
+    a: 'We work best with local service businesses that want to generate more leads, automate follow-up, and grow consistently online. If you\'re looking for a long-term partner focused on helping your business grow—not just building a website—we\'re likely a great fit.',
+    extra: 'If we don\'t believe we can genuinely help your business, we\'ll tell you honestly.',
+  },
+  {
+    q: 'What happens during the consultation?',
+    a: 'Your consultation is a relaxed, no-pressure conversation lasting about 15–20 minutes. We\'ll learn about your business, discuss your goals, answer your questions, and recommend the best strategy to help you grow online.',
+    extra: 'Whether you decide to work with us or not, you\'ll leave the call with valuable insights you can use for your business.',
+  },
+  {
+    q: 'Will I own my website?',
+    a: 'Absolutely. We believe in complete transparency. We\'ll explain exactly how website ownership, hosting, and ongoing management work before you get started, so you\'ll always know what\'s included and how everything is managed.',
+    extra: 'Our goal is to build long-term trust—not surprises.',
+  },
+  {
+    q: 'How do I know this actually works?',
+    a: 'We believe our clients tell our story better than we ever could. That\'s why we\'ve earned outstanding reviews on Google and Trustpilot, along with dozens of real video testimonials from business owners we\'ve helped. We encourage every prospective client to explore our reviews and see the results for themselves before making a decision.',
+  },
+  {
+    q: 'Can you redesign my existing website?',
+    a: 'Absolutely. Whether your current website needs a complete redesign or just a performance upgrade, we\'ll evaluate what\'s working, identify opportunities for improvement, and recommend the best solution to help your business generate more leads and customers.',
+  },
+  {
+    q: 'What makes Vareweb different from other web design agencies?',
+    a: 'Most agencies build websites. We build business growth systems.',
+    extra: 'Our focus isn\'t just creating a beautiful website—it\'s helping your business attract more customers, automate follow-up, improve customer experience, and convert more leads into paying clients. By combining modern web design, CRM, AI-powered automation, and ongoing support, we become a long-term growth partner invested in your success.',
+  },
 ];
 
 const categoryToService: Record<string, string> = {
@@ -289,7 +339,7 @@ function ContactContent() {
     });
     if (result.ok) {
       setBookingSuccess(true);
-      router.push('/thank-you?source=booking');
+      router.push(`/thank-you?source=booking${result.eventId ? `&eid=${encodeURIComponent(result.eventId)}` : ''}`);
     } else {
       alert(result.error ?? 'Failed to book appointment. Please try again.');
     }
@@ -379,7 +429,7 @@ function ContactContent() {
     const result = await submitContactForm(data);
     if (result.ok) {
       setSent(true);
-      router.push('/thank-you?source=contact');
+      router.push(`/thank-you?source=contact${result.eventId ? `&eid=${encodeURIComponent(result.eventId)}` : ''}`);
     } else {
       alert(result.error ?? 'Something went wrong. Please try again.');
     }
@@ -798,7 +848,22 @@ function ContactContent() {
                         </span>
                       </button>
                       {isOpen && (
-                        <p className="px-6 pb-5 text-black/65 dark:text-white/60 text-sm leading-relaxed">{item.a}</p>
+                        <div className="px-6 pb-5 space-y-3">
+                          <p className="text-black/65 dark:text-white/60 text-sm leading-relaxed">{item.a}</p>
+                          {item.list && (
+                            <ul className="space-y-2">
+                              {item.list.map((li, j) => (
+                                <li key={j} className="flex items-start text-black/65 dark:text-white/60 text-sm leading-relaxed">
+                                  <span className="w-1.5 h-1.5 rounded-full bg-vare-purple-light flex-shrink-0 mt-2 mr-3" />
+                                  {li}
+                                </li>
+                              ))}
+                            </ul>
+                          )}
+                          {item.extra && (
+                            <p className="text-black/65 dark:text-white/60 text-sm leading-relaxed">{item.extra}</p>
+                          )}
+                        </div>
                       )}
                     </div>
                   );

@@ -23,6 +23,7 @@ export default function MockupDesignPage() {
     graphicsNeeded: '',
     socialMedia: '',
     additionalInfo: '',
+    howFoundUs: '',
     fullName: '',
     email: '',
     phone: '',
@@ -54,7 +55,7 @@ export default function MockupDesignPage() {
     const result = await submitMockupForm(formData);
     if (result.ok) {
       setSubmitted(true);
-      fbqTrack('Lead', { content_name: 'Free Mockup Request' });
+      fbqTrack('Lead', { content_name: 'Free Mockup Request' }, result.eventId);
       setFormData({
         businessDescription: '',
         websitePurpose: [],
@@ -69,6 +70,7 @@ export default function MockupDesignPage() {
         graphicsNeeded: '',
         socialMedia: '',
         additionalInfo: '',
+        howFoundUs: '',
         fullName: '',
         email: '',
         phone: '',
@@ -233,6 +235,12 @@ export default function MockupDesignPage() {
             <div className="bg-gray-50 dark:bg-white/[0.04] border border-gray-200 dark:border-white/[0.08] rounded-2xl p-6">
               <label className="block text-black dark:text-white font-semibold mb-2">Anything else you'd like us to know about your project?</label>
               <textarea value={formData.additionalInfo} onChange={e => setFormData({ ...formData, additionalInfo: e.target.value })} rows={3} className="w-full p-4 rounded-xl bg-white dark:bg-white/5 border border-gray-300 dark:border-white/[0.08] text-black dark:text-white text-sm focus:border-[#EC008C]/40 focus:bg-white focus:shadow-[0_0_20px_rgba(236,0,140,0.1)] outline-none transition-all duration-300 resize-none placeholder-gray-400 dark:placeholder-white/30" placeholder="Any additional information..." />
+            </div>
+
+            {/* How Found Us */}
+            <div className="bg-gray-50 dark:bg-white/[0.04] border border-gray-200 dark:border-white/[0.08] rounded-2xl p-6">
+              <label className="block text-black dark:text-white font-semibold mb-2">How did you find us?</label>
+              <input type="text" value={formData.howFoundUs} onChange={e => setFormData({ ...formData, howFoundUs: e.target.value })} className="w-full p-4 rounded-xl bg-white dark:bg-white/5 border border-gray-300 dark:border-white/[0.08] text-black dark:text-white text-sm focus:border-[#EC008C]/40 focus:bg-white focus:shadow-[0_0_20px_rgba(236,0,140,0.1)] outline-none transition-all duration-300 placeholder-gray-400 dark:placeholder-white/30" placeholder="e.g. Google, Instagram, a friend's referral..." />
             </div>
 
             {/* Personal Info */}

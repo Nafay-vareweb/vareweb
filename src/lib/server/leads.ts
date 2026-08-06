@@ -1,8 +1,10 @@
+import type { NextRequest } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { LeadType } from '@/generated/prisma/enums';
 import type { Prisma } from '@/generated/prisma/client';
 import { sendToGHL } from '@/lib/server/ghl';
 import { sendNotificationEmail } from '@/lib/email';
+import { getClientIp, getClientUserAgent } from '@/lib/server/http';
 
 export interface SubmitLeadInput {
   type: LeadType;
@@ -19,8 +21,24 @@ export interface SubmitLeadInput {
  * as a Lead first (so it's never lost even if GHL or SMTP is down), then
  * forwards to GHL and sends the notification email in parallel, and finally
  * records whether each delivery path succeeded.
+ *
+ * When `req` is passed, the client's IP address and user agent are merged
+ * into the payload forwarded to GHL as `client_ip_address`/`client_user_agent`
+ * — required alongside the `fbp`/`fbc`/`event_id` fields formHandlers.ts
+ * already attaches client-side for the GHL workflow's Facebook Conversions
+ * API step to produce a well-matched server-side event.
  */
-export async function submitLead(input: SubmitLeadInput): Promise<{ ok: boolean; error?: string }> {
+export async function submitLead(input: SubmitLeadInput, req?: NextRequest): Promise<{ ok: boolean; error?: string }> {
+  const enrichedPayload = {
+    ...input.payload,
+    ...(req
+      ? {
+          client_ip_address: getClientIp(req),
+          client_user_agent: getClientUserAgent(req),
+        }
+      : {}),
+  };
+
   let leadId: string | null = null;
 
   try {
@@ -30,7 +48,7 @@ export async function submitLead(input: SubmitLeadInput): Promise<{ ok: boolean;
         name: input.name,
         email: input.email,
         phone: input.phone,
-        payload: input.payload as Prisma.InputJsonValue,
+        payload: enrichedPayload as Prisma.InputJsonValue,
       },
     });
     leadId = lead.id;
@@ -41,7 +59,7 @@ export async function submitLead(input: SubmitLeadInput): Promise<{ ok: boolean;
   }
 
   const [ghlResult, emailResult] = await Promise.allSettled([
-    sendToGHL(input.payload),
+    sendToGHL(enrichedPayload),
     sendNotificationEmail({ subject: input.emailSubject, html: input.emailHtml }),
   ]);
 

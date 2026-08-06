@@ -386,7 +386,7 @@ export default function CareersPage() {
       toast.success('Application submitted successfully!')
       setShowApplyForm(false)
       setSelectedJob(null)
-      router.push('/thank-you?source=careers')
+      router.push(`/thank-you?source=careers${result.eventId ? `&eid=${encodeURIComponent(result.eventId)}` : ''}`)
     } else {
       toast.error(result.error ?? 'Something went wrong. Please try again.')
     }

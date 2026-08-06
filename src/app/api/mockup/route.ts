@@ -22,6 +22,7 @@ const schema = z
     graphicsNeeded: z.string().trim().optional(),
     socialMedia: z.string().trim().optional(),
     additionalInfo: z.string().trim().optional(),
+    howFoundUs: z.string().trim().optional(),
   })
   .passthrough(); // formHandlers also injects `name` + `serviceType`
 
@@ -60,6 +61,7 @@ export async function POST(req: NextRequest) {
       ['Graphics Needed', data.graphicsNeeded],
       ['Social Media', data.socialMedia],
       ['Additional Info', data.additionalInfo],
+      ['How They Found Us', data.howFoundUs],
     ])
   );
 
@@ -71,7 +73,7 @@ export async function POST(req: NextRequest) {
     payload: data,
     emailSubject: `New Free Mockup Request: ${data.fullName}`,
     emailHtml,
-  });
+  }, req);
 
   return NextResponse.json(result, { status: result.ok ? 200 : 500 });
 }

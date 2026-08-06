@@ -38,7 +38,7 @@ export default function Footer() {
     const result = await submitNewsletterForm({ email })
     if (result.ok) {
       toast.success('Successfully subscribed to our newsletter!')
-      fbqTrack('Subscribe', { content_name: 'Newsletter Signup' })
+      fbqTrack('Subscribe', { content_name: 'Newsletter Signup' }, result.eventId)
       setEmail('')
     } else {
       toast.error(result.error ?? 'Failed to subscribe. Please try again.')

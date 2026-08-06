@@ -137,11 +137,31 @@ export default function VideoReviewsSection() {
               Social Proof
             </span>
             <h2 className="text-3xl sm:text-5xl font-black text-black dark:text-white mb-6">
-             Real Owners. Real Names. <span className="font-black text-transparent bg-clip-text bg-gradient-to-r from-[#EC008C] to-[#FF48A5]">Real Results.</span>
+             <span className="font-black text-transparent bg-clip-text bg-gradient-to-r from-[#EC008C] to-[#FF48A5]">500+</span> Businesses Served
             </h2>
-            <p className="text-black  dark:text-white/60 max-w-2xl mx-auto text-lg leading-relaxed">
-             Every quote below is attributed to a named business owner we've worked with, and video testimonials are available on request. We'd rather show you proof than ask you to take our word for it.
-            </p>
+            <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-4 sm:gap-x-10">
+              <div className="flex items-center gap-2">
+                <div className="flex gap-0.5">
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} className="w-4 h-4 text-amber-400 fill-amber-400" />
+                  ))}
+                </div>
+                <span className="text-black dark:text-white font-bold text-sm">4.9 Google Rating</span>
+              </div>
+              <div className="hidden sm:block w-px h-6 bg-gray-300 dark:bg-white/10" />
+              <div className="flex items-center gap-2">
+                <div className="flex gap-0.5">
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} className="w-4 h-4 text-amber-400 fill-amber-400" />
+                  ))}
+                </div>
+                <span className="text-black dark:text-white font-bold text-sm">Trustpilot</span>
+              </div>
+              <div className="hidden sm:block w-px h-6 bg-gray-300 dark:bg-white/10" />
+              <div className="flex items-center gap-2">
+                <span className="text-black dark:text-white font-bold text-sm">100+ Testimonials</span>
+              </div>
+            </div>
           </div>
 
           {/* Vertical Video Grid */}

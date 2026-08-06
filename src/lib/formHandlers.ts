@@ -6,23 +6,40 @@
  * that persists the submission, forwards it to GoHighLevel, and sends the
  * notification email server-side (see src/app/api/*\/route.ts,
  * src/lib/server/leads.ts and src/lib/server/ghl.ts).
+ *
+ * Every submission also carries Meta Conversions API match parameters
+ * (event_id, fbp, fbc, event_source_url) so the GHL workflow's Facebook
+ * Conversions API step can fire a properly-matched, deduped server-side
+ * event — see generateEventId/getFbBrowserIds in @/lib/fbpixel.
  */
+
+import { generateEventId, getFbBrowserIds } from '@/lib/fbpixel';
 
 // ─── Internal helper ──────────────────────────────────────────────────────────
 
 async function postJSON(url: string, body: Record<string, unknown>): Promise<FormResult> {
+  const eventId = generateEventId();
+  const { fbp, fbc } = getFbBrowserIds();
+  const enrichedBody = {
+    ...body,
+    event_id: eventId,
+    ...(fbp ? { fbp } : {}),
+    ...(fbc ? { fbc } : {}),
+    event_source_url: typeof window !== 'undefined' ? window.location.href : undefined,
+  };
+
   try {
     const res = await fetch(url, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(body),
+      body: JSON.stringify(enrichedBody),
     });
     const data = (await res.json().catch(() => null)) as FormResult | null;
-    if (!data) return { ok: false, error: 'Submission failed. Please try again.' };
-    return data;
+    if (!data) return { ok: false, error: 'Submission failed. Please try again.', eventId };
+    return { ...data, eventId };
   } catch (err) {
     console.error(`[formHandlers] POST ${url} failed`, err);
-    return { ok: false, error: 'Submission failed. Please try again.' };
+    return { ok: false, error: 'Submission failed. Please try again.', eventId };
   }
 }
 
@@ -31,6 +48,8 @@ async function postJSON(url: string, body: Record<string, unknown>): Promise<For
 export interface FormResult {
   ok: boolean;
   error?: string;
+  /** Shared with the Meta pixel event fired on success — see fbqTrack(name, params, eventId). */
+  eventId?: string;
 }
 
 // ─── 1. Contact / Inquiry form ────────────────────────────────────────────────
@@ -143,6 +162,7 @@ export interface MockupFormPayload {
   graphicsNeeded?: string;
   socialMedia?: string;
   additionalInfo?: string;
+  howFoundUs?: string;
 }
 
 export async function submitMockupForm(data: MockupFormPayload): Promise<FormResult> {

@@ -4,11 +4,13 @@ import { submitLead, LeadType } from '@/lib/server/leads';
 import { generateEmailHTML } from '@/lib/email';
 import { renderFields } from '@/lib/server/emailTemplates';
 
-const schema = z.object({
-  email: z.string().trim().email(),
-  serviceType: z.string().trim().optional(),
-  message: z.string().trim().optional(),
-});
+const schema = z
+  .object({
+    email: z.string().trim().email(),
+    serviceType: z.string().trim().optional(),
+    message: z.string().trim().optional(),
+  })
+  .passthrough(); // formHandlers also injects event_id/fbp/fbc/event_source_url for Meta CAPI
 
 export async function POST(req: NextRequest) {
   let body: unknown;
@@ -36,7 +38,7 @@ export async function POST(req: NextRequest) {
     payload: data,
     emailSubject: `New Newsletter Subscriber: ${data.email}`,
     emailHtml,
-  });
+  }, req);
 
   return NextResponse.json(result, { status: result.ok ? 200 : 500 });
 }

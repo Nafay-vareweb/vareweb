@@ -23,7 +23,7 @@ export default function NewsletterPage() {
     const result = await submitNewsletterForm({ email });
     if (result.ok) {
       toast.success("You're subscribed! Welcome to the Vareweb newsletter.");
-      fbqTrack('Subscribe', { content_name: 'Newsletter Signup' });
+      fbqTrack('Subscribe', { content_name: 'Newsletter Signup' }, result.eventId);
       setEmail("");
     } else {
       toast.error(result.error ?? "Something went wrong. Please try again.");
