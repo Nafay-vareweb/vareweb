@@ -15,6 +15,7 @@ export const videoTestimonials = [
     videoUrl: 'https://res.cloudinary.com/dahmphiup/video/upload/v1775840925/lisa-jo-davis-review_aey8d0.mp4',
     thumbnailImage: 'https://res.cloudinary.com/dahmphiup/image/upload/v1775842368/Untitled_2_b19sk4.webp',
     profileImage: 'https://res.cloudinary.com/dahmphiup/image/upload/v1775842368/Untitled_2_b19sk4.webp',
+    durationSeconds: 85.22,
   },
   {
     name: 'Rachel Kennard',
@@ -23,6 +24,7 @@ export const videoTestimonials = [
     videoUrl: 'https://res.cloudinary.com/dahmphiup/video/upload/v1775840971/Webiste-Review-Vareweb_xpxdq4.mp4',
     thumbnailImage: 'https://res.cloudinary.com/dahmphiup/image/upload/v1775842368/Poster_t5l9wy.webp',
     profileImage: 'https://res.cloudinary.com/dahmphiup/image/upload/v1775842368/Poster_t5l9wy.webp',
+    durationSeconds: 77.25,
   },
   {
     name: 'Jarmaine Parris',
@@ -31,6 +33,7 @@ export const videoTestimonials = [
     videoUrl: 'https://res.cloudinary.com/dahmphiup/video/upload/v1775840959/client-review_qkmuzs.mp4',
     thumbnailImage: 'https://res.cloudinary.com/dahmphiup/image/upload/v1775842369/frame-1-6_ppejbp.png',
     profileImage: 'https://res.cloudinary.com/dahmphiup/image/upload/v1775842369/frame-1-6_ppejbp.png',
+    durationSeconds: 48.39,
   },
   {
     name: 'Tony Kennard',
@@ -40,6 +43,7 @@ export const videoTestimonials = [
     videoUrl: 'https://res.cloudinary.com/dahmphiup/video/upload/v1775840962/uri_ifs___V_o8R7B_lFsXs6X-6wLepRp3U3oQR4Lb1mu2ndNiCCZyk_e5748p.mp4',
     thumbnailImage: 'https://res.cloudinary.com/dahmphiup/image/upload/v1775842370/tony_osxvwr.png',
     profileImage: 'https://res.cloudinary.com/dahmphiup/image/upload/v1775842370/tony_osxvwr.png',
+    durationSeconds: 77.58,
   },
   {
     name: 'Todd Garner',
@@ -48,15 +52,17 @@ export const videoTestimonials = [
     videoUrl: 'https://res.cloudinary.com/dahmphiup/video/upload/v1775840936/Todd-Garner-Review_neylgu.mp4',
     thumbnailImage: 'https://res.cloudinary.com/dahmphiup/image/upload/v1775842368/Untitled-4_epbgn8.webp',
     profileImage: 'https://res.cloudinary.com/dahmphiup/image/upload/v1775842368/Untitled-4_epbgn8.webp',
+    durationSeconds: 54.72,
   },
   {
     name: 'Tiya Hopewell Cooper',
     role: 'Owner, Thompson Restaurants',
- 
+
     gradient: 'from-indigo-500 to-blue-600',
     videoUrl: 'https://res.cloudinary.com/dahmphiup/video/upload/v1775840937/WhatsApp-Video-2025-11-22-at-01.11.35_567e97a3_ifyjnw.mp4',
     thumbnailImage: 'https://res.cloudinary.com/dahmphiup/image/upload/v1775842368/frame-1_7_ogum5g.png',
     profileImage: 'https://res.cloudinary.com/dahmphiup/image/upload/v1775842368/frame-1_7_ogum5g.png',
+    durationSeconds: 68.20,
   },
   {
     name: 'Bob Bowden',
@@ -66,6 +72,7 @@ export const videoTestimonials = [
     videoUrl: 'https://res.cloudinary.com/dahmphiup/video/upload/v1775840924/dino-west-review_lf3byr.mp4',
     thumbnailImage: 'https://res.cloudinary.com/dahmphiup/image/upload/v1775842368/dino-west-review_q8gueu.jpg',
     profileImage: 'https://res.cloudinary.com/dahmphiup/image/upload/v1775842368/dino-west-review_q8gueu.jpg',
+    durationSeconds: 25.53,
   },
   {
     name: 'Peggie Smith',
@@ -74,8 +81,15 @@ export const videoTestimonials = [
     videoUrl: 'https://res.cloudinary.com/dahmphiup/video/upload/v1775843185/you_how_Vareweb_has_1_1_wdab1l.mp4',
     thumbnailImage: 'https://res.cloudinary.com/dahmphiup/image/upload/v1775842993/peggi_iqldfi.webp',
     profileImage: 'https://res.cloudinary.com/dahmphiup/image/upload/v1775842993/peggi_iqldfi.webp',
+    durationSeconds: 119.54,
   },
 ];
+
+function formatDuration(seconds: number): string {
+  const m = Math.floor(seconds / 60);
+  const s = Math.floor(seconds % 60);
+  return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+}
 
 export default function VideoReviewsSection() {
   const ref = useRef<HTMLElement>(null);
@@ -217,9 +231,9 @@ export default function VideoReviewsSection() {
                       </div>
                     </div>
 
-                    {/* Duration Badge */}
+                    {/* Duration Badge — matches the actual video's runtime */}
                     <div className="absolute top-2 right-2 sm:top-4 sm:right-4 px-1.5 py-0.5 sm:px-2 sm:py-1 rounded-full bg-black/60 backdrop-blur-md text-white text-[8px] sm:text-[10px] font-bold border border-white/10">
-                      {String(2).padStart(2, '0')}:{String(30 + i * 7).padStart(2, '0')}
+                      {formatDuration(video.durationSeconds)}
                     </div>
                   </div>
                 </div>

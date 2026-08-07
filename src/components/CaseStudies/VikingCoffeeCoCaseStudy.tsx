@@ -441,7 +441,7 @@ export default function VikingCoffeeCoCaseStudy() {
       {/* Project Showcase */}
       <section className="py-24 sm:py-28 bg-white dark:bg-[#0a0e1a]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-vare-purple text-[11px] font-bold uppercase tracking-[0.2em] mb-4">Project Showcase</p>
+          <p className="text-vare-purple text-[11px] font-bold uppercase tracking-[0.2em] mb-4">Image Gallery</p>
           <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15] mb-4">The Live Shopify Storefront</h2>
           <p className="text-black/50 dark:text-white/45 text-[15px] leading-[1.75] max-w-2xl mb-12">
             Images below are Viking Coffee Co&apos;s live Shopify CDN assets and real product photography. The showcase keeps the same Vareweb browser-frame layout while presenting the storefront as a completed Shopify build.

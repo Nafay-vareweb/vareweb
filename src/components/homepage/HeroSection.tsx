@@ -115,7 +115,7 @@ export default function HeroSection() {
           <Sparkles className="relative z-10 w-4 h-4 text-amber-300 animate-pulse" />
         </button>
       </div>
-      <div className="relative z-10 max-w-7xl mx-auto px-8 sm:px-6 lg:px-2 mt-6 w-full [@media(width:1024px)]:px-10 pb-20 lg:pb-10">
+      <div className="relative z-10 max-w-7xl mx-auto px-8 sm:px-6 lg:px-6 mt-6 w-full [@media(width:1024px)]:px-10 pb-20 lg:pb-10">
         <div className="grid grid-cols-1 xl:grid-cols-2 gap-10 xl:gap-16 items-center">
           {/* Left Column */}
           <div className="text-left">

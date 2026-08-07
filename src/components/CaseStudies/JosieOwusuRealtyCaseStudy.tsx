@@ -8,6 +8,40 @@ import { ArrowRight, ExternalLink } from 'lucide-react';
 
 gsap.registerPlugin(ScrollTrigger);
 
+const IMG = '/portfolio/josie-owusu-realty-seo';
+
+function BrowserFrame({
+  url,
+  label,
+  caption,
+  children,
+}: {
+  url: string;
+  label: string;
+  caption: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className="rounded-2xl border border-gray-200 dark:border-white/[0.08] bg-gray-50 dark:bg-white/[0.03] overflow-hidden flex flex-col">
+      <div className="px-3.5 py-2.5 bg-gray-100 dark:bg-white/[0.04] border-b border-gray-200 dark:border-white/[0.06] flex items-center gap-2.5">
+        <div className="flex gap-1.5">
+          <div className="w-2.5 h-2.5 rounded-full bg-red-400/70" />
+          <div className="w-2.5 h-2.5 rounded-full bg-amber-400/70" />
+          <div className="w-2.5 h-2.5 rounded-full bg-emerald-400/70" />
+        </div>
+        <div className="flex-1 px-2.5 py-1 bg-white dark:bg-black/20 rounded-md border border-gray-200 dark:border-white/[0.06] text-center overflow-hidden">
+          <span className="font-mono text-[9px] sm:text-[10px] text-black/35 dark:text-white/30 truncate block">{url}</span>
+        </div>
+      </div>
+      {children}
+      <div className="px-4 sm:px-5 py-3.5 border-t border-gray-200 dark:border-white/[0.06]">
+        <p className="font-mono text-[9px] font-bold text-vare-purple uppercase tracking-[0.1em] mb-1">{label}</p>
+        <p className="text-black/45 dark:text-white/40 text-[12px] leading-[1.6]">{caption}</p>
+      </div>
+    </div>
+  );
+}
+
 const footprintData = [
   { label: 'M1', v: 12, group: 'phase1' as const },
   { label: 'M2', v: 18, group: 'phase1' as const },
@@ -255,6 +289,49 @@ export default function JosieOwusuRealtyCaseStudy() {
 
           <div className="hero-anim opacity-0">
             <SearchFootprintChart />
+          </div>
+        </div>
+      </section>
+
+      {/* Image Gallery */}
+      <section className="py-24 sm:py-28 bg-gray-50 dark:bg-[#0c0f1e]">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <p className="text-vare-purple text-[11px] font-bold uppercase tracking-[0.2em] mb-4">Image Gallery</p>
+          <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15] mb-4">The Live Site</h2>
+          <p className="text-black/50 dark:text-white/45 text-[15px] leading-[1.75] max-w-2xl mb-12">
+            Real assets pulled directly from josieowusurealty.com - the brand mark and featured images from the buyer-education blog posts that anchor the SEO campaign.
+          </p>
+
+          <div className="grid grid-cols-1 lg:grid-cols-[1fr_1fr] gap-5">
+            <BrowserFrame
+              url="josieowusurealty.com/blog — Mortgage Pre-Approval Mistakes"
+              label="Buyer Education Blog"
+              caption="Featured image from the mortgage pre-approval guide, part of the buyer-intent content cluster built during the campaign."
+            >
+              <img src={`${IMG}/blog-mortgage-preapproval.png`} alt="Josie Owusu Realty blog post on mortgage pre-approval mistakes to avoid" loading="lazy" className="w-full h-auto object-cover block" />
+            </BrowserFrame>
+            <BrowserFrame
+              url="josieowusurealty.com/blog — Home Resale Potential"
+              label="Buyer Education Blog"
+              caption="Featured image from the resale-potential guide, targeting Gwinnett County buyer research searches."
+            >
+              <img src={`${IMG}/blog-resale-potential.webp`} alt="Josie Owusu Realty blog post on evaluating a home's resale potential" loading="lazy" className="w-full h-auto object-cover block" />
+            </BrowserFrame>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-[1fr_1.4fr] gap-5 mt-5">
+            <div className="rounded-2xl border border-gray-200 dark:border-white/[0.08] bg-white dark:bg-white/[0.03] p-8 flex flex-col items-center justify-center text-center">
+              <img src={`${IMG}/brand-logo.png`} alt="Josie Owusu Realty logo" loading="lazy" className="w-28 h-28 object-contain mb-4" />
+              <p className="font-mono text-[9px] font-bold text-vare-purple uppercase tracking-[0.1em] mb-1">Brand Mark</p>
+              <p className="text-black/45 dark:text-white/40 text-[12px] leading-[1.6]">The logo as used site-wide on josieowusurealty.com.</p>
+            </div>
+            <BrowserFrame
+              url="josieowusurealty.com/blog — Home Appraisal Problems"
+              label="Buyer Education Blog"
+              caption="Featured image from the home appraisal guide, one of the practical financing-question posts published as part of the content strategy."
+            >
+              <img src={`${IMG}/blog-appraisal-problems.webp`} alt="Josie Owusu Realty blog post on home appraisal problems buyers should understand" loading="lazy" className="w-full h-[220px] sm:h-[260px] object-cover block" />
+            </BrowserFrame>
           </div>
         </div>
       </section>

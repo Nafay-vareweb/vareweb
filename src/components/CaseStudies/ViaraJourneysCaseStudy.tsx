@@ -328,7 +328,7 @@ export default function ViaraJourneysCaseStudy() {
       {/* Current Screens */}
       <section className="py-24 sm:py-28 bg-gray-50 dark:bg-[#0c0f1e]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-vare-purple text-[11px] font-bold uppercase tracking-[0.2em] mb-4">Current Screens</p>
+          <p className="text-vare-purple text-[11px] font-bold uppercase tracking-[0.2em] mb-4">Image Gallery</p>
           <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15] mb-4">Live desktop and mobile captures</h2>
           <p className="text-black/50 dark:text-white/45 text-[15px] leading-[1.75] max-w-2xl mb-12">
             No before-and-after mockups here. These frames show the current live Viara Journeys website - real photography and copy pulled directly from viarajourneys.com.

@@ -4,6 +4,9 @@ import VikingCoffeeCoCaseStudy from './VikingCoffeeCoCaseStudy';
 import ViaraJourneysCaseStudy from './ViaraJourneysCaseStudy';
 import SehatDoorCaseStudy from './SehatDoorCaseStudy';
 import JosieOwusuRealtyCaseStudy from './JosieOwusuRealtyCaseStudy';
+import SpokenMedSpaCaseStudy from './SpokenMedSpaCaseStudy';
+import HeardCaseStudy from './HeardCaseStudy';
+import AglDroneImageryCaseStudy from './AglDroneImageryCaseStudy';
 
 const caseStudyLayouts: Record<string, React.ComponentType> = {
   'ghl-automation-yola-fawaz-chiropractic': YolaFawazChiropracticCaseStudy,
@@ -12,6 +15,9 @@ const caseStudyLayouts: Record<string, React.ComponentType> = {
   'viara-journeys-wordpress-web-design': ViaraJourneysCaseStudy,
   'sehat-door-seo': SehatDoorCaseStudy,
   'josie-owusu-realty-seo': JosieOwusuRealtyCaseStudy,
+  'wix-ghl-spoken-med-spa': SpokenMedSpaCaseStudy,
+  'ghl-heard-recovery-nonprofit': HeardCaseStudy,
+  'web-design-agl-drone-imagery': AglDroneImageryCaseStudy,
 };
 
 export default caseStudyLayouts;
