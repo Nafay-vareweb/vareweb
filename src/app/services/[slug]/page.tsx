@@ -1,0 +1,126 @@
+import { notFound } from 'next/navigation';
+import type { Metadata } from 'next';
+import { servicesData } from './data';
+import ServiceDetailClient from './ServiceDetailClient';
+
+export function generateStaticParams() {
+  return servicesData.map((s) => ({ slug: s.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const service = servicesData.find((s) => s.slug === slug);
+
+  if (!service) {
+    return { title: 'Service Not Found | Vareweb', description: 'Service not found.' };
+  }
+
+  return {
+    title: service.metaTitle,
+    description: service.metaDesc,
+    alternates: {
+      canonical: `https://Vareweb.com/services/${service.slug}`,
+    },
+    openGraph: {
+      title: service.metaTitle,
+      description: service.metaDesc,
+      url: `https://Vareweb.com/services/${service.slug}`,
+      type: 'website',
+      locale: 'en_US',
+      siteName: 'Vareweb',
+      images: [
+        {
+          url: '/Vareweb-logo.png',
+          width: 1200,
+          height: 630,
+          alt: service.metaTitle,
+        },
+      ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: service.metaTitle,
+      description: service.metaDesc,
+    },
+  };
+}
+
+export default async function ServiceDetailPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const service = servicesData.find((s) => s.slug === slug);
+  if (!service) notFound();
+
+  const serviceSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: service.title,
+    description: service.metaDesc,
+    url: `https://Vareweb.com/services/${service.slug}`,
+    provider: {
+      '@type': 'Organization',
+      name: 'Vareweb',
+      url: 'https://Vareweb.com',
+      '@id': 'https://Vareweb.com/#organization',
+    },
+    areaServed: 'Worldwide',
+    serviceType: service.title,
+    offers: {
+      '@type': 'Offer',
+      url: `https://Vareweb.com/services/${service.slug}`,
+      availability: 'https://schema.org/InStock',
+    },
+  };
+
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://Vareweb.com' },
+      { '@type': 'ListItem', position: 2, name: 'Services', item: 'https://Vareweb.com/services' },
+      { '@type': 'ListItem', position: 3, name: service.title, item: `https://Vareweb.com/services/${service.slug}` },
+    ],
+  };
+
+  const faqSchema = service.faqs && service.faqs.length > 0
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: service.faqs.map((faq) => ({
+          '@type': 'Question',
+          name: faq.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: faq.answer,
+          },
+        })),
+      }
+    : null;
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+      {faqSchema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        />
+      )}
+      <ServiceDetailClient slug={slug} />
+    </>
+  );
+}
