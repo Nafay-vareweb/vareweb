@@ -70,12 +70,12 @@ export default function ServiceCaseStudiesSection({
               <h3 className="text-black dark:text-white font-bold leading-snug mb-2 group-hover:text-vare-purple transition-colors">
                 {item.title}
               </h3>
-              <p className="text-black/70 dark:text-white/60 text-xs leading-relaxed mb-5 line-clamp-2">
+              <p className="text-black dark:text-white text-xs leading-relaxed mb-5 line-clamp-2">
                 {item.description}
               </p>
               <ul className="mt-auto space-y-2 pt-5 border-t border-gray-100 dark:border-white/[0.06]">
                 {item.results.slice(0, 2).map((result, i) => (
-                  <li key={i} className="flex items-start gap-2 text-black/70 dark:text-white/65 text-xs">
+                  <li key={i} className="flex items-start gap-2 text-black dark:text-white text-xs">
                     <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 flex-shrink-0 mt-0.5" />
                     <span className="leading-snug">{result}</span>
                   </li>

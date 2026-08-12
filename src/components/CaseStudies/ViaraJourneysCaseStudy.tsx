@@ -105,7 +105,7 @@ export default function ViaraJourneysCaseStudy() {
         <div className="absolute top-20 right-20 w-[500px] h-[500px] bg-vare-purple/[0.05] dark:bg-vare-purple/[0.08] rounded-full blur-[150px]" />
         <div className="absolute bottom-0 left-0 w-[300px] h-[300px] bg-vare-pink/[0.04] dark:bg-vare-pink/[0.06] rounded-full blur-[120px]" />
         <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <nav className="hero-anim flex items-center gap-2 text-[12px] text-black/40 dark:text-white/40 mb-4 opacity-0 flex-wrap">
+          <nav className="hero-anim flex items-center gap-2 text-[12px] text-black dark:text-white mb-4 opacity-0 flex-wrap">
             <Link href="/portfolio" className="hover:text-vare-purple transition-colors">Portfolio</Link><span>/</span>
             <span>Web Design</span><span>/</span>
             <span className="text-black dark:text-white">Viara Journeys</span>
@@ -119,14 +119,14 @@ export default function ViaraJourneysCaseStudy() {
                   <span className="text-vare-purple">Case Study</span>
                 </span>
                 {['WordPress', 'Travel Website', 'Lead Generation'].map((t) => (
-                  <span key={t} className="px-3 py-1.5 rounded-full border border-gray-200 dark:border-white/10 text-black/45 dark:text-white/45 text-[11px] font-bold">{t}</span>
+                  <span key={t} className="px-3 py-1.5 rounded-full border border-gray-200 dark:border-white/10 text-black dark:text-white text-[11px] font-bold">{t}</span>
                 ))}
               </div>
               <h1 className="hero-anim text-3xl sm:text-4xl md:text-5xl font-black text-black dark:text-white leading-[1.1] mb-6 opacity-0">
                 We Designed Viara Journeys&apos;{' '}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light">WordPress Travel Website</span>
               </h1>
-              <p className="hero-anim text-black/50 dark:text-white/50 text-[16px] leading-[1.75] mb-8 opacity-0">
+              <p className="hero-anim text-black dark:text-white text-[16px] leading-[1.75] mb-8 opacity-0">
                 Viara Journeys needed more than a pretty travel website. The site had to turn destination inspiration into real enquiries, explain interline and cruise travel clearly, surface founder credibility, and make the &ldquo;request a quote&rdquo; journey obvious on desktop and mobile.
               </p>
               <div className="hero-anim opacity-0 flex flex-wrap gap-3 mb-10">
@@ -161,7 +161,7 @@ export default function ViaraJourneysCaseStudy() {
               { l: 'Primary Goal', v: 'Turn trip research into enquiries' },
             ].map((f, i) => (
               <div key={i} className="p-4 lg:border-r border-gray-200 dark:border-white/10 last:border-r-0">
-                <p className="text-[9px] font-bold text-black/30 dark:text-white/25 uppercase tracking-widest mb-1.5">{f.l}</p>
+                <p className="text-[9px] font-bold text-black dark:text-white uppercase tracking-widest mb-1.5">{f.l}</p>
                 <p className="text-black dark:text-white text-[13px] font-bold leading-snug">{f.v}</p>
               </div>
             ))}
@@ -176,7 +176,7 @@ export default function ViaraJourneysCaseStudy() {
           <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15] mb-4 max-w-xl">
             What changed after the Vareweb build
           </h2>
-          <p className="text-black/50 dark:text-white/45 text-[15px] leading-[1.75] max-w-2xl mb-12">
+          <p className="text-black dark:text-white text-[15px] leading-[1.75] max-w-2xl mb-12">
             The site was rebuilt around a simple question: what does a traveler need to feel confident enough to make an enquiry? The answer shaped the whole project - faster pages, clearer service paths, stronger trust proof, and more intentional quote CTAs.
           </p>
 
@@ -190,11 +190,11 @@ export default function ViaraJourneysCaseStudy() {
               <div key={i} className="rounded-2xl border border-gray-200 dark:border-white/[0.08] bg-gray-50 dark:bg-white/[0.03] p-6">
                 <div className="text-3xl sm:text-4xl font-black text-black dark:text-white leading-none mb-3">{m.v}<span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-pink">{m.unit}</span></div>
                 <p className="text-black dark:text-white text-[13px] font-bold mb-2">{m.l}</p>
-                <p className="text-black/45 dark:text-white/40 text-[12px] leading-[1.6]">{m.d}</p>
+                <p className="text-black dark:text-white text-[12px] leading-[1.6]">{m.d}</p>
               </div>
             ))}
           </div>
-          <p className="text-black/35 dark:text-white/30 text-[12px] mt-6 leading-[1.6]">Note: public-facing stats such as 80+ destinations and 4.9/21 reviews are based on the live Viara Journeys site. Performance and lead-path figures describe the project build structure and launch benchmark used for the case study.</p>
+          <p className="text-black dark:text-white text-[12px] mt-6 leading-[1.6]">Note: public-facing stats such as 80+ destinations and 4.9/21 reviews are based on the live Viara Journeys site. Performance and lead-path figures describe the project build structure and launch benchmark used for the case study.</p>
         </div>
       </section>
 
@@ -205,7 +205,7 @@ export default function ViaraJourneysCaseStudy() {
           <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15] mb-4 max-w-2xl">
             A travel brand with strong expertise needed a website that could sell the confidence behind the journey
           </h2>
-          <p className="text-black/50 dark:text-white/45 text-[15px] leading-[1.75] max-w-2xl mb-12">
+          <p className="text-black dark:text-white text-[15px] leading-[1.75] max-w-2xl mb-12">
             Travel planning is a trust purchase. Visitors do not enquire just because a destination looks beautiful. They enquire when the website proves experience, explains the offer, reduces uncertainty, and makes the next step easy.
           </p>
 
@@ -219,7 +219,7 @@ export default function ViaraJourneysCaseStudy() {
               >
                 <p className={`text-[10px] font-black uppercase tracking-[0.18em] mb-4 ${card.wide ? 'text-white/70' : 'text-vare-purple'}`}>{card.label}</p>
                 <h3 className={`font-bold text-[16px] leading-[1.45] mb-3 ${card.wide ? 'text-white' : 'text-black dark:text-white'}`}>{card.title}</h3>
-                <p className={`text-[13px] leading-[1.72] ${card.wide ? 'text-white/75' : 'text-black/50 dark:text-white/45'}`}>{card.desc}</p>
+                <p className={`text-[13px] leading-[1.72] ${card.wide ? 'text-white/75' : 'text-black dark:text-white'}`}>{card.desc}</p>
               </div>
             ))}
           </div>
@@ -246,7 +246,7 @@ export default function ViaraJourneysCaseStudy() {
                   <div className="w-9 h-9 rounded-lg bg-vare-purple/10 dark:bg-vare-purple/20 border border-vare-purple/20 dark:border-vare-purple/30 flex items-center justify-center font-mono text-[11px] font-black text-vare-purple flex-shrink-0">{item.n}</div>
                   <div>
                     <h3 className="text-black dark:text-white font-bold text-[14px] mb-1.5">{item.title}</h3>
-                    <p className="text-black/50 dark:text-white/45 text-[12.5px] leading-[1.65]">{item.desc}</p>
+                    <p className="text-black dark:text-white text-[12.5px] leading-[1.65]">{item.desc}</p>
                   </div>
                 </div>
               ))}
@@ -262,7 +262,7 @@ export default function ViaraJourneysCaseStudy() {
           <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15] mb-4 max-w-2xl">
             A polished WordPress website built around travel enquiries
           </h2>
-          <p className="text-black/50 dark:text-white/45 text-[15px] leading-[1.75] max-w-2xl mb-12">
+          <p className="text-black dark:text-white text-[15px] leading-[1.75] max-w-2xl mb-12">
             We kept the design simple, warm, premium, and practical. The final website gives visitors enough inspiration to dream, enough proof to trust, and enough clarity to take the next step.
           </p>
 
@@ -271,12 +271,12 @@ export default function ViaraJourneysCaseStudy() {
               <div key={i} className="rounded-2xl border border-gray-200 dark:border-white/[0.07] bg-white dark:bg-white/[0.03] p-6 flex flex-col">
                 <div className="w-9 h-9 rounded-lg bg-vare-purple/10 dark:bg-vare-purple/20 border border-vare-purple/20 dark:border-vare-purple/30 flex items-center justify-center font-mono text-[10px] font-black text-vare-purple mb-5">{card.tag}</div>
                 <h3 className="text-black dark:text-white font-bold text-[15px] mb-3">{card.title}</h3>
-                <p className="text-black/50 dark:text-white/45 text-[13px] leading-[1.7] mb-5">{card.desc}</p>
+                <p className="text-black dark:text-white text-[13px] leading-[1.7] mb-5">{card.desc}</p>
                 <div className="space-y-2 flex-1">
                   {card.bullets.map((b, j) => (
                     <div key={j} className="flex gap-2 items-start">
                       <span className="text-vare-purple text-[11px] mt-0.5 flex-shrink-0">→</span>
-                      <span className="text-black/45 dark:text-white/40 text-[12px] leading-[1.5]">{b}</span>
+                      <span className="text-black dark:text-white text-[12px] leading-[1.5]">{b}</span>
                     </div>
                   ))}
                 </div>
@@ -293,14 +293,14 @@ export default function ViaraJourneysCaseStudy() {
           <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15] mb-4 max-w-2xl">
             What the build was optimized to improve
           </h2>
-          <p className="text-black/50 dark:text-white/45 text-[15px] leading-[1.75] max-w-2xl mb-10">
+          <p className="text-black dark:text-white text-[15px] leading-[1.75] max-w-2xl mb-10">
             A travel website has to feel beautiful, but beauty alone does not create enquiries. We built around measurable UX priorities: speed, quote visibility, mobile usability, trust proof, and content depth.
           </p>
 
           <div className="rounded-2xl border border-gray-200 dark:border-white/[0.08] overflow-hidden">
             <div className="hidden lg:grid grid-cols-[1fr_1.6fr_1.6fr] bg-gray-100 dark:bg-white/[0.04]">
-              <div className="px-5 py-3 text-[10px] font-bold uppercase tracking-[0.1em] text-black/40 dark:text-white/35">Area</div>
-              <div className="px-5 py-3 text-[10px] font-bold uppercase tracking-[0.1em] text-black/40 dark:text-white/35 border-l border-gray-200 dark:border-white/[0.06]">Common Travel Site Issue</div>
+              <div className="px-5 py-3 text-[10px] font-bold uppercase tracking-[0.1em] text-black dark:text-white">Area</div>
+              <div className="px-5 py-3 text-[10px] font-bold uppercase tracking-[0.1em] text-black dark:text-white border-l border-gray-200 dark:border-white/[0.06]">Common Travel Site Issue</div>
               <div className="px-5 py-3 text-[10px] font-bold uppercase tracking-[0.1em] text-vare-purple bg-vare-purple/5 dark:bg-vare-purple/10 border-l border-gray-200 dark:border-white/[0.06]">Vareweb Build Approach</div>
             </div>
             {perfRows.map((row, i) => (
@@ -309,8 +309,8 @@ export default function ViaraJourneysCaseStudy() {
                   <span className="text-vare-purple font-bold text-[13px]">{row.area}</span>
                 </div>
                 <div className="px-5 py-3 lg:py-3.5 border-t lg:border-t-0 lg:border-l border-gray-100 dark:border-white/[0.04]">
-                  <p className="text-[11px] font-bold text-black/35 dark:text-white/30 mb-1 lg:hidden">Common Issue</p>
-                  <p className="text-[12.5px] text-black/50 dark:text-white/40 leading-[1.6]">{row.issue}</p>
+                  <p className="text-[11px] font-bold text-black dark:text-white mb-1 lg:hidden">Common Issue</p>
+                  <p className="text-[12.5px] text-black dark:text-white leading-[1.6]">{row.issue}</p>
                 </div>
                 <div className="px-5 py-3 lg:py-3.5 border-t lg:border-t-0 lg:border-l border-gray-100 dark:border-white/[0.04] bg-vare-purple/[0.03] dark:bg-vare-purple/[0.06]">
                   <p className="text-[11px] font-bold text-vare-purple mb-1 lg:hidden">Vareweb Approach</p>
@@ -330,7 +330,7 @@ export default function ViaraJourneysCaseStudy() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <p className="text-vare-purple text-[11px] font-bold uppercase tracking-[0.2em] mb-4">Image Gallery</p>
           <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15] mb-4">Live desktop and mobile captures</h2>
-          <p className="text-black/50 dark:text-white/45 text-[15px] leading-[1.75] max-w-2xl mb-12">
+          <p className="text-black dark:text-white text-[15px] leading-[1.75] max-w-2xl mb-12">
             No before-and-after mockups here. These frames show the current live Viara Journeys website - real photography and copy pulled directly from viarajourneys.com.
           </p>
 
@@ -344,13 +344,13 @@ export default function ViaraJourneysCaseStudy() {
                   <div className="w-2.5 h-2.5 rounded-full bg-emerald-400/70" />
                 </div>
                 <div className="flex-1 px-2.5 py-1 bg-white dark:bg-black/20 rounded-md border border-gray-200 dark:border-white/[0.06] text-center overflow-hidden">
-                  <span className="font-mono text-[9px] sm:text-[10px] text-black/35 dark:text-white/30 truncate block">viarajourneys.com — Desktop</span>
+                  <span className="font-mono text-[9px] sm:text-[10px] text-black dark:text-white truncate block">viarajourneys.com — Desktop</span>
                 </div>
               </div>
               <img src={`${IMG}/desktop-capture.jpg`} alt="Current desktop screenshot capture of Viara Journeys website" loading="lazy" className="w-full h-[300px] sm:h-[420px] lg:h-[520px] object-cover object-top block" />
               <div className="px-4 sm:px-5 py-3.5 border-t border-gray-200 dark:border-white/[0.06]">
                 <p className="font-mono text-[9px] font-bold text-vare-purple uppercase tracking-[0.1em] mb-1">Desktop Capture</p>
-                <p className="text-black/45 dark:text-white/40 text-[12px] leading-[1.6]">Homepage designed around a travel-led hero, quote CTA, destination discovery, reviews, certification proof, and a lower-page enquiry block.</p>
+                <p className="text-black dark:text-white text-[12px] leading-[1.6]">Homepage designed around a travel-led hero, quote CTA, destination discovery, reviews, certification proof, and a lower-page enquiry block.</p>
               </div>
             </div>
 
@@ -363,7 +363,7 @@ export default function ViaraJourneysCaseStudy() {
                   <div className="w-2.5 h-2.5 rounded-full bg-emerald-400/70" />
                 </div>
                 <div className="flex-1 px-2.5 py-1 bg-white dark:bg-black/20 rounded-md border border-gray-200 dark:border-white/[0.06] text-center overflow-hidden">
-                  <span className="font-mono text-[9px] sm:text-[10px] text-black/35 dark:text-white/30 truncate block">Mobile viewport — Live site</span>
+                  <span className="font-mono text-[9px] sm:text-[10px] text-black dark:text-white truncate block">Mobile viewport — Live site</span>
                 </div>
               </div>
               <div className="flex justify-center py-6 bg-gradient-to-b from-vare-purple via-purple-800 to-[#103547]">
@@ -374,7 +374,7 @@ export default function ViaraJourneysCaseStudy() {
               </div>
               <div className="px-4 sm:px-5 py-3.5 border-t border-gray-200 dark:border-white/[0.06]">
                 <p className="font-mono text-[9px] font-bold text-vare-purple uppercase tracking-[0.1em] mb-1">Mobile Live View</p>
-                <p className="text-black/45 dark:text-white/40 text-[12px] leading-[1.6]">Framed from the same live viarajourneys.com capture used above - navigation, hero content, and enquiry actions stay accessible for mobile travelers.</p>
+                <p className="text-black dark:text-white text-[12px] leading-[1.6]">Framed from the same live viarajourneys.com capture used above - navigation, hero content, and enquiry actions stay accessible for mobile travelers.</p>
               </div>
             </div>
           </div>
@@ -388,7 +388,7 @@ export default function ViaraJourneysCaseStudy() {
           <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15] mb-4 max-w-2xl">
             How we built the project
           </h2>
-          <p className="text-black/50 dark:text-white/45 text-[15px] leading-[1.75] max-w-2xl mb-12">
+          <p className="text-black dark:text-white text-[15px] leading-[1.75] max-w-2xl mb-12">
             The project followed a practical web design workflow: strategy first, then visual direction, then WordPress build, then launch QA around speed, responsive behavior, forms, and enquiry paths.
           </p>
 
@@ -397,12 +397,12 @@ export default function ViaraJourneysCaseStudy() {
               <div key={i} className="rounded-2xl border border-gray-200 dark:border-white/[0.07] bg-gray-50 dark:bg-white/[0.03] p-6">
                 <p className="font-mono text-[10px] font-bold text-vare-purple tracking-[0.1em] mb-4">{step.n}</p>
                 <h3 className="text-black dark:text-white font-bold text-[15px] mb-3 leading-snug">{step.title}</h3>
-                <p className="text-black/50 dark:text-white/45 text-[12.5px] leading-[1.65] mb-4">{step.desc}</p>
+                <p className="text-black dark:text-white text-[12.5px] leading-[1.65] mb-4">{step.desc}</p>
                 <div className="space-y-1.5">
                   {step.bullets.map((b, j) => (
                     <div key={j} className="flex gap-1.5 items-start">
                       <span className="text-vare-purple text-[10px] mt-1 flex-shrink-0">·</span>
-                      <span className="text-black/45 dark:text-white/40 text-[11.5px] leading-[1.5]">{b}</span>
+                      <span className="text-black dark:text-white text-[11.5px] leading-[1.5]">{b}</span>
                     </div>
                   ))}
                 </div>
@@ -429,7 +429,7 @@ export default function ViaraJourneysCaseStudy() {
                   <div className="w-11 h-11 rounded-xl bg-vare-purple/10 dark:bg-vare-purple/20 border border-vare-purple/20 dark:border-vare-purple/30 flex items-center justify-center font-black text-[13px] text-vare-purple flex-shrink-0">{item.badge}</div>
                   <div>
                     <h3 className="text-black dark:text-white font-bold text-[14px] mb-1.5">{item.title}</h3>
-                    <p className="text-black/50 dark:text-white/45 text-[12.5px] leading-[1.65]">{item.desc}</p>
+                    <p className="text-black dark:text-white text-[12.5px] leading-[1.65]">{item.desc}</p>
                   </div>
                 </div>
               ))}
@@ -451,7 +451,7 @@ export default function ViaraJourneysCaseStudy() {
               <div className="w-full h-1 rounded-full bg-gradient-to-r from-vare-purple to-vare-pink mb-7" />
               <span className="text-vare-purple text-[11px] font-black uppercase tracking-[0.2em]">SEO</span>
               <h3 className="text-black dark:text-white font-black text-[22px] mt-2 mb-2 group-hover:text-vare-purple transition-colors">Sehat Door</h3>
-              <p className="text-black/50 dark:text-white/45 text-[14px] mb-7 leading-relaxed">From low local visibility to a local healthcare acquisition channel, with 268% organic click growth in 6 months.</p>
+              <p className="text-black dark:text-white text-[14px] mb-7 leading-relaxed">From low local visibility to a local healthcare acquisition channel, with 268% organic click growth in 6 months.</p>
               <span className="inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-vare-purple to-vare-pink text-white text-sm font-bold rounded-full group-hover:opacity-90 group-hover:shadow-lg group-hover:shadow-vare-purple/30 transition-all duration-300">
                 View Case Study <ArrowRight className="w-4 h-4" />
               </span>
@@ -460,7 +460,7 @@ export default function ViaraJourneysCaseStudy() {
               <div className="w-full h-1 rounded-full bg-gradient-to-r from-vare-pink to-vare-purple-light mb-7" />
               <span className="text-vare-pink text-[11px] font-black uppercase tracking-[0.2em]">eCommerce</span>
               <h3 className="text-black dark:text-white font-black text-[22px] mt-2 mb-2 group-hover:text-vare-pink transition-colors">JacketsCollection</h3>
-              <p className="text-black/50 dark:text-white/45 text-[14px] mb-7 leading-relaxed">220+ products across 15+ specialty categories, live on WooCommerce in 8 weeks with a 2.3s load time.</p>
+              <p className="text-black dark:text-white text-[14px] mb-7 leading-relaxed">220+ products across 15+ specialty categories, live on WooCommerce in 8 weeks with a 2.3s load time.</p>
               <span className="inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-vare-pink to-vare-purple-light text-white text-sm font-bold rounded-full group-hover:opacity-90 group-hover:shadow-lg group-hover:shadow-vare-pink/30 transition-all duration-300">
                 View Case Study <ArrowRight className="w-4 h-4" />
               </span>
@@ -484,7 +484,7 @@ export default function ViaraJourneysCaseStudy() {
                 Need a Travel, Service, or Local Business Website{' '}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light">That Brings Enquiries?</span>
               </h2>
-              <p className="text-black/40 dark:text-white/40 max-w-xl mx-auto mb-10 text-[15px] leading-relaxed">
+              <p className="text-black dark:text-white max-w-xl mx-auto mb-10 text-[15px] leading-relaxed">
                 Vareweb designs WordPress websites that are clean, fast, easy to manage, and built around the actions that matter: calls, quote requests, bookings, and qualified leads.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">

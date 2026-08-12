@@ -98,7 +98,7 @@ export default function CaseStudyPage() {
           <section ref={heroRef} className="relative pt-36 pb-16 overflow-hidden bg-gradient-to-b from-gray-50 via-white to-white dark:from-[#0a0e1a] dark:via-[#0d1225] dark:to-[#0a0e1a]">
             <div className="absolute top-20 right-20 w-[500px] h-[500px] bg-vare-purple/[0.04] dark:bg-vare-purple/[0.06] rounded-full blur-[150px]" />
             <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-              <nav className="hero-anim flex items-center gap-2 text-[12px] text-black/40 dark:text-white/40 mb-4 opacity-0">
+              <nav className="hero-anim flex items-center gap-2 text-[12px] text-black dark:text-white mb-4 opacity-0">
                 <Link href="/portfolio" className="hover:text-vare-purple transition-colors">Portfolio</Link><span>/</span>
                 <span>{project.categories[0]}</span><span>/</span>
                 <span className="text-black dark:text-white">{project.title}</span>
@@ -110,12 +110,12 @@ export default function CaseStudyPage() {
                 </span>
               </div>
               <h1 className="hero-anim text-3xl sm:text-4xl md:text-5xl font-black text-black dark:text-white leading-[1.1] mb-6 opacity-0 max-w-3xl">{project.title}</h1>
-              <p className="hero-anim text-black/50 dark:text-white/50 text-[16px] leading-[1.75] mb-12 opacity-0 max-w-2xl">{project.challenge}</p>
+              <p className="hero-anim text-black dark:text-white text-[16px] leading-[1.75] mb-12 opacity-0 max-w-2xl">{project.challenge}</p>
               <div className="hero-anim flex flex-wrap gap-8 sm:gap-12 pt-8 border-t border-gray-200 dark:border-white/[0.06] opacity-0">
-                <div><p className="text-[9px] font-bold text-black/30 dark:text-white/25 uppercase tracking-widest mb-1">Client</p><p className="text-black dark:text-white text-sm font-bold">{project.client}</p></div>
-                <div><p className="text-[9px] font-bold text-black/30 dark:text-white/25 uppercase tracking-widest mb-1">Industry</p><p className="text-black dark:text-white text-sm font-bold">{project.categories.join(' & ')}</p></div>
-                <div><p className="text-[9px] font-bold text-black/30 dark:text-white/25 uppercase tracking-widest mb-1">Services</p><p className="text-black dark:text-white text-sm font-bold">Design &amp; Development</p></div>
-                <div><p className="text-[9px] font-bold text-black/30 dark:text-white/25 uppercase tracking-widest mb-1">Platform</p><p className="text-black dark:text-white text-sm font-bold">{project.techStack.slice(0,2).join(' + ')}</p></div>
+                <div><p className="text-[9px] font-bold text-black dark:text-white uppercase tracking-widest mb-1">Client</p><p className="text-black dark:text-white text-sm font-bold">{project.client}</p></div>
+                <div><p className="text-[9px] font-bold text-black dark:text-white uppercase tracking-widest mb-1">Industry</p><p className="text-black dark:text-white text-sm font-bold">{project.categories.join(' & ')}</p></div>
+                <div><p className="text-[9px] font-bold text-black dark:text-white uppercase tracking-widest mb-1">Services</p><p className="text-black dark:text-white text-sm font-bold">Design &amp; Development</p></div>
+                <div><p className="text-[9px] font-bold text-black dark:text-white uppercase tracking-widest mb-1">Platform</p><p className="text-black dark:text-white text-sm font-bold">{project.techStack.slice(0,2).join(' + ')}</p></div>
               </div>
             </div>
           </section>
@@ -134,7 +134,7 @@ export default function CaseStudyPage() {
                     </div>
                     <h2 className="text-2xl font-bold text-black dark:text-white">The Challenge</h2>
                   </div>
-                  <p className="anim-item text-black dark:text-white/60 text-lg leading-loose opacity-0">
+                  <p className="anim-item text-black dark:text-white text-lg leading-loose opacity-0">
                     {project.challenge}
                   </p>
                 </div>
@@ -147,7 +147,7 @@ export default function CaseStudyPage() {
                     </div>
                     <h2 className="text-2xl font-bold text-black dark:text-white">The Solution</h2>
                   </div>
-                  <p className="anim-item text-black dark:text-white/60 text-lg leading-loose opacity-0">
+                  <p className="anim-item text-black dark:text-white text-lg leading-loose opacity-0">
                     {project.solution}
                   </p>
                 </div>
@@ -162,7 +162,7 @@ export default function CaseStudyPage() {
                   </div>
                   <div className="anim-item flex flex-wrap gap-3 opacity-0">
                     {project.techStack.map((tech) => (
-                      <span key={tech} className="px-5 py-2.5 rounded-xl bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/[0.08] text-black dark:text-white/80 font-medium hover:border-blue-500/30 transition-colors">
+                      <span key={tech} className="px-5 py-2.5 rounded-xl bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/[0.08] text-black dark:text-white font-medium hover:border-blue-500/30 transition-colors">
                         {tech}
                       </span>
                     ))}
@@ -186,7 +186,7 @@ export default function CaseStudyPage() {
                         <div className="mt-1 w-5 h-5 rounded-full bg-emerald-500/10 flex items-center justify-center text-emerald-500 flex-shrink-0">
                           <CheckCircle2 className="w-3.5 h-3.5" />
                         </div>
-                        <span className="text-black dark:text-white/80 font-medium leading-relaxed">
+                        <span className="text-black dark:text-white font-medium leading-relaxed">
                           {result}
                         </span>
                       </li>
@@ -253,7 +253,7 @@ export default function CaseStudyPage() {
                       <Sparkles className="w-5 h-5" />
                     </div>
                     <h3 className="text-xl font-bold text-black dark:text-white mb-3">{step.title}</h3>
-                    <p className="text-black/80 dark:text-white/50 leading-relaxed">{step.description}</p>
+                    <p className="text-black dark:text-white leading-relaxed">{step.description}</p>
                   </div>
                 </div>
               ))}

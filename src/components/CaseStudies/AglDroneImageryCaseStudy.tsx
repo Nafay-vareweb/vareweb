@@ -30,13 +30,13 @@ function BrowserFrame({
           <div className="w-2.5 h-2.5 rounded-full bg-emerald-400/70" />
         </div>
         <div className="flex-1 px-2.5 py-1 bg-white dark:bg-black/20 rounded-md border border-gray-200 dark:border-white/[0.06] text-center overflow-hidden">
-          <span className="font-mono text-[9px] sm:text-[10px] text-black/35 dark:text-white/30 truncate block">{url}</span>
+          <span className="font-mono text-[9px] sm:text-[10px] text-black dark:text-white truncate block">{url}</span>
         </div>
       </div>
       {children}
       <div className="px-4 sm:px-5 py-3.5 border-t border-gray-200 dark:border-white/[0.06]">
         <p className="font-mono text-[9px] font-bold text-vare-purple uppercase tracking-[0.1em] mb-1">{label}</p>
-        <p className="text-black/45 dark:text-white/40 text-[12px] leading-[1.6]">{caption}</p>
+        <p className="text-black dark:text-white text-[12px] leading-[1.6]">{caption}</p>
       </div>
     </div>
   );
@@ -129,7 +129,7 @@ export default function AglDroneImageryCaseStudy() {
         <div className="absolute top-20 right-20 w-[500px] h-[500px] bg-vare-purple/[0.05] dark:bg-vare-purple/[0.08] rounded-full blur-[150px]" />
         <div className="absolute bottom-0 left-0 w-[300px] h-[300px] bg-vare-pink/[0.04] dark:bg-vare-pink/[0.06] rounded-full blur-[120px]" />
         <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <nav className="hero-anim flex items-center gap-2 text-[12px] text-black/40 dark:text-white/40 mb-4 opacity-0 flex-wrap">
+          <nav className="hero-anim flex items-center gap-2 text-[12px] text-black dark:text-white mb-4 opacity-0 flex-wrap">
             <Link href="/portfolio" className="hover:text-vare-purple transition-colors">Portfolio</Link><span>/</span>
             <span>Web Design</span><span>/</span>
             <span className="text-black dark:text-white">AGL Drone Imagery</span>
@@ -143,14 +143,14 @@ export default function AglDroneImageryCaseStudy() {
                   <span className="text-vare-purple">Case Study</span>
                 </span>
                 {['Web Design', 'GoHighLevel', 'Drone Services'].map((t) => (
-                  <span key={t} className="px-3 py-1.5 rounded-full border border-gray-200 dark:border-white/10 text-black/45 dark:text-white/45 text-[11px] font-bold">{t}</span>
+                  <span key={t} className="px-3 py-1.5 rounded-full border border-gray-200 dark:border-white/10 text-black dark:text-white text-[11px] font-bold">{t}</span>
                 ))}
               </div>
               <h1 className="hero-anim text-3xl sm:text-4xl md:text-5xl font-black text-black dark:text-white leading-[1.1] mb-6 opacity-0">
                 We Built a Credibility-First Website{' '}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light">for AGL Drone Imagery</span>
               </h1>
-              <p className="hero-anim text-black/50 dark:text-white/50 text-[16px] leading-[1.75] mb-8 opacity-0">
+              <p className="hero-anim text-black dark:text-white text-[16px] leading-[1.75] mb-8 opacity-0">
                 AGL Drone Imagery is run by Dominick Schilleci, a retired U.S. Coast Guard Senior Chief and former FAA Aviation Safety Inspector, offering thermal imaging, aerial photography, and site inspection services. The site needed to put his safety credentials front and center while making a wide service range easy to navigate.
               </p>
               <div className="hero-anim opacity-0 flex flex-wrap gap-3 mb-10">
@@ -185,7 +185,7 @@ export default function AglDroneImageryCaseStudy() {
               { l: 'Primary Goal', v: 'Turn certifications into contact requests' },
             ].map((f, i) => (
               <div key={i} className="p-4 lg:border-r border-gray-200 dark:border-white/10 last:border-r-0">
-                <p className="text-[9px] font-bold text-black/30 dark:text-white/25 uppercase tracking-widest mb-1.5">{f.l}</p>
+                <p className="text-[9px] font-bold text-black dark:text-white uppercase tracking-widest mb-1.5">{f.l}</p>
                 <p className="text-black dark:text-white text-[13px] font-bold leading-snug">{f.v}</p>
               </div>
             ))}
@@ -200,7 +200,7 @@ export default function AglDroneImageryCaseStudy() {
           <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15] mb-4 max-w-xl">
             A service catalog and a credentials page, working together
           </h2>
-          <p className="text-black/50 dark:text-white/45 text-[15px] leading-[1.75] max-w-2xl mb-12">
+          <p className="text-black dark:text-white text-[15px] leading-[1.75] max-w-2xl mb-12">
             The build had to do two things equally well: make a wide range of aerial services easy to browse, and make Dominick's safety credentials impossible to miss.
           </p>
 
@@ -214,11 +214,11 @@ export default function AglDroneImageryCaseStudy() {
               <div key={i} className="rounded-2xl border border-gray-200 dark:border-white/[0.08] bg-gray-50 dark:bg-white/[0.03] p-6">
                 <div className="text-3xl sm:text-4xl font-black text-black dark:text-white leading-none mb-3">{m.v}<span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-pink">{m.unit}</span></div>
                 <p className="text-black dark:text-white text-[13px] font-bold mb-2">{m.l}</p>
-                <p className="text-black/45 dark:text-white/40 text-[12px] leading-[1.6]">{m.d}</p>
+                <p className="text-black dark:text-white text-[12px] leading-[1.6]">{m.d}</p>
               </div>
             ))}
           </div>
-          <p className="text-black/35 dark:text-white/30 text-[12px] mt-6 leading-[1.6]">Note: these figures describe the service lines and certifications organized during the build, based on the live agldroneimagery.com site - not measured traffic or lead outcomes.</p>
+          <p className="text-black dark:text-white text-[12px] mt-6 leading-[1.6]">Note: these figures describe the service lines and certifications organized during the build, based on the live agldroneimagery.com site - not measured traffic or lead outcomes.</p>
         </div>
       </section>
 
@@ -229,7 +229,7 @@ export default function AglDroneImageryCaseStudy() {
           <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15] mb-4 max-w-2xl">
             A technical, safety-critical business that needed to look like one
           </h2>
-          <p className="text-black/50 dark:text-white/45 text-[15px] leading-[1.75] max-w-2xl mb-12">
+          <p className="text-black dark:text-white text-[15px] leading-[1.75] max-w-2xl mb-12">
             Drone services live or die on trust. An insurance adjuster or a construction manager hiring a UAS operator wants to see licensing and discipline, not just aerial photos.
           </p>
 
@@ -243,7 +243,7 @@ export default function AglDroneImageryCaseStudy() {
               >
                 <p className={`text-[10px] font-black uppercase tracking-[0.18em] mb-4 ${card.wide ? 'text-white/70' : 'text-vare-purple'}`}>{card.label}</p>
                 <h3 className={`font-bold text-[16px] leading-[1.45] mb-3 ${card.wide ? 'text-white' : 'text-black dark:text-white'}`}>{card.title}</h3>
-                <p className={`text-[13px] leading-[1.72] ${card.wide ? 'text-white/75' : 'text-black/50 dark:text-white/45'}`}>{card.desc}</p>
+                <p className={`text-[13px] leading-[1.72] ${card.wide ? 'text-white/75' : 'text-black dark:text-white'}`}>{card.desc}</p>
               </div>
             ))}
           </div>
@@ -270,7 +270,7 @@ export default function AglDroneImageryCaseStudy() {
                   <div className="w-9 h-9 rounded-lg bg-vare-purple/10 dark:bg-vare-purple/20 border border-vare-purple/20 dark:border-vare-purple/30 flex items-center justify-center font-mono text-[11px] font-black text-vare-purple flex-shrink-0">{item.n}</div>
                   <div>
                     <h3 className="text-black dark:text-white font-bold text-[14px] mb-1.5">{item.title}</h3>
-                    <p className="text-black/50 dark:text-white/45 text-[12.5px] leading-[1.65]">{item.desc}</p>
+                    <p className="text-black dark:text-white text-[12.5px] leading-[1.65]">{item.desc}</p>
                   </div>
                 </div>
               ))}
@@ -286,7 +286,7 @@ export default function AglDroneImageryCaseStudy() {
           <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15] mb-4 max-w-2xl">
             A website structured around trust, then services
           </h2>
-          <p className="text-black/50 dark:text-white/45 text-[15px] leading-[1.75] max-w-2xl mb-12">
+          <p className="text-black dark:text-white text-[15px] leading-[1.75] max-w-2xl mb-12">
             Credentials first, then a service catalog organized the way clients actually think about the work - by industry, not by drone jargon.
           </p>
 
@@ -295,12 +295,12 @@ export default function AglDroneImageryCaseStudy() {
               <div key={i} className="rounded-2xl border border-gray-200 dark:border-white/[0.07] bg-white dark:bg-white/[0.03] p-6 flex flex-col">
                 <div className="w-9 h-9 rounded-lg bg-vare-purple/10 dark:bg-vare-purple/20 border border-vare-purple/20 dark:border-vare-purple/30 flex items-center justify-center font-mono text-[10px] font-black text-vare-purple mb-5">{card.tag}</div>
                 <h3 className="text-black dark:text-white font-bold text-[15px] mb-3">{card.title}</h3>
-                <p className="text-black/50 dark:text-white/45 text-[13px] leading-[1.7] mb-5">{card.desc}</p>
+                <p className="text-black dark:text-white text-[13px] leading-[1.7] mb-5">{card.desc}</p>
                 <div className="space-y-2 flex-1">
                   {card.bullets.map((b, j) => (
                     <div key={j} className="flex gap-2 items-start">
                       <span className="text-vare-purple text-[11px] mt-0.5 flex-shrink-0">→</span>
-                      <span className="text-black/45 dark:text-white/40 text-[12px] leading-[1.5]">{b}</span>
+                      <span className="text-black dark:text-white text-[12px] leading-[1.5]">{b}</span>
                     </div>
                   ))}
                 </div>
@@ -315,7 +315,7 @@ export default function AglDroneImageryCaseStudy() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <p className="text-vare-purple text-[11px] font-bold uppercase tracking-[0.2em] mb-4">Image Gallery</p>
           <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15] mb-4">The Founder &amp; The Credentials</h2>
-          <p className="text-black/50 dark:text-white/45 text-[15px] leading-[1.75] max-w-2xl mb-12">
+          <p className="text-black dark:text-white text-[15px] leading-[1.75] max-w-2xl mb-12">
             Real photography of Dominick Schilleci in the field, pulled directly from agldroneimagery.com - the same imagery used to build trust before a visitor ever picks up the phone.
           </p>
 
@@ -346,7 +346,7 @@ export default function AglDroneImageryCaseStudy() {
               <div className="rounded-2xl border border-gray-200 dark:border-white/[0.08] bg-white dark:bg-white/[0.03] p-6 flex flex-col items-center justify-center text-center">
                 <img src={`${IMG}/brand-logo.png`} alt="AGL Drone Imagery LLC logo" loading="lazy" className="w-20 h-20 object-contain mb-3" />
                 <p className="font-mono text-[9px] font-bold text-vare-purple uppercase tracking-[0.1em] mb-1">Brand Mark</p>
-                <p className="text-black/45 dark:text-white/40 text-[11.5px] leading-[1.5]">The AGL Drone Imagery logo used site-wide.</p>
+                <p className="text-black dark:text-white text-[11.5px] leading-[1.5]">The AGL Drone Imagery logo used site-wide.</p>
               </div>
             </div>
           </div>
@@ -360,14 +360,14 @@ export default function AglDroneImageryCaseStudy() {
           <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15] mb-4 max-w-2xl">
             What the build was structured to solve
           </h2>
-          <p className="text-black/50 dark:text-white/45 text-[15px] leading-[1.75] max-w-2xl mb-10">
+          <p className="text-black dark:text-white text-[15px] leading-[1.75] max-w-2xl mb-10">
             A UAS services company sells trust as much as imagery. We built around the specific gaps that keep a technical, safety-first business from converting visitors into quote requests.
           </p>
 
           <div className="rounded-2xl border border-gray-200 dark:border-white/[0.08] overflow-hidden">
             <div className="hidden lg:grid grid-cols-[1fr_1.6fr_1.6fr] bg-gray-100 dark:bg-white/[0.04]">
-              <div className="px-5 py-3 text-[10px] font-bold uppercase tracking-[0.1em] text-black/40 dark:text-white/35">Area</div>
-              <div className="px-5 py-3 text-[10px] font-bold uppercase tracking-[0.1em] text-black/40 dark:text-white/35 border-l border-gray-200 dark:border-white/[0.06]">The Challenge</div>
+              <div className="px-5 py-3 text-[10px] font-bold uppercase tracking-[0.1em] text-black dark:text-white">Area</div>
+              <div className="px-5 py-3 text-[10px] font-bold uppercase tracking-[0.1em] text-black dark:text-white border-l border-gray-200 dark:border-white/[0.06]">The Challenge</div>
               <div className="px-5 py-3 text-[10px] font-bold uppercase tracking-[0.1em] text-vare-purple bg-vare-purple/5 dark:bg-vare-purple/10 border-l border-gray-200 dark:border-white/[0.06]">Vareweb Build Approach</div>
             </div>
             {perfRows.map((row, i) => (
@@ -376,8 +376,8 @@ export default function AglDroneImageryCaseStudy() {
                   <span className="text-vare-purple font-bold text-[13px]">{row.area}</span>
                 </div>
                 <div className="px-5 py-3 lg:py-3.5 border-t lg:border-t-0 lg:border-l border-gray-100 dark:border-white/[0.04]">
-                  <p className="text-[11px] font-bold text-black/35 dark:text-white/30 mb-1 lg:hidden">Challenge</p>
-                  <p className="text-[12.5px] text-black/50 dark:text-white/40 leading-[1.6]">{row.issue}</p>
+                  <p className="text-[11px] font-bold text-black dark:text-white mb-1 lg:hidden">Challenge</p>
+                  <p className="text-[12.5px] text-black dark:text-white leading-[1.6]">{row.issue}</p>
                 </div>
                 <div className="px-5 py-3 lg:py-3.5 border-t lg:border-t-0 lg:border-l border-gray-100 dark:border-white/[0.04] bg-vare-purple/[0.03] dark:bg-vare-purple/[0.06]">
                   <p className="text-[11px] font-bold text-vare-purple mb-1 lg:hidden">Vareweb Approach</p>
@@ -399,7 +399,7 @@ export default function AglDroneImageryCaseStudy() {
           <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15] mb-4 max-w-2xl">
             How we built the project
           </h2>
-          <p className="text-black/50 dark:text-white/45 text-[15px] leading-[1.75] max-w-2xl mb-12">
+          <p className="text-black dark:text-white text-[15px] leading-[1.75] max-w-2xl mb-12">
             Credentials and service audit first, then a trust-first layout, then the build, then a full QA pass before launch.
           </p>
 
@@ -408,12 +408,12 @@ export default function AglDroneImageryCaseStudy() {
               <div key={i} className="rounded-2xl border border-gray-200 dark:border-white/[0.07] bg-white dark:bg-white/[0.03] p-6">
                 <p className="font-mono text-[10px] font-bold text-vare-purple tracking-[0.1em] mb-4">{step.n}</p>
                 <h3 className="text-black dark:text-white font-bold text-[15px] mb-3 leading-snug">{step.title}</h3>
-                <p className="text-black/50 dark:text-white/45 text-[12.5px] leading-[1.65] mb-4">{step.desc}</p>
+                <p className="text-black dark:text-white text-[12.5px] leading-[1.65] mb-4">{step.desc}</p>
                 <div className="space-y-1.5">
                   {step.bullets.map((b, j) => (
                     <div key={j} className="flex gap-1.5 items-start">
                       <span className="text-vare-purple text-[10px] mt-1 flex-shrink-0">·</span>
-                      <span className="text-black/45 dark:text-white/40 text-[11.5px] leading-[1.5]">{b}</span>
+                      <span className="text-black dark:text-white text-[11.5px] leading-[1.5]">{b}</span>
                     </div>
                   ))}
                 </div>
@@ -440,7 +440,7 @@ export default function AglDroneImageryCaseStudy() {
                   <div className="w-11 h-11 rounded-xl bg-vare-purple/10 dark:bg-vare-purple/20 border border-vare-purple/20 dark:border-vare-purple/30 flex items-center justify-center font-black text-[12px] text-vare-purple flex-shrink-0">{item.badge}</div>
                   <div>
                     <h3 className="text-black dark:text-white font-bold text-[14px] mb-1.5">{item.title}</h3>
-                    <p className="text-black/50 dark:text-white/45 text-[12.5px] leading-[1.65]">{item.desc}</p>
+                    <p className="text-black dark:text-white text-[12.5px] leading-[1.65]">{item.desc}</p>
                   </div>
                 </div>
               ))}
@@ -462,7 +462,7 @@ export default function AglDroneImageryCaseStudy() {
               <div className="w-full h-1 rounded-full bg-gradient-to-r from-vare-purple to-vare-pink mb-7" />
               <span className="text-vare-purple text-[11px] font-black uppercase tracking-[0.2em]">Web Design</span>
               <h3 className="text-black dark:text-white font-black text-[22px] mt-2 mb-2 group-hover:text-vare-purple transition-colors">Spoken Med Spa</h3>
-              <p className="text-black/50 dark:text-white/45 text-[14px] mb-7 leading-relaxed">A full Wix rebuild paired with GoHighLevel workflows behind every booking.</p>
+              <p className="text-black dark:text-white text-[14px] mb-7 leading-relaxed">A full Wix rebuild paired with GoHighLevel workflows behind every booking.</p>
               <span className="inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-vare-purple to-vare-pink text-white text-sm font-bold rounded-full group-hover:opacity-90 group-hover:shadow-lg group-hover:shadow-vare-purple/30 transition-all duration-300">
                 View Case Study <ArrowRight className="w-4 h-4" />
               </span>
@@ -471,7 +471,7 @@ export default function AglDroneImageryCaseStudy() {
               <div className="w-full h-1 rounded-full bg-gradient-to-r from-vare-pink to-vare-purple-light mb-7" />
               <span className="text-vare-pink text-[11px] font-black uppercase tracking-[0.2em]">GHL Automation</span>
               <h3 className="text-black dark:text-white font-black text-[22px] mt-2 mb-2 group-hover:text-vare-pink transition-colors">HEARD / Still Standing RCO</h3>
-              <p className="text-black/50 dark:text-white/45 text-[14px] mb-7 leading-relaxed">A donation-first GoHighLevel website for a Southwest Arkansas recovery nonprofit.</p>
+              <p className="text-black dark:text-white text-[14px] mb-7 leading-relaxed">A donation-first GoHighLevel website for a Southwest Arkansas recovery nonprofit.</p>
               <span className="inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-vare-pink to-vare-purple-light text-white text-sm font-bold rounded-full group-hover:opacity-90 group-hover:shadow-lg group-hover:shadow-vare-pink/30 transition-all duration-300">
                 View Case Study <ArrowRight className="w-4 h-4" />
               </span>
@@ -495,7 +495,7 @@ export default function AglDroneImageryCaseStudy() {
                 Run a Technical or Safety-Critical Business That Needs a Website{' '}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light">People Actually Trust?</span>
               </h2>
-              <p className="text-black/40 dark:text-white/40 max-w-xl mx-auto mb-10 text-[15px] leading-relaxed">
+              <p className="text-black dark:text-white max-w-xl mx-auto mb-10 text-[15px] leading-relaxed">
                 Vareweb builds websites that put your real credentials and experience to work - turning licensing and expertise into contact requests, not just a bio page.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">

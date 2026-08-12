@@ -30,13 +30,13 @@ function BrowserFrame({
           <div className="w-2.5 h-2.5 rounded-full bg-emerald-400/70" />
         </div>
         <div className="flex-1 px-2.5 py-1 bg-white dark:bg-black/20 rounded-md border border-gray-200 dark:border-white/[0.06] text-center overflow-hidden">
-          <span className="font-mono text-[9px] sm:text-[10px] text-black/35 dark:text-white/30 truncate block">{url}</span>
+          <span className="font-mono text-[9px] sm:text-[10px] text-black dark:text-white truncate block">{url}</span>
         </div>
       </div>
       {children}
       <div className="px-4 sm:px-5 py-3.5 border-t border-gray-200 dark:border-white/[0.06]">
         <p className="font-mono text-[9px] font-bold text-vare-purple uppercase tracking-[0.1em] mb-1">{label}</p>
-        <p className="text-black/45 dark:text-white/40 text-[12px] leading-[1.6]">{caption}</p>
+        <p className="text-black dark:text-white text-[12px] leading-[1.6]">{caption}</p>
       </div>
     </div>
   );
@@ -237,7 +237,7 @@ export default function VikingCoffeeCoCaseStudy() {
         <div className="absolute top-20 right-20 w-[500px] h-[500px] bg-vare-purple/[0.05] dark:bg-vare-purple/[0.08] rounded-full blur-[150px]" />
         <div className="absolute bottom-0 left-0 w-[300px] h-[300px] bg-vare-pink/[0.04] dark:bg-vare-pink/[0.06] rounded-full blur-[120px]" />
         <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <nav className="hero-anim flex items-center gap-2 text-[12px] text-black/40 dark:text-white/40 mb-4 opacity-0 flex-wrap">
+          <nav className="hero-anim flex items-center gap-2 text-[12px] text-black dark:text-white mb-4 opacity-0 flex-wrap">
             <Link href="/portfolio" className="hover:text-vare-purple transition-colors">Portfolio</Link><span>/</span>
             <span>eCommerce</span><span>/</span>
             <span className="text-black dark:text-white">Viking Coffee Co</span>
@@ -248,14 +248,14 @@ export default function VikingCoffeeCoCaseStudy() {
               <span className="text-vare-purple">Case Study</span>
             </span>
             {['Shopify', 'Coffee eCommerce', 'Shopify Development', 'UX Design'].map((t) => (
-              <span key={t} className="px-3 py-1.5 rounded-full border border-gray-200 dark:border-white/10 text-black/45 dark:text-white/45 text-[11px] font-bold">{t}</span>
+              <span key={t} className="px-3 py-1.5 rounded-full border border-gray-200 dark:border-white/10 text-black dark:text-white text-[11px] font-bold">{t}</span>
             ))}
           </div>
           <h1 className="hero-anim text-3xl sm:text-4xl md:text-5xl font-black text-black dark:text-white leading-[1.1] mb-6 opacity-0 max-w-3xl">
             We Built Viking Coffee Co&apos;s{' '}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light">Shopify Store From Scratch</span>
           </h1>
-          <p className="hero-anim text-black/50 dark:text-white/50 text-[16px] leading-[1.75] mb-8 opacity-0 max-w-2xl">
+          <p className="hero-anim text-black dark:text-white text-[16px] leading-[1.75] mb-8 opacity-0 max-w-2xl">
             Viking Coffee Co came with a clear product direction: roast-to-order coffee, a rugged brand voice, subscription potential, bundles, wholesale demand, merch, and a founder-led story. Vareweb built the Shopify storefront from the ground up around that reality - a store that feels bold and personal, but still gives shoppers a simple path from first visit to checkout.
           </p>
           <a
@@ -276,7 +276,7 @@ export default function VikingCoffeeCoCaseStudy() {
               { l: 'Timeline', v: '6 Weeks to Launch' },
             ].map((f, i) => (
               <div key={i} className="p-4 lg:border-r border-gray-200 dark:border-white/10 last:border-r-0">
-                <p className="text-[9px] font-bold text-black/30 dark:text-white/25 uppercase tracking-widest mb-1.5">{f.l}</p>
+                <p className="text-[9px] font-bold text-black dark:text-white uppercase tracking-widest mb-1.5">{f.l}</p>
                 <p className="text-black dark:text-white text-[13px] font-bold leading-snug">{f.v}</p>
               </div>
             ))}
@@ -292,7 +292,7 @@ export default function VikingCoffeeCoCaseStudy() {
               <div key={i} className="p-5 sm:p-6 lg:border-r border-gray-200 dark:border-white/10 last:border-r-0">
                 <div className="text-3xl sm:text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-pink leading-none mb-2">{m.v}</div>
                 <p className="text-black dark:text-white text-[12px] font-semibold leading-snug mb-1">{m.d}</p>
-                <p className="text-black/35 dark:text-white/30 text-[10px]">{m.sub}</p>
+                <p className="text-black dark:text-white text-[10px]">{m.sub}</p>
               </div>
             ))}
           </div>
@@ -306,7 +306,7 @@ export default function VikingCoffeeCoCaseStudy() {
           <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15] mb-4 max-w-2xl">
             Building a Coffee Store That Could Sell Products, Subscriptions, Wholesale, and Brand Story Together
           </h2>
-          <p className="text-black/50 dark:text-white/45 text-[15px] leading-[1.75] max-w-2xl mb-12">
+          <p className="text-black dark:text-white text-[15px] leading-[1.75] max-w-2xl mb-12">
             Viking Coffee Co was not a simple product upload project. The store needed to support coffee bags, bundles, subscriptions, wholesale inquiries, merch, brand content, reviews, limited-release messaging, and a free-shipping threshold. The build had to make all of that feel like one confident Shopify experience instead of separate pages stitched together.
           </p>
 
@@ -317,12 +317,12 @@ export default function VikingCoffeeCoCaseStudy() {
                 <div className="p-6 sm:p-7 flex flex-col flex-1">
                   <p className="text-[10px] font-black uppercase tracking-[0.18em] text-vare-purple mb-4">{card.label}</p>
                   <h3 className="text-black dark:text-white font-bold text-[16px] leading-[1.45] mb-4">{card.title}</h3>
-                  <p className="text-black/50 dark:text-white/45 text-[13px] leading-[1.72] mb-5 flex-1">{card.desc}</p>
+                  <p className="text-black dark:text-white text-[13px] leading-[1.72] mb-5 flex-1">{card.desc}</p>
                   <div className="flex flex-wrap gap-6 sm:gap-8 pt-4 border-t border-gray-200 dark:border-white/[0.06]">
                     {card.stats.map((s, j) => (
                       <div key={j}>
                         <div className="text-black dark:text-white text-lg font-black">{s.v}</div>
-                        <div className="text-black/35 dark:text-white/30 text-[10px] mt-0.5">{s.l}</div>
+                        <div className="text-black dark:text-white text-[10px] mt-0.5">{s.l}</div>
                       </div>
                     ))}
                   </div>
@@ -340,7 +340,7 @@ export default function VikingCoffeeCoCaseStudy() {
           <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15] mb-4 max-w-2xl">
             A Custom Shopify Build Around Coffee Discovery, Repeat Orders, and Wholesale Leads
           </h2>
-          <p className="text-black/50 dark:text-white/45 text-[15px] leading-[1.75] max-w-2xl mb-12">
+          <p className="text-black dark:text-white text-[15px] leading-[1.75] max-w-2xl mb-12">
             This was not a generic theme setup. We built the Shopify storefront around the commercial structure of the business: helping first-time buyers choose a coffee, helping returning buyers reorder faster, making subscriptions feel natural, and turning wholesale interest into a clearer lead-generation path.
           </p>
 
@@ -349,12 +349,12 @@ export default function VikingCoffeeCoCaseStudy() {
               <div key={i} className="rounded-2xl border border-gray-200 dark:border-white/[0.07] bg-white dark:bg-white/[0.03] p-6 flex flex-col">
                 <div className="w-9 h-9 rounded-lg bg-vare-purple/10 dark:bg-vare-purple/20 border border-vare-purple/20 dark:border-vare-purple/30 flex items-center justify-center font-mono text-[10px] font-black text-vare-purple mb-5">{card.tag}</div>
                 <h3 className="text-black dark:text-white font-bold text-[15px] mb-3">{card.title}</h3>
-                <p className="text-black/50 dark:text-white/45 text-[13px] leading-[1.7] mb-5">{card.desc}</p>
+                <p className="text-black dark:text-white text-[13px] leading-[1.7] mb-5">{card.desc}</p>
                 <div className="space-y-2 flex-1">
                   {card.bullets.map((b, j) => (
                     <div key={j} className="flex gap-2 items-start">
                       <span className="text-vare-purple text-[11px] mt-0.5 flex-shrink-0">→</span>
-                      <span className="text-black/45 dark:text-white/40 text-[12px] leading-[1.5]">{b}</span>
+                      <span className="text-black dark:text-white text-[12px] leading-[1.5]">{b}</span>
                     </div>
                   ))}
                 </div>
@@ -371,14 +371,14 @@ export default function VikingCoffeeCoCaseStudy() {
           <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15] mb-4 max-w-2xl">
             A Lean Shopify Stack Built for Speed, Merchandising, and Repeat Purchase
           </h2>
-          <p className="text-black/50 dark:text-white/45 text-[15px] leading-[1.75] max-w-xl mb-12">
+          <p className="text-black dark:text-white text-[15px] leading-[1.75] max-w-xl mb-12">
             Shopify handled the commerce foundation, but the storefront layer was built deliberately around the customer journey. We kept the stack lean: Shopify theme customization, structured content, lightweight scripts, and only the conversion tools needed to support coffee discovery, subscriptions, wholesale, and repeat purchase.
           </p>
 
           <div className="space-y-6">
             {techStack.map((row, i) => (
               <div key={i}>
-                <p className="font-mono text-[11px] text-black/35 dark:text-white/30 uppercase tracking-[0.12em] mb-2.5">{row.cat}</p>
+                <p className="font-mono text-[11px] text-black dark:text-white uppercase tracking-[0.12em] mb-2.5">{row.cat}</p>
                 <div className="flex flex-wrap gap-2">
                   {row.chips.map((chip, j) => (
                     <span
@@ -386,7 +386,7 @@ export default function VikingCoffeeCoCaseStudy() {
                       className={`px-3 py-1.5 rounded-lg border text-[12px] font-semibold ${
                         chip.hi
                           ? 'border-vare-purple/25 dark:border-vare-purple/35 text-vare-purple bg-vare-purple/8 dark:bg-vare-purple/12'
-                          : 'border-gray-200 dark:border-white/10 text-black/55 dark:text-white/50 bg-gray-50 dark:bg-white/[0.03]'
+                          : 'border-gray-200 dark:border-white/10 text-black dark:text-white bg-gray-50 dark:bg-white/[0.03]'
                       }`}
                     >
                       {chip.t}
@@ -406,14 +406,14 @@ export default function VikingCoffeeCoCaseStudy() {
           <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15] mb-4 max-w-2xl">
             What Vareweb Built Into the Shopify Storefront
           </h2>
-          <p className="text-black/50 dark:text-white/45 text-[15px] leading-[1.75] max-w-2xl mb-10">
+          <p className="text-black dark:text-white text-[15px] leading-[1.75] max-w-2xl mb-10">
             The store was built from scratch with practical eCommerce priorities: clear navigation, coffee-specific product discovery, subscription readiness, wholesale lead capture, cart incentives, trust placement, and a content structure the brand can continue updating without developer help.
           </p>
 
           <div className="rounded-2xl border border-gray-200 dark:border-white/[0.08] overflow-hidden">
             <div className="hidden lg:grid grid-cols-[1fr_1.6fr_1.6fr] bg-gray-100 dark:bg-white/[0.04]">
-              <div className="px-5 py-3 text-[10px] font-bold uppercase tracking-[0.1em] text-black/40 dark:text-white/35">Area</div>
-              <div className="px-5 py-3 text-[10px] font-bold uppercase tracking-[0.1em] text-black/40 dark:text-white/35 border-l border-gray-200 dark:border-white/[0.06]">Before the Build</div>
+              <div className="px-5 py-3 text-[10px] font-bold uppercase tracking-[0.1em] text-black dark:text-white">Area</div>
+              <div className="px-5 py-3 text-[10px] font-bold uppercase tracking-[0.1em] text-black dark:text-white border-l border-gray-200 dark:border-white/[0.06]">Before the Build</div>
               <div className="px-5 py-3 text-[10px] font-bold uppercase tracking-[0.1em] text-vare-purple bg-vare-purple/5 dark:bg-vare-purple/10 border-l border-gray-200 dark:border-white/[0.06]">Built in Shopify</div>
             </div>
             {outcomeRows.map((row, i) => (
@@ -422,8 +422,8 @@ export default function VikingCoffeeCoCaseStudy() {
                   <span className="text-vare-purple font-bold text-[13px]">{row.area}</span>
                 </div>
                 <div className="px-5 py-3 lg:py-3.5 border-t lg:border-t-0 lg:border-l border-gray-100 dark:border-white/[0.04]">
-                  <p className="text-[11px] font-bold text-black/35 dark:text-white/30 mb-1 lg:hidden">Before the Build</p>
-                  <p className="text-[12.5px] text-black/50 dark:text-white/40 leading-[1.6]">{row.before}</p>
+                  <p className="text-[11px] font-bold text-black dark:text-white mb-1 lg:hidden">Before the Build</p>
+                  <p className="text-[12.5px] text-black dark:text-white leading-[1.6]">{row.before}</p>
                 </div>
                 <div className="px-5 py-3 lg:py-3.5 border-t lg:border-t-0 lg:border-l border-gray-100 dark:border-white/[0.04] bg-vare-purple/[0.03] dark:bg-vare-purple/[0.06]">
                   <p className="text-[11px] font-bold text-vare-purple mb-1 lg:hidden">Built in Shopify</p>
@@ -443,7 +443,7 @@ export default function VikingCoffeeCoCaseStudy() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <p className="text-vare-purple text-[11px] font-bold uppercase tracking-[0.2em] mb-4">Image Gallery</p>
           <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15] mb-4">The Live Shopify Storefront</h2>
-          <p className="text-black/50 dark:text-white/45 text-[15px] leading-[1.75] max-w-2xl mb-12">
+          <p className="text-black dark:text-white text-[15px] leading-[1.75] max-w-2xl mb-12">
             Images below are Viking Coffee Co&apos;s live Shopify CDN assets and real product photography. The showcase keeps the same Vareweb browser-frame layout while presenting the storefront as a completed Shopify build.
           </p>
 
@@ -485,7 +485,7 @@ export default function VikingCoffeeCoCaseStudy() {
                     <div className="w-2.5 h-2.5 rounded-full bg-emerald-400/70" />
                   </div>
                   <div className="flex-1 px-2.5 py-1 bg-white dark:bg-black/20 rounded-md border border-gray-200 dark:border-white/[0.06] text-center overflow-hidden">
-                    <span className="font-mono text-[9px] sm:text-[10px] text-black/35 dark:text-white/30 truncate block">vikingcoffeeco.com/collections/coffee — Shop Coffee</span>
+                    <span className="font-mono text-[9px] sm:text-[10px] text-black dark:text-white truncate block">vikingcoffeeco.com/collections/coffee — Shop Coffee</span>
                   </div>
                 </div>
                 <div className="px-4 py-3 bg-gray-100/70 dark:bg-white/[0.03] border-b border-gray-200 dark:border-white/[0.06]">
@@ -500,7 +500,7 @@ export default function VikingCoffeeCoCaseStudy() {
                     <div key={i} className="rounded-lg border border-gray-200 dark:border-white/[0.06] bg-white dark:bg-black/20 overflow-hidden">
                       <img src={`${IMG}/${p.img}`} alt={p.name} loading="lazy" className="w-full aspect-square object-cover block" />
                       <div className="p-2">
-                        <p className="text-[10px] font-semibold text-black/70 dark:text-white/60 leading-tight mb-1 line-clamp-2">{p.name}</p>
+                        <p className="text-[10px] font-semibold text-black dark:text-white leading-tight mb-1 line-clamp-2">{p.name}</p>
                         <p className="text-[11px] font-black text-vare-purple mb-1.5">{p.price}</p>
                         <div className="flex gap-1">
                           <span className="flex-1 text-center py-0.5 rounded text-[8px] font-bold bg-vare-purple/8 dark:bg-vare-purple/15 text-vare-purple border border-vare-purple/15">Medium</span>
@@ -512,7 +512,7 @@ export default function VikingCoffeeCoCaseStudy() {
                 </div>
                 <div className="px-4 sm:px-5 py-3.5 border-t border-gray-200 dark:border-white/[0.06]">
                   <p className="font-mono text-[9px] font-bold text-vare-purple uppercase tracking-[0.1em] mb-1">Product Grid · Coffee-Specific Cards</p>
-                  <p className="text-black/45 dark:text-white/40 text-[12px] leading-[1.6]">Built inside the same product-grid pattern. Product cards show coffee-specific purchase cues, not only title and price. Roast badges, tasting notes, grind/whole bean availability, and subscription readiness help reduce product-page hopping.</p>
+                  <p className="text-black dark:text-white text-[12px] leading-[1.6]">Built inside the same product-grid pattern. Product cards show coffee-specific purchase cues, not only title and price. Roast badges, tasting notes, grind/whole bean availability, and subscription readiness help reduce product-page hopping.</p>
                 </div>
               </div>
 
@@ -552,7 +552,7 @@ export default function VikingCoffeeCoCaseStudy() {
                     <div className="w-2.5 h-2.5 rounded-full bg-emerald-400/70" />
                   </div>
                   <div className="flex-1 px-2.5 py-1 bg-white dark:bg-black/20 rounded-md border border-gray-200 dark:border-white/[0.06] text-center overflow-hidden">
-                    <span className="font-mono text-[9px] sm:text-[10px] text-black/35 dark:text-white/30 truncate block">Mobile · 390px</span>
+                    <span className="font-mono text-[9px] sm:text-[10px] text-black dark:text-white truncate block">Mobile · 390px</span>
                   </div>
                 </div>
                 <div className="flex justify-center py-5 bg-gray-100 dark:bg-black/20">
@@ -563,7 +563,7 @@ export default function VikingCoffeeCoCaseStudy() {
                     <div className="p-1.5">
                       <div className="flex items-center justify-between px-0.5 py-1 mb-1">
                         <span className="text-[10px] font-black text-black dark:text-white">VC</span>
-                        <div className="flex gap-1.5 text-black/40 dark:text-white/40">
+                        <div className="flex gap-1.5 text-black dark:text-white">
                           <Menu className="w-2.5 h-2.5" />
                           <Heart className="w-2.5 h-2.5" />
                           <ShoppingBag className="w-2.5 h-2.5" />
@@ -572,7 +572,7 @@ export default function VikingCoffeeCoCaseStudy() {
                       <img src={`${IMG}/mobile-roasting.webp`} alt="Viking Coffee Co mobile banner" loading="lazy" className="w-full aspect-[16/7] object-cover rounded block mb-1" />
                       <div className="grid grid-cols-3 gap-1 mb-1">
                         {['Light', 'Medium', 'Dark'].map((c) => (
-                          <div key={c} className="bg-gray-100 dark:bg-white/[0.06] rounded px-0.5 py-1 text-center text-[6px] text-black/45 dark:text-white/40 leading-tight">{c}</div>
+                          <div key={c} className="bg-gray-100 dark:bg-white/[0.06] rounded px-0.5 py-1 text-center text-[6px] text-black dark:text-white leading-tight">{c}</div>
                         ))}
                       </div>
                       <div className="grid grid-cols-2 gap-1">
@@ -583,7 +583,7 @@ export default function VikingCoffeeCoCaseStudy() {
                           <div key={i} className="bg-gray-100 dark:bg-white/[0.06] rounded overflow-hidden">
                             <img src={`${IMG}/${p.img}`} alt={p.name} loading="lazy" className="w-full aspect-square object-cover block" />
                             <div className="p-1">
-                              <p className="text-[6px] text-black/45 dark:text-white/40 leading-tight">{p.name}</p>
+                              <p className="text-[6px] text-black dark:text-white leading-tight">{p.name}</p>
                               <p className="text-[7px] font-bold text-vare-purple">{p.price}</p>
                             </div>
                           </div>
@@ -595,7 +595,7 @@ export default function VikingCoffeeCoCaseStudy() {
                 </div>
                 <div className="px-4 sm:px-5 py-3.5 border-t border-gray-200 dark:border-white/[0.06]">
                   <p className="font-mono text-[9px] font-bold text-vare-purple uppercase tracking-[0.1em] mb-1">Mobile View · 390px</p>
-                  <p className="text-black/45 dark:text-white/40 text-[12px] leading-[1.6]">For a repeat-purchase product like coffee, the mobile experience was built around fast roast discovery, sticky purchase actions, cart threshold progress, and a clear subscription path without making the user hunt through the menu.</p>
+                  <p className="text-black dark:text-white text-[12px] leading-[1.6]">For a repeat-purchase product like coffee, the mobile experience was built around fast roast discovery, sticky purchase actions, cart threshold progress, and a clear subscription path without making the user hunt through the menu.</p>
                 </div>
               </div>
             </div>
@@ -610,7 +610,7 @@ export default function VikingCoffeeCoCaseStudy() {
           <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15] mb-4 max-w-2xl">
             From Brand Brief to Live Shopify Store in 6 Weeks
           </h2>
-          <p className="text-black/50 dark:text-white/45 text-[15px] leading-[1.75] max-w-2xl mb-12">
+          <p className="text-black dark:text-white text-[15px] leading-[1.75] max-w-2xl mb-12">
             The build started with the brand&apos;s real strengths - product photography, rugged voice, roast-to-order positioning, subscription potential, wholesale opportunity, and founder story - then translated them into a Shopify storefront that could sell clearly on desktop and mobile.
           </p>
 
@@ -619,12 +619,12 @@ export default function VikingCoffeeCoCaseStudy() {
               <div key={i} className="rounded-2xl border border-gray-200 dark:border-white/[0.07] bg-white dark:bg-white/[0.03] p-6">
                 <p className="font-mono text-[10px] font-bold text-vare-purple tracking-[0.1em] mb-4">{step.n}</p>
                 <h3 className="text-black dark:text-white font-bold text-[15px] mb-3 leading-snug">{step.title}</h3>
-                <p className="text-black/50 dark:text-white/45 text-[12.5px] leading-[1.65] mb-4">{step.desc}</p>
+                <p className="text-black dark:text-white text-[12.5px] leading-[1.65] mb-4">{step.desc}</p>
                 <div className="space-y-1.5">
                   {step.bullets.map((b, j) => (
                     <div key={j} className="flex gap-1.5 items-start">
                       <span className="text-vare-purple text-[10px] mt-1 flex-shrink-0">·</span>
-                      <span className="text-black/45 dark:text-white/40 text-[11.5px] leading-[1.5]">{b}</span>
+                      <span className="text-black dark:text-white text-[11.5px] leading-[1.5]">{b}</span>
                     </div>
                   ))}
                 </div>
@@ -651,14 +651,14 @@ export default function VikingCoffeeCoCaseStudy() {
       <section className="py-24 sm:py-28 bg-gray-50 dark:bg-[#0d1225]/50">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <div className="text-vare-purple text-4xl mb-8">&ldquo;&rdquo;</div>
-          <p className="text-black/80 dark:text-white/80 text-lg sm:text-xl md:text-2xl leading-relaxed font-medium mb-10">
+          <p className="text-black dark:text-white text-lg sm:text-xl md:text-2xl leading-relaxed font-medium mb-10">
             This was the kind of Shopify build where the goal was not to make the brand look generic. The photography, tone, and mission already had character. Our job was to make that character easier to buy from: better roast discovery, cleaner product pages, stronger subscriptions, and a wholesale path that captures serious local business leads.
           </p>
           <div className="flex items-center justify-center gap-3">
             <div className="w-10 h-10 rounded-full bg-gradient-to-br from-vare-purple to-vare-pink flex items-center justify-center text-white text-sm font-bold">VR</div>
             <div className="text-left">
               <p className="text-black dark:text-white font-bold text-sm">Vareweb Project Note</p>
-              <p className="text-black/40 dark:text-white/40 text-xs">Shopify development case study</p>
+              <p className="text-black dark:text-white text-xs">Shopify development case study</p>
             </div>
           </div>
         </div>
@@ -677,7 +677,7 @@ export default function VikingCoffeeCoCaseStudy() {
               <div className="w-full h-1 rounded-full bg-gradient-to-r from-vare-purple to-vare-pink mb-7" />
               <span className="text-vare-purple text-[11px] font-black uppercase tracking-[0.2em]">eCommerce</span>
               <h3 className="text-black dark:text-white font-black text-[22px] mt-2 mb-2 group-hover:text-vare-purple transition-colors">JacketsCollection</h3>
-              <p className="text-black/50 dark:text-white/45 text-[14px] mb-7 leading-relaxed">220+ products across 15+ specialty categories, live on WooCommerce in 8 weeks with a 2.3s load time.</p>
+              <p className="text-black dark:text-white text-[14px] mb-7 leading-relaxed">220+ products across 15+ specialty categories, live on WooCommerce in 8 weeks with a 2.3s load time.</p>
               <span className="inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-vare-purple to-vare-pink text-white text-sm font-bold rounded-full group-hover:opacity-90 group-hover:shadow-lg group-hover:shadow-vare-purple/30 transition-all duration-300">
                 View Case Study <ArrowRight className="w-4 h-4" />
               </span>
@@ -686,7 +686,7 @@ export default function VikingCoffeeCoCaseStudy() {
               <div className="w-full h-1 rounded-full bg-gradient-to-r from-vare-pink to-vare-purple-light mb-7" />
               <span className="text-vare-pink text-[11px] font-black uppercase tracking-[0.2em]">SEO</span>
               <h3 className="text-black dark:text-white font-black text-[22px] mt-2 mb-2 group-hover:text-vare-pink transition-colors">Josie Owusu Realty</h3>
-              <p className="text-black/50 dark:text-white/45 text-[14px] mb-7 leading-relaxed">From a thin brochure site to a 250-page real estate search roadmap, with 42 tracked keyword gains.</p>
+              <p className="text-black dark:text-white text-[14px] mb-7 leading-relaxed">From a thin brochure site to a 250-page real estate search roadmap, with 42 tracked keyword gains.</p>
               <span className="inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-vare-pink to-vare-purple-light text-white text-sm font-bold rounded-full group-hover:opacity-90 group-hover:shadow-lg group-hover:shadow-vare-pink/30 transition-all duration-300">
                 View Case Study <ArrowRight className="w-4 h-4" />
               </span>
@@ -710,7 +710,7 @@ export default function VikingCoffeeCoCaseStudy() {
                 Your Shopify Store Should Look Good,{' '}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light">Load Fast, and Sell Clearly</span>
               </h2>
-              <p className="text-black/40 dark:text-white/40 max-w-xl mx-auto mb-10 text-[15px] leading-relaxed">
+              <p className="text-black dark:text-white max-w-xl mx-auto mb-10 text-[15px] leading-relaxed">
                 Vareweb helps eCommerce brands improve product discovery, mobile shopping, product pages, subscriptions, cart UX, and conversion tracking without making the store feel generic.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">

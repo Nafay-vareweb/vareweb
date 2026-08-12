@@ -30,13 +30,13 @@ function BrowserFrame({
           <div className="w-2.5 h-2.5 rounded-full bg-emerald-400/70" />
         </div>
         <div className="flex-1 px-2.5 py-1 bg-white dark:bg-black/20 rounded-md border border-gray-200 dark:border-white/[0.06] text-center overflow-hidden">
-          <span className="font-mono text-[9px] sm:text-[10px] text-black/35 dark:text-white/30 truncate block">{url}</span>
+          <span className="font-mono text-[9px] sm:text-[10px] text-black dark:text-white truncate block">{url}</span>
         </div>
       </div>
       {children}
       <div className="px-4 sm:px-5 py-3.5 border-t border-gray-200 dark:border-white/[0.06]">
         <p className="font-mono text-[9px] font-bold text-vare-purple uppercase tracking-[0.1em] mb-1">{label}</p>
-        <p className="text-black/45 dark:text-white/40 text-[12px] leading-[1.6]">{caption}</p>
+        <p className="text-black dark:text-white text-[12px] leading-[1.6]">{caption}</p>
       </div>
     </div>
   );
@@ -236,7 +236,7 @@ export default function JacketsCollectionCaseStudy() {
         <div className="absolute top-20 right-20 w-[500px] h-[500px] bg-vare-purple/[0.05] dark:bg-vare-purple/[0.08] rounded-full blur-[150px]" />
         <div className="absolute bottom-0 left-0 w-[300px] h-[300px] bg-vare-pink/[0.04] dark:bg-vare-pink/[0.06] rounded-full blur-[120px]" />
         <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <nav className="hero-anim flex items-center gap-2 text-[12px] text-black/40 dark:text-white/40 mb-4 opacity-0 flex-wrap">
+          <nav className="hero-anim flex items-center gap-2 text-[12px] text-black dark:text-white mb-4 opacity-0 flex-wrap">
             <Link href="/portfolio" className="hover:text-vare-purple transition-colors">Portfolio</Link><span>/</span>
             <span>eCommerce</span><span>/</span>
             <span className="text-black dark:text-white">JacketsCollection</span>
@@ -247,14 +247,14 @@ export default function JacketsCollectionCaseStudy() {
               <span className="text-vare-purple">eCommerce Case Study</span>
             </span>
             {['WordPress', 'WooCommerce', 'Web Design'].map((t) => (
-              <span key={t} className="px-3 py-1.5 rounded-full border border-gray-200 dark:border-white/10 text-black/45 dark:text-white/45 text-[11px] font-bold">{t}</span>
+              <span key={t} className="px-3 py-1.5 rounded-full border border-gray-200 dark:border-white/10 text-black dark:text-white text-[11px] font-bold">{t}</span>
             ))}
           </div>
           <h1 className="hero-anim text-3xl sm:text-4xl md:text-5xl font-black text-black dark:text-white leading-[1.1] mb-6 opacity-0 max-w-3xl">
             We Built JacketsCollection&apos;s Entire{' '}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light">Online Store From the Ground Up</span>
           </h1>
-          <p className="hero-anim text-black/50 dark:text-white/50 text-[16px] leading-[1.75] mb-8 opacity-0 max-w-2xl">
+          <p className="hero-anim text-black dark:text-white text-[16px] leading-[1.75] mb-8 opacity-0 max-w-2xl">
             JacketsCollection had the inventory, the brand, and the demand. What they did not have was a platform. Vareweb designed and built the complete WordPress + WooCommerce storefront from scratch - custom architecture for their specialty catalog, mobile-first design, full payment and logistics integration, and a site fast enough to hold the attention of a buyer who came specifically to find a superhero jacket at 11pm on a phone.
           </p>
           <a
@@ -266,12 +266,12 @@ export default function JacketsCollectionCaseStudy() {
             View Live Site <ExternalLink className="w-3.5 h-3.5" />
           </a>
           <div className="hero-anim flex flex-wrap gap-8 sm:gap-12 pt-8 border-t border-gray-200 dark:border-white/[0.06] opacity-0">
-            <div><p className="text-[9px] font-bold text-black/30 dark:text-white/25 uppercase tracking-widest mb-1">Client</p><p className="text-black dark:text-white text-sm font-bold">JacketsCollection</p></div>
-            <div><p className="text-[9px] font-bold text-black/30 dark:text-white/25 uppercase tracking-widest mb-1">Industry</p><p className="text-black dark:text-white text-sm font-bold">Fashion & Apparel / eCommerce</p></div>
-            <div><p className="text-[9px] font-bold text-black/30 dark:text-white/25 uppercase tracking-widest mb-1">Platform</p><p className="text-black dark:text-white text-sm font-bold">WordPress + WooCommerce</p></div>
-            <div><p className="text-[9px] font-bold text-black/30 dark:text-white/25 uppercase tracking-widest mb-1">Timeline</p><p className="text-black dark:text-white text-sm font-bold">8 Weeks to Launch</p></div>
+            <div><p className="text-[9px] font-bold text-black dark:text-white uppercase tracking-widest mb-1">Client</p><p className="text-black dark:text-white text-sm font-bold">JacketsCollection</p></div>
+            <div><p className="text-[9px] font-bold text-black dark:text-white uppercase tracking-widest mb-1">Industry</p><p className="text-black dark:text-white text-sm font-bold">Fashion & Apparel / eCommerce</p></div>
+            <div><p className="text-[9px] font-bold text-black dark:text-white uppercase tracking-widest mb-1">Platform</p><p className="text-black dark:text-white text-sm font-bold">WordPress + WooCommerce</p></div>
+            <div><p className="text-[9px] font-bold text-black dark:text-white uppercase tracking-widest mb-1">Timeline</p><p className="text-black dark:text-white text-sm font-bold">8 Weeks to Launch</p></div>
             <div>
-              <p className="text-[9px] font-bold text-black/30 dark:text-white/25 uppercase tracking-widest mb-1">Services</p>
+              <p className="text-[9px] font-bold text-black dark:text-white uppercase tracking-widest mb-1">Services</p>
               <div className="flex flex-wrap gap-1.5 mt-1">
                 {['Web Design', 'WooCommerce Dev', 'Performance', 'SEO Setup'].map((s) => (
                   <span key={s} className="px-2 py-0.5 rounded-full bg-vare-purple/8 dark:bg-vare-purple/15 text-vare-purple text-[10px] font-bold border border-vare-purple/15 dark:border-vare-purple/25">{s}</span>
@@ -295,7 +295,7 @@ export default function JacketsCollectionCaseStudy() {
               <div key={i} className="text-center">
                 <div className="text-3xl sm:text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-pink leading-none mb-1">{s.v}</div>
                 <div className="text-black dark:text-white text-[11px] font-bold mb-0.5">{s.l}</div>
-                <div className="text-black/35 dark:text-white/30 text-[10px]">{s.sub}</div>
+                <div className="text-black dark:text-white text-[10px]">{s.sub}</div>
               </div>
             ))}
           </div>
@@ -310,7 +310,7 @@ export default function JacketsCollectionCaseStudy() {
             <h2 className="text-3xl md:text-[2.6rem] font-black text-black dark:text-white leading-[1.15] mb-5 max-w-3xl mx-auto">
               A Pop-Culture Catalog No Standard Template Was Designed For
             </h2>
-            <p className="text-black/50 dark:text-white/45 text-[15px] leading-[1.75] max-w-2xl mx-auto">
+            <p className="text-black dark:text-white text-[15px] leading-[1.75] max-w-2xl mx-auto">
               Alongside leather jackets, bombers, and shearlings, the catalog runs specialty lines built around pop culture: superhero, gaming, movie, cosplay, and celebrity-inspired pieces. The platform had to be built specifically for how this catalog is structured, not forced into a generic WooCommerce setup.
             </p>
           </div>
@@ -322,12 +322,12 @@ export default function JacketsCollectionCaseStudy() {
                 <div className="p-6 sm:p-7 flex flex-col flex-1">
                   <p className="text-[10px] font-black uppercase tracking-[0.18em] text-vare-purple mb-4">{card.label}</p>
                   <h3 className="text-black dark:text-white font-bold text-[16px] leading-[1.45] mb-4">{card.title}</h3>
-                  <p className="text-black/50 dark:text-white/45 text-[13px] leading-[1.72] mb-5 flex-1">{card.desc}</p>
+                  <p className="text-black dark:text-white text-[13px] leading-[1.72] mb-5 flex-1">{card.desc}</p>
                   <div className="flex flex-wrap gap-6 sm:gap-8 pt-4 border-t border-gray-200 dark:border-white/[0.06]">
                     {card.stats.map((s, j) => (
                       <div key={j}>
                         <div className="text-black dark:text-white text-lg font-black">{s.v}</div>
-                        <div className="text-black/35 dark:text-white/30 text-[10px] mt-0.5">{s.l}</div>
+                        <div className="text-black dark:text-white text-[10px] mt-0.5">{s.l}</div>
                       </div>
                     ))}
                   </div>
@@ -347,7 +347,7 @@ export default function JacketsCollectionCaseStudy() {
               A Custom WooCommerce Build.{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-pink">Not a Theme With Plugins Stacked On Top.</span>
             </h2>
-            <p className="text-black/50 dark:text-white/45 text-[15px] leading-[1.75] max-w-2xl mx-auto">
+            <p className="text-black dark:text-white text-[15px] leading-[1.75] max-w-2xl mx-auto">
               Every decision in this build served the catalog, the buyer, or the speed target. We built the architecture fresh rather than adapting an off-the-shelf solution not designed for a specialty catalog of this structure.
             </p>
           </div>
@@ -357,12 +357,12 @@ export default function JacketsCollectionCaseStudy() {
               <div key={i} className="rounded-2xl border border-gray-200 dark:border-white/[0.07] bg-white dark:bg-white/[0.03] p-6 flex flex-col">
                 <div className="w-9 h-9 rounded-lg bg-vare-purple/10 dark:bg-vare-purple/20 border border-vare-purple/20 dark:border-vare-purple/30 flex items-center justify-center font-mono text-[10px] font-black text-vare-purple mb-5">{card.tag}</div>
                 <h3 className="text-black dark:text-white font-bold text-[15px] mb-3">{card.title}</h3>
-                <p className="text-black/50 dark:text-white/45 text-[13px] leading-[1.7] mb-5">{card.desc}</p>
+                <p className="text-black dark:text-white text-[13px] leading-[1.7] mb-5">{card.desc}</p>
                 <div className="space-y-2 flex-1">
                   {card.bullets.map((b, j) => (
                     <div key={j} className="flex gap-2 items-start">
                       <span className="text-vare-purple text-[11px] mt-0.5 flex-shrink-0">→</span>
-                      <span className="text-black/45 dark:text-white/40 text-[12px] leading-[1.5]">{b}</span>
+                      <span className="text-black dark:text-white text-[12px] leading-[1.5]">{b}</span>
                     </div>
                   ))}
                 </div>
@@ -379,14 +379,14 @@ export default function JacketsCollectionCaseStudy() {
           <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15] mb-4 max-w-2xl">
             Every Tool Chosen for a Reason
           </h2>
-          <p className="text-black/50 dark:text-white/45 text-[15px] leading-[1.75] max-w-xl mb-12">
+          <p className="text-black dark:text-white text-[15px] leading-[1.75] max-w-xl mb-12">
             The average WordPress site accumulates 20 to 30 plugins over time, most added once and never audited. This build launched with 14 plugins. Every one has a documented function and a measured performance impact.
           </p>
 
           <div className="space-y-6">
             {techStack.map((row, i) => (
               <div key={i}>
-                <p className="font-mono text-[11px] text-black/35 dark:text-white/30 uppercase tracking-[0.12em] mb-2.5">{row.cat}</p>
+                <p className="font-mono text-[11px] text-black dark:text-white uppercase tracking-[0.12em] mb-2.5">{row.cat}</p>
                 <div className="flex flex-wrap gap-2">
                   {row.chips.map((chip, j) => (
                     <span
@@ -394,7 +394,7 @@ export default function JacketsCollectionCaseStudy() {
                       className={`px-3 py-1.5 rounded-lg border text-[12px] font-semibold ${
                         chip.hi
                           ? 'border-vare-purple/25 dark:border-vare-purple/35 text-vare-purple bg-vare-purple/8 dark:bg-vare-purple/12'
-                          : 'border-gray-200 dark:border-white/10 text-black/55 dark:text-white/50 bg-gray-50 dark:bg-white/[0.03]'
+                          : 'border-gray-200 dark:border-white/10 text-black dark:text-white bg-gray-50 dark:bg-white/[0.03]'
                       }`}
                     >
                       {chip.t}
@@ -414,22 +414,22 @@ export default function JacketsCollectionCaseStudy() {
           <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15] mb-4 max-w-2xl">
             What We Built vs. What the Industry Typically Delivers
           </h2>
-          <p className="text-black/50 dark:text-white/45 text-[15px] leading-[1.75] max-w-2xl mb-10">
+          <p className="text-black dark:text-white text-[15px] leading-[1.75] max-w-2xl mb-10">
             These figures compare what JacketsCollection launched with against published industry benchmarks for new WordPress WooCommerce fashion stores - not against a previous site. This was built from scratch.
           </p>
 
           <div className="rounded-2xl border border-gray-200 dark:border-white/[0.08] overflow-hidden">
             <div className="grid grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr] bg-gray-100 dark:bg-white/[0.04]">
-              <div className="hidden lg:block px-4 sm:px-5 py-3 text-[10px] font-bold uppercase tracking-[0.1em] text-black/40 dark:text-white/35">Metric</div>
-              <div className="px-4 sm:px-5 py-3 text-[10px] font-bold uppercase tracking-[0.1em] text-black/40 dark:text-white/35 border-l border-gray-200 dark:border-white/[0.06] lg:border-l-0">Typical Store</div>
+              <div className="hidden lg:block px-4 sm:px-5 py-3 text-[10px] font-bold uppercase tracking-[0.1em] text-black dark:text-white">Metric</div>
+              <div className="px-4 sm:px-5 py-3 text-[10px] font-bold uppercase tracking-[0.1em] text-black dark:text-white border-l border-gray-200 dark:border-white/[0.06] lg:border-l-0">Typical Store</div>
               <div className="px-4 sm:px-5 py-3 text-[10px] font-bold uppercase tracking-[0.1em] text-vare-purple bg-vare-purple/5 dark:bg-vare-purple/10 border-l border-gray-200 dark:border-white/[0.06]">JacketsCollection</div>
             </div>
             {perfRows.map((row, i) => (
               <div key={i} className="grid grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr] border-t border-gray-200 dark:border-white/[0.06] bg-white dark:bg-transparent">
-                <div className="hidden lg:flex items-center px-4 sm:px-5 py-3.5 text-[13px] font-semibold text-black/65 dark:text-white/55">{row.m}</div>
+                <div className="hidden lg:flex items-center px-4 sm:px-5 py-3.5 text-[13px] font-semibold text-black dark:text-white">{row.m}</div>
                 <div className="px-4 sm:px-5 py-3.5 border-l border-gray-100 dark:border-white/[0.04] lg:border-l-0">
-                  <p className="text-[11px] font-bold text-black/40 dark:text-white/30 mb-0.5 lg:hidden">{row.m}</p>
-                  <p className="text-[12px] text-black/45 dark:text-white/40">{row.ind}</p>
+                  <p className="text-[11px] font-bold text-black dark:text-white mb-0.5 lg:hidden">{row.m}</p>
+                  <p className="text-[12px] text-black dark:text-white">{row.ind}</p>
                 </div>
                 <div className="px-4 sm:px-5 py-3.5 border-l border-gray-100 dark:border-white/[0.04] bg-vare-purple/[0.03] dark:bg-vare-purple/[0.06]">
                   <p className="text-[13px] font-bold text-black dark:text-white">{row.ach}</p>
@@ -450,7 +450,7 @@ export default function JacketsCollectionCaseStudy() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <p className="text-vare-purple text-[11px] font-bold uppercase tracking-[0.2em] mb-4">Image Gallery</p>
           <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15] mb-4">The Live Site</h2>
-          <p className="text-black/50 dark:text-white/45 text-[15px] leading-[1.75] max-w-2xl mb-12">
+          <p className="text-black dark:text-white text-[15px] leading-[1.75] max-w-2xl mb-12">
             Screens from JacketsCollection as it runs live today - the real navigation, real products, and the real mobile experience.
           </p>
 
@@ -492,14 +492,14 @@ export default function JacketsCollectionCaseStudy() {
                     <div className="w-2.5 h-2.5 rounded-full bg-emerald-400/70" />
                   </div>
                   <div className="flex-1 px-2.5 py-1 bg-white dark:bg-black/20 rounded-md border border-gray-200 dark:border-white/[0.06] text-center overflow-hidden">
-                    <span className="font-mono text-[9px] sm:text-[10px] text-black/35 dark:text-white/30 truncate block">jacketscollection.com/shop — Featured Products</span>
+                    <span className="font-mono text-[9px] sm:text-[10px] text-black dark:text-white truncate block">jacketscollection.com/shop — Featured Products</span>
                   </div>
                 </div>
                 <div className="px-4 py-3 bg-gray-100/70 dark:bg-white/[0.03] border-b border-gray-200 dark:border-white/[0.06] flex items-center justify-between">
                   <span className="text-black dark:text-white font-bold text-[13px]">Featured Products</span>
                   <div className="hidden sm:flex gap-1.5">
                     {['All', 'Men', 'Women', 'Sale'].map((t) => (
-                      <span key={t} className="px-2 py-0.5 rounded border border-gray-200 dark:border-white/10 text-black/40 dark:text-white/35 text-[10px]">{t}</span>
+                      <span key={t} className="px-2 py-0.5 rounded border border-gray-200 dark:border-white/10 text-black dark:text-white text-[10px]">{t}</span>
                     ))}
                   </div>
                 </div>
@@ -512,7 +512,7 @@ export default function JacketsCollectionCaseStudy() {
                     <div key={i} className="rounded-lg border border-gray-200 dark:border-white/[0.06] bg-white dark:bg-black/20 overflow-hidden">
                       <img src={`${IMG}/${p.img}`} alt={p.name} loading="lazy" className="w-full aspect-square object-cover block" />
                       <div className="p-2">
-                        <p className="text-[10px] font-semibold text-black/70 dark:text-white/60 leading-tight mb-1 line-clamp-2">{p.name}</p>
+                        <p className="text-[10px] font-semibold text-black dark:text-white leading-tight mb-1 line-clamp-2">{p.name}</p>
                         <p className="text-[11px] font-black text-vare-purple mb-1.5">{p.price}</p>
                         <div className="flex gap-1">
                           <span className="flex-1 text-center py-0.5 rounded text-[8px] font-bold bg-vare-purple/8 dark:bg-vare-purple/15 text-vare-purple border border-vare-purple/15">Quick View</span>
@@ -524,7 +524,7 @@ export default function JacketsCollectionCaseStudy() {
                 </div>
                 <div className="px-4 sm:px-5 py-3.5 border-t border-gray-200 dark:border-white/[0.06]">
                   <p className="font-mono text-[9px] font-bold text-vare-purple uppercase tracking-[0.1em] mb-1">Product Grid · AJAX Quick View + Wishlist</p>
-                  <p className="text-black/45 dark:text-white/40 text-[12px] leading-[1.6]">Product listing grid with hover image swap, AJAX Quick View modal, and wishlist hearts for registered users. Specialty products tagged with character and franchise data for filter-based discovery.</p>
+                  <p className="text-black dark:text-white text-[12px] leading-[1.6]">Product listing grid with hover image swap, AJAX Quick View modal, and wishlist hearts for registered users. Specialty products tagged with character and franchise data for filter-based discovery.</p>
                 </div>
               </div>
 
@@ -564,7 +564,7 @@ export default function JacketsCollectionCaseStudy() {
                     <div className="w-2.5 h-2.5 rounded-full bg-emerald-400/70" />
                   </div>
                   <div className="flex-1 px-2.5 py-1 bg-white dark:bg-black/20 rounded-md border border-gray-200 dark:border-white/[0.06] text-center overflow-hidden">
-                    <span className="font-mono text-[9px] sm:text-[10px] text-black/35 dark:text-white/30 truncate block">Mobile · 390px</span>
+                    <span className="font-mono text-[9px] sm:text-[10px] text-black dark:text-white truncate block">Mobile · 390px</span>
                   </div>
                 </div>
                 <div className="flex justify-center py-5 bg-gray-100 dark:bg-black/20">
@@ -575,7 +575,7 @@ export default function JacketsCollectionCaseStudy() {
                     <div className="p-1.5">
                       <div className="flex items-center justify-between px-0.5 py-1 mb-1">
                         <span className="text-[10px] font-black text-black dark:text-white">JC</span>
-                        <div className="flex gap-1.5 text-black/40 dark:text-white/40">
+                        <div className="flex gap-1.5 text-black dark:text-white">
                           <Menu className="w-2.5 h-2.5" />
                           <Heart className="w-2.5 h-2.5" />
                           <ShoppingBag className="w-2.5 h-2.5" />
@@ -584,7 +584,7 @@ export default function JacketsCollectionCaseStudy() {
                       <img src={`${IMG}/mobile-banner.png`} alt="JacketsCollection mobile banner" loading="lazy" className="w-full aspect-[16/7] object-cover rounded block mb-1" />
                       <div className="grid grid-cols-4 gap-1 mb-1">
                         {['Hero', 'Gaming', 'Movie', 'Cosplay'].map((c) => (
-                          <div key={c} className="bg-gray-100 dark:bg-white/[0.06] rounded px-0.5 py-1 text-center text-[6px] text-black/45 dark:text-white/40 leading-tight">{c}</div>
+                          <div key={c} className="bg-gray-100 dark:bg-white/[0.06] rounded px-0.5 py-1 text-center text-[6px] text-black dark:text-white leading-tight">{c}</div>
                         ))}
                       </div>
                       <div className="grid grid-cols-2 gap-1">
@@ -595,7 +595,7 @@ export default function JacketsCollectionCaseStudy() {
                           <div key={i} className="bg-gray-100 dark:bg-white/[0.06] rounded overflow-hidden">
                             <img src={`${IMG}/${p.img}`} alt={p.name} loading="lazy" className="w-full aspect-square object-cover block" />
                             <div className="p-1">
-                              <p className="text-[6px] text-black/45 dark:text-white/40 leading-tight">{p.name}</p>
+                              <p className="text-[6px] text-black dark:text-white leading-tight">{p.name}</p>
                               <p className="text-[7px] font-bold text-vare-purple">{p.price}</p>
                             </div>
                           </div>
@@ -607,7 +607,7 @@ export default function JacketsCollectionCaseStudy() {
                 </div>
                 <div className="px-4 sm:px-5 py-3.5 border-t border-gray-200 dark:border-white/[0.06]">
                   <p className="font-mono text-[9px] font-bold text-vare-purple uppercase tracking-[0.1em] mb-1">Mobile View · 390px</p>
-                  <p className="text-black/45 dark:text-white/40 text-[12px] leading-[1.6]">Thumb-friendly category shortcut chips, swipeable product images, and a persistent shop button. 62% of JacketsCollection orders now come from mobile. The mobile-first build is why.</p>
+                  <p className="text-black dark:text-white text-[12px] leading-[1.6]">Thumb-friendly category shortcut chips, swipeable product images, and a persistent shop button. 62% of JacketsCollection orders now come from mobile. The mobile-first build is why.</p>
                 </div>
               </div>
             </div>
@@ -622,7 +622,7 @@ export default function JacketsCollectionCaseStudy() {
           <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15] mb-4 max-w-2xl">
             From Discovery Brief to Live Store in 8 Weeks
           </h2>
-          <p className="text-black/50 dark:text-white/45 text-[15px] leading-[1.75] max-w-2xl mb-12">
+          <p className="text-black dark:text-white text-[15px] leading-[1.75] max-w-2xl mb-12">
             The build ran entirely in a staging environment. The client managed the product catalog upload in Weeks 5 and 6 in parallel with development, so every product was already configured and tested when the site went live.
           </p>
 
@@ -631,12 +631,12 @@ export default function JacketsCollectionCaseStudy() {
               <div key={i} className="rounded-2xl border border-gray-200 dark:border-white/[0.07] bg-white dark:bg-white/[0.03] p-6">
                 <p className="font-mono text-[10px] font-bold text-vare-purple tracking-[0.1em] mb-4">{step.n}</p>
                 <h3 className="text-black dark:text-white font-bold text-[15px] mb-3 leading-snug">{step.title}</h3>
-                <p className="text-black/50 dark:text-white/45 text-[12.5px] leading-[1.65] mb-4">{step.desc}</p>
+                <p className="text-black dark:text-white text-[12.5px] leading-[1.65] mb-4">{step.desc}</p>
                 <div className="space-y-1.5">
                   {step.bullets.map((b, j) => (
                     <div key={j} className="flex gap-1.5 items-start">
                       <span className="text-vare-purple text-[10px] mt-1 flex-shrink-0">·</span>
-                      <span className="text-black/45 dark:text-white/40 text-[11.5px] leading-[1.5]">{b}</span>
+                      <span className="text-black dark:text-white text-[11.5px] leading-[1.5]">{b}</span>
                     </div>
                   ))}
                 </div>
@@ -663,14 +663,14 @@ export default function JacketsCollectionCaseStudy() {
       <section className="py-24 sm:py-28 bg-gray-50 dark:bg-[#0d1225]/50">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <div className="text-vare-purple text-4xl mb-8">&ldquo;&rdquo;</div>
-          <p className="text-black/80 dark:text-white/80 text-lg sm:text-xl md:text-2xl leading-relaxed font-medium mb-10">
+          <p className="text-black dark:text-white text-lg sm:text-xl md:text-2xl leading-relaxed font-medium mb-10">
             Vareweb built everything from the ground up and the platform handled it without breaking a sweat. The navigation actually makes sense for a catalog like ours, where half the products are organized around characters and franchises rather than just jacket types. Customers can find what they came for, the site loads fast, and we have full control over campaigns and pricing without needing a developer every time we want to change something. That was the brief. That is what we got.
           </p>
           <div className="flex items-center justify-center gap-3">
             <div className="w-10 h-10 rounded-full bg-gradient-to-br from-vare-purple to-vare-pink flex items-center justify-center text-white text-sm font-bold">JC</div>
             <div className="text-left">
               <p className="text-black dark:text-white font-bold text-sm">JacketsCollection Team</p>
-              <p className="text-black/40 dark:text-white/40 text-xs">Owner, JacketsCollection · jacketscollection.com</p>
+              <p className="text-black dark:text-white text-xs">Owner, JacketsCollection · jacketscollection.com</p>
             </div>
           </div>
         </div>
@@ -689,7 +689,7 @@ export default function JacketsCollectionCaseStudy() {
               <div className="w-full h-1 rounded-full bg-gradient-to-r from-vare-purple to-vare-pink mb-7" />
               <span className="text-vare-purple text-[11px] font-black uppercase tracking-[0.2em]">Web Design</span>
               <h3 className="text-black dark:text-white font-black text-[22px] mt-2 mb-2 group-hover:text-vare-purple transition-colors">Viara Journeys</h3>
-              <p className="text-black/50 dark:text-white/45 text-[14px] mb-7 leading-relaxed">A brochure-style travel site rebuilt into a lead-ready WordPress experience, with 6 lead paths built across the site.</p>
+              <p className="text-black dark:text-white text-[14px] mb-7 leading-relaxed">A brochure-style travel site rebuilt into a lead-ready WordPress experience, with 6 lead paths built across the site.</p>
               <span className="inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-vare-purple to-vare-pink text-white text-sm font-bold rounded-full group-hover:opacity-90 group-hover:shadow-lg group-hover:shadow-vare-purple/30 transition-all duration-300">
                 View Case Study <ArrowRight className="w-4 h-4" />
               </span>
@@ -698,7 +698,7 @@ export default function JacketsCollectionCaseStudy() {
               <div className="w-full h-1 rounded-full bg-gradient-to-r from-vare-pink to-vare-purple-light mb-7" />
               <span className="text-vare-pink text-[11px] font-black uppercase tracking-[0.2em]">GHL Automation</span>
               <h3 className="text-black dark:text-white font-black text-[22px] mt-2 mb-2 group-hover:text-vare-pink transition-colors">Dr. Yola Fawaz Chiropractic</h3>
-              <p className="text-black/50 dark:text-white/45 text-[14px] mb-7 leading-relaxed">A five-system GHL automation build that cut no-shows by 73% and grew new patient bookings by 77% in 90 days.</p>
+              <p className="text-black dark:text-white text-[14px] mb-7 leading-relaxed">A five-system GHL automation build that cut no-shows by 73% and grew new patient bookings by 77% in 90 days.</p>
               <span className="inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-vare-pink to-vare-purple-light text-white text-sm font-bold rounded-full group-hover:opacity-90 group-hover:shadow-lg group-hover:shadow-vare-pink/30 transition-all duration-300">
                 View Case Study <ArrowRight className="w-4 h-4" />
               </span>
@@ -722,7 +722,7 @@ export default function JacketsCollectionCaseStudy() {
                 Need an eCommerce Store{' '}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light">Built Right From the Start?</span>
               </h2>
-              <p className="text-black/40 dark:text-white/40 max-w-xl mx-auto mb-10 text-[15px] leading-relaxed">
+              <p className="text-black dark:text-white max-w-xl mx-auto mb-10 text-[15px] leading-relaxed">
                 Get a free discovery call. We will map your catalog, define the architecture, and give you an honest assessment of what the build needs before any work begins.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">

@@ -30,13 +30,13 @@ function BrowserFrame({
           <div className="w-2.5 h-2.5 rounded-full bg-emerald-400/70" />
         </div>
         <div className="flex-1 px-2.5 py-1 bg-white dark:bg-black/20 rounded-md border border-gray-200 dark:border-white/[0.06] text-center overflow-hidden">
-          <span className="font-mono text-[9px] sm:text-[10px] text-black/35 dark:text-white/30 truncate block">{url}</span>
+          <span className="font-mono text-[9px] sm:text-[10px] text-black dark:text-white truncate block">{url}</span>
         </div>
       </div>
       {children}
       <div className="px-4 sm:px-5 py-3.5 border-t border-gray-200 dark:border-white/[0.06]">
         <p className="font-mono text-[9px] font-bold text-vare-purple uppercase tracking-[0.1em] mb-1">{label}</p>
-        <p className="text-black/45 dark:text-white/40 text-[12px] leading-[1.6]">{caption}</p>
+        <p className="text-black dark:text-white text-[12px] leading-[1.6]">{caption}</p>
       </div>
     </div>
   );
@@ -95,7 +95,7 @@ function SearchFootprintChart() {
   return (
     <div className="mt-8 rounded-2xl border border-gray-200 dark:border-white/10 overflow-hidden bg-gradient-to-b from-gray-50 dark:from-white/[0.03] to-white dark:to-transparent">
       <div className="flex flex-wrap items-center justify-between gap-2 px-5 sm:px-6 py-4 border-b border-gray-200 dark:border-white/10">
-        <p className="font-mono text-[10px] sm:text-[11px] text-black/40 dark:text-white/35 uppercase tracking-[0.12em]">Search Footprint Expansion · Not a Traffic Hype Chart</p>
+        <p className="font-mono text-[10px] sm:text-[11px] text-black dark:text-white uppercase tracking-[0.12em]">Search Footprint Expansion · Not a Traffic Hype Chart</p>
         <p className="text-emerald-500 font-black text-[13px] sm:text-base whitespace-nowrap">250-page roadmap built</p>
       </div>
 
@@ -137,7 +137,7 @@ function SearchFootprintChart() {
                 }`}
                 style={{ height: `${heightPct}%`, transformOrigin: 'bottom' }}
               />
-              <span className={`mt-2 text-[9px] sm:text-[11px] font-bold text-center leading-tight transition-colors ${isActive ? (isGreen ? 'text-emerald-500' : 'text-vare-purple') : 'text-black/40 dark:text-white/35'}`}>{d.label}</span>
+              <span className={`mt-2 text-[9px] sm:text-[11px] font-bold text-center leading-tight transition-colors ${isActive ? (isGreen ? 'text-emerald-500' : 'text-vare-purple') : 'text-black dark:text-white'}`}>{d.label}</span>
             </button>
           );
         })}
@@ -149,14 +149,14 @@ function SearchFootprintChart() {
             <span className="font-black text-black dark:text-white">{active2Data.label}: {active2Data.v} pages</span>
             {vsPrev !== null && <span className="text-emerald-500 font-bold">+{vsPrev}% vs previous milestone</span>}
             <span className="text-vare-purple font-bold">{pctOfTarget}% of 250-page target</span>
-            <span className="text-black/40 dark:text-white/35">{phaseDesc}</span>
+            <span className="text-black dark:text-white">{phaseDesc}</span>
           </div>
         ) : (
-          <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-4 font-mono text-[10px] sm:text-[11px] text-black/35 dark:text-white/30">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-4 font-mono text-[10px] sm:text-[11px] text-black dark:text-white">
             <span>Phase 1: foundation, blog clusters, on-page fixes</span>
             <span className="hidden sm:inline">·</span>
             <span>Phase 2: city, community, property-type and listing pages</span>
-            <span className="text-black/25 dark:text-white/20 sm:ml-auto italic">Hover or tap a bar for details</span>
+            <span className="text-black dark:text-white sm:ml-auto italic">Hover or tap a bar for details</span>
           </div>
         )}
       </div>
@@ -242,7 +242,7 @@ export default function JosieOwusuRealtyCaseStudy() {
         <div className="absolute bottom-0 left-0 w-[300px] h-[300px] bg-vare-pink/[0.04] dark:bg-vare-pink/[0.06] rounded-full blur-[120px]" />
         <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <p className="hero-anim font-mono text-[10px] sm:text-[11px] text-vare-purple/40 tracking-[0.25em] mb-6 opacity-0 select-none">01001 10110 01101 11010 00111 10010 11101 01010</p>
-          <nav className="hero-anim flex items-center gap-2 text-[12px] text-black/40 dark:text-white/40 mb-4 opacity-0 flex-wrap">
+          <nav className="hero-anim flex items-center gap-2 text-[12px] text-black dark:text-white mb-4 opacity-0 flex-wrap">
             <Link href="/portfolio" className="hover:text-vare-purple transition-colors">Portfolio</Link><span>/</span>
             <span>SEO</span><span>/</span>
             <span className="text-black dark:text-white">Josie Owusu Realty</span>
@@ -253,14 +253,14 @@ export default function JosieOwusuRealtyCaseStudy() {
               <span className="text-vare-purple">Case Study · SEO</span>
             </span>
             {['Real Estate SEO', 'On-Page SEO', 'Content Strategy', 'Backlinks'].map((t) => (
-              <span key={t} className="px-3 py-1.5 rounded-full border border-gray-200 dark:border-white/10 text-black/45 dark:text-white/45 text-[11px] font-bold">{t}</span>
+              <span key={t} className="px-3 py-1.5 rounded-full border border-gray-200 dark:border-white/10 text-black dark:text-white text-[11px] font-bold">{t}</span>
             ))}
           </div>
           <h1 className="hero-anim text-3xl sm:text-4xl md:text-5xl font-black text-black dark:text-white leading-[1.1] mb-6 opacity-0 max-w-3xl">
             Real Estate SEO Built for{' '}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light">Gwinnett Buyers</span>
           </h1>
-          <p className="hero-anim text-black/50 dark:text-white/50 text-[16px] leading-[1.75] mb-8 opacity-0 max-w-2xl">
+          <p className="hero-anim text-black dark:text-white text-[16px] leading-[1.75] mb-8 opacity-0 max-w-2xl">
             Josie Owusu Realty had a focused local offer: helping first-time buyers, sellers, renters, and new construction buyers across Gwinnett County. The site needed more than a clean homepage. Vareweb rebuilt the organic search foundation with meta tags, on-page optimization, buyer-intent blog publishing, internal linking, backlink creation, and a 250-page listing expansion plan designed to grow beyond a small brochure site.
           </p>
           <div className="hero-anim opacity-0 flex flex-wrap gap-3 mb-10">
@@ -281,7 +281,7 @@ export default function JosieOwusuRealtyCaseStudy() {
               { l: 'Market', v: 'Gwinnett County, Georgia' },
             ].map((f, i) => (
               <div key={i} className="p-4 lg:border-r border-gray-200 dark:border-white/10 last:border-r-0">
-                <p className="text-[9px] font-bold text-black/30 dark:text-white/25 uppercase tracking-widest mb-1.5">{f.l}</p>
+                <p className="text-[9px] font-bold text-black dark:text-white uppercase tracking-widest mb-1.5">{f.l}</p>
                 <p className="text-black dark:text-white text-[13px] font-bold leading-snug">{f.v}</p>
               </div>
             ))}
@@ -298,7 +298,7 @@ export default function JosieOwusuRealtyCaseStudy() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <p className="text-vare-purple text-[11px] font-bold uppercase tracking-[0.2em] mb-4">Image Gallery</p>
           <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15] mb-4">The Live Site</h2>
-          <p className="text-black/50 dark:text-white/45 text-[15px] leading-[1.75] max-w-2xl mb-12">
+          <p className="text-black dark:text-white text-[15px] leading-[1.75] max-w-2xl mb-12">
             Real assets pulled directly from josieowusurealty.com - the brand mark and featured images from the buyer-education blog posts that anchor the SEO campaign.
           </p>
 
@@ -323,7 +323,7 @@ export default function JosieOwusuRealtyCaseStudy() {
             <div className="rounded-2xl border border-gray-200 dark:border-white/[0.08] bg-white dark:bg-white/[0.03] p-8 flex flex-col items-center justify-center text-center">
               <img src={`${IMG}/brand-logo.png`} alt="Josie Owusu Realty logo" loading="lazy" className="w-28 h-28 object-contain mb-4" />
               <p className="font-mono text-[9px] font-bold text-vare-purple uppercase tracking-[0.1em] mb-1">Brand Mark</p>
-              <p className="text-black/45 dark:text-white/40 text-[12px] leading-[1.6]">The logo as used site-wide on josieowusurealty.com.</p>
+              <p className="text-black dark:text-white text-[12px] leading-[1.6]">The logo as used site-wide on josieowusurealty.com.</p>
             </div>
             <BrowserFrame
               url="josieowusurealty.com/blog — Home Appraisal Problems"
@@ -348,13 +348,13 @@ export default function JosieOwusuRealtyCaseStudy() {
               <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15] mb-5">
                 Good Service, Thin Search Footprint
               </h2>
-              <p className="text-black/50 dark:text-white/45 text-[15px] leading-[1.78] mb-4">
+              <p className="text-black dark:text-white text-[15px] leading-[1.78] mb-4">
                 The brand had the right local focus but not enough search surface area. The homepage spoke to buyers, sellers, renters, and new construction customers, but most high-intent searches in real estate are not homepage searches. People search by city, community, property type, budget, lifestyle, school proximity, mortgage question, and buying stage.
               </p>
-              <p className="text-black/50 dark:text-white/45 text-[15px] leading-[1.78] mb-4">
+              <p className="text-black dark:text-white text-[15px] leading-[1.78] mb-4">
                 The old structure left too much weight on a few broad pages. That made it harder to rank for searches like &ldquo;first time home buyer Gwinnett County,&rdquo; &ldquo;new construction homes in Buford,&rdquo; &ldquo;Lawrenceville vs Buford,&rdquo; and &ldquo;property taxes in Gwinnett County.&rdquo; The campaign needed to turn the site into a real topic hub rather than a single service website.
               </p>
-              <p className="text-black/50 dark:text-white/45 text-[15px] leading-[1.78]">
+              <p className="text-black dark:text-white text-[15px] leading-[1.78]">
                 Because real estate decisions affect money, location, debt, and long-term family planning, the content could not be generic. Every page needed clearer intent, better internal links, useful local detail, and a stronger trust layer around Josie&apos;s experience, contact details, service area, and practical home-buying guidance.
               </p>
             </div>
@@ -369,7 +369,7 @@ export default function JosieOwusuRealtyCaseStudy() {
           <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15] mb-4 max-w-2xl">
             Where the Campaign Started, Where It Moved
           </h2>
-          <p className="text-black/50 dark:text-white/45 text-[15px] leading-[1.75] max-w-2xl mb-12">
+          <p className="text-black dark:text-white text-[15px] leading-[1.75] max-w-2xl mb-12">
             The keyword set was built around Gwinnett County buyer intent, new construction topics, city comparisons, first-time buyer education, and Georgia real estate questions. We kept the campaign realistic: fewer vanity traffic claims, more focus on ranking movement, content depth, and future page expansion.
           </p>
 
@@ -377,14 +377,14 @@ export default function JosieOwusuRealtyCaseStudy() {
           <div className="hidden sm:block rounded-2xl border border-gray-200 dark:border-white/[0.08] overflow-hidden">
             <div className="grid grid-cols-[1.65fr_0.9fr_0.7fr_0.7fr_0.55fr] lg:grid-cols-[1.65fr_0.78fr_0.72fr_0.72fr_0.62fr] bg-gray-100 dark:bg-white/[0.04]">
               {['Keyword', 'Search Intent', 'Before', 'After', 'Result'].map((h, i) => (
-                <div key={h} className={`px-4 py-3 text-[10px] font-bold uppercase tracking-[0.09em] text-black/40 dark:text-white/35 ${i > 0 ? 'border-l border-gray-200 dark:border-white/[0.06]' : ''}`}>{h}</div>
+                <div key={h} className={`px-4 py-3 text-[10px] font-bold uppercase tracking-[0.09em] text-black dark:text-white ${i > 0 ? 'border-l border-gray-200 dark:border-white/[0.06]' : ''}`}>{h}</div>
               ))}
             </div>
             {rankRows.map((row, i) => (
               <div key={i} className="grid grid-cols-[1.65fr_0.9fr_0.7fr_0.7fr_0.55fr] lg:grid-cols-[1.65fr_0.78fr_0.72fr_0.72fr_0.62fr] border-t border-gray-200 dark:border-white/[0.06] bg-white dark:bg-transparent">
                 <div className="px-4 py-3.5 text-[13px] font-bold text-black dark:text-white">{row.kw}</div>
-                <div className="px-4 py-3.5 border-l border-gray-100 dark:border-white/[0.04] text-[12px] text-black/40 dark:text-white/35">{row.vol}</div>
-                <div className="px-4 py-3.5 border-l border-gray-100 dark:border-white/[0.04] font-mono text-[12px] text-black/45 dark:text-white/40">{row.before}</div>
+                <div className="px-4 py-3.5 border-l border-gray-100 dark:border-white/[0.04] text-[12px] text-black dark:text-white">{row.vol}</div>
+                <div className="px-4 py-3.5 border-l border-gray-100 dark:border-white/[0.04] font-mono text-[12px] text-black dark:text-white">{row.before}</div>
                 <div className="px-4 py-3.5 border-l border-gray-100 dark:border-white/[0.04] font-mono text-[12px] font-bold text-black dark:text-white">{row.after}</div>
                 <div className="px-4 py-3.5 border-l border-gray-100 dark:border-white/[0.04] font-bold text-[12px] text-emerald-600 dark:text-emerald-400">{row.gain}</div>
               </div>
@@ -396,10 +396,10 @@ export default function JosieOwusuRealtyCaseStudy() {
             {rankRows.map((row, i) => (
               <div key={i} className="rounded-xl border border-gray-200 dark:border-white/[0.08] bg-white dark:bg-white/[0.03] p-4">
                 <p className="font-bold text-[14px] text-black dark:text-white mb-1">{row.kw}</p>
-                <p className="text-[11px] text-black/40 dark:text-white/35 mb-3">{row.vol}</p>
+                <p className="text-[11px] text-black dark:text-white mb-3">{row.vol}</p>
                 <div className="flex items-center gap-4 text-[12px]">
-                  <span className="text-black/45 dark:text-white/40">Before <span className="font-mono font-bold text-black/60 dark:text-white/55">{row.before}</span></span>
-                  <span className="text-black/45 dark:text-white/40">After <span className="font-mono font-bold text-black dark:text-white">{row.after}</span></span>
+                  <span className="text-black dark:text-white">Before <span className="font-mono font-bold text-black dark:text-white">{row.before}</span></span>
+                  <span className="text-black dark:text-white">After <span className="font-mono font-bold text-black dark:text-white">{row.after}</span></span>
                   <span className="font-bold text-emerald-600 dark:text-emerald-400 ml-auto">{row.gain}</span>
                 </div>
               </div>
@@ -415,7 +415,7 @@ export default function JosieOwusuRealtyCaseStudy() {
           <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15] mb-4 max-w-2xl">
             Not GBP. A Full Organic Real Estate SEO System.
           </h2>
-          <p className="text-black/50 dark:text-white/45 text-[15px] leading-[1.75] max-w-2xl mb-12">
+          <p className="text-black dark:text-white text-[15px] leading-[1.75] max-w-2xl mb-12">
             This campaign was not built around local pack manipulation or a Google Business Profile push. The work focused on the website: meta tags, on-page structure, crawlability, content publishing, internal links, backlinks, and a scalable future listing architecture.
           </p>
 
@@ -429,7 +429,7 @@ export default function JosieOwusuRealtyCaseStudy() {
               <div key={i} className="p-6 border-b sm:border-b-0 lg:border-r border-gray-200 dark:border-white/10 last:border-r-0 bg-gray-50 dark:bg-white/[0.02]">
                 <div className="text-3xl sm:text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-pink leading-none mb-2">{s.v}</div>
                 <p className="text-black dark:text-white text-[13px] font-bold mb-1">{s.l}</p>
-                <p className="text-black/40 dark:text-white/35 text-[11px]">{s.sub}</p>
+                <p className="text-black dark:text-white text-[11px]">{s.sub}</p>
               </div>
             ))}
           </div>
@@ -439,12 +439,12 @@ export default function JosieOwusuRealtyCaseStudy() {
               <div key={i} className="rounded-2xl border border-gray-200 dark:border-white/[0.07] bg-gray-50 dark:bg-white/[0.03] p-6 flex flex-col">
                 <p className="font-mono text-[10px] font-bold text-vare-purple tracking-[0.1em] mb-4">{card.n}</p>
                 <h3 className="text-black dark:text-white font-bold text-[15px] mb-3 leading-snug">{card.title}</h3>
-                <p className="text-black/50 dark:text-white/45 text-[12.5px] leading-[1.7] mb-4">{card.desc}</p>
+                <p className="text-black dark:text-white text-[12.5px] leading-[1.7] mb-4">{card.desc}</p>
                 <div className="space-y-1.5 flex-1">
                   {card.bullets.map((b, j) => (
                     <div key={j} className="flex gap-1.5 items-start">
                       <span className="text-vare-purple text-[10px] mt-1 flex-shrink-0">→</span>
-                      <span className="text-black/45 dark:text-white/40 text-[11.5px] leading-[1.5]">{b}</span>
+                      <span className="text-black dark:text-white text-[11.5px] leading-[1.5]">{b}</span>
                     </div>
                   ))}
                 </div>
@@ -461,7 +461,7 @@ export default function JosieOwusuRealtyCaseStudy() {
           <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15] mb-4 max-w-2xl">
             How the 250-Page SEO System Was Planned
           </h2>
-          <p className="text-black/50 dark:text-white/45 text-[15px] leading-[1.75] max-w-2xl mb-12">
+          <p className="text-black dark:text-white text-[15px] leading-[1.75] max-w-2xl mb-12">
             The goal was not to create hundreds of thin pages. The expansion plan was built around search intent, internal linking, and useful real estate information, so every page has a reason to exist.
           </p>
 
@@ -470,7 +470,7 @@ export default function JosieOwusuRealtyCaseStudy() {
               <div key={i} className="rounded-2xl border border-gray-200 dark:border-white/[0.08] bg-white dark:bg-white/[0.03] p-6">
                 <div className="text-3xl sm:text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-pink leading-none mb-2.5">{m.v}</div>
                 <p className="text-black dark:text-white font-bold text-[14px] mb-2">{m.l}</p>
-                <p className="text-black/45 dark:text-white/40 text-[12.5px] leading-[1.6]">{m.d}</p>
+                <p className="text-black dark:text-white text-[12.5px] leading-[1.6]">{m.d}</p>
               </div>
             ))}
           </div>
@@ -491,7 +491,7 @@ export default function JosieOwusuRealtyCaseStudy() {
                 <p className="font-mono text-vare-purple text-[12px] font-bold uppercase tracking-[0.08em]">{item.t}</p>
                 <div>
                   <h3 className="text-black dark:text-white font-bold text-[15px] mb-2 leading-snug">{item.title}</h3>
-                  <p className="text-black/50 dark:text-white/45 text-[13px] leading-[1.7]">{item.desc}</p>
+                  <p className="text-black dark:text-white text-[13px] leading-[1.7]">{item.desc}</p>
                 </div>
               </div>
             ))}
@@ -506,31 +506,31 @@ export default function JosieOwusuRealtyCaseStudy() {
           <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15] mb-4 max-w-2xl">
             Real Estate Content Needs Trust, Not Just Keywords
           </h2>
-          <p className="text-black/50 dark:text-white/45 text-[15px] leading-[1.75] max-w-2xl mb-12">
+          <p className="text-black dark:text-white text-[15px] leading-[1.75] max-w-2xl mb-12">
             Real estate SEO sits close to YMYL because buyers make financial decisions based on this content. We treated the site like a trust asset, not just a ranking project.
           </p>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
             <div className="rounded-2xl border border-gray-200 dark:border-white/[0.08] bg-white dark:bg-white/[0.03] p-6 sm:p-7">
               <h3 className="text-black dark:text-white font-bold text-[16px] mb-3">Experience Signals</h3>
-              <p className="text-black/50 dark:text-white/45 text-[13px] leading-[1.7] mb-4">The site was aligned around Josie&apos;s role as a real estate agent serving Gwinnett County buyers, sellers, renters, and new construction clients.</p>
+              <p className="text-black dark:text-white text-[13px] leading-[1.7] mb-4">The site was aligned around Josie&apos;s role as a real estate agent serving Gwinnett County buyers, sellers, renters, and new construction clients.</p>
               <div className="space-y-2.5">
                 {['Agent-led content positioning', 'Service area clarity throughout the site', 'Contact details kept visible across key pages', 'Buyer and seller journey content built around real questions'].map((b, j) => (
                   <div key={j} className="flex gap-2.5 items-start">
                     <span className="w-1.5 h-1.5 rounded-full bg-vare-purple mt-1.5 flex-shrink-0" />
-                    <span className="text-black/50 dark:text-white/45 text-[12.5px] leading-[1.6]">{b}</span>
+                    <span className="text-black dark:text-white text-[12.5px] leading-[1.6]">{b}</span>
                   </div>
                 ))}
               </div>
             </div>
             <div className="rounded-2xl border border-gray-200 dark:border-white/[0.08] bg-white dark:bg-white/[0.03] p-6 sm:p-7">
               <h3 className="text-black dark:text-white font-bold text-[16px] mb-3">Accuracy & Usefulness</h3>
-              <p className="text-black/50 dark:text-white/45 text-[13px] leading-[1.7] mb-4">Blog pages were structured to answer financial and location questions with clearer context, FAQs, internal links, and practical next steps.</p>
+              <p className="text-black dark:text-white text-[13px] leading-[1.7] mb-4">Blog pages were structured to answer financial and location questions with clearer context, FAQs, internal links, and practical next steps.</p>
               <div className="space-y-2.5">
                 {['FAQ sections for long-tail real estate queries', 'Internal links between related buyer guides', 'Local examples across Gwinnett County cities', 'Content reviewed for clarity, not just keyword count'].map((b, j) => (
                   <div key={j} className="flex gap-2.5 items-start">
                     <span className="w-1.5 h-1.5 rounded-full bg-vare-purple mt-1.5 flex-shrink-0" />
-                    <span className="text-black/50 dark:text-white/45 text-[12.5px] leading-[1.6]">{b}</span>
+                    <span className="text-black dark:text-white text-[12.5px] leading-[1.6]">{b}</span>
                   </div>
                 ))}
               </div>
@@ -546,7 +546,7 @@ export default function JosieOwusuRealtyCaseStudy() {
           <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15] mb-5 max-w-2xl">
             Six Months In: Stronger Rankings, Better Structure, Bigger Search Ceiling
           </h2>
-          <p className="text-black/50 dark:text-white/45 text-[15px] leading-[1.75] max-w-2xl mb-12">
+          <p className="text-black dark:text-white text-[15px] leading-[1.75] max-w-2xl mb-12">
             We kept this campaign focused on search foundation and long-term growth instead of over-selling traffic. The biggest win was turning a small real estate site into a scalable SEO asset that can grow with new listings and city pages.
           </p>
 
@@ -560,7 +560,7 @@ export default function JosieOwusuRealtyCaseStudy() {
               <div key={i} className="rounded-2xl border border-gray-200 dark:border-white/[0.08] bg-gray-50 dark:bg-white/[0.03] p-6">
                 <div className="text-3xl sm:text-4xl font-black text-black dark:text-white leading-none mb-2">{s.v}</div>
                 <p className="text-black dark:text-white text-[13px] font-bold mb-1">{s.l}</p>
-                <p className="text-black/40 dark:text-white/35 text-[11px] leading-[1.5]">{s.sub}</p>
+                <p className="text-black dark:text-white text-[11px] leading-[1.5]">{s.sub}</p>
               </div>
             ))}
           </div>
@@ -584,14 +584,14 @@ export default function JosieOwusuRealtyCaseStudy() {
       <section className="py-24 sm:py-28 bg-gray-50 dark:bg-[#0d1225]/50">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <div className="text-vare-purple text-4xl mb-8">&ldquo;&rdquo;</div>
-          <p className="text-black/80 dark:text-white/80 text-lg sm:text-xl md:text-2xl leading-relaxed font-medium mb-10">
+          <p className="text-black dark:text-white text-lg sm:text-xl md:text-2xl leading-relaxed font-medium mb-10">
             The real estate market was there. Buyers were already searching. Our job was to make sure Josie Owusu Realty had enough useful pages, enough search clarity, and enough authority for Google to understand where the brand should show up.
           </p>
           <div className="flex items-center justify-center gap-3">
             <div className="w-10 h-10 rounded-full bg-gradient-to-br from-vare-purple to-vare-pink flex items-center justify-center text-white text-sm font-bold">VW</div>
             <div className="text-left">
               <p className="text-black dark:text-white font-bold text-sm">Vareweb SEO Team</p>
-              <p className="text-black/40 dark:text-white/40 text-xs">Real Estate SEO Campaign Note</p>
+              <p className="text-black dark:text-white text-xs">Real Estate SEO Campaign Note</p>
             </div>
           </div>
         </div>
@@ -610,7 +610,7 @@ export default function JosieOwusuRealtyCaseStudy() {
               <div className="w-full h-1 rounded-full bg-gradient-to-r from-vare-purple to-vare-pink mb-7" />
               <span className="text-vare-purple text-[11px] font-black uppercase tracking-[0.2em]">Web Design</span>
               <h3 className="text-black dark:text-white font-black text-[22px] mt-2 mb-2 group-hover:text-vare-purple transition-colors">Viara Journeys</h3>
-              <p className="text-black/50 dark:text-white/45 text-[14px] mb-7 leading-relaxed">A brochure-style travel site rebuilt into a lead-ready WordPress experience with 6 clear enquiry paths and a 4.9 review trust layer.</p>
+              <p className="text-black dark:text-white text-[14px] mb-7 leading-relaxed">A brochure-style travel site rebuilt into a lead-ready WordPress experience with 6 clear enquiry paths and a 4.9 review trust layer.</p>
               <span className="inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-vare-purple to-vare-pink text-white text-sm font-bold rounded-full group-hover:opacity-90 group-hover:shadow-lg group-hover:shadow-vare-purple/30 transition-all duration-300">
                 View Case Study <ArrowRight className="w-4 h-4" />
               </span>
@@ -619,7 +619,7 @@ export default function JosieOwusuRealtyCaseStudy() {
               <div className="w-full h-1 rounded-full bg-gradient-to-r from-vare-pink to-vare-purple-light mb-7" />
               <span className="text-vare-pink text-[11px] font-black uppercase tracking-[0.2em]">SEO · Healthcare</span>
               <h3 className="text-black dark:text-white font-black text-[22px] mt-2 mb-2 group-hover:text-vare-pink transition-colors">Sehat Door</h3>
-              <p className="text-black/50 dark:text-white/45 text-[14px] mb-7 leading-relaxed">268% organic click growth and a 174% appointment enquiry lift for a home healthcare brand in Karachi.</p>
+              <p className="text-black dark:text-white text-[14px] mb-7 leading-relaxed">268% organic click growth and a 174% appointment enquiry lift for a home healthcare brand in Karachi.</p>
               <span className="inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-vare-pink to-vare-purple-light text-white text-sm font-bold rounded-full group-hover:opacity-90 group-hover:shadow-lg group-hover:shadow-vare-pink/30 transition-all duration-300">
                 View Case Study <ArrowRight className="w-4 h-4" />
               </span>
@@ -643,7 +643,7 @@ export default function JosieOwusuRealtyCaseStudy() {
                 Ready to Turn Your Real Estate Website{' '}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light">Into a Search Asset?</span>
               </h2>
-              <p className="text-black/40 dark:text-white/40 max-w-xl mx-auto mb-10 text-[15px] leading-relaxed">
+              <p className="text-black dark:text-white max-w-xl mx-auto mb-10 text-[15px] leading-relaxed">
                 Get a practical SEO audit showing the keywords, page gaps, content clusters, and authority signals your real estate website needs to compete for serious buyer and seller searches.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">

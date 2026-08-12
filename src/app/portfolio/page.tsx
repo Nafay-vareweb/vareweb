@@ -68,7 +68,7 @@ const clientLogos = [
 
 function SectionLabel({ children }: { children: React.ReactNode }) {
   return (
-    <span className="inline-flex items-center px-4 py-1.5 rounded-full glass-effect text-black/90 dark:text-white/90 text-sm font-medium">
+    <span className="inline-flex items-center px-4 py-1.5 rounded-full glass-effect text-black dark:text-white text-sm font-medium">
       <Sparkles className="w-4 h-4 mr-1.5 text-vare-purple" />
       {children}
     </span>
@@ -326,7 +326,7 @@ function PortfolioContent() {
           </div>
 
           <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <span className="hero-anim inline-flex items-center px-4 py-2 rounded-full bg-gray-100 dark:bg-white/10 border border-gray-200 dark:border-white/10 text-black/70 dark:text-white/90 text-sm font-medium mb-8 opacity-0">
+            <span className="hero-anim inline-flex items-center px-4 py-2 rounded-full bg-gray-100 dark:bg-white/10 border border-gray-200 dark:border-white/10 text-black dark:text-white text-sm font-medium mb-8 opacity-0">
               <Sparkles className="w-4 h-4 mr-2 text-vare-purple" />
               Our Creative Work
             </span>
@@ -334,7 +334,7 @@ function PortfolioContent() {
               Portfo
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-pink">lio</span>
             </h1>
-            <p className="hero-anim max-w-3xl mx-auto text-lg sm:text-xl text-black/50 dark:text-white/70 leading-relaxed mb-10 opacity-0">
+            <p className="hero-anim max-w-3xl mx-auto text-lg sm:text-xl text-black dark:text-white leading-relaxed mb-10 opacity-0">
               Showcasing our finest designs, digital products, and latest projects.
               Every pixel crafted with purpose, every interaction designed to inspire.
             </p>
@@ -370,7 +370,7 @@ function PortfolioContent() {
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-black dark:text-white mb-6">
                 Case Study <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Spotlight</span>
               </h2>
-              <p className="max-w-2xl mx-auto text-black/70 dark:text-white/70 text-lg">
+              <p className="max-w-2xl mx-auto text-black dark:text-white text-lg">
                 A closer look at one of our most impactful projects and the results it delivered.
               </p>
             </div>
@@ -433,8 +433,8 @@ function PortfolioContent() {
                   <h3 className="text-3xl sm:text-4xl font-bold text-black dark:text-white mb-6">
                     {portfolioItems[0].title}
                   </h3>
-                  <p className="text-black/40 dark:text-white/40 text-xs font-bold uppercase tracking-widest mb-3">Client: {portfolioItems[0].client}</p>
-                  <p className="text-black/70 dark:text-white/70 text-lg leading-relaxed mb-10">
+                  <p className="text-black dark:text-white text-xs font-bold uppercase tracking-widest mb-3">Client: {portfolioItems[0].client}</p>
+                  <p className="text-black dark:text-white text-lg leading-relaxed mb-10">
                     {portfolioItems[0].description} {portfolioItems[0].challenge}
                   </p>
 
@@ -451,7 +451,7 @@ function PortfolioContent() {
                           </div>
                           <p className="text-xl font-bold text-black dark:text-white">Impact</p>
                         </div>
-                        <p className="text-base text-black/70 dark:text-white/65">{result}</p>
+                        <p className="text-base text-black dark:text-white">{result}</p>
                       </div>
                     ))}
                   </div>
@@ -485,7 +485,7 @@ function PortfolioContent() {
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-black dark:text-white mb-4">
                 Our Creative <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Portfolio</span>
               </h2>
-              <p className="max-w-2xl mx-auto text-black/80 dark:text-white/50 text-lg">
+              <p className="max-w-2xl mx-auto text-black dark:text-white text-lg">
                 Browse through our diverse collection of projects across multiple industries and disciplines.
               </p>
             </div>
@@ -498,7 +498,7 @@ function PortfolioContent() {
                   onClick={() => setActiveFilter(cat)}
                   className={`inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 cursor-pointer ${activeFilter === cat
                       ? 'gradient-purple text-white shadow-lg shadow-purple-500/25 scale-105'
-                      : 'bg-gray-50 dark:bg-white/5 text-black/80 dark:text-white/50 hover:text-black dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/[0.08] hover:shadow-md border border-gray-200 dark:border-white/[0.08] hover:border-purple-500/30'
+                      : 'bg-gray-50 dark:bg-white/5 text-black dark:text-white hover:text-black dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/[0.08] hover:shadow-md border border-gray-200 dark:border-white/[0.08] hover:border-purple-500/30'
                     }`}
                 >
                   {cat !== 'All' && categoryIcons[cat]}
@@ -582,7 +582,7 @@ function PortfolioContent() {
                     <h3 className="text-lg font-bold text-black dark:text-white group-hover:text-vare-purple-light transition-colors duration-300 leading-tight">
                       {item.title}
                     </h3>
-                    <p className="text-base text-black dark:text-white/65 mt-2 line-clamp-2 leading-relaxed">
+                    <p className="text-base text-black dark:text-white mt-2 line-clamp-2 leading-relaxed">
                       {item.description}
                     </p>
                   </div>
@@ -596,7 +596,7 @@ function PortfolioContent() {
       Your Next Success Story Starts Here.
   </h3>
 
-  <p className="text-black/70 dark:text-white/60 max-w-2xl mx-auto leading-relaxed">
+  <p className="text-black dark:text-white max-w-2xl mx-auto leading-relaxed">
     No featured <span className="font-semibold">{activeFilter}</span> projects yet -
     because we're saving this spot for yours. Let's build something exceptional
     that delivers real results and deserves to be showcased.
@@ -625,14 +625,14 @@ function PortfolioContent() {
 
           <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-16">
-              <span className="inline-flex items-center px-4 py-1.5 rounded-full glass-effect text-black/90 dark:text-white/90 text-sm font-medium mb-6">
+              <span className="inline-flex items-center px-4 py-1.5 rounded-full glass-effect text-black dark:text-white text-sm font-medium mb-6">
                 <TrendingUp className="w-4 h-4 mr-1.5 text-vare-purple" />
                 Our Impact
               </span>
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-black dark:text-white mb-4">
                 Results That <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-pink">Speak</span>
               </h2>
-              <p className="max-w-2xl mx-auto text-black/60 dark:text-white/60 text-lg">
+              <p className="max-w-2xl mx-auto text-black dark:text-white text-lg">
                 Numbers don&apos;t lie. Here&apos;s the impact we&apos;ve created for our clients worldwide.
               </p>
             </div>
@@ -658,7 +658,7 @@ function PortfolioContent() {
                     <span className="text-vare-purple">{stat.suffix}</span>
                   </div>
 
-                  <p className="relative z-10 text-black/60 dark:text-white/60 text-base font-semibold uppercase tracking-widest text-center">
+                  <p className="relative z-10 text-black dark:text-white text-base font-semibold uppercase tracking-widest text-center">
                     {stat.label}
                   </p>
 
@@ -675,7 +675,7 @@ function PortfolioContent() {
             ════════════════════════════════════════ */}
         <section className="py-20 sm:py-24 bg-gray-50 dark:bg-[#0f0820] relative overflow-hidden">
           <div className="text-center mb-10">
-            <p className="text-black/80 font-black dark:text-white/50 text-sm uppercase tracking-widest">
+            <p className="text-black font-black dark:text-white text-sm uppercase tracking-widest">
               Trusted by Industry Leaders
             </p>
           </div>
@@ -695,7 +695,7 @@ function PortfolioContent() {
                   <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-vare-purple to-vare-purple-light flex items-center justify-center text-white font-bold text-xs">
                     {logo.charAt(0)}
                   </div>
-                  <span className="text-black/80 dark:text-white/50 font-semibold text-sm group-hover:text-vare-purple-light transition-colors duration-300">
+                  <span className="text-black dark:text-white font-semibold text-sm group-hover:text-vare-purple-light transition-colors duration-300">
                     {logo}
                   </span>
                 </div>
@@ -725,7 +725,7 @@ function PortfolioContent() {
                 Project?
               </span>
             </h2>
-            <p className="cta-anim max-w-2xl mx-auto text-black/70 dark:text-white/70 text-lg mb-10 leading-relaxed">
+            <p className="cta-anim max-w-2xl mx-auto text-black dark:text-white text-lg mb-10 leading-relaxed">
               Have a vision? We have the expertise to bring it to life. Let&apos;s discuss
               your goals and create something extraordinary together.
             </p>
