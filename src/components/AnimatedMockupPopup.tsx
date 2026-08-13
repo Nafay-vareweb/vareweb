@@ -22,8 +22,8 @@ export default function AnimatedMockupPopup() {
       const scrolled = window.scrollY;
       const scrollPercentage = (scrolled / (documentHeight - windowHeight)) * 100;
 
-      // Show popup between 50-70% scroll
-      if (scrollPercentage >= 50 && scrollPercentage <= 70 && !isVisible) {
+      // Show popup between 70-100% scroll
+      if (scrollPercentage >= 70 && scrollPercentage <= 100 && !isVisible) {
         setIsVisible(true);
         setHasShown(true);
         // persist that we've shown the popup this session
