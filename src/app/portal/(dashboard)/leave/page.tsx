@@ -3,6 +3,7 @@
 import { useEffect, useState, useCallback } from 'react';
 import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
+import { toast } from 'sonner';
 
 interface LeaveRequest {
   id: string;
@@ -85,7 +86,7 @@ export default function PortalLeavePage() {
     });
     const data = await res.json();
     if (data.ok) load();
-    else window.alert(data.error || 'Could not cancel request.');
+    else toast.error(data.error || 'Could not cancel request.');
   };
 
   return (
