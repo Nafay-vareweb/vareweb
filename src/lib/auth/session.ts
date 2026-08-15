@@ -22,7 +22,7 @@ export interface AdminSessionPayload {
 }
 
 export async function signAdminSession(payload: AdminSessionPayload): Promise<string> {
-  return new SignJWT({ email: payload.email })
+  return new SignJWT({ email: payload.email, role: 'admin' })
     .setProtectedHeader({ alg: 'HS256' })
     .setSubject(payload.sub)
     .setIssuedAt()
@@ -33,7 +33,11 @@ export async function signAdminSession(payload: AdminSessionPayload): Promise<st
 export async function verifyAdminSession(token: string): Promise<AdminSessionPayload | null> {
   try {
     const { payload } = await jwtVerify(token, getSecretKey());
-    if (!payload.sub || typeof payload.email !== 'string') return null;
+    // Both admin and employee sessions are signed with the same JWT_SECRET,
+    // so this role check is what stops an employee token from ever being
+    // accepted here (or vice versa in verifyEmployeeSession) even if a
+    // cookie were somehow set on the wrong path.
+    if (payload.role !== 'admin' || !payload.sub || typeof payload.email !== 'string') return null;
     return { sub: payload.sub, email: payload.email };
   } catch {
     return null;

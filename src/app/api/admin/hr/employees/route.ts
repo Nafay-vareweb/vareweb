@@ -1,0 +1,83 @@
+import { NextRequest, NextResponse } from 'next/server';
+import { z } from 'zod';
+import { prisma } from '@/lib/prisma';
+import { hashPassword } from '@/lib/auth/password';
+import { generateEmployeeCode } from '@/lib/server/employeeCode';
+import { withErrorHandling } from '@/lib/server/apiHandler';
+import { employeeRoleSchema } from '@/lib/roles';
+
+export const GET = withErrorHandling(async (req: NextRequest) => {
+  const status = req.nextUrl.searchParams.get('status');
+  const employees = await prisma.employee.findMany({
+    where: status ? { status: status as 'ACTIVE' | 'ON_LEAVE' | 'TERMINATED' } : undefined,
+    orderBy: { employeeCode: 'asc' },
+    omit: { passwordHash: true },
+  });
+  return NextResponse.json({ ok: true, employees });
+});
+
+const schema = z.object({
+  name: z.string().trim().min(1, 'Name is required.'),
+  email: z.string().trim().email(),
+  password: z.string().min(8, 'Password must be at least 8 characters.'),
+  phone: z.string().trim().optional(),
+  dateOfBirth: z.string().trim().optional(),
+  gender: z.enum(['MALE', 'FEMALE', 'OTHER']).optional(),
+  address: z.string().trim().optional(),
+  department: z.string().trim().optional(),
+  designation: z.string().trim().optional(),
+  employmentType: z.enum(['FULL_TIME', 'PART_TIME', 'CONTRACT']).optional(),
+  joiningDate: z.string().trim().min(1, 'Joining date is required.'),
+  emergencyContactName: z.string().trim().optional(),
+  emergencyContactPhone: z.string().trim().optional(),
+  profileImage: z.string().trim().optional(),
+  hourlyRate: z.number().min(0).optional(),
+  roles: z.array(employeeRoleSchema).optional(),
+});
+
+export const POST = withErrorHandling(async (req: NextRequest) => {
+  const parsed = schema.safeParse(await req.json().catch(() => null));
+  if (!parsed.success) {
+    return NextResponse.json(
+      { ok: false, error: parsed.error.issues[0]?.message || 'Invalid data.' },
+      { status: 400 }
+    );
+  }
+
+  const data = parsed.data;
+
+  const existing = await prisma.employee.findUnique({ where: { email: data.email } });
+  if (existing) {
+    return NextResponse.json({ ok: false, error: 'An employee with this email already exists.' }, { status: 409 });
+  }
+
+  const [employeeCode, passwordHash] = await Promise.all([
+    generateEmployeeCode(),
+    hashPassword(data.password),
+  ]);
+
+  const employee = await prisma.employee.create({
+    data: {
+      employeeCode,
+      email: data.email,
+      passwordHash,
+      name: data.name,
+      phone: data.phone || null,
+      dateOfBirth: data.dateOfBirth ? new Date(data.dateOfBirth) : null,
+      gender: data.gender,
+      address: data.address || null,
+      department: data.department || null,
+      designation: data.designation || null,
+      employmentType: data.employmentType || 'FULL_TIME',
+      joiningDate: new Date(data.joiningDate),
+      emergencyContactName: data.emergencyContactName || null,
+      emergencyContactPhone: data.emergencyContactPhone || null,
+      profileImage: data.profileImage || null,
+      hourlyRate: data.hourlyRate ?? null,
+      roles: data.roles ?? [],
+    },
+    omit: { passwordHash: true },
+  });
+
+  return NextResponse.json({ ok: true, employee }, { status: 201 });
+});

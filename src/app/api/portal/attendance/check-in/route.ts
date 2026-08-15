@@ -1,0 +1,40 @@
+import { NextRequest, NextResponse } from 'next/server';
+import { prisma } from '@/lib/prisma';
+import { requireEmployeeSession } from '@/lib/auth/employee-session';
+import { withErrorHandling } from '@/lib/server/apiHandler';
+import { computeShiftDate, computeAttendanceStatus } from '@/lib/server/attendance';
+
+export const POST = withErrorHandling(async (req: NextRequest) => {
+  const session = await requireEmployeeSession(req);
+  if (!session) {
+    return NextResponse.json({ ok: false, error: 'Unauthorized' }, { status: 401 });
+  }
+
+  const openRecord = await prisma.attendanceRecord.findFirst({
+    where: { employeeId: session.sub, checkOutAt: null },
+  });
+  if (openRecord) {
+    return NextResponse.json(
+      { ok: false, error: "You're already checked in — check out first." },
+      { status: 409 }
+    );
+  }
+
+  const now = new Date();
+  const shiftDate = computeShiftDate(now);
+
+  // Multiple sessions per shift date are allowed (night-shift staff may
+  // genuinely leave and return). Only the FIRST session of a shift date is
+  // checked for lateness — a later same-day session is always PRESENT,
+  // since returning from an errand isn't "arriving late."
+  const earlierSessionToday = await prisma.attendanceRecord.findFirst({
+    where: { employeeId: session.sub, shiftDate },
+  });
+  const status = earlierSessionToday ? 'PRESENT' : computeAttendanceStatus(now, shiftDate);
+
+  const record = await prisma.attendanceRecord.create({
+    data: { employeeId: session.sub, shiftDate, checkInAt: now, status },
+  });
+
+  return NextResponse.json({ ok: true, record }, { status: 201 });
+});

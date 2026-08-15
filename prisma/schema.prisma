@@ -88,3 +88,177 @@ model Lead {
 
   @@index([type, createdAt])
 }
+
+// ── HR Attendance Management ─────────────────────────────────
+
+enum EmploymentType {
+  FULL_TIME
+  PART_TIME
+  CONTRACT
+}
+
+enum EmployeeStatus {
+  ACTIVE
+  ON_LEAVE
+  TERMINATED
+}
+
+enum Gender {
+  MALE
+  FEMALE
+  OTHER
+}
+
+model Employee {
+  id                    String         @id @default(cuid())
+  employeeCode          String         @unique
+  email                 String         @unique
+  passwordHash          String
+  name                  String
+  phone                 String?
+  dateOfBirth           DateTime?      @db.Date
+  gender                Gender?
+  address               String?        @db.Text
+  profileImage          String?
+  department            String?
+  designation           String?
+  employmentType        EmploymentType @default(FULL_TIME)
+  status                EmployeeStatus @default(ACTIVE)
+  joiningDate           DateTime       @db.Date
+  emergencyContactName  String?
+  emergencyContactPhone String?
+  createdAt             DateTime       @default(now())
+  updatedAt             DateTime       @updatedAt
+
+  attendanceRecords AttendanceRecord[]
+  leaveRequests     LeaveRequest[]
+  salarySheets      SalarySheet[]
+  // Admin-set, per-hour pay rate. Blank = payroll can't be generated for
+  // this employee yet.
+  hourlyRate        Decimal?       @db.Decimal(10, 2)
+  // Array of role ids (see src/lib/server/roles.ts) — admin-assigned, many
+  // per employee. MySQL has no native array column, so this stays Json
+  // (same pattern as SalarySheet.deductionBreakdown). Gates which portal
+  // sections (Leads, Blogs) an employee sees.
+  roles             Json           @default("[]")
+
+  @@index([status])
+}
+
+enum AttendanceStatus {
+  PRESENT
+  LATE
+}
+
+model AttendanceRecord {
+  id         String            @id @default(cuid())
+  employeeId String
+  employee   Employee          @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+  // Calendar date the shift STARTED, decided at check-in — the shift runs
+  // 8pm-5am PKT so it crosses midnight; checkout must never try to recompute
+  // this. Multiple records can share a shiftDate: a night-shift employee may
+  // genuinely check in/out more than once in one shift ("split session").
+  shiftDate       DateTime         @db.Date
+  checkInAt       DateTime
+  checkOutAt      DateTime?
+  status          AttendanceStatus @default(PRESENT)
+  // Set at checkout if checkOutAt is before 5:00 AM PKT on this shift's end
+  // boundary — evaluated per-checkout, not "did they come back later."
+  isEarlyLeave    Boolean          @default(false)
+  // Admin-only correction fields (see /api/admin/hr/attendance/[id]): a
+  // money amount (not minutes, so it stays well-defined regardless of later
+  // hourlyRate changes), attached either when resuming an accidental
+  // checkout or independently for any other reason.
+  deductionAmount Decimal          @default(0) @db.Decimal(10, 2)
+  deductionNote   String?          @db.Text
+  notes           String?          @db.Text
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+
+  breaks AttendanceBreak[]
+
+  @@index([employeeId, shiftDate])
+  @@index([shiftDate])
+}
+
+// A short pause within an open attendance session — distinct from a full
+// check-out/in cycle. Only one break may be open at a time per attendance
+// record; checkout is blocked while a break is open.
+model AttendanceBreak {
+  id                 String           @id @default(cuid())
+  attendanceRecordId String
+  attendanceRecord   AttendanceRecord @relation(fields: [attendanceRecordId], references: [id], onDelete: Cascade)
+  breakStartAt       DateTime
+  breakEndAt         DateTime?
+  createdAt          DateTime         @default(now())
+
+  @@index([attendanceRecordId])
+}
+
+enum LeaveType {
+  SICK
+  CASUAL
+  ANNUAL
+  UNPAID
+  WORK_FROM_HOME
+}
+
+enum LeaveStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  CANCELLED
+}
+
+model LeaveRequest {
+  id         String      @id @default(cuid())
+  employeeId String
+  employee   Employee    @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+  type       LeaveType
+  startDate  DateTime    @db.Date
+  endDate    DateTime    @db.Date
+  reason     String      @db.Text
+  status     LeaveStatus @default(PENDING)
+  adminNote  String?     @db.Text
+  reviewedAt DateTime?
+  createdAt  DateTime    @default(now())
+  updatedAt  DateTime    @updatedAt
+
+  @@index([employeeId, status])
+  @@index([status, createdAt])
+}
+
+enum SalarySheetStatus {
+  DRAFT
+  FINALIZED
+}
+
+model SalarySheet {
+  id         String   @id @default(cuid())
+  employeeId String
+  employee   Employee @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+  periodStart DateTime @db.Date
+  periodEnd   DateTime @db.Date
+  // Snapshotted from Employee.hourlyRate at generation time, so a later rate
+  // change never rewrites the amount on an already-generated sheet.
+  hourlyRate  Decimal  @db.Decimal(10, 2)
+  totalHours  Decimal  @db.Decimal(10, 2)
+  grossAmount Decimal  @db.Decimal(10, 2)
+  deductionAmount Decimal @default(0) @db.Decimal(10, 2)
+  // Snapshot of every deduction that fed deductionAmount, plus any manual
+  // line an admin appends while still DRAFT: [{ date, reason, amount }, ...]
+  // — same Json-snapshot approach BlogPost.content already uses.
+  deductionBreakdown Json
+  // Defaults to grossAmount - deductionAmount at generation, but admin can
+  // override before finalizing.
+  netAmount   Decimal  @db.Decimal(10, 2)
+  status      SalarySheetStatus @default(DRAFT)
+  generatedAt DateTime @default(now())
+  finalizedAt DateTime?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@unique([employeeId, periodStart, periodEnd])
+  @@index([employeeId])
+  @@index([periodStart, periodEnd])
+}

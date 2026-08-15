@@ -10,9 +10,10 @@ import AddBlockMenu from './AddBlockMenu';
 interface Props {
   blocks: Block[];
   onChange: (blocks: Block[]) => void;
+  uploadEndpoint?: string;
 }
 
-export default function BlockEditor({ blocks, onChange }: Props) {
+export default function BlockEditor({ blocks, onChange, uploadEndpoint }: Props) {
   const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 5 } }));
 
   const updateBlock = (id: string, next: Block) => {
@@ -46,7 +47,12 @@ export default function BlockEditor({ blocks, onChange }: Props) {
         <SortableContext items={blocks.map((b) => b.id)} strategy={verticalListSortingStrategy}>
           {blocks.map((block, index) => (
             <div key={block.id}>
-              <BlockRow block={block} onChange={(next) => updateBlock(block.id, next)} onRemove={() => removeBlock(block.id)} />
+              <BlockRow
+                block={block}
+                onChange={(next) => updateBlock(block.id, next)}
+                onRemove={() => removeBlock(block.id)}
+                uploadEndpoint={uploadEndpoint}
+              />
               <AddBlockMenu onSelect={(type) => insertBlockAt(index + 1, type)} />
             </div>
           ))}

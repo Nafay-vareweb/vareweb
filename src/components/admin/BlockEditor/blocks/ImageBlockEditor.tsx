@@ -8,9 +8,10 @@ import { Input } from '@/components/ui/input';
 interface Props {
   block: ImageBlock;
   onChange: (block: ImageBlock) => void;
+  uploadEndpoint?: string;
 }
 
-export default function ImageBlockEditor({ block, onChange }: Props) {
+export default function ImageBlockEditor({ block, onChange, uploadEndpoint = '/api/admin/upload' }: Props) {
   const fileRef = useRef<HTMLInputElement>(null);
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -22,7 +23,7 @@ export default function ImageBlockEditor({ block, onChange }: Props) {
       const form = new FormData();
       form.append('file', file);
       form.append('kind', 'content');
-      const res = await fetch('/api/admin/upload', { method: 'POST', body: form });
+      const res = await fetch(uploadEndpoint, { method: 'POST', body: form });
       const data = await res.json();
       if (!data.ok) throw new Error(data.error || 'Upload failed');
       onChange({ ...block, src: data.url, alt: block.alt || file.name.replace(/\.[^.]+$/, '') });

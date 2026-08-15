@@ -36,6 +36,8 @@ const TYPE_TAG_STYLES: Record<string, string> = {
 
 const FILTERS = ['ALL', 'CONTACT', 'APPOINTMENT', 'NEWSLETTER', 'MOCKUP', 'CAREER'];
 
+const LEAD_STATUSES = ['new', 'contacted', 'qualified', 'converted', 'lost'];
+
 // Fields already shown separately above the divider (name in the row header,
 // email/phone in the expanded section) — hidden here to avoid repeating them.
 const OMIT_KEYS = new Set(['name', 'email', 'phone']);
@@ -113,25 +115,27 @@ export default function LeadsPage() {
   const [expanded, setExpanded] = useState<string | null>(null);
   const [deletingId, setDeletingId] = useState<string | null>(null);
 
-  const load = async () => {
-    try {
-      const res = await fetch('/api/admin/leads');
-      const data = await res.json();
-      if (data.ok) {
-        setLeads(data.leads);
-      }
-      // A transient failure (bad response, momentary DB hiccup) intentionally
-      // leaves the list as-is rather than clearing it to empty — the next
-      // poll retries on its own.
-    } catch {
-      // Network error — same reasoning, just retry on the next tick.
-    }
-  };
-
   useEffect(() => {
+    let cancelled = false;
+    // A transient failure (bad response, momentary DB hiccup, network error)
+    // intentionally leaves the list as-is rather than clearing it to empty —
+    // the next poll retries on its own.
+    const load = async () => {
+      try {
+        const res = await fetch('/api/admin/leads');
+        const data = await res.json();
+        if (cancelled || !data.ok) return;
+        setLeads(data.leads);
+      } catch {
+        // retry on the next poll tick
+      }
+    };
     load();
     const interval = setInterval(load, POLL_MS);
-    return () => clearInterval(interval);
+    return () => {
+      cancelled = true;
+      clearInterval(interval);
+    };
   }, []);
 
   const counts = (leads ?? []).reduce<Record<string, number>>((acc, l) => {
@@ -147,6 +151,15 @@ export default function LeadsPage() {
     await fetch(`/api/admin/leads/${id}`, { method: 'DELETE' });
     setLeads((prev) => prev?.filter((l) => l.id !== id) ?? null);
     setDeletingId(null);
+  };
+
+  const handleStatusChange = async (id: string, status: string) => {
+    setLeads((prev) => prev?.map((l) => (l.id === id ? { ...l, status } : l)) ?? null);
+    await fetch(`/api/admin/leads/${id}`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ status }),
+    });
   };
 
   return (
@@ -196,6 +209,18 @@ export default function LeadsPage() {
                   </div>
                 </button>
                 <div className="flex items-center gap-2 flex-shrink-0">
+                  <select
+                    value={lead.status}
+                    onChange={(e) => handleStatusChange(lead.id, e.target.value)}
+                    onClick={(e) => e.stopPropagation()}
+                    className="h-7 text-[11px] rounded-md border bg-background px-1.5 capitalize"
+                  >
+                    {LEAD_STATUSES.map((s) => (
+                      <option key={s} value={s} className="capitalize">
+                        {s}
+                      </option>
+                    ))}
+                  </select>
                   <span
                     className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
                       lead.ghlSynced ? 'bg-emerald-100 text-emerald-700' : 'bg-red-100 text-red-700'

@@ -18,9 +18,10 @@ interface Props {
   block: Block;
   onChange: (block: Block) => void;
   onRemove: () => void;
+  uploadEndpoint?: string;
 }
 
-export default function BlockRow({ block, onChange, onRemove }: Props) {
+export default function BlockRow({ block, onChange, onRemove, uploadEndpoint }: Props) {
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id: block.id });
   const style = { transform: CSS.Transform.toString(transform), transition };
 
@@ -43,7 +44,7 @@ export default function BlockRow({ block, onChange, onRemove }: Props) {
         <div className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground mb-1.5">
           {BLOCK_TYPE_LABELS[block.type]}
         </div>
-        {renderEditor(block, onChange)}
+        {renderEditor(block, onChange, uploadEndpoint)}
       </div>
       <button
         type="button"
@@ -57,7 +58,7 @@ export default function BlockRow({ block, onChange, onRemove }: Props) {
   );
 }
 
-function renderEditor(block: Block, onChange: (block: Block) => void) {
+function renderEditor(block: Block, onChange: (block: Block) => void, uploadEndpoint?: string) {
   switch (block.type) {
     case 'paragraph':
       return <ParagraphBlockEditor block={block} onChange={onChange} />;
@@ -65,7 +66,7 @@ function renderEditor(block: Block, onChange: (block: Block) => void) {
     case 'heading3':
       return <HeadingBlockEditor block={block} onChange={onChange} />;
     case 'image':
-      return <ImageBlockEditor block={block} onChange={onChange} />;
+      return <ImageBlockEditor block={block} onChange={onChange} uploadEndpoint={uploadEndpoint} />;
     case 'quote':
       return <QuoteBlockEditor block={block} onChange={onChange} />;
     case 'list':

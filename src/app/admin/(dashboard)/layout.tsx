@@ -3,7 +3,20 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { LayoutDashboard, FileText, Users, Inbox, LogOut, ExternalLink } from 'lucide-react';
+import {
+  LayoutDashboard,
+  FileText,
+  Users,
+  Inbox,
+  LogOut,
+  ExternalLink,
+  Menu,
+  X,
+  IdCard,
+  CalendarCheck,
+  ClipboardList,
+  Wallet,
+} from 'lucide-react';
 import { toast } from 'sonner';
 
 const NAV = [
@@ -11,6 +24,10 @@ const NAV = [
   { href: '/admin/blogs', label: 'Blog Posts', icon: FileText, exact: false },
   { href: '/admin/authors', label: 'Authors', icon: Users, exact: false },
   { href: '/admin/leads', label: 'Leads', icon: Inbox, exact: false },
+  { href: '/admin/hr/employees', label: 'Employees', icon: IdCard, exact: false },
+  { href: '/admin/hr/attendance', label: 'Attendance', icon: CalendarCheck, exact: false },
+  { href: '/admin/hr/leave-requests', label: 'Leave Requests', icon: ClipboardList, exact: false },
+  { href: '/admin/hr/salary', label: 'Payroll', icon: Wallet, exact: false },
 ];
 
 const LEAD_TYPE_LABELS: Record<string, string> = {
@@ -95,7 +112,12 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   const pathname = usePathname();
   const router = useRouter();
   const [email, setEmail] = useState<string | null>(null);
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const newLeadsCount = useNewLeadNotifications(pathname);
+
+  useEffect(() => {
+    setMobileNavOpen(false);
+  }, [pathname]);
 
   useEffect(() => {
     // The server-side proxy already gates this route on every request, so
@@ -127,14 +149,40 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
   return (
     <div className="flex min-h-screen">
-      <aside className="w-60 flex-shrink-0 border-r bg-background flex flex-col">
+      {/* Mobile top bar — hamburger toggle for the slide-in sidebar below */}
+      <header className="lg:hidden fixed top-0 inset-x-0 z-40 h-14 border-b bg-background/95 backdrop-blur flex items-center justify-between px-4">
+        <span className="text-base font-black">
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-pink">V</span>areweb
+        </span>
+        <button
+          onClick={() => setMobileNavOpen((v) => !v)}
+          aria-label={mobileNavOpen ? 'Close menu' : 'Open menu'}
+          className="p-2 -mr-2 text-muted-foreground hover:text-foreground"
+        >
+          {mobileNavOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+        </button>
+      </header>
+
+      {mobileNavOpen && (
+        <div
+          className="lg:hidden fixed inset-0 z-40 bg-black/40"
+          onClick={() => setMobileNavOpen(false)}
+          aria-hidden="true"
+        />
+      )}
+
+      <aside
+        className={`fixed inset-y-0 left-0 z-50 w-64 border-r bg-background flex flex-col transform transition-transform duration-200 lg:static lg:z-auto lg:w-60 lg:flex-shrink-0 lg:translate-x-0 ${
+          mobileNavOpen ? 'translate-x-0' : '-translate-x-full'
+        }`}
+      >
         <div className="px-5 py-5 border-b">
           <span className="text-lg font-black">
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-pink">V</span>areweb
           </span>
           <p className="text-[10px] uppercase tracking-widest text-muted-foreground mt-0.5">Admin</p>
         </div>
-        <nav className="flex-1 p-3 space-y-1">
+        <nav className="flex-1 p-3 space-y-1 overflow-y-auto">
           {NAV.map(({ href, label, icon: Icon, exact }) => {
             const active = exact ? pathname === href : pathname.startsWith(href);
             return (
@@ -176,7 +224,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           {email && <p className="px-3 pt-1 text-[11px] text-muted-foreground truncate">{email}</p>}
         </div>
       </aside>
-      <main className="flex-1 min-w-0 p-6 sm:p-8">{children}</main>
+      <main className="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 pt-20 lg:pt-8">{children}</main>
     </div>
   );
 }
