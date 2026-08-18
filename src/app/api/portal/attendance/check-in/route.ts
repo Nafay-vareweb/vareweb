@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { requireEmployeeSession } from '@/lib/auth/employee-session';
 import { withErrorHandling } from '@/lib/server/apiHandler';
-import { computeShiftDate, computeAttendanceStatus } from '@/lib/server/attendance';
+import { computeShiftDate, computeAttendanceStatus, DEFAULT_SHIFT_START_HOUR_PKT } from '@/lib/attendance';
 
 export const POST = withErrorHandling(async (req: NextRequest) => {
   const session = await requireEmployeeSession(req);
@@ -20,8 +20,14 @@ export const POST = withErrorHandling(async (req: NextRequest) => {
     );
   }
 
+  const employee = await prisma.employee.findUnique({
+    where: { id: session.sub },
+    select: { shiftStartHour: true },
+  });
+  const shiftStartHour = employee?.shiftStartHour ?? DEFAULT_SHIFT_START_HOUR_PKT;
+
   const now = new Date();
-  const shiftDate = computeShiftDate(now);
+  const shiftDate = computeShiftDate(now, shiftStartHour);
 
   // Multiple sessions per shift date are allowed (night-shift staff may
   // genuinely leave and return). Only the FIRST session of a shift date is
@@ -30,10 +36,10 @@ export const POST = withErrorHandling(async (req: NextRequest) => {
   const earlierSessionToday = await prisma.attendanceRecord.findFirst({
     where: { employeeId: session.sub, shiftDate },
   });
-  const status = earlierSessionToday ? 'PRESENT' : computeAttendanceStatus(now, shiftDate);
+  const status = earlierSessionToday ? 'PRESENT' : computeAttendanceStatus(now, shiftDate, shiftStartHour);
 
   const record = await prisma.attendanceRecord.create({
-    data: { employeeId: session.sub, shiftDate, checkInAt: now, status },
+    data: { employeeId: session.sub, shiftDate, shiftStartHour, checkInAt: now, status },
   });
 
   return NextResponse.json({ ok: true, record }, { status: 201 });

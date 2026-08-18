@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
+import { formatShiftWindow } from '@/lib/attendance';
 
 interface Employee {
   id: string;
@@ -19,6 +20,8 @@ interface Employee {
   profileImage: string | null;
   emergencyContactName: string | null;
   emergencyContactPhone: string | null;
+  shiftStartHour: number | null;
+  salaryType: 'HOURLY' | 'FIXED';
 }
 
 type ProfileForm = {
@@ -131,6 +134,9 @@ export default function PortalProfilePage() {
         <h1 className="text-2xl font-bold">My Profile</h1>
         <p className="text-sm text-muted-foreground mt-1">
           {employee.employeeCode} · {employee.department || 'No department'} · {employee.designation || 'No designation'}
+        </p>
+        <p className="text-sm text-muted-foreground mt-1">
+          Shift: {formatShiftWindow(employee.shiftStartHour ?? undefined)} PKT · Set by admin
         </p>
       </div>
 

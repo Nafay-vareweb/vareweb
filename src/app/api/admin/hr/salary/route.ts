@@ -56,7 +56,13 @@ export const POST = withErrorHandling(async (req: NextRequest) => {
   const employees = await prisma.employee.findMany({
     where: {
       status: { not: 'TERMINATED' },
-      hourlyRate: { not: null },
+      // Eligible if they have a rate matching their configured pay mode —
+      // an HOURLY employee needs hourlyRate set, a FIXED employee needs
+      // fixedSalary set.
+      OR: [
+        { salaryType: 'HOURLY', hourlyRate: { not: null } },
+        { salaryType: 'FIXED', fixedSalary: { not: null } },
+      ],
       ...(parsed.data.employeeId ? { id: parsed.data.employeeId } : {}),
     },
   });
@@ -70,14 +76,15 @@ export const POST = withErrorHandling(async (req: NextRequest) => {
   const created: Awaited<ReturnType<typeof prisma.salarySheet.create>>[] = [];
   let skipped = 0;
   for (const emp of employees) {
-    if (alreadyGenerated.has(emp.id) || emp.hourlyRate === null) {
+    if (alreadyGenerated.has(emp.id)) {
       skipped++;
       continue;
     }
-    const hourlyRate = Number(emp.hourlyRate);
+    const hourlyRate = emp.hourlyRate !== null ? Number(emp.hourlyRate) : null;
+    const fixedSalary = emp.fixedSalary !== null ? Number(emp.fixedSalary) : null;
     const { totalHours, grossAmount, deductionAmount, deductionBreakdown } = await computeEmployeePeriodEarnings(
       emp.id,
-      hourlyRate,
+      { salaryType: emp.salaryType, hourlyRate, fixedSalary },
       periodStart,
       periodEnd
     );
@@ -87,7 +94,9 @@ export const POST = withErrorHandling(async (req: NextRequest) => {
         employeeId: emp.id,
         periodStart,
         periodEnd,
+        salaryType: emp.salaryType,
         hourlyRate,
+        fixedSalary,
         totalHours,
         grossAmount,
         deductionAmount,

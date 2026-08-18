@@ -9,6 +9,7 @@ interface SalarySheetRow {
   id: string;
   periodStart: string;
   periodEnd: string;
+  salaryType: 'HOURLY' | 'FIXED';
   totalHours: string;
   grossAmount: string;
   deductionAmount: string;
@@ -21,7 +22,9 @@ interface EmployeeOption {
   id: string;
   employeeCode: string;
   name: string;
+  salaryType: 'HOURLY' | 'FIXED';
   hourlyRate: string | null;
+  fixedSalary: string | null;
 }
 
 function monthBounds(now: Date) {
@@ -121,12 +124,16 @@ export default function AdminSalaryPage() {
             onChange={(e) => setEmployeeId(e.target.value)}
             className="h-9 rounded-md border border-input bg-background px-3 text-sm min-w-[180px]"
           >
-            <option value="">All employees with an hourly rate</option>
-            {employees.map((e) => (
-              <option key={e.id} value={e.id} disabled={!e.hourlyRate}>
-                {e.employeeCode} · {e.name}{!e.hourlyRate ? ' (no rate set)' : ''}
-              </option>
-            ))}
+            <option value="">All employees with a rate set</option>
+            {employees.map((e) => {
+              const hasRate = e.salaryType === 'FIXED' ? Boolean(e.fixedSalary) : Boolean(e.hourlyRate);
+              return (
+                <option key={e.id} value={e.id} disabled={!hasRate}>
+                  {e.employeeCode} · {e.name}
+                  {!hasRate ? ' (no rate set)' : e.salaryType === 'FIXED' ? ' (fixed)' : ''}
+                </option>
+              );
+            })}
           </select>
         </div>
         <Button onClick={handleGenerate} disabled={generating}>
@@ -154,7 +161,13 @@ export default function AdminSalaryPage() {
                 <td className="px-4 py-3 font-medium">
                   {s.employee.name} <span className="text-xs text-muted-foreground">({s.employee.employeeCode})</span>
                 </td>
-                <td className="px-4 py-3 text-muted-foreground">{s.totalHours}h</td>
+                <td className="px-4 py-3 text-muted-foreground">
+                  {s.salaryType === 'FIXED' ? (
+                    <span className="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-vare-purple/10 text-vare-purple">Fixed</span>
+                  ) : (
+                    `${s.totalHours}h`
+                  )}
+                </td>
                 <td className="px-4 py-3 text-muted-foreground">Rs {s.grossAmount}</td>
                 <td className="px-4 py-3 text-muted-foreground">Rs {s.deductionAmount}</td>
                 <td className="px-4 py-3 font-semibold">Rs {s.netAmount}</td>

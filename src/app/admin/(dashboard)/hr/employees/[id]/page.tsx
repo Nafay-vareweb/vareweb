@@ -3,9 +3,10 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
 import Link from 'next/link';
-import { ArrowLeft, Pencil, Mail, Phone, Calendar, RotateCcw } from 'lucide-react';
+import { ArrowLeft, Pencil, Mail, Phone, Calendar, RotateCcw, Clock, Wallet } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
+import { formatShiftWindow } from '@/lib/attendance';
 
 interface Employee {
   id: string;
@@ -19,6 +20,10 @@ interface Employee {
   status: string;
   joiningDate: string;
   profileImage: string | null;
+  shiftStartHour: number | null;
+  salaryType: 'HOURLY' | 'FIXED';
+  hourlyRate: string | null;
+  fixedSalary: string | null;
 }
 
 interface AttendanceRow {
@@ -140,10 +145,25 @@ export default function EmployeeDetailPage() {
             <p className="text-sm text-muted-foreground mt-0.5">
               {employee.employeeCode} · {employee.department || 'No department'} · {employee.designation || 'No designation'}
             </p>
-            <div className="flex items-center gap-4 mt-2 text-xs text-muted-foreground">
+            <div className="flex items-center gap-4 mt-2 text-xs text-muted-foreground flex-wrap">
               <span className="flex items-center gap-1"><Mail className="w-3 h-3" /> {employee.email}</span>
               {employee.phone && <span className="flex items-center gap-1"><Phone className="w-3 h-3" /> {employee.phone}</span>}
               <span className="flex items-center gap-1"><Calendar className="w-3 h-3" /> Joined {new Date(employee.joiningDate).toLocaleDateString()}</span>
+            </div>
+            <div className="flex items-center gap-4 mt-1.5 text-xs text-muted-foreground flex-wrap">
+              <span className="flex items-center gap-1">
+                <Clock className="w-3 h-3" /> {formatShiftWindow(employee.shiftStartHour ?? undefined)} PKT
+              </span>
+              <span className="flex items-center gap-1">
+                <Wallet className="w-3 h-3" />
+                {employee.salaryType === 'FIXED'
+                  ? employee.fixedSalary
+                    ? `Rs ${employee.fixedSalary} fixed / period`
+                    : 'Fixed salary not set'
+                  : employee.hourlyRate
+                    ? `Rs ${employee.hourlyRate} / hour`
+                    : 'Hourly rate not set'}
+              </span>
             </div>
           </div>
         </div>

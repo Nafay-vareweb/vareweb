@@ -37,6 +37,9 @@ export default function EditEmployeePage() {
           emergencyContactName: e.emergencyContactName ?? '',
           emergencyContactPhone: e.emergencyContactPhone ?? '',
           hourlyRate: e.hourlyRate ?? '',
+          salaryType: e.salaryType ?? 'HOURLY',
+          fixedSalary: e.fixedSalary ?? '',
+          shiftStartHour: e.shiftStartHour !== null && e.shiftStartHour !== undefined ? String(e.shiftStartHour) : '',
           roles: Array.isArray(e.roles) ? e.roles : [],
         });
       })

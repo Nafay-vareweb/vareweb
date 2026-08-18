@@ -16,6 +16,7 @@ import {
   Menu,
   X,
   Bell,
+  NotebookText,
 } from 'lucide-react';
 import { hasAnyRole, LEADS_ROLES, BLOGS_ROLES } from '@/lib/roles';
 
@@ -23,6 +24,7 @@ const BASE_NAV = [
   { href: '/portal', label: 'Dashboard', icon: LayoutDashboard, exact: true },
   { href: '/portal/attendance', label: 'Attendance', icon: CalendarCheck, exact: false },
   { href: '/portal/leave', label: 'Leave', icon: ClipboardList, exact: false },
+  { href: '/portal/daily-report', label: 'Daily Report', icon: NotebookText, exact: false },
   { href: '/portal/announcements', label: 'Announcements', icon: Megaphone, exact: false },
   { href: '/portal/payslips', label: 'Payslips', icon: Wallet, exact: false },
   { href: '/portal/profile', label: 'Profile', icon: User, exact: false },

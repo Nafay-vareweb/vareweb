@@ -18,6 +18,7 @@ import {
   Wallet,
   Megaphone,
   History,
+  NotebookText,
 } from 'lucide-react';
 import { toast } from 'sonner';
 
@@ -28,6 +29,7 @@ const NAV = [
   { href: '/admin/leads', label: 'Leads', icon: Inbox, exact: false },
   { href: '/admin/hr/employees', label: 'Employees', icon: IdCard, exact: false },
   { href: '/admin/hr/attendance', label: 'Attendance', icon: CalendarCheck, exact: false },
+  { href: '/admin/hr/daily-reports', label: 'Daily Reports', icon: NotebookText, exact: false },
   { href: '/admin/hr/leave-requests', label: 'Leave Requests', icon: ClipboardList, exact: false },
   { href: '/admin/hr/salary', label: 'Payroll', icon: Wallet, exact: false },
   { href: '/admin/hr/announcements', label: 'Announcements', icon: Megaphone, exact: false },

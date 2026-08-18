@@ -13,12 +13,23 @@ function totalBreakMs(breaks: { breakStartAt: Date; breakEndAt: Date | null }[])
   }, 0);
 }
 
+interface PayBasis {
+  salaryType: 'HOURLY' | 'FIXED';
+  hourlyRate: number | null;
+  fixedSalary: number | null;
+}
+
 // Shared by salary generation (src/app/api/admin/hr/salary/route.ts) and
 // nothing else yet, but kept out of the route file since it's the one piece
 // of real computation in the payroll feature.
+//
+// totalHours is always computed (informational on the sheet even for FIXED
+// employees) — only grossAmount branches on salaryType: HOURLY multiplies
+// hours by rate, FIXED is the flat amount regardless of hours worked,
+// matching how salaried employment normally works.
 export async function computeEmployeePeriodEarnings(
   employeeId: string,
-  hourlyRate: number,
+  basis: PayBasis,
   periodStart: Date,
   periodEnd: Date
 ): Promise<{ totalHours: number; grossAmount: number; deductionAmount: number; deductionBreakdown: DeductionLine[] }> {
@@ -51,7 +62,8 @@ export async function computeEmployeePeriodEarnings(
   }
 
   const totalHours = round2(Math.max(0, totalMs) / 3_600_000);
-  const grossAmount = round2(totalHours * hourlyRate);
+  const grossAmount =
+    basis.salaryType === 'FIXED' ? round2(basis.fixedSalary ?? 0) : round2(totalHours * (basis.hourlyRate ?? 0));
 
   return { totalHours, grossAmount, deductionAmount: round2(deductionAmount), deductionBreakdown };
 }

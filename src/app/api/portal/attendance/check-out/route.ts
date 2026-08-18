@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { requireEmployeeSession } from '@/lib/auth/employee-session';
 import { withErrorHandling } from '@/lib/server/apiHandler';
-import { isCheckoutEarly } from '@/lib/server/attendance';
+import { isCheckoutEarly } from '@/lib/attendance';
 
 export const POST = withErrorHandling(async (req: NextRequest) => {
   const session = await requireEmployeeSession(req);
@@ -35,9 +35,13 @@ export const POST = withErrorHandling(async (req: NextRequest) => {
   }
 
   const now = new Date();
+  // Uses the shiftStartHour snapshotted on this record at check-in time, not
+  // the employee's current setting — if admin changed their shift time
+  // mid-session, this session's early-leave check stays consistent with
+  // what was true when they clocked in.
   const record = await prisma.attendanceRecord.update({
     where: { id: openRecord.id },
-    data: { checkOutAt: now, isEarlyLeave: isCheckoutEarly(now, openRecord.shiftDate) },
+    data: { checkOutAt: now, isEarlyLeave: isCheckoutEarly(now, openRecord.shiftDate, openRecord.shiftStartHour) },
   });
 
   return NextResponse.json({ ok: true, record });

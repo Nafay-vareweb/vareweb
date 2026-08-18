@@ -4,6 +4,7 @@ import { useEffect, useState, useCallback } from 'react';
 import Link from 'next/link';
 import { Clock, LogIn, LogOut, CheckCircle2, AlertCircle, CalendarClock, Coffee, Play, Users, Megaphone } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { formatShiftWindow } from '@/lib/attendance';
 
 interface OnlineEmployee {
   employeeId: string;
@@ -146,6 +147,7 @@ export default function PortalDashboardPage() {
   const [error, setError] = useState(false);
   const [busy, setBusy] = useState(false);
   const [actionError, setActionError] = useState<string | null>(null);
+  const [shiftStartHour, setShiftStartHour] = useState<number | undefined>(undefined);
 
   const load = useCallback(async () => {
     setError(false);
@@ -165,6 +167,14 @@ export default function PortalDashboardPage() {
   useEffect(() => {
     load();
   }, [load]);
+
+  useEffect(() => {
+    fetch('/api/portal/auth/me')
+      .then((r) => r.json())
+      .then((data) => {
+        if (data.ok && data.employee.shiftStartHour !== null) setShiftStartHour(data.employee.shiftStartHour);
+      });
+  }, []);
 
   const openRecord = records?.find((r) => !r.checkOutAt) ?? null;
   const openBreak = openRecord?.breaks.find((b) => !b.breakEndAt) ?? null;
@@ -201,7 +211,7 @@ export default function PortalDashboardPage() {
     <div className="space-y-6 max-w-4xl">
       <div>
         <h1 className="text-2xl font-bold">Dashboard</h1>
-        <p className="text-sm text-muted-foreground mt-1">Shift window: 8:00 PM – 5:00 AM (PKT)</p>
+        <p className="text-sm text-muted-foreground mt-1">Shift window: {formatShiftWindow(shiftStartHour)} (PKT)</p>
       </div>
 
       {error ? (

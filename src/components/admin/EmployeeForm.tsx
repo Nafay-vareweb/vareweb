@@ -9,6 +9,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
 import { toast } from 'sonner';
 import { EMPLOYEE_ROLES } from '@/lib/roles';
+import { DEFAULT_SHIFT_START_HOUR_PKT, formatShiftWindow } from '@/lib/attendance';
 
 export interface EmployeeFormValue {
   id?: string;
@@ -29,8 +30,15 @@ export interface EmployeeFormValue {
   emergencyContactName: string;
   emergencyContactPhone: string;
   hourlyRate: string;
+  salaryType: string;
+  fixedSalary: string;
+  shiftStartHour: string;
   roles: string[];
 }
+
+// Common evening/night start hours a night-shift software house would
+// actually assign — not the full 0-23 range, to keep the picker meaningful.
+const SHIFT_HOUR_OPTIONS = [16, 17, 18, 19, 20, 21, 22, 23, 0, 1, 2];
 
 const PASSWORD_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789!@#$%';
 
@@ -113,6 +121,8 @@ export default function EmployeeForm({ initial }: { initial: EmployeeFormValue }
       if (isEdit && !value.password) delete payload.password;
       delete payload.employeeCode; // server-generated, never sent
       payload.hourlyRate = value.hourlyRate ? Number(value.hourlyRate) : undefined;
+      payload.fixedSalary = value.fixedSalary ? Number(value.fixedSalary) : undefined;
+      payload.shiftStartHour = value.shiftStartHour !== '' ? Number(value.shiftStartHour) : null;
 
       const res = await fetch(url, {
         method,
@@ -262,16 +272,65 @@ export default function EmployeeForm({ initial }: { initial: EmployeeFormValue }
         </div>
 
         <div className="space-y-1">
-          <label className="text-xs text-muted-foreground">Hourly Rate (Rs)</label>
-          <Input
-            type="number"
-            min="0"
-            step="0.01"
-            value={value.hourlyRate}
-            onChange={(e) => set('hourlyRate', e.target.value)}
-            placeholder="Used to generate payroll"
-          />
+          <label className="text-xs text-muted-foreground">Shift Start Time (PKT)</label>
+          <select
+            value={value.shiftStartHour}
+            onChange={(e) => set('shiftStartHour', e.target.value)}
+            className="w-full h-9 rounded-md border border-input bg-background px-3 text-sm"
+          >
+            <option value="">Site default ({formatShiftWindow(DEFAULT_SHIFT_START_HOUR_PKT)})</option>
+            {SHIFT_HOUR_OPTIONS.map((h) => (
+              <option key={h} value={h}>
+                {formatShiftWindow(h)}
+              </option>
+            ))}
+          </select>
+          <p className="text-[11px] text-muted-foreground">Shift is a fixed 9 hours — only the start time moves.</p>
         </div>
+
+        <div className="space-y-1.5">
+          <label className="text-xs text-muted-foreground">Salary Type</label>
+          <div className="flex gap-1 rounded-lg border p-1 w-fit">
+            {(['HOURLY', 'FIXED'] as const).map((t) => (
+              <button
+                key={t}
+                type="button"
+                onClick={() => set('salaryType', t)}
+                className={`px-3 py-1 rounded-md text-xs font-medium transition-colors ${
+                  value.salaryType === t ? 'bg-vare-purple text-white' : 'text-muted-foreground hover:bg-muted'
+                }`}
+              >
+                {t === 'HOURLY' ? 'Hourly' : 'Fixed Salary'}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {value.salaryType === 'FIXED' ? (
+          <div className="space-y-1">
+            <label className="text-xs text-muted-foreground">Fixed Salary per Period (Rs)</label>
+            <Input
+              type="number"
+              min="0"
+              step="0.01"
+              value={value.fixedSalary}
+              onChange={(e) => set('fixedSalary', e.target.value)}
+              placeholder="Flat amount, regardless of hours worked"
+            />
+          </div>
+        ) : (
+          <div className="space-y-1">
+            <label className="text-xs text-muted-foreground">Hourly Rate (Rs)</label>
+            <Input
+              type="number"
+              min="0"
+              step="0.01"
+              value={value.hourlyRate}
+              onChange={(e) => set('hourlyRate', e.target.value)}
+              placeholder="Used to generate payroll"
+            />
+          </div>
+        )}
 
         <div className="space-y-1.5">
           <label className="text-xs text-muted-foreground">Roles</label>

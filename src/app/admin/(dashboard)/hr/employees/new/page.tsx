@@ -22,6 +22,9 @@ export default function NewEmployeePage() {
         emergencyContactName: '',
         emergencyContactPhone: '',
         hourlyRate: '',
+        salaryType: 'HOURLY',
+        fixedSalary: '',
+        shiftStartHour: '',
         roles: [],
       }}
     />

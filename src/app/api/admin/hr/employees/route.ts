@@ -33,6 +33,9 @@ const schema = z.object({
   emergencyContactPhone: z.string().trim().optional(),
   profileImage: z.string().trim().optional(),
   hourlyRate: z.number().min(0).optional(),
+  salaryType: z.enum(['HOURLY', 'FIXED']).optional(),
+  fixedSalary: z.number().min(0).optional(),
+  shiftStartHour: z.number().int().min(0).max(23).nullable().optional(),
   roles: z.array(employeeRoleSchema).optional(),
 });
 
@@ -75,6 +78,9 @@ export const POST = withErrorHandling(async (req: NextRequest) => {
       emergencyContactPhone: data.emergencyContactPhone || null,
       profileImage: data.profileImage || null,
       hourlyRate: data.hourlyRate ?? null,
+      salaryType: data.salaryType || 'HOURLY',
+      fixedSalary: data.fixedSalary ?? null,
+      shiftStartHour: data.shiftStartHour ?? null,
       roles: data.roles ?? [],
     },
     omit: { passwordHash: true },

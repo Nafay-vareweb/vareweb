@@ -17,7 +17,9 @@ interface SalarySheet {
   id: string;
   periodStart: string;
   periodEnd: string;
-  hourlyRate: string;
+  salaryType: 'HOURLY' | 'FIXED';
+  hourlyRate: string | null;
+  fixedSalary: string | null;
   totalHours: string;
   grossAmount: string;
   deductionAmount: string;
@@ -117,13 +119,20 @@ export default function SalarySheetDetailPage() {
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-2 border-t">
-          <div>
-            <p className="text-xs text-muted-foreground">Hourly Rate</p>
-            <p className="text-sm font-semibold">Rs {sheet.hourlyRate}</p>
-          </div>
+          {sheet.salaryType === 'FIXED' ? (
+            <div>
+              <p className="text-xs text-muted-foreground">Fixed Salary</p>
+              <p className="text-sm font-semibold">Rs {sheet.fixedSalary}</p>
+            </div>
+          ) : (
+            <div>
+              <p className="text-xs text-muted-foreground">Hourly Rate</p>
+              <p className="text-sm font-semibold">Rs {sheet.hourlyRate}</p>
+            </div>
+          )}
           <div>
             <p className="text-xs text-muted-foreground">Hours Worked</p>
-            <p className="text-sm font-semibold">{sheet.totalHours}h</p>
+            <p className="text-sm font-semibold">{sheet.totalHours}h{sheet.salaryType === 'FIXED' ? ' (informational)' : ''}</p>
           </div>
           <div>
             <p className="text-xs text-muted-foreground">Gross Amount</p>

@@ -34,6 +34,9 @@ const schema = z.object({
   emergencyContactPhone: z.string().trim().optional(),
   profileImage: z.string().trim().optional(),
   hourlyRate: z.number().min(0).optional(),
+  salaryType: z.enum(['HOURLY', 'FIXED']).optional(),
+  fixedSalary: z.number().min(0).optional(),
+  shiftStartHour: z.number().int().min(0).max(23).nullable().optional(),
   roles: z.array(employeeRoleSchema).optional(),
 });
 
@@ -80,6 +83,9 @@ export const PATCH = withErrorHandling(
           ...(data.emergencyContactPhone !== undefined ? { emergencyContactPhone: data.emergencyContactPhone || null } : {}),
           ...(data.profileImage !== undefined ? { profileImage: data.profileImage || null } : {}),
           ...(data.hourlyRate !== undefined ? { hourlyRate: data.hourlyRate } : {}),
+          ...(data.salaryType !== undefined ? { salaryType: data.salaryType } : {}),
+          ...(data.fixedSalary !== undefined ? { fixedSalary: data.fixedSalary } : {}),
+          ...(data.shiftStartHour !== undefined ? { shiftStartHour: data.shiftStartHour } : {}),
           ...(data.roles !== undefined ? { roles: data.roles } : {}),
         },
         omit: { passwordHash: true },
