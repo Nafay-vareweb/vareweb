@@ -3,22 +3,157 @@
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { LayoutDashboard, CalendarCheck, ClipboardList, User, LogOut, Wallet, Inbox, FileText } from 'lucide-react';
+import {
+  LayoutDashboard,
+  CalendarCheck,
+  ClipboardList,
+  User,
+  LogOut,
+  Wallet,
+  Inbox,
+  FileText,
+  Megaphone,
+  Menu,
+  X,
+  Bell,
+} from 'lucide-react';
 import { hasAnyRole, LEADS_ROLES, BLOGS_ROLES } from '@/lib/roles';
 
 const BASE_NAV = [
   { href: '/portal', label: 'Dashboard', icon: LayoutDashboard, exact: true },
   { href: '/portal/attendance', label: 'Attendance', icon: CalendarCheck, exact: false },
   { href: '/portal/leave', label: 'Leave', icon: ClipboardList, exact: false },
+  { href: '/portal/announcements', label: 'Announcements', icon: Megaphone, exact: false },
   { href: '/portal/payslips', label: 'Payslips', icon: Wallet, exact: false },
   { href: '/portal/profile', label: 'Profile', icon: User, exact: false },
 ];
+
+interface Notification {
+  id: string;
+  type: string;
+  title: string;
+  body: string;
+  link: string | null;
+  isRead: boolean;
+  createdAt: string;
+}
+
+const NOTIF_POLL_MS = 20_000;
+
+function useNotifications() {
+  const [notifications, setNotifications] = useState<Notification[]>([]);
+
+  useEffect(() => {
+    let cancelled = false;
+    const load = async () => {
+      try {
+        const res = await fetch('/api/portal/notifications');
+        const data = await res.json();
+        if (!cancelled && data.ok) setNotifications(data.notifications);
+      } catch {
+        // retry on next poll tick
+      }
+    };
+    load();
+    const interval = setInterval(load, NOTIF_POLL_MS);
+    return () => {
+      cancelled = true;
+      clearInterval(interval);
+    };
+  }, []);
+
+  const unreadCount = notifications.filter((n) => !n.isRead).length;
+
+  const markAllRead = async () => {
+    if (unreadCount === 0) return;
+    setNotifications((prev) => prev.map((n) => ({ ...n, isRead: true })));
+    await fetch('/api/portal/notifications/read-all', { method: 'POST' });
+  };
+
+  return { notifications, unreadCount, markAllRead };
+}
+
+function NotificationBell({
+  notifications,
+  unreadCount,
+  markAllRead,
+  align = 'right',
+}: {
+  notifications: Notification[];
+  unreadCount: number;
+  markAllRead: () => void;
+  // The desktop sidebar (w-60 = 240px) puts the bell near the RIGHT edge of
+  // a column narrower than the w-80 panel — right-aligning the panel there
+  // (right-0) pushes its left edge off past the browser's left edge
+  // entirely. 'left' anchors the panel's left edge to the bell instead, so
+  // it opens rightward into the (wide) main content area and stays on
+  // screen. The mobile header spans the full viewport, so 'right' is
+  // correct there — the bell sits near the screen's own right edge.
+  align?: 'left' | 'right';
+}) {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <div className="relative">
+      <button
+        onClick={() => {
+          const next = !open;
+          setOpen(next);
+          if (next) markAllRead();
+        }}
+        aria-label="Notifications"
+        className="relative p-2 -m-2 text-muted-foreground hover:text-foreground"
+      >
+        <Bell className="w-4 h-4" />
+        {unreadCount > 0 && (
+          <span className="absolute top-0.5 right-0.5 w-2 h-2 rounded-full bg-vare-pink" />
+        )}
+      </button>
+      {open && (
+        <>
+          <div className="fixed inset-0 z-40" onClick={() => setOpen(false)} />
+          <div
+            className={`absolute ${align === 'left' ? 'left-0' : 'right-0'} top-full mt-2 w-80 max-w-[85vw] rounded-xl border bg-background shadow-xl z-50 max-h-96 overflow-y-auto`}
+          >
+            <div className="px-4 py-3 border-b">
+              <p className="text-sm font-semibold">Notifications</p>
+            </div>
+            {notifications.length === 0 ? (
+              <p className="px-4 py-8 text-sm text-muted-foreground text-center">You&apos;re all caught up.</p>
+            ) : (
+              <div className="divide-y">
+                {notifications.map((n) => (
+                  <Link
+                    key={n.id}
+                    href={n.link || '/portal'}
+                    onClick={() => setOpen(false)}
+                    className="block px-4 py-3 hover:bg-muted/50 transition-colors"
+                  >
+                    <p className="text-sm font-medium">{n.title}</p>
+                    <p className="text-xs text-muted-foreground mt-0.5 line-clamp-2">{n.body}</p>
+                    <p className="text-[10px] text-muted-foreground mt-1">{new Date(n.createdAt).toLocaleString()}</p>
+                  </Link>
+                ))}
+              </div>
+            )}
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
 
 export default function PortalDashboardLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
   const [name, setName] = useState<string | null>(null);
   const [roles, setRoles] = useState<string[]>([]);
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const { notifications, unreadCount, markAllRead } = useNotifications();
+
+  useEffect(() => {
+    setMobileNavOpen(false);
+  }, [pathname]);
 
   useEffect(() => {
     // The server-side proxy already gates this route on every request, so
@@ -63,15 +198,50 @@ export default function PortalDashboardLayout({ children }: { children: React.Re
 
   return (
     <div className="flex min-h-screen">
-      {/* Desktop sidebar */}
-      <aside className="hidden md:flex w-60 flex-shrink-0 border-r bg-background flex-col">
-        <div className="px-5 py-5 border-b">
-          <span className="text-lg font-black">
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-pink">V</span>areweb
-          </span>
-          <p className="text-[10px] uppercase tracking-widest text-muted-foreground mt-0.5">Employee Portal</p>
+      {/* Mobile top bar — hamburger toggle for the slide-in nav below. A
+          bottom tab bar can't scale past ~5 items on a phone width (this is
+          exactly what was clipping "Profile" before); a vertical drawer has
+          no such ceiling, matching src/app/admin/(dashboard)/layout.tsx. */}
+      <header className="md:hidden fixed top-0 inset-x-0 z-40 h-14 border-b bg-background/95 backdrop-blur flex items-center justify-between px-4">
+        <button
+          onClick={() => setMobileNavOpen((v) => !v)}
+          aria-label={mobileNavOpen ? 'Close menu' : 'Open menu'}
+          className="p-2 -ml-2 text-muted-foreground hover:text-foreground"
+        >
+          {mobileNavOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+        </button>
+        <span className="text-base font-black">
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-pink">V</span>areweb
+        </span>
+        <NotificationBell notifications={notifications} unreadCount={unreadCount} markAllRead={markAllRead} />
+      </header>
+
+      {mobileNavOpen && (
+        <div
+          className="md:hidden fixed inset-0 z-40 bg-black/40"
+          onClick={() => setMobileNavOpen(false)}
+          aria-hidden="true"
+        />
+      )}
+
+      {/* Sidebar — fixed slide-in panel on mobile, static on desktop */}
+      <aside
+        className={`fixed inset-y-0 left-0 z-50 w-64 border-r bg-background flex flex-col transform transition-transform duration-200 md:static md:z-auto md:w-60 md:flex-shrink-0 md:translate-x-0 ${
+          mobileNavOpen ? 'translate-x-0' : '-translate-x-full'
+        }`}
+      >
+        <div className="px-5 py-5 border-b flex items-center justify-between">
+          <div>
+            <span className="text-lg font-black">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-pink">V</span>areweb
+            </span>
+            <p className="text-[10px] uppercase tracking-widest text-muted-foreground mt-0.5">Employee Portal</p>
+          </div>
+          <div className="hidden md:block">
+            <NotificationBell notifications={notifications} unreadCount={unreadCount} markAllRead={markAllRead} align="left" />
+          </div>
         </div>
-        <nav className="flex-1 p-3 space-y-1">
+        <nav className="flex-1 p-3 space-y-1 overflow-y-auto">
           {NAV.map(({ href, label, icon: Icon, exact }) => {
             const active = exact ? pathname === href : pathname.startsWith(href);
             return (
@@ -98,42 +268,7 @@ export default function PortalDashboardLayout({ children }: { children: React.Re
         </div>
       </aside>
 
-      {/* Mobile top bar */}
-      <header className="md:hidden fixed top-0 inset-x-0 z-40 h-14 border-b bg-background/95 backdrop-blur flex items-center justify-between px-4">
-        <span className="text-base font-black">
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-pink">V</span>areweb
-        </span>
-        <button
-          onClick={handleLogout}
-          aria-label="Logout"
-          className="p-2 -mr-2 text-muted-foreground hover:text-foreground"
-        >
-          <LogOut className="w-4 h-4" />
-        </button>
-      </header>
-
-      <main className="flex-1 min-w-0 p-4 sm:p-6 md:p-8 pt-20 pb-24 md:pt-8 md:pb-8">{children}</main>
-
-      {/* Mobile bottom tab bar — this is inherently a "check in from your
-          phone" app, so the primary nav on small screens is a thumb-reach
-          tab bar rather than a shrunk-down desktop sidebar. */}
-      <nav className="md:hidden fixed bottom-0 inset-x-0 z-40 border-t bg-background flex overflow-x-auto">
-        {NAV.map(({ href, label, icon: Icon, exact }) => {
-          const active = exact ? pathname === href : pathname.startsWith(href);
-          return (
-            <Link
-              key={href}
-              href={href}
-              className={`flex-1 min-w-[64px] flex flex-col items-center gap-0.5 px-2 py-2 text-[11px] font-medium ${
-                active ? 'text-vare-purple' : 'text-muted-foreground'
-              }`}
-            >
-              <Icon className="w-5 h-5" />
-              {label}
-            </Link>
-          );
-        })}
-      </nav>
+      <main className="flex-1 min-w-0 p-4 sm:p-6 md:p-8 pt-20 md:pt-8">{children}</main>
     </div>
   );
 }

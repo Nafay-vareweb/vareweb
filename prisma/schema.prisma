@@ -133,13 +133,14 @@ model Employee {
   attendanceRecords AttendanceRecord[]
   leaveRequests     LeaveRequest[]
   salarySheets      SalarySheet[]
+  notifications     Notification[]
   // Admin-set, per-hour pay rate. Blank = payroll can't be generated for
   // this employee yet.
   hourlyRate        Decimal?       @db.Decimal(10, 2)
-  // Array of role ids (see src/lib/server/roles.ts) — admin-assigned, many
-  // per employee. MySQL has no native array column, so this stays Json
-  // (same pattern as SalarySheet.deductionBreakdown). Gates which portal
-  // sections (Leads, Blogs) an employee sees.
+  // Array of role ids (see src/lib/roles.ts) — admin-assigned, many per
+  // employee. MySQL has no native array column, so this stays Json (same
+  // pattern as SalarySheet.deductionBreakdown). Gates which portal sections
+  // (Leads, Blogs) an employee sees.
   roles             Json           @default("[]")
 
   @@index([status])
@@ -261,4 +262,50 @@ model SalarySheet {
   @@unique([employeeId, periodStart, periodEnd])
   @@index([employeeId])
   @@index([periodStart, periodEnd])
+}
+
+// ── Notifications, announcements, audit log ──────────────────
+
+model Notification {
+  id         String   @id @default(cuid())
+  employeeId String
+  employee   Employee @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+  // 'LEAVE_DECIDED' | 'ATTENDANCE_CORRECTED' | 'ANNOUNCEMENT'
+  type       String
+  title      String
+  body       String   @db.Text
+  link       String?
+  isRead     Boolean  @default(false)
+  createdAt  DateTime @default(now())
+
+  @@index([employeeId, isRead])
+  @@index([employeeId, createdAt])
+}
+
+model Announcement {
+  id        String   @id @default(cuid())
+  title     String
+  body      String   @db.Text
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([createdAt])
+}
+
+// Scoped to HR-accountability actions (admin decisions, cross-employee
+// changes) — not a generic system log. See src/lib/server/auditLog.ts.
+model AuditLog {
+  id         String   @id @default(cuid())
+  actorType  String   // 'ADMIN' | 'EMPLOYEE'
+  actorId    String
+  // Snapshotted so the log still reads correctly if the actor is later deleted.
+  actorName  String
+  action     String   // e.g. 'leave.approved', 'attendance.resumed', 'employee.created'
+  targetType String?
+  targetId   String?
+  detail     Json?
+  createdAt  DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([actorId])
 }

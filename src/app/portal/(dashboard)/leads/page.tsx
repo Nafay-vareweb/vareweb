@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { Mail, Phone } from 'lucide-react';
+import LeadsStatusChart from '@/components/portal/LeadsStatusChart';
 
 interface LeadRow {
   id: string;
@@ -33,7 +34,7 @@ const TYPE_TAG_STYLES: Record<string, string> = {
 };
 
 const FILTERS = ['ALL', 'CONTACT', 'APPOINTMENT', 'NEWSLETTER', 'MOCKUP', 'CAREER'];
-const LEAD_STATUSES = ['new', 'contacted', 'qualified', 'converted', 'lost'];
+const LEAD_STATUSES = ['new', 'contacted', 'qualified', 'converted', 'lost', 'fake'];
 
 const OMIT_KEYS = new Set(['name', 'email', 'phone']);
 
@@ -150,6 +151,9 @@ export default function PortalLeadsPage() {
         <h1 className="text-2xl font-bold">Leads</h1>
         <p className="text-sm text-muted-foreground mt-1">{leads?.length ?? '—'} submissions</p>
       </div>
+
+      {leads && leads.length > 0 && <LeadsStatusChart leads={leads} />}
+
       <div className="flex flex-wrap gap-2">
         {FILTERS.map((t) => (
           <button

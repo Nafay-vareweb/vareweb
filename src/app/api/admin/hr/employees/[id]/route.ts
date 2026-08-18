@@ -4,6 +4,7 @@ import { prisma } from '@/lib/prisma';
 import { hashPassword } from '@/lib/auth/password';
 import { withErrorHandling } from '@/lib/server/apiHandler';
 import { employeeRoleSchema } from '@/lib/roles';
+import { logActivity, getAdminActor } from '@/lib/server/auditLog';
 
 export const GET = withErrorHandling(
   async (_req: NextRequest, { params }: { params: Promise<{ id: string }> }) => {
@@ -57,6 +58,7 @@ export const PATCH = withErrorHandling(
     }
 
     const passwordHash = data.password ? await hashPassword(data.password) : undefined;
+    const before = await prisma.employee.findUnique({ where: { id }, select: { status: true, roles: true } });
 
     try {
       const employee = await prisma.employee.update({
@@ -82,6 +84,32 @@ export const PATCH = withErrorHandling(
         },
         omit: { passwordHash: true },
       });
+
+      const actor = await getAdminActor(req);
+      if (actor) {
+        const statusChanged = data.status !== undefined && before?.status !== data.status;
+        const rolesChanged = data.roles !== undefined && JSON.stringify(before?.roles ?? []) !== JSON.stringify(data.roles);
+        const action = statusChanged && data.status === 'TERMINATED' ? 'employee.terminated' : 'employee.updated';
+        await logActivity({
+          actorType: 'ADMIN',
+          ...actor,
+          action,
+          targetType: 'Employee',
+          targetId: id,
+          detail: { name: employee.name },
+        });
+        if (rolesChanged) {
+          await logActivity({
+            actorType: 'ADMIN',
+            ...actor,
+            action: 'employee.roles_changed',
+            targetType: 'Employee',
+            targetId: id,
+            detail: { roles: data.roles },
+          });
+        }
+      }
+
       return NextResponse.json({ ok: true, employee });
     } catch {
       return NextResponse.json({ ok: false, error: 'Employee not found.' }, { status: 404 });
@@ -94,10 +122,21 @@ export const PATCH = withErrorHandling(
 // offboarding. Real offboarding is PATCH {status: 'TERMINATED'}, which keeps
 // the historical record intact; the client-side confirm text says so.
 export const DELETE = withErrorHandling(
-  async (_req: NextRequest, { params }: { params: Promise<{ id: string }> }) => {
+  async (req: NextRequest, { params }: { params: Promise<{ id: string }> }) => {
     const { id } = await params;
     try {
-      await prisma.employee.delete({ where: { id } });
+      const deleted = await prisma.employee.delete({ where: { id } });
+      const actor = await getAdminActor(req);
+      if (actor) {
+        await logActivity({
+          actorType: 'ADMIN',
+          ...actor,
+          action: 'employee.deleted',
+          targetType: 'Employee',
+          targetId: id,
+          detail: { name: deleted.name, employeeCode: deleted.employeeCode },
+        });
+      }
       return NextResponse.json({ ok: true });
     } catch {
       return NextResponse.json({ ok: false, error: 'Employee not found.' }, { status: 404 });

@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { prisma } from '@/lib/prisma';
 import { withErrorHandling } from '@/lib/server/apiHandler';
 import type { DeductionLine } from '@/lib/server/salary';
+import { logActivity, getAdminActor } from '@/lib/server/auditLog';
 
 export const GET = withErrorHandling(
   async (_req: NextRequest, { params }: { params: Promise<{ id: string }> }) => {
@@ -71,6 +72,18 @@ export const PATCH = withErrorHandling(
         ...(data.status === 'FINALIZED' ? { status: 'FINALIZED', finalizedAt: new Date() } : {}),
       },
     });
+
+    const actor = await getAdminActor(req);
+    if (actor) {
+      await logActivity({
+        actorType: 'ADMIN',
+        ...actor,
+        action: data.status === 'FINALIZED' ? 'payroll.finalized' : 'payroll.edited',
+        targetType: 'SalarySheet',
+        targetId: id,
+        detail: { netAmount },
+      });
+    }
 
     return NextResponse.json({ ok: true, sheet });
   }

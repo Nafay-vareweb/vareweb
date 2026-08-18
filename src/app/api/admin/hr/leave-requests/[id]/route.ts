@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { prisma } from '@/lib/prisma';
 import { withErrorHandling } from '@/lib/server/apiHandler';
+import { logActivity, getAdminActor } from '@/lib/server/auditLog';
+import { notifyEmployee } from '@/lib/server/notify';
 
 // APPROVED/REJECTED only — CANCELLED is employee-only (src/app/api/portal/leave-requests/[id]/route.ts).
 // Admin can change their mind after an initial decision (APPROVED <-> REJECTED,
@@ -38,6 +40,23 @@ export const PATCH = withErrorHandling(
         adminNote: parsed.data.adminNote || null,
         reviewedAt: new Date(),
       },
+    });
+
+    const actor = await getAdminActor(req);
+    if (actor) {
+      await logActivity({
+        actorType: 'ADMIN',
+        ...actor,
+        action: parsed.data.status === 'APPROVED' ? 'leave.approved' : 'leave.rejected',
+        targetType: 'LeaveRequest',
+        targetId: id,
+      });
+    }
+    await notifyEmployee(leaveRequest.employeeId, {
+      type: 'LEAVE_DECIDED',
+      title: `Your leave request was ${parsed.data.status.toLowerCase()}`,
+      body: parsed.data.adminNote || `Your ${leaveRequest.type.replace(/_/g, ' ').toLowerCase()} request has been ${parsed.data.status.toLowerCase()}.`,
+      link: '/portal/leave',
     });
 
     return NextResponse.json({ ok: true, request: leaveRequest });

@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { Plus, Pencil, Trash2, Eye } from 'lucide-react';
+import { Plus, Pencil, Trash2, Eye, Upload } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 interface EmployeeRow {
@@ -57,11 +57,18 @@ export default function EmployeesListPage() {
           <h1 className="text-2xl font-bold">Employees</h1>
           <p className="text-sm text-muted-foreground mt-1">{employees?.length ?? '—'} employees</p>
         </div>
-        <Button asChild>
-          <Link href="/admin/hr/employees/new">
-            <Plus className="w-4 h-4 mr-1.5" /> New Employee
-          </Link>
-        </Button>
+        <div className="flex items-center gap-2">
+          <Button asChild variant="outline">
+            <Link href="/admin/hr/employees/import">
+              <Upload className="w-4 h-4 mr-1.5" /> Import
+            </Link>
+          </Button>
+          <Button asChild>
+            <Link href="/admin/hr/employees/new">
+              <Plus className="w-4 h-4 mr-1.5" /> New Employee
+            </Link>
+          </Button>
+        </div>
       </div>
 
       <div className="flex items-center gap-1 border-b overflow-x-auto">

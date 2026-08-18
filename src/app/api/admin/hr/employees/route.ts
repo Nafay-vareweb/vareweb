@@ -5,6 +5,7 @@ import { hashPassword } from '@/lib/auth/password';
 import { generateEmployeeCode } from '@/lib/server/employeeCode';
 import { withErrorHandling } from '@/lib/server/apiHandler';
 import { employeeRoleSchema } from '@/lib/roles';
+import { logActivity, getAdminActor } from '@/lib/server/auditLog';
 
 export const GET = withErrorHandling(async (req: NextRequest) => {
   const status = req.nextUrl.searchParams.get('status');
@@ -78,6 +79,18 @@ export const POST = withErrorHandling(async (req: NextRequest) => {
     },
     omit: { passwordHash: true },
   });
+
+  const actor = await getAdminActor(req);
+  if (actor) {
+    await logActivity({
+      actorType: 'ADMIN',
+      ...actor,
+      action: 'employee.created',
+      targetType: 'Employee',
+      targetId: employee.id,
+      detail: { name: employee.name, employeeCode: employee.employeeCode },
+    });
+  }
 
   return NextResponse.json({ ok: true, employee }, { status: 201 });
 });

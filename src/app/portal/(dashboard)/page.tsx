@@ -2,8 +2,113 @@
 
 import { useEffect, useState, useCallback } from 'react';
 import Link from 'next/link';
-import { Clock, LogIn, LogOut, CheckCircle2, AlertCircle, CalendarClock, Coffee, Play } from 'lucide-react';
+import { Clock, LogIn, LogOut, CheckCircle2, AlertCircle, CalendarClock, Coffee, Play, Users, Megaphone } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+
+interface OnlineEmployee {
+  employeeId: string;
+  name: string;
+  profileImage: string | null;
+  department: string | null;
+  designation: string | null;
+  checkInAt: string;
+}
+
+interface Announcement {
+  id: string;
+  title: string;
+  body: string;
+  createdAt: string;
+}
+
+function TeamOnlineCard() {
+  const [online, setOnline] = useState<OnlineEmployee[] | null>(null);
+
+  useEffect(() => {
+    fetch('/api/portal/team/online')
+      .then((r) => r.json())
+      .then((data) => setOnline(data.ok ? data.online : []));
+  }, []);
+
+  return (
+    <div className="rounded-xl border bg-background">
+      <div className="px-5 py-4 border-b flex items-center gap-2">
+        <Users className="w-4 h-4 text-vare-purple" />
+        <h2 className="font-semibold text-sm">Team Online Now</h2>
+      </div>
+      <div className="divide-y">
+        {!online ? (
+          <p className="px-5 py-6 text-sm text-muted-foreground text-center">Loading…</p>
+        ) : online.length === 0 ? (
+          <p className="px-5 py-6 text-sm text-muted-foreground text-center">No one else is checked in right now.</p>
+        ) : (
+          online.map((e) => (
+            <div key={e.employeeId} className="px-5 py-3 flex items-center gap-3 text-sm">
+              {e.profileImage ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={e.profileImage} alt="" className="w-8 h-8 rounded-full object-cover border flex-shrink-0" />
+              ) : (
+                <div className="w-8 h-8 rounded-full bg-muted flex items-center justify-center text-xs font-bold text-muted-foreground flex-shrink-0">
+                  {e.name.charAt(0)}
+                </div>
+              )}
+              <div className="min-w-0 flex-1">
+                <p className="font-medium truncate">{e.name}</p>
+                <p className="text-xs text-muted-foreground truncate">{e.designation || e.department || ''}</p>
+              </div>
+              <div className="flex items-center gap-1.5 flex-shrink-0 text-xs text-muted-foreground">
+                <span className="relative flex h-1.5 w-1.5">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                </span>
+                since {new Date(e.checkInAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+              </div>
+            </div>
+          ))
+        )}
+      </div>
+    </div>
+  );
+}
+
+function AnnouncementsCard() {
+  const [announcements, setAnnouncements] = useState<Announcement[] | null>(null);
+
+  useEffect(() => {
+    fetch('/api/portal/announcements')
+      .then((r) => r.json())
+      .then((data) => setAnnouncements(data.ok ? data.announcements.slice(0, 4) : []));
+  }, []);
+
+  return (
+    <div className="rounded-xl border bg-background">
+      <div className="px-5 py-4 border-b flex items-center justify-between">
+        <div className="flex items-center gap-2">
+          <Megaphone className="w-4 h-4 text-vare-purple" />
+          <h2 className="font-semibold text-sm">Announcements</h2>
+        </div>
+        <Link href="/portal/announcements" className="text-xs text-vare-purple font-medium hover:underline">
+          View all
+        </Link>
+      </div>
+      <div className="divide-y">
+        {!announcements ? (
+          <p className="px-5 py-6 text-sm text-muted-foreground text-center">Loading…</p>
+        ) : announcements.length === 0 ? (
+          <p className="px-5 py-6 text-sm text-muted-foreground text-center">No announcements yet.</p>
+        ) : (
+          announcements.map((a) => (
+            <div key={a.id} className="px-5 py-3 text-sm">
+              <p className="font-medium">{a.title}</p>
+              <p className="text-xs text-muted-foreground mt-0.5 line-clamp-2">{a.body}</p>
+              <p className="text-[10px] text-muted-foreground mt-1">{new Date(a.createdAt).toLocaleDateString()}</p>
+            </div>
+          ))
+        )}
+      </div>
+    </div>
+  );
+}
 
 interface AttendanceBreak {
   id: string;
@@ -93,7 +198,7 @@ export default function PortalDashboardPage() {
   ];
 
   return (
-    <div className="space-y-6 max-w-2xl">
+    <div className="space-y-6 max-w-4xl">
       <div>
         <h1 className="text-2xl font-bold">Dashboard</h1>
         <p className="text-sm text-muted-foreground mt-1">Shift window: 8:00 PM – 5:00 AM (PKT)</p>
@@ -167,48 +272,55 @@ export default function PortalDashboardPage() {
             ))}
           </div>
 
-          <div className="rounded-xl border bg-background">
-            <div className="px-5 py-4 border-b flex items-center justify-between">
-              <h2 className="font-semibold text-sm">Recent Shifts</h2>
-              <Link href="/portal/attendance" className="text-xs text-vare-purple font-medium hover:underline">
-                View all
-              </Link>
-            </div>
-            <div className="divide-y">
-              {loading ? (
-                <div className="px-5 py-8 text-sm text-muted-foreground text-center">Loading…</div>
-              ) : records && records.length > 0 ? (
-                records.slice(0, 7).map((r) => (
-                  <div key={r.id} className="px-5 py-3 flex items-center justify-between text-sm">
-                    <div>
-                      <p className="font-medium">{new Date(r.shiftDate).toLocaleDateString()}</p>
-                      <p className="text-xs text-muted-foreground">
-                        {new Date(r.checkInAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
-                        {' – '}
-                        {r.checkOutAt
-                          ? new Date(r.checkOutAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-                          : 'still checked in'}
-                      </p>
-                    </div>
-                    <div className="flex items-center gap-1.5">
-                      {r.isEarlyLeave && (
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wide bg-orange-100 text-orange-700">
-                          Early Leave
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+            <div className="rounded-xl border bg-background">
+              <div className="px-5 py-4 border-b flex items-center justify-between">
+                <h2 className="font-semibold text-sm">Recent Shifts</h2>
+                <Link href="/portal/attendance" className="text-xs text-vare-purple font-medium hover:underline">
+                  View all
+                </Link>
+              </div>
+              <div className="divide-y">
+                {loading ? (
+                  <div className="px-5 py-8 text-sm text-muted-foreground text-center">Loading…</div>
+                ) : records && records.length > 0 ? (
+                  records.slice(0, 7).map((r) => (
+                    <div key={r.id} className="px-5 py-3 flex items-center justify-between text-sm">
+                      <div>
+                        <p className="font-medium">{new Date(r.shiftDate).toLocaleDateString()}</p>
+                        <p className="text-xs text-muted-foreground">
+                          {new Date(r.checkInAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                          {' – '}
+                          {r.checkOutAt
+                            ? new Date(r.checkOutAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+                            : 'still checked in'}
+                        </p>
+                      </div>
+                      <div className="flex items-center gap-1.5">
+                        {r.isEarlyLeave && (
+                          <span className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wide bg-orange-100 text-orange-700">
+                            Early Leave
+                          </span>
+                        )}
+                        <span
+                          className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wide ${
+                            r.status === 'LATE' ? 'bg-amber-100 text-amber-700' : 'bg-emerald-100 text-emerald-700'
+                          }`}
+                        >
+                          {r.status}
                         </span>
-                      )}
-                      <span
-                        className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wide ${
-                          r.status === 'LATE' ? 'bg-amber-100 text-amber-700' : 'bg-emerald-100 text-emerald-700'
-                        }`}
-                      >
-                        {r.status}
-                      </span>
+                      </div>
                     </div>
-                  </div>
-                ))
-              ) : (
-                <p className="px-5 py-8 text-sm text-muted-foreground text-center">No shifts recorded yet.</p>
-              )}
+                  ))
+                ) : (
+                  <p className="px-5 py-8 text-sm text-muted-foreground text-center">No shifts recorded yet.</p>
+                )}
+              </div>
+            </div>
+
+            <div className="space-y-6">
+              <TeamOnlineCard />
+              <AnnouncementsCard />
             </div>
           </div>
         </>

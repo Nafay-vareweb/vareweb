@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { prisma } from '@/lib/prisma';
 import { withErrorHandling } from '@/lib/server/apiHandler';
 import { computeEmployeePeriodEarnings } from '@/lib/server/salary';
+import { logActivity, getAdminActor } from '@/lib/server/auditLog';
 
 export const GET = withErrorHandling(async (req: NextRequest) => {
   const params = req.nextUrl.searchParams;
@@ -96,6 +97,18 @@ export const POST = withErrorHandling(async (req: NextRequest) => {
       },
     });
     created.push(sheet);
+  }
+
+  if (created.length > 0) {
+    const actor = await getAdminActor(req);
+    if (actor) {
+      await logActivity({
+        actorType: 'ADMIN',
+        ...actor,
+        action: 'payroll.generated',
+        detail: { count: created.length, periodStart: parsed.data.periodStart, periodEnd: parsed.data.periodEnd },
+      });
+    }
   }
 
   return NextResponse.json({ ok: true, created: created.length, skipped, sheets: created }, { status: 201 });

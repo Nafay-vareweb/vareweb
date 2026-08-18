@@ -16,6 +16,8 @@ import {
   CalendarCheck,
   ClipboardList,
   Wallet,
+  Megaphone,
+  History,
 } from 'lucide-react';
 import { toast } from 'sonner';
 
@@ -28,6 +30,8 @@ const NAV = [
   { href: '/admin/hr/attendance', label: 'Attendance', icon: CalendarCheck, exact: false },
   { href: '/admin/hr/leave-requests', label: 'Leave Requests', icon: ClipboardList, exact: false },
   { href: '/admin/hr/salary', label: 'Payroll', icon: Wallet, exact: false },
+  { href: '/admin/hr/announcements', label: 'Announcements', icon: Megaphone, exact: false },
+  { href: '/admin/hr/activity', label: 'Activity', icon: History, exact: false },
 ];
 
 const LEAD_TYPE_LABELS: Record<string, string> = {
@@ -108,12 +112,63 @@ function useNewLeadNotifications(pathname: string) {
   return visibleCount;
 }
 
+interface LeaveRequestNotification {
+  id: string;
+  status: string;
+}
+
+// Mirrors useNewLeadNotifications exactly, for the same reason: an admin
+// browsing anywhere in the dashboard should see a pending-count badge
+// without needing the Leave Requests tab open.
+function useNewLeaveRequestNotifications(pathname: string) {
+  const [unseenCount, setUnseenCount] = useState(0);
+  const knownIds = useRef<Set<string> | null>(null);
+  const visibleCount = pathname.startsWith('/admin/hr/leave-requests') ? 0 : unseenCount;
+
+  useEffect(() => {
+    let cancelled = false;
+
+    const poll = async () => {
+      try {
+        const res = await fetch('/api/admin/hr/leave-requests?status=PENDING');
+        const data = await res.json();
+        if (cancelled || !data.ok) return;
+        const current: LeaveRequestNotification[] = data.requests;
+
+        if (knownIds.current === null) {
+          knownIds.current = new Set(current.map((r) => r.id));
+          return;
+        }
+
+        const fresh = current.filter((r) => !knownIds.current!.has(r.id));
+        if (fresh.length === 0) return;
+        fresh.forEach((r) => knownIds.current!.add(r.id));
+
+        toast.success(fresh.length === 1 ? 'New leave request' : `${fresh.length} new leave requests`);
+        setUnseenCount((c) => c + fresh.length);
+      } catch {
+        // Transient network hiccup — next poll retries.
+      }
+    };
+
+    poll();
+    const interval = setInterval(poll, LEAD_POLL_MS);
+    return () => {
+      cancelled = true;
+      clearInterval(interval);
+    };
+  }, []);
+
+  return visibleCount;
+}
+
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
   const [email, setEmail] = useState<string | null>(null);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const newLeadsCount = useNewLeadNotifications(pathname);
+  const newLeaveRequestsCount = useNewLeaveRequestNotifications(pathname);
 
   useEffect(() => {
     setMobileNavOpen(false);
@@ -185,6 +240,8 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         <nav className="flex-1 p-3 space-y-1 overflow-y-auto">
           {NAV.map(({ href, label, icon: Icon, exact }) => {
             const active = exact ? pathname === href : pathname.startsWith(href);
+            const badgeCount =
+              href === '/admin/leads' ? newLeadsCount : href === '/admin/hr/leave-requests' ? newLeaveRequestsCount : 0;
             return (
               <Link
                 key={href}
@@ -194,13 +251,13 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                 }`}
               >
                 <Icon className="w-4 h-4" /> {label}
-                {href === '/admin/leads' && newLeadsCount > 0 && (
+                {badgeCount > 0 && (
                   <span
                     className={`ml-auto px-1.5 py-0.5 rounded-full text-[10px] font-bold leading-none ${
                       active ? 'bg-white/20 text-white' : 'bg-vare-purple text-white'
                     }`}
                   >
-                    {newLeadsCount > 99 ? '99+' : newLeadsCount}
+                    {badgeCount > 99 ? '99+' : badgeCount}
                   </span>
                 )}
               </Link>
