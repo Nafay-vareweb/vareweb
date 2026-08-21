@@ -24,6 +24,7 @@ export const employeeRoleSchema = z.enum(EMPLOYEE_ROLE_IDS);
 
 export const LEADS_ROLES: EmployeeRoleId[] = ['LEAD_GENERATION', 'SALES'];
 export const BLOGS_ROLES: EmployeeRoleId[] = ['CONTENT_WRITER', 'BLOG_POSTER'];
+export const CLIENTS_ROLES: EmployeeRoleId[] = ['DEVELOPMENT', 'DESIGNING'];
 
 export function roleLabel(id: string): string {
   return EMPLOYEE_ROLES.find((r) => r.id === id)?.label ?? id;

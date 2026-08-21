@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Plus, Pencil, Trash2, ExternalLink, Copy, X } from 'lucide-react';
+import { Plus, Pencil, Trash2, ExternalLink, Copy, X, ChevronDown } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 interface PostRow {
@@ -11,6 +11,7 @@ interface PostRow {
   title: string;
   slug: string;
   status: 'DRAFT' | 'PUBLISHED';
+  category: string | null;
   updatedAt: string;
   author: { id: string; name: string } | null;
 }
@@ -44,7 +45,11 @@ export default function BlogsListPage() {
   const [bulkBusy, setBulkBusy] = useState(false);
   const [bulkError, setBulkError] = useState<string | null>(null);
   const [bulkAuthorId, setBulkAuthorId] = useState('');
+  const [categoryFilter, setCategoryFilter] = useState<Set<string>>(new Set());
+  const [categoryDropdownOpen, setCategoryDropdownOpen] = useState(false);
+  const [authorFilterId, setAuthorFilterId] = useState('');
   const headerCheckboxRef = useRef<HTMLInputElement>(null);
+  const categoryDropdownRef = useRef<HTMLDivElement>(null);
 
   const load = (status: StatusFilter = statusFilter) => {
     const qs = status === 'ALL' ? '' : `?status=${status}`;
@@ -66,9 +71,58 @@ export default function BlogsListPage() {
 
   useEffect(() => {
     if (!headerCheckboxRef.current || !posts) return;
-    const selectedOnPage = posts.filter((p) => selectedIds.has(p.id)).length;
-    headerCheckboxRef.current.indeterminate = selectedOnPage > 0 && selectedOnPage < posts.length;
-  }, [selectedIds, posts]);
+    const selectedOnPage = visiblePosts.filter((p) => selectedIds.has(p.id)).length;
+    headerCheckboxRef.current.indeterminate = selectedOnPage > 0 && selectedOnPage < visiblePosts.length;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selectedIds, posts, categoryFilter, authorFilterId]);
+
+  useEffect(() => {
+    if (!categoryDropdownOpen) return;
+    const handleClickOutside = (e: MouseEvent) => {
+      if (categoryDropdownRef.current && !categoryDropdownRef.current.contains(e.target as Node)) setCategoryDropdownOpen(false);
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, [categoryDropdownOpen]);
+
+  // Category/author counts are computed from whatever `posts` currently
+  // holds (i.e. within the active status filter) — same "counts reflect the
+  // current view" approach as the status tabs' own counts.
+  const categoryCounts = (posts ?? []).reduce<Record<string, number>>((acc, p) => {
+    (p.category ?? '')
+      .split(',')
+      .map((c) => c.trim())
+      .filter(Boolean)
+      .forEach((c) => {
+        acc[c] = (acc[c] ?? 0) + 1;
+      });
+    return acc;
+  }, {});
+  const allCategories = Object.keys(categoryCounts).sort((a, b) => a.localeCompare(b));
+
+  const authorCounts = (posts ?? []).reduce<Record<string, number>>((acc, p) => {
+    const key = p.author?.id ?? '__none__';
+    acc[key] = (acc[key] ?? 0) + 1;
+    return acc;
+  }, {});
+
+  const toggleCategoryFilter = (category: string) => {
+    setCategoryFilter((prev) => {
+      const next = new Set(prev);
+      if (next.has(category)) next.delete(category);
+      else next.add(category);
+      return next;
+    });
+  };
+
+  const visiblePosts = (posts ?? []).filter((p) => {
+    if (authorFilterId && (p.author?.id ?? '__none__') !== authorFilterId) return false;
+    if (categoryFilter.size > 0) {
+      const postCategories = (p.category ?? '').split(',').map((c) => c.trim());
+      if (![...categoryFilter].some((c) => postCategories.includes(c))) return false;
+    }
+    return true;
+  });
 
   const changeFilter = (status: StatusFilter) => {
     setStatusFilter(status);
@@ -87,9 +141,9 @@ export default function BlogsListPage() {
   };
 
   const toggleAll = () => {
-    if (!posts) return;
-    const allSelected = posts.every((p) => selectedIds.has(p.id));
-    setSelectedIds(allSelected ? new Set() : new Set(posts.map((p) => p.id)));
+    if (visiblePosts.length === 0) return;
+    const allSelected = visiblePosts.every((p) => selectedIds.has(p.id));
+    setSelectedIds(allSelected ? new Set() : new Set(visiblePosts.map((p) => p.id)));
   };
 
   const clearSelection = () => {
@@ -147,7 +201,7 @@ export default function BlogsListPage() {
     await runBulk((id) => fetch(`/api/admin/blogs/${id}`, { method: 'DELETE' }));
   };
 
-  const allOnPageSelected = !!posts?.length && posts.every((p) => selectedIds.has(p.id));
+  const allOnPageSelected = visiblePosts.length > 0 && visiblePosts.every((p) => selectedIds.has(p.id));
 
   return (
     <div className="space-y-6">
@@ -177,6 +231,55 @@ export default function BlogsListPage() {
             {f === 'ALL' ? 'All' : f === 'PUBLISHED' ? 'Published' : 'Drafts'}
           </button>
         ))}
+      </div>
+
+      <div className="flex flex-wrap items-center gap-2">
+        <div className="relative" ref={categoryDropdownRef}>
+          <button
+            type="button"
+            onClick={() => setCategoryDropdownOpen((v) => !v)}
+            className="h-8 px-3 rounded-md border bg-background text-sm flex items-center gap-1.5"
+          >
+            {categoryFilter.size === 0 ? 'Category' : `Category (${categoryFilter.size})`}
+            <ChevronDown className="w-3.5 h-3.5 text-muted-foreground" />
+          </button>
+          {categoryDropdownOpen && (
+            <div className="absolute z-20 mt-1 w-56 rounded-md border bg-background shadow-lg p-2 space-y-1 max-h-64 overflow-y-auto">
+              {allCategories.length === 0 ? (
+                <p className="text-xs text-muted-foreground px-1.5 py-1">No categories yet.</p>
+              ) : (
+                allCategories.map((c) => (
+                  <label key={c} className="flex items-center justify-between gap-2 px-1.5 py-1 rounded hover:bg-muted cursor-pointer text-xs">
+                    <span className="flex items-center gap-2">
+                      <input type="checkbox" checked={categoryFilter.has(c)} onChange={() => toggleCategoryFilter(c)} className="w-3.5 h-3.5 rounded accent-vare-purple" />
+                      {c}
+                    </span>
+                    <span className="text-muted-foreground">{categoryCounts[c]}</span>
+                  </label>
+                ))
+              )}
+              {categoryFilter.size > 0 && (
+                <button type="button" onClick={() => setCategoryFilter(new Set())} className="w-full text-left text-xs text-muted-foreground hover:text-foreground px-1.5 pt-1.5 border-t">
+                  Clear
+                </button>
+              )}
+            </div>
+          )}
+        </div>
+
+        <select
+          value={authorFilterId}
+          onChange={(e) => setAuthorFilterId(e.target.value)}
+          className="h-8 text-sm rounded-md border bg-background px-2"
+        >
+          <option value="">All authors ({posts?.length ?? 0})</option>
+          {authors.map((a) => (
+            <option key={a.id} value={a.id}>
+              {a.name} ({authorCounts[a.id] ?? 0})
+            </option>
+          ))}
+          {authorCounts.__none__ > 0 && <option value="__none__">No author ({authorCounts.__none__})</option>}
+        </select>
       </div>
 
       {selectedIds.size > 0 && (
@@ -230,6 +333,7 @@ export default function BlogsListPage() {
                 />
               </th>
               <th className="text-left px-4 py-3 font-semibold">Title</th>
+              <th className="text-left px-4 py-3 font-semibold">Category</th>
               <th className="text-left px-4 py-3 font-semibold">Author</th>
               <th className="text-left px-4 py-3 font-semibold">Status</th>
               <th className="text-left px-4 py-3 font-semibold">Updated</th>
@@ -237,7 +341,7 @@ export default function BlogsListPage() {
             </tr>
           </thead>
           <tbody className="divide-y">
-            {posts?.map((post) => (
+            {visiblePosts.map((post) => (
               <tr key={post.id} className={`hover:bg-muted/30 ${selectedIds.has(post.id) ? 'bg-vare-purple/[0.03]' : ''}`}>
                 <td className="px-4 py-3">
                   <input
@@ -249,6 +353,18 @@ export default function BlogsListPage() {
                   />
                 </td>
                 <td className="px-4 py-3 font-medium">{post.title}</td>
+                <td className="px-4 py-3 text-muted-foreground">
+                  <div className="flex flex-wrap gap-1">
+                    {(post.category ?? '')
+                      .split(',')
+                      .map((c) => c.trim())
+                      .filter(Boolean)
+                      .map((c) => (
+                        <span key={c} className="px-1.5 py-0.5 rounded bg-muted text-[11px]">{c}</span>
+                      ))}
+                    {!post.category && '—'}
+                  </div>
+                </td>
                 <td className="px-4 py-3 text-muted-foreground">{post.author?.name ?? '—'}</td>
                 <td className="px-4 py-3">
                   <span
@@ -297,7 +413,10 @@ export default function BlogsListPage() {
             ))}
           </tbody>
         </table>
-        {posts?.length === 0 && <p className="text-center text-sm text-muted-foreground py-10">No posts yet.</p>}
+        {posts && posts.length === 0 && <p className="text-center text-sm text-muted-foreground py-10">No posts yet.</p>}
+        {posts && posts.length > 0 && visiblePosts.length === 0 && (
+          <p className="text-center text-sm text-muted-foreground py-10">No posts match the selected filters.</p>
+        )}
       </div>
     </div>
   );

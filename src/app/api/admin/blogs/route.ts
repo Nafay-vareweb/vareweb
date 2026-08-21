@@ -21,6 +21,7 @@ export const GET = withErrorHandling(async (req: NextRequest) => {
       title: true,
       slug: true,
       status: true,
+      category: true,
       updatedAt: true,
       author: { select: { id: true, name: true } },
     },

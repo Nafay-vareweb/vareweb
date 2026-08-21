@@ -14,9 +14,14 @@ export const transporter = nodemailer.createTransport({
 interface EmailPayload {
   subject: string;
   html: string;
+  // Defaults to the fixed internal NOTIFICATION_EMAIL_TO mailbox (leads,
+  // form submissions). Pass an explicit address to reach someone else
+  // instead — e.g. a client's own email for client-portal activity (see
+  // src/lib/server/clientNotify.ts).
+  to?: string;
 }
 
-export const sendNotificationEmail = async ({ subject, html }: EmailPayload) => {
+export const sendNotificationEmail = async ({ subject, html, to }: EmailPayload) => {
   try {
     // Check if credentials exist before trying to send
     if (!process.env.SMTP_USER || !process.env.SMTP_PASS) {
@@ -30,7 +35,7 @@ export const sendNotificationEmail = async ({ subject, html }: EmailPayload) => 
       // SMTP_USER is whichever mailbox is doing the *sending*; this is who
       // actually reads leads day to day, and shouldn't change just because
       // the sending account changes.
-      to: process.env.NOTIFICATION_EMAIL_TO || 'contact@vareweb.com',
+      to: to || process.env.NOTIFICATION_EMAIL_TO || 'contact@vareweb.com',
       subject: subject,
       html: html,
     });

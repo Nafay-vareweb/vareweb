@@ -18,7 +18,7 @@ export default function Footer() {
 
   useEffect(() => { setMounted(true) }, [])
 
-  if (pathname?.startsWith('/admin') || pathname?.startsWith('/portal')) {
+  if (pathname?.startsWith('/admin') || pathname?.startsWith('/portal') || pathname?.startsWith('/client-portal')) {
     return null
   }
 

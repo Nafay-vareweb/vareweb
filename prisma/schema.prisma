@@ -335,6 +335,243 @@ model Announcement {
   @@index([createdAt])
 }
 
+// ── Client Portal ──────────────────────────────────────────────
+
+enum ClientStatus {
+  ACTIVE
+  INACTIVE
+}
+
+// Admin-provisioned login (mirrors Employee: admin sets email+password,
+// client never self-registers). See src/lib/auth/client-session.ts.
+model Client {
+  id           String       @id @default(cuid())
+  email        String       @unique
+  passwordHash String
+  name         String
+  companyName  String?
+  phone        String?
+  status       ClientStatus @default(ACTIVE)
+  // Admin-only internal note about this client — never shown in the client portal.
+  adminNote    String?      @db.Text
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+
+  project     ClientProject?
+  pages       ClientPage[]
+  updates     ClientUpdate[]
+  files       ClientFile[]
+  credentials ClientCredential[]
+  activities  ClientActivity[]
+
+  @@index([status])
+}
+
+enum ProjectStatus {
+  DISCOVERY
+  CONTENT_COLLECTION
+  DESIGN
+  DEVELOPMENT
+  REVIEW
+  LAUNCHED
+  MAINTENANCE
+}
+
+// One per Client. Two families of fields, deliberately different write
+// access (enforced in the API layer, not the schema):
+//  - "Website Form" fields (businessDescription..brandGuidelinesNote below):
+//    the original pre-sale questionnaire content — Admin-only write, client
+//    sees it read-only (it's a record of what they already told us, not a
+//    form to fill out again). See src/lib/clientProjectFields.ts.
+//  - Operational fields (existingWebsite..status): client-editable, except
+//    status which stays admin-only as before.
+// domainInfo/hostingInfo free-text fields (round 2) are gone — superseded by
+// the structured ClientCredential checklist below. socialMediaLinks
+// free-text is gone too — superseded by socialLinks (structured per-platform).
+model ClientProject {
+  id       String @id @default(cuid())
+  clientId String @unique
+  client   Client @relation(fields: [clientId], references: [id], onDelete: Cascade)
+
+  // ── Website Form (admin-only write) ──
+  businessDescription String? @db.Text
+  websitePurpose      Json    @default("[]")
+  targetAudience      String? @db.Text
+  primaryAction       Json    @default("[]")
+  contentReadyStatus  String?
+  designStyle         String?
+  graphicsNeeded      String?
+  brandGuidelinesNote String? @db.Text
+
+  // ── Operational (client-editable) ──
+  existingWebsite   String?
+  socialLinks       Json    @default("{}")
+  referenceWebsites String? @db.Text
+  timeline          String?
+  budgetRange       String?
+  additionalNotes   String? @db.Text
+  status            ProjectStatus @default(DISCOVERY)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// One per website page (Home, About, Contact, ...) the client creates
+// themselves. A page is a container of ordered ClientPageSections — the
+// actual content-collection unit is the section, not the page (see below).
+// colorPalette stays page-level (a page's overall design note).
+// Client-created and client-editable; Admin has full access; Employees
+// (Development/Designing roles) see it read-only.
+model ClientPage {
+  id           String   @id @default(cuid())
+  clientId     String
+  client       Client   @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  name         String
+  colorPalette String?  @db.Text
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  sections ClientPageSection[]
+  // General/unsectioned files attached directly to the page.
+  files    ClientFile[]
+
+  @@index([clientId, createdAt])
+}
+
+// One content block within a page — e.g. "Hero", "Testimonials", "About".
+// content is written first, then the section's image/video (via ClientFile.sectionId)
+// renders below it, matching how the client actually wants to hand over content.
+model ClientPageSection {
+  id        String   @id @default(cuid())
+  pageId    String
+  page      ClientPage @relation(fields: [pageId], references: [id], onDelete: Cascade)
+  order     Int      @default(0)
+  label     String
+  content   String?  @db.Text
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  files ClientFile[]
+
+  @@index([pageId, order])
+}
+
+// Progress feed posted by Admin or a Development/Designing-role Employee.
+// Client can no longer only read — see ClientUpdateReply below, which lets
+// all three sides reply, forming a real thread under each update.
+model ClientUpdate {
+  id         String   @id @default(cuid())
+  clientId   String
+  client     Client   @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  actorType  String   // 'ADMIN' | 'EMPLOYEE'
+  actorId    String
+  // Snapshotted so the entry still reads correctly if the author is later deleted.
+  actorName  String
+  title      String
+  message    String   @db.Text
+  createdAt  DateTime @default(now())
+
+  replies ClientUpdateReply[]
+
+  @@index([clientId, createdAt])
+}
+
+// A reply in the thread under one ClientUpdate — unlike ClientUpdate itself,
+// actorType here also allows 'CLIENT' since this is where the client talks back.
+model ClientUpdateReply {
+  id        String       @id @default(cuid())
+  updateId  String
+  update    ClientUpdate @relation(fields: [updateId], references: [id], onDelete: Cascade)
+  actorType String       // 'ADMIN' | 'EMPLOYEE' | 'CLIENT'
+  actorId   String
+  actorName String
+  message   String       @db.Text
+  createdAt DateTime     @default(now())
+
+  @@index([updateId, createdAt])
+}
+
+// The access/credentials checklist — hosting, domain registrar, CRM, APIs,
+// or any platform the team needs login access to. Admin curates which items
+// are actually needed (isNeeded) for this client's project; the client only
+// ever sees the needed ones and fills in the actual credentials. Real
+// passwords, so `passwordEncrypted` is AES-256-GCM ciphertext written/read
+// only through src/lib/server/crypto.ts — never plaintext, never logged.
+model ClientCredential {
+  id                String   @id @default(cuid())
+  clientId          String
+  client            Client   @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  label             String
+  isNeeded          Boolean  @default(true)
+  username          String?
+  passwordEncrypted String?  @db.Text
+  notes             String?  @db.Text
+  addedBy           String   // 'ADMIN' | 'CLIENT'
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  @@index([clientId, isNeeded])
+}
+
+// A lightweight, admin-visible feed of what clients and the dev/design team
+// are doing inside a client's portal (page/section edits, uploads,
+// credential fills, replies, updates posted). Deliberately separate from
+// AuditLog, which is scoped to HR-accountability actions (admin decisions,
+// cross-employee changes) — see that model's comment. Admin's own actions
+// aren't logged here; they already see everything they do directly, this
+// exists specifically to surface CLIENT/EMPLOYEE activity admin otherwise
+// has no visibility into.
+model ClientActivity {
+  id        String   @id @default(cuid())
+  clientId  String
+  client    Client   @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  actorType String   // 'CLIENT' | 'EMPLOYEE'
+  actorId   String
+  actorName String
+  action    String   // e.g. 'page.created', 'section.updated', 'file.uploaded', 'credential.filled', 'update.posted', 'update.replied'
+  detail    String?  @db.Text
+  createdAt DateTime @default(now())
+
+  @@index([clientId, createdAt])
+  @@index([createdAt])
+}
+
+enum FileKind {
+  IMAGE
+  VIDEO
+  DOCUMENT
+  OTHER
+}
+
+// Uploads from either side — client-provided assets/content, or deliverables
+// uploaded back by Admin/Employee. See src/lib/server/clientFiles.ts.
+model ClientFile {
+  id             String      @id @default(cuid())
+  clientId       String
+  client         Client      @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  // Optional — set when uploaded from a specific ClientPage (general, not
+  // tied to one section) or a specific ClientPageSection (content's image/
+  // video). Null on both = general file, unscoped. onDelete: SetNull so
+  // deleting a page/section never deletes the files themselves, just unlinks
+  // them back into the general Files list.
+  pageId         String?
+  page           ClientPage?        @relation(fields: [pageId], references: [id], onDelete: SetNull)
+  sectionId      String?
+  section        ClientPageSection? @relation(fields: [sectionId], references: [id], onDelete: SetNull)
+  uploadedByType String             // 'CLIENT' | 'ADMIN' | 'EMPLOYEE'
+  uploadedById   String?
+  uploadedByName String
+  fileName       String
+  fileUrl        String
+  fileKind       FileKind
+  fileSize       Int
+  createdAt      DateTime           @default(now())
+
+  @@index([clientId, createdAt])
+  @@index([pageId])
+  @@index([sectionId])
+}
+
 // Scoped to HR-accountability actions (admin decisions, cross-employee
 // changes) — not a generic system log. See src/lib/server/auditLog.ts.
 model AuditLog {

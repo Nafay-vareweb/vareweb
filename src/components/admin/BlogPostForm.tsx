@@ -8,6 +8,7 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
 import BlockEditor from '@/components/admin/BlockEditor/BlockEditor';
+import { CategoryMultiSelect } from '@/components/CategoryMultiSelect';
 import { emptyBlock, type Block, type HtmlBlock } from '@/lib/blocks/types';
 import { sanitizeBlockHtml } from '@/lib/blocks/sanitize';
 import { datetimeLocalToIso } from '@/lib/datetimeLocal';
@@ -271,7 +272,7 @@ export default function BlogPostForm({ initial }: { initial: BlogPostFormValue }
             </div>
             <div className="space-y-1">
               <label className="text-xs text-muted-foreground">Category</label>
-              <Input value={value.category} onChange={(e) => set('category', e.target.value)} className="text-xs" />
+              <CategoryMultiSelect value={value.category} onChange={(v) => set('category', v)} categoriesApiUrl="/api/admin/blogs/categories" />
             </div>
             <div className="space-y-1">
               <label className="text-xs text-muted-foreground">Tags (comma separated)</label>

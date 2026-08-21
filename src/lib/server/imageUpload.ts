@@ -22,10 +22,17 @@ const MAX_WIDTH: Record<string, number> = {
   avatar: 512,
 };
 
-function uploadToCloudinary(buffer: Buffer, publicId: string): Promise<UploadApiResponse> {
+// Shared by this file's processUpload (blog/author images) and
+// src/lib/server/clientFiles.ts (client portal images/videos/documents) —
+// the one place that wraps Cloudinary's upload_stream callback API in a Promise.
+export function uploadBufferToCloudinary(
+  buffer: Buffer,
+  publicId: string,
+  options: { resource_type: 'image' | 'video' | 'raw'; format?: string }
+): Promise<UploadApiResponse> {
   return new Promise((resolve, reject) => {
     const stream = cloudinary.uploader.upload_stream(
-      { public_id: publicId, resource_type: 'image', format: 'webp', overwrite: false },
+      { public_id: publicId, overwrite: false, ...options },
       (err, result) => {
         if (err || !result) return reject(err ?? new Error('Cloudinary upload failed'));
         resolve(result);
@@ -77,7 +84,7 @@ export async function processUpload(req: NextRequest): Promise<Response> {
   const publicId = `vareweb/${kind}/${year}/${month}/${randomUUID()}`;
 
   try {
-    const result = await uploadToCloudinary(output, publicId);
+    const result = await uploadBufferToCloudinary(output, publicId, { resource_type: 'image', format: 'webp' });
     return NextResponse.json({ ok: true, url: result.secure_url, width: result.width, height: result.height });
   } catch (err) {
     console.error('[upload] Cloudinary upload failed', err);

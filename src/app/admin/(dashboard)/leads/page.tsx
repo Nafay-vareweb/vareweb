@@ -36,7 +36,7 @@ const TYPE_TAG_STYLES: Record<string, string> = {
 
 const FILTERS = ['ALL', 'CONTACT', 'APPOINTMENT', 'NEWSLETTER', 'MOCKUP', 'CAREER'];
 
-const LEAD_STATUSES = ['new', 'contacted', 'qualified', 'converted', 'lost'];
+const LEAD_STATUSES = ['new', 'contacted', 'qualified', 'converted', 'won', 'lost', 'fake'];
 
 // Fields already shown separately above the divider (name in the row header,
 // email/phone in the expanded section) — hidden here to avoid repeating them.
