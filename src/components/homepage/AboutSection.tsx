@@ -121,7 +121,7 @@ export default function AboutSection() {
               <span className="inline-flex items-center px-3 py-1.5 rounded-full bg-[#EC008C]/10 border border-[#EC008C]/20 text-[#EC008C] text-xs font-bold uppercase tracking-widest mb-6">About Vareweb</span>
             </div>
             <h2 className="about-reveal text-3xl sm:text-4xl lg:text-5xl font-black text-black dark:text-white leading-tight mb-6">
-           A Growth Partner, Not Just Another <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#EC008C] to-[#633585]">Web Shop</span>
+           A Growth Partner, Not Just Anotherrr <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#EC008C] to-[#633585]">Web Shop</span>
             </h2>
             <p className="about-reveal text-black dark:text-white/70 text-lg leading-relaxed mb-6">
               Vareweb started in Dallas in 2022 with a problem we kept seeing: businesses would pay for a beautiful website, launch it, and then watch the leads it generated sit unanswered in an inbox for days. A website that doesn't convert, and a lead that doesn't get followed up on, are the same lost sale. So instead of building just websites, we built the system around them.
