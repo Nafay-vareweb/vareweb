@@ -8,7 +8,7 @@ import { ArrowRight, ExternalLink, Check } from 'lucide-react';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const IMG = '/portfolio/ghl-heard-recovery-nonprofit';
+const IMG = 'https://res.cloudinary.com/np6wf7ks/image/upload/vareweb/portfolio/ghl-heard-recovery-nonprofit';
 
 function BrowserFrame({
   url,

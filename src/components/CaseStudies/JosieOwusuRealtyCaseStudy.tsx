@@ -8,7 +8,7 @@ import { ArrowRight, ExternalLink } from 'lucide-react';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const IMG = '/portfolio/josie-owusu-realty-seo';
+const IMG = 'https://res.cloudinary.com/np6wf7ks/image/upload/vareweb/portfolio/josie-owusu-realty-seo';
 
 function BrowserFrame({
   url,

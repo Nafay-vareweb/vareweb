@@ -8,7 +8,7 @@ import { ArrowRight, ExternalLink, Check } from 'lucide-react';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const IMG = '/portfolio/web-design-agl-drone-imagery';
+const IMG = 'https://res.cloudinary.com/np6wf7ks/image/upload/vareweb/portfolio/web-design-agl-drone-imagery';
 
 function BrowserFrame({
   url,

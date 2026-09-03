@@ -8,7 +8,7 @@ import { ArrowRight, ExternalLink, Check, Menu, Heart, ShoppingBag } from 'lucid
 
 gsap.registerPlugin(ScrollTrigger);
 
-const IMG = '/portfolio/jackets-collection';
+const IMG = 'https://res.cloudinary.com/np6wf7ks/image/upload/vareweb/portfolio/jackets-collection';
 
 function BrowserFrame({
   url,

@@ -7,6 +7,9 @@ import JosieOwusuRealtyCaseStudy from './JosieOwusuRealtyCaseStudy';
 import SpokenMedSpaCaseStudy from './SpokenMedSpaCaseStudy';
 import HeardCaseStudy from './HeardCaseStudy';
 import AglDroneImageryCaseStudy from './AglDroneImageryCaseStudy';
+import FrostButtercreamCaseStudy from './FrostButtercreamCaseStudy';
+import ArzDecorCaseStudy from './ArzDecorCaseStudy';
+import DrainMechanicsCaseStudy from './DrainMechanicsCaseStudy';
 
 const caseStudyLayouts: Record<string, React.ComponentType> = {
   'ghl-automation-yola-fawaz-chiropractic': YolaFawazChiropracticCaseStudy,
@@ -18,6 +21,9 @@ const caseStudyLayouts: Record<string, React.ComponentType> = {
   'wix-ghl-spoken-med-spa': SpokenMedSpaCaseStudy,
   'ghl-heard-recovery-nonprofit': HeardCaseStudy,
   'web-design-agl-drone-imagery': AglDroneImageryCaseStudy,
+  'shopify-frost-buttercream': FrostButtercreamCaseStudy,
+  'shopify-arz-decor': ArzDecorCaseStudy,
+  'ghl-automation-drain-mechanics': DrainMechanicsCaseStudy,
 };
 
 export default caseStudyLayouts;

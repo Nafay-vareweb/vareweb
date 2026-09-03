@@ -8,7 +8,7 @@ import { ArrowRight, ExternalLink, Check } from 'lucide-react';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const IMG = '/portfolio/wix-ghl-spoken-med-spa';
+const IMG = 'https://res.cloudinary.com/np6wf7ks/image/upload/vareweb/portfolio/wix-ghl-spoken-med-spa';
 
 function BrowserFrame({
   url,
@@ -336,7 +336,7 @@ export default function SpokenMedSpaCaseStudy() {
                 </div>
               </div>
               <div className="rounded-2xl border border-gray-200 dark:border-white/[0.08] bg-white dark:bg-white/[0.03] p-6 flex items-center gap-5">
-                <img src={`${IMG}/award-best-of-gwinnett-2025.jpeg`} alt="Voted Best of Gwinnett 2025 award graphic" loading="lazy" className="w-20 h-20 object-cover rounded-xl flex-shrink-0" />
+                <img src={`${IMG}/award-best-of-gwinnett-2025.jpg`} alt="Voted Best of Gwinnett 2025 award graphic" loading="lazy" className="w-20 h-20 object-cover rounded-xl flex-shrink-0" />
                 <div>
                   <p className="font-mono text-[9px] font-bold text-vare-purple uppercase tracking-[0.1em] mb-1">Trust Signal</p>
                   <p className="text-black dark:text-white text-[12px] leading-[1.6]">Spoken&apos;s &quot;Voted Best of Gwinnett 2025&quot; recognition, referenced on the live site as a trust signal.</p>

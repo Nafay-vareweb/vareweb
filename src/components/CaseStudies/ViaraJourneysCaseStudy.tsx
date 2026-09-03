@@ -8,7 +8,7 @@ import { ArrowRight, ExternalLink, Check } from 'lucide-react';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const IMG = '/portfolio/viara-journeys';
+const IMG = 'https://res.cloudinary.com/np6wf7ks/image/upload/vareweb/portfolio/viara-journeys';
 
 const challengeCards = [
   {
