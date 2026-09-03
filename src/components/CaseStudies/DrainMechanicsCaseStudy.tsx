@@ -8,6 +8,8 @@ import { ArrowRight, Check } from 'lucide-react';
 
 gsap.registerPlugin(ScrollTrigger);
 
+const IMG = 'https://res.cloudinary.com/np6wf7ks/image/upload/vareweb/portfolio/drain-mechanics';
+
 const leadRecoverySteps = [
   { title: 'Inbound Call', desc: 'Customer calls for plumbing, septic, or repair help' },
   { title: 'Missed Call', desc: 'After-hours, team on road, busy line, no answer' },
@@ -242,44 +244,61 @@ export default function DrainMechanicsCaseStudy() {
               <span key={t} className="px-3 py-1.5 rounded-full border border-gray-200 dark:border-white/10 text-black dark:text-white text-[11px] font-bold">{t}</span>
             ))}
           </div>
-          <h1 className="hero-anim text-3xl sm:text-4xl md:text-5xl font-black text-black dark:text-white leading-[1.1] mb-6 opacity-0 max-w-3xl">
-            Turning Missed Calls Into{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light">Booked Plumbing Jobs</span>
-          </h1>
-          <p className="hero-anim text-black dark:text-white text-[16px] leading-[1.75] mb-8 opacity-0 max-w-2xl">
-            Drain Mechanics needed more than a contact form and a phone number. As a plumbing, septic, backflow, and emergency-service contractor, the business receives high-intent enquiries from homeowners, builders, and commercial customers who often need help now - not after the office catches up. Vareweb mapped that demand into a GoHighLevel automation system built around speed-to-lead, job-type routing, quote follow-up, service reminders, and review generation.
-          </p>
-          <div className="hero-anim opacity-0 flex flex-wrap items-center gap-4 mb-10">
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-vare-purple to-vare-pink text-white text-[13px] font-bold hover:opacity-90 hover:shadow-lg hover:shadow-vare-purple/30 transition-all"
-            >
-              Build My Automation System <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
-            <Link
-              href="/portfolio?filter=GHL Automation"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-gray-300 dark:border-white/20 text-black dark:text-white text-[13px] font-bold hover:border-vare-purple hover:text-vare-purple transition-colors"
-            >
-              Explore GHL Automation
-            </Link>
-          </div>
 
-          <div className="hero-anim opacity-0 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 rounded-2xl border border-gray-200 dark:border-white/10 overflow-hidden mb-8">
-            {[
-              { l: 'Client', v: 'Drain Mechanics' },
-              { l: 'Industry', v: 'Plumbing, Septic & Backflow' },
-              { l: 'Platform', v: 'GoHighLevel' },
-              { l: 'Services', v: 'CRM, Workflows, SMS, Pipelines, Reviews' },
-              { l: 'Timeline', v: '21-Day Automation Build' },
-            ].map((f, i) => (
-              <div key={i} className="p-4 lg:border-r border-gray-200 dark:border-white/10 last:border-r-0 border-t lg:border-t-0 first:border-t-0">
-                <p className="text-[9px] font-bold text-black dark:text-white uppercase tracking-widest mb-1.5">{f.l}</p>
-                <p className="text-black dark:text-white text-[13px] font-bold leading-snug">{f.v}</p>
+          <div className="grid grid-cols-1 lg:grid-cols-[1.35fr_1fr] gap-10 lg:gap-14 items-start">
+            <div>
+              <h1 className="hero-anim text-3xl sm:text-4xl md:text-5xl font-black text-black dark:text-white leading-[1.1] mb-6 opacity-0">
+                Turning Missed Calls Into{' '}
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light">Booked Plumbing Jobs</span>
+              </h1>
+              <p className="hero-anim text-black dark:text-white text-[16px] leading-[1.75] mb-8 opacity-0">
+                Drain Mechanics needed more than a contact form and a phone number. As a plumbing, septic, backflow, and emergency-service contractor, the business receives high-intent enquiries from homeowners, builders, and commercial customers who often need help now - not after the office catches up. Vareweb mapped that demand into a GoHighLevel automation system built around speed-to-lead, job-type routing, quote follow-up, service reminders, and review generation.
+              </p>
+              <div className="hero-anim opacity-0 flex flex-wrap items-center gap-4 mb-10">
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-vare-purple to-vare-pink text-white text-[13px] font-bold hover:opacity-90 hover:shadow-lg hover:shadow-vare-purple/30 transition-all"
+                >
+                  Build My Automation System <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+                <Link
+                  href="/portfolio?filter=GHL Automation"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-gray-300 dark:border-white/20 text-black dark:text-white text-[13px] font-bold hover:border-vare-purple hover:text-vare-purple transition-colors"
+                >
+                  Explore GHL Automation
+                </Link>
               </div>
-            ))}
+
+              <div className="hero-anim opacity-0 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 rounded-2xl border border-gray-200 dark:border-white/10 overflow-hidden">
+                {[
+                  { l: 'Client', v: 'Drain Mechanics' },
+                  { l: 'Industry', v: 'Plumbing, Septic & Backflow' },
+                  { l: 'Platform', v: 'GoHighLevel' },
+                  { l: 'Services', v: 'CRM, Workflows, SMS, Pipelines, Reviews' },
+                  { l: 'Timeline', v: '21-Day Automation Build' },
+                ].map((f, i) => (
+                  <div key={i} className="p-4 lg:border-r border-gray-200 dark:border-white/10 last:border-r-0 border-t lg:border-t-0 first:border-t-0">
+                    <p className="text-[9px] font-bold text-black dark:text-white uppercase tracking-widest mb-1.5">{f.l}</p>
+                    <p className="text-black dark:text-white text-[13px] font-bold leading-snug">{f.v}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="hero-anim opacity-0">
+              <div className="relative rounded-3xl border border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-white/[0.03] overflow-hidden flex flex-col">
+                <img src={`${IMG}/hero-truck-signage.jpg`} alt="Drain Mechanics branded septic truck and business signage" loading="eager" className="w-full h-auto object-cover" />
+                <div className="p-4">
+                  <div className="w-full rounded-xl bg-white dark:bg-black/30 border border-gray-200 dark:border-white/[0.08] p-4">
+                    <p className="text-[9px] font-bold text-vare-purple uppercase tracking-widest mb-1">Service Fleet</p>
+                    <p className="text-black dark:text-white text-[13px] font-bold">Brevard&apos;s Plumbing &amp; Drain Specialist</p>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
 
-          <div className="hero-anim opacity-0 grid grid-cols-2 lg:grid-cols-4 rounded-2xl border border-gray-200 dark:border-white/10 overflow-hidden">
+          <div className="hero-anim opacity-0 mt-8 grid grid-cols-2 lg:grid-cols-4 rounded-2xl border border-gray-200 dark:border-white/10 overflow-hidden">
             {[
               { v: '24/7', d: 'Missed-call and emergency enquiry response coverage', sub: 'Office hours + nights + weekends' },
               { v: '6', d: 'Core workflows built for lead capture, booking, reminders, and reviews', sub: 'No manual copy-paste follow-up' },

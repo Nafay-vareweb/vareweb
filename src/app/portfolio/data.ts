@@ -361,6 +361,7 @@ export const portfolioItems: PortfolioItem[] = [
     description: 'Turning missed calls into booked plumbing jobs with a 21-day GoHighLevel automation build.',
     gradient: 'from-vare-purple via-purple-700 to-vare-pink',
     pattern: 'radial-gradient(circle at 30% 70%, rgba(255,255,255,0.06) 0%, transparent 50%)',
+    coverImage: 'https://res.cloudinary.com/np6wf7ks/image/upload/vareweb/portfolio/drain-mechanics/hero-truck-signage.jpg',
     challenge: 'Drain Mechanics needed more than a contact form and a phone number. As a plumbing, septic, backflow, and emergency-service contractor, the business receives high-intent enquiries from homeowners, builders, and commercial customers who often need help now - not after the office catches up. Vareweb mapped that demand into a GoHighLevel automation system built around speed-to-lead, job-type routing, quote follow-up, service reminders, and review generation.',
     solution: 'The system was designed around how a field-service team actually works. Leads come in while technicians are driving, on jobs, or after hours. Every automation had to protect response time while keeping office staff in control.',
     results: [
@@ -377,7 +378,10 @@ export const portfolioItems: PortfolioItem[] = [
       { step: '03', title: 'Workflow Deployment', description: 'Built the workflows that handle the repetitive parts of the customer journey without removing staff control.' },
       { step: '04', title: 'Testing & Handoff', description: 'Tested every trigger, message, branch, and pipeline movement before handing the system to the team.' },
     ],
-    gallery: [],
+    gallery: [
+      'https://res.cloudinary.com/np6wf7ks/image/upload/vareweb/portfolio/drain-mechanics/hero-truck-signage.jpg',
+      'https://res.cloudinary.com/np6wf7ks/image/upload/vareweb/portfolio/drain-mechanics/fleet-trucks.jpg',
+    ],
     testimonial: {
       quote: 'The goal was simple: when a homeowner has a leak, a clog, or a septic problem, the system should respond before that customer feels ignored. Good automation does not sound like automation. It sounds like a business that is paying attention.',
       author: 'Vareweb Automation Team',
