@@ -50,8 +50,8 @@ export const metadata: Metadata = {
   publisher: "Vareweb",
 
   icons: {
-    icon: "/hover-logo.png",
-    apple: "/hover-logo.png",
+    icon: "/hover-logo-dark.png",
+    apple: "/hover-logo-dark.png",
   },
 
   openGraph: {
