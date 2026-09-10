@@ -1005,7 +1005,7 @@ function ContactContent() {
               <div className="map-anim opacity-0">
                 <span className="text-vare-purple-light font-bold uppercase tracking-widest text-xs mb-4 block">Our Presence</span>
                 <h2 className="text-3xl md:text-5xl font-bold text-black dark:text-white mb-8">
-                  Visit Our <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple-light to-blue-400">Headquarters</span>
+                  Our <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple-light to-blue-400">Headquarter</span>
                 </h2>
 
                 <div className="space-y-8 mb-12">

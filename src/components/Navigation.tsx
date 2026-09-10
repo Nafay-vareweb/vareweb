@@ -311,7 +311,7 @@ export default function Navigation() {
                   <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
                 </span>
                 <Phone className="w-3 h-3" />
-                Book a Call
+                Call Us<span className="text-emerald-600 dark:text-emerald-400 text-[10px] font-black uppercase tracking-[0.1em]">· 9 AM – 6 PM CST</span>
               </button>
               <Link
                 href="/contact"
