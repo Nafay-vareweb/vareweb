@@ -48,7 +48,7 @@ export default function Footer() {
 
   const footerLinks = {
     about: [
-      { label: 'Who We Are', href: '/about' },
+      { label: 'About Us', href: '/about' },
       { label: 'Join Our Team', href: '/careers' },
       { label: 'Press & Media', href: '/blogs' },
        { label: 'What Clients Say', href: '/#client-reviews' },

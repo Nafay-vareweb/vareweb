@@ -322,7 +322,7 @@ export default function Navigation() {
                 className="hidden lg:inline-flex px-5 py-2 text-[11px] font-bold uppercase tracking-widest text-white rounded-lg hover:shadow-[0_0_24px_rgba(236,0,140,0.35)] transform hover:-translate-y-0.5 transition-all duration-300 items-center justify-center"
                 style={{ background: 'linear-gradient(135deg, #EC008C, #633585)' }}
               >
-                Get a Quote
+                Support Center
               </Link>
               <button
                 onClick={() => setIsOpen(!isOpen)}
