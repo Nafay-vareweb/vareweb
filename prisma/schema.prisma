@@ -335,6 +335,48 @@ model Announcement {
   @@index([createdAt])
 }
 
+enum PromoBannerTheme {
+  HALLOWEEN
+  THANKSGIVING
+  CHRISTMAS
+  NEW_YEAR
+  VALENTINES
+  JULY_FOURTH
+  BLACK_FRIDAY
+  CUSTOM
+}
+
+// Site-wide seasonal/promotional banner. Public visibility is resolved at
+// read time (see /api/promo-banner): isActive AND within [startDate, endDate]
+// when set. Only the single highest-priority eligible banner is ever shown
+// on the public site — not a stacked/rotating set. Manageable from both the
+// Admin dashboard and, per-employee, the portal (see PROMO_BANNER_ROLES in
+// src/lib/roles.ts) — "give access to anyone" is an employee role grant, not
+// a separate permission system.
+model PromoBanner {
+  id            String           @id @default(cuid())
+  theme         PromoBannerTheme
+  title         String
+  message       String           @db.Text
+  emoji         String
+  colorFrom     String
+  colorTo       String
+  ctaText       String?
+  ctaLink       String?
+  isActive      Boolean          @default(true)
+  startDate     DateTime?
+  endDate       DateTime?
+  priority      Int              @default(0)
+  createdByType String           // 'ADMIN' | 'EMPLOYEE'
+  createdById   String
+  // Snapshotted so the entry still reads correctly if the author is later deleted.
+  createdByName String
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
+
+  @@index([isActive, startDate, endDate])
+}
+
 // ── Client Portal ──────────────────────────────────────────────
 
 enum ClientStatus {

@@ -534,6 +534,67 @@ html:not(.js-ready) .opacity-0 {
   }
 }
 
+/* Promo banner emoji — a small, cartoonish wiggle to draw the eye without
+   being distracting on a slim top strip. See src/components/PromoBannerVisual.tsx. */
+@keyframes banner-wiggle {
+
+  0%,
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+
+  25% {
+    transform: rotate(-10deg) scale(1.08);
+  }
+
+  75% {
+    transform: rotate(10deg) scale(1.08);
+  }
+}
+
+.animate-banner-wiggle {
+  animation: banner-wiggle 1.8s ease-in-out infinite;
+}
+
+/* Promo banner — premium strip treatment. See src/components/PromoBannerVisual.tsx.
+   banner-sweep: a soft diagonal gleam that glides across the strip on a loop.
+   banner-pan: the gradient background itself drifts slowly, so the banner
+   never looks static even when nothing else is animating.
+   banner-drop-in: one-shot entrance when the banner first mounts. */
+@keyframes banner-sweep {
+  0% {
+    transform: translateX(-60%) skewX(-20deg);
+  }
+
+  100% {
+    transform: translateX(160%) skewX(-20deg);
+  }
+}
+
+@keyframes banner-pan {
+
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes banner-drop-in {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
 @keyframes shimmer {
   0% {
     background-position: -200% 0;

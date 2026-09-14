@@ -21,6 +21,7 @@ import {
   NotebookText,
   Building2,
   Activity,
+  PartyPopper,
 } from 'lucide-react';
 import { toast } from 'sonner';
 
@@ -31,6 +32,7 @@ const NAV = [
   { href: '/admin/leads', label: 'Leads', icon: Inbox, exact: false },
   { href: '/admin/clients', label: 'Clients', icon: Building2, exact: false },
   { href: '/admin/client-activity', label: 'Client Activity', icon: Activity, exact: false },
+  { href: '/admin/promo-banners', label: 'Promo Banners', icon: PartyPopper, exact: false },
   { href: '/admin/hr/employees', label: 'Employees', icon: IdCard, exact: false },
   { href: '/admin/hr/attendance', label: 'Attendance', icon: CalendarCheck, exact: false },
   { href: '/admin/hr/daily-reports', label: 'Daily Reports', icon: NotebookText, exact: false },

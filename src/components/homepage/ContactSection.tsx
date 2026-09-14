@@ -78,7 +78,8 @@ export default function ContactSection() {
                   </div>
                   <div>
                     <div className="text-sm text-black/80 dark:text-white/50 uppercase tracking-wide">Phone</div>
-                    <a href="tel:+14694666031" className="font-semibold text-black dark:text-white/80">+1 (469) 466-6031</a>
+                    <a href="tel:+14694666031" className="font-semibold text-black dark:text-white/80 block">+1 (469) 466-6031</a>
+                    <a href="tel:+14422336044" className="font-semibold text-black dark:text-white/80 block">+1 (442) 233-6044</a>
                   </div>
                 </div>
 

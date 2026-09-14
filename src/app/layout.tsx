@@ -9,6 +9,7 @@ import Footer from "@/components/Footer";
 import ScrollToTop from "@/components/ScrollToTop";
 import FacebookPixel from "@/components/FacebookPixel";
 import ChatWidget from "@/components/ChatWidget";
+import PromoBanner from "@/components/PromoBanner";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -131,6 +132,11 @@ const organizationSchema = {
 
   telephone: "+14694666031",
   email: "contact@vareweb.com",
+
+  contactPoint: [
+    { "@type": "ContactPoint", telephone: "+14694666031", contactType: "customer service" },
+    { "@type": "ContactPoint", telephone: "+14422336044", contactType: "customer service" },
+  ],
 
   sameAs: [
     "https://instagram.com/Vareweb",
@@ -315,7 +321,22 @@ export default function RootLayout({
           <ScrollToTop />
           <CustomCursor />
 
-          {children}
+          <PromoBanner />
+          {/*
+            Navigation is `fixed` and reads --vareweb-banner-h to shift itself
+            down below the banner (see src/components/PromoBanner.tsx and
+            src/components/Navigation.tsx) — but every page's own hero section
+            has a fixed top padding calibrated for nav sitting at the very top
+            (banner height 0). Without this wrapper, a live banner pushes nav
+            down while hero content stays put, crushing the gap between them.
+            Padding this wrapper by the same variable pushes ALL in-flow page
+            content down to match, so the nav-to-hero gap stays constant
+            whether or not a banner is showing — and is exactly 0px (no
+            change at all) when there's no banner.
+          */}
+          <div style={{ paddingTop: 'var(--vareweb-banner-h, 0px)', transition: 'padding-top 300ms ease' }}>
+            {children}
+          </div>
           <Footer />
           <Toaster />
         </ThemeProvider>

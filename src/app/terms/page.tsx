@@ -283,8 +283,11 @@ export default function TermsPage() {
                         <Phone className="w-5 h-5 text-vare-purple-light flex-shrink-0 mt-0.5" />
                         <div>
                           <p className="text-sm font-semibold text-black dark:text-white">Phone</p>
-                          <a href="tel:+14694666031" className="text-sm text-black dark:text-white/60 hover:text-[#a78bfa] transition-colors">
+                          <a href="tel:+14694666031" className="text-sm text-black dark:text-white/60 hover:text-[#a78bfa] transition-colors block">
                             +1 (469) 466-6031
+                          </a>
+                          <a href="tel:+14422336044" className="text-sm text-black dark:text-white/60 hover:text-[#a78bfa] transition-colors block">
+                            +1 (442) 233-6044
                           </a>
                         </div>
                       </div>

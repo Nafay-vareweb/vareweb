@@ -233,7 +233,12 @@ export default function Navigation() {
     <>
       <nav
         ref={navRef}
-        className={`fixed top-0 left-0 right-0 z-[9999] pointer-events-auto transition-[padding] duration-500 will-change-transform ${scrolled ? 'py-2' : 'py-4'}`}
+        // top reads a CSS var PromoBanner sets to its own height (0px when no
+        // banner is showing) — see src/components/PromoBanner.tsx — so the
+        // nav shifts down to sit right below the banner instead of the fixed
+        // banner (higher z-index) covering it.
+        style={{ top: 'var(--vareweb-banner-h, 0px)', transition: 'top 300ms ease, padding 500ms' }}
+        className={`fixed left-0 right-0 z-[9999] pointer-events-auto will-change-transform ${scrolled ? 'py-2' : 'py-4'}`}
       >
         <div className={`absolute inset-0 transition-all duration-500 pointer-events-none ${
           scrolled

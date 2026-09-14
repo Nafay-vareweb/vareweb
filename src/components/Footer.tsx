@@ -25,6 +25,7 @@ export default function Footer() {
   const contactDetails = [
     { icon: Mail, label: 'Email', value: 'contact@vareweb.com', href: 'mailto:contact@vareweb.com' },
     { icon: Phone, label: 'Phone', value: '+1 (469) 466-6031', href: 'tel:+14694666031' },
+    { icon: Phone, label: 'Phone 2', value: '+1 (442) 233-6044', href: 'tel:+14422336044' },
     { icon: MapPin, label: 'Address', value: '5400 Preston Oaks Rd, Dallas, TX 75254, USA', href: 'https://maps.app.goo.gl/VWgp48NrKJArhH6i7' },
   ]
 

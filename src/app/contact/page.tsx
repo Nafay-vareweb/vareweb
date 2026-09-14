@@ -37,6 +37,7 @@ const glanceRows: { label: string; value: string; highlight?: 'orange' | 'green'
 const contactDetailsCard = [
   { icon: Mail, label: 'Email', value: 'contact@vareweb.com', href: 'mailto:contact@vareweb.com' },
   { icon: Phone, label: 'Phone', value: '+1 (469) 466-6031', href: 'tel:+14694666031' },
+  { icon: Phone, label: 'Phone 2', value: '+1 (442) 233-6044', href: 'tel:+14422336044' },
   { icon: MapPin, label: 'Headquarters', value: '5400 Preston Oaks Rd, Dallas, TX 75254, USA', href: 'https://maps.app.goo.gl/VWgp48NrKJArhH6i7' },
   { icon: Star, label: 'Average Rating', value: '4.9 / 5.0 · 94% Retention', href: undefined },
 ];
@@ -44,6 +45,7 @@ const contactDetailsCard = [
 const directContactRows = [
   { icon: Mail, title: 'Email Us Directly', value: 'contact@vareweb.com', href: 'mailto:contact@vareweb.com' },
   { icon: Phone, title: 'Call Us', value: '+1 (469) 466-6031 · Mon–Fri, 9am-6pm CST', href: 'tel:+14694666031' },
+  { icon: Phone, title: 'Also Call Us', value: '+1 (442) 233-6044 · Mon–Fri, 9am-6pm CST', href: 'tel:+14422336044' },
   { icon: Linkedin, title: 'Connect on LinkedIn', value: 'linkedin.com/company/vareweb', href: 'https://linkedin.com/company/Vareweb' },
 ];
 
@@ -881,7 +883,7 @@ function ContactContent() {
           <div className="absolute bottom-[-30%] right-[-10%] w-[400px] h-[400px] rounded-full opacity-10 dark:opacity-20 pointer-events-none"
             style={{ background: 'radial-gradient(circle,#ec4899,transparent 70%)', filter: 'blur(70px)' }} />
 
-          <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28">
+          <div className="relative z-10 max-w-7xl mx-auto px-2 sm:px-6 lg:px-0 py-20 sm:py-28">
             <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
 
               {/* Animated phone orb */}
@@ -933,27 +935,40 @@ function ContactContent() {
                 </p>
 
                 {/* Buttons row */}
-                <div className="flex flex-col sm:flex-row items-center lg:items-start gap-4">
+                <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start flex-wrap gap-3">
                   {/* Click-to-call button */}
                   <a
                     href="tel:+14694666031"
-                    className="group relative inline-flex items-center gap-4 px-8 sm:px-10 py-5 rounded-2xl text-white font-black text-xl sm:text-2xl transition-all duration-300 hover:-translate-y-1 overflow-hidden"
-                    style={{ background: 'linear-gradient(135deg,#7c4dbb,#a855f7,#ec4899)', boxShadow: '0 4px 30px rgba(124,77,187,0.35)' }}
-                    onMouseEnter={e => (e.currentTarget.style.boxShadow = '0 8px 50px rgba(124,77,187,0.55)')}
-                    onMouseLeave={e => (e.currentTarget.style.boxShadow = '0 4px 30px rgba(124,77,187,0.35)')}
+                    className="group relative inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-white font-bold text-sm transition-all duration-300 hover:-translate-y-0.5 overflow-hidden"
+                    style={{ background: 'linear-gradient(135deg,#7c4dbb,#a855f7,#ec4899)', boxShadow: '0 4px 20px rgba(124,77,187,0.3)' }}
+                    onMouseEnter={e => (e.currentTarget.style.boxShadow = '0 6px 30px rgba(124,77,187,0.5)')}
+                    onMouseLeave={e => (e.currentTarget.style.boxShadow = '0 4px 20px rgba(124,77,187,0.3)')}
                   >
                     <div className="absolute inset-0 bg-white/10 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700 skew-x-12" />
-                    <Phone className="w-6 h-6 relative z-10 group-hover:rotate-12 transition-transform duration-300" />
-                    <span className="relative z-10 tracking-tight">+1 (469) 466-6031</span>
+                    <Phone className="w-4 h-4 relative z-10 flex-shrink-0 group-hover:rotate-12 transition-transform duration-300" />
+                    <span className="relative z-10 tracking-tight whitespace-nowrap">+1 (469) 466-6031</span>
+                  </a>
+
+                  {/* Second number, same click-to-call treatment */}
+                  <a
+                    href="tel:+14422336044"
+                    className="group relative inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-white font-bold text-sm transition-all duration-300 hover:-translate-y-0.5 overflow-hidden"
+                    style={{ background: 'linear-gradient(135deg,#7c4dbb,#a855f7,#ec4899)', boxShadow: '0 4px 20px rgba(124,77,187,0.3)' }}
+                    onMouseEnter={e => (e.currentTarget.style.boxShadow = '0 6px 30px rgba(124,77,187,0.5)')}
+                    onMouseLeave={e => (e.currentTarget.style.boxShadow = '0 4px 20px rgba(124,77,187,0.3)')}
+                  >
+                    <div className="absolute inset-0 bg-white/10 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700 skew-x-12" />
+                    <Phone className="w-4 h-4 relative z-10 flex-shrink-0 group-hover:rotate-12 transition-transform duration-300" />
+                    <span className="relative z-10 tracking-tight whitespace-nowrap">+1 (442) 233-6044</span>
                   </a>
 
                   {/* Scroll-to-calendar button */}
                   <button
                     onClick={() => document.getElementById('apointment')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
-                    className="group relative inline-flex items-center gap-3 px-8 py-5 rounded-2xl font-black text-xl sm:text-2xl transition-all duration-300 hover:-translate-y-1 overflow-hidden border-2 border-vare-purple/40 dark:border-vare-purple/50 bg-white dark:bg-white/[0.04] text-gray-800 dark:text-white hover:border-vare-purple hover:bg-purple-50 dark:hover:bg-white/[0.08]"
+                    className="group relative inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-bold text-sm transition-all duration-300 hover:-translate-y-0.5 overflow-hidden border-2 border-vare-purple/40 dark:border-vare-purple/50 bg-white dark:bg-white/[0.04] text-gray-800 dark:text-white hover:border-vare-purple hover:bg-purple-50 dark:hover:bg-white/[0.08]"
                   >
-                    <Calendar className="w-6 h-6 text-vare-purple group-hover:scale-110 transition-transform duration-300" />
-                    <span className="tracking-tight">Book a Meeting</span>
+                    <Calendar className="w-4 h-4 flex-shrink-0 text-vare-purple group-hover:scale-110 transition-transform duration-300" />
+                    <span className="tracking-tight whitespace-nowrap">Book a Meeting</span>
                   </button>
                 </div>
 
@@ -1157,7 +1172,10 @@ function ContactContent() {
                         <div className="w-8 h-8 rounded-lg bg-vare-purple/20 flex items-center justify-center">
                           <Phone className="w-4 h-4 text-vare-purple" />
                         </div>
-                        <span className="text-black dark:text-white font-bold text-sm tracking-tight text-glow">+1 (469) 466-6031</span>
+                        <div className="flex flex-col leading-tight">
+                          <span className="text-black dark:text-white font-bold text-sm tracking-tight text-glow">+1 (469) 466-6031</span>
+                          <span className="text-black dark:text-white font-bold text-sm tracking-tight text-glow">+1 (442) 233-6044</span>
+                        </div>
                       </div>
                     </div>
 

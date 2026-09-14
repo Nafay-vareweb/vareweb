@@ -15,6 +15,7 @@ export const EMPLOYEE_ROLES = [
   { id: 'LEAD_GENERATION', label: 'Lead Generation' },
   { id: 'HR', label: 'HR' },
   { id: 'DESIGNING', label: 'Designing Team' },
+  { id: 'PROMOTIONS', label: 'Promotions & Banners' },
 ] as const;
 
 export type EmployeeRoleId = (typeof EMPLOYEE_ROLES)[number]['id'];
@@ -25,6 +26,7 @@ export const employeeRoleSchema = z.enum(EMPLOYEE_ROLE_IDS);
 export const LEADS_ROLES: EmployeeRoleId[] = ['LEAD_GENERATION', 'SALES'];
 export const BLOGS_ROLES: EmployeeRoleId[] = ['CONTENT_WRITER', 'BLOG_POSTER'];
 export const CLIENTS_ROLES: EmployeeRoleId[] = ['DEVELOPMENT', 'DESIGNING'];
+export const PROMO_BANNER_ROLES: EmployeeRoleId[] = ['PROMOTIONS'];
 
 export function roleLabel(id: string): string {
   return EMPLOYEE_ROLES.find((r) => r.id === id)?.label ?? id;

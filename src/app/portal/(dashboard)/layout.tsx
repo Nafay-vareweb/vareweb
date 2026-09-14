@@ -18,8 +18,9 @@ import {
   Bell,
   NotebookText,
   Building2,
+  PartyPopper,
 } from 'lucide-react';
-import { hasAnyRole, LEADS_ROLES, BLOGS_ROLES, CLIENTS_ROLES } from '@/lib/roles';
+import { hasAnyRole, LEADS_ROLES, BLOGS_ROLES, CLIENTS_ROLES, PROMO_BANNER_ROLES } from '@/lib/roles';
 
 const BASE_NAV = [
   { href: '/portal', label: 'Dashboard', icon: LayoutDashboard, exact: true },
@@ -193,6 +194,9 @@ export default function PortalDashboardLayout({ children }: { children: React.Re
     }
     if (hasAnyRole(roles, CLIENTS_ROLES)) {
       nav.splice(1, 0, { href: '/portal/clients', label: 'Clients', icon: Building2, exact: false });
+    }
+    if (hasAnyRole(roles, PROMO_BANNER_ROLES)) {
+      nav.splice(1, 0, { href: '/portal/promo-banners', label: 'Promo Banners', icon: PartyPopper, exact: false });
     }
     return nav;
   }, [roles]);
