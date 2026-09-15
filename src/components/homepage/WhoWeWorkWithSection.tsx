@@ -11,9 +11,9 @@ const industries = [
 
 export default function WhoWeWorkWithSection() {
   return (
-    <section className="py-24 sm:py-20 bg-white dark:bg-[#0a0612] relative overflow-hidden">
+    <section className="py-20 sm:py-20 bg-white dark:bg-[#0a0612] relative overflow-hidden">
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[600px] bg-vare-purple/5 rounded-full blur-[160px] pointer-events-none" />
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div className="max-w-7xl mx-auto px-1 sm:px-6 lg:px-8 relative">
         <div className="text-center mb-16">
           <div className="flex items-center justify-center gap-3 mb-6">
             <div className="h-px w-8 bg-vare-purple/60" />

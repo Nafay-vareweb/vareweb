@@ -23,9 +23,9 @@ const steps = [
 
 export default function HowItWorksSection() {
   return (
-    <section className="py-24 sm:py-20 bg-gray-50 dark:bg-[#0f0820] relative overflow-hidden">
+    <section className="py-18 sm:py-20 bg-gray-50 dark:bg-[#0f0820] relative overflow-hidden">
       <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-vare-purple/5 rounded-full blur-[150px] pointer-events-none" />
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div className="max-w-7xl mx-auto px-1 sm:px-6 lg:px-8 relative">
         <div className="text-center mb-16">
           <div className="flex items-center justify-center gap-3 mb-6">
             <div className="h-px w-8 bg-vare-purple/60 dark:bg-[#C8278B]" />

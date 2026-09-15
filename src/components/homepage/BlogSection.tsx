@@ -14,8 +14,8 @@ function cleanExcerpt(text: string | undefined | null): string {
 
 export default function BlogSection({ posts }: BlogSectionProps) {
   return (
-    <section className="py-20 sm:py-20 bg-gray-50 dark:bg-[#0f0820]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="py-18 sm:py-20 bg-gray-50 dark:bg-[#0f0820]">
+      <div className="max-w-7xl mx-auto px-1 sm:px-6 lg:px-8">
         <div className="text-center mb-10">
           <div className="w-12 h-px bg-gradient-to-r from-transparent via-[#EC008C] to-transparent mx-auto mb-6" />
           <h2 className="text-sm font-black text-black dark:text-white/50 uppercase tracking-[0.4em] mb-4">From the Blog</h2>

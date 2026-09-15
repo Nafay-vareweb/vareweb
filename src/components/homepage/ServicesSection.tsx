@@ -742,9 +742,9 @@ const services = [
 
 export default function ServicesSection() {
   return (
-    <section id="services" className="py-24 sm:py-20 bg-white dark:bg-[#0a0612] relative overflow-hidden">
+    <section id="services" className="py-10 sm:py-20 bg-white dark:bg-[#0a0612] relative overflow-hidden">
       <div className="absolute top-0 right-0 w-[700px] h-[700px] bg-vare-purple/5 rounded-full blur-[180px] pointer-events-none" />
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div className="max-w-7xl mx-auto px-1 sm:px-6 lg:px-8 relative">
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6 mb-14">
           <div>
@@ -769,7 +769,7 @@ export default function ServicesSection() {
         </div>
 
         {/* Featured GHL card */}
-        <div className="rounded-2xl border shadow-lg border-vare-purple/20 dark:border-vare-purple/25 bg-gray-50 dark:bg-[#0d1020] p-8 mb-5">
+        <div className="rounded-2xl border shadow-lg border-vare-purple/20 dark:border-vare-purple/25 bg-gray-50 dark:bg-[#0d1020] p-4 mb-5">
           <div className="grid grid-cols-1 lg:grid-cols-[1fr_460px] gap-5 items-stretch">
             {/* Left: content */}
             <div className="flex flex-col">
@@ -797,7 +797,7 @@ export default function ServicesSection() {
             </div>
 
             {/* Right: automation workflow + pipeline stats */}
-            <div className="rounded-xl border border-gray-200 dark:border-white/[0.08] bg-white dark:bg-[#080d16] p-5 flex flex-col">
+            <div className="rounded-xl border border-gray-200 dark:border-white/[0.08] bg-white dark:bg-[#080d16] p-3 flex flex-col">
               {/* Live indicator */}
               <div className="flex items-center gap-2 mb-4">
                 <span className="relative flex h-2 w-2">

@@ -455,9 +455,9 @@ export default function GraphicSection(): JSX.Element {
   return (
     <section
       ref={ref}
-      className={`w-full py-20 transition-all duration-700 ${reveal ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'} bg-white dark:bg-[#0a0612]`}
+      className={`w-full py-16 transition-all duration-700 ${reveal ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'} bg-white dark:bg-[#0a0612]`}
     >
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+      <div className="max-w-7xl mx-auto px-1 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
 
         {/* ── Left: text ── */}
         <div className="space-y-6">

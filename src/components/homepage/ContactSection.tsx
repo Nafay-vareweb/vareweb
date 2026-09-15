@@ -46,11 +46,11 @@ export default function ContactSection() {
   ];
 
   return (
-    <section ref={ref} id="contact" className="py-24 sm:py-20 bg-white dark:bg-[#0a0612] relative overflow-hidden">
+    <section ref={ref} id="contact" className="py-18 sm:py-20 bg-white dark:bg-[#0a0612] relative overflow-hidden">
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute top-0 left-1/2 w-[800px] h-[800px] -translate-x-1/2 bg-[#633585]/8 rounded-full blur-[200px]" />
       </div>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="max-w-7xl mx-auto px-1 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start mb-12">
           <div className="text-left lg:pr-8">
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-black dark:text-white mb-6">
@@ -61,7 +61,7 @@ export default function ContactSection() {
             </p>
 
             <div className="mt-6">
-              <div className="bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/[0.08] rounded-2xl p-6 shadow-sm dark:shadow-none">
+              <div className="bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/[0.08] rounded-2xl p-4 shadow-sm dark:shadow-none">
                 <div className="flex items-start gap-4">
                   <div className="flex-none w-12 h-12 rounded-lg bg-gradient-to-br from-[#EC008C]/30 to-[#633585]/20 flex items-center justify-center">
                     <Mail className="w-5 h-5 text-black dark:text-white/80" />
@@ -93,12 +93,12 @@ export default function ContactSection() {
                   </div>
                 </div>
 
-                <p className="text-black/80 dark:text-white/50 mt-4">Prefer a quick chat? Use WhatsApp or send a message via the form.</p>
+                <p className="text-black/90 dark:text-white/50 mt-4">Prefer a quick chat? Use WhatsApp or send a message via the form.</p>
               </div>
             </div>
           </div>
 
-          <div className="contact-form relative p-6 sm:p-8 rounded-3xl bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/[0.08] backdrop-blur-md" style={{ boxShadow: '0 30px 80px rgba(0,0,0,0.06), 0 0 60px rgba(236,0,140,0.05)' }}>
+          <div className="contact-form relative p-4 sm:p-8 rounded-3xl bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/[0.08] backdrop-blur-md" style={{ boxShadow: '0 30px 80px rgba(0,0,0,0.06), 0 0 60px rgba(236,0,140,0.05)' }}>
             <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-[#EC008C]/[0.02] to-[#633585]/[0.02] pointer-events-none" />
 
             {submitted ? (

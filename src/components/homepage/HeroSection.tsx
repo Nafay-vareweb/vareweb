@@ -101,13 +101,13 @@ export default function HeroSection() {
         >
           <div className="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-10 transition-opacity duration-300" />
           <span
-            className="relative z-10 text-[11px] sm-text[11px] uppercase tracking-[0.2em] font-black text-white text-center"
+            className="relative z-10 text-[11px] sm:text-[11px] uppercase tracking-[0.2em] font-black text-white text-center"
             style={{ writingMode: "vertical-rl", transform: "rotate(180deg)" }}
           >
             Limited Offer
           </span>
           <span
-            className="relative z-10 text-[11px] sm-text[11px] font-black uppercase tracking-[0.2em] text-white text-center"
+            className="relative z-10 text-[11px] sm:text-[11px] font-black uppercase tracking-[0.2em] text-white text-center"
             style={{ writingMode: "vertical-rl", transform: "rotate(180deg)" }}
           >
             Claim 30% OFF
@@ -115,7 +115,7 @@ export default function HeroSection() {
           <Sparkles className="relative z-10 w-4 h-4 text-amber-300 animate-pulse" />
         </button>
       </div>
-      <div className="relative z-10 max-w-7xl mx-auto px-8 sm:px-6 lg:px-6 mt-6 w-full [@media(width:1024px)]:px-10 pb-20 lg:pb-10">
+      <div className="relative z-10 max-w-[100rem] mx-auto px-4 sm:px-6 lg:px-6 mt-6 w-full [@media(width:1024px)]:px-20calude pb-20 lg:pb-10">
         <div className="grid grid-cols-1 xl:grid-cols-2 gap-10 xl:gap-16 items-center">
           {/* Left Column */}
           <div className="text-left">

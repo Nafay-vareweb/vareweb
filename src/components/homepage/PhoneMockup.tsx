@@ -289,10 +289,10 @@ export default function PhoneMockup() {
 
   return (
     <div className="relative flex items-center justify-center">
-      <div className="absolute w-[320px] h-[500px] bg-gradient-to-br from-[#EC008C]/30 via-[#633585]/20 to-transparent rounded-full blur-[100px] opacity-60 animate-pulse" />
+      <div className="absolute w-[320px] h-[500px] bg-gradient-to-br from-[#EC008C]/30 via-[#633585]/20 to-transparent rounded-full blur-[100px] opacity-60 animate-pulse " />
       <div className="relative z-10">
-        <button onClick={()=>goTo((active-1+total)%total)} className="absolute -left-12 top-1/2 -translate-y-1/2 z-30 w-8 h-8 rounded-full dark:bg-white/10 bg-black backdrop-blur-md border border-white/20 flex items-center justify-center text-white dark:hover:text-white dark:hover:bg-white/20 hover:bg-black/80 transition-all" aria-label="Previous"><ChevronLeft className="w-4 h-4" /></button>
-        <button onClick={()=>goTo((active+1)%total)} className="absolute -right-12 top-1/2 -translate-y-1/2 z-30 w-8 h-8 rounded-full dark:bg-white/10 bg-black backdrop-blur-md border border-white/20 flex items-center justify-center text-white dark:hover:text-white dark:hover:bg-white/20 hover:bg-black/80 transition-all" aria-label="Next"><ChevronRight className="w-4 h-4" /></button>
+        <button onClick={()=>goTo((active-1+total)%total)} className="absolute sm:-left-12 -left-10 top-1/2 -translate-y-1/2 z-30 w-8 h-8 rounded-full dark:bg-white/10 bg-black backdrop-blur-md border border-white/20 flex items-center justify-center text-white dark:hover:text-white dark:hover:bg-white/20 hover:bg-black/80 transition-all" aria-label="Previous"><ChevronLeft className="w-4 h-4" /></button>
+        <button onClick={()=>goTo((active+1)%total)} className="absolute -right-10 sm:-right-12 top-1/2 -translate-y-1/2 z-30 w-8 h-8 rounded-full dark:bg-white/10 bg-black backdrop-blur-md border border-white/20 flex items-center justify-center text-white dark:hover:text-white dark:hover:bg-white/20 hover:bg-black/80 transition-all" aria-label="Next"><ChevronRight className="w-4 h-4" /></button>
         <div className="relative w-[260px] sm:w-[280px] h-[520px] sm:h-[560px] bg-[#1a1a2e] rounded-[44px] border-[3px] border-white/15 shadow-[0_20px_60px_rgba(0,0,0,0.15)] dark:shadow-[0_20px_60px_rgba(0,0,0,0.5)] overflow-hidden" style={{boxShadow:'0 25px 80px rgba(0,0,0,0.5), 0 0 60px rgba(99,53,133,0.3), inset 0 1px 0 rgba(255,255,255,0.1)'}}>
           <div className="absolute top-2 left-1/2 -translate-x-1/2 w-[100px] h-[28px] bg-black rounded-full z-20" />
           <div className="absolute inset-0 bg-gradient-to-br from-white/[0.08] via-transparent to-transparent pointer-events-none z-10 rounded-[44px]" />

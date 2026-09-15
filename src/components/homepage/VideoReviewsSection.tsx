@@ -139,11 +139,11 @@ export default function VideoReviewsSection() {
 
   return (
     <>
-      <section ref={sectionRef} id='client-reviews' className="py-24 sm:py-20 relative overflow-hidden bg-gray-100 dark:bg-[#1E103D]">
+      <section ref={sectionRef} id='client-reviews' className="py-18 sm:py-20 relative overflow-hidden bg-gray-100 dark:bg-[#1E103D]">
         <div className="absolute inset-0 bg-gray-50/80 dark:bg-[#1E103D]/80" />
         
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="relative z-10 max-w-7xl mx-auto px-1 sm:px-6 lg:px-8">
           {/* Section Header */}
           <div ref={headerRef} className="text-center mb-20 opacity-0">
             <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-vare-purple/10 text-[#FF48A5] text-xs font-bold uppercase tracking-widest mb-6 border border-gray-200 dark:border-white/[0.08]">
