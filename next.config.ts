@@ -39,12 +39,8 @@ const nextConfig: NextConfig = {
 
   async redirects() {
     return [
-      // /blogs is now the canonical public URL — send old /blog links there
-      // permanently so search engines consolidate on the new path.
       { source: '/blog', destination: '/blogs', permanent: true },
       { source: '/blog/:slug', destination: '/blogs/:slug', permanent: true },
-      // Old dental-website tips post was renamed/rewritten — send its old
-      // slug to the new one so existing links/search results still resolve.
       {
         source: '/blogs/12-tips-to-design-the-best-dental-website',
         destination: '/blogs/15-tips-to-design-a-dental-website-that-actually-gets-patients',

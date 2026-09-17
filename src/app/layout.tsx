@@ -285,11 +285,29 @@ export default function RootLayout({
 
         <link rel="dns-prefetch" href="https://widgets.leadconnectorhq.com" />
 
+        {/* Google tag (gtag.js) */}
+        <script
+          async
+          src="https://www.googletagmanager.com/gtag/js?id=G-148E41YSYR"
+        />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+
+              gtag('config', 'G-148E41YSYR');
+            `,
+          }}
+        />
+
         <script
           dangerouslySetInnerHTML={{
             __html: "document.documentElement.classList.add('js-ready')",
           }}
         />
+
 
         <script
           type="application/ld+json"
