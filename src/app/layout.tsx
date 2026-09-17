@@ -330,6 +330,17 @@ export default function RootLayout({
       >
         <FacebookPixel />
 
+{/* Google Tag Manager (noscript) */}
+<noscript>
+  <iframe
+    src="https://www.googletagmanager.com/ns.html?id=GTM-P4DJ47RJ"
+    height="0"
+    width="0"
+    style={{ display: "none", visibility: "hidden" }}
+  />
+</noscript>
+
+
         <ThemeProvider
           attribute="class"
           defaultTheme="light"
