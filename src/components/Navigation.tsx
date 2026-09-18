@@ -291,7 +291,7 @@ export default function Navigation() {
                 >
                   <Link
                     href={link.href}
-                    className={`px-3 py-2 text-[16px] font-medium rounded-md flex items-center gap-1 transition-all duration-200 ${
+                    className={`px-2.5 lg:px-2 xl:px-3 py-2 text-[15px] font-bold rounded-md flex items-center gap-1 transition-all duration-200 ${
                       scrolled
                         ? 'text-black dark:text-white/90 hover:text-vare-purple dark:hover:text-vare-purple-light hover:bg-gray-100 dark:hover:bg-white/[0.06]'
                         : 'text-black dark:text-white/90 hover:text-black dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10'
@@ -318,8 +318,13 @@ export default function Navigation() {
                 <Phone className="w-3 h-3 flex-shrink-0" />
                 <span className="whitespace-nowrap">Call Us</span>
                 <span className="hidden min-[400px]:inline text-emerald-600 dark:text-emerald-400 text-[9px] sm:text-[10px] font-black uppercase tracking-[0.08em] sm:tracking-[0.1em] whitespace-nowrap">
-                  <span className="sm:hidden">· 9–6 CST</span>
-                  <span className="hidden sm:inline">· 9 AM – 6 PM CST</span>
+                  {/* Full "9 AM – 6 PM CST" text only from xl: at lg (where the
+                      desktop links first appear) the row is already tight —
+                      see the .max-w-7xl { max-width: min(80rem, 95vw) } rule
+                      in globals.css — and the extra text pushed the theme
+                      toggle off-screen. */}
+                  <span className="xl:hidden">· 9–6 CST</span>
+                  <span className="hidden xl:inline">· 9 AM – 6 PM CST</span>
                 </span>
               </button>
               <Link
@@ -373,7 +378,10 @@ export default function Navigation() {
       {/* Mobile Menu */}
       {isOpen && (
         <div ref={mobileMenuRef} className="fixed inset-0 z-[99] bg-white/98 dark:bg-[#0a0612]/98 backdrop-blur-xl lg:hidden overflow-y-auto">
-          <div className="pt-28 px-5 pb-8">
+          {/* pt is static nav height (112px) plus whatever banner height is
+              currently pushing the nav down — otherwise a wrapped (2-line)
+              banner leaves these links starting underneath the header. */}
+          <div style={{ paddingTop: 'calc(var(--vareweb-banner-h, 0px) + 112px)' }} className="px-5 pb-8">
             <div className="space-y-0.5">
               {navLinks.map((link, index) => (
                 <div key={link.name}>
