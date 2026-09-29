@@ -46,6 +46,11 @@ const nextConfig: NextConfig = {
         destination: '/blogs/15-tips-to-design-a-dental-website-that-actually-gets-patients',
         permanent: true,
       },
+      {
+        source: '/blogs/how-to-get-your-website-cited-by-ai-search-engines-2',
+        destination: '/blogs/how-to-get-your-website-cited-by-ai-search-engines',
+        permanent: true,
+      },
     ];
   },
 
