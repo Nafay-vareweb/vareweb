@@ -51,6 +51,11 @@ const nextConfig: NextConfig = {
         destination: '/blogs/how-to-get-your-website-cited-by-ai-search-engines',
         permanent: true,
       },
+      {
+        source: '/blogs/10-best-ui-ux-design-tips-for-good-core-web-vitals',
+        destination: '/blogs/11-best-ui-ux-design-tips-for-flawless-core-web-vitals',
+        permanent: true,
+      },
     ];
   },
 
