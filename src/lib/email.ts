@@ -14,8 +14,8 @@ export const transporter = nodemailer.createTransport({
 interface EmailPayload {
   subject: string;
   html: string;
-  // Defaults to the fixed internal NOTIFICATION_EMAIL_TO mailbox (leads,
-  // form submissions). Pass an explicit address to reach someone else
+  // Defaults to the SMTP_USER mailbox itself (leads, form submissions).
+  // Pass an explicit address to reach someone else
   // instead — e.g. a client's own email for client-portal activity (see
   // src/lib/server/clientNotify.ts).
   to?: string;
@@ -31,11 +31,8 @@ export const sendNotificationEmail = async ({ subject, html, to }: EmailPayload)
 
     const info = await transporter.sendMail({
       from: `"VareWeb Notifications" <${process.env.SMTP_USER}>`,
-      // Where notifications land — deliberately NOT the same as SMTP_USER.
-      // SMTP_USER is whichever mailbox is doing the *sending*; this is who
-      // actually reads leads day to day, and shouldn't change just because
-      // the sending account changes.
-      to: to || process.env.NOTIFICATION_EMAIL_TO || 'contact@vareweb.com',
+      // Internal notifications land in the same mailbox that sends them.
+      to: to || process.env.SMTP_USER,
       subject: subject,
       html: html,
     });
