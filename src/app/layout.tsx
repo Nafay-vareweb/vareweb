@@ -304,6 +304,8 @@ export default async function RootLayout({
             __html: jsonLdScript(websiteSchema),
           }}
         />
+        
+        <script defer src="https://cloud.umami.is/script.js" data-website-id="7eb0ebec-3194-413c-aa84-f1d4d372f23d"></script>
       </head>
 
       <body
