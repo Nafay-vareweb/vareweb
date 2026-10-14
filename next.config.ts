@@ -100,6 +100,11 @@ const nextConfig: NextConfig = {
         destination: "/blogs/11-best-ui-ux-design-tips-for-flawless-core-web-vitals",
         permanent: true,
       },
+      {
+        source: "/blogs/10-best-teamwork-tools-for-web-designers",
+        destination: "/blogs/12-best-teamwork-tools-for-web-designers",
+        permanent: true,
+      },
     ];
   },
 
