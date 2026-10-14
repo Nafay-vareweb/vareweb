@@ -92,13 +92,14 @@ const className: AttrRule = (v) => {
 // script hooks, or lift content out of the article (fixed overlays) is
 // removed declaration by declaration.
 const STYLE_PROPERTIES = new Set([
-  'text-align', 'color', 'background-color', 'font-weight', 'font-style', 'font-size', 'text-decoration',
-  'text-transform', 'line-height', 'letter-spacing', 'vertical-align', 'white-space',
-  'width', 'height', 'max-width', 'min-width', 'max-height', 'min-height', 'aspect-ratio', 'object-fit',
+  'text-align', 'color', 'background', 'background-color', 'font-family', 'font-weight', 'font-style', 'font-size',
+  'text-decoration', 'text-transform', 'line-height', 'letter-spacing', 'vertical-align', 'white-space',
+  'width', 'height', 'max-width', 'min-width', 'max-height', 'min-height', 'aspect-ratio', 'object-fit', 'box-sizing',
   'margin', 'margin-top', 'margin-right', 'margin-bottom', 'margin-left',
   'padding', 'padding-top', 'padding-right', 'padding-bottom', 'padding-left',
   'border', 'border-top', 'border-right', 'border-bottom', 'border-left', 'border-color', 'border-style',
-  'border-width', 'border-radius', 'border-collapse', 'list-style-type', 'display', 'float', 'clear',
+  'border-width', 'border-radius', 'border-collapse', 'box-shadow', 'list-style-type', 'display', 'float', 'clear',
+  'flex', 'flex-direction', 'flex-wrap', 'align-items', 'justify-content', 'gap', 'row-gap', 'column-gap',
 ]);
 const style: AttrRule = (v) => {
   const kept: string[] = [];
