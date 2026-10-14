@@ -91,7 +91,6 @@ export default function EmployeeDetailPage() {
     fetch(`/api/admin/hr/leave-requests?employeeId=${params.id}`)
       .then((r) => r.json())
       .then((data) => setLeaves(data.ok ? data.requests : []));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [params.id]);
 
   const openResumeForm = (row: AttendanceRow) => {
@@ -128,7 +127,6 @@ export default function EmployeeDetailPage() {
       <div className="rounded-xl border bg-background p-5 flex items-start justify-between gap-4">
         <div className="flex items-center gap-4">
           {employee.profileImage ? (
-            // eslint-disable-next-line @next/next/no-img-element
             <img src={employee.profileImage} alt="" className="w-16 h-16 rounded-full object-cover border" />
           ) : (
             <div className="w-16 h-16 rounded-full bg-muted flex items-center justify-center text-lg font-bold text-muted-foreground">

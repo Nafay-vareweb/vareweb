@@ -1,11 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { prisma } from '@/lib/prisma';
-import { requireEmployeeSession } from '@/lib/auth/employee-session';
+import { requireActiveEmployeeSession } from '@/lib/server/employeeAccess';
 import { withErrorHandling } from '@/lib/server/apiHandler';
 
 export const GET = withErrorHandling(async (req: NextRequest) => {
-  const session = await requireEmployeeSession(req);
+  const session = await requireActiveEmployeeSession(req);
   if (!session) {
     return NextResponse.json({ ok: false, error: 'Unauthorized' }, { status: 401 });
   }
@@ -31,7 +31,7 @@ const schema = z
   });
 
 export const POST = withErrorHandling(async (req: NextRequest) => {
-  const session = await requireEmployeeSession(req);
+  const session = await requireActiveEmployeeSession(req);
   if (!session) {
     return NextResponse.json({ ok: false, error: 'Unauthorized' }, { status: 401 });
   }

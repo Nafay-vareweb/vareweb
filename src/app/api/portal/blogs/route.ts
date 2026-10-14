@@ -41,6 +41,13 @@ const schema = z.object({
   excerpt: z.string().trim().optional(),
   content: z.array(z.any()).default([]),
   featuredImage: z.string().trim().optional(),
+  // Accessible description of the featured image (also its visible caption).
+  featuredImageAlt: z.string().trim().max(500).optional(),
+  featuredImageDecorative: z.boolean().optional(),
+  // Reported by the upload endpoint (Cloudinary) — lets pages reserve the
+  // real aspect ratio instead of cropping into a fixed box.
+  featuredImageWidth: z.number().int().positive().max(20000).nullable().optional(),
+  featuredImageHeight: z.number().int().positive().max(20000).nullable().optional(),
   category: z.string().trim().optional(),
   tags: z.string().trim().optional(),
   status: z.enum(['DRAFT', 'PUBLISHED']).default('DRAFT'),
@@ -73,6 +80,10 @@ export const POST = withErrorHandling(async (req: NextRequest) => {
       excerpt: data.excerpt || null,
       content: data.content as Prisma.InputJsonValue,
       featuredImage: data.featuredImage || null,
+      featuredImageAlt: data.featuredImageAlt || null,
+      featuredImageDecorative: data.featuredImageDecorative ?? false,
+      featuredImageWidth: data.featuredImage ? data.featuredImageWidth ?? null : null,
+      featuredImageHeight: data.featuredImage ? data.featuredImageHeight ?? null : null,
       category: data.category || null,
       tags: data.tags || null,
       status: data.status,

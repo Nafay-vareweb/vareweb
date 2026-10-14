@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
+import { BlogImageFrame } from '@/components/blog/BlogImage';
 import { ArrowUpRight, FileText } from 'lucide-react';
 
 interface BlogCard {
@@ -11,6 +11,7 @@ interface BlogCard {
   excerpt: string;
   category: string;
   imageUrl: string | null;
+  imageAlt?: string;
 }
 
 interface Props {
@@ -94,14 +95,13 @@ export default function ServiceBlogSection({
                 href={`/blogs/${post.slug}`}
                 className={`${fadeClass} group p-6 rounded-2xl bg-white dark:bg-white/[0.02] shadow-sm dark:shadow-none border border-gray-300 dark:border-white/[1] shadow-2xl hover:border-vare-purple/20 transition-all`}
               >
-                <div className="relative w-full h-40 rounded-xl overflow-hidden bg-gradient-to-br from-vare-purple/10 to-vare-pink/5 border border-gray-100 dark:border-white/[0.04] mb-5 flex items-center justify-center">
+                <div className="relative w-full aspect-video rounded-xl overflow-hidden bg-gradient-to-br from-vare-purple/10 to-vare-pink/5 border border-gray-100 dark:border-white/[0.04] mb-5 flex items-center justify-center">
                   {post.imageUrl ? (
-                    <Image
+                    <BlogImageFrame
                       src={post.imageUrl}
-                      alt={post.title}
-                      fill
-                      className="object-cover"
+                      alt={post.imageAlt ?? post.title}
                       sizes="(max-width: 768px) 100vw, 33vw"
+                      className="absolute inset-0"
                     />
                   ) : (
                     <FileText className="w-8 h-8 text-vare-purple/30" />

@@ -1,22 +1,21 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { prisma } from '@/lib/prisma';
-import { verifyPassword } from '@/lib/auth/password';
+import { beginLoginAttempt, loginSucceeded, verifyPasswordConstantTime } from '@/lib/server/loginGuard';
+import { readJsonBody } from '@/lib/server/http';
 import { signAdminSession, ADMIN_SESSION_COOKIE } from '@/lib/auth/session';
 import { withErrorHandling } from '@/lib/server/apiHandler';
 
 const schema = z.object({
-  email: z.string().trim().email(),
-  password: z.string().min(1),
+  email: z.string().trim().toLowerCase().email().max(191),
+  // bcrypt only reads the first 72 bytes; the cap just bounds the request.
+  password: z.string().min(1).max(1024),
 });
 
 export const POST = withErrorHandling(async (req: NextRequest) => {
-  let body: unknown;
-  try {
-    body = await req.json();
-  } catch {
-    return NextResponse.json({ ok: false, error: 'Invalid request body.' }, { status: 400 });
-  }
+  const read = await readJsonBody(req, 8 * 1024);
+  if (!read.ok) return NextResponse.json({ ok: false, error: read.error }, { status: read.status });
+  const body = read.data;
 
   const parsed = schema.safeParse(body);
   if (!parsed.success) {
@@ -25,8 +24,11 @@ export const POST = withErrorHandling(async (req: NextRequest) => {
 
   const { email, password } = parsed.data;
 
+  const blocked = await beginLoginAttempt(req, 'admin', email);
+  if (blocked) return blocked;
+
   const user = await prisma.adminUser.findUnique({ where: { email } });
-  const valid = user ? await verifyPassword(password, user.passwordHash) : false;
+  const valid = await verifyPasswordConstantTime(password, user?.passwordHash);
 
   if (!user || !valid) {
     return NextResponse.json({ ok: false, error: 'Invalid email or password.' }, { status: 401 });
@@ -45,5 +47,6 @@ export const POST = withErrorHandling(async (req: NextRequest) => {
     // The JWT itself still carries a 12h hard expiry (session.ts) as a
     // backstop for browsers that restore sessions across restarts.
   });
+  await loginSucceeded(req, res, 'admin', email);
   return res;
 });

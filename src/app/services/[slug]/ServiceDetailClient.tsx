@@ -39,13 +39,7 @@ export default function ServiceDetailClient({ slug }: ServiceDetailClientProps) 
   useEffect(() => {
     if (!service) return;
     const ctx = gsap.context(() => {
-      if (heroRef.current) {
-        gsap.fromTo(
-          heroRef.current.querySelectorAll('.hero-anim'),
-          { y: 40, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.7, stagger: 0.12, ease: 'power3.out' }
-        );
-      }
+      // The hero animates in with CSS (.vw-rise) from the first paint.
       if (overviewRef.current) {
         gsap.fromTo(
           overviewRef.current.querySelectorAll('.ov-anim'),
@@ -155,7 +149,7 @@ export default function ServiceDetailClient({ slug }: ServiceDetailClientProps) 
 
           <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center mt-12">
             {/* Breadcrumb */}
-            <nav className="hero-anim flex items-center justify-center gap-2 text-[10px] uppercase font-black tracking-widest text-black/30 dark:text-white/30 mb-12 opacity-0" aria-label="Breadcrumb">
+            <nav className="vw-rise flex items-center justify-center gap-2 text-[10px] uppercase font-black tracking-widest text-black/30 dark:text-white/30 mb-12" aria-label="Breadcrumb">
               <Link href="/" className="hover:text-vare-purple-light transition-colors">Home</Link>
               <ArrowRight className="w-3 h-3 text-black/15 dark:text-white/10" />
               <Link href="/services" className="hover:text-vare-purple-light transition-colors">Solutions</Link>
@@ -164,7 +158,7 @@ export default function ServiceDetailClient({ slug }: ServiceDetailClientProps) 
             </nav>
 
             {/* Badge */}
-            <div className="hero-anim flex justify-center mb-10 opacity-0">
+            <div className="vw-rise flex justify-center mb-10" style={{ '--vw-rise-delay': '80ms' } as React.CSSProperties}>
               <span className="inline-flex items-center px-4 py-2 rounded-full bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-vare-purple-light text-xs font-bold uppercase tracking-widest leading-none">
                 <ServiceIcon className="w-4 h-4 mr-2.5" />
                 {service.badge}
@@ -172,7 +166,7 @@ export default function ServiceDetailClient({ slug }: ServiceDetailClientProps) 
             </div>
 
             {/* Title */}
-            <h1 className="hero-anim text-5xl md:text-8xl lg:text-9xl font-black text-black dark:text-white mb-10  leading-[0.85] opacity-0">
+            <h1 className="vw-rise text-5xl md:text-8xl lg:text-9xl font-black text-black dark:text-white mb-10 leading-[0.85]" style={{ '--vw-rise-delay': '160ms' } as React.CSSProperties}>
               {service.title.split(' ').map((word, i) => (
                 <span key={i} className={i === 0 ? "text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-pink" : ""}>
                    {word}{' '}
@@ -181,14 +175,14 @@ export default function ServiceDetailClient({ slug }: ServiceDetailClientProps) 
             </h1>
 
             {/* Description */}
-            <div className="hero-anim flex justify-center opacity-0">
+            <div className="vw-rise flex justify-center" style={{ '--vw-rise-delay': '240ms' } as React.CSSProperties}>
               <p className="max-w-3xl text-lg md:text-xl text-black/50 dark:text-white/40 font-medium leading-relaxed mb-16">
                 {service.heroDesc}
               </p>
             </div>
 
             {/* CTA Buttons */}
-            <div className="hero-anim flex flex-col sm:flex-row gap-8 justify-center items-center opacity-0">
+            <div className="vw-rise flex flex-col sm:flex-row gap-8 justify-center items-center" style={{ '--vw-rise-delay': '320ms' } as React.CSSProperties}>
               <Link
                 href="/contact"
                 className="group relative px-12 py-6 gradient-purple text-white font-black text-sm uppercase tracking-[0.2em] rounded-2xl hover:shadow-[0_20px_60px_rgba(124,77,187,0.4)] transition-all transform hover:-translate-y-2 border border-black/10 dark:border-white/10 overflow-hidden min-w-[240px]"
@@ -204,7 +198,7 @@ export default function ServiceDetailClient({ slug }: ServiceDetailClientProps) 
               </Link>
             </div>
 
-            <div className="hero-anim mt-20 flex flex-wrap justify-center gap-10 text-black/30 dark:text-white/20 text-[10px] uppercase font-black tracking-widest opacity-0">
+            <div className="vw-rise mt-20 flex flex-wrap justify-center gap-10 text-black/30 dark:text-white/20 text-[10px] uppercase font-black tracking-widest" style={{ '--vw-rise-delay': '400ms' } as React.CSSProperties}>
               <span className="flex items-center gap-2"><CheckCircle className="w-4 h-4 text-emerald-500" /> Enterprise Scale</span>
               <span className="flex items-center gap-2"><CheckCircle className="w-4 h-4 text-emerald-500" /> Rapid Deployment</span>
               <span className="flex items-center gap-2"><CheckCircle className="w-4 h-4 text-emerald-500" /> 24/7 Intel</span>

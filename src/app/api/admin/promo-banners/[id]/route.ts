@@ -1,77 +1,21 @@
-import { NextRequest, NextResponse } from 'next/server';
-import { z } from 'zod';
-import { prisma } from '@/lib/prisma';
-import { PromoBannerTheme } from '@/generated/prisma/enums';
+import { NextRequest } from 'next/server';
 import { withErrorHandling } from '@/lib/server/apiHandler';
-import { findConflictingLiveBanner, wouldBeLiveNow } from '@/lib/server/promoBannerConflict';
+import { noStoreJson } from '@/lib/server/http';
+import { deleteBanner, updateBanner } from '@/lib/server/promo/handlers';
 
-const schema = z.object({
-  theme: z.nativeEnum(PromoBannerTheme).optional(),
-  title: z.string().trim().min(1).optional(),
-  message: z.string().trim().min(1).optional(),
-  emoji: z.string().trim().min(1).optional(),
-  colorFrom: z.string().trim().min(1).optional(),
-  colorTo: z.string().trim().min(1).optional(),
-  ctaText: z.string().trim().optional().nullable(),
-  ctaLink: z.string().trim().optional().nullable(),
-  isActive: z.boolean().optional(),
-  startDate: z.string().datetime().optional().nullable(),
-  endDate: z.string().datetime().optional().nullable(),
-  priority: z.number().int().optional(),
-});
+type Ctx = { params: Promise<{ id: string }> };
 
 // No inline auth check — src/proxy.ts already gates every /api/admin/* route.
-export const PATCH = withErrorHandling(
-  async (req: NextRequest, { params }: { params: Promise<{ id: string }> }) => {
-    const { id } = await params;
-    const parsed = schema.safeParse(await req.json().catch(() => null));
-    if (!parsed.success) {
-      return NextResponse.json({ ok: false, error: 'Invalid data.' }, { status: 400 });
-    }
+export const PATCH = withErrorHandling(async (req: NextRequest, { params }: Ctx) => {
+  const { id } = await params;
+  const result = await updateBanner(id, await req.json().catch(() => null));
+  if (!result.ok) return noStoreJson({ ok: false, error: result.error }, { status: result.status });
+  return noStoreJson({ ok: true, ...result.data });
+});
 
-    const current = await prisma.promoBanner.findUnique({
-      where: { id },
-      select: { isActive: true, startDate: true, endDate: true },
-    });
-    if (!current) {
-      return NextResponse.json({ ok: false, error: 'Banner not found.' }, { status: 404 });
-    }
-
-    if (wouldBeLiveNow(parsed.data, current)) {
-      const conflict = await findConflictingLiveBanner(id);
-      if (conflict) {
-        return NextResponse.json(
-          { ok: false, error: `"${conflict.title}" is already live. End its date range, deactivate it, or delete it before activating another banner.` },
-          { status: 409 }
-        );
-      }
-    }
-
-    const { startDate, endDate, ...rest } = parsed.data;
-    try {
-      const banner = await prisma.promoBanner.update({
-        where: { id },
-        data: {
-          ...rest,
-          ...(startDate !== undefined ? { startDate: startDate ? new Date(startDate) : null } : {}),
-          ...(endDate !== undefined ? { endDate: endDate ? new Date(endDate) : null } : {}),
-        },
-      });
-      return NextResponse.json({ ok: true, banner });
-    } catch {
-      return NextResponse.json({ ok: false, error: 'Banner not found.' }, { status: 404 });
-    }
-  }
-);
-
-export const DELETE = withErrorHandling(
-  async (_req: NextRequest, { params }: { params: Promise<{ id: string }> }) => {
-    const { id } = await params;
-    try {
-      await prisma.promoBanner.delete({ where: { id } });
-      return NextResponse.json({ ok: true });
-    } catch {
-      return NextResponse.json({ ok: false, error: 'Banner not found.' }, { status: 404 });
-    }
-  }
-);
+export const DELETE = withErrorHandling(async (_req: NextRequest, { params }: Ctx) => {
+  const { id } = await params;
+  const result = await deleteBanner(id);
+  if (!result.ok) return noStoreJson({ ok: false, error: result.error }, { status: result.status });
+  return noStoreJson({ ok: true, ...result.data });
+});

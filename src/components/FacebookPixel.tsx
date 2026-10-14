@@ -4,6 +4,7 @@ import { Suspense, useEffect, useRef } from 'react';
 import { usePathname, useSearchParams } from 'next/navigation';
 import Script from 'next/script';
 import { FB_PIXEL_ID, pageview } from '@/lib/fbpixel';
+import { isInternalPath } from '@/lib/internalRoutes';
 
 // The base script below already fires the first PageView on load, so this
 // tracker only needs to re-fire it on subsequent client-side navigations
@@ -27,8 +28,9 @@ function PixelRouteTracker() {
 export default function FacebookPixel() {
   const pathname = usePathname();
 
-  // Internal dashboard is not customer-facing marketing surface — don't track it.
-  if (!FB_PIXEL_ID || pathname?.startsWith('/admin')) {
+  // The admin dashboard and the employee/client portals aren't customer-facing
+  // marketing surfaces — don't track them.
+  if (!FB_PIXEL_ID || isInternalPath(pathname)) {
     return null;
   }
 

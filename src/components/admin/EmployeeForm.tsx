@@ -170,7 +170,6 @@ export default function EmployeeForm({ initial }: { initial: EmployeeFormValue }
 
         <div className="flex items-center gap-4">
           {value.profileImage ? (
-            // eslint-disable-next-line @next/next/no-img-element
             <img src={value.profileImage} alt="" className="w-16 h-16 rounded-full object-cover border" />
           ) : (
             <div className="w-16 h-16 rounded-full border-2 border-dashed flex items-center justify-center text-muted-foreground flex-shrink-0">

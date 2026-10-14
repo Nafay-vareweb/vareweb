@@ -1,380 +1,301 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-import { Input } from '@/components/ui/input';
-import { Textarea } from '@/components/ui/textarea';
+import { useCallback, useEffect, useState } from 'react';
+import { Eye, Pause, Pencil, Play, Plus, RotateCcw, Trash2, Wand2, CalendarRange } from 'lucide-react';
+import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
-import { Label } from '@/components/ui/label';
-import { Switch } from '@/components/ui/switch';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
-import { Trash2, Pencil, X } from 'lucide-react';
-import { PROMO_BANNER_THEME_OPTIONS, PROMO_BANNER_PRESETS, type PromoBannerThemeId } from '@/lib/promoBannerThemes';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import PromoBannerVisual from '@/components/PromoBannerVisual';
+import { EmptyState, ErrorState, PageHeader, Panel, StatusPill, type PillTone } from '@/components/console/primitives';
+import { BannerEditorDialog } from '@/components/promo/BannerEditorDialog';
+import { AutomationPanel } from '@/components/promo/AutomationPanel';
+import { ScheduleTimeline } from '@/components/promo/ScheduleTimeline';
+import { US_EVENT_MAP, isUsEventKey } from '@/lib/promo/usEvents';
+import { formatDateTime } from '@/lib/format';
+import type { CampaignStatus } from '@/lib/promo/selection';
+import type { BannerListResponse, PromoBannerRow } from '@/components/promo/types';
 
-interface PromoBanner {
-  id: string;
-  theme: PromoBannerThemeId;
-  title: string;
-  message: string;
-  emoji: string;
-  colorFrom: string;
-  colorTo: string;
-  ctaText: string | null;
-  ctaLink: string | null;
-  isActive: boolean;
-  startDate: string | null;
-  endDate: string | null;
-  priority: number;
-  createdByName: string;
-  createdAt: string;
-}
+// Shared by /admin/promo-banners and /portal/promo-banners (PROMOTIONS
+// role) — `apiBase` points at the matching, separately-authorized API.
 
-interface FormState {
-  theme: PromoBannerThemeId;
-  title: string;
-  message: string;
-  emoji: string;
-  colorFrom: string;
-  colorTo: string;
-  ctaText: string;
-  ctaLink: string;
-  isActive: boolean;
-  startDate: string; // datetime-local value, '' = unset
-  endDate: string;
-  priority: string;
-}
-
-const EMPTY_FORM: FormState = {
-  theme: 'CUSTOM',
-  title: '',
-  message: '',
-  emoji: PROMO_BANNER_PRESETS.CUSTOM.emoji,
-  colorFrom: PROMO_BANNER_PRESETS.CUSTOM.colorFrom,
-  colorTo: PROMO_BANNER_PRESETS.CUSTOM.colorTo,
-  ctaText: '',
-  ctaLink: '',
-  isActive: true,
-  startDate: '',
-  endDate: '',
-  priority: '0',
+const STATUS_META: Record<CampaignStatus, { label: string; tone: PillTone }> = {
+  live: { label: 'Live now', tone: 'good' },
+  queued: { label: 'Active · outranked', tone: 'info' },
+  scheduled: { label: 'Scheduled', tone: 'brand' },
+  paused: { label: 'Paused', tone: 'neutral' },
+  completed: { label: 'Completed', tone: 'neutral' },
 };
 
-function toDatetimeLocal(iso: string | null): string {
-  if (!iso) return '';
-  const d = new Date(iso);
-  const pad = (n: number) => String(n).padStart(2, '0');
-  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+function windowLabel(b: Pick<PromoBannerRow, 'startDate' | 'endDate'>) {
+  if (!b.startDate && !b.endDate) return 'No schedule — runs while active';
+  const fmt = (iso: string) => formatDateTime(iso);
+  return `${b.startDate ? fmt(b.startDate) : 'Now'} → ${b.endDate ? fmt(b.endDate) : 'until switched off'}`;
 }
 
-function fromDatetimeLocal(value: string): string | null {
-  if (!value) return null;
-  return new Date(value).toISOString();
-}
-
-// Mirrors the server's own eligibility check (src/lib/server/promoBannerConflict.ts
-// and /api/promo-banner) — only one banner can ever be live this way at once,
-// which is what the server-side create/update block enforces.
-function isLiveNow(b: Pick<PromoBanner, 'isActive' | 'startDate' | 'endDate'>): boolean {
-  if (!b.isActive) return false;
-  const now = Date.now();
-  if (b.startDate && new Date(b.startDate).getTime() > now) return false;
-  if (b.endDate && new Date(b.endDate).getTime() < now) return false;
-  return true;
-}
-
-function bannerStatus(b: Pick<PromoBanner, 'isActive' | 'startDate' | 'endDate'>): { label: string; className: string } {
-  if (!b.isActive) return { label: 'Inactive', className: 'bg-muted text-muted-foreground' };
-  if (b.startDate && new Date(b.startDate).getTime() > Date.now()) {
-    return { label: 'Scheduled', className: 'bg-blue-100 text-blue-700 dark:bg-blue-500/15 dark:text-blue-400' };
-  }
-  if (b.endDate && new Date(b.endDate).getTime() < Date.now()) {
-    return { label: 'Ended', className: 'bg-muted text-muted-foreground' };
-  }
-  return { label: 'Live now', className: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-400' };
+function sourceLabel(b: PromoBannerRow) {
+  if (b.source !== 'AUTO') return `Manual · by ${b.createdByName}`;
+  const ev = b.eventKey && isUsEventKey(b.eventKey) ? US_EVENT_MAP[b.eventKey].name : b.eventKey;
+  return `Automatic · ${ev} ${b.eventYear ?? ''}${b.customizedAt ? ' · edited' : ''}`;
 }
 
 export default function PromoBannerManager({ apiBase }: { apiBase: string }) {
-  const [banners, setBanners] = useState<PromoBanner[] | null>(null);
-  const [form, setForm] = useState<FormState>(EMPTY_FORM);
-  const [editingId, setEditingId] = useState<string | null>(null);
-  const [saving, setSaving] = useState(false);
+  const [list, setList] = useState<BannerListResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [editor, setEditor] = useState<{ open: boolean; banner: PromoBannerRow | null }>({ open: false, banner: null });
+  const [preview, setPreview] = useState<PromoBannerRow | null>(null);
+  const [busyId, setBusyId] = useState<string | null>(null);
 
-  const load = () => {
-    fetch(apiBase)
-      .then((r) => r.json())
-      .then((data) => setBanners(data.ok ? data.banners : []))
-      .catch(() => setBanners([]));
-  };
+  const load = useCallback(async () => {
+    try {
+      const res = await fetch(apiBase, { cache: 'no-store' });
+      const json = await res.json();
+      if (!res.ok || !json.ok) throw new Error(json.error || 'Could not load banners.');
+      setList(json);
+      setError(null);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Could not load banners.');
+    }
+  }, [apiBase]);
 
   useEffect(() => {
     load();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [load]);
 
-  const applyTheme = (theme: PromoBannerThemeId) => {
-    const preset = PROMO_BANNER_PRESETS[theme];
-    setForm((f) => ({ ...f, theme, emoji: preset.emoji, colorFrom: preset.colorFrom, colorTo: preset.colorTo }));
-  };
-
-  const startEdit = (b: PromoBanner) => {
-    setEditingId(b.id);
-    setForm({
-      theme: b.theme,
-      title: b.title,
-      message: b.message,
-      emoji: b.emoji,
-      colorFrom: b.colorFrom,
-      colorTo: b.colorTo,
-      ctaText: b.ctaText ?? '',
-      ctaLink: b.ctaLink ?? '',
-      isActive: b.isActive,
-      startDate: toDatetimeLocal(b.startDate),
-      endDate: toDatetimeLocal(b.endDate),
-      priority: String(b.priority),
-    });
-    setError(null);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
-  const cancelEdit = () => {
-    setEditingId(null);
-    setForm(EMPTY_FORM);
-    setError(null);
-  };
-
-  const handleSave = async () => {
-    if (!form.title.trim() || !form.message.trim() || !form.emoji.trim()) {
-      setError('Theme, title, message, and emoji are all required.');
-      return;
+  const patchBanner = async (b: { id: string; title: string }, body: Record<string, unknown>, message: string) => {
+    setBusyId(b.id);
+    try {
+      const res = await fetch(`${apiBase}/${b.id}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok || !json.ok) throw new Error(json.error || 'Could not update the banner.');
+      toast.success(message, json.warning ? { description: json.warning } : undefined);
+      await load();
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : 'Could not update the banner.');
+    } finally {
+      setBusyId(null);
     }
-    setSaving(true);
-    setError(null);
+  };
 
-    const payload = {
-      theme: form.theme,
-      title: form.title.trim(),
-      message: form.message.trim(),
-      emoji: form.emoji.trim(),
-      colorFrom: form.colorFrom.trim(),
-      colorTo: form.colorTo.trim(),
-      ctaText: form.ctaText.trim() || null,
-      ctaLink: form.ctaLink.trim() || null,
-      isActive: form.isActive,
-      startDate: fromDatetimeLocal(form.startDate),
-      endDate: fromDatetimeLocal(form.endDate),
-      priority: Number(form.priority) || 0,
-    };
-
-    const res = await fetch(editingId ? `${apiBase}/${editingId}` : apiBase, {
-      method: editingId ? 'PATCH' : 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-    });
-    const data = await res.json();
-    setSaving(false);
-    if (!data.ok) {
-      setError(data.error || 'Could not save banner.');
-      return;
+  const remove = async (b: PromoBannerRow) => {
+    const confirmText =
+      b.source === 'AUTO'
+        ? `Remove “${b.title}”? It comes off the site immediately and won't be re-created for ${b.eventYear}. You can restore it later.`
+        : `Delete “${b.title}” permanently? It comes off the site immediately if it's live.`;
+    if (!window.confirm(confirmText)) return;
+    setBusyId(b.id);
+    try {
+      const res = await fetch(`${apiBase}/${b.id}`, { method: 'DELETE' });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok || !json.ok) throw new Error(json.error || 'Could not delete the banner.');
+      toast.success(json.softDeleted ? 'Campaign removed' : 'Banner deleted');
+      await load();
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : 'Could not delete the banner.');
+    } finally {
+      setBusyId(null);
     }
-    cancelEdit();
-    load();
   };
 
-  const handleDelete = async (id: string, title: string) => {
-    if (!window.confirm(`Delete "${title}"? This removes it from the live site immediately if it's active.`)) return;
-    await fetch(`${apiBase}/${id}`, { method: 'DELETE' });
-    if (editingId === id) cancelEdit();
-    load();
-  };
+  const live = list?.banners.find((b) => b.id === list.liveId) ?? null;
+  const groups: Array<{ title: string; statuses: CampaignStatus[] }> = [
+    { title: 'Running now', statuses: ['live', 'queued'] },
+    { title: 'Scheduled', statuses: ['scheduled'] },
+    { title: 'Paused', statuses: ['paused'] },
+  ];
+  const completed = list?.banners.filter((b) => b.status === 'completed').sort((a, b) => (b.endDate ?? '').localeCompare(a.endDate ?? '')) ?? [];
 
-  const liveBanner = banners?.find(isLiveNow) ?? null;
-
-  return (
-    <div className="space-y-8 max-w-3xl">
-      <div>
-        <h1 className="text-2xl font-bold">Promo Banners</h1>
-        <p className="text-sm text-muted-foreground mt-1">
-          Only one banner can be live on the site at a time. To run a new one, end or deactivate the current one first — or just set its own end date and the next one can pick up right after.
-        </p>
-      </div>
-
-      <div className={`rounded-xl border p-4 flex items-center gap-3 ${liveBanner ? 'bg-emerald-50 dark:bg-emerald-500/10 border-emerald-200 dark:border-emerald-500/20' : 'bg-muted/40'}`}>
-        <span className={`w-2 h-2 rounded-full flex-shrink-0 ${liveBanner ? 'bg-emerald-500 animate-pulse' : 'bg-muted-foreground/40'}`} />
-        {liveBanner ? (
-          <p className="text-sm">
-            <span className="font-semibold">{liveBanner.emoji} {liveBanner.title}</span>{' '}
-            <span className="text-muted-foreground">is live on the site right now.</span>
+  const row = (b: PromoBannerRow) => (
+    <li key={b.id} className="flex flex-col gap-3 px-5 py-4 sm:flex-row sm:items-center">
+      <span
+        className="hidden size-10 shrink-0 items-center justify-center rounded-lg text-lg sm:flex"
+        style={{ backgroundImage: `linear-gradient(135deg, ${b.colorFrom}, ${b.colorTo})` }}
+        aria-hidden
+      >
+        {b.emoji}
+      </span>
+      <div className="min-w-0 flex-1">
+        <div className="flex flex-wrap items-center gap-2">
+          <p className="truncate text-sm font-medium">
+            <span className="sm:hidden" aria-hidden>{b.emoji} </span>
+            {b.title}
           </p>
-        ) : (
-          <p className="text-sm text-muted-foreground">No banner is currently live on the site.</p>
-        )}
-      </div>
-
-      {/* Live preview */}
-      <div className="rounded-xl border overflow-hidden">
-        <div className="px-4 py-2 bg-muted/50 text-xs font-medium text-muted-foreground">Live preview</div>
-        <PromoBannerVisual
-          banner={{
-            title: form.title || 'Your headline',
-            message: form.message || 'Your promo message goes here.',
-            emoji: form.emoji || '✨',
-            colorFrom: form.colorFrom,
-            colorTo: form.colorTo,
-            ctaText: form.ctaText || null,
-            ctaLink: form.ctaLink || null,
-          }}
-        />
-      </div>
-
-      {/* Form */}
-      <div className="rounded-xl border bg-background p-5 space-y-4">
-        <div className="flex items-center justify-between">
-          <h2 className="text-sm font-semibold">{editingId ? 'Edit Banner' : 'New Banner'}</h2>
-          {editingId && (
-            <button onClick={cancelEdit} className="text-xs text-muted-foreground hover:text-foreground inline-flex items-center gap-1">
-              <X className="w-3.5 h-3.5" /> Cancel edit
-            </button>
-          )}
+          <StatusPill tone={STATUS_META[b.status].tone}>{STATUS_META[b.status].label}</StatusPill>
         </div>
-
-        <div className="space-y-1.5">
-          <Label className="text-xs text-muted-foreground">Theme</Label>
-          <Select value={form.theme} onValueChange={(v) => applyTheme(v as PromoBannerThemeId)}>
-            <SelectTrigger className="w-full">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              {PROMO_BANNER_THEME_OPTIONS.map((opt) => (
-                <SelectItem key={opt.id} value={opt.id}>
-                  {opt.emoji} {opt.label}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-          <p className="text-[11px] text-muted-foreground">Picking a theme resets emoji and colors below to its preset — tweak them after if you like.</p>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-[1fr_auto_auto] gap-3">
-          <div className="space-y-1.5">
-            <Label className="text-xs text-muted-foreground">Title</Label>
-            <Input value={form.title} onChange={(e) => setForm((f) => ({ ...f, title: e.target.value }))} placeholder="Boo-tiful Savings" />
-          </div>
-          <div className="space-y-1.5">
-            <Label className="text-xs text-muted-foreground">Emoji</Label>
-            <Input className="w-20 text-center text-lg" value={form.emoji} onChange={(e) => setForm((f) => ({ ...f, emoji: e.target.value }))} />
-          </div>
-          <div className="space-y-1.5">
-            <Label className="text-xs text-muted-foreground">Priority</Label>
-            <Input className="w-20" type="number" value={form.priority} onChange={(e) => setForm((f) => ({ ...f, priority: e.target.value }))} />
-          </div>
-        </div>
-        <p className="text-[11px] text-muted-foreground -mt-2">
-          Priority only matters as a tie-breaker — normally you&apos;ll never need to touch it, since only one banner can be live at a time (see the notice above). It only comes into play if two banners are ever scheduled to overlapping windows; the higher number wins.
+        <p className="mt-0.5 truncate text-xs text-muted-foreground">{b.message}</p>
+        <p className="mt-1 text-[11px] text-muted-foreground">
+          {windowLabel(b)} · {sourceLabel(b)}
         </p>
-
-        <div className="space-y-1.5">
-          <Label className="text-xs text-muted-foreground">Message</Label>
-          <Textarea value={form.message} onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))} rows={2} placeholder="20% off all Shopify builds this week." />
-        </div>
-
-        <div className="grid grid-cols-2 gap-3">
-          <div className="space-y-1.5">
-            <Label className="text-xs text-muted-foreground">Color From</Label>
-            <div className="flex items-center gap-2">
-              <input type="color" value={form.colorFrom} onChange={(e) => setForm((f) => ({ ...f, colorFrom: e.target.value }))} className="w-9 h-9 rounded border cursor-pointer" />
-              <Input value={form.colorFrom} onChange={(e) => setForm((f) => ({ ...f, colorFrom: e.target.value }))} />
-            </div>
-          </div>
-          <div className="space-y-1.5">
-            <Label className="text-xs text-muted-foreground">Color To</Label>
-            <div className="flex items-center gap-2">
-              <input type="color" value={form.colorTo} onChange={(e) => setForm((f) => ({ ...f, colorTo: e.target.value }))} className="w-9 h-9 rounded border cursor-pointer" />
-              <Input value={form.colorTo} onChange={(e) => setForm((f) => ({ ...f, colorTo: e.target.value }))} />
-            </div>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-2 gap-3">
-          <div className="space-y-1.5">
-            <Label className="text-xs text-muted-foreground">CTA Text (optional)</Label>
-            <Input value={form.ctaText} onChange={(e) => setForm((f) => ({ ...f, ctaText: e.target.value }))} placeholder="Claim Offer" />
-          </div>
-          <div className="space-y-1.5">
-            <Label className="text-xs text-muted-foreground">CTA Link (optional)</Label>
-            <Input value={form.ctaLink} onChange={(e) => setForm((f) => ({ ...f, ctaLink: e.target.value }))} placeholder="/contact" />
-          </div>
-        </div>
-
-        <div className="grid grid-cols-2 gap-3">
-          <div className="space-y-1.5">
-            <Label className="text-xs text-muted-foreground">Starts (optional)</Label>
-            <Input type="datetime-local" value={form.startDate} onChange={(e) => setForm((f) => ({ ...f, startDate: e.target.value }))} />
-          </div>
-          <div className="space-y-1.5">
-            <Label className="text-xs text-muted-foreground">Ends (optional)</Label>
-            <Input type="datetime-local" value={form.endDate} onChange={(e) => setForm((f) => ({ ...f, endDate: e.target.value }))} />
-          </div>
-        </div>
-        <p className="text-[11px] text-muted-foreground -mt-2">Leave start/end blank for a purely manual banner. If both are set, it auto-activates and auto-expires on schedule.</p>
-
-        <div className="flex items-center gap-2.5 pt-1">
-          <Switch checked={form.isActive} onCheckedChange={(v) => setForm((f) => ({ ...f, isActive: v }))} />
-          <Label className="text-sm">Active</Label>
-        </div>
-
-        {error && <p className="text-sm text-destructive">{error}</p>}
-
-        <Button onClick={handleSave} disabled={saving}>
-          {saving ? 'Saving…' : editingId ? 'Save Changes' : 'Create Banner'}
+      </div>
+      <div className="flex shrink-0 items-center gap-1">
+        <Button size="sm" variant="ghost" onClick={() => setPreview(b)} aria-label={`Preview ${b.title}`}>
+          <Eye className="size-3.5" />
+        </Button>
+        <Button size="sm" variant="ghost" onClick={() => setEditor({ open: true, banner: b })} aria-label={`Edit ${b.title}`}>
+          <Pencil className="size-3.5" />
+        </Button>
+        {b.status !== 'completed' && (
+          <Button
+            size="sm"
+            variant="ghost"
+            disabled={busyId === b.id}
+            onClick={() => patchBanner(b, { isActive: !b.isActive }, b.isActive ? 'Banner paused' : 'Banner resumed')}
+            aria-label={b.isActive ? `Pause ${b.title}` : `Resume ${b.title}`}
+          >
+            {b.isActive ? <Pause className="size-3.5" /> : <Play className="size-3.5" />}
+          </Button>
+        )}
+        <Button size="sm" variant="ghost" className="text-muted-foreground hover:text-destructive" disabled={busyId === b.id} onClick={() => remove(b)} aria-label={`Delete ${b.title}`}>
+          <Trash2 className="size-3.5" />
         </Button>
       </div>
+    </li>
+  );
 
-      {/* List */}
-      <div className="rounded-xl border bg-background divide-y">
-        {!banners ? (
-          <p className="text-center text-sm text-muted-foreground py-10">Loading…</p>
-        ) : banners.length === 0 ? (
-          <p className="text-center text-sm text-muted-foreground py-10">No banners yet.</p>
-        ) : (
-          banners.map((b) => {
-            const status = bannerStatus(b);
-            return (
-            <div key={b.id} className="p-4 flex items-center gap-3">
-              <div className="flex-1 min-w-0">
-                <div className="flex items-center gap-2 flex-wrap">
-                  <span className="text-lg leading-none">{b.emoji}</span>
-                  <p className="font-medium text-sm truncate">{b.title}</p>
-                  <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded-full ${status.className}`}>
-                    {status.label}
-                  </span>
-                  <span className="text-[10px] text-muted-foreground uppercase tracking-wide">{PROMO_BANNER_PRESETS[b.theme]?.label ?? b.theme}</span>
-                </div>
-                <p className="text-sm text-muted-foreground mt-1 truncate">{b.message}</p>
-                <p className="text-[11px] text-muted-foreground mt-1.5">
-                  {b.startDate || b.endDate
-                    ? `${b.startDate ? new Date(b.startDate).toLocaleDateString() : 'Anytime'} → ${b.endDate ? new Date(b.endDate).toLocaleDateString() : 'Ongoing'}`
-                    : 'No schedule (manual only)'}
-                  {' · '}by {b.createdByName}
-                </p>
-              </div>
-              <button onClick={() => startEdit(b)} className="p-1.5 rounded hover:bg-muted text-muted-foreground hover:text-foreground flex-shrink-0" aria-label="Edit">
-                <Pencil className="w-3.5 h-3.5" />
-              </button>
-              <button onClick={() => handleDelete(b.id, b.title)} className="p-1.5 rounded hover:bg-muted text-muted-foreground hover:text-destructive flex-shrink-0" aria-label="Delete">
-                <Trash2 className="w-3.5 h-3.5" />
-              </button>
+  return (
+    <div>
+      <PageHeader
+        title="Promotional banners"
+        description="The site-wide banner on the public website. Only one shows at a time; it starts and expires on schedule by itself."
+        actions={
+          <Button size="sm" onClick={() => setEditor({ open: true, banner: null })}>
+            <Plus className="size-4" /> New manual banner
+          </Button>
+        }
+      />
+
+      {error && !list && <ErrorState message={error} onRetry={load} />}
+
+      <Panel className="mb-6" bodyClassName="p-0 overflow-hidden rounded-xl">
+        {!list ? (
+          <div className="h-16 animate-pulse bg-muted" />
+        ) : live ? (
+          <div>
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b px-5 py-2.5 text-xs">
+              <span className="flex items-center gap-2 font-medium">
+                <span className="size-2 animate-pulse rounded-full bg-[var(--status-good)]" aria-hidden /> Live on the website now
+              </span>
+              <span className="text-muted-foreground">
+                {sourceLabel(live)} · {live.endDate ? `ends ${formatDateTime(live.endDate)}` : 'no end date'}
+              </span>
             </div>
-            );
-          })
+            <PromoBannerVisual banner={live} />
+          </div>
+        ) : (
+          <p className="flex items-center gap-2 px-5 py-4 text-sm text-muted-foreground">
+            <span className="size-2 rounded-full bg-muted-foreground/40" aria-hidden /> No banner is live on the website right now.
+          </p>
         )}
-      </div>
+      </Panel>
+
+      <Tabs defaultValue="schedule">
+        <TabsList>
+          <TabsTrigger value="schedule">
+            <CalendarRange className="size-3.5" /> Schedule
+          </TabsTrigger>
+          <TabsTrigger value="automation">
+            <Wand2 className="size-3.5" /> Automation
+          </TabsTrigger>
+        </TabsList>
+
+        <TabsContent value="schedule" className="mt-4 space-y-4">
+          <Panel title="Next 12 months" description="Bars show when each banner is eligible to appear. The ringed bar is live now.">
+            {list ? (
+              <ScheduleTimeline banners={list.banners} liveId={list.liveId} onSelect={(b) => setPreview(b)} />
+            ) : (
+              <div className="h-40 animate-pulse rounded bg-muted" />
+            )}
+          </Panel>
+
+          {list && list.banners.filter((b) => b.status !== 'completed').length === 0 && (
+            <Panel>
+              <EmptyState
+                icon={CalendarRange}
+                title="No banners scheduled"
+                description="Create a manual banner, or turn on automatic US holiday campaigns in the Automation tab."
+                action={
+                  <Button size="sm" onClick={() => setEditor({ open: true, banner: null })}>
+                    <Plus className="size-4" /> New manual banner
+                  </Button>
+                }
+              />
+            </Panel>
+          )}
+
+          {list &&
+            groups.map((g) => {
+              const items = list.banners.filter((b) => g.statuses.includes(b.status));
+              if (items.length === 0) return null;
+              return (
+                <Panel key={g.title} title={g.title} description={`${items.length} banner${items.length === 1 ? '' : 's'}`} bodyClassName="p-0">
+                  <ul className="divide-y">{items.map(row)}</ul>
+                </Panel>
+              );
+            })}
+
+          {list && list.removed.length > 0 && (
+            <Panel title="Removed automatic campaigns" description="Won't be re-created for that year unless you restore them" bodyClassName="p-0">
+              <ul className="divide-y">
+                {list.removed.map((r) => (
+                  <li key={r.id} className="flex items-center gap-3 px-5 py-3 text-sm">
+                    <span aria-hidden>{r.emoji}</span>
+                    <span className="min-w-0 flex-1 truncate">
+                      {r.title} <span className="text-xs text-muted-foreground">· {r.eventYear}</span>
+                    </span>
+                    <Button size="sm" variant="outline" disabled={busyId === r.id} onClick={() => patchBanner(r, { restore: true }, 'Campaign restored')}>
+                      <RotateCcw className="size-3.5" /> Restore
+                    </Button>
+                  </li>
+                ))}
+              </ul>
+            </Panel>
+          )}
+
+          {completed.length > 0 && (
+            <details className="rounded-xl border bg-card">
+              <summary className="cursor-pointer select-none px-5 py-3 text-sm font-medium">Completed ({completed.length})</summary>
+              <ul className="divide-y border-t">{completed.slice(0, 20).map(row)}</ul>
+            </details>
+          )}
+        </TabsContent>
+
+        <TabsContent value="automation" className="mt-4">
+          <AutomationPanel apiBase={apiBase} onChanged={load} />
+        </TabsContent>
+      </Tabs>
+
+      <BannerEditorDialog open={editor.open} onOpenChange={(open) => setEditor((e) => ({ ...e, open }))} banner={editor.banner} apiBase={apiBase} onSaved={load} />
+
+      <Dialog open={Boolean(preview)} onOpenChange={(open) => !open && setPreview(null)}>
+        <DialogContent className="sm:max-w-3xl">
+          <DialogHeader>
+            <DialogTitle>{preview?.title}</DialogTitle>
+            <DialogDescription>{preview ? `${windowLabel(preview)} · ${sourceLabel(preview)}` : ''}</DialogDescription>
+          </DialogHeader>
+          {preview && (
+            <div className="overflow-hidden rounded-lg border">
+              <PromoBannerVisual banner={preview} />
+            </div>
+          )}
+          {preview && (
+            <div className="flex justify-end gap-2">
+              <Button
+                variant="outline"
+                onClick={() => {
+                  setEditor({ open: true, banner: preview });
+                  setPreview(null);
+                }}
+              >
+                <Pencil className="size-3.5" /> Edit
+              </Button>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

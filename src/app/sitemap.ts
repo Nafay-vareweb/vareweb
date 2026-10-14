@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { servicesData } from '@/app/services/[slug]/data';
 import { portfolioItems } from '@/app/portfolio/data';
-import { getPublishedBlogPosts } from '@/lib/blog';
+import { getPublishedBlogSummaries } from '@/lib/blog';
 import { getAllAuthorSlugs } from '@/lib/authors';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -15,7 +15,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${baseUrl}/portfolio`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${baseUrl}/contact`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${baseUrl}/blogs`, lastModified: now, changeFrequency: 'daily', priority: 0.8 },
-    { url: `${baseUrl}/pricing`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${baseUrl}/careers`, lastModified: now, changeFrequency: 'weekly', priority: 0.6 },
     { url: `${baseUrl}/mockup`, lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
     { url: `${baseUrl}/newsletter`, lastModified: now, changeFrequency: 'monthly', priority: 0.4 },
@@ -39,14 +38,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   let blogPages: MetadataRoute.Sitemap = [];
   try {
-    const posts = await getPublishedBlogPosts(500);
-    blogPages = (posts || []).map((post: any) => ({
+    const posts = await getPublishedBlogSummaries(5000);
+    blogPages = posts.map((post) => ({
       url: `${baseUrl}/blogs/${post.slug}`,
-      lastModified: post.publishedAt
-        ? new Date(post.publishedAt).toISOString()
-        : post.date
-        ? new Date(post.date).toISOString()
-        : now,
+      // Last real edit, so search engines recrawl updated articles.
+      lastModified: post.updatedAt || post.publishedAt || now,
       changeFrequency: 'monthly' as const,
       priority: 0.6,
     }));

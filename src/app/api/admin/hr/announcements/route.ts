@@ -3,7 +3,7 @@ import { z } from 'zod';
 import { prisma } from '@/lib/prisma';
 import { withErrorHandling } from '@/lib/server/apiHandler';
 import { logActivity, getAdminActor } from '@/lib/server/auditLog';
-import { notifyAllEmployees } from '@/lib/server/notify';
+import { notifyAllEmployeesOfAnnouncement } from '@/lib/server/notify';
 
 export const GET = withErrorHandling(async () => {
   const announcements = await prisma.announcement.findMany({ orderBy: { createdAt: 'desc' } });
@@ -38,12 +38,7 @@ export const POST = withErrorHandling(async (req: NextRequest) => {
     });
   }
 
-  await notifyAllEmployees({
-    type: 'ANNOUNCEMENT',
-    title: announcement.title,
-    body: announcement.body,
-    link: '/portal/announcements',
-  });
+  await notifyAllEmployeesOfAnnouncement(announcement);
 
   return NextResponse.json({ ok: true, announcement }, { status: 201 });
 });

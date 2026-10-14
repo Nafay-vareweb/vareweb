@@ -52,12 +52,18 @@ export const PATCH = withErrorHandling(
         targetId: id,
       });
     }
-    await notifyEmployee(leaveRequest.employeeId, {
-      type: 'LEAVE_DECIDED',
-      title: `Your leave request was ${parsed.data.status.toLowerCase()}`,
-      body: parsed.data.adminNote || `Your ${leaveRequest.type.replace(/_/g, ' ').toLowerCase()} request has been ${parsed.data.status.toLowerCase()}.`,
-      link: '/portal/leave',
-    });
+    // Re-saving the same decision isn't news. A genuine change (including a
+    // later flip back) is: the key is tied to the state version it replaced,
+    // so two concurrent identical requests collapse into one notification.
+    if (existing.status !== parsed.data.status) {
+      await notifyEmployee(leaveRequest.employeeId, {
+        type: 'LEAVE_DECIDED',
+        title: `Your leave request was ${parsed.data.status.toLowerCase()}`,
+        body: parsed.data.adminNote || `Your ${leaveRequest.type.replace(/_/g, ' ').toLowerCase()} request has been ${parsed.data.status.toLowerCase()}.`,
+        link: '/portal/leave',
+        dedupeKey: `leave:${id}:${parsed.data.status}:${existing.updatedAt.getTime()}`,
+      });
+    }
 
     return NextResponse.json({ ok: true, request: leaveRequest });
   }

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Thank You - Vareweb',
+  title: { absolute: 'Thank You - Vareweb' },
   description:
     'Thank you for contacting Vareweb. Our team will review your submission and get back to you within 24 hours.',
   robots: {

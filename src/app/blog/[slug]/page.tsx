@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getPublishedBlogBySlug, getAllPostSlugs } from '@/lib/blog';
 import BlogPostClient from '@/app/blog/BlogPostClient';
+import { jsonLdScript } from '@/lib/jsonLd';
 
 export const revalidate = 300;
 export const dynamicParams = true;
@@ -21,7 +22,7 @@ export async function generateMetadata({
 
   if (!blog) {
     return {
-      title: 'Post Not Found | Vareweb',
+      title: { absolute: 'Post Not Found | Vareweb' },
       description: 'The requested blog post could not be found.',
     };
   }
@@ -44,7 +45,17 @@ export async function generateMetadata({
       locale: 'en_US',
       siteName: 'Vareweb',
       ...(blog.featuredImage && {
-        images: [{ url: blog.featuredImage, width: 1200, height: 630, alt: blog.title }],
+        images: [
+          {
+            url: blog.featuredImage,
+            // Real dimensions when the upload recorded them (they used to be
+            // hard-coded to 1200x630 regardless of the actual image).
+            ...(blog.featuredImageWidth && blog.featuredImageHeight
+              ? { width: blog.featuredImageWidth, height: blog.featuredImageHeight }
+              : {}),
+            alt: blog.featuredImageAlt || blog.title,
+          },
+        ],
       }),
       ...(blog.publishedAt && {
         publishedTime: new Date(blog.publishedAt).toISOString(),
@@ -75,7 +86,14 @@ export default async function BlogPostPage({
     description: blog.excerpt || '',
     url: `https://vareweb.com/blogs/${slug}`,
     ...(blog.featuredImage && {
-      image: { '@type': 'ImageObject', url: blog.featuredImage },
+      image: {
+        '@type': 'ImageObject',
+        url: blog.featuredImage,
+        ...(blog.featuredImageWidth && blog.featuredImageHeight
+          ? { width: blog.featuredImageWidth, height: blog.featuredImageHeight }
+          : {}),
+        ...(blog.featuredImageAlt && !blog.featuredImageDecorative ? { caption: blog.featuredImageAlt } : {}),
+      },
     }),
     ...(blog.publishedAt && {
       datePublished: new Date(blog.publishedAt).toISOString(),
@@ -132,16 +150,16 @@ export default async function BlogPostPage({
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(blogPostSchema) }}
+        dangerouslySetInnerHTML={{ __html: jsonLdScript(blogPostSchema) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+        dangerouslySetInnerHTML={{ __html: jsonLdScript(breadcrumbSchema) }}
       />
       {faqSchema && (
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+          dangerouslySetInnerHTML={{ __html: jsonLdScript(faqSchema) }}
         />
       )}
       <BlogPostClient blog={blog} recentBlogs={recentBlogs} />

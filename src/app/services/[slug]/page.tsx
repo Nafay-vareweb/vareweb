@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { servicesData } from './data';
 import ServiceDetailClient from './ServiceDetailClient';
+import { jsonLdScript } from '@/lib/jsonLd';
 
 export function generateStaticParams() {
   return servicesData.map((s) => ({ slug: s.slug }));
@@ -23,12 +24,12 @@ export async function generateMetadata({
     title: service.metaTitle,
     description: service.metaDesc,
     alternates: {
-      canonical: `https://Vareweb.com/services/${service.slug}`,
+      canonical: `https://vareweb.com/services/${service.slug}`,
     },
     openGraph: {
       title: service.metaTitle,
       description: service.metaDesc,
-      url: `https://Vareweb.com/services/${service.slug}`,
+      url: `https://vareweb.com/services/${service.slug}`,
       type: 'website',
       locale: 'en_US',
       siteName: 'Vareweb',
@@ -63,18 +64,18 @@ export default async function ServiceDetailPage({
     '@type': 'Service',
     name: service.title,
     description: service.metaDesc,
-    url: `https://Vareweb.com/services/${service.slug}`,
+    url: `https://vareweb.com/services/${service.slug}`,
     provider: {
       '@type': 'Organization',
       name: 'Vareweb',
-      url: 'https://Vareweb.com',
-      '@id': 'https://Vareweb.com/#organization',
+      url: 'https://vareweb.com',
+      '@id': 'https://vareweb.com/#organization',
     },
     areaServed: 'Worldwide',
     serviceType: service.title,
     offers: {
       '@type': 'Offer',
-      url: `https://Vareweb.com/services/${service.slug}`,
+      url: `https://vareweb.com/services/${service.slug}`,
       availability: 'https://schema.org/InStock',
     },
   };
@@ -83,9 +84,9 @@ export default async function ServiceDetailPage({
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://Vareweb.com' },
-      { '@type': 'ListItem', position: 2, name: 'Services', item: 'https://Vareweb.com/services' },
-      { '@type': 'ListItem', position: 3, name: service.title, item: `https://Vareweb.com/services/${service.slug}` },
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://vareweb.com' },
+      { '@type': 'ListItem', position: 2, name: 'Services', item: 'https://vareweb.com/services' },
+      { '@type': 'ListItem', position: 3, name: service.title, item: `https://vareweb.com/services/${service.slug}` },
     ],
   };
 
@@ -108,16 +109,16 @@ export default async function ServiceDetailPage({
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
+        dangerouslySetInnerHTML={{ __html: jsonLdScript(serviceSchema) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+        dangerouslySetInnerHTML={{ __html: jsonLdScript(breadcrumbSchema) }}
       />
       {faqSchema && (
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+          dangerouslySetInnerHTML={{ __html: jsonLdScript(faqSchema) }}
         />
       )}
       <ServiceDetailClient slug={slug} />

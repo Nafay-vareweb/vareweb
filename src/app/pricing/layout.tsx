@@ -1,17 +1,17 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Transparent Pricing - Web Design, SEO & Branding Packages | Vareweb',
+  title: { absolute: 'Transparent Pricing - Web Design, SEO & Branding Packages | Vareweb' },
   description:
     'Clear, upfront pricing for web design, eCommerce, logo design, SEO, mobile apps, and more. No hidden fees. Custom quotes available. Dallas digital agency Vareweb.',
   alternates: {
-    canonical: 'https://Vareweb.com/pricing',
+    canonical: 'https://vareweb.com/pricing',
   },
   openGraph: {
     title: 'Transparent Pricing - Web Design & Digital Services | Vareweb',
     description:
       'Affordable packages for web design, SEO, branding, eCommerce, and more. Compare plans and get a custom quote from Vareweb.',
-    url: 'https://Vareweb.com/pricing',
+    url: 'https://vareweb.com/pricing',
     type: 'website',
     locale: 'en_US',
     siteName: 'Vareweb',

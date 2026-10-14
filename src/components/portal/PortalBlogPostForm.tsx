@@ -3,11 +3,12 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { ArrowLeft, Image as ImageIcon } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
 import BlockEditor from '@/components/admin/BlockEditor/BlockEditor';
+import { FeaturedImageField } from '@/components/blog/FeaturedImageField';
 import { CategoryMultiSelect } from '@/components/CategoryMultiSelect';
 import { emptyBlock, type Block, type HtmlBlock } from '@/lib/blocks/types';
 import { sanitizeBlockHtml } from '@/lib/blocks/sanitize';
@@ -26,6 +27,10 @@ export interface PortalBlogPostFormValue {
   excerpt: string;
   content: Block[];
   featuredImage: string;
+  featuredImageAlt: string;
+  featuredImageDecorative: boolean;
+  featuredImageWidth: number | null;
+  featuredImageHeight: number | null;
   category: string;
   tags: string;
   status: 'DRAFT' | 'PUBLISHED';
@@ -46,7 +51,6 @@ export default function PortalBlogPostForm({ initial }: { initial: PortalBlogPos
   const [authors, setAuthors] = useState<AuthorOption[]>([]);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [uploadingFeatured, setUploadingFeatured] = useState(false);
   const [contentTab, setContentTab] = useState<'content' | 'html'>('content');
   const [htmlDraft, setHtmlDraft] = useState('');
 
@@ -61,20 +65,6 @@ export default function PortalBlogPostForm({ initial }: { initial: PortalBlogPos
 
   const set = <K extends keyof PortalBlogPostFormValue>(key: K, val: PortalBlogPostFormValue[K]) =>
     setValue((v) => ({ ...v, [key]: val }));
-
-  const handleFeaturedUpload = async (file: File) => {
-    setUploadingFeatured(true);
-    try {
-      const form = new FormData();
-      form.append('file', file);
-      form.append('kind', 'featured');
-      const res = await fetch('/api/portal/upload', { method: 'POST', body: form });
-      const data = await res.json();
-      if (data.ok) set('featuredImage', data.url);
-    } finally {
-      setUploadingFeatured(false);
-    }
-  };
 
   const insertHtmlBlock = () => {
     if (!htmlDraft.trim()) return;
@@ -241,28 +231,11 @@ export default function PortalBlogPostForm({ initial }: { initial: PortalBlogPos
             </div>
           </div>
 
-          <div className="rounded-xl border bg-background p-4 space-y-3">
-            <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Featured Image</p>
-            {value.featuredImage ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={value.featuredImage} alt="" className="w-full h-32 object-cover rounded-lg border" />
-            ) : (
-              <div className="w-full h-32 rounded-lg border-2 border-dashed flex items-center justify-center text-muted-foreground">
-                <ImageIcon className="w-6 h-6" />
-              </div>
-            )}
-            <input
-              type="file"
-              accept="image/*"
-              disabled={uploadingFeatured}
-              onChange={(e) => {
-                const f = e.target.files?.[0];
-                if (f) handleFeaturedUpload(f);
-                e.target.value = '';
-              }}
-              className="text-xs"
-            />
-          </div>
+          <FeaturedImageField
+            value={value}
+            onChange={(patch) => setValue((v) => ({ ...v, ...patch }))}
+            uploadEndpoint="/api/portal/upload"
+          />
 
           <div className="rounded-xl border bg-background p-4 space-y-3">
             <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Details</p>

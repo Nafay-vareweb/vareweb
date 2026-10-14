@@ -40,7 +40,6 @@ export const EMPTY_WEBSITE_FORM: ClientWebsiteFormState = {
   brandGuidelinesNote: '',
 };
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function websiteFormToState(p: any): ClientWebsiteFormState {
   if (!p) return EMPTY_WEBSITE_FORM;
   return {

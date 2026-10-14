@@ -1,8 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { submitLead, LeadType } from '@/lib/server/leads';
-import { generateEmailHTML } from '@/lib/email';
-import { renderFields } from '@/lib/server/emailTemplates';
+import { readJsonBody } from '@/lib/server/http';
 
 const schema = z
   .object({
@@ -13,12 +12,9 @@ const schema = z
   .passthrough(); // formHandlers also injects event_id/fbp/fbc/event_source_url for Meta CAPI
 
 export async function POST(req: NextRequest) {
-  let body: unknown;
-  try {
-    body = await req.json();
-  } catch {
-    return NextResponse.json({ ok: false, error: 'Invalid request body.' }, { status: 400 });
-  }
+  const read = await readJsonBody(req);
+  if (!read.ok) return NextResponse.json({ ok: false, error: read.error }, { status: read.status });
+  const body = read.data;
 
   const parsed = schema.safeParse(body);
   if (!parsed.success) {
@@ -27,18 +23,17 @@ export async function POST(req: NextRequest) {
 
   const data = parsed.data;
 
-  const emailHtml = generateEmailHTML(
-    'New Newsletter Subscription',
-    renderFields([['Email', data.email]])
+  // The internal alert and this form's own confirmation email are rendered
+  // and queued centrally (src/lib/server/leads.ts → src/lib/server/email/).
+  const result = await submitLead(
+    {
+      type: LeadType.NEWSLETTER,
+      email: data.email,
+      payload: data,
+    },
+    req
   );
 
-  const result = await submitLead({
-    type: LeadType.NEWSLETTER,
-    email: data.email,
-    payload: data,
-    emailSubject: `New Newsletter Subscriber: ${data.email}`,
-    emailHtml,
-  }, req);
-
-  return NextResponse.json(result, { status: result.ok ? 200 : 500 });
+  const { status, ...response } = result;
+  return NextResponse.json(response, { status: status ?? (result.ok ? 200 : 500) });
 }

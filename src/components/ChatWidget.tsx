@@ -3,13 +3,13 @@
 import Script from 'next/script';
 import { usePathname } from 'next/navigation';
 
-// The employee portal (/portal/*) and client portal (/client-portal/*) are
-// internal/private tools, not public-facing pages — the GoHighLevel chat
-// widget has no reason to appear there.
+// The admin dashboard (/admin/*), employee portal (/portal/*) and client
+// portal (/client-portal/*) are internal/private tools, not public-facing
+// pages — the GoHighLevel chat widget has no reason to appear there.
 export default function ChatWidget() {
   const pathname = usePathname();
 
-  if (pathname?.startsWith('/portal') || pathname?.startsWith('/client-portal')) {
+  if (pathname?.startsWith('/admin') || pathname?.startsWith('/portal') || pathname?.startsWith('/client-portal')) {
     return null;
   }
 

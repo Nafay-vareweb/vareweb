@@ -4,7 +4,7 @@ import type { Metadata } from 'next';
 // not in sitemap.ts, and explicitly kept out of search indexes here so the
 // only way anyone finds it is a direct link being shared.
 export const metadata: Metadata = {
-  title: 'Vareweb — Client Preview',
+  title: { absolute: 'Vareweb — Client Preview' },
   robots: {
     index: false,
     follow: false,

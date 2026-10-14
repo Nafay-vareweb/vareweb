@@ -1,5 +1,6 @@
 ﻿'use client';
 import { Suspense, useEffect, useRef, useState } from 'react';
+import { useIsClient } from '@/hooks/useStoredValue';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { CheckCircle2, ArrowRight, Sparkles, Star, Rocket, Zap } from 'lucide-react';
@@ -18,8 +19,7 @@ function CongratulationsTracking() {
 
 export default function CongratulationsPage() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => { setMounted(true); }, []);
+  const mounted = useIsClient();
 
   useEffect(() => {
     if (!mounted) return;

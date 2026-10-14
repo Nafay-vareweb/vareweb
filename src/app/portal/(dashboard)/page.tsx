@@ -1,115 +1,37 @@
 'use client';
 
-import { useEffect, useState, useCallback } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
-import { Clock, LogIn, LogOut, CheckCircle2, AlertCircle, CalendarClock, Coffee, Play, Users, Megaphone } from 'lucide-react';
+import {
+  AlarmClock,
+  AlertCircle,
+  Building2,
+  CalendarClock,
+  CheckCircle2,
+  Clock,
+  Coffee,
+  FileText,
+  Inbox,
+  LogIn,
+  LogOut,
+  Megaphone,
+  NotebookText,
+  Play,
+  Timer,
+  TrendingUp,
+  Users,
+  Wallet,
+  ClipboardList,
+  CircleCheck,
+  CircleDashed,
+} from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { EmptyState, ErrorState, PageHeader, Panel, StatTile, StatusPill, percent } from '@/components/console/primitives';
+import { FollowUpLabel } from '@/components/leads/leadUi';
+import { HoursChart, LeadAcquisitionChart, StatusDonut, type HoursPoint, type SeriesPoint } from '@/components/dashboard/charts';
+import { PersonAvatar } from '@/components/console/PersonAvatar';
 import { formatShiftWindow } from '@/lib/attendance';
-
-interface OnlineEmployee {
-  employeeId: string;
-  name: string;
-  profileImage: string | null;
-  department: string | null;
-  designation: string | null;
-  checkInAt: string;
-}
-
-interface Announcement {
-  id: string;
-  title: string;
-  body: string;
-  createdAt: string;
-}
-
-function TeamOnlineCard() {
-  const [online, setOnline] = useState<OnlineEmployee[] | null>(null);
-
-  useEffect(() => {
-    fetch('/api/portal/team/online')
-      .then((r) => r.json())
-      .then((data) => setOnline(data.ok ? data.online : []));
-  }, []);
-
-  return (
-    <div className="rounded-xl border bg-background">
-      <div className="px-5 py-4 border-b flex items-center gap-2">
-        <Users className="w-4 h-4 text-vare-purple" />
-        <h2 className="font-semibold text-sm">Team Online Now</h2>
-      </div>
-      <div className="divide-y">
-        {!online ? (
-          <p className="px-5 py-6 text-sm text-muted-foreground text-center">Loading…</p>
-        ) : online.length === 0 ? (
-          <p className="px-5 py-6 text-sm text-muted-foreground text-center">No one else is checked in right now.</p>
-        ) : (
-          online.map((e) => (
-            <div key={e.employeeId} className="px-5 py-3 flex items-center gap-3 text-sm">
-              {e.profileImage ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={e.profileImage} alt="" className="w-8 h-8 rounded-full object-cover border flex-shrink-0" />
-              ) : (
-                <div className="w-8 h-8 rounded-full bg-muted flex items-center justify-center text-xs font-bold text-muted-foreground flex-shrink-0">
-                  {e.name.charAt(0)}
-                </div>
-              )}
-              <div className="min-w-0 flex-1">
-                <p className="font-medium truncate">{e.name}</p>
-                <p className="text-xs text-muted-foreground truncate">{e.designation || e.department || ''}</p>
-              </div>
-              <div className="flex items-center gap-1.5 flex-shrink-0 text-xs text-muted-foreground">
-                <span className="relative flex h-1.5 w-1.5">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                </span>
-                since {new Date(e.checkInAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
-              </div>
-            </div>
-          ))
-        )}
-      </div>
-    </div>
-  );
-}
-
-function AnnouncementsCard() {
-  const [announcements, setAnnouncements] = useState<Announcement[] | null>(null);
-
-  useEffect(() => {
-    fetch('/api/portal/announcements')
-      .then((r) => r.json())
-      .then((data) => setAnnouncements(data.ok ? data.announcements.slice(0, 4) : []));
-  }, []);
-
-  return (
-    <div className="rounded-xl border bg-background">
-      <div className="px-5 py-4 border-b flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <Megaphone className="w-4 h-4 text-vare-purple" />
-          <h2 className="font-semibold text-sm">Announcements</h2>
-        </div>
-        <Link href="/portal/announcements" className="text-xs text-vare-purple font-medium hover:underline">
-          View all
-        </Link>
-      </div>
-      <div className="divide-y">
-        {!announcements ? (
-          <p className="px-5 py-6 text-sm text-muted-foreground text-center">Loading…</p>
-        ) : announcements.length === 0 ? (
-          <p className="px-5 py-6 text-sm text-muted-foreground text-center">No announcements yet.</p>
-        ) : (
-          announcements.map((a) => (
-            <div key={a.id} className="px-5 py-3 text-sm">
-              <p className="font-medium">{a.title}</p>
-              <p className="text-xs text-muted-foreground mt-0.5 line-clamp-2">{a.body}</p>
-              <p className="text-[10px] text-muted-foreground mt-1">{new Date(a.createdAt).toLocaleDateString()}</p>
-            </div>
-          ))
-        )}
-      </div>
-    </div>
-  );
-}
+import { greeting, timeAgo, formatDate } from '@/lib/format';
 
 interface AttendanceBreak {
   id: string;
@@ -127,38 +49,155 @@ interface AttendanceRecord {
   breaks: AttendanceBreak[];
 }
 
-interface LeaveRequest {
-  id: string;
-  type: string;
-  status: string;
-  startDate: string;
-  endDate: string;
-  createdAt: string;
+interface DashboardData {
+  employee: { name: string; designation: string | null; department: string | null; shiftStartHour: number };
+  month: { label: string };
+  attendance: { present: number; late: number; shifts: number; earlyLeaves: number; hoursWorked: number; punctuality: number | null };
+  leave: { approvedThisMonth: number; pending: number; upcoming: Array<{ id: string; type: string; startDate: string; endDate: string }> };
+  dailyReport: { submitted: boolean; updatedAt: string | null };
+  leads: {
+    assignedOpen: number;
+    overdue: number;
+    dueToday: number;
+    unclaimed: number;
+    convertedThisMonth: number;
+    workedThisMonth: number;
+    conversionRate: number | null;
+    followUps: Array<{ id: string; type: string; name: string; status: string; followUpAt: string }>;
+  } | null;
+  blog: { drafts: number; publishedThisMonth: number } | null;
+  clients: { active: number } | null;
+  announcements: Array<{ id: string; title: string; body: string; createdAt: string }>;
+  charts: {
+    hours: HoursPoint[];
+    leads: { types: string[]; received: SeriesPoint[]; pipeline: Array<{ status: string; label: string; count: number }> } | null;
+  };
 }
 
-function isSameMonth(iso: string, now: Date) {
-  const d = new Date(iso);
-  return d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth();
+interface OnlineEmployee {
+  employeeId: string;
+  name: string;
+  profileImage: string | null;
+  department: string | null;
+  designation: string | null;
+  checkInAt: string;
+  onBreakSince: string | null;
+}
+
+function fmtTime(iso: string) {
+  return new Date(iso).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+}
+
+function TeamOnline({ refreshKey }: { refreshKey: number }) {
+  const [online, setOnline] = useState<OnlineEmployee[] | null>(null);
+
+  // Presence changes all day (check-ins, breaks), so poll while the tab is
+  // visible and refresh as soon as it becomes visible again.
+  useEffect(() => {
+    let cancelled = false;
+    const fetchOnline = () =>
+      fetch('/api/portal/team/online', { cache: 'no-store' })
+        .then((r) => r.json())
+        .then((d) => {
+          if (!cancelled) setOnline(d.ok ? d.online : []);
+        })
+        .catch(() => {
+          if (!cancelled) setOnline((prev) => prev ?? []);
+        });
+    void fetchOnline();
+    const timer = window.setInterval(() => {
+      if (document.visibilityState === 'visible') void fetchOnline();
+    }, 60_000);
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') void fetchOnline();
+    };
+    document.addEventListener('visibilitychange', onVisible);
+    return () => {
+      cancelled = true;
+      window.clearInterval(timer);
+      document.removeEventListener('visibilitychange', onVisible);
+    };
+  }, [refreshKey]);
+
+  const onBreak = online?.filter((e) => e.onBreakSince).length ?? 0;
+  const working = (online?.length ?? 0) - onBreak;
+
+  return (
+    <Panel
+      title="Team online now"
+      actions={
+        online && online.length > 0 ? (
+          <span className="text-xs text-muted-foreground">
+            {working} working{onBreak > 0 ? ` · ${onBreak} on break` : ''}
+          </span>
+        ) : undefined
+      }
+      bodyClassName="p-0"
+    >
+      {!online ? (
+        <div className="space-y-3 p-5">{Array.from({ length: 2 }).map((_, i) => <div key={i} className="h-8 animate-pulse rounded bg-muted" />)}</div>
+      ) : online.length === 0 ? (
+        <EmptyState icon={Users} title="No one is checked in right now" />
+      ) : (
+        <ul className="divide-y">
+          {online.map((e) => (
+            <li key={e.employeeId} className="flex items-center gap-3 px-5 py-3 text-sm">
+              <span className="relative shrink-0">
+                <PersonAvatar src={e.profileImage} name={e.name} className="size-8" />
+                <span
+                  className={`absolute -bottom-0.5 -right-0.5 size-2.5 rounded-full ring-2 ring-card ${e.onBreakSince ? 'bg-[var(--status-warning)]' : 'bg-[var(--status-good)]'}`}
+                  aria-hidden
+                />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block truncate font-medium">{e.name}</span>
+                <span className="block truncate text-xs text-muted-foreground">{e.designation || e.department || ''}</span>
+              </span>
+              {e.onBreakSince ? (
+                <span className="flex shrink-0 flex-col items-end gap-0.5 text-right">
+                  <StatusPill tone="warning">
+                    <Coffee className="size-3" aria-hidden /> On break
+                  </StatusPill>
+                  <span className="text-[11px] text-muted-foreground">since {fmtTime(e.onBreakSince)}</span>
+                </span>
+              ) : (
+                <span className="flex shrink-0 flex-col items-end gap-0.5 text-right">
+                  <StatusPill tone="good">Working</StatusPill>
+                  <span className="text-[11px] text-muted-foreground">since {fmtTime(e.checkInAt)}</span>
+                </span>
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
+    </Panel>
+  );
 }
 
 export default function PortalDashboardPage() {
   const [records, setRecords] = useState<AttendanceRecord[] | null>(null);
-  const [leaves, setLeaves] = useState<LeaveRequest[] | null>(null);
+  const [dash, setDash] = useState<DashboardData | null>(null);
   const [error, setError] = useState(false);
   const [busy, setBusy] = useState(false);
   const [actionError, setActionError] = useState<string | null>(null);
-  const [shiftStartHour, setShiftStartHour] = useState<number | undefined>(undefined);
+  // Greeting and date depend on the viewer's clock/time zone, so they're
+  // only rendered after mount — the server's clock may be elsewhere.
+  const [now, setNow] = useState<Date | null>(null);
+  useEffect(() => setNow(new Date()), []);
+  // Bumped after check-in/break/check-out so "Team online now" reflects it at once.
+  const [teamRefresh, setTeamRefresh] = useState(0);
 
   const load = useCallback(async () => {
     setError(false);
     try {
-      const [attRes, leaveRes] = await Promise.all([
-        fetch('/api/portal/attendance').then((r) => r.json()),
-        fetch('/api/portal/leave-requests').then((r) => r.json()),
+      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      const [attRes, dashRes] = await Promise.all([
+        fetch('/api/portal/attendance', { cache: 'no-store' }).then((r) => r.json()),
+        fetch(`/api/portal/dashboard?tz=${encodeURIComponent(tz)}`, { cache: 'no-store' }).then((r) => r.json()),
       ]);
-      if (!attRes.ok || !leaveRes.ok) throw new Error();
+      if (!attRes.ok || !dashRes.ok) throw new Error();
       setRecords(attRes.records);
-      setLeaves(leaveRes.requests);
+      setDash(dashRes);
     } catch {
       setError(true);
     }
@@ -168,14 +207,6 @@ export default function PortalDashboardPage() {
     load();
   }, [load]);
 
-  useEffect(() => {
-    fetch('/api/portal/auth/me')
-      .then((r) => r.json())
-      .then((data) => {
-        if (data.ok && data.employee.shiftStartHour !== null) setShiftStartHour(data.employee.shiftStartHour);
-      });
-  }, []);
-
   const openRecord = records?.find((r) => !r.checkOutAt) ?? null;
   const openBreak = openRecord?.breaks.find((b) => !b.breakEndAt) ?? null;
   const loading = !records && !error;
@@ -183,157 +214,321 @@ export default function PortalDashboardPage() {
   const runAction = async (url: string, errorFallback: string) => {
     setBusy(true);
     setActionError(null);
-    const res = await fetch(url, { method: 'POST' });
-    const data = await res.json();
-    setBusy(false);
-    if (!data.ok) {
-      setActionError(data.error || errorFallback);
-      return;
+    try {
+      const res = await fetch(url, { method: 'POST' });
+      const data = await res.json();
+      if (!data.ok) {
+        setActionError(data.error || errorFallback);
+        return;
+      }
+      setTeamRefresh((n) => n + 1);
+      await load();
+    } catch {
+      setActionError(errorFallback);
+    } finally {
+      setBusy(false);
     }
-    load();
   };
 
-  const handleCheckIn = () => runAction('/api/portal/attendance/check-in', 'Could not check in.');
-  const handleCheckOut = () => runAction('/api/portal/attendance/check-out', 'Could not check out.');
-  const handleBreakStart = () => runAction('/api/portal/attendance/break-start', 'Could not start break.');
-  const handleBreakEnd = () => runAction('/api/portal/attendance/break-end', 'Could not end break.');
+  const firstName = dash?.employee.name.split(' ')[0];
+  const today = now ? now.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }) : '';
 
-  const now = new Date();
-  const monthRecords = records?.filter((r) => isSameMonth(r.shiftDate, now)) ?? [];
-  const monthLeaves = leaves?.filter((l) => l.status === 'APPROVED' && isSameMonth(l.startDate, now)) ?? [];
-  const stats = [
-    { label: 'Present', value: monthRecords.filter((r) => r.status === 'PRESENT').length, icon: CheckCircle2 },
-    { label: 'Late', value: monthRecords.filter((r) => r.status === 'LATE').length, icon: AlertCircle },
-    { label: 'Leaves', value: monthLeaves.length, icon: CalendarClock },
+  const quickActions = [
+    { href: '/portal/daily-report', label: dash?.dailyReport.submitted ? 'Update daily report' : 'Submit daily report', icon: NotebookText },
+    { href: '/portal/leave', label: 'Request leave', icon: ClipboardList },
+    ...(dash?.leads ? [{ href: '/portal/leads?assigned=me', label: 'My leads', icon: Inbox }] : []),
+    ...(dash?.blog ? [{ href: '/portal/blogs/new', label: 'New blog post', icon: FileText }] : []),
+    ...(dash?.clients ? [{ href: '/portal/clients', label: 'Clients', icon: Building2 }] : []),
+    { href: '/portal/payslips', label: 'Payslips', icon: Wallet },
   ];
 
   return (
-    <div className="space-y-6 max-w-4xl">
-      <div>
-        <h1 className="text-2xl font-bold">Dashboard</h1>
-        <p className="text-sm text-muted-foreground mt-1">Shift window: {formatShiftWindow(shiftStartHour)} (PKT)</p>
-      </div>
+    <div className="space-y-6">
+      <PageHeader
+        title={`${now ? greeting(now) : 'Welcome back'}${firstName ? `, ${firstName}` : ''}`}
+        description={
+          <>
+            {today ? `${today} · ` : ''}Shift {formatShiftWindow(dash?.employee.shiftStartHour)} (PKT)
+          </>
+        }
+        className="mb-0"
+      />
 
-      {error ? (
-        <div className="rounded-xl border border-destructive/30 bg-destructive/5 p-5 flex items-center justify-between gap-4">
-          <p className="text-sm text-destructive">Couldn&apos;t load your dashboard.</p>
-          <button
-            onClick={load}
-            className="text-xs font-medium px-3 py-1.5 rounded-md border border-destructive/30 text-destructive hover:bg-destructive/10 transition-colors flex-shrink-0"
-          >
-            Retry
-          </button>
-        </div>
-      ) : (
-        <>
-          <div className="rounded-2xl border bg-background p-6 text-center space-y-4">
-            {loading ? (
-              <div className="h-24 flex items-center justify-center text-sm text-muted-foreground">Loading…</div>
-            ) : openRecord ? (
-              <>
-                <Clock className="w-8 h-8 text-vare-purple mx-auto" />
+      {error && <ErrorState message="Couldn't load your dashboard." onRetry={load} />}
+
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+        {/* Attendance — the existing check-in / break / check-out workflow */}
+        <Panel title="Attendance" description={openRecord ? (openBreak ? 'On a break' : 'Checked in') : 'Not checked in'} className="lg:col-span-2">
+          {loading ? (
+            <div className="h-28 animate-pulse rounded-lg bg-muted" />
+          ) : (
+            <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
+              <div className="flex items-center gap-4">
+                <div
+                  className={
+                    openRecord
+                      ? 'flex size-14 items-center justify-center rounded-full bg-[color-mix(in_srgb,var(--status-good)_14%,transparent)]'
+                      : 'flex size-14 items-center justify-center rounded-full bg-muted'
+                  }
+                >
+                  {openBreak ? <Coffee className="size-6 text-amber-600" /> : <Clock className={openRecord ? 'size-6 text-[var(--status-good-text)]' : 'size-6 text-muted-foreground'} />}
+                </div>
                 <div>
-                  <p className="text-sm text-muted-foreground">
-                    {openBreak ? 'On break since' : 'Checked in at'}
-                  </p>
-                  <p className="text-2xl font-bold">
-                    {new Date(openBreak ? openBreak.breakStartAt : openRecord.checkInAt).toLocaleTimeString([], {
-                      hour: '2-digit',
-                      minute: '2-digit',
-                    })}
+                  <p className="text-sm text-muted-foreground">{openRecord ? (openBreak ? 'On break since' : 'Checked in at') : 'Ready when you are'}</p>
+                  <p className="text-2xl font-semibold tracking-tight">
+                    {openRecord ? fmtTime(openBreak ? openBreak.breakStartAt : openRecord.checkInAt) : 'Not checked in'}
                   </p>
                 </div>
-                <div className="flex gap-2">
-                  {openBreak ? (
-                    <Button onClick={handleBreakEnd} disabled={busy} className="flex-1" size="lg" variant="outline">
-                      <Play className="w-4 h-4 mr-2" /> {busy ? 'Ending break…' : 'End Break'}
+              </div>
+              <div className="flex flex-1 flex-wrap gap-2 sm:justify-end">
+                {openRecord ? (
+                  openBreak ? (
+                    <Button onClick={() => runAction('/api/portal/attendance/break-end', 'Could not end break.')} disabled={busy} size="lg" variant="outline" className="flex-1 sm:flex-none">
+                      <Play className="size-4" /> {busy ? 'Ending break…' : 'End break'}
                     </Button>
                   ) : (
                     <>
-                      <Button onClick={handleBreakStart} disabled={busy} variant="outline" size="lg">
-                        <Coffee className="w-4 h-4 mr-2" /> Break
+                      <Button onClick={() => runAction('/api/portal/attendance/break-start', 'Could not start break.')} disabled={busy} size="lg" variant="outline" className="flex-1 sm:flex-none">
+                        <Coffee className="size-4" /> Break
                       </Button>
-                      <Button onClick={handleCheckOut} disabled={busy} className="flex-1" size="lg">
-                        <LogOut className="w-4 h-4 mr-2" /> {busy ? 'Checking out…' : 'Check Out'}
+                      <Button onClick={() => runAction('/api/portal/attendance/check-out', 'Could not check out.')} disabled={busy} size="lg" className="flex-1 sm:flex-none">
+                        <LogOut className="size-4" /> {busy ? 'Checking out…' : 'Check out'}
                       </Button>
                     </>
-                  )}
-                </div>
-              </>
-            ) : (
-              <>
-                <Clock className="w-8 h-8 text-muted-foreground mx-auto" />
-                <p className="text-sm text-muted-foreground">You&apos;re not checked in.</p>
-                <Button onClick={handleCheckIn} disabled={busy} className="w-full" size="lg">
-                  <LogIn className="w-4 h-4 mr-2" /> {busy ? 'Checking in…' : 'Check In'}
-                </Button>
-              </>
-            )}
-            {actionError && <p className="text-sm text-destructive">{actionError}</p>}
-          </div>
-
-          <div className="grid grid-cols-3 gap-3">
-            {stats.map(({ label, value, icon: Icon }) => (
-              <div key={label} className="rounded-xl border bg-background p-4 text-center">
-                <Icon className="w-4 h-4 text-vare-purple mx-auto mb-1.5" />
-                <p className="text-xl font-bold">{loading ? '—' : value}</p>
-                <p className="text-[11px] text-muted-foreground mt-0.5">{label} (this month)</p>
-              </div>
-            ))}
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
-            <div className="rounded-xl border bg-background">
-              <div className="px-5 py-4 border-b flex items-center justify-between">
-                <h2 className="font-semibold text-sm">Recent Shifts</h2>
-                <Link href="/portal/attendance" className="text-xs text-vare-purple font-medium hover:underline">
-                  View all
-                </Link>
-              </div>
-              <div className="divide-y">
-                {loading ? (
-                  <div className="px-5 py-8 text-sm text-muted-foreground text-center">Loading…</div>
-                ) : records && records.length > 0 ? (
-                  records.slice(0, 7).map((r) => (
-                    <div key={r.id} className="px-5 py-3 flex items-center justify-between text-sm">
-                      <div>
-                        <p className="font-medium">{new Date(r.shiftDate).toLocaleDateString()}</p>
-                        <p className="text-xs text-muted-foreground">
-                          {new Date(r.checkInAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
-                          {' – '}
-                          {r.checkOutAt
-                            ? new Date(r.checkOutAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-                            : 'still checked in'}
-                        </p>
-                      </div>
-                      <div className="flex items-center gap-1.5">
-                        {r.isEarlyLeave && (
-                          <span className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wide bg-orange-100 text-orange-700">
-                            Early Leave
-                          </span>
-                        )}
-                        <span
-                          className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wide ${
-                            r.status === 'LATE' ? 'bg-amber-100 text-amber-700' : 'bg-emerald-100 text-emerald-700'
-                          }`}
-                        >
-                          {r.status}
-                        </span>
-                      </div>
-                    </div>
-                  ))
+                  )
                 ) : (
-                  <p className="px-5 py-8 text-sm text-muted-foreground text-center">No shifts recorded yet.</p>
+                  <Button onClick={() => runAction('/api/portal/attendance/check-in', 'Could not check in.')} disabled={busy} size="lg" className="w-full sm:w-auto">
+                    <LogIn className="size-4" /> {busy ? 'Checking in…' : 'Check in'}
+                  </Button>
                 )}
               </div>
             </div>
+          )}
+          {actionError && (
+            <p role="alert" className="mt-3 text-sm text-destructive">
+              {actionError}
+            </p>
+          )}
+        </Panel>
 
-            <div className="space-y-6">
-              <TeamOnlineCard />
-              <AnnouncementsCard />
-            </div>
+        {/* Today checklist */}
+        <Panel title="Today">
+          {!dash ? (
+            <div className="space-y-3">{Array.from({ length: 3 }).map((_, i) => <div key={i} className="h-6 animate-pulse rounded bg-muted" />)}</div>
+          ) : (
+            <ul className="space-y-3 text-sm">
+              <li className="flex items-center gap-2.5">
+                {openRecord || records?.some((r) => r.checkOutAt && new Date(r.checkInAt).toDateString() === new Date().toDateString()) ? (
+                  <CircleCheck className="size-4 text-[var(--status-good-text)]" />
+                ) : (
+                  <CircleDashed className="size-4 text-muted-foreground" />
+                )}
+                <span className="flex-1">Checked in for your shift</span>
+              </li>
+              <li className="flex items-center gap-2.5">
+                {dash.dailyReport.submitted ? <CircleCheck className="size-4 text-[var(--status-good-text)]" /> : <CircleDashed className="size-4 text-muted-foreground" />}
+                <span className="flex-1">Daily report</span>
+                {dash.dailyReport.submitted ? (
+                  <span className="text-xs text-muted-foreground">Submitted</span>
+                ) : (
+                  <Link href="/portal/daily-report" className="text-xs font-medium text-primary hover:underline dark:text-[var(--console-brand-text)]">
+                    Submit
+                  </Link>
+                )}
+              </li>
+              {dash.leads && (
+                <li className="flex items-center gap-2.5">
+                  {dash.leads.overdue + dash.leads.dueToday === 0 ? (
+                    <CircleCheck className="size-4 text-[var(--status-good-text)]" />
+                  ) : (
+                    <AlarmClock className="size-4 text-[var(--status-critical)]" />
+                  )}
+                  <span className="flex-1">Follow-ups due</span>
+                  <Link href="/portal/leads?assigned=me&followUp=overdue" className="text-xs font-medium tabular-nums hover:underline">
+                    {dash.leads.overdue + dash.leads.dueToday}
+                  </Link>
+                </li>
+              )}
+              <li className="flex items-center gap-2.5">
+                <CalendarClock className="size-4 text-muted-foreground" />
+                <span className="flex-1">Pending leave requests</span>
+                <span className="text-xs tabular-nums text-muted-foreground">{dash.leave.pending}</span>
+              </li>
+            </ul>
+          )}
+        </Panel>
+      </div>
+
+      {/* Personal metrics */}
+      <section aria-label={`Your ${dash?.month.label ?? 'month'}`}>
+        <h2 className="mb-3 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Your {dash?.month.label ?? 'month'}</h2>
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
+          <StatTile label="Shifts on time" icon={CheckCircle2} loading={!dash} value={dash?.attendance.present ?? '—'} hint={dash && <span className="text-xs text-muted-foreground">{percent(dash.attendance.punctuality)} punctuality</span>} />
+          <StatTile label="Late check-ins" icon={AlertCircle} loading={!dash} value={dash?.attendance.late ?? '—'} hint={dash && <span className="text-xs text-muted-foreground">{dash.attendance.earlyLeaves} early leave{dash.attendance.earlyLeaves === 1 ? '' : 's'}</span>} />
+          <StatTile label="Hours worked" icon={Timer} loading={!dash} value={dash ? dash.attendance.hoursWorked.toLocaleString('en-US') : '—'} hint={dash && <span className="text-xs text-muted-foreground">{dash.attendance.shifts} shift{dash.attendance.shifts === 1 ? '' : 's'}, breaks excluded</span>} />
+          <StatTile label="Leave days approved" icon={CalendarClock} href="/portal/leave" loading={!dash} value={dash?.leave.approvedThisMonth ?? '—'} hint={dash && <span className="text-xs text-muted-foreground">{dash.leave.pending} pending</span>} />
+        </div>
+        {dash?.leads && (
+          <div className="mt-3 grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
+            <StatTile label="My open leads" icon={Inbox} href="/portal/leads?assigned=me&status=open" value={dash.leads.assignedOpen} hint={<span className="text-xs text-muted-foreground">{dash.leads.unclaimed} new unclaimed in the pool</span>} />
+            <StatTile label="Follow-ups due" icon={AlarmClock} href="/portal/leads?assigned=me&followUp=overdue" value={dash.leads.overdue + dash.leads.dueToday} hint={<span className={dash.leads.overdue > 0 ? 'text-xs font-medium text-[var(--status-critical)]' : 'text-xs text-muted-foreground'}>{dash.leads.overdue} overdue</span>} />
+            <StatTile label="Converted this month" icon={TrendingUp} value={dash.leads.convertedThisMonth} hint={<span className="text-xs text-muted-foreground">{dash.leads.workedThisMonth} leads updated</span>} />
+            <StatTile label="My conversion rate" icon={CheckCircle2} value={percent(dash.leads.conversionRate)} hint={<span className="text-xs text-muted-foreground">All leads assigned to you</span>} />
           </div>
-        </>
+        )}
+      </section>
+
+      {/* Charts */}
+      <section aria-label="Charts" className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+        {!dash ? (
+          <div className="h-[300px] animate-pulse rounded-xl bg-muted lg:col-span-3" />
+        ) : (
+          <>
+            <div className={dash.charts.leads ? 'min-w-0 lg:col-span-2' : 'min-w-0 lg:col-span-3'}>
+              <HoursChart data={dash.charts.hours} />
+            </div>
+            {dash.charts.leads && (
+              <StatusDonut
+                data={dash.charts.leads.pipeline}
+                title="My pipeline"
+                description="Leads assigned to you, by stage"
+                emptyTitle="No leads assigned to you yet"
+              />
+            )}
+            {dash.charts.leads && (
+              <div className="min-w-0 lg:col-span-3">
+                <LeadAcquisitionChart
+                  data={dash.charts.leads.received}
+                  unitLabel="day"
+                  types={dash.charts.leads.types}
+                  title="Leads received"
+                  description="New submissions per day for the forms you work, last 30 days"
+                />
+              </div>
+            )}
+          </>
+        )}
+      </section>
+
+      {/* Quick actions */}
+      <section aria-label="Quick actions" className="flex flex-wrap gap-2">
+        {quickActions.map(({ href, label, icon: Icon }) => (
+          <Button key={href} asChild variant="outline" size="sm" className="h-9 bg-card">
+            <Link href={href}>
+              <Icon className="size-4" /> {label}
+            </Link>
+          </Button>
+        ))}
+      </section>
+
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+        {dash?.leads ? (
+          <Panel
+            title="My follow-ups"
+            description="Due in the next 7 days"
+            actions={
+              <Link href="/portal/leads?assigned=me&followUp=scheduled&sort=followUp" className="text-xs font-medium text-muted-foreground hover:text-foreground">
+                View all
+              </Link>
+            }
+            bodyClassName="p-0"
+          >
+            {dash.leads.followUps.length === 0 ? (
+              <EmptyState icon={CalendarClock} title="Nothing due this week" description="Schedule follow-ups from a lead's detail panel." />
+            ) : (
+              <ul className="divide-y">
+                {dash.leads.followUps.map((f) => (
+                  <li key={f.id}>
+                    <Link href={`/portal/leads?lead=${f.id}`} className="flex items-center gap-3 px-5 py-3 hover:bg-muted/50">
+                      <span className="min-w-0 flex-1 truncate text-sm font-medium">{f.name}</span>
+                      <FollowUpLabel iso={f.followUpAt} status={f.status} />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </Panel>
+        ) : (
+          <Panel title="Recent shifts" bodyClassName="p-0">
+            {loading ? (
+              <div className="h-32 animate-pulse rounded bg-muted m-5" />
+            ) : records && records.length > 0 ? (
+              <ul className="divide-y">
+                {records.slice(0, 5).map((r) => (
+                  <li key={r.id} className="flex items-center justify-between px-5 py-3 text-sm">
+                    <span>
+                      <span className="block font-medium">{new Date(r.shiftDate).toLocaleDateString(undefined, { timeZone: 'UTC' })}</span>
+                      <span className="block text-xs text-muted-foreground">
+                        {fmtTime(r.checkInAt)} – {r.checkOutAt ? fmtTime(r.checkOutAt) : 'still checked in'}
+                      </span>
+                    </span>
+                    <StatusPill tone={r.status === 'LATE' ? 'warning' : 'good'}>{r.status === 'LATE' ? 'Late' : 'On time'}</StatusPill>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <EmptyState icon={Clock} title="No shifts recorded yet" />
+            )}
+          </Panel>
+        )}
+
+        <Panel
+          title="Announcements"
+          actions={
+            <Link href="/portal/announcements" className="text-xs font-medium text-muted-foreground hover:text-foreground">
+              View all
+            </Link>
+          }
+          bodyClassName="p-0"
+        >
+          {!dash ? (
+            <div className="h-32 animate-pulse rounded bg-muted m-5" />
+          ) : dash.announcements.length === 0 ? (
+            <EmptyState icon={Megaphone} title="No announcements yet" />
+          ) : (
+            <ul className="divide-y">
+              {dash.announcements.map((a) => (
+                <li key={a.id} className="px-5 py-3">
+                  <p className="text-sm font-medium">{a.title}</p>
+                  <p className="mt-0.5 line-clamp-2 text-xs text-muted-foreground">{a.body}</p>
+                  <p className="mt-1 text-[11px] text-muted-foreground">{timeAgo(a.createdAt)}</p>
+                </li>
+              ))}
+            </ul>
+          )}
+        </Panel>
+
+        <TeamOnline refreshKey={teamRefresh} />
+      </div>
+
+      {dash?.leads && records && records.length > 0 && (
+        <Panel title="Recent shifts" actions={<Link href="/portal/attendance" className="text-xs font-medium text-muted-foreground hover:text-foreground">View all</Link>} bodyClassName="p-0">
+          <ul className="divide-y sm:grid sm:grid-cols-2 sm:divide-y-0">
+            {records.slice(0, 6).map((r) => (
+              <li key={r.id} className="flex items-center justify-between border-b px-5 py-3 text-sm sm:odd:border-r">
+                <span>
+                  <span className="block font-medium">{new Date(r.shiftDate).toLocaleDateString(undefined, { timeZone: 'UTC' })}</span>
+                  <span className="block text-xs text-muted-foreground">
+                    {fmtTime(r.checkInAt)} – {r.checkOutAt ? fmtTime(r.checkOutAt) : 'still checked in'}
+                  </span>
+                </span>
+                <span className="flex items-center gap-1.5">
+                  {r.isEarlyLeave && <StatusPill tone="warning">Early leave</StatusPill>}
+                  <StatusPill tone={r.status === 'LATE' ? 'warning' : 'good'}>{r.status === 'LATE' ? 'Late' : 'On time'}</StatusPill>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </Panel>
+      )}
+
+      {dash?.leave.upcoming && dash.leave.upcoming.length > 0 && (
+        <p className="text-xs text-muted-foreground">
+          Upcoming approved leave:{' '}
+          {dash.leave.upcoming
+            .map((l) => `${l.type.replace(/_/g, ' ').toLowerCase()} ${formatDate(l.startDate, { timeZone: 'UTC' })} – ${formatDate(l.endDate, { timeZone: 'UTC' })}`)
+            .join(' · ')}
+        </p>
       )}
     </div>
   );

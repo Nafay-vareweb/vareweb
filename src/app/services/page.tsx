@@ -421,14 +421,7 @@ export default function ServicesPage() {
     window.scrollTo({ top: 0, behavior: 'auto' });
 
     const ctx = gsap.context(() => {
-      // Hero animations
-      if (heroRef.current) {
-        gsap.fromTo(
-          heroRef.current.querySelectorAll('.hero-anim'),
-          { y: 40, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.7, stagger: 0.15, ease: 'power3.out' }
-        );
-      }
+      // Hero: CSS entrance (.vw-rise) from the first paint, no JS needed.
 
       // Service cards
       if (servicesRef.current) {
@@ -512,13 +505,13 @@ export default function ServicesPage() {
           </div>
           
           <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <span className="hero-anim inline-flex items-center px-4 py-1.5 rounded-full glass-card border border-black/10 text-black/90 text-xs dark:text-white dark:border-white/10 font-bold uppercase tracking-widest mb-8 opacity-0">
+            <span className="vw-rise inline-flex items-center px-4 py-1.5 rounded-full glass-card border border-black/10 text-black/90 text-xs dark:text-white dark:border-white/10 font-bold uppercase tracking-widest mb-8">
               <Layers className="w-4 h-4 mr-2" /> Strategic Solutions
             </span>
-            <h1 className="hero-anim text-5xl sm:text-6xl md:text-8xl lg:text-9xl font-black text-black dark:text-white mb-8 opacity-0 tracking-tighter leading-[0.85]">
+            <h1 className="vw-rise text-5xl sm:text-6xl md:text-8xl lg:text-9xl font-black text-black dark:text-white mb-8 tracking-tighter leading-[0.85]" style={{ '--vw-rise-delay': '100ms' } as React.CSSProperties}>
               Elite Digital <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-pink">Engineering</span>
             </h1>
-            <p className="hero-anim max-w-3xl mx-auto text-lg md:text-xl text-black/60 dark:text-white/60 leading-relaxed opacity-0 font-medium">
+            <p className="vw-rise max-w-3xl mx-auto text-lg md:text-xl text-black/60 dark:text-white/60 leading-relaxed font-medium" style={{ '--vw-rise-delay': '200ms' } as React.CSSProperties}>
               We architect sophisticated digital ecosystems that transcend standard development. 
               Our suite of services is precision-engineered for market dominance and global scalability.
             </p>

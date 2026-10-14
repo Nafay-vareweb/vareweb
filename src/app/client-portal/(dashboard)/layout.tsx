@@ -27,10 +27,14 @@ export default function ClientPortalDashboardLayout({ children }: { children: Re
   const router = useRouter();
   const [name, setName] = useState<string | null>(null);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const [navPath, setNavPath] = useState(pathname);
 
-  useEffect(() => {
+  // Close the mobile menu after navigating (adjusting state during render
+  // rather than in an effect avoids an extra render pass).
+  if (navPath !== pathname) {
+    setNavPath(pathname);
     setMobileNavOpen(false);
-  }, [pathname]);
+  }
 
   useEffect(() => {
     // The server-side proxy already gates this route on every request, so
@@ -50,7 +54,6 @@ export default function ClientPortalDashboardLayout({ children }: { children: Re
         }
       })
       .catch(() => {});
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const handleLogout = async () => {

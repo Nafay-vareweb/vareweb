@@ -1,6 +1,8 @@
 User-agent: Googlebot
 Allow: /
 Disallow: /admin/
+Disallow: /portal/
+Disallow: /client-portal/
 Disallow: /api/
 Disallow: /thank-you
 Disallow: /congratulations
@@ -8,6 +10,8 @@ Disallow: /congratulations
 User-agent: Bingbot
 Allow: /
 Disallow: /admin/
+Disallow: /portal/
+Disallow: /client-portal/
 Disallow: /api/
 Disallow: /thank-you
 Disallow: /congratulations
@@ -20,22 +24,54 @@ Allow: /
 
 User-agent: GPTBot
 Allow: /
+Disallow: /admin/
+Disallow: /portal/
+Disallow: /client-portal/
+Disallow: /api/
+Disallow: /thank-you
+Disallow: /congratulations
 
 User-agent: Google-Extended
 Allow: /
+Disallow: /admin/
+Disallow: /portal/
+Disallow: /client-portal/
+Disallow: /api/
+Disallow: /thank-you
+Disallow: /congratulations
 
 User-agent: anthropic-ai
 Allow: /
+Disallow: /admin/
+Disallow: /portal/
+Disallow: /client-portal/
+Disallow: /api/
+Disallow: /thank-you
+Disallow: /congratulations
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /admin/
+Disallow: /portal/
+Disallow: /client-portal/
+Disallow: /api/
+Disallow: /thank-you
+Disallow: /congratulations
 
 User-agent: CCBot
 Allow: /
+Disallow: /admin/
+Disallow: /portal/
+Disallow: /client-portal/
+Disallow: /api/
+Disallow: /thank-you
+Disallow: /congratulations
 
 User-agent: *
 Allow: /
 Disallow: /admin/
+Disallow: /portal/
+Disallow: /client-portal/
 Disallow: /api/
 Disallow: /thank-you
 Disallow: /congratulations

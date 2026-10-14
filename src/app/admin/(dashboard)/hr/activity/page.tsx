@@ -14,6 +14,7 @@ import {
   Megaphone,
   Users,
   History,
+  Mail,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
@@ -43,6 +44,10 @@ const ACTION_META: Record<string, { label: string; icon: typeof History }> = {
   'payroll.finalized': { label: 'finalized a payroll sheet', icon: Wallet },
   'announcement.created': { label: 'posted an announcement', icon: Megaphone },
   'announcement.deleted': { label: 'deleted an announcement', icon: Trash2 },
+  'email_template.updated': { label: 'edited a confirmation email', icon: Mail },
+  'email_template.enabled': { label: 'turned on a confirmation email', icon: Mail },
+  'email_template.disabled': { label: 'turned off a confirmation email', icon: Mail },
+  'email_template.reset': { label: 'reset a confirmation email to default', icon: Mail },
 };
 
 function describe(entry: ActivityEntry): string {
@@ -72,7 +77,6 @@ export default function AdminActivityPage() {
 
   useEffect(() => {
     load();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const changeFilter = (action: string) => {

@@ -32,12 +32,54 @@ function parseDatabaseUrl(databaseUrl: string) {
     password: decodeURIComponent(url.password),
     database: url.pathname.replace(/^\//, ''),
     connectionLimit: 5,
+    // The database server closes connections that sit idle for 300s
+    // (wait_timeout). The pool's default is to keep idle connections for
+    // 1800s, so after a quiet spell it handed out sockets the server had
+    // already closed and the first query failed with ECONNRESET. Releasing
+    // idle connections well before the server does avoids that.
+    idleTimeout: 120,
+    connectTimeout: 10_000,
   };
+}
+
+// Read-only operations that are safe to repeat once if the connection
+// dropped underneath them (writes are never retried — they might have run).
+const RETRYABLE_OPERATIONS = new Set([
+  'findUnique',
+  'findUniqueOrThrow',
+  'findFirst',
+  'findFirstOrThrow',
+  'findMany',
+  'count',
+  'aggregate',
+  'groupBy',
+  '$queryRaw',
+]);
+const CONNECTION_ERROR_CODES = new Set(['ECONNRESET', 'EPIPE', 'ETIMEDOUT', 'P1001', 'P1017', 'ER_SOCKET_UNEXPECTED_CLOSE', 'ER_CONNECTION_KILLED']);
+
+function isDroppedConnection(err: unknown): boolean {
+  const code = (err as { code?: unknown } | null)?.code;
+  if (typeof code === 'string' && CONNECTION_ERROR_CODES.has(code)) return true;
+  const message = err instanceof Error ? err.message : '';
+  return /ECONNRESET|EPIPE|socket has unexpectedly been closed|connection closed|server has closed the connection/i.test(message);
 }
 
 function createPrismaClient(): PrismaClient {
   const adapter = new PrismaMariaDb(parseDatabaseUrl(process.env.DATABASE_URL ?? ''));
-  return new PrismaClient({ adapter });
+  const client = new PrismaClient({ adapter });
+  return client.$extends({
+    query: {
+      async $allOperations({ operation, args, query }) {
+        try {
+          return await query(args);
+        } catch (err) {
+          if (!RETRYABLE_OPERATIONS.has(operation) || !isDroppedConnection(err)) throw err;
+          console.warn(`[prisma] ${operation} hit a dropped database connection — retrying once`);
+          return query(args);
+        }
+      },
+    },
+  }) as unknown as PrismaClient;
 }
 
 const globalForPrisma = globalThis as unknown as { prisma?: PrismaClient };

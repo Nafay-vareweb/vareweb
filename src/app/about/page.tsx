@@ -124,14 +124,7 @@ export default function AboutPage() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      // Hero
-      if (heroRef.current) {
-        gsap.fromTo(
-          heroRef.current.querySelectorAll('.hero-anim'),
-          { y: 40, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.7, stagger: 0.15, ease: 'power3.out' }
-        );
-      }
+      // Hero: CSS entrance (.vw-rise) from the first paint, no JS needed.
 
       // Story
       if (storyRef.current) {
@@ -304,16 +297,16 @@ export default function AboutPage() {
           </div>
 
           <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <span className="hero-anim inline-flex items-center px-4 py-1.5 rounded-full glass-card border border-gray-200 dark:border-white/10 text-black/90 dark:text-white/90 text-xs font-bold uppercase tracking-widest mb-8 opacity-0">
+            <span className="vw-rise inline-flex items-center px-4 py-1.5 rounded-full glass-card border border-gray-200 dark:border-white/10 text-black/90 dark:text-white/90 text-xs font-bold uppercase tracking-widest mb-8">
               <span className="w-1.5 h-1.5 rounded-full bg-vare-purple mr-2" /> Our DNA &nbsp;·&nbsp; Dallas, TX &nbsp;·&nbsp; Founded 2022
             </span>
-            <h1 className="hero-anim text-5xl sm:text-6xl md:text-8xl font-black text-black dark:text-white mb-8 opacity-0 ">
+            <h1 className="vw-rise text-5xl sm:text-6xl md:text-8xl font-black text-black dark:text-white mb-8" style={{ '--vw-rise-delay': '100ms' } as React.CSSProperties}>
               From Pixels to <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-pink">Pipelines.</span><br />This Is Our Story.
             </h1>
-            <p className="hero-anim max-w-2xl mx-auto text-lg md:text-xl text-black/70 dark:text-white/70 leading-relaxed opacity-0 font-medium mb-10">
+            <p className="vw-rise max-w-2xl mx-auto text-lg md:text-xl text-black/70 dark:text-white/70 leading-relaxed font-medium mb-10" style={{ '--vw-rise-delay': '200ms' } as React.CSSProperties}>
               We started by designing logos and building websites. Four years and 300+ projects later, Vareweb is a full-service digital agency running web design, marketing, and AI-powered automation for ambitious businesses across the world.
             </p>
-            <div className="hero-anim opacity-0 flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
+            <div className="vw-rise flex flex-col sm:flex-row gap-4 justify-center items-center mb-12" style={{ '--vw-rise-delay': '300ms' } as React.CSSProperties}>
               <Link
                 href="/contact"
                 className="group relative px-8 py-4 gradient-purple text-white font-black text-sm uppercase tracking-[0.2em] rounded-2xl hover:shadow-[0_20px_60px_rgba(124,77,187,0.4)] transition-all transform hover:-translate-y-1 border border-white/10 overflow-hidden inline-flex items-center justify-center min-w-[200px]"
@@ -328,7 +321,7 @@ export default function AboutPage() {
                 Explore Our Services
               </Link>
             </div>
-            <div className="hero-anim opacity-0 flex flex-wrap gap-3 justify-center max-w-3xl mx-auto">
+            <div className="vw-rise flex flex-wrap gap-3 justify-center max-w-3xl mx-auto" style={{ '--vw-rise-delay': '400ms' } as React.CSSProperties}>
               {heroTags.map((tag, i) => (
                 <span key={i} className="px-4 py-2 rounded-full bg-white/5 border border-gray-200 dark:border-white/10 text-black/70 dark:text-white/60 text-xs font-bold">
                   {tag}

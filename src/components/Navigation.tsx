@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
+import { useIsClient } from '@/hooks/useStoredValue';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter, usePathname } from 'next/navigation';
@@ -133,7 +134,7 @@ export default function Navigation() {
   const [scrolled, setScrolled] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const [mobileAccordion, setMobileAccordion] = useState<string | null>(null);
-  const [mounted, setMounted] = useState(false);
+  const mounted = useIsClient();
   const [megaServiceIdx, setMegaServiceIdx] = useState(0);
   const [hiddenByFooter, setHiddenByFooter] = useState(false);
   const navRef = useRef<HTMLElement>(null);
@@ -152,8 +153,6 @@ export default function Navigation() {
       router.push('/contact');
     }
   };
-
-  useEffect(() => { setMounted(true); }, []);
 
   useEffect(() => {
     const handleScroll = () => {

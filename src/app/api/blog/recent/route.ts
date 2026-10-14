@@ -7,7 +7,7 @@ import { PostStatus } from '@/generated/prisma/enums';
 // an external WordPress instance (which had a URL bug and no shared error
 // handling with the rest of the blog).
 
-const SELECT = { slug: true, title: true, excerpt: true, category: true, tags: true, featuredImage: true } as const;
+const SELECT = { slug: true, title: true, excerpt: true, category: true, tags: true, featuredImage: true, featuredImageAlt: true, featuredImageDecorative: true } as const;
 
 export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url);
@@ -47,6 +47,7 @@ export async function GET(req: NextRequest) {
         excerpt: p.excerpt ?? '',
         category: (p.category || 'Article').split(',')[0].trim(),
         imageUrl: p.featuredImage || null,
+        imageAlt: p.featuredImageDecorative ? '' : p.featuredImageAlt?.trim() || p.title,
       })),
     });
   } catch (error) {

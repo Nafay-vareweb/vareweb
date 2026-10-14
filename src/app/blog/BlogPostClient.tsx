@@ -16,8 +16,7 @@
 // };
 
 // export default function BlogPostClient({ blog, recentBlogs }: BlogPostClientProps) {
-//   const contentRef = useRef<HTMLDivElement>(null);
-
+// 
 //   const headings = useMemo(() => {
 //     if (!blog?.content) return [] as { id: string; text: string; level: number }[];
 //     const headingRegex = /<h([2-3])[^>]*>(.*?)<\/h[2-3]>/gi;
@@ -48,7 +47,7 @@
 //   return (
 //     <>
 //       <Navigation />
-//       <main ref={contentRef} className="bg-white dark:bg-[#0a0612] min-h-screen">
+//       <main className="bg-white dark:bg-[#0a0612] min-h-screen">
 //         {/* Hero */}
 //         <div className="relative pt-28 pb-16 bg-gray-50 dark:bg-[#0f0820] border-b border-gray-200 dark:border-white/[0.06]">
 //           <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -186,9 +185,6 @@
 
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Navigation from '@/components/Navigation';
 import {
   ArrowLeft,
@@ -205,16 +201,27 @@ import {
   ListTree,
   type LucideIcon,
 } from 'lucide-react';
-import { BlogPost } from '@/lib/blog';
+import type { BlogPost, BlogSummary } from '@/lib/blog';
+import { BlogFeaturedFigure, featuredAlt } from '@/components/blog/BlogImage';
 
-gsap.registerPlugin(ScrollTrigger);
 
 type BlogPostClientProps = {
   blog: BlogPost;
-  recentBlogs: BlogPost[];
+  recentBlogs: BlogSummary[];
 };
 
 type Heading = { id: string; text: string; level: number };
+
+// Headings arrive as escaped HTML; the table of contents shows plain text.
+function decodeBasicEntities(value: string): string {
+  return value
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#0?39;/g, "'")
+    .replace(/&amp;/g, '&');
+}
 
 /** Author name/avatar wrapper: links to their profile when we have a slug, plain text otherwise (e.g. the "Vareweb Team" fallback has no author record). */
 function AuthorByline({ slug, className, children }: { slug?: string; className?: string; children: ReactNode }) {
@@ -227,7 +234,6 @@ function AuthorByline({ slug, className, children }: { slug?: string; className?
 }
 
 export default function BlogPostClient({ blog, recentBlogs }: BlogPostClientProps) {
-  const contentRef = useRef<HTMLDivElement>(null);
   const [activeId, setActiveId] = useState<string>('');
   const [mobileTocOpen, setMobileTocOpen] = useState(false);
 
@@ -239,7 +245,7 @@ export default function BlogPostClient({ blog, recentBlogs }: BlogPostClientProp
     let match;
     while ((match = headingRegex.exec(blog.content)) !== null) {
       const level = parseInt(match[1], 10);
-      const text = match[2].replace(/<[^>]*>/g, '').trim();
+      const text = decodeBasicEntities(match[2].replace(/<[^>]*>/g, '')).trim();
       const id = text
         .toLowerCase()
         .replace(/[^\w\s-]/g, '')
@@ -265,7 +271,8 @@ export default function BlogPostClient({ blog, recentBlogs }: BlogPostClientProp
       /<h([2-3])([^>]*)>([\s\S]*?)<\/h[2-3]>/gi,
       (_match, level, attrs, inner) => {
         if (/\bid=/.test(attrs)) return _match;
-        const text = inner.replace(/<[^>]*>/g, '').trim();
+        // Same text → id rule as the table of contents above, so links match.
+        const text = decodeBasicEntities(inner.replace(/<[^>]*>/g, '')).trim();
         const id = text
           .toLowerCase()
           .replace(/[^\w\s-]/g, '')
@@ -276,17 +283,9 @@ export default function BlogPostClient({ blog, recentBlogs }: BlogPostClientProp
     );
   }, [blog]);
 
-  useEffect(() => {
-    if (!contentRef.current) return;
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        contentRef.current!.querySelectorAll('.blog-animate'),
-        { y: 20, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.5, stagger: 0.08, ease: 'power3.out' }
-      );
-    });
-    return () => ctx.revert();
-  }, [blog]);
+  // The header and article animate in with CSS (.vw-rise) from the first
+  // paint — the featured image is the page's Largest Contentful Paint, so it
+  // must not wait for JavaScript.
 
   // Scroll spy for active heading
   useEffect(() => {
@@ -386,7 +385,9 @@ export default function BlogPostClient({ blog, recentBlogs }: BlogPostClientProp
 
   const h2Headings = headings.filter((x) => x.level === 2);
 
-  const TocList = () => (
+  // Plain JSX (not a component defined during render), so the list isn't
+  // torn down and rebuilt every time the active heading changes.
+  const tocList = (
     <ol className="space-y-0.5">
       {headings.map((h, i) => {
         const isActive = activeId === h.id;
@@ -429,33 +430,33 @@ export default function BlogPostClient({ blog, recentBlogs }: BlogPostClientProp
   return (
     <>
       <Navigation />
-      <main ref={contentRef} className="bg-white dark:bg-[#0a0612] min-h-screen">
+      <main className="bg-white dark:bg-[#0a0612] min-h-screen">
         {/* Hero */}
         <div className="relative pt-28 pb-14 bg-gray-50 dark:bg-[#0f0820] border-b border-gray-200 dark:border-white/[0.06] overflow-hidden">
           <div className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-vare-purple/10 blur-3xl" />
           <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <Link
               href="/blogs"
-              className="blog-animate inline-flex items-center text-black/60 dark:text-white/60 hover:text-black dark:hover:text-white text-sm mb-6 transition-colors opacity-0"
+              className="vw-rise inline-flex items-center text-black/60 dark:text-white/60 hover:text-black dark:hover:text-white text-sm mb-6 transition-colors"
             >
               <ArrowLeft className="mr-1.5 w-4 h-4" /> Back to Blog
             </Link>
 
             {blog.category && (
-              <div className="blog-animate mb-4 opacity-0">
+              <div className="vw-rise mb-4" style={{ '--vw-rise-delay': '60ms' } as React.CSSProperties}>
                 <span className="px-3 py-1 rounded-full bg-vare-purple/10 text-vare-purple text-[10px] font-bold uppercase tracking-wider">
                   {blog.category}
                 </span>
               </div>
             )}
 
-            <h1 className="blog-animate text-3xl sm:text-4xl md:text-5xl font-black text-black dark:text-white leading-[1.1] tracking-tight mb-3 opacity-0">
+            <h1 className="vw-rise text-3xl sm:text-4xl md:text-5xl font-black text-black dark:text-white leading-[1.1] tracking-tight mb-3" style={{ '--vw-rise-delay': '120ms' } as React.CSSProperties}>
               {blog.title}
             </h1>
 
-            <div className="blog-animate h-1 w-16 rounded-full bg-gradient-to-r from-vare-purple to-vare-purple-light mb-6 opacity-0" />
+            <div className="vw-rise h-1 w-16 rounded-full bg-gradient-to-r from-vare-purple to-vare-purple-light mb-6" style={{ '--vw-rise-delay': '180ms' } as React.CSSProperties} />
 
-            <div className="blog-animate flex flex-wrap items-center gap-x-5 gap-y-3 text-sm text-black/60 dark:text-white/60 opacity-0">
+            <div className="vw-rise flex flex-wrap items-center gap-x-5 gap-y-3 text-sm text-black/60 dark:text-white/60" style={{ '--vw-rise-delay': '240ms' } as React.CSSProperties}>
               {blog.authorName && (
                 <AuthorByline
                   slug={blog.authorSlug}
@@ -508,7 +509,7 @@ export default function BlogPostClient({ blog, recentBlogs }: BlogPostClientProp
                   className="px-3 pb-4 max-h-[60vh] overflow-y-auto"
                   style={{ scrollbarWidth: 'thin', scrollbarColor: 'rgba(99,53,133,0.35) transparent', scrollbarGutter: 'stable' }}
                 >
-                  <TocList />
+                  {tocList}
                 </div>
               )}
             </div>
@@ -519,19 +520,19 @@ export default function BlogPostClient({ blog, recentBlogs }: BlogPostClientProp
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
           <div className="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-10 lg:gap-14 items-start">
             {/* Main Content */}
-            <article className="blog-animate opacity-0 min-w-0">
+            <article className="vw-rise min-w-0" style={{ '--vw-rise-delay': '300ms' } as React.CSSProperties}>
               {/* Featured Image */}
               {blog.featuredImage && (
-                <div className="mb-10 rounded-xl overflow-hidden border border-gray-200 dark:border-white/[0.06] relative aspect-[16/9]">
-                  <Image
-                    src={blog.featuredImage}
-                    alt={blog.title}
-                    fill
-                    sizes="(min-width: 1024px) 800px, 100vw"
-                    priority
-                    className="object-cover"
-                  />
-                </div>
+                <BlogFeaturedFigure
+                  className="mb-10"
+                  src={blog.featuredImage}
+                  alt={featuredAlt(blog)}
+                  caption={blog.featuredImageDecorative ? null : blog.featuredImageAlt || null}
+                  width={blog.featuredImageWidth}
+                  height={blog.featuredImageHeight}
+                  sizes="(min-width: 1024px) 800px, 100vw"
+                  priority
+                />
               )}
 
               {/* WordPress HTML Content */}
@@ -613,7 +614,7 @@ export default function BlogPostClient({ blog, recentBlogs }: BlogPostClientProp
                     className="max-h-[calc(100vh-260px)] overflow-y-auto"
                     style={{ scrollbarWidth: 'thin', scrollbarColor: 'rgba(99,53,133,0.35) transparent', scrollbarGutter: 'stable' }}
                   >
-                    <TocList />
+                    {tocList}
                   </nav>
                 </div>
               )}
@@ -673,7 +674,7 @@ export default function BlogPostClient({ blog, recentBlogs }: BlogPostClientProp
                           {post.featuredImage ? (
                             <img
                               src={post.featuredImage}
-                              alt={post.title}
+                              alt={featuredAlt(post)}
                               className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                             />
                           ) : (

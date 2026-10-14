@@ -1,11 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
-import { requireEmployeeSession } from '@/lib/auth/employee-session';
+import { requireActiveEmployeeSession } from '@/lib/server/employeeAccess';
 import { withErrorHandling } from '@/lib/server/apiHandler';
 import { isCheckoutEarly } from '@/lib/attendance';
 
 export const POST = withErrorHandling(async (req: NextRequest) => {
-  const session = await requireEmployeeSession(req);
+  const session = await requireActiveEmployeeSession(req);
   if (!session) {
     return NextResponse.json({ ok: false, error: 'Unauthorized' }, { status: 401 });
   }

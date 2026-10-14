@@ -43,7 +43,6 @@ function SpeedMockup() {
   const [step, setStep] = useState(0);
 
   useEffect(() => {
-    setStep(0);
     const t = setInterval(() => setStep(s => (s >= 4 ? 0 : s + 1)), 1000);
     return () => clearInterval(t);
   }, []);
@@ -155,7 +154,6 @@ function ClarityMockup() {
   const [spot, setSpot] = useState(0);
 
   useEffect(() => {
-    setSpot(0);
     const t = setInterval(() => setSpot(s => (s + 1) % 3), 1800);
     return () => clearInterval(t);
   }, []);
@@ -284,7 +282,6 @@ function GHLMockup() {
   const [phase, setPhase] = useState(0);
 
   useEffect(() => {
-    setPhase(0);
     const t = setInterval(() => setPhase(p => (p >= 3 ? 0 : p + 1)), 1600);
     return () => clearInterval(t);
   }, []);
@@ -490,7 +487,8 @@ export default function GraphicSection(): JSX.Element {
                 key={t.id}
                 onMouseEnter={() => setActive(i)}
                 onClick={() => setActive(i)}
-                aria-selected={active === i}
+                type="button"
+                aria-pressed={active === i}
                 className={`px-4 py-2 rounded-lg text-[13px] font-bold transition-all duration-200 border focus:outline-none ${
                   active === i
                     ? 'bg-gradient-to-r from-vare-purple to-vare-pink text-white border-transparent shadow-md shadow-vare-purple/20'

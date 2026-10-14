@@ -267,7 +267,6 @@ function WebsiteFormTab({ clientId, onSaved }: { clientId: string; onSaved: () =
     fetch(`/api/admin/clients/${clientId}`)
       .then((r) => r.json())
       .then((data) => data.ok && setForm(websiteFormToState(data.client.project ?? EMPTY_WEBSITE_FORM)));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [clientId]);
 
   const handleSave = async () => {
@@ -325,7 +324,6 @@ function ProjectDetailsTab({
         setForm(projectToFormState(data.client.project ?? EMPTY_CLIENT_PROJECT_FORM));
         setStatus(data.client.project?.status ?? 'DISCOVERY');
       });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [clientId]);
 
   const handleSave = async () => {

@@ -1,6 +1,12 @@
 import type { Metadata } from 'next';
 import { portfolioItems } from '../data';
 
+// Every case study is known at build time — prerender them all as static
+// pages instead of rendering each request on the server.
+export function generateStaticParams() {
+  return portfolioItems.map((p) => ({ slug: p.slug }));
+}
+
 export async function generateMetadata({
   params,
 }: {
@@ -11,7 +17,7 @@ export async function generateMetadata({
 
   if (!item) {
     return {
-      title: 'Case Study Not Found | Vareweb',
+      title: { absolute: 'Case Study Not Found | Vareweb' },
       description: 'The requested portfolio case study could not be found.',
     };
   }
@@ -26,12 +32,12 @@ export async function generateMetadata({
     title,
     description,
     alternates: {
-      canonical: `https://Vareweb.com/portfolio/${item.slug}`,
+      canonical: `https://vareweb.com/portfolio/${item.slug}`,
     },
     openGraph: {
       title,
       description,
-      url: `https://Vareweb.com/portfolio/${item.slug}`,
+      url: `https://vareweb.com/portfolio/${item.slug}`,
       type: 'article',
       locale: 'en_US',
       siteName: 'Vareweb',

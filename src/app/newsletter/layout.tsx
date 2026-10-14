@@ -1,17 +1,17 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Newsletter - Digital Growth Insights from Vareweb',
+  title: { absolute: 'Newsletter - Digital Growth Insights from Vareweb' },
   description:
     'Subscribe to the Vareweb newsletter. Get expert tips on web design, SEO, branding, and digital marketing delivered to your inbox. No spam, unsubscribe anytime.',
   alternates: {
-    canonical: 'https://Vareweb.com/newsletter',
+    canonical: 'https://vareweb.com/newsletter',
   },
   openGraph: {
     title: 'Vareweb Newsletter - Digital Growth Insights',
     description:
       'Expert web design, SEO, and digital marketing insights from Vareweb - delivered straight to your inbox.',
-    url: 'https://Vareweb.com/newsletter',
+    url: 'https://vareweb.com/newsletter',
     type: 'website',
     locale: 'en_US',
     siteName: 'Vareweb',

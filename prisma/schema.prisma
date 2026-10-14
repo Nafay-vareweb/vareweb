@@ -17,6 +17,10 @@ model AdminUser {
   email        String   @unique
   passwordHash String
   name         String
+  // Admin notification center "read" watermark — everything (new leads,
+  // pending leave requests, failed emails) created after this counts as
+  // unread. Server-side so it survives logout/login and other browsers.
+  notificationsSeenAt DateTime?
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 }
@@ -51,6 +55,15 @@ model BlogPost {
   // Ordered block array (see src/lib/blocks/types.ts) — source of truth for content
   content         Json
   featuredImage   String?
+  // Screen-reader description of featuredImage, also shown as the visible
+  // caption under it on the post page. Ignored when featuredImageDecorative.
+  featuredImageAlt        String?  @db.Text
+  // Purely decorative image: rendered with alt="" and no caption.
+  featuredImageDecorative Boolean  @default(false)
+  // Intrinsic size as reported by Cloudinary at upload — lets the post page
+  // reserve the image's real aspect ratio (no crop, no layout shift).
+  featuredImageWidth      Int?
+  featuredImageHeight     Int?
   category        String?
   tags            String?
   status          PostStatus @default(DRAFT)
@@ -82,11 +95,37 @@ model Lead {
   phone     String?
   payload   Json
   ghlSynced Boolean  @default(false)
+  // Internal team notification email accepted by the SMTP server. The
+  // submitter's own confirmation email is tracked per-message in EmailLog.
   emailSent Boolean  @default(false)
+  // See LEAD_STATUSES in src/lib/leads.ts.
   status    String   @default("new")
+  statusChangedAt DateTime?
+  // Owning employee. Null = unassigned (any Leads-role employee may claim it).
+  assignedToId String?
+  assignedTo   Employee? @relation("LeadAssignee", fields: [assignedToId], references: [id], onDelete: SetNull)
+  followUpAt   DateTime?
+  // Internal notes — never sent to the lead.
+  notes        String?  @db.Text
+  // Lowercased name/email/phone/company/message, so search works without
+  // LIKE against the utf8mb4_bin JSON payload column.
+  searchText   String?  @db.Text
+  // Duplicate-submission guard: sha256 of the submitted fields + a 10-minute
+  // time bucket. The unique pair makes a double-submit (double click, client
+  // retry, replayed request) a no-op instead of a second lead + second email.
+  dedupeHash   String?
+  dedupeBucket Int?
   createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
 
+  emailLogs EmailLog[]
+
+  @@unique([dedupeHash, dedupeBucket])
   @@index([type, createdAt])
+  @@index([createdAt])
+  @@index([status, createdAt])
+  @@index([assignedToId, status])
+  @@index([followUpAt])
 }
 
 // ── HR Attendance Management ─────────────────────────────────
@@ -135,6 +174,7 @@ model Employee {
   salarySheets      SalarySheet[]
   notifications     Notification[]
   dailyReports      DailyReport[]
+  assignedLeads     Lead[]         @relation("LeadAssignee")
   // Admin-set, per-hour pay rate. Used only when salaryType is HOURLY; blank
   // = payroll can't be generated for this employee yet.
   hourlyRate        Decimal?       @db.Decimal(10, 2)
@@ -319,10 +359,26 @@ model Notification {
   body       String   @db.Text
   link       String?
   isRead     Boolean  @default(false)
+  readAt     DateTime?
+  // The announcement this notification was fanned out from. The FK cascade
+  // is what guarantees deleting an announcement also removes it from every
+  // employee's bell — before this link existed, those rows were orphaned
+  // and kept showing forever.
+  announcementId String?
+  announcement   Announcement? @relation(fields: [announcementId], references: [id], onDelete: Cascade)
+  // Per-recipient idempotency key (e.g. "announcement:<id>"): a retried or
+  // double-fired fan-out hits the unique index instead of duplicating.
+  dedupeKey  String?
+  // Employee dismissed it. Soft so "Undo" can restore it; every read path
+  // filters deletedAt: null, and the maintenance job purges after 30 days.
+  deletedAt  DateTime?
   createdAt  DateTime @default(now())
 
+  @@unique([employeeId, dedupeKey])
   @@index([employeeId, isRead])
   @@index([employeeId, createdAt])
+  @@index([employeeId, deletedAt, createdAt])
+  @@index([announcementId])
 }
 
 model Announcement {
@@ -331,6 +387,8 @@ model Announcement {
   body      String   @db.Text
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+
+  notifications Notification[]
 
   @@index([createdAt])
 }
@@ -344,6 +402,13 @@ enum PromoBannerTheme {
   JULY_FOURTH
   BLACK_FRIDAY
   CUSTOM
+  ST_PATRICKS
+  EASTER
+  MOTHERS_DAY
+  FATHERS_DAY
+  BACK_TO_SCHOOL
+  CYBER_MONDAY
+  PATRIOTIC
 }
 
 // Site-wide seasonal/promotional banner. Public visibility is resolved at
@@ -367,13 +432,30 @@ model PromoBanner {
   startDate     DateTime?
   endDate       DateTime?
   priority      Int              @default(0)
-  createdByType String           // 'ADMIN' | 'EMPLOYEE'
+  createdByType String           // 'ADMIN' | 'EMPLOYEE' | 'SYSTEM'
   createdById   String
   // Snapshotted so the entry still reads correctly if the author is later deleted.
   createdByName String
+  // 'MANUAL' (made by a person) | 'AUTO' (generated by the US-holiday
+  // scheduler, see src/lib/server/promo/scheduler.ts).
+  source        String           @default("MANUAL")
+  // AUTO campaigns only: which event/year this is (e.g. 'THANKSGIVING', 2026)
+  // and the event's own date. The unique pair is the duplicate guard that
+  // makes the scheduler idempotent.
+  eventKey      String?
+  eventYear     Int?
+  eventDate     DateTime?
+  // Set when a person edits an AUTO campaign — the scheduler never re-times
+  // or overwrites a customized campaign.
+  customizedAt  DateTime?
+  // Soft delete. For AUTO campaigns the row must survive deletion so its
+  // (eventKey, eventYear) slot stays taken and the scheduler doesn't simply
+  // regenerate what an admin deliberately removed.
+  deletedAt     DateTime?
   createdAt     DateTime         @default(now())
   updatedAt     DateTime         @updatedAt
 
+  @@unique([eventKey, eventYear])
   @@index([isActive, startDate, endDate])
 }
 
@@ -612,6 +694,110 @@ model ClientFile {
   @@index([clientId, createdAt])
   @@index([pageId])
   @@index([sectionId])
+}
+
+// ── Transactional email ─────────────────────────────────────────
+
+// Admin overrides for the per-form automated emails. Defaults live in code
+// (src/lib/server/email/templates.ts) — a row only exists once an admin has
+// customized that template, so every form works with zero configuration.
+model EmailTemplate {
+  key           String   @id // e.g. 'contact.general', 'appointment'
+  enabled       Boolean  @default(true)
+  subject       String   @db.Text
+  preheader     String?  @db.Text
+  heading       String   @db.Text
+  body          String   @db.Text
+  ctaLabel      String?
+  ctaUrl        String?  @db.Text
+  updatedById   String?
+  updatedByName String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+// Outbox + delivery log for every email the app sends. Content is rendered
+// once at queue time so a retry resends exactly the same message. Status:
+// PENDING -> SENDING -> ACCEPTED | RETRY | FAILED | SKIPPED. "ACCEPTED" means
+// the SMTP server took the message — not that it reached the inbox.
+model EmailLog {
+  id                String    @id @default(cuid())
+  kind              String // 'AUTO_REPLY' | 'INTERNAL' | 'TEST'
+  templateKey       String?
+  leadId            String?
+  lead              Lead?     @relation(fields: [leadId], references: [id], onDelete: SetNull)
+  toAddress         String
+  toName            String?
+  replyTo           String?
+  subject           String    @db.Text
+  html              String    @db.LongText
+  text              String    @db.LongText
+  status            String    @default("PENDING")
+  attempts          Int       @default(0)
+  maxAttempts       Int       @default(3)
+  nextAttemptAt     DateTime?
+  // Claim lease — a row is only ever sent by whoever set this.
+  lockedUntil       DateTime?
+  providerMessageId String?
+  providerResponse  String?   @db.Text
+  lastError         String?   @db.Text
+  acceptedAt        DateTime?
+  // e.g. "lead:<id>:auto" — one message per lead per purpose, ever.
+  dedupeKey         String?   @unique
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  @@index([status, nextAttemptAt])
+  @@index([leadId])
+  @@index([kind, createdAt])
+  @@index([createdAt])
+}
+
+// Small key/value store for admin-editable configuration (email sender &
+// branding, promo automation, dashboard targets). Values are validated by
+// zod schemas in src/lib/server/settings.ts on every read and write.
+model AppSetting {
+  key       String   @id
+  value     Json
+  updatedBy String?
+  updatedAt DateTime @updatedAt
+}
+
+// ── Background jobs ─────────────────────────────────────────────
+
+// Lease-based mutex: a job runs on at most one server process at a time
+// (PM2 cluster, several containers, cron route + in-process timer).
+model JobLock {
+  name        String   @id
+  owner       String
+  lockedUntil DateTime
+  updatedAt   DateTime @updatedAt
+}
+
+// Fixed-window counters behind src/lib/server/rateLimit.ts (sign-in
+// attempts, public form submissions). Kept in the database so the limit
+// holds across every server instance. Keys are SHA-256 hashes — no raw IP
+// addresses or emails are stored. Expired rows are purged daily.
+model RateLimit {
+  key     String   @id @db.VarChar(64)
+  count   Int      @default(0)
+  resetAt DateTime
+
+  @@index([resetAt])
+}
+
+// History of scheduled-job runs, shown in the admin UI for observability.
+model JobRun {
+  id         String    @id @default(cuid())
+  name       String
+  trigger    String // 'interval' | 'cron' | 'manual'
+  status     String // 'RUNNING' | 'SUCCESS' | 'FAILED'
+  detail     Json?
+  error      String?   @db.Text
+  startedAt  DateTime  @default(now())
+  finishedAt DateTime?
+
+  @@index([name, startedAt])
 }
 
 // Scoped to HR-accountability actions (admin decisions, cross-employee

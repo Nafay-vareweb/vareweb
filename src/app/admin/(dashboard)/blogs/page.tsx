@@ -66,14 +66,12 @@ export default function BlogsListPage() {
         if (d.ok) setAuthors(d.authors);
       })
       .catch(() => {});
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
     if (!headerCheckboxRef.current || !posts) return;
     const selectedOnPage = visiblePosts.filter((p) => selectedIds.has(p.id)).length;
     headerCheckboxRef.current.indeterminate = selectedOnPage > 0 && selectedOnPage < visiblePosts.length;
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedIds, posts, categoryFilter, authorFilterId]);
 
   useEffect(() => {

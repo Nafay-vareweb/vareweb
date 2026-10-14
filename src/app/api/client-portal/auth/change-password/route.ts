@@ -7,7 +7,7 @@ import { withErrorHandling } from '@/lib/server/apiHandler';
 
 const schema = z.object({
   currentPassword: z.string().min(1),
-  newPassword: z.string().min(8, 'New password must be at least 8 characters.'),
+  newPassword: z.string().min(8, 'New password must be at least 8 characters.').max(200, 'New password must be at most 200 characters.'),
 });
 
 export const POST = withErrorHandling(async (req: NextRequest) => {

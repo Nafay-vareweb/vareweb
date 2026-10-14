@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { prisma } from '@/lib/prisma';
-import { requireEmployeeSession } from '@/lib/auth/employee-session';
+import { requireActiveEmployeeSession } from '@/lib/server/employeeAccess';
 import { withErrorHandling } from '@/lib/server/apiHandler';
 
 const schema = z.object({ status: z.literal('CANCELLED') });
@@ -10,7 +10,7 @@ const schema = z.object({ status: z.literal('CANCELLED') });
 // pending — approve/reject is admin-only (src/app/api/admin/hr/leave-requests/[id]/route.ts).
 export const PATCH = withErrorHandling(
   async (req: NextRequest, { params }: { params: Promise<{ id: string }> }) => {
-    const session = await requireEmployeeSession(req);
+    const session = await requireActiveEmployeeSession(req);
     if (!session) {
       return NextResponse.json({ ok: false, error: 'Unauthorized' }, { status: 401 });
     }

@@ -80,16 +80,24 @@ function SectionLabel({ children }: { children: React.ReactNode }) {
    ────────────────────────────────────────────── */
 
 export default function PortfolioPage() {
-  return (
-    <Suspense fallback={null}>
-      <PortfolioContent />
-    </Suspense>
-  );
+  return <PortfolioContent />;
+}
+
+/**
+ * Applies ?filter= (links to a portfolio category). Kept in its own Suspense
+ * boundary: useSearchParams makes everything inside the boundary
+ * client-only during static rendering, and when it wrapped the whole page
+ * the server HTML had no content at all.
+ */
+function FilterFromUrl({ onFilter }: { onFilter: (filter: string) => void }) {
+  const filter = useSearchParams().get('filter');
+  useEffect(() => {
+    if (filter) onFilter(filter);
+  }, [filter, onFilter]);
+  return null;
 }
 
 function PortfolioContent() {
-  const searchParams = useSearchParams();
-  const filterParam = searchParams.get('filter');
 
   const heroRef = useRef<HTMLElement>(null);
   const featuredRef = useRef<HTMLElement>(null);
@@ -100,16 +108,12 @@ function PortfolioContent() {
 
   const [activeFilter, setActiveFilter] = useState('All');
 
-  useEffect(() => {
-    if (filterParam && filterCategories.includes(filterParam)) {
-      setActiveFilter(filterParam);
-      // Smooth scroll to grid if filter is applied from URL
-      const grid = document.getElementById('portfolio-grid');
-      if (grid) {
-        grid.scrollIntoView({ behavior: 'smooth' });
-      }
-    }
-  }, [filterParam]);
+  const applyFilterFromUrl = useCallback((filter: string) => {
+    if (!filterCategories.includes(filter)) return;
+    setActiveFilter(filter);
+    // Smooth scroll to grid if filter is applied from URL
+    document.getElementById('portfolio-grid')?.scrollIntoView({ behavior: 'smooth' });
+  }, []);
   const gridRef = useRef<HTMLDivElement>(null);
 
   const filteredItems =
@@ -136,22 +140,7 @@ function PortfolioContent() {
   /* ── Main GSAP setup ── */
   useEffect(() => {
     const ctx = gsap.context(() => {
-      /* 1. Hero entrance */
-      if (heroRef.current) {
-        const els = heroRef.current.querySelectorAll('.hero-anim');
-        gsap.fromTo(
-          els,
-          { y: 50, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.8,
-            stagger: 0.15,
-            ease: 'power3.out',
-            delay: 0.3,
-          }
-        );
-      }
+      /* 1. Hero entrance: CSS (.vw-rise) from the first paint, no JS needed. */
 
       /* 2. Featured section */
       if (featuredRef.current) {
@@ -310,6 +299,9 @@ function PortfolioContent() {
 
   return (
     <>
+      <Suspense fallback={null}>
+        <FilterFromUrl onFilter={applyFilterFromUrl} />
+      </Suspense>
       <Navigation />
       <main className="overflow-hidden">
 
@@ -326,19 +318,19 @@ function PortfolioContent() {
           </div>
 
           <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <span className="hero-anim inline-flex items-center px-4 py-2 rounded-full bg-gray-100 dark:bg-white/10 border border-gray-200 dark:border-white/10 text-black dark:text-white text-sm font-medium mb-8 opacity-0">
+            <span className="vw-rise inline-flex items-center px-4 py-2 rounded-full bg-gray-100 dark:bg-white/10 border border-gray-200 dark:border-white/10 text-black dark:text-white text-sm font-medium mb-8">
               <Sparkles className="w-4 h-4 mr-2 text-vare-purple" />
               Our Creative Work
             </span>
-            <h1 className="hero-anim text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold text-black dark:text-white mb-6 opacity-0 leading-tight">
+            <h1 className="vw-rise text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold text-black dark:text-white mb-6 leading-tight" style={{ '--vw-rise-delay': '100ms' } as React.CSSProperties}>
               Portfo
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-pink">lio</span>
             </h1>
-            <p className="hero-anim max-w-3xl mx-auto text-lg sm:text-xl text-black dark:text-white leading-relaxed mb-10 opacity-0">
+            <p className="vw-rise max-w-3xl mx-auto text-lg sm:text-xl text-black dark:text-white leading-relaxed mb-10" style={{ '--vw-rise-delay': '200ms' } as React.CSSProperties}>
               Showcasing our finest designs, digital products, and latest projects.
               Every pixel crafted with purpose, every interaction designed to inspire.
             </p>
-            <div className="hero-anim flex flex-col sm:flex-row items-center justify-center gap-4 opacity-0">
+            <div className="vw-rise flex flex-col sm:flex-row items-center justify-center gap-4" style={{ '--vw-rise-delay': '300ms' } as React.CSSProperties}>
               <Link
                 href="#portfolio-grid"
                 className="inline-flex items-center px-8 py-4 text-base font-semibold text-white gradient-purple rounded-xl hover:shadow-2xl hover:shadow-vare-purple/20 transform hover:-translate-y-1 transition-all duration-300"

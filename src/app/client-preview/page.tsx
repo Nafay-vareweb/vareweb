@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { useIsClient } from '@/hooks/useStoredValue';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useTheme } from 'next-themes';
@@ -314,8 +315,7 @@ const SECTION_LINKS = [
 
 export default function ClientPreviewPage() {
   const { resolvedTheme, setTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+  const mounted = useIsClient();
   const isDark = mounted && resolvedTheme === 'dark';
 
   const [selectedVideo, setSelectedVideo] = useState<(typeof videoTestimonials)[0] | null>(null);

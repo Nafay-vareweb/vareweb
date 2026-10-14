@@ -61,7 +61,7 @@ export default function AttendanceTrendChart() {
   }, []);
 
   return (
-    <div className="rounded-xl border bg-background p-5">
+    <div className="rounded-xl border bg-card p-5 shadow-[0_1px_2px_rgba(16,16,20,0.04)]">
       <p className="text-sm font-semibold mb-1">Attendance — last {DAYS} days</p>
       <p className="text-xs text-muted-foreground mb-4">Present vs. late check-ins per shift date.</p>
       {!data ? (
@@ -69,12 +69,12 @@ export default function AttendanceTrendChart() {
       ) : (
         <ChartContainer config={chartConfig} className="h-52 w-full">
           <BarChart data={data} barCategoryGap={4}>
-            <CartesianGrid vertical={false} strokeDasharray="3 3" className="stroke-border/50" />
+            <CartesianGrid vertical={false} stroke="var(--chart-grid, #ececef)" />
             <XAxis dataKey="day" tickLine={false} axisLine={false} fontSize={11} interval="preserveStartEnd" />
             <YAxis tickLine={false} axisLine={false} fontSize={11} allowDecimals={false} width={24} />
             <ChartTooltip content={<ChartTooltipContent />} />
-            <Bar dataKey="present" stackId="a" fill="var(--color-present)" radius={[0, 0, 4, 4]} />
-            <Bar dataKey="late" stackId="a" fill="var(--color-late)" radius={[4, 4, 0, 0]} />
+            <Bar dataKey="present" stackId="a" fill="var(--color-present)" maxBarSize={24} />
+            <Bar dataKey="late" stackId="a" fill="var(--color-late)" radius={[4, 4, 0, 0]} maxBarSize={24} />
           </BarChart>
         </ChartContainer>
       )}

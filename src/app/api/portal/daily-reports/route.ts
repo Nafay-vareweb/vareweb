@@ -1,12 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { prisma } from '@/lib/prisma';
-import { requireEmployeeSession } from '@/lib/auth/employee-session';
+import { requireActiveEmployeeSession } from '@/lib/server/employeeAccess';
 import { withErrorHandling } from '@/lib/server/apiHandler';
 import { computeShiftDate, DEFAULT_SHIFT_START_HOUR_PKT } from '@/lib/attendance';
 
 export const GET = withErrorHandling(async (req: NextRequest) => {
-  const session = await requireEmployeeSession(req);
+  const session = await requireActiveEmployeeSession(req);
   if (!session) {
     return NextResponse.json({ ok: false, error: 'Unauthorized' }, { status: 401 });
   }
@@ -30,7 +30,7 @@ const schema = z.object({
 // shiftStartHour, so a report submitted at 2am still belongs to the shift
 // that started the evening before.
 export const POST = withErrorHandling(async (req: NextRequest) => {
-  const session = await requireEmployeeSession(req);
+  const session = await requireActiveEmployeeSession(req);
   if (!session) {
     return NextResponse.json({ ok: false, error: 'Unauthorized' }, { status: 401 });
   }

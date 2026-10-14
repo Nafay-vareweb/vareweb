@@ -16,13 +16,13 @@ import BlogSection from '@/components/homepage/BlogSection';
 import FAQTestimonialsSection from '@/components/homepage/FAQTestimonialsSection';
 import ContactSection from '@/components/homepage/ContactSection';
 import CTABannerSection from '@/components/homepage/CTABannerSection';
-import { getPublishedBlogPosts } from '@/lib/blog';
+import { getPublishedBlogSummaries } from '@/lib/blog';
 
 
 export const revalidate = 300;
 
 export default async function HomePage() {
-  const posts = await getPublishedBlogPosts(3);
+  const posts = await getPublishedBlogSummaries(3);
 
   return (
     <main className="relative w-full">

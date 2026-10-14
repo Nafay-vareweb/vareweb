@@ -16,8 +16,40 @@ const PUBLIC_PORTAL_API_PATHS = ['/api/portal/auth/login'];
 const PUBLIC_CLIENT_PORTAL_PATHS = ['/client-portal/login'];
 const PUBLIC_CLIENT_PORTAL_API_PATHS = ['/api/client-portal/auth/login'];
 
+const MUTATING_METHODS = new Set(['POST', 'PUT', 'PATCH', 'DELETE']);
+
+/**
+ * Cross-site request forgery guard for the signed-in APIs. SameSite=Lax
+ * cookies already stop other sites, but not other subdomains of the same
+ * site (e.g. hosted landing pages on link.vareweb.com), so a state-changing
+ * request must come from this exact origin.
+ */
+function isCrossOriginWrite(request: NextRequest): boolean {
+  if (!MUTATING_METHODS.has(request.method)) return false;
+  const origin = request.headers.get('origin');
+  if (origin) {
+    let originHost: string;
+    try {
+      originHost = new URL(origin).host.toLowerCase();
+    } catch {
+      return true; // "null" or garbage
+    }
+    const hosts = [request.headers.get('x-forwarded-host'), request.headers.get('host'), request.nextUrl.host]
+      .filter((h): h is string => Boolean(h))
+      .map((h) => h.split(',')[0].trim().toLowerCase());
+    return !hosts.includes(originHost);
+  }
+  // No Origin header: fall back to Fetch Metadata when the browser sends it.
+  const site = request.headers.get('sec-fetch-site');
+  return site !== null && site !== 'same-origin' && site !== 'none';
+}
+
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
+
+  if (pathname.startsWith('/api/') && isCrossOriginWrite(request)) {
+    return NextResponse.json({ ok: false, error: 'Cross-site request blocked.' }, { status: 403 });
+  }
 
   const isAdminUI = pathname.startsWith('/admin');
   const isAdminAPI = pathname.startsWith('/api/admin');

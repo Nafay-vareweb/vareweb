@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
-import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { Toaster } from "@/components/ui/sonner";
 import { ThemeProvider } from "@/components/theme-provider";
@@ -8,8 +7,11 @@ import CustomCursor from "@/components/CustomCursor";
 import Footer from "@/components/Footer";
 import ScrollToTop from "@/components/ScrollToTop";
 import FacebookPixel from "@/components/FacebookPixel";
+import SiteAnalytics from "@/components/SiteAnalytics";
 import ChatWidget from "@/components/ChatWidget";
 import PromoBanner from "@/components/PromoBanner";
+import { getPublicBannerForRender } from "@/lib/server/promo/publicBanner";
+import { jsonLdScript } from "@/lib/jsonLd";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -107,8 +109,8 @@ const organizationSchema = {
   logo: {
     "@type": "ImageObject",
     url: "https://vareweb.com/logo.png",
-    width: 200,
-    height: 60,
+    width: 512,
+    height: 512,
   },
 
   image: "https://vareweb.com/Vareweb-logo.png",
@@ -264,7 +266,11 @@ const websiteSchema = {
   },
 };
 
-export default function RootLayout({
+// Pages are regenerated in the background at most every 5 minutes, so the
+// server-rendered promo banner follows campaign start/end dates.
+export const revalidate = 300;
+
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
@@ -272,49 +278,12 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        {/* Google Tag Manager */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-              new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-              j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-              'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-              })(window,document,'script','dataLayer','GTM-P4DJ47RJ');
-            `,
-          }}
-        />
-        {/* End Google Tag Manager */}
-
         <meta
           name="facebook-domain-verification"
           content="3ilf8my47etxos75yban30gamj9qxw"
         />
 
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-
         <link rel="dns-prefetch" href="https://widgets.leadconnectorhq.com" />
-
-        {/* Google tag (gtag.js) */}
-        <script
-          async
-          src="https://www.googletagmanager.com/gtag/js?id=G-148E41YSYR"
-        />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('js', new Date());
-
-              gtag('config', 'G-148E41YSYR');
-            `,
-          }}
-        />
 
         <script
           dangerouslySetInnerHTML={{
@@ -322,18 +291,17 @@ export default function RootLayout({
           }}
         />
 
-
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(organizationSchema),
+            __html: jsonLdScript(organizationSchema),
           }}
         />
 
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(websiteSchema),
+            __html: jsonLdScript(websiteSchema),
           }}
         />
       </head>
@@ -344,16 +312,15 @@ export default function RootLayout({
       >
         <FacebookPixel />
 
-{/* Google Tag Manager (noscript) */}
-<noscript>
-  <iframe
-    src="https://www.googletagmanager.com/ns.html?id=GTM-P4DJ47RJ"
-    height="0"
-    width="0"
-    style={{ display: "none", visibility: "hidden" }}
-  />
-</noscript>
-
+        {/* Google Tag Manager (noscript) */}
+        <noscript>
+          <iframe
+            src="https://www.googletagmanager.com/ns.html?id=GTM-P4DJ47RJ"
+            height="0"
+            width="0"
+            style={{ display: "none", visibility: "hidden" }}
+          />
+        </noscript>
 
         <ThemeProvider
           attribute="class"
@@ -364,7 +331,7 @@ export default function RootLayout({
           <ScrollToTop />
           <CustomCursor />
 
-          <PromoBanner />
+          <PromoBanner initialBanner={await getPublicBannerForRender()} />
           {/*
           */}
           <div style={{ paddingTop: 'var(--vareweb-banner-h, 0px)', transition: 'padding-top 300ms ease' }}>
@@ -375,7 +342,7 @@ export default function RootLayout({
         </ThemeProvider>
 
         <ChatWidget />
-        <Analytics />
+        <SiteAnalytics vercel={Boolean(process.env.VERCEL)} />
       </body>
     </html>
   );

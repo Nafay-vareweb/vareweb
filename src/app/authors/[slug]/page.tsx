@@ -3,6 +3,8 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, Calendar, FileText, Github, Globe, GraduationCap, Linkedin, Twitter, User } from 'lucide-react';
 import { getAuthorBySlug, getAllAuthorSlugs } from '@/lib/authors';
+import { BlogImageFrame, featuredAlt } from '@/components/blog/BlogImage';
+import { jsonLdScript } from '@/lib/jsonLd';
 
 export const revalidate = 300;
 export const dynamicParams = true;
@@ -28,7 +30,7 @@ export async function generateMetadata({
     author.bio || `Articles written by ${author.name} for the Vareweb blog.`;
 
   return {
-    title: `${author.name} | Vareweb Author`,
+    title: { absolute: `${author.name} | Vareweb Author` },
     description,
     alternates: {
       canonical: `https://vareweb.com/authors/${slug}`,
@@ -95,8 +97,8 @@ export default async function AuthorPage({
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(personSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(breadcrumbSchema) }} />
 
       <main className="bg-white dark:bg-[#0a0612] min-h-screen">
         {/* Header */}
@@ -166,12 +168,14 @@ export default async function AuthorPage({
                   href={`/blogs/${post.slug}`}
                   className="group block rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-white dark:bg-white/[0.02] overflow-hidden hover:border-vare-purple/20 hover:shadow-lg dark:hover:shadow-none transition-all"
                 >
-                  <div className="aspect-[16/10] overflow-hidden relative">
+                  <div className="aspect-video overflow-hidden relative">
                     {post.featuredImage ? (
-                      <img
+                      <BlogImageFrame
                         src={post.featuredImage}
-                        alt={post.title}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        alt={featuredAlt(post)}
+                        sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                        hoverEffect
+                        className="absolute inset-0"
                       />
                     ) : (
                       <div className="w-full h-full bg-gradient-to-br from-vare-purple/10 to-vare-purple-light/5 flex items-center justify-center">

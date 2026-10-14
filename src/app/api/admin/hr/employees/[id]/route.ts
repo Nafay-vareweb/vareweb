@@ -20,7 +20,7 @@ export const GET = withErrorHandling(
 const schema = z.object({
   name: z.string().trim().min(1).optional(),
   email: z.string().trim().email().optional(),
-  password: z.string().min(8, 'Password must be at least 8 characters.').optional(),
+  password: z.string().min(8, 'Password must be at least 8 characters.').max(200, 'Password must be at most 200 characters.').optional(),
   phone: z.string().trim().optional(),
   dateOfBirth: z.string().trim().optional(),
   gender: z.enum(['MALE', 'FEMALE', 'OTHER']).optional(),

@@ -20,7 +20,6 @@ interface ClientDetail {
   email: string;
   companyName: string | null;
   phone: string | null;
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   project: any;
   updates: UpdateWithReplies[];
   files: {

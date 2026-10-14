@@ -14,6 +14,7 @@
  */
 
 import { generateEventId, getFbBrowserIds } from '@/lib/fbpixel';
+import { DISCOUNT_SERVICE_TYPE } from '@/lib/forms';
 
 // ─── Internal helper ──────────────────────────────────────────────────────────
 
@@ -122,7 +123,8 @@ export async function submitDiscountForm(data: DiscountFormPayload): Promise<For
     email: data.email,
     phone: data.phone ?? '',
     company: data.company ?? '',
-    serviceType: '30% OFF Modal Discount',
+    // Also how the server picks this form's own confirmation email.
+    serviceType: DISCOUNT_SERVICE_TYPE,
     message: 'Claiming 30% Off Promotion',
   });
 }
@@ -173,6 +175,8 @@ export async function submitMockupForm(data: MockupFormPayload): Promise<FormRes
 // Used by: careers/page.tsx
 
 export interface CareerFormPayload {
+  /** The job opening applied for (title — department). */
+  position?: string;
   fullName: string;
   email: string;
   phone?: string;
@@ -186,6 +190,7 @@ export interface CareerFormPayload {
 
 export async function submitCareerForm(data: CareerFormPayload): Promise<FormResult> {
   return postJSON('/api/careers/apply', {
+    position: data.position ?? '',
     fullName: data.fullName,
     email: data.email,
     phone: data.phone ?? '',

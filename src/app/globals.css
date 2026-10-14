@@ -190,9 +190,143 @@
   --sidebar-ring: #7c4dbb;
 }
 
+/* ============================================================
+   Console — the admin dashboard + employee portal design system.
+   Neutral surfaces with the brand purple reserved for accents, so
+   data (charts, statuses) stays the loudest thing on the page.
+   `.console-root` scopes the server-rendered shell; `html[data-console]`
+   (set by ConsoleShell on mount) covers Radix portals — dropdowns,
+   dialogs, sheets, toasts — which render outside that subtree.
+   Chart colors: categorical slots + ordinal pipeline ramp validated with
+   the dataviz palette checker against #ffffff (light) / #141418 (dark).
+   ============================================================ */
+.console-root,
+html[data-console] {
+  --background: #ffffff;
+  --foreground: #18181b;
+  --card: #ffffff;
+  --card-foreground: #18181b;
+  --popover: #ffffff;
+  --popover-foreground: #18181b;
+  --primary: #633585;
+  --primary-foreground: #ffffff;
+  --secondary: #f4f4f5;
+  --secondary-foreground: #27272a;
+  --muted: #f4f4f5;
+  --muted-foreground: #71717a;
+  --accent: #f4effa;
+  --accent-foreground: #3f2058;
+  --destructive: #dc2626;
+  --border: #e4e4e7;
+  --input: #e4e4e7;
+  --ring: #8b5cc4;
+  --console-canvas: #f7f7f8;
+  --console-sidebar: #fcfcfd;
+  --console-brand-text: #633585;
+  --chart-grid: #ededf0;
+  --chart-axis: #a1a1aa;
+  --series-1: #2a78d6;
+  --series-2: #eb6834;
+  --series-3: #1baf7a;
+  --series-4: #eda100;
+  --series-5: #e87ba4;
+  --series-muted: #c4c4cc;
+  --pipeline-1: #b294d9;
+  --pipeline-2: #8c63c4;
+  --pipeline-3: #6a3fa6;
+  --pipeline-4: #4a2478;
+  --status-good: #0ca30c;
+  --status-good-text: #006300;
+  --status-warning: #fab219;
+  --status-serious: #ec835a;
+  --status-critical: #d03b3b;
+  --status-neutral: #9ca3af;
+}
+
+.dark .console-root,
+html.dark[data-console] {
+  --background: #141418;
+  --foreground: #f4f4f5;
+  --card: #141418;
+  --card-foreground: #f4f4f5;
+  --popover: #18181d;
+  --popover-foreground: #f4f4f5;
+  --primary: #7c4dbb;
+  --primary-foreground: #ffffff;
+  --secondary: #1f1f25;
+  --secondary-foreground: #e4e4e7;
+  --muted: #1c1c22;
+  --muted-foreground: #a1a1aa;
+  --accent: #251f2f;
+  --accent-foreground: #ece4f7;
+  --destructive: #ef4444;
+  --border: #27272f;
+  --input: #2e2e36;
+  --ring: #8b5cc4;
+  --console-canvas: #0c0c0f;
+  --console-sidebar: #111115;
+  --console-brand-text: #c4a6ec;
+  --chart-grid: #26262d;
+  --chart-axis: #71717a;
+  --series-1: #3987e5;
+  --series-2: #d95926;
+  --series-3: #199e70;
+  --series-4: #c98500;
+  --series-5: #d55181;
+  --series-muted: #4a4a55;
+  --pipeline-1: #7650b6;
+  --pipeline-2: #9470c9;
+  --pipeline-3: #b496dc;
+  --pipeline-4: #d4c1f0;
+  --status-good-text: #0ca30c;
+}
+
+.console-root {
+  line-height: 1.5;
+  letter-spacing: -0.006em;
+}
+
+.console-root h1,
+.console-root h2,
+.console-root h3 {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+/* Brand purple (#633585) is too dark to read as text on dark surfaces;
+   older admin pages use it for links, so lift it inside the console. */
+.dark .console-root .text-vare-purple {
+  color: var(--console-brand-text);
+}
+
 /* SSR: show content immediately before JS hydration, GSAP will override after mount */
 html:not(.js-ready) .opacity-0 {
   opacity: 1 !important;
+}
+
+/* Above-the-fold entrance animation that runs from the first paint, in CSS,
+   instead of waiting for JavaScript to load and hydrate. Hero headings and
+   intro text are usually the page's Largest Contentful Paint; hiding them
+   until GSAP ran delayed LCP by several seconds on phones. Starting from a
+   near-zero (not zero) opacity keeps them eligible as the LCP element.
+   Stagger with style={{ '--vw-rise-delay': '120ms' }}. */
+@keyframes vw-rise {
+  from {
+    opacity: 0.01;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.vw-rise {
+  animation: vw-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--vw-rise-delay, 0ms) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .vw-rise {
+    animation: none;
+  }
 }
 
 @layer base {

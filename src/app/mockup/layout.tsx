@@ -1,17 +1,17 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Free Website Mockup Design | Vareweb - See Your Site Before You Pay',
+  title: { absolute: 'Free Website Mockup Design | Vareweb - See Your Site Before You Pay' },
   description:
     'Request a free custom website mockup from Vareweb. Tell us about your project and get a tailored design concept within 48 hours. Zero commitment required.',
   alternates: {
-    canonical: 'https://Vareweb.com/mockup',
+    canonical: 'https://vareweb.com/mockup',
   },
   openGraph: {
     title: 'Free Website Mockup Design | Vareweb',
     description:
       'Get a free website mockup design from Vareweb. Share your vision and receive a tailored concept in 48 hours. No commitment.',
-    url: 'https://Vareweb.com/mockup',
+    url: 'https://vareweb.com/mockup',
     type: 'website',
     locale: 'en_US',
     siteName: 'Vareweb',

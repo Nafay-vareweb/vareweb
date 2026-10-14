@@ -1,8 +1,14 @@
 import type { Block } from './types';
-import { sanitizeInlineHtml, sanitizeBlockHtml } from './sanitize';
+import { cleanUrl, sanitizeInlineHtml, sanitizeBlockHtml } from './sanitize';
 
+// Safe for text nodes AND quoted attribute values.
 function escapeHtml(str: string): string {
-  return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  return str
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
 }
 
 /**
@@ -28,8 +34,10 @@ function renderBlock(block: Block): string {
     case 'heading3':
       return block.text.trim() ? `<h3>${escapeHtml(block.text)}</h3>` : '';
     case 'image': {
-      if (!block.src) return '';
-      const img = `<img src="${block.src}" alt="${escapeHtml(block.alt || '')}" style="max-width:100%;height:auto;border-radius:8px" />`;
+      // Only http(s)/relative image URLs (or inline raster data) — never javascript: etc.
+      const src = block.src ? cleanUrl(block.src, { allowDataImage: true }) : null;
+      if (!src) return '';
+      const img = `<img src="${escapeHtml(src)}" alt="${escapeHtml(block.alt || '')}" loading="lazy" decoding="async" style="max-width:100%;height:auto;border-radius:8px" />`;
       return block.caption
         ? `<figure>${img}<figcaption>${escapeHtml(block.caption)}</figcaption></figure>`
         : img;

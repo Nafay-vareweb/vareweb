@@ -1,30 +1,41 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { NextRequest } from 'next/server';
 import { prisma } from '@/lib/prisma';
-import { requireEmployeeSession } from '@/lib/auth/employee-session';
+import { requireActiveEmployeeSession } from '@/lib/server/employeeAccess';
 import { withErrorHandling } from '@/lib/server/apiHandler';
+import { noStoreJson } from '@/lib/server/http';
 
 // No role gate — team presence isn't sensitive/role-scoped, unlike
-// Leads/Blogs. Any authenticated employee can see who else is checked in.
+// Leads/Blogs. Any authenticated employee can see who else is checked in
+// and whether they're on a break right now.
 export const GET = withErrorHandling(async (req: NextRequest) => {
-  const session = await requireEmployeeSession(req);
+  const session = await requireActiveEmployeeSession(req);
   if (!session) {
-    return NextResponse.json({ ok: false, error: 'Unauthorized' }, { status: 401 });
+    return noStoreJson({ ok: false, error: 'Unauthorized' }, { status: 401 });
   }
 
   const openRecords = await prisma.attendanceRecord.findMany({
-    where: { checkOutAt: null },
-    include: { employee: { select: { id: true, name: true, profileImage: true, department: true, designation: true } } },
+    where: { checkOutAt: null, employee: { status: { not: 'TERMINATED' } } },
+    select: {
+      checkInAt: true,
+      employee: { select: { id: true, name: true, profileImage: true, department: true, designation: true } },
+      breaks: { where: { breakEndAt: null }, orderBy: { breakStartAt: 'desc' }, take: 1, select: { breakStartAt: true } },
+    },
     orderBy: { checkInAt: 'asc' },
   });
 
-  const online = openRecords.map((r) => ({
+  // One row per person, even if a split session left two records open.
+  const byEmployee = new Map<string, (typeof openRecords)[number]>();
+  for (const r of openRecords) byEmployee.set(r.employee.id, r);
+
+  const online = [...byEmployee.values()].map((r) => ({
     employeeId: r.employee.id,
     name: r.employee.name,
     profileImage: r.employee.profileImage,
     department: r.employee.department,
     designation: r.employee.designation,
     checkInAt: r.checkInAt,
+    onBreakSince: r.breaks[0]?.breakStartAt ?? null,
   }));
 
-  return NextResponse.json({ ok: true, online });
+  return noStoreJson({ ok: true, online });
 });

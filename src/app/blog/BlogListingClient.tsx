@@ -2,12 +2,12 @@
 
 import { useEffect, useRef, useState, useMemo } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Navigation from '@/components/Navigation';
 import { ArrowRight, FileText, Calendar, User, Mail, Send, Star, ChevronDown } from 'lucide-react';
-import { BlogPost } from '@/lib/blog';
+import type { BlogSummary as BlogPost } from '@/lib/blog';
+import { BlogImageFrame, featuredAlt } from '@/components/blog/BlogImage';
 import { Sparkles } from 'lucide-react';
 import Magnetic from '@/components/homepage/Magnetic';
 
@@ -49,9 +49,7 @@ export default function BlogListingClient({ blogs }: BlogListingClientProps) {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      if (heroRef.current) {
-        gsap.fromTo(heroRef.current.querySelectorAll('.hero-anim'), { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, stagger: 0.15, ease: 'power3.out' });
-      }
+      // The hero animates in with CSS (.vw-rise) from the first paint.
     });
     return () => ctx.revert();
   }, []);
@@ -80,14 +78,14 @@ export default function BlogListingClient({ blogs }: BlogListingClientProps) {
         <section ref={heroRef} className="relative pt-36 pb-20 overflow-hidden bg-gradient-to-b from-gray-50 via-white to-white dark:from-[#0a0e1a] dark:via-[#0d1225] dark:to-[#0a0e1a]">
           <div className="absolute top-20 right-20 w-[500px] h-[500px] rounded-full bg-vare-purple/[0.04] dark:bg-vare-purple/[0.08] blur-[150px]" />
           <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <div className="hero-anim inline-flex items-center px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-6 opacity-0">
+            <div className="vw-rise inline-flex items-center px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-[11px] font-bold uppercase tracking-[0.15em] mb-6">
               <span className="w-2 h-2 rounded-full bg-vare-purple mr-2" />
               <span className="text-vare-purple">Blog</span>
             </div>
-            <h1 className="hero-anim text-4xl sm:text-5xl md:text-6xl font-black text-black dark:text-white leading-tight mb-6 opacity-0">
+            <h1 className="vw-rise text-4xl sm:text-5xl md:text-6xl font-black text-black dark:text-white leading-tight mb-6" style={{ '--vw-rise-delay': '100ms' } as React.CSSProperties}>
               Insights &amp; <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Resources</span>
             </h1>
-            <p className="hero-anim text-black/70 dark:text-white/65 text-lg max-w-xl mx-auto opacity-0">
+            <p className="vw-rise text-black/70 dark:text-white/65 text-lg max-w-xl mx-auto" style={{ '--vw-rise-delay': '200ms' } as React.CSSProperties}>
               Expert articles on web design, SEO, digital marketing, and technology.
             </p>
           </div>
@@ -99,15 +97,15 @@ export default function BlogListingClient({ blogs }: BlogListingClientProps) {
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <Link href={`/blogs/${featured.slug}`} className="group block rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02] overflow-hidden hover:border-vare-purple/20 transition-all">
                 <div className="grid grid-cols-1 lg:grid-cols-2">
-                  <div className="aspect-[16/10] lg:aspect-auto relative overflow-hidden">
+                  <div className="relative aspect-video lg:aspect-auto lg:min-h-[320px] overflow-hidden">
                     {featured.featuredImage ? (
-                      <Image
+                      <BlogImageFrame
                         src={featured.featuredImage}
-                        alt={featured.title}
-                        fill
+                        alt={featuredAlt(featured)}
                         sizes="(min-width: 1024px) 50vw, 100vw"
                         priority
-                        className="object-cover group-hover:scale-105 transition-transform duration-700"
+                        hoverEffect
+                        className="absolute inset-0"
                       />
                     ) : (
                       <div className="w-full h-full min-h-[250px] bg-gradient-to-br from-vare-purple/10 to-vare-purple-light/5 flex items-center justify-center">
@@ -285,14 +283,14 @@ function BlogCard({ blog, formatDate }: { blog: BlogPost; formatDate: (d?: strin
       href={`/blogs/${blog.slug}`}
       className="group block rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-white dark:bg-white/[0.02] overflow-hidden hover:border-vare-purple/20 hover:shadow-lg dark:hover:shadow-none transition-all"
     >
-      <div className="aspect-[16/10] overflow-hidden relative">
+      <div className="aspect-video overflow-hidden relative">
         {blog.featuredImage ? (
-          <Image
+          <BlogImageFrame
             src={blog.featuredImage}
-            alt={blog.title}
-            fill
+            alt={featuredAlt(blog)}
             sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-            className="object-cover group-hover:scale-105 transition-transform duration-500"
+            hoverEffect
+            className="absolute inset-0"
           />
         ) : (
           <div className="w-full h-full bg-gradient-to-br from-vare-purple/10 to-vare-purple-light/5 flex items-center justify-center">

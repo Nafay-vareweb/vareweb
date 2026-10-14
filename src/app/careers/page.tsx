@@ -372,6 +372,7 @@ export default function CareersPage() {
     if (!selectedJob) return
     setSubmitting(true)
     const result = await submitCareerForm({
+      position:     [selectedJob.title, selectedJob.department].filter(Boolean).join(' — '),
       fullName:     form.fullName,
       email:        form.email,
       phone:        form.phone,

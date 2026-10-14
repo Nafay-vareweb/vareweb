@@ -19,7 +19,7 @@ export const GET = withErrorHandling(async (req: NextRequest) => {
 const schema = z.object({
   name: z.string().trim().min(1, 'Name is required.'),
   email: z.string().trim().email(),
-  password: z.string().min(8, 'Password must be at least 8 characters.'),
+  password: z.string().min(8, 'Password must be at least 8 characters.').max(200, 'Password must be at most 200 characters.'),
   companyName: z.string().trim().optional(),
   phone: z.string().trim().optional(),
   adminNote: z.string().trim().optional(),

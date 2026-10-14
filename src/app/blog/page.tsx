@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import BlogListingClient from '@/app/blog/BlogListingClient';
-import { getPublishedBlogPosts } from '@/lib/blog';
+import { getPublishedBlogSummaries } from '@/lib/blog';
 
 // Without this the listing page is fully static (built once, cached forever)
 // while the admin API's revalidatePath calls cover instant updates on
@@ -8,7 +8,7 @@ import { getPublishedBlogPosts } from '@/lib/blog';
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: 'Blog - Web Design, SEO & Digital Marketing Insights | Vareweb',
+  title: { absolute: 'Blog - Web Design, SEO & Digital Marketing Insights | Vareweb' },
   description:
     'Expert articles on web design, SEO, digital marketing, branding, and technology from the Vareweb team. Actionable insights to help your business grow online.',
   alternates: {
@@ -40,6 +40,6 @@ export const metadata: Metadata = {
 };
 
 export default async function BlogListingPage() {
-  const blogs = await getPublishedBlogPosts(100);
+  const blogs = await getPublishedBlogSummaries(100);
   return <BlogListingClient blogs={blogs} />;
 }

@@ -1,17 +1,17 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Careers at Vareweb - Join Our Creative Digital Team | Dallas, TX',
+  title: { absolute: 'Careers at Vareweb - Join Our Creative Digital Team | Dallas, TX' },
   description:
     'Join the Vareweb team. We\'re hiring talented designers, developers, and marketers. Remote-friendly roles at a fast-growing Dallas digital agency. Apply today.',
   alternates: {
-    canonical: 'https://Vareweb.com/careers',
+    canonical: 'https://vareweb.com/careers',
   },
   openGraph: {
     title: 'Careers at Vareweb - Join Our Creative Digital Team',
     description:
       'Explore open roles in web design, development, SEO, and marketing at Vareweb. Remote-friendly. Dallas-based. Growing fast.',
-    url: 'https://Vareweb.com/careers',
+    url: 'https://vareweb.com/careers',
     type: 'website',
     locale: 'en_US',
     siteName: 'Vareweb',

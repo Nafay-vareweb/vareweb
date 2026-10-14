@@ -1,21 +1,16 @@
-import nodemailer from 'nodemailer';
+import { emailConfigured, getTransport, headerSafe, primaryAlertEmail, senderMailbox } from '@/lib/server/email/transport';
 
-// Create a reusable transporter object using the default SMTP transport
-export const transporter = nodemailer.createTransport({
-  host: process.env.SMTP_HOST || 'smtp.titan.email',
-  port: parseInt(process.env.SMTP_PORT || '587'),
-  secure: process.env.SMTP_SECURE === 'true', // true for 465, false for other ports
-  auth: {
-    user: process.env.SMTP_USER,
-    pass: process.env.SMTP_PASS,
-  },
-});
+// Direct (non-queued) sender, kept for the client-portal notifications in
+// src/lib/server/clientNotify.ts and as the last-resort path in
+// src/lib/server/leads.ts when the database is unreachable. Form
+// confirmations and lead alerts go through the tracked outbox instead
+// (src/lib/server/email/outbox.ts).
 
 interface EmailPayload {
   subject: string;
   html: string;
-  // Defaults to the SMTP_USER mailbox itself (leads, form submissions).
-  // Pass an explicit address to reach someone else
+  // Defaults to the primary alert inbox (contact@vareweb.com) for team
+  // notifications. Pass an explicit address to reach someone else
   // instead — e.g. a client's own email for client-portal activity (see
   // src/lib/server/clientNotify.ts).
   to?: string;
@@ -23,18 +18,16 @@ interface EmailPayload {
 
 export const sendNotificationEmail = async ({ subject, html, to }: EmailPayload) => {
   try {
-    // Check if credentials exist before trying to send
-    if (!process.env.SMTP_USER || !process.env.SMTP_PASS) {
+    if (!emailConfigured()) {
       console.warn('⚠️ SMTP credentials not found in environment variables. Skipping email notification.');
       return false;
     }
 
-    const info = await transporter.sendMail({
-      from: `"VareWeb Notifications" <${process.env.SMTP_USER}>`,
-      // Internal notifications land in the same mailbox that sends them.
-      to: to || process.env.SMTP_USER,
-      subject: subject,
-      html: html,
+    const info = await getTransport().sendMail({
+      from: { name: 'VareWeb Notifications', address: senderMailbox() },
+      to: to || primaryAlertEmail(),
+      subject: headerSafe(subject),
+      html,
     });
 
     console.log('Message sent: %s', info.messageId);

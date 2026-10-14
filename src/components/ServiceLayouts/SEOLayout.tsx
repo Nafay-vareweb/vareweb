@@ -48,11 +48,8 @@ const stats = [
 
 export default function SEOLayout({ service }: { service: ServiceData }) {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
-  const [mounted, setMounted] = useState(false);
   const sectionRef = useRef<HTMLDivElement>(null);
   const { resolvedTheme } = useTheme();
-
-  useEffect(() => { setMounted(true); }, []);
 
   useEffect(() => {
     if (!sectionRef.current) return;

@@ -229,7 +229,6 @@ function VoiceDemoWidget({ service }: { service: ServiceData }) {
     const Rec = (typeof window !== 'undefined') ? ((window as any).SpeechRecognition || (window as any).webkitSpeechRecognition) : undefined;
     // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time browser feature detection, cannot be computed during SSR render
     setRecognitionSupported(!!Rec);
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- same as above
     setMediaSupported(typeof navigator !== 'undefined' && !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia));
   }, []);
 

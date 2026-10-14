@@ -174,34 +174,40 @@ const formInputClass = "w-full px-4 py-3 rounded-xl border border-gray-200 dark:
 
 const bookingInputClass = "w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-white/[0.08] bg-gray-50 dark:bg-white/[0.05] text-black dark:text-white text-sm placeholder:text-black/30 dark:placeholder:text-white/30 focus:outline-none focus:ring-2 focus:ring-vare-purple-light/20 focus:border-vare-purple-light transition-all";
 
-function ContactContent() {
+type PackageFromUrlValue = { pkg: string; price: string; category: string | null };
+
+/**
+ * Reads ?package=&price=&category= (links from the pricing cards). Kept in
+ * its own Suspense boundary: useSearchParams makes everything inside the
+ * boundary client-only during static rendering, and when it wrapped the
+ * whole page the server HTML had no content at all (bad for SEO, and the
+ * footer jumped down once the page appeared).
+ */
+function PackageFromUrl({ onPackage }: { onPackage: (value: PackageFromUrlValue) => void }) {
   const searchParams = useSearchParams();
+  useEffect(() => {
+    const pkg = searchParams.get('package');
+    const price = searchParams.get('price');
+    if (pkg && price) onPackage({ pkg, price, category: searchParams.get('category') });
+  }, [searchParams, onPackage]);
+  return null;
+}
+
+function ContactContent() {
   const [selectedPackage, setSelectedPackage] = useState<string | null>(null);
   const [selectedPrice, setSelectedPrice] = useState<string | null>(null);
   const [currentService, setCurrentService] = useState('Web Design');
   const [packageVisible, setPackageVisible] = useState(false);
-  const [initialized, setInitialized] = useState(false);
-
-  useEffect(() => {
-    if (initialized) return;
-
-    const pkg = searchParams.get('package');
-    const price = searchParams.get('price');
-    const category = searchParams.get('category');
-
-    if (pkg && price) {
-      setSelectedPackage(pkg);
-      setSelectedPrice(price);
-      setPackageVisible(true);
-      if (category) {
-        setCurrentService(categoryToService[category] || 'Web Design');
-      }
-      
-      // Clean the URL without triggering a reload or losing state
-      window.history.replaceState(null, '', '/contact');
+  const applyPackageFromUrl = useCallback(({ pkg, price, category }: PackageFromUrlValue) => {
+    setSelectedPackage(pkg);
+    setSelectedPrice(price);
+    setPackageVisible(true);
+    if (category) {
+      setCurrentService(categoryToService[category] || 'Web Design');
     }
-    setInitialized(true);
-  }, [searchParams, initialized]);
+    // Clean the URL without triggering a reload or losing state
+    window.history.replaceState(null, '', '/contact');
+  }, []);
 
   const heroRef = useRef<HTMLElement>(null);
   const contentRef = useRef<HTMLElement>(null);
@@ -350,13 +356,7 @@ function ContactContent() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      if (heroRef.current) {
-        gsap.fromTo(
-          heroRef.current.querySelectorAll('.hero-anim'),
-          { y: 40, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.7, stagger: 0.15, ease: 'power3.out' }
-        );
-      }
+      // The hero animates in with CSS (.vw-rise) from the first paint.
 
       if (contentRef.current) {
         gsap.fromTo(
@@ -440,6 +440,9 @@ function ContactContent() {
 
   return (
     <>
+      <Suspense fallback={null}>
+        <PackageFromUrl onPackage={applyPackageFromUrl} />
+      </Suspense>
       <Navigation />
       <main>
 
@@ -454,16 +457,16 @@ function ContactContent() {
           <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
               <div>
-                <span className="hero-anim inline-flex items-center px-4 py-1.5 rounded-full bg-gray-100 dark:bg-white/10 border border-gray-200 dark:border-white/10 text-black/70 dark:text-white/90 text-xs font-bold uppercase tracking-widest mb-6 opacity-0">
+                <span className="vw-rise inline-flex items-center px-4 py-1.5 rounded-full bg-gray-100 dark:bg-white/10 border border-gray-200 dark:border-white/10 text-black/70 dark:text-white/90 text-xs font-bold uppercase tracking-widest mb-6">
                   <span className="w-1.5 h-1.5 rounded-full bg-vare-purple mr-2" /> Contact Vareweb &nbsp;·&nbsp; Dallas, TX
                 </span>
-                <h1 className="hero-anim text-4xl sm:text-5xl md:text-6xl font-bold text-black dark:text-white mb-6 opacity-0 leading-[1.1]">
+                <h1 className="vw-rise text-4xl sm:text-5xl md:text-6xl font-bold text-black dark:text-white mb-6 leading-[1.1]" style={{ '--vw-rise-delay': '100ms' } as React.CSSProperties}>
                   Let&apos;s Start With a <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-pink dark:text-vare-pink">Conversation, Not a Contract.</span>
                 </h1>
-                <p className="hero-anim text-lg text-black/70 dark:text-white/70 leading-relaxed opacity-0 mb-10">
+                <p className="vw-rise text-lg text-black/70 dark:text-white/70 leading-relaxed mb-10" style={{ '--vw-rise-delay': '200ms' } as React.CSSProperties}>
                   Tell us what you are building or what is not working. We will come back to you within one business day with a genuine assessment of how we can help, or an honest note if we are not the right fit. No pitch deck. No pressure. No sales sequence in your inbox.
                 </p>
-                <div className="hero-anim opacity-0 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="vw-rise grid grid-cols-1 sm:grid-cols-2 gap-3" style={{ '--vw-rise-delay': '300ms' } as React.CSSProperties}>
                   {heroChecklist.map((item, i) => (
                     <div key={i} className="flex items-center gap-2.5 px-4 py-3 rounded-xl glass-card border border-gray-200 dark:border-white/10">
                       <CheckCircle2 className="w-4 h-4 text-emerald-500 flex-shrink-0" />
@@ -473,7 +476,7 @@ function ContactContent() {
                 </div>
               </div>
 
-              <div className="hero-anim opacity-0 glass-card rounded-3xl border border-gray-200 dark:border-white/10 overflow-hidden shadow-2xl">
+              <div className="vw-rise glass-card rounded-3xl border border-gray-200 dark:border-white/10 overflow-hidden shadow-2xl" style={{ '--vw-rise-delay': '400ms' } as React.CSSProperties}>
                 <div className="flex items-center justify-between px-6 py-4 border-b border-gray-200 dark:border-white/10">
                   <span className="text-black/70 dark:text-white/70 text-sm font-bold">Vareweb &nbsp;·&nbsp; At a Glance</span>
                   <span className="inline-flex items-center gap-1.5 text-emerald-500 text-[11px] font-bold uppercase tracking-widest">
@@ -1002,14 +1005,14 @@ function ContactContent() {
             </div>
             <div className="cal-anim rounded-3xl border border-gray-200 dark:border-white/[0.06] bg-white  dark:bg[#0A0612] overflow-hidden shadow-lg opacity-0">
               <iframe
-                src="https://link.Vareweb.com/widget/booking/LOGnrv1akYY0kI7qk4eY"
+                src="https://link.vareweb.com/widget/booking/LOGnrv1akYY0kI7qk4eY"
                 style={{ width: '100%', minHeight: '700px', border: 'none', overflow: 'hidden' }}
                 scrolling="no"
                 id="LOGnrv1akYY0kI7qk4eY_1782354360220"
                 title="Book a consultation with Vareweb"
               />
             </div>
-            <Script src="https://link.Vareweb.com/js/form_embed.js" strategy="lazyOnload" />
+            <Script src="https://link.vareweb.com/js/form_embed.js" strategy="lazyOnload" />
           </div>
         </section>
 
@@ -1205,9 +1208,5 @@ function ContactContent() {
 }
 
 export default function ContactPage() {
-  return (
-    <Suspense fallback={null}>
-      <ContactContent />
-    </Suspense>
-  );
+  return <ContactContent />;
 }

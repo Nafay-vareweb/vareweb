@@ -1,8 +1,12 @@
-import { NextRequest } from 'next/server';
+import { NextRequest, NextResponse } from 'next/server';
 import { processUpload } from '@/lib/server/imageUpload';
+import { requireActiveEmployeeSession } from '@/lib/server/employeeAccess';
 
-// Protected by src/proxy.ts (everything under /api/portal requires a valid
-// employee session). Used for the employee's own profile avatar.
+// Used for the employee's own profile avatar. src/proxy.ts checks the
+// session cookie; this also re-checks the account so a terminated
+// employee's still-valid cookie can't keep uploading.
 export async function POST(req: NextRequest) {
+  const session = await requireActiveEmployeeSession(req);
+  if (!session) return NextResponse.json({ ok: false, error: 'Unauthorized' }, { status: 401 });
   return processUpload(req);
 }

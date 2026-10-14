@@ -8,7 +8,7 @@ import type { Metadata } from 'next';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'Employee Portal | Vareweb',
+  title: { absolute: 'Employee Portal | Vareweb' },
   robots: { index: false, follow: false },
 };
 

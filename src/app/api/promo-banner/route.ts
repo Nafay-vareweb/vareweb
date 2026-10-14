@@ -1,35 +1,28 @@
 import { NextResponse } from 'next/server';
-import { prisma } from '@/lib/prisma';
 import { withErrorHandling } from '@/lib/server/apiHandler';
+import { currentPublicBanner } from '@/lib/server/promo/handlers';
 
 // Public, unauthenticated — the site-wide banner the marketing pages render.
-// Only the single highest-priority currently-eligible banner is ever
-// returned (not a stacked/rotating set); see prisma/schema.prisma's
-// PromoBanner comment for why.
+// Visibility is resolved here, at read time, from each campaign's dates —
+// so campaigns activate and expire on schedule with no job needing to run,
+// and an expired campaign can never reappear after downtime. When several
+// are eligible, the overlap rules in src/lib/promo/selection.ts pick one.
 export const GET = withErrorHandling(async () => {
-  const now = new Date();
-
-  const banner = await prisma.promoBanner.findFirst({
-    where: {
-      isActive: true,
-      AND: [
-        { OR: [{ startDate: null }, { startDate: { lte: now } }] },
-        { OR: [{ endDate: null }, { endDate: { gte: now } }] },
-      ],
-    },
-    orderBy: [{ priority: 'desc' }, { createdAt: 'desc' }],
-    select: {
-      id: true,
-      theme: true,
-      title: true,
-      message: true,
-      emoji: true,
-      colorFrom: true,
-      colorTo: true,
-      ctaText: true,
-      ctaLink: true,
-    },
+  const banner = await currentPublicBanner();
+  return NextResponse.json({
+    ok: true,
+    banner: banner
+      ? {
+          id: banner.id,
+          theme: banner.theme,
+          title: banner.title,
+          message: banner.message,
+          emoji: banner.emoji,
+          colorFrom: banner.colorFrom,
+          colorTo: banner.colorTo,
+          ctaText: banner.ctaText,
+          ctaLink: banner.ctaLink,
+        }
+      : null,
   });
-
-  return NextResponse.json({ ok: true, banner });
 });

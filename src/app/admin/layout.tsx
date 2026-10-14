@@ -12,7 +12,7 @@ import type { Metadata } from 'next';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'Admin | Vareweb',
+  title: { absolute: 'Admin | Vareweb' },
   robots: { index: false, follow: false },
 };
 

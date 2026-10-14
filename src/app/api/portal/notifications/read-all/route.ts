@@ -1,20 +1,19 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { NextRequest } from 'next/server';
 import { prisma } from '@/lib/prisma';
-import { requireEmployeeSession } from '@/lib/auth/employee-session';
+import { requireActiveEmployeeSession } from '@/lib/server/employeeAccess';
 import { withErrorHandling } from '@/lib/server/apiHandler';
+import { noStoreJson } from '@/lib/server/http';
 
-// Opening the notification panel marks everything read — simplest correct
-// UX for this scope, no per-item read-state tracking needed in the UI.
 export const POST = withErrorHandling(async (req: NextRequest) => {
-  const session = await requireEmployeeSession(req);
+  const session = await requireActiveEmployeeSession(req);
   if (!session) {
-    return NextResponse.json({ ok: false, error: 'Unauthorized' }, { status: 401 });
+    return noStoreJson({ ok: false, error: 'Unauthorized' }, { status: 401 });
   }
 
-  await prisma.notification.updateMany({
-    where: { employeeId: session.sub, isRead: false },
-    data: { isRead: true },
+  const { count } = await prisma.notification.updateMany({
+    where: { employeeId: session.sub, isRead: false, deletedAt: null },
+    data: { isRead: true, readAt: new Date() },
   });
 
-  return NextResponse.json({ ok: true });
+  return noStoreJson({ ok: true, updated: count });
 });

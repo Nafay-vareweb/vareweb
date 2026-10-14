@@ -10,8 +10,6 @@ export const STATUS_COLORS = {
   neutral: '#9ca3af',
 } as const;
 
-// Sequential ramp for the leads pipeline (new -> contacted -> qualified ->
-// converted): one hue (this site's vare-purple), light to dark = "further
-// along the funnel." "Lost" is a terminal negative outcome, not a step on
-// this ramp, so it's colored with the reserved status-critical red instead.
-export const PIPELINE_RAMP = ['#ede4f3', '#c9a8dd', '#9a5fc0', '#633585'] as const;
+// The leads-pipeline ramp (new -> contacted -> qualified -> converted) lives
+// in globals.css as --pipeline-1..4 under .console-root, with separately
+// validated light and dark steps.

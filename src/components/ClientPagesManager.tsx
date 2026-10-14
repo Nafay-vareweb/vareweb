@@ -57,7 +57,6 @@ function FileRow({ f, onDelete }: { f: SectionFile; onDelete?: () => void }) {
     <div className={accessible ? 'flex items-center gap-2.5 rounded-lg border-2 border-black dark:border-white' : 'flex items-center gap-2.5 rounded-lg border'}>
       <a href={f.fileUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2.5 px-2.5 py-2 hover:bg-muted/50 flex-1 min-w-0">
         {isImage ? (
-          // eslint-disable-next-line @next/next/no-img-element
           <img src={f.fileUrl} alt={f.fileName} className="w-8 h-8 rounded object-cover flex-shrink-0" />
         ) : (
           <Icon className={accessible ? 'w-5 h-5 text-black dark:text-white flex-shrink-0' : 'w-4 h-4 text-muted-foreground flex-shrink-0'} />

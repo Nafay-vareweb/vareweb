@@ -145,7 +145,6 @@ export default function PortalProfilePage() {
 
         <div className="flex items-center gap-4">
           {form.profileImage ? (
-            // eslint-disable-next-line @next/next/no-img-element
             <img src={form.profileImage} alt="" className="w-16 h-16 rounded-full object-cover border" />
           ) : (
             <div className="w-16 h-16 rounded-full bg-muted flex items-center justify-center text-lg font-bold text-muted-foreground">

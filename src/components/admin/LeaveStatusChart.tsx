@@ -42,7 +42,7 @@ export default function LeaveStatusChart() {
   }, []);
 
   return (
-    <div className="rounded-xl border bg-background p-5">
+    <div className="rounded-xl border bg-card p-5 shadow-[0_1px_2px_rgba(16,16,20,0.04)]">
       <p className="text-sm font-semibold mb-1">Leave Requests by Status</p>
       <p className="text-xs text-muted-foreground mb-4">All-time totals.</p>
       {!data ? (
@@ -50,11 +50,11 @@ export default function LeaveStatusChart() {
       ) : (
         <ChartContainer config={chartConfig} className="h-52 w-full">
           <BarChart data={data} layout="vertical" margin={{ left: 8 }}>
-            <CartesianGrid horizontal={false} strokeDasharray="3 3" className="stroke-border/50" />
+            <CartesianGrid horizontal={false} stroke="var(--chart-grid, #ececef)" />
             <XAxis type="number" tickLine={false} axisLine={false} fontSize={11} allowDecimals={false} />
             <YAxis type="category" dataKey="status" tickLine={false} axisLine={false} fontSize={11} width={70} />
             <ChartTooltip content={<ChartTooltipContent hideLabel />} />
-            <Bar dataKey="count" radius={4}>
+            <Bar dataKey="count" radius={[0, 4, 4, 0]} maxBarSize={24}>
               {data.map((entry) => (
                 <Cell key={entry.status} fill={entry.fill} />
               ))}

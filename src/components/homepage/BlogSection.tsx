@@ -1,7 +1,7 @@
 import Link from 'next/link';
-import Image from 'next/image';
+import { BlogImageFrame, featuredAlt } from '@/components/blog/BlogImage';
 import { ArrowRight } from 'lucide-react';
-import { BlogPost } from '@/lib/blog';
+import type { BlogSummary as BlogPost } from '@/lib/blog';
 
 type BlogSectionProps = {
   posts: BlogPost[];
@@ -34,15 +34,14 @@ export default function BlogSection({ posts }: BlogSectionProps) {
               className="group flex flex-col shadow-xl rounded-2xl overflow-hidden border border-gray-300 dark:border-white/[0.1] bg-white dark:bg-white/[0.04] hover:border-[#EC008C]/30 hover:shadow-xl transition-all duration-300"
             >
               {/* Thumbnail */}
-              <div className="relative h-48 flex-shrink-0 overflow-hidden">
+              <div className="relative aspect-video flex-shrink-0 overflow-hidden">
                 {post.featuredImage ? (
                   <>
-                    <Image
+                    <BlogImageFrame
                       src={post.featuredImage}
-                      alt={post.title}
-                      fill
+                      alt={featuredAlt(post)}
                       sizes="(max-width: 768px) 100vw, 33vw"
-                      className="object-cover"
+                      className="absolute inset-0"
                     />
                     <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg, rgba(0,0,0,0.08), rgba(0,0,0,0.35))' }} />
                   </>

@@ -1,5 +1,6 @@
 ﻿"use client";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useIsClient } from "@/hooks/useStoredValue";
 import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -16,55 +17,24 @@ gsap.registerPlugin(ScrollTrigger);
 
 export default function HeroSection() {
   const sectionRef = useRef<HTMLElement>(null);
-  const headingRef = useRef<HTMLHeadingElement>(null);
-  const subRef = useRef<HTMLParagraphElement>(null);
-  const ctaRef = useRef<HTMLDivElement>(null);
-  const badgeRef = useRef<HTMLDivElement>(null);
   const phoneRef = useRef<HTMLDivElement>(null);
-  const trustRef = useRef<HTMLDivElement>(null);
   const [phase, setPhase] = useState<"idle" | "typing" | "done">("idle");
   const [modalOpen, setModalOpen] = useState(false);
-  const [mounted, setMounted] = useState(false);
+  const mounted = useIsClient();
   const { resolvedTheme } = useTheme();
   const discountRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    // The text column (badge, heading, intro, buttons, trust row) animates in
+    // with CSS (.vw-rise) from the first paint, so it never waits for this
+    // script — it's the page's Largest Contentful Paint. Only the decorative
+    // pieces below are animated here.
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({ delay: 0.5 });
-      tl.fromTo(
-        badgeRef.current,
-        { y: 20, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" },
-      );
-      tl.fromTo(
-        headingRef.current,
-        { y: 40, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.8, ease: "power3.out" },
-        "-=0.3",
-      );
-      tl.fromTo(
-        subRef.current,
-        { y: 30, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.7, ease: "power3.out" },
-        "-=0.4",
-      );
-      tl.fromTo(
-        ctaRef.current,
-        { y: 30, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" },
-        "-=0.3",
-      );
-      tl.fromTo(
-        trustRef.current,
-        { y: 20, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.5, ease: "power3.out" },
-        "-=0.2",
-      );
       tl.fromTo(
         discountRef.current,
         { x: -30, opacity: 0 },
         { x: 0, opacity: 1, duration: 0.8, ease: "back.out(1.7)" },
-        "-=1",
       );
       tl.fromTo(
         phoneRef.current,
@@ -75,8 +45,6 @@ export default function HeroSection() {
     });
     return () => ctx.revert();
   }, []);
-
-  useEffect(() => setMounted(true), []);
 
   return (
     <section
@@ -119,10 +87,7 @@ export default function HeroSection() {
         <div className="grid grid-cols-1 xl:grid-cols-2 gap-10 xl:gap-16 items-center">
           {/* Left Column */}
           <div className="text-left">
-            <div
-              ref={badgeRef}
-              className="mb-8 opacity-0 flex flex-wrap gap-4 items-center"
-            >
+            <div className="vw-rise mb-8 flex flex-wrap gap-4 items-center">
               <span className="inline-flex items-center space-x-2 px-4 py-2 rounded-full bg-black/[0.05] dark:bg-white/[0.08] backdrop-blur-sm border border-black/[0.08] dark:border-white/[0.12] text-black dark:text-white text-[0.7em] sm:text-[0.8em]">
                 <Award className="w-4 h-4 text-[#EC008C]" />
                 <span>
@@ -153,8 +118,8 @@ export default function HeroSection() {
             </div>
 
             <h1
-              ref={headingRef}
-              className="text-[2.4rem] sm:text-5xl md:text-[3.5rem] lg:text-[3rem] xl:text-[3.2rem] font-black text-black dark:text-white leading-[1.1] mb-8 opacity-0 tracking-tight"
+              className="vw-rise text-[2.4rem] sm:text-5xl md:text-[3.5rem] lg:text-[3rem] xl:text-[3.2rem] font-black text-black dark:text-white leading-[1.1] mb-8 tracking-tight"
+              style={{ '--vw-rise-delay': '80ms' } as React.CSSProperties}
             >
               <span className="block">Websites That Convert.</span>
               <span className="block">Marketing That Ranks.</span>
@@ -167,8 +132,8 @@ export default function HeroSection() {
             </h1>
 
             <p
-              ref={subRef}
-              className="max-w-xl text-base sm:text-lg text-black/60 dark:text-white/60 leading-relaxed mb-10 opacity-0"
+              className="vw-rise max-w-xl text-base sm:text-lg text-black/60 dark:text-white/60 leading-relaxed mb-10"
+              style={{ '--vw-rise-delay': '160ms' } as React.CSSProperties}
             >
               Vareweb is a Dallas based agency that designs websites people
               trust, runs SEO and digital marketing that actually moves
@@ -178,8 +143,8 @@ export default function HeroSection() {
             </p>
 
             <div
-              ref={ctaRef}
-              className="flex flex-col sm:flex-row gap-4 opacity-0"
+              className="vw-rise flex flex-col sm:flex-row gap-4"
+              style={{ '--vw-rise-delay': '240ms' } as React.CSSProperties}
             >
               <Link
                 href="/contact"
@@ -200,7 +165,7 @@ export default function HeroSection() {
             </div>
 
             {/* Trust badges */}
-            <div ref={trustRef} className="mt-12 opacity-0">
+            <div className="vw-rise mt-12" style={{ '--vw-rise-delay': '320ms' } as React.CSSProperties}>
               <p className="text-xs text-black/60 dark:text-white/50 mb-3">
                 Trusted & Recommended
               </p>

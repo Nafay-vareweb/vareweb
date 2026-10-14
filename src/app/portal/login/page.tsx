@@ -2,6 +2,7 @@
 
 import { Suspense, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
+import { safeRedirectPath } from '@/lib/safeRedirect';
 import { Eye, EyeOff } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
@@ -19,18 +20,23 @@ function LoginForm() {
     e.preventDefault();
     setLoading(true);
     setError(null);
-    const res = await fetch('/api/portal/auth/login', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email, password }),
-    });
-    const data = await res.json();
+    let data: { ok?: boolean; error?: string } = {};
+    try {
+      const res = await fetch('/api/portal/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password }),
+      });
+      data = await res.json().catch(() => ({ ok: false, error: res.status === 429 ? 'Too many attempts. Please wait a few minutes and try again.' : 'Login failed.' }));
+    } catch {
+      data = { ok: false, error: 'Could not reach the server. Check your connection and try again.' };
+    }
     setLoading(false);
     if (!data.ok) {
       setError(data.error || 'Login failed.');
       return;
     }
-    router.push(searchParams.get('redirect') || '/portal');
+    router.push(safeRedirectPath(searchParams.get('redirect'), '/portal'));
     router.refresh();
   };
 

@@ -1,17 +1,17 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'About Us - Award-Winning Digital Agency | Vareweb Dallas, TX',
+  title: { absolute: 'About Us - Award-Winning Digital Agency | Vareweb Dallas, TX' },
   description:
     'Meet Vareweb - a Dallas-based digital agency with 200+ projects delivered, 98% client satisfaction, and clients in 15+ countries. Learn our story, values, and mission.',
   alternates: {
-    canonical: 'https://Vareweb.com/about',
+    canonical: 'https://vareweb.com/about',
   },
   openGraph: {
     title: 'About Vareweb - Award-Winning Digital Agency in Dallas, TX',
     description:
       'Dallas-based digital agency delivering creative branding, stunning websites, SEO, and automation. 200+ projects, 98% satisfaction, 15+ countries served.',
-    url: 'https://Vareweb.com/about',
+    url: 'https://vareweb.com/about',
     type: 'website',
     locale: 'en_US',
     siteName: 'Vareweb',

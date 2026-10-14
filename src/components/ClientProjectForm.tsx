@@ -32,7 +32,6 @@ export const EMPTY_CLIENT_PROJECT_FORM: ClientProjectFormState = {
   additionalNotes: '',
 };
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function projectToFormState(p: any): ClientProjectFormState {
   if (!p) return EMPTY_CLIENT_PROJECT_FORM;
   return {

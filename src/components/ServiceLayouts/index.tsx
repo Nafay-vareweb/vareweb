@@ -1,45 +1,30 @@
-import PortfolioLayout from './PortfolioLayout';
-import SEOLayout from './SEOLayout';
-import EcommerceLayout from './EcommerceLayout';
-import UXLayout from './UXLayout';
-import AIChatBotFullLayout from './AIChatBotFullLayout';
-import AIVoiceAgentFullLayout from './AIVoiceAgentFullLayout';
-import SocialMediaLayout from './SocialMediaLayout';
-import WebDesignLayout from './WebDesignLayout';
-import GHLLayout from './GHLLayout';
-import MobileAppLayout from './MobileAppLayout';
-import RealEstateLayout from './RealEstateLayout';
-import HealthcareLayout from './HealthcareLayout';
-import HomeServicesLayout from './HomeServicesLayout';
-import EcommerceSEOLayout from './EcommerceSEOLayout';
-import WooCommerceLayout from './WooCommerceLayout';
-import ShopifyLayout from './ShopifyLayout';
-import WebsiteRedesignLayout from './WebsiteRedesignLayout';
-import LocalSEOLayout from './LocalSEOLayout';
-import ResponsiveDesignLayout from './ResponsiveDesignLayout';
-import BrandIdentityLayout from './BrandIdentityLayout';
+import dynamic from 'next/dynamic';
 
+// One full-page layout per service. Each is loaded as its own chunk, so a
+// service page downloads only the layout it renders instead of all twenty
+// (statically importing them all added ~250 KB of gzipped JavaScript to
+// every service page). Still server-rendered: dynamic() keeps SSR on.
 const layouts: Record<string, any> = {
-  portfolio: PortfolioLayout,
-  seo: SEOLayout,
-  ecommerce: EcommerceLayout,
-  ux: UXLayout,
-  ai: AIChatBotFullLayout,
-  aivoice: AIVoiceAgentFullLayout,
-  social: SocialMediaLayout,
-  webdesign: WebDesignLayout,
-  ghl: GHLLayout,
-  mobileapp: MobileAppLayout,
-  realestate: RealEstateLayout,
-  healthcare: HealthcareLayout,
-  homeservices: HomeServicesLayout,
-  ecommerceseo: EcommerceSEOLayout,
-  woocommerce: WooCommerceLayout,
-  shopify: ShopifyLayout,
-  websiteredesign: WebsiteRedesignLayout,
-  localseo: LocalSEOLayout,
-  responsivedesign: ResponsiveDesignLayout,
-  brandidentity: BrandIdentityLayout,
+  portfolio: dynamic(() => import('./PortfolioLayout')),
+  seo: dynamic(() => import('./SEOLayout')),
+  ecommerce: dynamic(() => import('./EcommerceLayout')),
+  ux: dynamic(() => import('./UXLayout')),
+  ai: dynamic(() => import('./AIChatBotFullLayout')),
+  aivoice: dynamic(() => import('./AIVoiceAgentFullLayout')),
+  social: dynamic(() => import('./SocialMediaLayout')),
+  webdesign: dynamic(() => import('./WebDesignLayout')),
+  ghl: dynamic(() => import('./GHLLayout')),
+  mobileapp: dynamic(() => import('./MobileAppLayout')),
+  realestate: dynamic(() => import('./RealEstateLayout')),
+  healthcare: dynamic(() => import('./HealthcareLayout')),
+  homeservices: dynamic(() => import('./HomeServicesLayout')),
+  ecommerceseo: dynamic(() => import('./EcommerceSEOLayout')),
+  woocommerce: dynamic(() => import('./WooCommerceLayout')),
+  shopify: dynamic(() => import('./ShopifyLayout')),
+  websiteredesign: dynamic(() => import('./WebsiteRedesignLayout')),
+  localseo: dynamic(() => import('./LocalSEOLayout')),
+  responsivedesign: dynamic(() => import('./ResponsiveDesignLayout')),
+  brandidentity: dynamic(() => import('./BrandIdentityLayout')),
 };
 
 export default layouts;

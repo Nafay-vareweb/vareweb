@@ -5,7 +5,6 @@ import { encrypt, decrypt } from '@/lib/server/crypto';
 // every response carries a decrypted `password` field instead, and every
 // write goes back through `encrypt()` before hitting Prisma.
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function toCredentialResponse(row: any) {
   const { passwordEncrypted, ...rest } = row;
   let password: string | null = null;

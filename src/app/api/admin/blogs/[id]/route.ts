@@ -19,6 +19,13 @@ const schema = z.object({
   excerpt: z.string().trim().optional(),
   content: z.array(z.any()).optional(),
   featuredImage: z.string().trim().optional(),
+  // Accessible description of the featured image (also its visible caption).
+  featuredImageAlt: z.string().trim().max(500).optional(),
+  featuredImageDecorative: z.boolean().optional(),
+  // Reported by the upload endpoint (Cloudinary) — lets pages reserve the
+  // real aspect ratio instead of cropping into a fixed box.
+  featuredImageWidth: z.number().int().positive().max(20000).nullable().optional(),
+  featuredImageHeight: z.number().int().positive().max(20000).nullable().optional(),
   category: z.string().trim().optional(),
   tags: z.string().trim().optional(),
   status: z.enum(['DRAFT', 'PUBLISHED']).optional(),
@@ -49,6 +56,8 @@ export const PATCH = withErrorHandling(async (req: NextRequest, { params }: { pa
     });
   }
 
+  const imageChanged = data.featuredImage !== undefined && (data.featuredImage || null) !== existing.featuredImage;
+
   const willPublishNow = data.status === 'PUBLISHED' && existing.status !== 'PUBLISHED';
 
   // An explicit date from the editor always wins (lets admins backdate or
@@ -68,6 +77,16 @@ export const PATCH = withErrorHandling(async (req: NextRequest, { params }: { pa
       ...(data.excerpt !== undefined ? { excerpt: data.excerpt || null } : {}),
       ...(data.content !== undefined ? { content: data.content as Prisma.InputJsonValue } : {}),
       ...(data.featuredImage !== undefined ? { featuredImage: data.featuredImage || null } : {}),
+      ...(data.featuredImageAlt !== undefined ? { featuredImageAlt: data.featuredImageAlt || null } : {}),
+      ...(data.featuredImageDecorative !== undefined ? { featuredImageDecorative: data.featuredImageDecorative } : {}),
+      // A replaced image invalidates the stored size unless the new one's
+      // size came with the request.
+      ...(data.featuredImageWidth !== undefined || imageChanged
+        ? { featuredImageWidth: data.featuredImage === '' ? null : (data.featuredImageWidth ?? null) }
+        : {}),
+      ...(data.featuredImageHeight !== undefined || imageChanged
+        ? { featuredImageHeight: data.featuredImage === '' ? null : (data.featuredImageHeight ?? null) }
+        : {}),
       ...(data.category !== undefined ? { category: data.category || null } : {}),
       ...(data.tags !== undefined ? { tags: data.tags || null } : {}),
       ...(data.status !== undefined ? { status: data.status } : {}),
