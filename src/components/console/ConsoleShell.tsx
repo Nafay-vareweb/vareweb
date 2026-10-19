@@ -19,6 +19,7 @@ import {
 import { ThemeMenu } from '@/components/console/ThemeMenu';
 import { useStoredValue } from '@/hooks/useStoredValue';
 import { PersonAvatar } from '@/components/console/PersonAvatar';
+import { ConsoleSplash, endConsoleSplash, useConsoleSplashTicket } from '@/components/console/ConsoleSplash';
 
 export interface ConsoleNavItem {
   href: string;
@@ -253,6 +254,9 @@ export function ConsoleShell({
   const collapsed = storedCollapsed === '1';
   const [mobileOpen, setMobileOpen] = useState(false);
   const crumbs = useBreadcrumbs(pathname, homeHref, nav);
+  // Right after sign-in: keep the loading screen up until the user has loaded.
+  const splashTicket = useConsoleSplashTicket();
+  const [splashDone, setSplashDone] = useState(false);
 
   // Close the mobile drawer whenever the route changes (including browser
   // back/forward) — state adjusted during render, React's recommended
@@ -274,6 +278,16 @@ export function ConsoleShell({
 
   return (
     <div className="console-root min-h-screen bg-[var(--console-canvas)] text-foreground font-sans">
+      {splashTicket && !splashDone && (
+        <ConsoleSplash
+          ticket={splashTicket}
+          ready={Boolean(user.name || user.email)}
+          onDone={() => {
+            endConsoleSplash();
+            setSplashDone(true);
+          }}
+        />
+      )}
       <a
         href="#console-main"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-[60] focus:rounded-md focus:bg-background focus:px-3 focus:py-2 focus:text-sm focus:shadow"

@@ -108,12 +108,12 @@ export default function ClientDetailPage() {
         </div>
       </div>
 
-      <div className="flex items-center gap-1 border-b overflow-x-auto">
+      <div className="flex items-center gap-1 overflow-x-auto overflow-y-hidden hide-scrollbar shadow-[inset_0_-1px_0_var(--border)]">
         {TABS.map((t) => (
           <button
             key={t}
             onClick={() => setTab(t)}
-            className={`px-3 py-2 text-sm font-medium border-b-2 -mb-px transition-colors whitespace-nowrap ${
+            className={`px-3 py-2 text-sm font-medium border-b-2 transition-colors whitespace-nowrap ${
               tab === t ? 'border-vare-purple text-vare-purple' : 'border-transparent text-muted-foreground hover:text-foreground'
             }`}
           >

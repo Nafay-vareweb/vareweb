@@ -50,7 +50,14 @@ const ACTION_LABELS: Record<string, string> = {
   'email_template.enabled': 'turned on a confirmation email',
   'email_template.disabled': 'turned off a confirmation email',
   'email_template.reset': 'reset a confirmation email to default',
+  'client.created': 'added a client',
+  'client.updated': 'updated a client',
+  'client.project_status_changed': "changed a client's project status",
+  'client.password_reset': "reset a client's password",
+  'client.deleted': 'deleted a client',
 };
+
+const AUTH_ACTIONS = ['auth.signed_in', 'auth.sign_in_failed', 'auth.signed_out', 'auth.password_changed'];
 
 type LeadRow = { type: string; status: string; createdAt: Date };
 
@@ -132,7 +139,13 @@ export const GET = withErrorHandling(async (req: NextRequest) => {
       take: 5,
       select: { id: true, title: true, slug: true, publishedAt: true, author: { select: { name: true } } },
     }),
-    prisma.auditLog.findMany({ orderBy: { createdAt: 'desc' }, take: 8, select: { id: true, actorName: true, action: true, createdAt: true } }),
+    // Sign-ins would crowd out the decisions this feed is for; they stay in the Activity log.
+    prisma.auditLog.findMany({
+      where: { action: { notIn: AUTH_ACTIONS } },
+      orderBy: { createdAt: 'desc' },
+      take: 8,
+      select: { id: true, actorName: true, action: true, createdAt: true },
+    }),
     prisma.lead.findMany({ orderBy: { createdAt: 'desc' }, take: 8, select: { id: true, type: true, name: true, email: true, createdAt: true } }),
     prisma.employee.count({ where: { status: { not: 'TERMINATED' } } }),
     prisma.leaveRequest.count({ where: { status: 'PENDING' } }),

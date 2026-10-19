@@ -800,18 +800,21 @@ model JobRun {
   @@index([name, startedAt])
 }
 
-// Scoped to HR-accountability actions (admin decisions, cross-employee
-// changes) — not a generic system log. See src/lib/server/auditLog.ts.
+// Scoped to accountability actions (admin decisions, cross-employee
+// changes) and admin/employee sign-ins — not a generic system log. See
+// src/lib/server/auditLog.ts.
 model AuditLog {
   id         String   @id @default(cuid())
   actorType  String   // 'ADMIN' | 'EMPLOYEE'
   actorId    String
   // Snapshotted so the log still reads correctly if the actor is later deleted.
   actorName  String
-  action     String   // e.g. 'leave.approved', 'attendance.resumed', 'employee.created'
+  action     String   // e.g. 'leave.approved', 'auth.signed_in', 'employee.created'
   targetType String?
   targetId   String?
   detail     Json?
+  // Client address the request came from (null for entries made before it was recorded).
+  ip         String?  @db.VarChar(64)
   createdAt  DateTime @default(now())
 
   @@index([createdAt])

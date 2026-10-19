@@ -4,6 +4,7 @@ import { prisma } from '@/lib/prisma';
 import { hashPassword, verifyPassword } from '@/lib/auth/password';
 import { requireActiveEmployeeSession } from '@/lib/server/employeeAccess';
 import { withErrorHandling } from '@/lib/server/apiHandler';
+import { logAuthEvent } from '@/lib/server/auditLog';
 
 const schema = z.object({
   currentPassword: z.string().min(1),
@@ -36,6 +37,7 @@ export const POST = withErrorHandling(async (req: NextRequest) => {
 
   const passwordHash = await hashPassword(parsed.data.newPassword);
   await prisma.employee.update({ where: { id: session.sub }, data: { passwordHash } });
+  await logAuthEvent({ area: 'portal', actorId: employee.id, actorName: employee.name, action: 'auth.password_changed' });
 
   return NextResponse.json({ ok: true });
 });

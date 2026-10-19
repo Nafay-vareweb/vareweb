@@ -1,10 +1,11 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { NextRequest, NextResponse, after } from 'next/server';
 import { z } from 'zod';
 import { prisma } from '@/lib/prisma';
 import { beginLoginAttempt, loginSucceeded, verifyPasswordConstantTime } from '@/lib/server/loginGuard';
 import { readJsonBody } from '@/lib/server/http';
 import { signAdminSession, ADMIN_SESSION_COOKIE } from '@/lib/auth/session';
 import { withErrorHandling } from '@/lib/server/apiHandler';
+import { logAuthEvent } from '@/lib/server/auditLog';
 
 const schema = z.object({
   email: z.string().trim().toLowerCase().email().max(191),
@@ -31,12 +32,18 @@ export const POST = withErrorHandling(async (req: NextRequest) => {
   const valid = await verifyPasswordConstantTime(password, user?.passwordHash);
 
   if (!user || !valid) {
+    // Only attempts on a real account are worth reviewing; skipping unknown
+    // emails also keeps a flood of made-up addresses out of the log. Written
+    // after the response so the extra insert can't make known emails answer
+    // slower than unknown ones (see verifyPasswordConstantTime).
+    if (user) after(() => logAuthEvent({ area: 'admin', actorId: user.id, actorName: user.name, action: 'auth.sign_in_failed', reason: 'wrong password' }));
     return NextResponse.json({ ok: false, error: 'Invalid email or password.' }, { status: 401 });
   }
 
   const token = await signAdminSession({ sub: user.id, email: user.email });
 
-  const res = NextResponse.json({ ok: true });
+  // The name personalizes the sign-in loading screen.
+  const res = NextResponse.json({ ok: true, name: user.name });
   res.cookies.set(ADMIN_SESSION_COOKIE, token, {
     httpOnly: true,
     secure: process.env.NODE_ENV === 'production',
@@ -48,5 +55,6 @@ export const POST = withErrorHandling(async (req: NextRequest) => {
     // backstop for browsers that restore sessions across restarts.
   });
   await loginSucceeded(req, res, 'admin', email);
+  after(() => logAuthEvent({ area: 'admin', actorId: user.id, actorName: user.name, action: 'auth.signed_in' }));
   return res;
 });

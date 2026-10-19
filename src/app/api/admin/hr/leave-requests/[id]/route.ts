@@ -40,6 +40,7 @@ export const PATCH = withErrorHandling(
         adminNote: parsed.data.adminNote || null,
         reviewedAt: new Date(),
       },
+      include: { employee: { select: { name: true } } },
     });
 
     const actor = await getAdminActor(req);
@@ -50,6 +51,7 @@ export const PATCH = withErrorHandling(
         action: parsed.data.status === 'APPROVED' ? 'leave.approved' : 'leave.rejected',
         targetType: 'LeaveRequest',
         targetId: id,
+        detail: { name: leaveRequest.employee.name },
       });
     }
     // Re-saving the same decision isn't news. A genuine change (including a

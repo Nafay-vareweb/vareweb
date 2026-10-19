@@ -329,6 +329,125 @@ html:not(.js-ready) .opacity-0 {
   }
 }
 
+/* Console sign-in: the brand panel's light blooms drift slowly. */
+@keyframes auth-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-28px, 22px, 0) scale(1.08);
+  }
+}
+.auth-drift {
+  animation: auth-drift 18s ease-in-out infinite;
+}
+.auth-drift-reverse {
+  animation: auth-drift 24s ease-in-out infinite reverse;
+}
+@media (prefers-reduced-motion: reduce) {
+  .auth-drift,
+  .auth-drift-reverse {
+    animation: none;
+  }
+}
+
+/* Console sign-in loading screen (src/components/console/ConsoleSplash.tsx).
+   Elements get a negative animation-delay equal to the time since sign-in,
+   so the copy shown by the dashboard picks up exactly where the sign-in
+   page's copy left off. */
+@keyframes splash-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes splash-breathe {
+  0%,
+  100% {
+    transform: scale(0.9);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+}
+@keyframes splash-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.7) rotate(-10deg);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+@keyframes splash-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes splash-shine {
+  0% {
+    transform: translateX(-160%) skewX(-20deg);
+  }
+  55%,
+  100% {
+    transform: translateX(260%) skewX(-20deg);
+  }
+}
+@keyframes splash-shimmer {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(200%);
+  }
+}
+.splash-orbit {
+  animation: splash-orbit 1.6s linear infinite;
+}
+.splash-orbit-slow {
+  animation: splash-orbit 4.8s linear infinite reverse;
+}
+.splash-aurora {
+  animation: splash-orbit 22s linear infinite;
+}
+.splash-breathe {
+  animation: splash-breathe 2.6s ease-in-out infinite;
+}
+.splash-pop {
+  animation: splash-pop 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.splash-rise {
+  animation: splash-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.splash-shine {
+  animation: splash-shine 2.8s ease-in-out infinite;
+}
+.splash-shimmer {
+  animation: splash-shimmer 1.4s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .splash-orbit,
+  .splash-orbit-slow,
+  .splash-aurora,
+  .splash-breathe,
+  .splash-pop,
+  .splash-rise,
+  .splash-shine,
+  .splash-shimmer {
+    animation: none;
+  }
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
