@@ -13,8 +13,8 @@ node_modules
 # testing
 /coverage
 
-# next.js
-/.next/
+# next.js (at any depth: running `next` from the wrong folder once committed a stray vareweb/.next)
+.next/
 /out/
 
 # production
