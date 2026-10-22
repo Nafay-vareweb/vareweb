@@ -1,23 +1,20 @@
-:81 {
-	@transform_port_query {
-		query XTransformPort=*
-	}
+# Caddy gets and renews the HTTPS certificates itself and redirects HTTP to
+# HTTPS. Needs DNS for both names pointing at this server and ports 80/443 open.
 
-	handle @transform_port_query {
-		reverse_proxy localhost:{query.XTransformPort} {
-			header_up Host {host}
-			header_up X-Forwarded-For {remote_host}
-			header_up X-Forwarded-Proto {scheme}
-			header_up X-Real-IP {remote_host}
-		}
-	}
+# The canonical address is the bare domain (sitemap, NEXT_PUBLIC_APP_URL).
+www.vareweb.com {
+	redir https://vareweb.com{uri} permanent
+}
 
-	handle {
-		reverse_proxy localhost:3000 {
-			header_up Host {host}
-			header_up X-Forwarded-For {remote_host}
-			header_up X-Forwarded-Proto {scheme}
-			header_up X-Real-IP {remote_host}
-		}
+vareweb.com {
+	# Same reason as poweredByHeader: false in next.config.ts.
+	header -Server
+
+	# Caddy already passes Host through and sets X-Forwarded-For/Proto/Host
+	# from the real connection, replacing whatever the client sent.
+	reverse_proxy localhost:3000 {
+		# getClientIp falls back to X-Real-IP and rate limits key on the IP,
+		# so never let a client supply its own.
+		header_up X-Real-IP {client_ip}
 	}
 }
