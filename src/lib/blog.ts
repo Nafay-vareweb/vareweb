@@ -146,21 +146,6 @@ function mapPost(post: PostWithAuthor): BlogPost {
   };
 }
 
-export async function getPublishedBlogPosts(limit = 10): Promise<BlogPost[]> {
-  try {
-    const posts = await prisma.blogPost.findMany({
-      where: { status: PostStatus.PUBLISHED },
-      orderBy: { publishedAt: 'desc' },
-      take: limit,
-      include: { author: true },
-    });
-    return posts.map(mapPost);
-  } catch (error) {
-    console.error('Failed to fetch blog posts:', error);
-    return [];
-  }
-}
-
 export async function getPublishedBlogBySlug(
   slug: string
 ): Promise<{ blog: BlogPost | null; recentBlogs: BlogSummary[] }> {

@@ -89,9 +89,3 @@ export function blocksToFaqPairs(blocks: Block[]): { question: string; answer: s
     .filter((b): b is Extract<Block, { type: 'faq' }> => b.type === 'faq')
     .flatMap((b) => b.items.filter((i) => i.question.trim() && i.answer.trim()));
 }
-
-export function estimateReadingMinutes(blocks: Block[]): number {
-  const text = blocksToHtml(blocks).replace(/<[^>]*>/g, ' ');
-  const words = text.trim().split(/\s+/).filter(Boolean).length;
-  return Math.max(1, Math.ceil(words / 200));
-}

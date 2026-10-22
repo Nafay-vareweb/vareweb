@@ -125,29 +125,3 @@ export const LOGIN_ACCOUNT_IP_RULE = (area: string): RateLimitRule => ({ scope: 
 export const LOGIN_ACCOUNT_RULE = (area: string): RateLimitRule => ({ scope: `login:${area}:account`, limit: 20, windowMs: 15 * MINUTE });
 /** Public website form submissions from one IP address. */
 export const FORM_IP_RULE: RateLimitRule = { scope: 'form:ip', limit: 12, windowMs: 10 * MINUTE };
-
-/** Current count for `identifier` without adding a hit. */
-export async function peekRateLimit(rule: RateLimitRule, identifier: string): Promise<RateLimitResult> {
-  const key = hashKey(rule.scope, identifier);
-  const now = Date.now();
-  let count = 0;
-  let resetAt = now + rule.windowMs;
-  try {
-    const row = await prisma.rateLimit.findUnique({ where: { key }, select: { count: true, resetAt: true } });
-    if (row && row.resetAt.getTime() > now) {
-      count = row.count;
-      resetAt = row.resetAt.getTime();
-    }
-  } catch {
-    const mem = memory.get(key);
-    if (mem && mem.resetAt > now) {
-      count = mem.count;
-      resetAt = mem.resetAt;
-    }
-  }
-  return {
-    allowed: count < rule.limit,
-    remaining: Math.max(0, rule.limit - count),
-    retryAfterSeconds: Math.max(1, Math.ceil((resetAt - now) / 1000)),
-  };
-}

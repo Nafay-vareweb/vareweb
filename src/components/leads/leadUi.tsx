@@ -5,13 +5,12 @@ import { AlarmClock, Check, Copy, Loader2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
-import { StatusPill, SeriesDot, type PillTone } from '@/components/console/primitives';
+import { StatusPill, SeriesDot } from '@/components/console/primitives';
 import {
   LEAD_TYPE_META,
   TERMINAL_LEAD_STATUSES,
   copyTextToClipboard,
   formatLeadForClipboard,
-  leadStatusLabel,
   type LeadLike,
   type LeadStatusId,
   type LeadTypeId,
@@ -40,20 +39,6 @@ export function LeadTypeBadge({ type, className }: { type: string; className?: s
       {meta?.label ?? type}
     </span>
   );
-}
-
-const STATUS_TONES: Record<string, PillTone> = {
-  new: 'info',
-  contacted: 'brand',
-  qualified: 'brand',
-  converted: 'good',
-  won: 'good',
-  lost: 'critical',
-  fake: 'neutral',
-};
-
-export function LeadStatusBadge({ status }: { status: string }) {
-  return <StatusPill tone={STATUS_TONES[status] ?? 'neutral'}>{leadStatusLabel(status)}</StatusPill>;
 }
 
 export function followUpState(iso: string | null, status: string, now = new Date()): 'none' | 'done' | 'overdue' | 'today' | 'upcoming' {

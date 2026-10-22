@@ -258,22 +258,6 @@ export function ErrorState({ message, onRetry }: { message: string; onRetry?: ()
   );
 }
 
-export function SkeletonRows({ rows = 4, className }: { rows?: number; className?: string }) {
-  return (
-    <div className={cn('space-y-3', className)} aria-hidden>
-      {Array.from({ length: rows }).map((_, i) => (
-        <div key={i} className="flex items-center gap-3">
-          <div className="size-8 animate-pulse rounded-full bg-muted" />
-          <div className="flex-1 space-y-1.5">
-            <div className="h-3 w-2/5 animate-pulse rounded bg-muted" />
-            <div className="h-3 w-3/5 animate-pulse rounded bg-muted" />
-          </div>
-        </div>
-      ))}
-    </div>
-  );
-}
-
 const PILL_TONES = {
   neutral: 'bg-muted text-muted-foreground',
   brand: 'bg-accent text-accent-foreground',

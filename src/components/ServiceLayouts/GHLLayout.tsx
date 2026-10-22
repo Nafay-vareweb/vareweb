@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
@@ -717,29 +717,6 @@ export default function GHLLayout({ service }: { service: ServiceData }) {
           </div>
         </div>
       </section>
-
-      {/* ─── Tech Stack ───
-      <section className="py-24 sm:py-28">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="ghl-fade text-center mb-14">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-8">
-              <span className="w-2 h-2 rounded-full bg-vare-purple" />
-              <span className="text-vare-purple">Integrations</span>
-            </span>
-            <h2 className="text-4xl md:text-5xl font-black text-black dark:text-white leading-[1.15]">
-              Connected To{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light ">Everything</span>
-            </h2>
-          </div>
-          <div className="ghl-fade flex flex-wrap justify-center gap-3 max-w-4xl mx-auto">
-            {service.technologies.map((tech, i) => (
-              <span key={i} className="px-5 py-2.5 rounded-full bg-white dark:bg-white/[0.03] border border-gray-200 dark:border-white/[0.06] text-black/70 dark:text-white/65 text-xs font-bold uppercase tracking-wider hover:border-vare-purple/30 dark:hover:border-vare-purple/20 hover:text-vare-purple transition-all cursor-default">
-                {tech}
-              </span>
-            ))}
-          </div>
-        </div>
-      </section> */}
 
       {/* ─── Connected To Growth ─── */}
       <section className="py-24 sm:py-28 bg-gray-50 dark:bg-[#0d1225]/50">

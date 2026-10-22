@@ -2,7 +2,6 @@ import { z } from 'zod';
 import { prisma } from '@/lib/prisma';
 import type { Prisma, Lead } from '@/generated/prisma/client';
 import {
-  INTERNAL_PAYLOAD_KEYS,
   LEAD_STATUS_IDS,
   LEAD_TYPES,
   TERMINAL_LEAD_STATUSES,
@@ -276,6 +275,3 @@ export function toLeadUpdateData(input: LeadUpdateInput, current: { status: stri
   if (input.assignedToId !== undefined) data.assignedToId = input.assignedToId;
   return data;
 }
-
-/** Keys hidden from the "form fields" UI but kept for admins' technical view. */
-export const TECHNICAL_KEYS = INTERNAL_PAYLOAD_KEYS;

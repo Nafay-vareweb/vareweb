@@ -14,10 +14,6 @@ export const LEAD_TYPE_META: Record<LeadTypeId, { label: string; formName: strin
   CAREER: { label: 'Career', formName: 'Job application', seriesVar: '--series-5' },
 };
 
-export function leadTypeLabel(type: string): string {
-  return LEAD_TYPE_META[type as LeadTypeId]?.label ?? type;
-}
-
 // Pipeline order matters: dashboards and the status chart read it as
 // "further along". 'won' is a legacy synonym of 'converted' that older
 // admin data may still carry — kept valid, grouped with converted in
@@ -45,10 +41,6 @@ export const CONVERTED_STATUSES: LeadStatusId[] = ['converted', 'won'];
 
 export function leadStatusLabel(status: string): string {
   return LEAD_STATUSES.find((s) => s.id === status)?.label ?? status.charAt(0).toUpperCase() + status.slice(1);
-}
-
-export function isLeadStatus(value: unknown): value is LeadStatusId {
-  return typeof value === 'string' && (LEAD_STATUS_IDS as string[]).includes(value);
 }
 
 // ── Payload fields ────────────────────────────────────────────────────
