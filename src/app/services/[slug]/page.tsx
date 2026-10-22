@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { servicesData } from './data';
 import ServiceDetailClient from './ServiceDetailClient';
 import { jsonLdScript } from '@/lib/jsonLd';
+import { BRAND_IMAGES } from '@/lib/brandImages';
 
 export function generateStaticParams() {
   return servicesData.map((s) => ({ slug: s.slug }));
@@ -35,7 +36,7 @@ export async function generateMetadata({
       siteName: 'Vareweb',
       images: [
         {
-          url: '/Vareweb-logo.png',
+          url: BRAND_IMAGES.ogImage,
           width: 1200,
           height: 630,
           alt: service.metaTitle,

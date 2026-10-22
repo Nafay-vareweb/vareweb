@@ -6,6 +6,7 @@ import { Rocket, X, ArrowRight, Tag } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { submitDiscountForm } from '@/lib/formHandlers';
+import { BRAND_IMAGES } from '@/lib/brandImages';
 
 interface AnimatedDiscountModalProps {
   isOpen?: boolean;
@@ -148,7 +149,7 @@ export default function AnimatedDiscountModal({
               {/* Left Side: Image / Visuals */}
               <div className="relative w-full lg:w-1/2 h-56 sm:h-70 lg:h-auto min-h-[220px] lg:min-h-0 bg-black overflow-hidden shrink-0">
                 <Image 
-                  src="/modal-discount.png"
+                  src={BRAND_IMAGES.discountModal}
                   alt="30% OFF Special Promotion"
                   fill
                   className="object-cover opacity-90 scale-105 hover:scale-100 transition-transform duration-700"

@@ -7,6 +7,7 @@ import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 
 import Navigation from '@/components/Navigation';
+import { BRAND_IMAGES } from '@/lib/brandImages';
 
 export default function NotFound() {
   const pageRef = useRef<HTMLDivElement>(null);
@@ -73,7 +74,7 @@ export default function NotFound() {
         <div className="skeleton-img mb-8 flex justify-center">
           <div className="relative w-[380px] h-[320px] sm:w-[320px] sm:h-[360px]">
             <Image
-              src="/404-skelly.webp"
+              src={BRAND_IMAGES.notFound}
               alt="Page not found skeleton illustration"
               fill
               priority

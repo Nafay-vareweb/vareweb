@@ -2,6 +2,7 @@ import path from "node:path";
 import type { NextConfig } from "next";
 import { OPTIMIZED_IMAGE_HOSTS } from "./src/lib/imageHosts";
 import { IFRAME_HOSTS } from "./src/lib/embedHosts";
+import { LEGACY_IMAGE_PATHS } from "./src/lib/brandImages";
 
 const isProd = process.env.NODE_ENV === "production";
 
@@ -105,6 +106,8 @@ const nextConfig: NextConfig = {
         destination: "/blogs/12-best-teamwork-tools-for-web-designers",
         permanent: true,
       },
+      // Brand images moved from /public to Cloudinary.
+      ...Object.entries(LEGACY_IMAGE_PATHS).map(([source, destination]) => ({ source, destination, permanent: true })),
     ];
   },
 
@@ -136,15 +139,6 @@ const nextConfig: NextConfig = {
           { key: "Cross-Origin-Resource-Policy", value: "cross-origin" },
           { key: "Access-Control-Allow-Origin", value: "*" },
           { key: "Access-Control-Allow-Methods", value: "GET, HEAD" },
-          { key: "X-Content-Type-Options", value: "nosniff" },
-        ],
-      },
-      // Static images in /public
-      {
-        source: "/(.+)\\.(png|jpg|jpeg|gif|webp|avif|svg|ico|bmp)",
-        headers: [
-          { key: "Cross-Origin-Resource-Policy", value: "cross-origin" },
-          { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
           { key: "X-Content-Type-Options", value: "nosniff" },
         ],
       },

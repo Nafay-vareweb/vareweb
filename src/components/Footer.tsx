@@ -10,6 +10,7 @@ import { Input } from '@/components/ui/input'
 import { toast } from 'sonner'
 import { submitNewsletterForm } from '@/lib/formHandlers'
 import { fbqTrack } from '@/lib/fbpixel'
+import { BRAND_IMAGES } from '@/lib/brandImages'
 
 export default function Footer() {
   const pathname = usePathname()
@@ -110,7 +111,7 @@ export default function Footer() {
           <div className="flex items-center gap-3">
             <a href="/">
               <Image
-                src="/hover-logo.png"
+                src={BRAND_IMAGES.hoverLogo}
                 alt="Vareweb"
                 width={60}
                 height={60}

@@ -14,6 +14,7 @@ import { services, serviceCategories } from '@/app/services/page';
 import { portfolioItems } from '@/app/portfolio/data';
 import { stats } from '@/app/portfolio/page';
 import VideoPopup from '@/components/VideoPopup';
+import { BRAND_IMAGES } from '@/lib/brandImages';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -430,7 +431,7 @@ export default function ClientPreviewPage() {
             {/* Icon: exits left on hover */}
             <div className="absolute inset-0 flex items-center transition-transform duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] group-hover:-translate-x-full">
               <Image
-                src="/hover-logo-dark.png"
+                src={BRAND_IMAGES.hoverLogoDark}
                 alt="Vareweb"
                 width={62}
                 height={62}
@@ -439,7 +440,7 @@ export default function ClientPreviewPage() {
                 priority
               />
               <Image
-                src="/hover-logo.png"
+                src={BRAND_IMAGES.hoverLogo}
                 alt="Vareweb"
                 width={62}
                 height={62}

@@ -13,6 +13,7 @@ import {
   Sun, Moon, RefreshCw, Palette, Code, Share2, Star, MessageSquare, Phone,
   type LucideIcon,
 } from 'lucide-react';
+import { BRAND_IMAGES } from '@/lib/brandImages';
 
 const serviceCategories = [
   { label: 'Web Design', services: [
@@ -257,13 +258,13 @@ export default function Navigation() {
               {/* Icon: exits left */}
               <div className="absolute inset-0 flex items-center transition-transform duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] group-hover:-translate-x-full">
                 <Image
-                  src="/hover-logo-dark.png"
+                  src={BRAND_IMAGES.hoverLogoDark}
                   alt="VareWeb" width={60} height={60}
                   style={{ width: 'auto', height: 'auto' }}
                   className=" dark:hidden" priority
                 />
                 <Image
-                  src="/hover-logo.png"
+                  src={BRAND_IMAGES.hoverLogo}
                   alt="VareWeb" width={60} height={60}
                   style={{ width: 'auto', height: 'auto' }}
                   className="object-cover hidden dark:block" priority

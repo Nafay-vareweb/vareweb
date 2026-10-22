@@ -26,6 +26,7 @@ import { cn } from '@/lib/utils';
 import { displaySerif } from '@/lib/fonts';
 import { safeRedirectPath } from '@/lib/safeRedirect';
 import { ConsoleSplash, beginConsoleSplash, endConsoleSplash, type SplashTicket } from '@/components/console/ConsoleSplash';
+import { BRAND_IMAGES } from '@/lib/brandImages';
 
 export type SignInArea = 'admin' | 'portal';
 
@@ -133,7 +134,7 @@ function BrandPanel({ copy }: { copy: AreaCopy }) {
 
       <div className="flex items-center justify-between gap-4">
         <span className="flex items-center gap-3">
-          <Image src="/hover-logo.png" alt="" width={723} height={508} className="h-7 w-auto" priority />
+          <Image src={BRAND_IMAGES.hoverLogo} alt="" width={723} height={508} className="h-7 w-auto" priority />
           <span className="h-6 w-px bg-white/20" aria-hidden />
           <span className="text-[17px] font-semibold tracking-tight">Vareweb</span>
         </span>

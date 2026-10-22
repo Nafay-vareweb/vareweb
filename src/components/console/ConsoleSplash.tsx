@@ -5,6 +5,7 @@ import { createPortal } from 'react-dom';
 import Image from 'next/image';
 import { cn } from '@/lib/utils';
 import { displaySerif } from '@/lib/fonts';
+import { BRAND_IMAGES } from '@/lib/brandImages';
 
 // Full-screen loading screen between signing in and the first dashboard
 // paint. The sign-in page shows it the moment the password is accepted and
@@ -206,7 +207,7 @@ export function ConsoleSplash({
             className="splash-pop relative grid size-[84px] place-items-center overflow-hidden rounded-[26px] bg-white/[0.07] shadow-[0_24px_60px_-18px_rgba(236,0,140,0.55),inset_0_1px_0_rgba(255,255,255,0.18)] ring-1 ring-white/15 backdrop-blur-md sm:size-24 sm:rounded-[30px]"
             style={at(0)}
           >
-            <Image src="/hover-logo.png" alt="" width={723} height={508} className="h-9 w-auto sm:h-10" priority />
+            <Image src={BRAND_IMAGES.hoverLogo} alt="" width={723} height={508} className="h-9 w-auto sm:h-10" priority />
             <span aria-hidden className="pointer-events-none absolute inset-0">
               <span
                 className="splash-shine absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/35 to-transparent"

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { portfolioItems } from '../data';
+import { BRAND_IMAGES } from '@/lib/brandImages';
 
 // Every case study is known at build time — prerender them all as static
 // pages instead of rendering each request on the server.
@@ -43,7 +44,7 @@ export async function generateMetadata({
       siteName: 'Vareweb',
       images: item.gallery && item.gallery.length > 0
         ? [{ url: item.gallery[0], width: 1200, height: 630, alt: item.title }]
-        : [{ url: '/Vareweb-logo.png', width: 1200, height: 630, alt: item.title }],
+        : [{ url: BRAND_IMAGES.ogImage, width: 1200, height: 630, alt: item.title }],
     },
     twitter: {
       card: 'summary_large_image',

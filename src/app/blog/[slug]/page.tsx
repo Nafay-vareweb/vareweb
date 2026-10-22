@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { getPublishedBlogBySlug, getAllPostSlugs } from '@/lib/blog';
 import BlogPostClient from '@/app/blog/BlogPostClient';
 import { jsonLdScript } from '@/lib/jsonLd';
+import { BRAND_IMAGES } from '@/lib/brandImages';
 
 export const revalidate = 300;
 export const dynamicParams = true;
@@ -110,7 +111,7 @@ export default async function BlogPostPage({
       '@type': 'Organization',
       '@id': 'https://vareweb.com/#organization',
       name: 'Vareweb',
-      logo: { '@type': 'ImageObject', url: 'https://vareweb.com/logo.png' },
+      logo: { '@type': 'ImageObject', url: BRAND_IMAGES.logo },
     },
     mainEntityOfPage: {
       '@type': 'WebPage',

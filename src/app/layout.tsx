@@ -12,6 +12,7 @@ import ChatWidget from "@/components/ChatWidget";
 import PromoBanner from "@/components/PromoBanner";
 import { getPublicBannerForRender } from "@/lib/server/promo/publicBanner";
 import { jsonLdScript } from "@/lib/jsonLd";
+import { BRAND_IMAGES } from "@/lib/brandImages";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -53,8 +54,8 @@ export const metadata: Metadata = {
   publisher: "Vareweb",
 
   icons: {
-    icon: "/hover-logo-dark.png",
-    apple: "/hover-logo-dark.png",
+    icon: BRAND_IMAGES.hoverLogoDark,
+    apple: BRAND_IMAGES.hoverLogoDark,
   },
 
   openGraph: {
@@ -66,7 +67,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     images: [
       {
-        url: "/Vareweb-logo.png",
+        url: BRAND_IMAGES.ogImage,
         width: 1200,
         height: 630,
         alt: "Vareweb Web Design, Digital Marketing and GoHighLevel Agency",
@@ -78,7 +79,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: metaTitle,
     description: metaDescription,
-    images: ["/Vareweb-logo.png"],
+    images: [BRAND_IMAGES.ogImage],
   },
 
   robots: {
@@ -108,12 +109,12 @@ const organizationSchema = {
 
   logo: {
     "@type": "ImageObject",
-    url: "https://vareweb.com/logo.png",
+    url: BRAND_IMAGES.logo,
     width: 512,
     height: 512,
   },
 
-  image: "https://vareweb.com/Vareweb-logo.png",
+  image: BRAND_IMAGES.ogImage,
 
   description: metaDescription,
 

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import BlogListingClient from '@/app/blog/BlogListingClient';
 import { getPublishedBlogSummaries } from '@/lib/blog';
+import { BRAND_IMAGES } from '@/lib/brandImages';
 
 // Without this the listing page is fully static (built once, cached forever)
 // while the admin API's revalidatePath calls cover instant updates on
@@ -24,7 +25,7 @@ export const metadata: Metadata = {
     siteName: 'Vareweb',
     images: [
       {
-        url: '/Vareweb-logo.png',
+        url: BRAND_IMAGES.ogImage,
         width: 1200,
         height: 630,
         alt: 'Vareweb Blog - Digital Insights',

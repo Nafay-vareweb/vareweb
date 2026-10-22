@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { BRAND_IMAGES } from '@/lib/brandImages';
 
 export const metadata: Metadata = {
   title: { absolute: 'Contact Vareweb - Free Consultation | Dallas Web Design Agency' },
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
     siteName: 'Vareweb',
     images: [
       {
-        url: '/Vareweb-logo.png',
+        url: BRAND_IMAGES.ogImage,
         width: 1200,
         height: 630,
         alt: 'Contact Vareweb',

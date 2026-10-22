@@ -1,4 +1,5 @@
 import { emailConfigured, getTransport, headerSafe, primaryAlertEmail, senderMailbox } from '@/lib/server/email/transport';
+import { BRAND_IMAGES } from '@/lib/brandImages';
 
 // Direct (non-queued) sender, kept for the client-portal notifications in
 // src/lib/server/clientNotify.ts and as the last-resort path in
@@ -119,7 +120,7 @@ export const generateEmailHTML = (title: string, content: string) => `
 <body>
   <div class="container">
     <div class="header">
-      <img src="${process.env.NEXT_PUBLIC_APP_URL || 'https://vareweb.com'}/hover-logo.png" alt="VareWeb" style="max-height: 50px; width: auto;" />
+      <img src="${BRAND_IMAGES.hoverLogo}" alt="VareWeb" style="max-height: 50px; width: auto;" />
     </div>
     <div class="content">
       <h2 class="title">${title}</h2>
