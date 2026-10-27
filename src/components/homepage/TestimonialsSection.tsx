@@ -61,8 +61,52 @@ export const reviews = [
     avatarText: 'text-white',
     timeAgo: '10 months ago',
     rating: 5,
+    text: 'Vareweb definitely delivered. I was very skeptical at first, but Jermey gave me one of the most patient and understanding designer named Daniel...',
+    fullText: 'Vareweb definitely delivered. I was very skeptical at first, but Jermey gave me one of the most patient and understanding designer named Daniel. One of the top designers in my opinion. He did a wonderful job. We used several of their services, logo, website design. Let this place be your go to if your looking for a website design. I was shocked when Daniel over exceeded my expectations. My husband and I will continue to use more of their services.',
+  },
+
+   {
+    name: 'Cooperoutdooradventures',
+    initial: 'C',
+    avatarBg: 'bg-blue-600',
+    avatarText: 'text-white',
+    timeAgo: '10 months ago',
+    rating: 5,
     text: 'The results speak for themselves. Our conversions increased by 300% after the redesign. Best investment we have made for our digital...',
     fullText: 'The results speak for themselves. Our conversions increased by 300% after the redesign. Best investment we have made for our digital presence. The team was professional, responsive, and genuinely cared about our success throughout the entire process.',
+  },
+
+  {
+    name: 'Veronica',
+    initial: 'VE',
+    avatarBg: 'bg-yellow-600',
+    avatarText: 'text-white',
+    timeAgo: '2 weeks ago',
+    rating: 5,
+    text: 'Took their seo services for our real estate website, it’s been 3rd month and we are receiving a good number of organic leads now...',
+    fullText: 'Took their seo services for our real estate website, it’s been 3rd month and we are receiving a good number of organic leads now. Their team is highly supportive and understanding.',
+  },
+
+   {
+    name: 'Priyanka',
+    initial: 'PR',
+    avatarBg: 'bg-purple-600',
+    avatarText: 'text-white',
+    timeAgo: '3 weeks ago',
+    rating: 5,
+    text: 'Nothing to complain about. Their SEO team is really helpful and expert, specially their SEO manager...',
+    fullText: 'Nothing to complain about. Their SEO team is really helpful and expert, specially their SEO manager, who was always there to help us, its been 6 months, and we still are in contract with them. Overall we are really satisfied with the results.',
+  },
+
+   {
+    name: 'Kelly Peel Garner',
+    initial: 'KG',
+    avatarBg: 'bg-pink-600',
+    avatarText: 'text-white',
+    timeAgo: '3 weeks ago',
+    rating: 5,
+    text: 'I cannot tell you valuable my team has been...',
+    fullText: 'I cannot tell you valuable my team has been. Minhaj especially has been such an asset to my business. I am not tech savvy to say the least. They brought me and my business into the tech world and my business is exploding! Best business decision I have made!',
   },
 ];
 

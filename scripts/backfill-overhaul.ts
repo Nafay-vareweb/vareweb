@@ -1,9 +1,10 @@
 // One-time (idempotent) data backfill for the dashboard/notifications/leads/
 // blog overhaul. Safe to run any number of times. Run AFTER `npm run db:push`:
 //
-//   npm run backfill               # notifications + lead search text
-//   npm run backfill -- --images   # also record existing blog image sizes
-//   npm run backfill -- --dry-run  # report only, change nothing
+//   npm run backfill                 # notifications + lead search text
+//   npm run backfill -- --images     # also record existing blog image sizes
+//   npm run backfill:newsletter      # also migrate existing NEWSLETTER leads to subscribers
+//   npm run backfill -- --dry-run    # report only, change nothing
 //
 // The notification repair also runs automatically (per employee on their
 // first bell load, and nightly), so this script is a convenience, not a
@@ -13,9 +14,11 @@ import sharp from 'sharp';
 import { prisma } from '@/lib/prisma';
 import { reconcileLegacyAnnouncementNotifications } from '@/lib/server/notifications';
 import { buildSearchText } from '@/lib/server/leads';
+import { generateNewsletterToken } from '@/lib/server/newsletter/tokens';
 
 const DRY_RUN = process.argv.includes('--dry-run');
 const WITH_IMAGES = process.argv.includes('--images');
+const WITH_NEWSLETTER = process.argv.includes('--newsletter');
 
 async function notifications() {
   const legacy = await prisma.notification.count({ where: { type: 'ANNOUNCEMENT', announcementId: null } });
@@ -67,11 +70,65 @@ async function imageSizes() {
   console.log(`  recorded sizes for ${ok} of ${posts.length}`);
 }
 
+// One-time migration: every pre-existing NEWSLETTER lead becomes a
+// NewsletterSubscriber enrolled straight onto the ongoing cadence — they
+// already subscribed once (and got the old auto-reply), so they skip both
+// double opt-in and the 7-day welcome series. Earliest lead per email wins;
+// an address that already has a subscriber row is left untouched, so this
+// is safe to run again after new signups have come in.
+async function newsletterSubscribers() {
+  if (!WITH_NEWSLETTER) {
+    console.log('Pre-existing newsletter leads not migrated (pass --newsletter to migrate them to NewsletterSubscriber).');
+    return;
+  }
+  const leads = await prisma.lead.findMany({
+    where: { type: 'NEWSLETTER', email: { not: null } },
+    select: { id: true, email: true, name: true, createdAt: true },
+    orderBy: { createdAt: 'asc' },
+  });
+  const seen = new Set<string>();
+  let created = 0;
+  let skipped = 0;
+  for (const lead of leads) {
+    const email = lead.email!.trim().toLowerCase();
+    if (!email || seen.has(email)) {
+      skipped++;
+      continue;
+    }
+    seen.add(email);
+    if (await prisma.newsletterSubscriber.findUnique({ where: { email }, select: { id: true } })) {
+      skipped++;
+      continue;
+    }
+    if (DRY_RUN) {
+      created++;
+      continue;
+    }
+    await prisma.newsletterSubscriber.create({
+      data: {
+        email,
+        name: lead.name ?? null,
+        leadId: lead.id,
+        status: 'ACTIVE',
+        stage: 'ONGOING',
+        welcomeDay: 7,
+        nextSendAt: null,
+        confirmedAt: lead.createdAt,
+        unsubscribeToken: generateNewsletterToken(),
+        source: 'BACKFILL',
+      },
+    });
+    created++;
+  }
+  console.log(`NEWSLETTER leads: ${leads.length} -> migrated ${created}, skipped ${skipped} (already had a subscriber row or duplicate email)`);
+}
+
 async function main() {
   console.log(`--- Vareweb backfill${DRY_RUN ? ' (dry run)' : ''} ---`);
   await notifications();
   await leadSearchText();
   await imageSizes();
+  await newsletterSubscribers();
   console.log('Done.');
 }
 

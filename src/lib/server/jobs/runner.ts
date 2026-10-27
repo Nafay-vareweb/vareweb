@@ -3,6 +3,7 @@ import type { Prisma } from '@/generated/prisma/client';
 import { acquireJobLock, releaseJobLock } from '@/lib/server/jobs/lock';
 import { processEmailQueue, purgeOldEmailBodies } from '@/lib/server/email/outbox';
 import { runPromoScheduler } from '@/lib/server/promo/automation';
+import { runNewsletterSequencer } from '@/lib/server/newsletter/automation';
 import { purgeDeletedNotifications, reconcileLegacyAnnouncementNotifications } from '@/lib/server/notifications';
 import { purgeExpiredRateLimits } from '@/lib/server/rateLimit';
 
@@ -39,6 +40,14 @@ export const JOBS: JobDefinition[] = [
     lockTtlMs: 10 * MINUTE,
     record: true,
     run: () => runPromoScheduler(),
+  },
+  {
+    name: 'newsletter.sequencer',
+    description: 'Advances the welcome series and sends the next ongoing-cadence issue',
+    intervalMs: MINUTE,
+    lockTtlMs: 5 * MINUTE,
+    record: true,
+    run: () => runNewsletterSequencer(),
   },
   {
     name: 'maintenance',

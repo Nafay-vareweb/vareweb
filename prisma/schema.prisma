@@ -13,33 +13,33 @@ datasource db {
 }
 
 model AdminUser {
-  id           String   @id @default(cuid())
-  email        String   @unique
-  passwordHash String
-  name         String
+  id                  String    @id @default(cuid())
+  email               String    @unique
+  passwordHash        String
+  name                String
   // Admin notification center "read" watermark — everything (new leads,
   // pending leave requests, failed emails) created after this counts as
   // unread. Server-side so it survives logout/login and other browsers.
   notificationsSeenAt DateTime?
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
 }
 
 model Author {
-  id        String     @id @default(cuid())
-  name      String
-  slug      String     @unique
-  avatarUrl String?
-  bio       String?    @db.Text
-  email     String?
-  linkedin  String?
-  twitter   String?
-  website   String?
-  github    String?
+  id               String     @id @default(cuid())
+  name             String
+  slug             String     @unique
+  avatarUrl        String?
+  bio              String?    @db.Text
+  email            String?
+  linkedin         String?
+  twitter          String?
+  website          String?
+  github           String?
   googleScholarUrl String?
-  posts     BlogPost[]
-  createdAt DateTime   @default(now())
-  updatedAt DateTime   @updatedAt
+  posts            BlogPost[]
+  createdAt        DateTime   @default(now())
+  updatedAt        DateTime   @updatedAt
 }
 
 enum PostStatus {
@@ -48,32 +48,32 @@ enum PostStatus {
 }
 
 model BlogPost {
-  id              String     @id @default(cuid())
-  slug            String     @unique
-  title           String
-  excerpt         String?    @db.Text
+  id                      String     @id @default(cuid())
+  slug                    String     @unique
+  title                   String
+  excerpt                 String?    @db.Text
   // Ordered block array (see src/lib/blocks/types.ts) — source of truth for content
-  content         Json
-  featuredImage   String?
+  content                 Json
+  featuredImage           String?
   // Screen-reader description of featuredImage, also shown as the visible
   // caption under it on the post page. Ignored when featuredImageDecorative.
-  featuredImageAlt        String?  @db.Text
+  featuredImageAlt        String?    @db.Text
   // Purely decorative image: rendered with alt="" and no caption.
-  featuredImageDecorative Boolean  @default(false)
+  featuredImageDecorative Boolean    @default(false)
   // Intrinsic size as reported by Cloudinary at upload — lets the post page
   // reserve the image's real aspect ratio (no crop, no layout shift).
   featuredImageWidth      Int?
   featuredImageHeight     Int?
-  category        String?
-  tags            String?
-  status          PostStatus @default(DRAFT)
-  metaTitle       String?
-  metaDescription String?
-  authorId        String?
-  author          Author?    @relation(fields: [authorId], references: [id], onDelete: SetNull)
-  publishedAt     DateTime?
-  createdAt       DateTime   @default(now())
-  updatedAt       DateTime   @updatedAt
+  category                String?
+  tags                    String?
+  status                  PostStatus @default(DRAFT)
+  metaTitle               String?
+  metaDescription         String?
+  authorId                String?
+  author                  Author?    @relation(fields: [authorId], references: [id], onDelete: SetNull)
+  publishedAt             DateTime?
+  createdAt               DateTime   @default(now())
+  updatedAt               DateTime   @updatedAt
 
   @@index([authorId])
   @@index([status, publishedAt])
@@ -88,37 +88,38 @@ enum LeadType {
 }
 
 model Lead {
-  id        String   @id @default(cuid())
-  type      LeadType
-  name      String?
-  email     String?
-  phone     String?
-  payload   Json
-  ghlSynced Boolean  @default(false)
+  id              String    @id @default(cuid())
+  type            LeadType
+  name            String?
+  email           String?
+  phone           String?
+  payload         Json
+  ghlSynced       Boolean   @default(false)
   // Internal team notification email accepted by the SMTP server. The
   // submitter's own confirmation email is tracked per-message in EmailLog.
-  emailSent Boolean  @default(false)
+  emailSent       Boolean   @default(false)
   // See LEAD_STATUSES in src/lib/leads.ts.
-  status    String   @default("new")
+  status          String    @default("new")
   statusChangedAt DateTime?
   // Owning employee. Null = unassigned (any Leads-role employee may claim it).
-  assignedToId String?
-  assignedTo   Employee? @relation("LeadAssignee", fields: [assignedToId], references: [id], onDelete: SetNull)
-  followUpAt   DateTime?
+  assignedToId    String?
+  assignedTo      Employee? @relation("LeadAssignee", fields: [assignedToId], references: [id], onDelete: SetNull)
+  followUpAt      DateTime?
   // Internal notes — never sent to the lead.
-  notes        String?  @db.Text
+  notes           String?   @db.Text
   // Lowercased name/email/phone/company/message, so search works without
   // LIKE against the utf8mb4_bin JSON payload column.
-  searchText   String?  @db.Text
+  searchText      String?   @db.Text
   // Duplicate-submission guard: sha256 of the submitted fields + a 10-minute
   // time bucket. The unique pair makes a double-submit (double click, client
   // retry, replayed request) a no-op instead of a second lead + second email.
-  dedupeHash   String?
-  dedupeBucket Int?
-  createdAt DateTime @default(now())
-  updatedAt DateTime @default(now()) @updatedAt
+  dedupeHash      String?
+  dedupeBucket    Int?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @default(now()) @updatedAt
 
-  emailLogs EmailLog[]
+  emailLogs               EmailLog[]
+  newsletterSubscriptions NewsletterSubscriber[]
 
   @@unique([dedupeHash, dedupeBucket])
   @@index([type, createdAt])
@@ -174,15 +175,15 @@ model Employee {
   salarySheets      SalarySheet[]
   notifications     Notification[]
   dailyReports      DailyReport[]
-  assignedLeads     Lead[]         @relation("LeadAssignee")
+  assignedLeads     Lead[]             @relation("LeadAssignee")
   // Admin-set, per-hour pay rate. Used only when salaryType is HOURLY; blank
   // = payroll can't be generated for this employee yet.
-  hourlyRate        Decimal?       @db.Decimal(10, 2)
+  hourlyRate        Decimal?           @db.Decimal(10, 2)
   // HOURLY (default): payroll computed from hours worked x hourlyRate.
   // FIXED: payroll gross is the flat fixedSalary amount for the period,
   // regardless of hours (minus any deductions, same as HOURLY).
-  salaryType        SalaryType     @default(HOURLY)
-  fixedSalary       Decimal?       @db.Decimal(10, 2)
+  salaryType        SalaryType         @default(HOURLY)
+  fixedSalary       Decimal?           @db.Decimal(10, 2)
   // Admin-set PKT hour (0-23) this employee's shift starts. Null = site
   // default (8pm). Shift duration is a fixed 9h for everyone — only the
   // start moves. See src/lib/server/attendance.ts.
@@ -191,7 +192,7 @@ model Employee {
   // employee. MySQL has no native array column, so this stays Json (same
   // pattern as SalarySheet.deductionBreakdown). Gates which portal sections
   // (Leads, Blogs) an employee sees.
-  roles             Json           @default("[]")
+  roles             Json               @default("[]")
 
   @@index([status])
 }
@@ -207,9 +208,9 @@ enum AttendanceStatus {
 }
 
 model AttendanceRecord {
-  id         String            @id @default(cuid())
-  employeeId String
-  employee   Employee          @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+  id              String           @id @default(cuid())
+  employeeId      String
+  employee        Employee         @relation(fields: [employeeId], references: [id], onDelete: Cascade)
   // Calendar date the shift STARTED, decided at check-in — the shift crosses
   // midnight so this anchors it; checkout must never try to recompute this.
   // Multiple records can share a shiftDate: a night-shift employee may
@@ -295,33 +296,33 @@ enum SalarySheetStatus {
 }
 
 model SalarySheet {
-  id         String   @id @default(cuid())
-  employeeId String
-  employee   Employee @relation(fields: [employeeId], references: [id], onDelete: Cascade)
-  periodStart DateTime @db.Date
-  periodEnd   DateTime @db.Date
+  id                 String            @id @default(cuid())
+  employeeId         String
+  employee           Employee          @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+  periodStart        DateTime          @db.Date
+  periodEnd          DateTime          @db.Date
   // Snapshotted from Employee.salaryType/hourlyRate/fixedSalary at generation
   // time, so a later mode switch or rate change never rewrites an
   // already-generated sheet. hourlyRate/fixedSalary: exactly one is set,
   // matching salaryType.
-  salaryType  SalaryType @default(HOURLY)
-  hourlyRate  Decimal?  @db.Decimal(10, 2)
-  fixedSalary Decimal?  @db.Decimal(10, 2)
-  totalHours  Decimal  @db.Decimal(10, 2)
-  grossAmount Decimal  @db.Decimal(10, 2)
-  deductionAmount Decimal @default(0) @db.Decimal(10, 2)
+  salaryType         SalaryType        @default(HOURLY)
+  hourlyRate         Decimal?          @db.Decimal(10, 2)
+  fixedSalary        Decimal?          @db.Decimal(10, 2)
+  totalHours         Decimal           @db.Decimal(10, 2)
+  grossAmount        Decimal           @db.Decimal(10, 2)
+  deductionAmount    Decimal           @default(0) @db.Decimal(10, 2)
   // Snapshot of every deduction that fed deductionAmount, plus any manual
   // line an admin appends while still DRAFT: [{ date, reason, amount }, ...]
   // — same Json-snapshot approach BlogPost.content already uses.
   deductionBreakdown Json
   // Defaults to grossAmount - deductionAmount at generation, but admin can
   // override before finalizing.
-  netAmount   Decimal  @db.Decimal(10, 2)
-  status      SalarySheetStatus @default(DRAFT)
-  generatedAt DateTime @default(now())
-  finalizedAt DateTime?
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  netAmount          Decimal           @db.Decimal(10, 2)
+  status             SalarySheetStatus @default(DRAFT)
+  generatedAt        DateTime          @default(now())
+  finalizedAt        DateTime?
+  createdAt          DateTime          @default(now())
+  updatedAt          DateTime          @updatedAt
 
   @@unique([employeeId, periodStart, periodEnd])
   @@index([employeeId])
@@ -350,16 +351,16 @@ model DailyReport {
 // ── Notifications, announcements, audit log ──────────────────
 
 model Notification {
-  id         String   @id @default(cuid())
-  employeeId String
-  employee   Employee @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+  id             String        @id @default(cuid())
+  employeeId     String
+  employee       Employee      @relation(fields: [employeeId], references: [id], onDelete: Cascade)
   // 'LEAVE_DECIDED' | 'ATTENDANCE_CORRECTED' | 'ANNOUNCEMENT'
-  type       String
-  title      String
-  body       String   @db.Text
-  link       String?
-  isRead     Boolean  @default(false)
-  readAt     DateTime?
+  type           String
+  title          String
+  body           String        @db.Text
+  link           String?
+  isRead         Boolean       @default(false)
+  readAt         DateTime?
   // The announcement this notification was fanned out from. The FK cascade
   // is what guarantees deleting an announcement also removes it from every
   // employee's bell — before this link existed, those rows were orphaned
@@ -368,11 +369,11 @@ model Notification {
   announcement   Announcement? @relation(fields: [announcementId], references: [id], onDelete: Cascade)
   // Per-recipient idempotency key (e.g. "announcement:<id>"): a retried or
   // double-fired fan-out hits the unique index instead of duplicating.
-  dedupeKey  String?
+  dedupeKey      String?
   // Employee dismissed it. Soft so "Undo" can restore it; every read path
   // filters deletedAt: null, and the maintenance job purges after 30 days.
-  deletedAt  DateTime?
-  createdAt  DateTime @default(now())
+  deletedAt      DateTime?
+  createdAt      DateTime      @default(now())
 
   @@unique([employeeId, dedupeKey])
   @@index([employeeId, isRead])
@@ -432,7 +433,7 @@ model PromoBanner {
   startDate     DateTime?
   endDate       DateTime?
   priority      Int              @default(0)
-  createdByType String           // 'ADMIN' | 'EMPLOYEE' | 'SYSTEM'
+  createdByType String // 'ADMIN' | 'EMPLOYEE' | 'SYSTEM'
   createdById   String
   // Snapshotted so the entry still reads correctly if the author is later deleted.
   createdByName String
@@ -529,11 +530,11 @@ model ClientProject {
 
   // ── Operational (client-editable) ──
   existingWebsite   String?
-  socialLinks       Json    @default("{}")
-  referenceWebsites String? @db.Text
+  socialLinks       Json          @default("{}")
+  referenceWebsites String?       @db.Text
   timeline          String?
   budgetRange       String?
-  additionalNotes   String? @db.Text
+  additionalNotes   String?       @db.Text
   status            ProjectStatus @default(DISCOVERY)
 
   createdAt DateTime @default(now())
@@ -566,14 +567,14 @@ model ClientPage {
 // content is written first, then the section's image/video (via ClientFile.sectionId)
 // renders below it, matching how the client actually wants to hand over content.
 model ClientPageSection {
-  id        String   @id @default(cuid())
+  id        String     @id @default(cuid())
   pageId    String
   page      ClientPage @relation(fields: [pageId], references: [id], onDelete: Cascade)
-  order     Int      @default(0)
+  order     Int        @default(0)
   label     String
-  content   String?  @db.Text
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  content   String?    @db.Text
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
 
   files ClientFile[]
 
@@ -584,16 +585,16 @@ model ClientPageSection {
 // Client can no longer only read — see ClientUpdateReply below, which lets
 // all three sides reply, forming a real thread under each update.
 model ClientUpdate {
-  id         String   @id @default(cuid())
-  clientId   String
-  client     Client   @relation(fields: [clientId], references: [id], onDelete: Cascade)
-  actorType  String   // 'ADMIN' | 'EMPLOYEE'
-  actorId    String
+  id        String   @id @default(cuid())
+  clientId  String
+  client    Client   @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  actorType String // 'ADMIN' | 'EMPLOYEE'
+  actorId   String
   // Snapshotted so the entry still reads correctly if the author is later deleted.
-  actorName  String
-  title      String
-  message    String   @db.Text
-  createdAt  DateTime @default(now())
+  actorName String
+  title     String
+  message   String   @db.Text
+  createdAt DateTime @default(now())
 
   replies ClientUpdateReply[]
 
@@ -606,7 +607,7 @@ model ClientUpdateReply {
   id        String       @id @default(cuid())
   updateId  String
   update    ClientUpdate @relation(fields: [updateId], references: [id], onDelete: Cascade)
-  actorType String       // 'ADMIN' | 'EMPLOYEE' | 'CLIENT'
+  actorType String // 'ADMIN' | 'EMPLOYEE' | 'CLIENT'
   actorId   String
   actorName String
   message   String       @db.Text
@@ -630,7 +631,7 @@ model ClientCredential {
   username          String?
   passwordEncrypted String?  @db.Text
   notes             String?  @db.Text
-  addedBy           String   // 'ADMIN' | 'CLIENT'
+  addedBy           String // 'ADMIN' | 'CLIENT'
   createdAt         DateTime @default(now())
   updatedAt         DateTime @updatedAt
 
@@ -649,10 +650,10 @@ model ClientActivity {
   id        String   @id @default(cuid())
   clientId  String
   client    Client   @relation(fields: [clientId], references: [id], onDelete: Cascade)
-  actorType String   // 'CLIENT' | 'EMPLOYEE'
+  actorType String // 'CLIENT' | 'EMPLOYEE'
   actorId   String
   actorName String
-  action    String   // e.g. 'page.created', 'section.updated', 'file.uploaded', 'credential.filled', 'update.posted', 'update.replied'
+  action    String // e.g. 'page.created', 'section.updated', 'file.uploaded', 'credential.filled', 'update.posted', 'update.replied'
   detail    String?  @db.Text
   createdAt DateTime @default(now())
 
@@ -670,9 +671,9 @@ enum FileKind {
 // Uploads from either side — client-provided assets/content, or deliverables
 // uploaded back by Admin/Employee. See src/lib/server/clientFiles.ts.
 model ClientFile {
-  id             String      @id @default(cuid())
+  id             String             @id @default(cuid())
   clientId       String
-  client         Client      @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  client         Client             @relation(fields: [clientId], references: [id], onDelete: Cascade)
   // Optional — set when uploaded from a specific ClientPage (general, not
   // tied to one section) or a specific ClientPageSection (content's image/
   // video). Null on both = general file, unscoped. onDelete: SetNull so
@@ -682,7 +683,7 @@ model ClientFile {
   page           ClientPage?        @relation(fields: [pageId], references: [id], onDelete: SetNull)
   sectionId      String?
   section        ClientPageSection? @relation(fields: [sectionId], references: [id], onDelete: SetNull)
-  uploadedByType String             // 'CLIENT' | 'ADMIN' | 'EMPLOYEE'
+  uploadedByType String // 'CLIENT' | 'ADMIN' | 'EMPLOYEE'
   uploadedById   String?
   uploadedByName String
   fileName       String
@@ -721,36 +722,131 @@ model EmailTemplate {
 // PENDING -> SENDING -> ACCEPTED | RETRY | FAILED | SKIPPED. "ACCEPTED" means
 // the SMTP server took the message — not that it reached the inbox.
 model EmailLog {
-  id                String    @id @default(cuid())
-  kind              String // 'AUTO_REPLY' | 'INTERNAL' | 'TEST'
-  templateKey       String?
-  leadId            String?
-  lead              Lead?     @relation(fields: [leadId], references: [id], onDelete: SetNull)
-  toAddress         String
-  toName            String?
-  replyTo           String?
-  subject           String    @db.Text
-  html              String    @db.LongText
-  text              String    @db.LongText
-  status            String    @default("PENDING")
-  attempts          Int       @default(0)
-  maxAttempts       Int       @default(3)
-  nextAttemptAt     DateTime?
+  id                     String                @id @default(cuid())
+  kind                   String // 'AUTO_REPLY' | 'INTERNAL' | 'TEST' | 'NEWSLETTER'
+  templateKey            String?
+  leadId                 String?
+  lead                   Lead?                 @relation(fields: [leadId], references: [id], onDelete: SetNull)
+  newsletterSubscriberId String?
+  newsletterSubscriber   NewsletterSubscriber? @relation(fields: [newsletterSubscriberId], references: [id], onDelete: SetNull)
+  toAddress              String
+  toName                 String?
+  replyTo                String?
+  subject                String                @db.Text
+  html                   String                @db.LongText
+  text                   String                @db.LongText
+  // Per-message header overrides (e.g. List-Unsubscribe/List-Unsubscribe-Post
+  // for NEWSLETTER kind) — null for every other kind, no behavior change.
+  headers                Json?
+  status                 String                @default("PENDING")
+  attempts               Int                   @default(0)
+  maxAttempts            Int                   @default(3)
+  nextAttemptAt          DateTime?
   // Claim lease — a row is only ever sent by whoever set this.
-  lockedUntil       DateTime?
-  providerMessageId String?
-  providerResponse  String?   @db.Text
-  lastError         String?   @db.Text
-  acceptedAt        DateTime?
+  lockedUntil            DateTime?
+  providerMessageId      String?
+  providerResponse       String?               @db.Text
+  lastError              String?               @db.Text
+  acceptedAt             DateTime?
   // e.g. "lead:<id>:auto" — one message per lead per purpose, ever.
-  dedupeKey         String?   @unique
-  createdAt         DateTime  @default(now())
-  updatedAt         DateTime  @updatedAt
+  dedupeKey              String?               @unique
+  createdAt              DateTime              @default(now())
+  updatedAt              DateTime              @updatedAt
 
   @@index([status, nextAttemptAt])
   @@index([leadId])
+  @@index([newsletterSubscriberId])
   @@index([kind, createdAt])
   @@index([createdAt])
+}
+
+// ── Newsletter drip automation ──────────────────────────────────
+
+enum NewsletterSubscriberStatus {
+  PENDING_CONFIRM
+  ACTIVE
+  UNSUBSCRIBED
+}
+
+enum NewsletterStage {
+  WELCOME
+  ONGOING
+}
+
+// One row per ever-subscribed email. Re-subscribing after unsubscribing
+// flips the SAME row back to PENDING_CONFIRM (fresh confirmToken) rather
+// than creating a duplicate — unsubscribeToken is kept stable so an old
+// List-Unsubscribe link already sitting in a mailbox stays valid.
+model NewsletterSubscriber {
+  id                    String                     @id @default(cuid())
+  email                 String                     @unique
+  name                  String?
+  leadId                String?
+  lead                  Lead?                      @relation(fields: [leadId], references: [id], onDelete: SetNull)
+  status                NewsletterSubscriberStatus @default(PENDING_CONFIRM)
+  stage                 NewsletterStage            @default(WELCOME)
+  // Last welcome-series day successfully processed (0 = none yet; day 1
+  // fires at confirmation time, days 2-7 at the configured hour/zone).
+  welcomeDay            Int                        @default(0)
+  // When the sequencer job should next act on this subscriber. Null once
+  // stage=ONGOING — ongoing sends are driven by NewsletterIssue instead.
+  nextSendAt            DateTime?
+  confirmToken          String?                    @unique
+  confirmTokenExpiresAt DateTime?
+  confirmedAt           DateTime?
+  unsubscribeToken      String                     @unique
+  unsubscribedAt        DateTime?
+  // 'SIGNUP' | 'BACKFILL'
+  source                String
+  createdAt             DateTime                   @default(now())
+  updatedAt             DateTime                   @updatedAt
+
+  emailLogs EmailLog[]
+
+  @@index([status, stage, nextSendAt])
+  @@index([leadId])
+}
+
+// The 7 fixed welcome-day templates. Seeded once with the written copy;
+// a Newsletter-role admin/employee can edit wording or disable a day — a
+// disabled day still advances the pointer so later days stay on schedule.
+model NewsletterStep {
+  day           Int      @id // 1-7
+  enabled       Boolean  @default(true)
+  subject       String   @db.Text
+  preheader     String?  @db.Text
+  heading       String   @db.Text
+  body          String   @db.Text
+  ctaLabel      String?
+  ctaUrl        String?  @db.Text
+  updatedByName String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+// Admin/employee-authored ongoing-cadence content queue. The sequencer job
+// always picks the lowest `order` among isReady && unsent rows.
+model NewsletterIssue {
+  id             String    @id @default(cuid())
+  order          Int       @default(0)
+  // Short internal label (e.g. from the topic bank) — never shown to subscribers.
+  topic          String?
+  isReady        Boolean   @default(false)
+  subject        String    @db.Text
+  preheader      String?   @db.Text
+  heading        String    @db.Text
+  body           String    @db.Text
+  ctaLabel       String?
+  ctaUrl         String?   @db.Text
+  createdByType  String // 'ADMIN' | 'EMPLOYEE'
+  createdById    String
+  createdByName  String
+  sentAt         DateTime?
+  recipientCount Int?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  @@index([isReady, sentAt, order])
 }
 
 // Small key/value store for admin-editable configuration (email sender &
@@ -805,11 +901,11 @@ model JobRun {
 // src/lib/server/auditLog.ts.
 model AuditLog {
   id         String   @id @default(cuid())
-  actorType  String   // 'ADMIN' | 'EMPLOYEE'
+  actorType  String // 'ADMIN' | 'EMPLOYEE'
   actorId    String
   // Snapshotted so the log still reads correctly if the actor is later deleted.
   actorName  String
-  action     String   // e.g. 'leave.approved', 'auth.signed_in', 'employee.created'
+  action     String // e.g. 'leave.approved', 'auth.signed_in', 'employee.created'
   targetType String?
   targetId   String?
   detail     Json?

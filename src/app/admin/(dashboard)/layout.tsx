@@ -18,6 +18,7 @@ import {
   Activity,
   PartyPopper,
   MailCheck,
+  Mail,
 } from 'lucide-react';
 import { ConsoleShell, type ConsoleNavSection } from '@/components/console/ConsoleShell';
 import { NotificationCenter } from '@/components/console/NotificationCenter';
@@ -57,6 +58,7 @@ export default function AdminDashboardLayout({ children }: { children: React.Rea
           { href: '/admin/client-activity', label: 'Client Activity', icon: Activity },
           { href: '/admin/promo-banners', label: 'Promo Banners', icon: PartyPopper },
           { href: '/admin/email-templates', label: 'Automated Emails', icon: MailCheck },
+          { href: '/admin/newsletter', label: 'Newsletter', icon: Mail },
         ],
       },
       {

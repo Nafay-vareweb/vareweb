@@ -65,10 +65,23 @@ export const dashboardSettingsSchema = z.object({
 
 export type DashboardSettings = z.infer<typeof dashboardSettingsSchema>;
 
+export const newsletterAutomationSchema = z.object({
+  /** Off until an admin turns it on — gates both the welcome-series job and the ongoing broadcast, never the transactional confirm/day-1 email. */
+  enabled: z.boolean().default(false),
+  timeZone: z.enum(US_TIME_ZONE_IDS).default('America/Chicago'),
+  /** Local hour (0-23) welcome-series days and the ongoing broadcast go out at. */
+  sendHour: z.number().int().min(0).max(23).default(10),
+  /** Weekdays the ongoing (post-welcome-series) broadcast fires on, 0=Sunday..6=Saturday. */
+  broadcastDays: z.array(z.number().int().min(0).max(6)).default([2, 4]),
+});
+
+export type NewsletterAutomationSettings = z.infer<typeof newsletterAutomationSchema>;
+
 const SETTINGS = {
   email: emailSettingsSchema,
   'promo.automation': promoAutomationSchema,
   dashboard: dashboardSettingsSchema,
+  'newsletter.automation': newsletterAutomationSchema,
 } as const;
 
 export type SettingKey = keyof typeof SETTINGS;

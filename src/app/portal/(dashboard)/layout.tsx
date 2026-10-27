@@ -15,11 +15,12 @@ import {
   Building2,
   PartyPopper,
   MailCheck,
+  Mail,
 } from 'lucide-react';
 import { ConsoleShell, type ConsoleNavItem, type ConsoleNavSection } from '@/components/console/ConsoleShell';
 import { NotificationCenter } from '@/components/console/NotificationCenter';
 import { useEmployeeNotifications } from '@/hooks/useEmployeeNotifications';
-import { allowedLeadTypesForRoles, hasAnyRole, BLOGS_ROLES, CLIENTS_ROLES, EMAIL_TEMPLATE_ROLES, PROMO_BANNER_ROLES } from '@/lib/roles';
+import { allowedLeadTypesForRoles, hasAnyRole, BLOGS_ROLES, CLIENTS_ROLES, EMAIL_TEMPLATE_ROLES, PROMO_BANNER_ROLES, NEWSLETTER_ROLES } from '@/lib/roles';
 
 interface EmployeeSummary {
   name: string;
@@ -73,6 +74,7 @@ export default function PortalDashboardLayout({ children }: { children: React.Re
     if (hasAnyRole(roles, BLOGS_ROLES)) work.push({ href: '/portal/blogs', label: 'Blog Posts', icon: FileText });
     if (hasAnyRole(roles, PROMO_BANNER_ROLES)) work.push({ href: '/portal/promo-banners', label: 'Promo Banners', icon: PartyPopper });
     if (hasAnyRole(roles, EMAIL_TEMPLATE_ROLES)) work.push({ href: '/portal/email-templates', label: 'Automated Emails', icon: MailCheck });
+    if (hasAnyRole(roles, NEWSLETTER_ROLES)) work.push({ href: '/portal/newsletter', label: 'Newsletter', icon: Mail });
     work.push({ href: '/portal/daily-report', label: 'Daily Report', icon: NotebookText });
 
     return [

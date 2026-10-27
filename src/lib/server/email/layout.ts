@@ -24,6 +24,8 @@ export interface EmailLayoutInput {
   summary?: { title: string; rows: Array<[string, string]> } | null;
   signoff?: string | null;
   footerNote?: string;
+  /** Rendered as a footer link/line — set only for NEWSLETTER-kind sends. */
+  unsubscribeUrl?: string;
 }
 
 const FONT = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
@@ -105,6 +107,7 @@ export function renderEmailLayout(input: EmailLayoutInput): { html: string; text
     : '';
 
   const contactLine = [branding.supportPhone, branding.supportEmail, hostOf(branding.websiteUrl)].filter(Boolean);
+  const unsubUrl = input.unsubscribeUrl ? safeUrl(input.unsubscribeUrl) : null;
 
   const html = `<!DOCTYPE html>
 <html lang="en" xmlns="http://www.w3.org/1999/xhtml">
@@ -158,6 +161,7 @@ export function renderEmailLayout(input: EmailLayoutInput): { html: string; text
             <strong style="color:${BODY};">${escapeHtml(branding.companyName)}</strong>${branding.address ? ` · ${escapeHtml(branding.address)}` : ''}<br>
             ${contactLine.map(escapeHtml).join(' · ')}
             ${input.footerNote ? `<br><br>${escapeHtml(input.footerNote)}` : ''}
+            ${unsubUrl ? `<br><br><a href="${escapeHtml(unsubUrl)}" style="color:${MUTED};text-decoration:underline;">Unsubscribe</a>` : ''}
           </td>
         </tr>
       </table>
@@ -176,6 +180,7 @@ export function renderEmailLayout(input: EmailLayoutInput): { html: string; text
   if (input.signoff) textParts.push('', input.signoff);
   textParts.push('', '—', `${branding.companyName}${branding.address ? ` · ${branding.address}` : ''}`, contactLine.join(' · '));
   if (input.footerNote) textParts.push('', input.footerNote);
+  if (unsubUrl) textParts.push('', `Unsubscribe: ${unsubUrl}`);
 
   return { html, text: textParts.join('\n') };
 }

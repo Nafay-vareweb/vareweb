@@ -18,6 +18,7 @@ export const EMPLOYEE_ROLES = [
   { id: 'DESIGNING', label: 'Designing Team' },
   { id: 'PROMOTIONS', label: 'Promotions & Banners' },
   { id: 'AUTOMATED_EMAILS', label: 'Automated Emails' },
+  { id: 'NEWSLETTER', label: 'Newsletter' },
 ] as const;
 
 export type EmployeeRoleId = (typeof EMPLOYEE_ROLES)[number]['id'];
@@ -37,6 +38,10 @@ export const PROMO_BANNER_ROLES: EmployeeRoleId[] = ['PROMOTIONS'];
 // yourself a test. Email settings, team alerts and the delivery log stay
 // admin-only.
 export const EMAIL_TEMPLATE_ROLES: EmployeeRoleId[] = ['AUTOMATED_EMAILS'];
+// Manages the newsletter welcome series, the ongoing content queue, the
+// subscriber list and the sequencer automation — admin-assigned, separate
+// from AUTOMATED_EMAILS (which only covers the per-form confirmation templates).
+export const NEWSLETTER_ROLES: EmployeeRoleId[] = ['NEWSLETTER'];
 
 // Which form-submission types (Lead.type) an employee may see and work.
 // Enforced server-side by every /api/portal/leads* route; the portal nav

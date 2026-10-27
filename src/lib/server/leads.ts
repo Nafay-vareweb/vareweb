@@ -12,6 +12,7 @@ import { INTERNAL_PAYLOAD_KEYS, formatFieldValue } from '@/lib/leads';
 import { deliverEmails } from '@/lib/server/email/outbox';
 import { getEmailSettingsSafe, internalRecipients, queueLeadEmails } from '@/lib/server/email/leadEmails';
 import { renderInternalLeadEmail } from '@/lib/server/email/internal';
+import { enrollNewsletterSignup } from '@/lib/server/newsletter/subscribers';
 
 export interface SubmitLeadInput {
   type: LeadType;
@@ -167,6 +168,20 @@ export async function submitLead(input: SubmitLeadInput, req?: NextRequest): Pro
       });
     } catch (err) {
       console.error('[leads] failed to queue emails for', persisted.id, err);
+    }
+
+    // Separate from queueLeadEmails' own one-off "you're subscribed"
+    // auto-reply (left running until an admin disables it via the
+    // Automated Emails toggle) — this starts the double opt-in + drip
+    // sequence. Folded into the same emailIds/after() so GHL-sync timing
+    // is unaffected.
+    if (input.type === LeadType.NEWSLETTER && input.email) {
+      try {
+        const { queuedEmailId } = await enrollNewsletterSignup({ leadId: persisted.id, email: input.email, name: input.name ?? null });
+        if (queuedEmailId) emailIds.push(queuedEmailId);
+      } catch (err) {
+        console.error('[leads] failed to enroll newsletter subscriber for', persisted.id, err);
+      }
     }
 
     after(async () => {

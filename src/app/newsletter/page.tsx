@@ -57,7 +57,7 @@ export default function NewsletterPage() {
           Join the Vareweb Newsletter
         </h1>
         <p className="hero-anim text-lg md:text-xl text-muted-foreground text-center max-w-2xl mb-10">
-          Get the latest digital trends, exclusive offers, and behind-the-scenes insights delivered straight to your inbox. No spam, ever.
+          Get a 7-day starter series on winning more customers online, then two emails a week after that. Unsubscribe anytime.
         </p>
         <form
           onSubmit={handleSubmit}

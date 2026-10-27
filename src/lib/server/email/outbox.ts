@@ -24,7 +24,7 @@ import {
 //  4. A stable Message-ID per row, so receiving servers can collapse a
 //     duplicate if one ever slips through.
 
-export type EmailKind = 'AUTO_REPLY' | 'INTERNAL' | 'TEST';
+export type EmailKind = 'AUTO_REPLY' | 'INTERNAL' | 'TEST' | 'NEWSLETTER';
 export type EmailStatus = 'PENDING' | 'SENDING' | 'RETRY' | 'ACCEPTED' | 'FAILED' | 'SKIPPED';
 
 const CLAIM_LEASE_MS = 2 * 60_000;
@@ -36,6 +36,7 @@ export interface QueueEmailInput {
   kind: EmailKind;
   templateKey?: string | null;
   leadId?: string | null;
+  newsletterSubscriberId?: string | null;
   to: string;
   toName?: string | null;
   replyTo?: string | null;
@@ -44,6 +45,8 @@ export interface QueueEmailInput {
   text: string;
   dedupeKey?: string | null;
   maxAttempts?: number;
+  /** Per-message header overrides (e.g. List-Unsubscribe/List-Unsubscribe-Post). */
+  headers?: Record<string, string> | null;
 }
 
 export async function queueEmail(input: QueueEmailInput): Promise<{ id: string; duplicate: boolean; status: EmailStatus }> {
@@ -77,6 +80,7 @@ export async function queueEmail(input: QueueEmailInput): Promise<{ id: string; 
         kind: input.kind,
         templateKey: input.templateKey ?? null,
         leadId: input.leadId ?? null,
+        newsletterSubscriberId: input.newsletterSubscriberId ?? null,
         toAddress: to.slice(0, 191),
         toName: input.toName ? headerSafe(input.toName, 120) : null,
         replyTo,
@@ -87,6 +91,7 @@ export async function queueEmail(input: QueueEmailInput): Promise<{ id: string; 
         lastError,
         maxAttempts: input.maxAttempts ?? 3,
         dedupeKey: input.dedupeKey ?? null,
+        ...(input.headers ? { headers: input.headers } : {}),
       },
       select: { id: true, status: true },
     });
@@ -186,6 +191,16 @@ export async function deliverEmail(id: string): Promise<DeliveryResult> {
         // web form, not an email), so vacation auto-responders don't reply
         // to it — prevents mail loops.
         ...(row.kind === 'AUTO_REPLY' ? { 'Auto-Submitted': 'auto-generated' } : {}),
+        // Per-message overrides queued alongside the row (e.g. List-Unsubscribe
+        // / List-Unsubscribe-Post for NEWSLETTER kind) — sanitized the same way
+        // as every other header value, since this came from a JSON column.
+        ...(row.headers && typeof row.headers === 'object' && !Array.isArray(row.headers)
+          ? Object.fromEntries(
+              Object.entries(row.headers as Record<string, unknown>)
+                .filter(([, v]) => typeof v === 'string')
+                .map(([k, v]) => [k, headerSafe(v as string, 500)])
+            )
+          : {}),
       },
     });
 
@@ -311,6 +326,7 @@ export async function resendEmail(id: string): Promise<DeliveryResult> {
       kind: original.kind,
       templateKey: original.templateKey,
       leadId: original.leadId,
+      newsletterSubscriberId: original.newsletterSubscriberId,
       toAddress: original.toAddress,
       toName: original.toName,
       replyTo: original.replyTo,
@@ -319,6 +335,7 @@ export async function resendEmail(id: string): Promise<DeliveryResult> {
       text: original.text,
       status: 'PENDING',
       maxAttempts: original.maxAttempts,
+      ...(original.headers !== null && original.headers !== undefined ? { headers: original.headers } : {}),
     },
     select: { id: true },
   });
