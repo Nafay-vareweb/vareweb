@@ -92,6 +92,11 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: "/blogs/best-ai-features-to-add-to-a-small-business-website",
+        destination: "/blogs//best-ai-features-to-add-to-a-small-business-website-in-2026",
+        permanent: true,
+      },
+      {
         source: "/blogs/how-to-get-your-website-cited-by-ai-search-engines-2",
         destination: "/blogs/how-to-get-your-website-cited-by-ai-search-engines",
         permanent: true,
