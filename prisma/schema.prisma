@@ -79,6 +79,19 @@ model BlogPost {
   @@index([status, publishedAt])
 }
 
+// A retired blog URL that should forward visitors somewhere else. Managed by
+// the blog team from the dashboard (and auto-created when a published post's
+// slug is renamed); consulted by /blogs/[slug] only when no published post
+// owns the slug. `toUrl` is a site path ("/blogs/x") or an absolute http(s) URL.
+model BlogRedirect {
+  id        String   @id @default(cuid())
+  fromSlug  String   @unique
+  toUrl     String   @db.VarChar(2048)
+  createdBy String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 enum LeadType {
   CONTACT
   APPOINTMENT

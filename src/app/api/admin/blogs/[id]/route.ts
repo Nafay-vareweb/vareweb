@@ -5,6 +5,8 @@ import { prisma } from '@/lib/prisma';
 import type { Prisma } from '@/generated/prisma/client';
 import { slugify, uniqueSlug } from '@/lib/server/slug';
 import { withErrorHandling } from '@/lib/server/apiHandler';
+import { getAdminActor } from '@/lib/server/auditLog';
+import { recordSlugChange } from '@/lib/server/blogRedirects';
 
 export const GET = withErrorHandling(async (_req: NextRequest, { params }: { params: Promise<{ id: string }> }) => {
   const { id } = await params;
@@ -107,6 +109,11 @@ export const PATCH = withErrorHandling(async (req: NextRequest, { params }: { pa
   if (slug !== existing.slug) {
     revalidatePath(`/blog/${existing.slug}`);
     revalidatePath(`/blogs/${existing.slug}`);
+    // A published URL that changes keeps working: the old one forwards to the new one.
+    if (existing.status === 'PUBLISHED') {
+      const actor = await getAdminActor(req);
+      await recordSlugChange(existing.slug, slug, actor?.actorName ?? 'Admin');
+    }
   }
 
   return NextResponse.json({ ok: true, post });

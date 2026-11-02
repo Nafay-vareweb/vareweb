@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import { getPublishedBlogBySlug, getAllPostSlugs } from '@/lib/blog';
+import { getBlogRedirectTarget } from '@/lib/server/blogRedirects';
 import BlogPostClient from '@/app/blog/BlogPostClient';
 import { jsonLdScript } from '@/lib/jsonLd';
 import { BRAND_IMAGES } from '@/lib/brandImages';
@@ -78,7 +79,12 @@ export default async function BlogPostPage({
 }) {
   const { slug } = await params;
   const { blog, recentBlogs } = await getPublishedBlogBySlug(slug);
-  if (!blog) notFound();
+  if (!blog) {
+    // Managed from the dashboard (Blog Posts → Redirects).
+    const target = await getBlogRedirectTarget(slug);
+    if (target) permanentRedirect(target);
+    notFound();
+  }
 
   const blogPostSchema = {
     '@context': 'https://schema.org',

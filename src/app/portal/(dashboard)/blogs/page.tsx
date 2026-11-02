@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { Plus, Pencil, ExternalLink } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import BlogRedirectsManager from '@/components/BlogRedirectsManager';
 
 interface PostRow {
   id: string;
@@ -17,6 +18,7 @@ interface PostRow {
 type StatusFilter = 'ALL' | 'PUBLISHED' | 'DRAFT';
 
 export default function PortalBlogsListPage() {
+  const [view, setView] = useState<'posts' | 'redirects'>('posts');
   const [posts, setPosts] = useState<PostRow[] | null>(null);
   const [forbidden, setForbidden] = useState(false);
   const [statusFilter, setStatusFilter] = useState<StatusFilter>('ALL');
@@ -59,6 +61,26 @@ export default function PortalBlogsListPage() {
         </Button>
       </div>
 
+      <div className="flex items-center gap-1 border-b">
+        {(['posts', 'redirects'] as const).map((v) => (
+          <button
+            key={v}
+            onClick={() => setView(v)}
+            className={`px-3 py-2 text-sm font-medium border-b-2 -mb-px transition-colors ${
+              view === v
+                ? 'border-vare-purple text-vare-purple'
+                : 'border-transparent text-muted-foreground hover:text-foreground'
+            }`}
+          >
+            {v === 'posts' ? 'Posts' : 'Redirects'}
+          </button>
+        ))}
+      </div>
+
+      {view === 'redirects' ? (
+        <BlogRedirectsManager apiBase="/api/portal/blogs/redirects" />
+      ) : (
+        <>
       <div className="flex items-center gap-1 border-b">
         {(['ALL', 'PUBLISHED', 'DRAFT'] as StatusFilter[]).map((f) => (
           <button
@@ -124,6 +146,8 @@ export default function PortalBlogsListPage() {
         </table>
         {posts?.length === 0 && <p className="text-center text-sm text-muted-foreground py-10">No posts yet.</p>}
       </div>
+        </>
+      )}
     </div>
   );
 }

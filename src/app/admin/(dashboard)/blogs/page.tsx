@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Plus, Pencil, Trash2, ExternalLink, Copy, X, ChevronDown } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import BlogRedirectsManager from '@/components/BlogRedirectsManager';
 
 interface PostRow {
   id: string;
@@ -37,6 +38,7 @@ async function patchPost(id: string, body: Record<string, unknown>) {
 
 export default function BlogsListPage() {
   const router = useRouter();
+  const [view, setView] = useState<'posts' | 'redirects'>('posts');
   const [posts, setPosts] = useState<PostRow[] | null>(null);
   const [authors, setAuthors] = useState<AuthorOption[]>([]);
   const [statusFilter, setStatusFilter] = useState<StatusFilter>('ALL');
@@ -215,6 +217,26 @@ export default function BlogsListPage() {
         </Button>
       </div>
 
+      <div className="flex items-center gap-1 border-b">
+        {(['posts', 'redirects'] as const).map((v) => (
+          <button
+            key={v}
+            onClick={() => setView(v)}
+            className={`px-3 py-2 text-sm font-medium border-b-2 -mb-px transition-colors ${
+              view === v
+                ? 'border-vare-purple text-vare-purple'
+                : 'border-transparent text-muted-foreground hover:text-foreground'
+            }`}
+          >
+            {v === 'posts' ? 'Posts' : 'Redirects'}
+          </button>
+        ))}
+      </div>
+
+      {view === 'redirects' ? (
+        <BlogRedirectsManager apiBase="/api/admin/blogs/redirects" />
+      ) : (
+        <>
       <div className="flex items-center gap-1 border-b">
         {(['ALL', 'PUBLISHED', 'DRAFT'] as StatusFilter[]).map((f) => (
           <button
@@ -416,6 +438,8 @@ export default function BlogsListPage() {
           <p className="text-center text-sm text-muted-foreground py-10">No posts match the selected filters.</p>
         )}
       </div>
+        </>
+      )}
     </div>
   );
 }
