@@ -93,7 +93,7 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/blogs/best-ai-features-to-add-to-a-small-business-website",
-        destination: "/blogs//best-ai-features-to-add-to-a-small-business-website-in-2026",
+        destination: "/blogs/best-ai-features-to-add-to-a-small-business-website-in-2026",
         permanent: true,
       },
       {
