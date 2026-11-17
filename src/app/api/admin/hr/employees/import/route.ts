@@ -6,13 +6,14 @@ import { generateEmployeeCode, generateRandomPassword } from '@/lib/server/emplo
 import { withErrorHandling } from '@/lib/server/apiHandler';
 import { employeeRoleSchema } from '@/lib/roles';
 import { logActivity, getAdminActor } from '@/lib/server/auditLog';
+import { emailField } from '@/lib/server/fields';
 
 // The client parses the CSV into row objects and posts them here — simpler
 // than parsing multipart CSV text on the server, and lets the import page
 // show a validation preview before anything is sent.
 const rowSchema = z.object({
   name: z.string().trim().min(1),
-  email: z.string().trim().email(),
+  email: emailField,
   department: z.string().trim().optional(),
   designation: z.string().trim().optional(),
   employmentType: z.enum(['FULL_TIME', 'PART_TIME', 'CONTRACT']).optional(),

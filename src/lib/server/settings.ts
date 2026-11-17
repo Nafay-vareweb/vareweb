@@ -2,12 +2,16 @@ import { z } from 'zod';
 import { prisma } from '@/lib/prisma';
 import type { Prisma } from '@/generated/prisma/client';
 import { US_TIME_ZONE_IDS } from '@/lib/promo/usEvents';
+import { isValidEmail } from '@/lib/validation';
 
 // Admin-editable configuration stored in AppSetting. Every value is parsed
 // through its schema on read (so a hand-edited or outdated row can never
 // crash a page — invalid fields fall back to defaults) and on write.
 
-const optionalEmail = z.union([z.string().trim().email().max(191), z.literal('')]);
+// One definition of "a valid email" for the whole app (src/lib/validation.ts).
+// A refine rather than a transform: stored values stay exactly as entered.
+const validEmail = z.string().trim().refine(isValidEmail, 'Enter a valid email address.');
+const optionalEmail = z.string().trim().refine((v) => v === '' || isValidEmail(v), 'Enter a valid email address.');
 
 export const emailSettingsSchema = z.object({
   /** Master switch for the automatic confirmation emails sent to submitters. */
@@ -20,7 +24,7 @@ export const emailSettingsSchema = z.object({
    * Extra recipients for the internal "new submission" alerts. The primary
    * inbox (contact@vareweb.com, see primaryAlertEmail) always gets them too.
    */
-  internalRecipients: z.array(z.string().trim().email()).max(10).default([]),
+  internalRecipients: z.array(validEmail).max(10).default([]),
   companyName: z.string().trim().min(1).max(80).default('Vareweb'),
   supportEmail: optionalEmail.default('contact@vareweb.com'),
   supportPhone: z.string().trim().max(40).default('+1 (469) 466-6031'),

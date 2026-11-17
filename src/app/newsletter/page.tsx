@@ -8,17 +8,17 @@ import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { submitNewsletterForm } from "@/lib/formHandlers";
 import { fbqTrack } from "@/lib/fbpixel";
+import { useEmailField, validateFields } from "@/hooks/useContactFields";
+import { FieldMessage } from "@/components/forms/FieldMessage";
 
 export default function NewsletterPage() {
   const [email, setEmail] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const emailField = useEmailField(email, setEmail, { required: true });
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email) {
-      toast.error("Please enter your email");
-      return;
-    }
+    if (!validateFields(emailField)) return;
     setIsLoading(true);
     const result = await submitNewsletterForm({ email });
     if (result.ok) {
@@ -68,14 +68,12 @@ export default function NewsletterPage() {
           </label>
           <Input
             id="newsletter-email"
-            type="email"
+            {...emailField.inputProps}
             placeholder="you@email.com"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
             disabled={isLoading}
             className="border-black/10 bg-black/5 text-black placeholder:text-black/30 rounded-xl px-4 py-3 text-base focus:ring-2 focus:ring-primary/20 focus:border-primary"
-            required
           />
+          <FieldMessage field={emailField} className="-mt-4" />
           <Button
             type="submit"
             disabled={isLoading}

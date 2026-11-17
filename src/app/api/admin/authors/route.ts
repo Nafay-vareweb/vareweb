@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { prisma } from '@/lib/prisma';
 import { slugify, uniqueSlug } from '@/lib/server/slug';
 import { withErrorHandling } from '@/lib/server/apiHandler';
+import { formErrorMessage, optionalEmailField } from '@/lib/server/fields';
 
 export const GET = withErrorHandling(async () => {
   const authors = await prisma.author.findMany({
@@ -16,7 +17,7 @@ const schema = z.object({
   name: z.string().trim().min(1),
   avatarUrl: z.string().trim().optional(),
   bio: z.string().trim().optional(),
-  email: z.string().trim().optional(),
+  email: optionalEmailField,
   linkedin: z.string().trim().optional(),
   twitter: z.string().trim().optional(),
   website: z.string().trim().optional(),
@@ -28,7 +29,7 @@ export const POST = withErrorHandling(async (req: NextRequest) => {
   const body = await req.json().catch(() => null);
   const parsed = schema.safeParse(body);
   if (!parsed.success) {
-    return NextResponse.json({ ok: false, error: 'Please provide at least a name.' }, { status: 400 });
+    return NextResponse.json({ ok: false, error: formErrorMessage(parsed.error, 'Please provide at least a name.') }, { status: 400 });
   }
   const data = parsed.data;
 

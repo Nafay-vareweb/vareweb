@@ -591,23 +591,23 @@ export default function AboutPage() {
                     <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-black/90 dark:text-white/90 text-xs font-bold uppercase tracking-widest mb-10">
                       <span className="w-1.5 h-1.5 rounded-full bg-vare-purple" /> Let&apos;s Build Something
                     </div>
-                    <h2 className="text-5xl md:text-7xl lg:text-8xl font-black text-black dark:text-white mb-10 ">
+                    <h2 className="text-4xl md:text-7xl lg:text-8xl font-black text-black dark:text-white mb-10 ">
                       Ready to Build <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-pink">Something Epic?</span>
                     </h2>
-                    <p className="text-black/60 dark:text-white/60 text-lg md:text-xl max-w-3xl mx-auto mb-16 font-medium leading-relaxed">
+                    <p className="text-black/60 dark:text-white/60 text-md md:text-xl max-w-3xl mx-auto mb-16 font-medium leading-relaxed">
                        Whether you need a logo, a website, a full marketing engine, or an AI system that runs part of your business automatically, the first conversation is free and it starts with an honest look at what you actually need, not a pitch for every service we offer.
                     </p>
                     <div className="flex flex-col sm:flex-row gap-6 lg:gap-8 justify-center items-center">
                        <Link
                          href="/contact"
-                         className="group relative px-10 py-5 sm:px-14 sm:py-6 gradient-purple text-white font-black text-sm uppercase tracking-[0.2em] rounded-2xl hover:shadow-[0_20px_60px_rgba(124,77,187,0.4)] transition-all transform hover:-translate-y-2 border border-white/10 overflow-hidden inline-flex items-center justify-center min-w-[240px]"
+                         className="group relative px-10 py-5 sm:px-14 sm:py-6 gradient-purple text-white font-black text-[12px] uppercase tracking-[0.2em] rounded-2xl hover:shadow-[0_20px_60px_rgba(124,77,187,0.4)] transition-all transform hover:-translate-y-2 border border-white/10 overflow-hidden inline-flex items-center justify-center min-w-[240px]"
                        >
                          <span className="relative z-10">Book a Free Strategy Call</span>
                          <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-500" />
                        </Link>
                        <Link
                          href="/careers"
-                         className="px-10 py-5 sm:px-14 sm:py-6 bg-gray-50 dark:bg-white/5 text-black dark:text-white font-black text-sm uppercase tracking-[0.2em] rounded-2xl hover:bg-white/10 hover:border-white/20 transition-all border border-black shadow-lg dark:border-white/5 flex items-center justify-center gap-4 group min-w-[240px]"
+                         className="px-10 py-5 sm:px-14 sm:py-6 bg-gray-50 dark:bg-white/5 text-black dark:text-white font-black text-[12px] uppercase tracking-[0.2em] rounded-2xl hover:bg-white/10 hover:border-white/20 transition-all border border-black shadow-lg dark:border-white/5 flex items-center justify-center gap-4 group min-w-[240px]"
                        >
                          Join the Team <Users className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                        </Link>

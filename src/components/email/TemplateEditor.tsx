@@ -10,6 +10,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Switch } from '@/components/ui/switch';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Panel, StatusPill } from '@/components/console/primitives';
+import { isValidEmail } from '@/lib/validation';
 
 export interface TemplateContent {
   subject: string;
@@ -304,7 +305,7 @@ export function TemplateEditor({
                 aria-label="Send the test to"
                 placeholder="you@example.com"
               />
-              <Button className="mt-3 w-full" size="sm" onClick={sendTest} disabled={testing || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(testTo.trim())}>
+              <Button className="mt-3 w-full" size="sm" onClick={sendTest} disabled={testing || !isValidEmail(testTo)}>
                 {testing ? <Loader2 className="size-3.5 animate-spin" /> : <Send className="size-3.5" />} Send test
               </Button>
             </PopoverContent>

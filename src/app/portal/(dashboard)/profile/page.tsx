@@ -5,6 +5,8 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
 import { formatShiftWindow } from '@/lib/attendance';
+import { usePhoneField, validateFields } from '@/hooks/useContactFields';
+import { FieldMessage } from '@/components/forms/FieldMessage';
 
 interface Employee {
   id: string;
@@ -69,6 +71,10 @@ export default function PortalProfilePage() {
   const set = <K extends keyof ProfileForm>(key: K, value: ProfileForm[K]) =>
     setForm((f) => (f ? { ...f, [key]: value } : f));
 
+  // 'ANY': the team includes a Pakistan delivery hub. US numbers are still normalised.
+  const phoneField = usePhoneField(form?.phone ?? '', (v) => set('phone', v), { region: 'ANY' });
+  const emergencyPhoneField = usePhoneField(form?.emergencyContactPhone ?? '', (v) => set('emergencyContactPhone', v), { region: 'ANY' });
+
   const handleUpload = async (file: File) => {
     setUploading(true);
     const body = new FormData();
@@ -83,6 +89,10 @@ export default function PortalProfilePage() {
 
   const handleSave = async () => {
     if (!form) return;
+    if (!validateFields(phoneField, emergencyPhoneField)) {
+      setError('Please fix the highlighted fields.');
+      return;
+    }
     setSaving(true);
     setError(null);
     setSuccess(false);
@@ -180,7 +190,8 @@ export default function PortalProfilePage() {
         <div className="grid grid-cols-2 gap-3">
           <div className="space-y-1">
             <label className="text-xs text-muted-foreground">Phone</label>
-            <Input value={form.phone} onChange={(e) => set('phone', e.target.value)} />
+            <Input {...phoneField.inputProps} />
+            <FieldMessage field={phoneField} />
           </div>
           <div className="space-y-1">
             <label className="text-xs text-muted-foreground">Date of Birth</label>
@@ -219,7 +230,8 @@ export default function PortalProfilePage() {
           </div>
           <div className="space-y-1">
             <label className="text-xs text-muted-foreground">Emergency Contact Phone</label>
-            <Input value={form.emergencyContactPhone} onChange={(e) => set('emergencyContactPhone', e.target.value)} />
+            <Input {...emergencyPhoneField.inputProps} />
+            <FieldMessage field={emergencyPhoneField} />
           </div>
         </div>
 

@@ -8,6 +8,8 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Navigation from '@/components/Navigation';
 import { submitContactForm, submitBookingForm } from '@/lib/formHandlers';
+import { useEmailField, useNameField, usePhoneField } from '@/hooks/useContactFields';
+import { FieldMessage } from '@/components/forms/FieldMessage';
 import {
   Mail, Phone, MapPin, CheckCircle2,
   Clock, ArrowRight, Calendar,
@@ -170,7 +172,7 @@ const socialMedia = [
   },
 ];
 
-const formInputClass = "w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-white/[0.08] bg-gray-50 dark:bg-white/[0.05] text-black dark:text-white text-sm placeholder:text-black/30 dark:placeholder:text-white/30 focus:outline-none focus:ring-2 focus:ring-vare-purple-light/20 focus:border-vare-purple-light transition-all";
+const formInputClass = "w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-white/[0.08] bg-gray-50 dark:bg-white/[0.05] text-black dark:text-white text-sm placeholder:text-black/30 dark:placeholder:text-white/30 focus:outline-none focus:ring-2 focus:ring-vare-purple-light/20 focus:border-vare-purple-light aria-invalid:border-red-500 aria-invalid:focus:ring-red-500/20 transition-all";
 
 const bookingInputClass = "w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-white/[0.08] bg-gray-50 dark:bg-white/[0.05] text-black dark:text-white text-sm placeholder:text-black/30 dark:placeholder:text-white/30 focus:outline-none focus:ring-2 focus:ring-vare-purple-light/20 focus:border-vare-purple-light transition-all";
 
@@ -265,31 +267,12 @@ function ContactContent() {
     setBookingCaptchaAnswer(bNum1 + bNum2);
   }, []);
 
-  const handlePhoneChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const val = e.target.value.replace(/\D/g, ''); // keep only digits
-    if (val.length <= 10) {
-      setFormData({ ...formData, phone: val });
-    }
-  };
-
-  const formatPhone = (val: string) => {
-    if (!val) return '';
-    const match = val.match(/^(\d{0,3})(\d{0,3})(\d{0,4})$/);
-    if (!match) return val;
-    if (match[2]) return `(${match[1]}) ${match[2]}${match[3] ? `-${match[3]}` : ''}`;
-    if (match[1].length > 0) return `(${match[1]}`;
-    return val;
-  };
-
-  const handleNameChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const val = e.target.value.replace(/[^a-zA-Z\s]/g, ''); // only alphabets and spaces
-    setFormData({ ...formData, fullName: val });
-  };
-
-  const handleLastNameChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const val = e.target.value.replace(/[^a-zA-Z\s]/g, ''); // only alphabets and spaces
-    setFormData({ ...formData, lastName: val });
-  };
+  // First name, last name, email and phone are all mandatory; email and phone must also be real.
+  const onlyLetters = (v: string) => v.replace(/[^a-zA-Z\s]/g, ''); // only alphabets and spaces
+  const firstNameField = useNameField(formData.fullName, (v) => setFormData((f) => ({ ...f, fullName: onlyLetters(v) })), { label: 'first name', autoComplete: 'given-name' });
+  const lastNameField = useNameField(formData.lastName, (v) => setFormData((f) => ({ ...f, lastName: onlyLetters(v) })), { label: 'last name', autoComplete: 'family-name' });
+  const emailField = useEmailField(formData.email, (email) => setFormData((f) => ({ ...f, email })), { required: true });
+  const phoneField = usePhoneField(formData.phone, (phone) => setFormData((f) => ({ ...f, phone })), { required: true });
 
   const timeSlots = ['9:00 AM', '10:00 AM', '11:00 AM', '1:00 PM', '2:00 PM', '3:00 PM', '4:00 PM', '5:00 PM'];
   const serviceOptions = ['Web Design', 'Logo Design', 'Digital Marketing', 'SEO Optimization', 'eCommerce', 'Custom Software', 'Mobile App Development', 'GHL Development & Automation', 'Not Sure Yet'];
@@ -549,21 +532,25 @@ function ContactContent() {
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                           <div className="space-y-2">
                             <label className="text-sm font-semibold text-black/70 dark:text-white/70 ml-1">First Name <span className="text-orange-500">*</span></label>
-                            <input name="name" value={formData.fullName} onChange={handleNameChange} required className={formInputClass} placeholder="Daniel" />
+                            <input name="name" {...firstNameField.inputProps} className={formInputClass} placeholder="Daniel" />
+                            <FieldMessage field={firstNameField} />
                           </div>
                           <div className="space-y-2">
                             <label className="text-sm font-semibold text-black/70 dark:text-white/70 ml-1">Last Name <span className="text-orange-500">*</span></label>
-                            <input name="lastName" value={formData.lastName} onChange={handleLastNameChange} required className={formInputClass} placeholder="Richards" />
+                            <input name="lastName" {...lastNameField.inputProps} className={formInputClass} placeholder="Richards" />
+                            <FieldMessage field={lastNameField} />
                           </div>
                         </div>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                           <div className="space-y-2">
                             <label className="text-sm font-semibold text-black/70 dark:text-white/70 ml-1">Email Address <span className="text-orange-500">*</span></label>
-                            <input name="email" value={formData.email} onChange={(e) => setFormData({ ...formData, email: e.target.value })} type="email" required className={formInputClass} placeholder="daniel@yourbusiness.com" />
+                            <input name="email" {...emailField.inputProps} className={formInputClass} placeholder="daniel@yourbusiness.com" />
+                            <FieldMessage field={emailField} />
                           </div>
                           <div className="space-y-2">
-                            <label className="text-sm font-semibold text-black/70 dark:text-white/70 ml-1">Phone Number <span className="text-black/40 dark:text-white/30 font-normal">Optional</span></label>
-                            <input name="phone" value={formatPhone(formData.phone)} onChange={handlePhoneChange} className={formInputClass} placeholder="+1 (469) 000-0000" />
+                            <label className="text-sm font-semibold text-black/70 dark:text-white/70 ml-1">Phone Number <span className="text-orange-500">*</span></label>
+                            <input name="phone" {...phoneField.inputProps} className={formInputClass} placeholder="(214) 234-5678" />
+                            <FieldMessage field={phoneField} />
                           </div>
                         </div>
                         <div className="space-y-2">

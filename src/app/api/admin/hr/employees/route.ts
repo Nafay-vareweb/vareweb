@@ -6,6 +6,7 @@ import { generateEmployeeCode } from '@/lib/server/employeeCode';
 import { withErrorHandling } from '@/lib/server/apiHandler';
 import { employeeRoleSchema } from '@/lib/roles';
 import { logActivity, getAdminActor } from '@/lib/server/auditLog';
+import { emailField, optionalPhoneField } from '@/lib/server/fields';
 
 export const GET = withErrorHandling(async (req: NextRequest) => {
   const status = req.nextUrl.searchParams.get('status');
@@ -19,9 +20,9 @@ export const GET = withErrorHandling(async (req: NextRequest) => {
 
 const schema = z.object({
   name: z.string().trim().min(1, 'Name is required.'),
-  email: z.string().trim().email(),
+  email: emailField,
   password: z.string().min(8, 'Password must be at least 8 characters.').max(200, 'Password must be at most 200 characters.'),
-  phone: z.string().trim().optional(),
+  phone: optionalPhoneField('ANY'), // the team includes a Pakistan delivery hub
   dateOfBirth: z.string().trim().optional(),
   gender: z.enum(['MALE', 'FEMALE', 'OTHER']).optional(),
   address: z.string().trim().optional(),
@@ -30,7 +31,7 @@ const schema = z.object({
   employmentType: z.enum(['FULL_TIME', 'PART_TIME', 'CONTRACT']).optional(),
   joiningDate: z.string().trim().min(1, 'Joining date is required.'),
   emergencyContactName: z.string().trim().optional(),
-  emergencyContactPhone: z.string().trim().optional(),
+  emergencyContactPhone: optionalPhoneField('ANY'),
   profileImage: z.string().trim().optional(),
   hourlyRate: z.number().min(0).optional(),
   salaryType: z.enum(['HOURLY', 'FIXED']).optional(),

@@ -9,6 +9,7 @@ import { getClientIp, getClientUserAgent } from '@/lib/server/http';
 import { FORM_IP_RULE, clientKey, rateLimit } from '@/lib/server/rateLimit';
 import { isUniqueViolation } from '@/lib/server/prismaErrors';
 import { INTERNAL_PAYLOAD_KEYS, formatFieldValue } from '@/lib/leads';
+import { phoneDigits } from '@/lib/validation';
 import { deliverEmails } from '@/lib/server/email/outbox';
 import { getEmailSettingsSafe, internalRecipients, queueLeadEmails } from '@/lib/server/email/leadEmails';
 import { renderInternalLeadEmail } from '@/lib/server/email/internal';
@@ -87,6 +88,10 @@ export function buildSearchText(input: { name?: string | null; email?: string | 
   ]
     .map(formatFieldValue)
     .filter(Boolean);
+  // Phones are stored formatted ("+1 (214) 234-5678"); also index the bare
+  // digits so searching "2142345678" or "234-5678" style fragments still hits.
+  const digits = phoneDigits(input.phone);
+  if (digits.length >= 7) parts.push(digits);
   return parts.join(' • ').toLowerCase().slice(0, 4000);
 }
 

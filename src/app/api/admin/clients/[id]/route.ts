@@ -5,6 +5,7 @@ import { hashPassword } from '@/lib/auth/password';
 import { withErrorHandling } from '@/lib/server/apiHandler';
 import { logActivity, getAdminActor } from '@/lib/server/auditLog';
 import { getClientWithDetails } from '@/lib/server/clientRecords';
+import { emailField, optionalPhoneField } from '@/lib/server/fields';
 
 export const GET = withErrorHandling(
   async (_req: NextRequest, { params }: { params: Promise<{ id: string }> }) => {
@@ -22,10 +23,10 @@ export const GET = withErrorHandling(
 // reset-password endpoint.
 const schema = z.object({
   name: z.string().trim().min(1).optional(),
-  email: z.string().trim().email().optional(),
+  email: emailField.optional(),
   password: z.string().min(8, 'Password must be at least 8 characters.').max(200, 'Password must be at most 200 characters.').optional(),
   companyName: z.string().trim().optional(),
-  phone: z.string().trim().optional(),
+  phone: optionalPhoneField('ANY'), // admin-entered: a client may be outside the US
   status: z.enum(['ACTIVE', 'INACTIVE']).optional(),
   adminNote: z.string().trim().optional(),
 });

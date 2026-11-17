@@ -7,6 +7,8 @@ import { ArrowLeft, User as UserIcon } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
+import { useEmailField, validateFields } from '@/hooks/useContactFields';
+import { FieldMessage } from '@/components/forms/FieldMessage';
 
 export interface AuthorFormValue {
   id?: string;
@@ -31,6 +33,9 @@ export default function AuthorForm({ initial }: { initial: AuthorFormValue }) {
   const set = <K extends keyof AuthorFormValue>(key: K, val: AuthorFormValue[K]) =>
     setValue((v) => ({ ...v, [key]: val }));
 
+  // Optional, but if an author's email is given it must be a real address.
+  const emailField = useEmailField(value.email, (v) => set('email', v));
+
   const handleAvatarUpload = async (file: File) => {
     setUploading(true);
     try {
@@ -48,6 +53,10 @@ export default function AuthorForm({ initial }: { initial: AuthorFormValue }) {
   const save = async () => {
     if (!value.name.trim()) {
       setError('Name is required.');
+      return;
+    }
+    if (!validateFields(emailField)) {
+      setError('Please fix the highlighted fields.');
       return;
     }
     setSaving(true);
@@ -119,7 +128,8 @@ export default function AuthorForm({ initial }: { initial: AuthorFormValue }) {
         </div>
         <div className="space-y-1">
           <label className="text-xs text-muted-foreground">Email</label>
-          <Input value={value.email} onChange={(e) => set('email', e.target.value)} />
+          <Input {...emailField.inputProps} />
+          <FieldMessage field={emailField} />
         </div>
         <div className="grid grid-cols-2 gap-3">
           <div className="space-y-1">

@@ -5,6 +5,8 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Send, MessageSquare, Mail, Phone, MapPin } from 'lucide-react';
 import Magnetic from './Magnetic';
 import { submitContactForm } from '@/lib/formHandlers';
+import { useEmailField, useNameField, usePhoneField } from '@/hooks/useContactFields';
+import { FieldMessage } from '@/components/forms/FieldMessage';
 gsap.registerPlugin(ScrollTrigger);
 
 export default function ContactSection() {
@@ -13,6 +15,12 @@ export default function ContactSection() {
   const [focused, setFocused] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  // Name, email and phone are all mandatory; email and phone must also be real.
+  const nameField = useNameField(form.name, (name) => setForm((f) => ({ ...f, name })));
+  const emailField = useEmailField(form.email, (email) => setForm((f) => ({ ...f, email })), { required: true });
+  const phoneField = usePhoneField(form.phone, (phone) => setForm((f) => ({ ...f, phone })), { required: true });
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -23,6 +31,7 @@ export default function ContactSection() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setError(null);
     setLoading(true);
     const result = await submitContactForm({
       name: form.name,
@@ -34,14 +43,16 @@ export default function ContactSection() {
     if (result.ok) {
       setSubmitted(true);
       setForm({ name: '', email: '', business: '', phone: '', message: '' });
+    } else {
+      setError(result.error ?? 'Something went wrong. Please try again.');
     }
     setLoading(false);
   };
 
   const fields = [
-    { key: 'name', label: 'Full Name', type: 'text' },
-    { key: 'email', label: 'Email Address', type: 'email' },
-    { key: 'phone', label: 'Phone Number', type: 'tel' },
+    { key: 'name', label: 'Full Name *', type: 'text' },
+    { key: 'email', label: 'Email Address *', type: 'email' },
+    { key: 'phone', label: 'Phone Number *', type: 'tel' },
     { key: 'business', label: 'Company', type: 'text' },
   ];
 
@@ -112,22 +123,29 @@ export default function ContactSection() {
             ) : (
               <form onSubmit={handleSubmit} className="relative z-10 space-y-5">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                  {fields.map(f => (
-                    <div key={f.key} className="relative">
-                      <label className={`absolute left-4 transition-all duration-300 pointer-events-none ${focused === f.key || (form as any)[f.key] ? 'top-2 text-[10px] text-[#EC008C] font-bold uppercase tracking-widest' : 'top-4 text-sm text-black/80 dark:text-white/50'}`}>
-                        {f.label}
-                      </label>
-                      <input
-                        type={f.type}
-                        value={(form as any)[f.key]}
-                        onChange={e => setForm({ ...form, [f.key]: e.target.value })}
-                        onFocus={() => setFocused(f.key)}
-                        onBlur={() => setFocused('')}
-                        className="w-full pt-7 pb-3 px-4 rounded-xl bg-white dark:bg-white/[0.04] border border-gray-200 dark:border-white/[0.08] text-black dark:text-white text-sm focus:border-[#EC008C]/40 focus:bg-white dark:focus:bg-white/[0.06] focus:shadow-[0_0_20px_rgba(236,0,140,0.1)] outline-none transition-all duration-300"
-                        required={f.key === 'name' || f.key === 'email'}
-                      />
-                    </div>
-                  ))}
+                  {fields.map(f => {
+                    // Name, email and phone are validated and required (see useContactFields); the rest are plain text.
+                    const bound = f.key === 'name' ? nameField : f.key === 'email' ? emailField : f.key === 'phone' ? phoneField : null;
+                    return (
+                      <div key={f.key} className="relative">
+                        <label className={`absolute left-4 transition-all duration-300 pointer-events-none ${focused === f.key || (form as any)[f.key] ? 'top-2 text-[10px] text-[#EC008C] font-bold uppercase tracking-widest' : 'top-4 text-sm text-black/80 dark:text-white/50'}`}>
+                          {f.label}
+                        </label>
+                        <input
+                          {...(bound
+                            ? bound.inputProps
+                            : { type: f.type, value: (form as any)[f.key], onChange: (e: React.ChangeEvent<HTMLInputElement>) => setForm({ ...form, [f.key]: e.target.value }) })}
+                          onFocus={() => setFocused(f.key)}
+                          onBlur={() => {
+                            bound?.inputProps.onBlur();
+                            setFocused('');
+                          }}
+                          className="w-full pt-7 pb-3 px-4 rounded-xl bg-white dark:bg-white/[0.04] border border-gray-200 dark:border-white/[0.08] text-black dark:text-white text-sm focus:border-[#EC008C]/40 focus:bg-white dark:focus:bg-white/[0.06] focus:shadow-[0_0_20px_rgba(236,0,140,0.1)] aria-invalid:border-red-500 outline-none transition-all duration-300"
+                        />
+                        {bound && <FieldMessage field={bound} />}
+                      </div>
+                    );
+                  })}
                 </div>
 
                 <div className="relative">
@@ -142,8 +160,12 @@ export default function ContactSection() {
                   />
                 </div>
 
+                {error && (
+                  <p role="alert" className="text-sm text-red-600 dark:text-red-400">{error}</p>
+                )}
+
                 <div className="flex flex-col sm:flex-row gap-4">
-                 
+
                     <button type="submit" disabled={loading} className="flex-1 inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-white rounded-xl hover:shadow-2xl hover:shadow-[#EC008C]/25 transform hover:-translate-y-1 transition-all duration-300 disabled:opacity-50" style={{ background: 'linear-gradient(135deg, #EC008C, #633585)' }}>
                       {loading ? 'Sending...' : 'Send Message'} <Send className="ml-2 w-4 h-4" />
                     </button>

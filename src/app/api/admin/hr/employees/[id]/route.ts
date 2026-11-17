@@ -5,6 +5,7 @@ import { hashPassword } from '@/lib/auth/password';
 import { withErrorHandling } from '@/lib/server/apiHandler';
 import { employeeRoleSchema } from '@/lib/roles';
 import { logActivity, getAdminActor } from '@/lib/server/auditLog';
+import { emailField, optionalPhoneField } from '@/lib/server/fields';
 
 export const GET = withErrorHandling(
   async (_req: NextRequest, { params }: { params: Promise<{ id: string }> }) => {
@@ -19,9 +20,9 @@ export const GET = withErrorHandling(
 
 const schema = z.object({
   name: z.string().trim().min(1).optional(),
-  email: z.string().trim().email().optional(),
+  email: emailField.optional(),
   password: z.string().min(8, 'Password must be at least 8 characters.').max(200, 'Password must be at most 200 characters.').optional(),
-  phone: z.string().trim().optional(),
+  phone: optionalPhoneField('ANY'), // the team includes a Pakistan delivery hub
   dateOfBirth: z.string().trim().optional(),
   gender: z.enum(['MALE', 'FEMALE', 'OTHER']).optional(),
   address: z.string().trim().optional(),
@@ -31,7 +32,7 @@ const schema = z.object({
   status: z.enum(['ACTIVE', 'ON_LEAVE', 'TERMINATED']).optional(),
   joiningDate: z.string().trim().optional(),
   emergencyContactName: z.string().trim().optional(),
-  emergencyContactPhone: z.string().trim().optional(),
+  emergencyContactPhone: optionalPhoneField('ANY'),
   profileImage: z.string().trim().optional(),
   hourlyRate: z.number().min(0).optional(),
   salaryType: z.enum(['HOURLY', 'FIXED']).optional(),

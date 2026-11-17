@@ -10,6 +10,8 @@ import { Button } from '@/components/ui/button';
 import { toast } from 'sonner';
 import { EMPLOYEE_ROLES } from '@/lib/roles';
 import { DEFAULT_SHIFT_START_HOUR_PKT, formatShiftWindow } from '@/lib/attendance';
+import { useEmailField, usePhoneField, validateFields } from '@/hooks/useContactFields';
+import { FieldMessage } from '@/components/forms/FieldMessage';
 
 export interface EmployeeFormValue {
   id?: string;
@@ -62,6 +64,12 @@ export default function EmployeeForm({ initial }: { initial: EmployeeFormValue }
   const set = <K extends keyof EmployeeFormValue>(key: K, val: EmployeeFormValue[K]) =>
     setValue((v) => ({ ...v, [key]: val }));
 
+  // Phones accept international numbers ('ANY'): the team includes a Pakistan
+  // delivery hub. US numbers are still normalised; anything else must just look real.
+  const emailField = useEmailField(value.email, (v) => set('email', v), { required: true });
+  const phoneField = usePhoneField(value.phone, (v) => set('phone', v), { region: 'ANY' });
+  const emergencyPhoneField = usePhoneField(value.emergencyContactPhone, (v) => set('emergencyContactPhone', v), { region: 'ANY' });
+
   const toggleRole = (roleId: string) =>
     setValue((v) => ({
       ...v,
@@ -98,8 +106,8 @@ export default function EmployeeForm({ initial }: { initial: EmployeeFormValue }
       setError('Name is required.');
       return;
     }
-    if (!value.email.trim()) {
-      setError('Email is required.');
+    if (!validateFields(emailField, phoneField, emergencyPhoneField)) {
+      setError('Please fix the highlighted fields.');
       return;
     }
     if (!isEdit && value.password.length < 8) {
@@ -196,14 +204,16 @@ export default function EmployeeForm({ initial }: { initial: EmployeeFormValue }
           </div>
           <div className="space-y-1">
             <label className="text-xs text-muted-foreground">Email</label>
-            <Input type="email" value={value.email} onChange={(e) => set('email', e.target.value)} />
+            <Input {...emailField.inputProps} />
+            <FieldMessage field={emailField} />
           </div>
         </div>
 
         <div className="grid grid-cols-2 gap-3">
           <div className="space-y-1">
             <label className="text-xs text-muted-foreground">Phone</label>
-            <Input value={value.phone} onChange={(e) => set('phone', e.target.value)} />
+            <Input {...phoneField.inputProps} placeholder="+92 300 1234567 or (214) 234-5678" />
+            <FieldMessage field={phoneField} />
           </div>
           <div className="space-y-1">
             <label className="text-xs text-muted-foreground">Date of Birth</label>
@@ -371,7 +381,8 @@ export default function EmployeeForm({ initial }: { initial: EmployeeFormValue }
           </div>
           <div className="space-y-1">
             <label className="text-xs text-muted-foreground">Emergency Contact Phone</label>
-            <Input value={value.emergencyContactPhone} onChange={(e) => set('emergencyContactPhone', e.target.value)} />
+            <Input {...emergencyPhoneField.inputProps} />
+            <FieldMessage field={emergencyPhoneField} />
           </div>
         </div>
       </div>

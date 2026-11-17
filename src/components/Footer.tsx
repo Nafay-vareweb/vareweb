@@ -11,11 +11,14 @@ import { toast } from 'sonner'
 import { submitNewsletterForm } from '@/lib/formHandlers'
 import { fbqTrack } from '@/lib/fbpixel'
 import { BRAND_IMAGES } from '@/lib/brandImages'
+import { useEmailField, validateFields } from '@/hooks/useContactFields'
+import { FieldMessage } from '@/components/forms/FieldMessage'
 
 export default function Footer() {
   const pathname = usePathname()
   const [email, setEmail] = useState('')
   const [isLoading, setIsLoading] = useState(false)
+  const emailField = useEmailField(email, setEmail, { required: true })
   const mounted = useIsClient();
 
   if (pathname?.startsWith('/admin') || pathname?.startsWith('/portal') || pathname?.startsWith('/client-portal')) {
@@ -31,10 +34,7 @@ export default function Footer() {
 
   const handleNewsletterSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    if (!email) {
-      toast.error('Please enter your email')
-      return
-    }
+    if (!validateFields(emailField)) return
     setIsLoading(true)
     const result = await submitNewsletterForm({ email })
     if (result.ok) {
@@ -154,10 +154,8 @@ export default function Footer() {
               <form onSubmit={handleNewsletterSubmit} className="flex flex-col gap-3">
                 <div className="relative">
                   <Input
-                    type="email"
+                    {...emailField.inputProps}
                     placeholder="Email*"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
                     disabled={isLoading}
                     className="text-white placeholder-white/40 border border-white/20 rounded-full pl-4 pr-12 py-2 text-sm"
                     style={{ background: 'rgba(255,255,255,0.08)' }}
@@ -170,6 +168,7 @@ export default function Footer() {
                     <Send size={16} />
                   </button>
                 </div>
+                <FieldMessage field={emailField} onDark className="-mt-1.5 ml-4" />
                 <p className="text-xs text-white/80">
                   By subscribing you agree to our{' '}
                   <Link href="/privacy" className="underline hover:text-white/70 transition-colors">

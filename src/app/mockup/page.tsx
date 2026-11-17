@@ -5,6 +5,8 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Send, ChevronDown } from 'lucide-react';
 import { submitMockupForm } from '@/lib/formHandlers';
 import { fbqTrack } from '@/lib/fbpixel';
+import { useEmailField, useNameField, usePhoneField } from '@/hooks/useContactFields';
+import { FieldMessage } from '@/components/forms/FieldMessage';
 gsap.registerPlugin(ScrollTrigger);
 
 export default function MockupDesignPage() {
@@ -32,6 +34,12 @@ export default function MockupDesignPage() {
   const [focused, setFocused] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  // Name, email and phone are all required: the mockup is delivered by email and we call to discuss it.
+  const nameField = useNameField(formData.fullName, (fullName) => setFormData((f) => ({ ...f, fullName })));
+  const emailField = useEmailField(formData.email, (email) => setFormData((f) => ({ ...f, email })), { required: true });
+  const phoneField = usePhoneField(formData.phone, (phone) => setFormData((f) => ({ ...f, phone })), { required: true });
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -51,9 +59,12 @@ export default function MockupDesignPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setError(null);
     setLoading(true);
     const result = await submitMockupForm(formData);
-    if (result.ok) {
+    if (!result.ok) {
+      setError(result.error ?? 'Something went wrong. Please try again.');
+    } else {
       setSubmitted(true);
       fbqTrack('Lead', { content_name: 'Free Mockup Request' }, result.eventId);
       setFormData({
@@ -249,18 +260,25 @@ export default function MockupDesignPage() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div className="relative">
                   <label className="block text-black dark:text-white font-semibold mb-2">Full Name *</label>
-                  <input type="text" value={formData.fullName} onChange={e => setFormData({ ...formData, fullName: e.target.value })} className="w-full p-4 rounded-xl bg-white dark:bg-white/5 border border-gray-300 dark:border-white/[0.08] text-black dark:text-white text-sm focus:border-[#EC008C]/40 focus:bg-white focus:shadow-[0_0_20px_rgba(236,0,140,0.1)] outline-none transition-all duration-300 placeholder-gray-400 dark:placeholder-white/30" placeholder="Your full name" required />
+                  <input {...nameField.inputProps} className="w-full p-4 rounded-xl bg-white dark:bg-white/5 border border-gray-300 dark:border-white/[0.08] text-black dark:text-white text-sm focus:border-[#EC008C]/40 focus:bg-white focus:shadow-[0_0_20px_rgba(236,0,140,0.1)] aria-invalid:border-red-500 outline-none transition-all duration-300 placeholder-gray-400 dark:placeholder-white/30" placeholder="Your full name" />
+                  <FieldMessage field={nameField} />
                 </div>
                 <div className="relative">
                   <label className="block text-black dark:text-white font-semibold mb-2">Email Address *</label>
-                  <input type="email" value={formData.email} onChange={e => setFormData({ ...formData, email: e.target.value })} className="w-full p-4 rounded-xl bg-white dark:bg-white/5 border border-gray-300 dark:border-white/[0.08] text-black dark:text-white text-sm focus:border-[#EC008C]/40 focus:bg-white focus:shadow-[0_0_20px_rgba(236,0,140,0.1)] outline-none transition-all duration-300 placeholder-gray-400 dark:placeholder-white/30" placeholder="your@email.com" required />
+                  <input {...emailField.inputProps} className="w-full p-4 rounded-xl bg-white dark:bg-white/5 border border-gray-300 dark:border-white/[0.08] text-black dark:text-white text-sm focus:border-[#EC008C]/40 focus:bg-white focus:shadow-[0_0_20px_rgba(236,0,140,0.1)] aria-invalid:border-red-500 outline-none transition-all duration-300 placeholder-gray-400 dark:placeholder-white/30" placeholder="your@email.com" />
+                  <FieldMessage field={emailField} />
                 </div>
               </div>
               <div className="mt-5">
                 <label className="block text-black dark:text-white font-semibold mb-2">Phone Number *</label>
-                <input type="tel" value={formData.phone} onChange={e => setFormData({ ...formData, phone: e.target.value })} className="w-full p-4 rounded-xl bg-white dark:bg-white/5 border border-gray-300 dark:border-white/[0.08] text-black dark:text-white text-sm focus:border-[#EC008C]/40 focus:bg-white focus:shadow-[0_0_20px_rgba(236,0,140,0.1)] outline-none transition-all duration-300 placeholder-gray-400 dark:placeholder-white/30" placeholder="+1 (XXX) XXX-XXXX" required />
+                <input {...phoneField.inputProps} className="w-full p-4 rounded-xl bg-white dark:bg-white/5 border border-gray-300 dark:border-white/[0.08] text-black dark:text-white text-sm focus:border-[#EC008C]/40 focus:bg-white focus:shadow-[0_0_20px_rgba(236,0,140,0.1)] aria-invalid:border-red-500 outline-none transition-all duration-300 placeholder-gray-400 dark:placeholder-white/30" placeholder="(214) 234-5678" />
+                <FieldMessage field={phoneField} />
               </div>
             </div>
+
+            {error && (
+              <p role="alert" className="text-center text-sm text-red-600 dark:text-red-400">{error}</p>
+            )}
 
             {/* Submit Button */}
             <div className="flex justify-center">

@@ -7,6 +7,8 @@ import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { submitDiscountForm } from '@/lib/formHandlers';
 import { BRAND_IMAGES } from '@/lib/brandImages';
+import { useEmailField, useNameField, usePhoneField } from '@/hooks/useContactFields';
+import { FieldMessage } from '@/components/forms/FieldMessage';
 
 interface AnimatedDiscountModalProps {
   isOpen?: boolean;
@@ -29,26 +31,13 @@ export default function AnimatedDiscountModal({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showRocketAnim, setShowRocketAnim] = useState(false);
   const [formData, setFormData] = useState({ name: '', email: '', phone: '', company: '' });
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const router = useRouter();
 
-  const handlePhoneChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const val = e.target.value.replace(/\D/g, '');
-    if (val.length <= 10) setFormData({ ...formData, phone: val });
-  };
-
-  const formatPhone = (val: string) => {
-    if (!val) return '';
-    const match = val.match(/^(\d{0,3})(\d{0,3})(\d{0,4})$/);
-    if (!match) return val;
-    if (match[2]) return `(${match[1]}) ${match[2]}${match[3] ? `-${match[3]}` : ''}`;
-    if (match[1].length > 0) return `(${match[1]}`;
-    return val;
-  };
-
-  const handleNameChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const val = e.target.value.replace(/[^a-zA-Z\s]/g, '');
-    setFormData({ ...formData, name: val });
-  };
+  // Name, email and phone are all required: the offer is claimed by email and followed up by phone.
+  const nameField = useNameField(formData.name, (v) => setFormData((f) => ({ ...f, name: v.replace(/[^a-zA-Z\s]/g, '') })));
+  const emailField = useEmailField(formData.email, (email) => setFormData((f) => ({ ...f, email })), { required: true });
+  const phoneField = usePhoneField(formData.phone, (phone) => setFormData((f) => ({ ...f, phone })), { required: true });
 
   // Prevent background scrolling when modal is open
   useEffect(() => {
@@ -66,14 +55,22 @@ export default function AnimatedDiscountModal({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setSubmitError(null);
     setIsSubmitting(true);
-    
+
     const result = await submitDiscountForm({
       name: formData.name,
       email: formData.email,
       phone: formData.phone,
       company: formData.company,
     });
+
+    // Never launch to "Congratulations" for a submission that wasn't accepted.
+    if (!result.ok) {
+      setSubmitError(result.error ?? 'Something went wrong. Please try again.');
+      setIsSubmitting(false);
+      return;
+    }
 
     // Simulate processing, then launch rocket
     setTimeout(() => {
@@ -195,25 +192,31 @@ export default function AnimatedDiscountModal({
                 <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
                   <div className="space-y-1.5">
                     <label className="text-xs font-bold text-black/80 dark:text-white/50 uppercase tracking-widest pl-1">Full Name</label>
-                    <input required type="text" value={formData.name} onChange={handleNameChange} className="w-full bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/[0.08] rounded-2xl px-5 py-4 text-black dark:text-white caret-[#EC008C] placeholder:text-black/70 dark:placeholder:text-white/30 focus:outline-none focus:border-[#EC008C] focus:ring-1 focus:ring-[#EC008C] transition-all" placeholder="John Doe" />
+                    <input {...nameField.inputProps} className="w-full bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/[0.08] rounded-2xl px-5 py-4 text-black dark:text-white caret-[#EC008C] placeholder:text-black/70 dark:placeholder:text-white/30 focus:outline-none focus:border-[#EC008C] focus:ring-1 focus:ring-[#EC008C] aria-invalid:border-red-500 aria-invalid:focus:ring-red-500 transition-all" placeholder="John Doe" />
+                    <FieldMessage field={nameField} />
                   </div>
                   <div className="space-y-1.5">
                     <label className="text-xs font-bold text-black/80 dark:text-white/50 uppercase tracking-widest pl-1">Email Address</label>
-                    <input required type="email" value={formData.email} onChange={(e) => setFormData({ ...formData, email: e.target.value })} className="w-full bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/[0.08] rounded-2xl px-5 py-4 text-black dark:text-white caret-cyan-400 placeholder:text-black/70 dark:placeholder:text-white/30 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-all" placeholder="john@company.com" />
+                    <input {...emailField.inputProps} className="w-full bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/[0.08] rounded-2xl px-5 py-4 text-black dark:text-white caret-cyan-400 placeholder:text-black/70 dark:placeholder:text-white/30 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 aria-invalid:border-red-500 aria-invalid:focus:ring-red-500 transition-all" placeholder="john@company.com" />
+                    <FieldMessage field={emailField} />
                   </div>
                   <div className="grid grid-cols-2 gap-5">
                     <div className="space-y-1.5">
                       <label className="text-xs font-bold text-black/80 dark:text-white/50 uppercase tracking-widest pl-1">Phone</label>
-                      <input required type="tel" value={formatPhone(formData.phone)} onChange={handlePhoneChange} className="w-full bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/[0.08] rounded-2xl px-5 py-4 text-black dark:text-white caret-[#EC008C] placeholder:text-black/70 dark:placeholder:text-white/30 focus:outline-none focus:border-[#EC008C] focus:ring-1 focus:ring-[#EC008C] transition-all" placeholder="(555) 000-0000" />
+                      <input {...phoneField.inputProps} className="w-full bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/[0.08] rounded-2xl px-5 py-4 text-black dark:text-white caret-[#EC008C] placeholder:text-black/70 dark:placeholder:text-white/30 focus:outline-none focus:border-[#EC008C] focus:ring-1 focus:ring-[#EC008C] aria-invalid:border-red-500 aria-invalid:focus:ring-red-500 transition-all" placeholder="(214) 234-5678" />
+                      <FieldMessage field={phoneField} />
                     </div>
                     <div className="space-y-1.5">
                       <label className="text-xs font-bold text-black/80 dark:text-white/50 uppercase tracking-widest pl-1">Company</label>
                       <input type="text" value={formData.company} onChange={(e) => setFormData({ ...formData, company: e.target.value })} className="w-full bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/[0.08] rounded-2xl px-5 py-4 text-black dark:text-white caret-cyan-400 placeholder:text-black/70 dark:placeholder:text-white/30 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-all" placeholder="Your Brand" />
                     </div>
                   </div>
-                  <button 
+                  {submitError && (
+                    <p role="alert" className="text-sm text-red-600 dark:text-red-400">{submitError}</p>
+                  )}
+                  <button
                     disabled={isSubmitting}
-                    type="submit" 
+                    type="submit"
                     className={`w-full mt-6 text-white font-black text-sm py-5 rounded-2xl flex items-center justify-center gap-3 transition-all duration-300 relative overflow-hidden ${
                       isSubmitting 
                         ? 'bg-gray-100 border border-[#EC008C]/30 text-black/70 scale-95'

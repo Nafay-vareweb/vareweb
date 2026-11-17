@@ -2,10 +2,11 @@ import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { submitLead, LeadType } from '@/lib/server/leads';
 import { readJsonBody } from '@/lib/server/http';
+import { emailField, formErrorMessage } from '@/lib/server/fields';
 
 const schema = z
   .object({
-    email: z.string().trim().email(),
+    email: emailField,
     serviceType: z.string().trim().optional(),
     message: z.string().trim().optional(),
   })
@@ -18,7 +19,7 @@ export async function POST(req: NextRequest) {
 
   const parsed = schema.safeParse(body);
   if (!parsed.success) {
-    return NextResponse.json({ ok: false, error: 'Please enter a valid email.' }, { status: 400 });
+    return NextResponse.json({ ok: false, error: formErrorMessage(parsed.error, 'Please enter a valid email.') }, { status: 400 });
   }
 
   const data = parsed.data;

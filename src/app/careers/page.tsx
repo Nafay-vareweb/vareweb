@@ -2,6 +2,8 @@
 
 import { useState, useEffect, useRef } from 'react'
 import { submitCareerForm } from '@/lib/formHandlers'
+import { useEmailField, useNameField, usePhoneField, validateFields } from '@/hooks/useContactFields'
+import { FieldMessage } from '@/components/forms/FieldMessage'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import {
@@ -246,24 +248,11 @@ export default function CareersPage() {
   const modalRef = useRef<HTMLDivElement>(null)
   const backdropRef = useRef<HTMLDivElement>(null)
   
-  const handlePhoneChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const val = e.target.value.replace(/\D/g, '');
-    if (val.length <= 10) setForm(p => ({ ...p, phone: val }));
-  };
-
-  const formatPhone = (val: string) => {
-    if (!val) return '';
-    const match = val.match(/^(\d{0,3})(\d{0,3})(\d{0,4})$/);
-    if (!match) return val;
-    if (match[2]) return `(${match[1]}) ${match[2]}${match[3] ? `-${match[3]}` : ''}`;
-    if (match[1].length > 0) return `(${match[1]}`;
-    return val;
-  };
-
-  const handleNameChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const val = e.target.value.replace(/[^a-zA-Z\s]/g, '');
-    setForm(p => ({ ...p, fullName: val }));
-  };
+  // Name, email and phone are all required to apply. Step 1's fields unmount once
+  // you move on, so "Next" checks them itself (see the footer buttons) — the browser can't.
+  const nameField = useNameField(form.fullName, (v) => setForm(p => ({ ...p, fullName: v.replace(/[^a-zA-Z\s]/g, '') })))
+  const emailField = useEmailField(form.email, (email) => setForm(p => ({ ...p, email })), { required: true })
+  const phoneField = usePhoneField(form.phone, (phone) => setForm(p => ({ ...p, phone })), { required: true })
 
   const heroRef = useRef<HTMLDivElement>(null)
   const statsRef = useRef<HTMLDivElement>(null)
@@ -347,6 +336,9 @@ export default function CareersPage() {
       setSelectedJob(job)
       setStep(1)
       setForm({ fullName: '', email: '', phone: '', portfolioUrl: '', linkedinUrl: '', experience: '', education: '', skills: '', coverLetter: '' })
+      nameField.reset()
+      emailField.reset()
+      phoneField.reset()
       setShowApplyForm(true)
     }, 180)
   }
@@ -781,18 +773,21 @@ export default function CareersPage() {
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div className="space-y-1.5">
                         <Label className="text-white/60 text-xs">Full Name <span className="text-vare-pink">*</span></Label>
-                        <Input required value={form.fullName} onChange={handleNameChange} placeholder="John Doe"
+                        <Input {...nameField.inputProps} placeholder="John Doe"
                           className="bg-white/[0.05] border-white/[0.08] text-white placeholder:text-white/20 focus:border-vare-purple/60 focus:bg-white/[0.07] transition-all h-10 text-sm rounded-xl" />
+                        <FieldMessage field={nameField} onDark />
                       </div>
                       <div className="space-y-1.5">
                         <Label className="text-white/60 text-xs">Email <span className="text-vare-pink">*</span></Label>
-                        <Input required type="email" value={form.email} onChange={(e) => setForm(p => ({ ...p, email: e.target.value }))} placeholder="you@example.com"
+                        <Input {...emailField.inputProps} placeholder="you@example.com"
                           className="bg-white/[0.05] border-white/[0.08] text-white placeholder:text-white/20 focus:border-vare-purple/60 focus:bg-white/[0.07] transition-all h-10 text-sm rounded-xl" />
+                        <FieldMessage field={emailField} onDark />
                       </div>
                       <div className="space-y-1.5">
                         <Label className="text-white/60 text-xs">Phone <span className="text-vare-pink">*</span></Label>
-                        <Input required value={formatPhone(form.phone)} onChange={handlePhoneChange} placeholder="(555) 000-0000"
+                        <Input {...phoneField.inputProps} placeholder="(214) 234-5678"
                           className="bg-white/[0.05] border-white/[0.08] text-white placeholder:text-white/20 focus:border-vare-purple/60 focus:bg-white/[0.07] transition-all h-10 text-sm rounded-xl" />
+                        <FieldMessage field={phoneField} onDark />
                       </div>
                       <div className="space-y-1.5">
                         <Label className="text-white/60 text-xs">LinkedIn URL</Label>
@@ -861,7 +856,10 @@ export default function CareersPage() {
                 {step < 3 ? (
                   <button
                     type="button"
-                    onClick={() => setStep(s => s + 1)}
+                    onClick={() => {
+                      if (step === 1 && !validateFields(nameField, emailField, phoneField)) return
+                      setStep(s => s + 1)
+                    }}
                     className="flex items-center gap-2 px-7 py-2.5 rounded-xl text-white font-black text-xs uppercase tracking-widest transition-all hover:shadow-[0_0_24px_rgba(124,77,187,0.5)] hover:-translate-y-0.5"
                     style={{ background: 'linear-gradient(135deg,#7c4dbb,#a855f7,#ec4899)' }}
                   >

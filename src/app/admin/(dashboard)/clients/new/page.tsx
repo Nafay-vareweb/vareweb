@@ -7,6 +7,8 @@ import { ArrowLeft } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
+import { useEmailField, usePhoneField } from '@/hooks/useContactFields';
+import { FieldMessage } from '@/components/forms/FieldMessage';
 
 export default function NewClientPage() {
   const router = useRouter();
@@ -16,6 +18,10 @@ export default function NewClientPage() {
 
   const set = <K extends keyof typeof form>(key: K, value: (typeof form)[K]) =>
     setForm((f) => ({ ...f, [key]: value }));
+
+  // 'ANY': an admin may be recording a client outside the US. US numbers are still normalised.
+  const emailField = useEmailField(form.email, (v) => set('email', v), { required: true });
+  const phoneField = usePhoneField(form.phone, (v) => set('phone', v), { region: 'ANY' });
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -55,7 +61,8 @@ export default function NewClientPage() {
         </div>
         <div className="space-y-1">
           <label className="text-xs text-muted-foreground">Email *</label>
-          <Input type="email" value={form.email} onChange={(e) => set('email', e.target.value)} required />
+          <Input {...emailField.inputProps} />
+          <FieldMessage field={emailField} />
         </div>
         <div className="space-y-1">
           <label className="text-xs text-muted-foreground">Temporary Password *</label>
@@ -69,7 +76,8 @@ export default function NewClientPage() {
           </div>
           <div className="space-y-1">
             <label className="text-xs text-muted-foreground">Phone</label>
-            <Input value={form.phone} onChange={(e) => set('phone', e.target.value)} />
+            <Input {...phoneField.inputProps} placeholder="(214) 234-5678" />
+            <FieldMessage field={phoneField} />
           </div>
         </div>
         <div className="space-y-1">

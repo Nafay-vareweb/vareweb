@@ -2,13 +2,14 @@ import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { submitLead, LeadType } from '@/lib/server/leads';
 import { readJsonBody } from '@/lib/server/http';
+import { emailField, formErrorMessage, nameField, phoneField } from '@/lib/server/fields';
 
 const schema = z
   .object({
     position: z.string().trim().max(200).optional(),
-    fullName: z.string().trim().min(1),
-    email: z.string().trim().email(),
-    phone: z.string().trim().optional(),
+    fullName: nameField,
+    email: emailField,
+    phone: phoneField(), // the form marks it required
     portfolioUrl: z.string().trim().optional(),
     linkedinUrl: z.string().trim().optional(),
     experience: z.string().trim().optional(),
@@ -25,7 +26,10 @@ export async function POST(req: NextRequest) {
 
   const parsed = schema.safeParse(body);
   if (!parsed.success) {
-    return NextResponse.json({ ok: false, error: 'Please fill in your name and a valid email.' }, { status: 400 });
+    return NextResponse.json(
+      { ok: false, error: formErrorMessage(parsed.error, 'Please fill in your name, a valid email and your phone number.') },
+      { status: 400 }
+    );
   }
 
   const data = parsed.data;

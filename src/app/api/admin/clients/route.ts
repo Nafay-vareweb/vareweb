@@ -4,6 +4,7 @@ import { prisma } from '@/lib/prisma';
 import { hashPassword } from '@/lib/auth/password';
 import { withErrorHandling } from '@/lib/server/apiHandler';
 import { logActivity, getAdminActor } from '@/lib/server/auditLog';
+import { emailField, optionalPhoneField } from '@/lib/server/fields';
 
 export const GET = withErrorHandling(async (req: NextRequest) => {
   const status = req.nextUrl.searchParams.get('status');
@@ -18,10 +19,10 @@ export const GET = withErrorHandling(async (req: NextRequest) => {
 
 const schema = z.object({
   name: z.string().trim().min(1, 'Name is required.'),
-  email: z.string().trim().email(),
+  email: emailField,
   password: z.string().min(8, 'Password must be at least 8 characters.').max(200, 'Password must be at most 200 characters.'),
   companyName: z.string().trim().optional(),
-  phone: z.string().trim().optional(),
+  phone: optionalPhoneField('ANY'), // admin-entered: a client may be outside the US
   adminNote: z.string().trim().optional(),
 });
 

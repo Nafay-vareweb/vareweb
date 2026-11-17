@@ -3,6 +3,7 @@ import { after } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { logActivity } from '@/lib/server/auditLog';
 import { getSetting } from '@/lib/server/settings';
+import { isValidEmail } from '@/lib/validation';
 import {
   AUTO_REPLY_TEMPLATE_KEYS,
   TEMPLATE_DEFINITIONS,
@@ -178,7 +179,7 @@ export async function sendTemplateTest(body: unknown, to: string): Promise<Resul
   const parsed = previewSchema.safeParse(body);
   if (!parsed.success) return { ok: false, status: 400, error: parsed.error.issues[0]?.message || 'Invalid request.' };
   const recipient = to.trim();
-  if (!z.string().email().max(191).safeParse(recipient).success) return { ok: false, status: 400, error: 'Enter a valid email address.' };
+  if (!isValidEmail(recipient)) return { ok: false, status: 400, error: 'Enter a valid email address.' };
 
   const recent = await prisma.emailLog.count({
     where: { kind: 'TEST', toAddress: recipient, createdAt: { gte: new Date(Date.now() - 60 * 60_000) } },

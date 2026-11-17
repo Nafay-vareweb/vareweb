@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { prisma } from '@/lib/prisma';
 import { withErrorHandling } from '@/lib/server/apiHandler';
+import { formErrorMessage, optionalEmailField } from '@/lib/server/fields';
 
 export const GET = withErrorHandling(async (_req: NextRequest, { params }: { params: Promise<{ id: string }> }) => {
   const { id } = await params;
@@ -14,7 +15,7 @@ const schema = z.object({
   name: z.string().trim().min(1).optional(),
   avatarUrl: z.string().trim().optional(),
   bio: z.string().trim().optional(),
-  email: z.string().trim().optional(),
+  email: optionalEmailField,
   linkedin: z.string().trim().optional(),
   twitter: z.string().trim().optional(),
   website: z.string().trim().optional(),
@@ -27,7 +28,7 @@ export const PATCH = withErrorHandling(async (req: NextRequest, { params }: { pa
   const body = await req.json().catch(() => null);
   const parsed = schema.safeParse(body);
   if (!parsed.success) {
-    return NextResponse.json({ ok: false, error: 'Invalid data.' }, { status: 400 });
+    return NextResponse.json({ ok: false, error: formErrorMessage(parsed.error, 'Invalid data.') }, { status: 400 });
   }
   const data = parsed.data;
 

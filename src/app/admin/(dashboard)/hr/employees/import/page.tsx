@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { toast } from 'sonner';
 import { parseCsvToObjects } from '@/lib/csv';
 import { EMPLOYEE_ROLE_IDS } from '@/lib/roles';
+import { validateEmail } from '@/lib/validation';
 
 const TEMPLATE_CSV = `name,email,department,designation,employmentType,joiningDate,hourlyRate,roles
 Jane Doe,jane@example.com,Engineering,Developer,FULL_TIME,2026-01-15,500,DEVELOPMENT
@@ -45,8 +46,12 @@ function validateRow(raw: Record<string, string>): ParsedRow {
     roles: raw.roles ? raw.roles.split(';').map((r) => r.trim()).filter(Boolean) : undefined,
   };
 
+  // Same rule the server enforces; a valid address is shown (and sent) tidied and lowercased.
+  const emailCheck = validateEmail(row.email);
+  if (emailCheck.ok) row.email = emailCheck.value;
+
   if (!row.name.trim()) row._error = 'Missing name';
-  else if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(row.email)) row._error = 'Invalid email';
+  else if (!emailCheck.ok) row._error = 'Invalid email';
   else if (!row.joiningDate.trim()) row._error = 'Missing joining date';
   else if (row.roles?.some((r) => !EMPLOYEE_ROLE_IDS.includes(r as (typeof EMPLOYEE_ROLE_IDS)[number])))
     row._error = `Unknown role in "${raw.roles}"`;

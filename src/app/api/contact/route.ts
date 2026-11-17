@@ -2,14 +2,15 @@ import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { submitLead, LeadType } from '@/lib/server/leads';
 import { readJsonBody } from '@/lib/server/http';
+import { emailField, formErrorMessage, nameField, phoneField } from '@/lib/server/fields';
 
 // Also used by the "30% off" discount modal (AnimatedDiscountModal.tsx),
 // which posts the same shape with a fixed serviceType/message.
 const schema = z
   .object({
-    name: z.string().trim().min(1),
-    email: z.string().trim().email(),
-    phone: z.string().trim().optional(),
+    name: nameField,
+    email: emailField,
+    phone: phoneField(), // required on every form that posts here
     company: z.string().trim().optional(),
     serviceType: z.string().trim().optional(),
     message: z.string().trim().optional(),
@@ -25,7 +26,10 @@ export async function POST(req: NextRequest) {
 
   const parsed = schema.safeParse(body);
   if (!parsed.success) {
-    return NextResponse.json({ ok: false, error: 'Please fill in your name and a valid email.' }, { status: 400 });
+    return NextResponse.json(
+      { ok: false, error: formErrorMessage(parsed.error, 'Please fill in your name, a valid email and your phone number.') },
+      { status: 400 }
+    );
   }
 
   const data = parsed.data;

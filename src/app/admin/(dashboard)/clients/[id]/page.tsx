@@ -18,6 +18,8 @@ import { ClientPagesManager } from '@/components/ClientPagesManager';
 import { ClientCredentialsManager } from '@/components/ClientCredentialsManager';
 import { UpdateThread, type UpdateWithReplies } from '@/components/UpdateThread';
 import { projectStatusLabel, projectStatusColor } from '@/lib/clientProjectFields';
+import { useEmailField, usePhoneField, validateFields } from '@/hooks/useContactFields';
+import { FieldMessage } from '@/components/forms/FieldMessage';
 
 interface ClientDetail {
   id: string;
@@ -160,7 +162,15 @@ function ClientInfoTab({ client, onSaved }: { client: ClientDetail; onSaved: () 
 
   const set = <K extends keyof typeof form>(key: K, value: (typeof form)[K]) => setForm((f) => ({ ...f, [key]: value }));
 
+  // 'ANY': an admin may be recording a client outside the US. US numbers are still normalised.
+  const emailField = useEmailField(form.email, (v) => set('email', v), { required: true });
+  const phoneField = usePhoneField(form.phone, (v) => set('phone', v), { region: 'ANY' });
+
   const handleSave = async () => {
+    if (!validateFields(emailField, phoneField)) {
+      setError('Please fix the highlighted fields.');
+      return;
+    }
     setSaving(true);
     setError(null);
     setSuccess(false);
@@ -210,7 +220,8 @@ function ClientInfoTab({ client, onSaved }: { client: ClientDetail; onSaved: () 
           </div>
           <div className="space-y-1">
             <label className="text-xs text-muted-foreground">Email</label>
-            <Input type="email" value={form.email} onChange={(e) => set('email', e.target.value)} />
+            <Input {...emailField.inputProps} />
+            <FieldMessage field={emailField} />
           </div>
         </div>
         <div className="grid grid-cols-2 gap-3">
@@ -220,7 +231,8 @@ function ClientInfoTab({ client, onSaved }: { client: ClientDetail; onSaved: () 
           </div>
           <div className="space-y-1">
             <label className="text-xs text-muted-foreground">Phone</label>
-            <Input value={form.phone} onChange={(e) => set('phone', e.target.value)} />
+            <Input {...phoneField.inputProps} placeholder="(214) 234-5678" />
+            <FieldMessage field={phoneField} />
           </div>
         </div>
         <div className="space-y-1">
