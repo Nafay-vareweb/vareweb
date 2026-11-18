@@ -387,7 +387,7 @@ export default function PrivacyPage() {
             </p>
             <Link
               href="/contact"
-              className="inline-flex items-center px-8 py-4 text-base font-medium text-[#a78bfa] bg-white/[0.06] border border-white/[0.08] rounded-xl hover:shadow-2xl hover:shadow-purple-500/25 transform hover:-translate-y-1 transition-all duration-300"
+              className="inline-flex items-center px-8 py-4 text-base font-medium text-[#fff] bg-white/[0.06] border border-white/[0.4] rounded-xl hover:shadow-2xl hover:shadow-purple-500/25 transform hover:-translate-y-1 transition-all duration-300"
             >
               Contact Us <ArrowRight className="ml-2 w-5 h-5" />
             </Link>
