@@ -79,13 +79,15 @@ model BlogPost {
   @@index([status, publishedAt])
 }
 
-// A retired blog URL that should forward visitors somewhere else. Managed by
-// the blog team from the dashboard (and auto-created when a published post's
-// slug is renamed); consulted by /blogs/[slug] only when no published post
-// owns the slug. `toUrl` is a site path ("/blogs/x") or an absolute http(s) URL.
+// A retired URL (any page on the site, not only blog posts) that should forward
+// visitors somewhere else. Managed from the dashboard (Blog Posts → Redirects)
+// and auto-created when a published post's slug is renamed; applied to every
+// public page by src/proxy.ts. `fromPath` is a normalized site path
+// ("/blogs/old", "/services/old") and `toUrl` a site path or absolute http(s) URL.
 model BlogRedirect {
   id        String   @id @default(cuid())
-  fromSlug  String   @unique
+  fromPath  String   @unique
+
   toUrl     String   @db.VarChar(2048)
   createdBy String?
   createdAt DateTime @default(now())

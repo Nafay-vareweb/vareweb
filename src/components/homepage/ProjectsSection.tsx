@@ -4,7 +4,7 @@ import Image from 'next/image';
 import { useMemo, useState } from 'react';
 import { portfolioItems } from '@/app/portfolio/data';
 
-const FILTERS = ['All', 'Web Design', 'eCommerce', 'Mobile Apps', 'GHL Automation'];
+export const FILTERS = ['All', 'Web Design', 'eCommerce', 'Mobile Apps', 'GHL Automation'];
 
 function matchesFilter(item: any, filter: string) {
   if (filter === 'All') return true;

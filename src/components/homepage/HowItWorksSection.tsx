@@ -1,4 +1,4 @@
-const steps = [
+export const steps = [
   {
     num: 'STEP 01',
     title: 'Discover',

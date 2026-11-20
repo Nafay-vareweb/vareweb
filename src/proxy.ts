@@ -2,10 +2,12 @@ import { type NextRequest, NextResponse } from 'next/server';
 import { verifyAdminSession, ADMIN_SESSION_COOKIE } from '@/lib/auth/session';
 import { verifyEmployeeSession, EMPLOYEE_SESSION_COOKIE } from '@/lib/auth/employee-session';
 import { verifyClientSession, CLIENT_SESSION_COOKIE } from '@/lib/auth/client-session';
+import { findRedirect } from '@/lib/server/redirectLookup';
 
-
-// Runs on the Edge runtime, so this (and everything it imports) must stay
-// Node-free — no Prisma, no bcrypt. Session verification is pure `jose`.
+// Next 16 runs the proxy on the Node.js runtime. Session verification is still
+// pure `jose` (no database on the signed-in paths); the only database read
+// here is the dashboard-managed redirect list for public pages, which is held
+// in memory (see redirectLookup.ts) and fails open.
 
 const PUBLIC_ADMIN_PATHS = ['/admin/login'];
 const PUBLIC_ADMIN_API_PATHS = ['/api/admin/auth/login'];
@@ -141,6 +143,18 @@ export async function proxy(request: NextRequest) {
     return NextResponse.next();
   }
 
+  // Public pages: forward any URL that has a dashboard redirect (Blog Posts →
+  // Redirects). Only for page loads — a redirect must not swallow form posts.
+  if (request.method === 'GET' || request.method === 'HEAD') {
+    const destination = await findRedirect(pathname);
+    if (destination) {
+      const target = new URL(destination, request.url);
+      // Keep tracking parameters (?utm_…) unless the destination sets its own.
+      if (!target.search) target.search = request.nextUrl.search;
+      return NextResponse.redirect(target, 308);
+    }
+  }
+
   return NextResponse.next();
 }
 
@@ -152,5 +166,8 @@ export const config = {
     '/api/portal/:path*',
     '/client-portal/:path*',
     '/api/client-portal/:path*',
+    // Every other page, for dashboard-managed redirects. Skips the signed-in
+    // areas above, the public API, Next's internals and static asset files.
+    '/((?!(?:api|admin|portal|client-portal|_next)(?:/|$)|.*\\.(?:png|jpe?g|gif|svg|webp|avif|ico|css|js|map|woff2?|ttf|otf|eot|mp4|webm|txt|xml|json|pdf)$).*)',
   ],
 };

@@ -7,6 +7,7 @@ import { slugify, uniqueSlug } from '@/lib/server/slug';
 import { withErrorHandling } from '@/lib/server/apiHandler';
 import { requireEmployeeWithRole } from '@/lib/server/employeeAccess';
 import { BLOGS_ROLES } from '@/lib/roles';
+import { releaseBlogSlug } from '@/lib/server/blogRedirects';
 
 export const GET = withErrorHandling(async (req: NextRequest) => {
   const access = await requireEmployeeWithRole(req, BLOGS_ROLES);
@@ -103,6 +104,8 @@ export const POST = withErrorHandling(async (req: NextRequest) => {
     revalidatePath('/blogs');
     revalidatePath(`/blog/${slug}`);
     revalidatePath(`/blogs/${slug}`);
+    // A redirect left on this URL would send visitors away from the new post.
+    await releaseBlogSlug(slug);
   }
 
   return NextResponse.json({ ok: true, post }, { status: 201 });

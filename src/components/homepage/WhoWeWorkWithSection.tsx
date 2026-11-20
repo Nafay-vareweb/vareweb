@@ -1,4 +1,4 @@
-const industries = [
+export const industries = [
   { icon: '🏆', title: 'Med Spas & Wellness', desc: 'Booking focused sites, review automation, and local SEO for aesthetics and wellness brands.' },
   { icon: '🦷', title: 'Dental & Healthcare', desc: 'HIPAA aware forms, insurance friendly content, and appointment automation patients actually use.' },
   { icon: '🍽️', title: 'Restaurants & Hospitality', desc: 'Menus, online ordering, and reservation flows built for mobile, where most diners actually search.' },

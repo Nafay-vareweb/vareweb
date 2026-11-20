@@ -6,7 +6,7 @@ import type { Prisma } from '@/generated/prisma/client';
 import { slugify, uniqueSlug } from '@/lib/server/slug';
 import { withErrorHandling } from '@/lib/server/apiHandler';
 import { getAdminActor } from '@/lib/server/auditLog';
-import { recordSlugChange } from '@/lib/server/blogRedirects';
+import { recordSlugChange, releaseBlogSlug } from '@/lib/server/blogRedirects';
 
 export const GET = withErrorHandling(async (_req: NextRequest, { params }: { params: Promise<{ id: string }> }) => {
   const { id } = await params;
@@ -114,6 +114,10 @@ export const PATCH = withErrorHandling(async (req: NextRequest, { params }: { pa
       const actor = await getAdminActor(req);
       await recordSlugChange(existing.slug, slug, actor?.actorName ?? 'Admin');
     }
+  }
+  // A post going live at a URL (first publish, or moved there) takes over any redirect parked on it.
+  if (post.status === 'PUBLISHED' && (existing.status !== 'PUBLISHED' || slug !== existing.slug)) {
+    await releaseBlogSlug(post.slug);
   }
 
   return NextResponse.json({ ok: true, post });

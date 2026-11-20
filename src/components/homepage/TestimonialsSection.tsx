@@ -113,7 +113,7 @@ export const reviews = [
 const PER_PAGE = 3;
 const TOTAL_PAGES = Math.ceil(reviews.length / PER_PAGE);
 
-function GoogleColorG() {
+export function GoogleColorG() {
   return (
     <svg viewBox="0 0 24 24" className="w-5 h-5 flex-shrink-0">
       <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4" />
@@ -124,7 +124,7 @@ function GoogleColorG() {
   );
 }
 
-function GoogleWordmark() {
+export function GoogleWordmark() {
   return (
     <span className="font-bold text-[28px] leading-none tracking-tight select-none">
       <span style={{ color: '#4285F4' }}>G</span>
@@ -137,7 +137,7 @@ function GoogleWordmark() {
   );
 }
 
-function VerifiedBadge() {
+export function VerifiedBadge() {
   return (
     <svg className="w-4 h-4 flex-shrink-0" viewBox="0 0 24 24" fill="#1a73e8">
       <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />

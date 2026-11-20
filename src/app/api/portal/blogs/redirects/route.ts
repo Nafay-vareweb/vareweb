@@ -6,7 +6,7 @@ import { requireEmployeeWithRole } from '@/lib/server/employeeAccess';
 import { BLOGS_ROLES } from '@/lib/roles';
 import { listBlogRedirects, saveBlogRedirect } from '@/lib/server/blogRedirects';
 
-const schema = z.object({ fromSlug: z.string().max(2048), toUrl: z.string().max(2048) });
+const schema = z.object({ fromPath: z.string().max(2048), toUrl: z.string().max(2048) });
 
 export const GET = withErrorHandling(async (req: NextRequest) => {
   const access = await requireEmployeeWithRole(req, BLOGS_ROLES);

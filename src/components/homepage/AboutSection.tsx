@@ -5,13 +5,13 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Target, Users, Globe, TrendingUp } from 'lucide-react';
 gsap.registerPlugin(ScrollTrigger);
 
-const stats = [
+export const stats = [
   { icon: Target, num: 200, suffix: '+', label: 'Projects Completed' },
   { icon: Users, num: 98, suffix: '%', label: 'Client Satisfaction' },
   { icon: Globe, num: 15, suffix: '+', label: 'Countries Served' },
   { icon: TrendingUp, num: 12, suffix: 'M+', label: 'Revenue Generated', prefix: '$' },
 ];
-  const skills = [
+export const skills = [
     'Strategic Branding',
     'Senior Designer',
     'Years of experience',

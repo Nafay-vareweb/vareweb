@@ -9,18 +9,18 @@ import { Button } from '@/components/ui/button';
 
 interface RedirectRow {
   id: string;
-  fromSlug: string;
+  fromPath: string;
   toUrl: string;
   createdBy: string | null;
   updatedAt: string;
-  health: 'ok' | 'shadowed' | 'broken';
+  health: 'ok' | 'overrides' | 'broken';
   healthNote: string | null;
 }
 
 export default function BlogRedirectsManager({ apiBase }: { apiBase: string }) {
   const [rows, setRows] = useState<RedirectRow[] | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
-  const [fromSlug, setFromSlug] = useState('');
+  const [fromPath, setFromPath] = useState('');
   const [toUrl, setToUrl] = useState('');
   const [adding, setAdding] = useState(false);
   const [addError, setAddError] = useState<string | null>(null);
@@ -61,8 +61,8 @@ export default function BlogRedirectsManager({ apiBase }: { apiBase: string }) {
     setAdding(true);
     setAddError(null);
     try {
-      await send(apiBase, 'POST', { fromSlug, toUrl });
-      setFromSlug('');
+      await send(apiBase, 'POST', { fromPath, toUrl });
+      setFromPath('');
       setToUrl('');
       await load();
     } catch (err) {
@@ -87,7 +87,7 @@ export default function BlogRedirectsManager({ apiBase }: { apiBase: string }) {
   };
 
   const remove = async (row: RedirectRow) => {
-    if (!window.confirm(`Remove the redirect from /blogs/${row.fromSlug}? That URL will show "Not found" again.`)) return;
+    if (!window.confirm(`Remove the redirect from ${row.fromPath}? Visitors to that URL will no longer be forwarded.`)) return;
     setBusyId(row.id);
     setRowError(null);
     try {
@@ -103,18 +103,19 @@ export default function BlogRedirectsManager({ apiBase }: { apiBase: string }) {
   return (
     <div className="space-y-6">
       <p className="text-sm text-muted-foreground max-w-3xl">
-        Send an old blog URL to a new page so visitors and Google don&apos;t land on a &ldquo;Not found&rdquo; page. Renaming
-        the URL of a published post adds a redirect here automatically.
+        Send any old URL on the website (a blog post, a service page, a page you removed) to a new page so visitors and
+        Google don&apos;t land on a &ldquo;Not found&rdquo; page. Renaming the URL of a published post adds a redirect
+        here automatically.
       </p>
 
       <form onSubmit={add} className="rounded-xl border bg-background p-4 space-y-3">
         <div className="grid gap-3 md:grid-cols-[1fr_auto_1fr_auto] md:items-end">
           <label className="space-y-1.5 text-sm font-medium">
-            Old URL (the one that&apos;s broken)
+            Old URL (the one to forward)
             <input
-              value={fromSlug}
-              onChange={(e) => setFromSlug(e.target.value)}
-              placeholder="/blogs/old-post-slug"
+              value={fromPath}
+              onChange={(e) => setFromPath(e.target.value)}
+              placeholder="/services/old-page  or  /blogs/old-post"
               className="w-full h-9 rounded-md border bg-background px-3 text-sm font-normal"
               required
             />
@@ -125,7 +126,7 @@ export default function BlogRedirectsManager({ apiBase }: { apiBase: string }) {
             <input
               value={toUrl}
               onChange={(e) => setToUrl(e.target.value)}
-              placeholder="/blogs/new-post-slug  or  https://…"
+              placeholder="/services/new-page  or  https://…"
               className="w-full h-9 rounded-md border bg-background px-3 text-sm font-normal"
               required
             />
@@ -135,7 +136,7 @@ export default function BlogRedirectsManager({ apiBase }: { apiBase: string }) {
           </Button>
         </div>
         <p className="text-xs text-muted-foreground">
-          You can paste a full link, a path, or just the post slug. Adding an old URL that already has a redirect updates it.
+          Paste a full link or a path starting with /. The destination can also be just a post slug. Adding an old URL that already has a redirect updates it. Changes can take up to 15 seconds to reach every page.
         </p>
         {addError && <p className="text-sm text-destructive">{addError}</p>}
       </form>
@@ -158,7 +159,7 @@ export default function BlogRedirectsManager({ apiBase }: { apiBase: string }) {
               const busy = busyId === row.id;
               return (
                 <tr key={row.id} className="align-top hover:bg-muted/30">
-                  <td className="px-4 py-3 font-mono text-xs">/blogs/{row.fromSlug}</td>
+                  <td className="px-4 py-3 font-mono text-xs break-all">{row.fromPath}</td>
                   <td className="px-4 py-3">
                     {editing ? (
                       <input
@@ -170,7 +171,7 @@ export default function BlogRedirectsManager({ apiBase }: { apiBase: string }) {
                         }}
                         autoFocus
                         className="w-full h-8 rounded-md border bg-background px-2 text-xs font-mono"
-                        aria-label={`New destination for /blogs/${row.fromSlug}`}
+                        aria-label={`New destination for ${row.fromPath}`}
                       />
                     ) : (
                       <span className="font-mono text-xs break-all">{row.toUrl}</span>
@@ -211,7 +212,7 @@ export default function BlogRedirectsManager({ apiBase }: { apiBase: string }) {
                       ) : (
                         <>
                           <a
-                            href={`/blogs/${row.fromSlug}`}
+                            href={row.fromPath}
                             target="_blank"
                             rel="noreferrer"
                             className="p-1.5 rounded hover:bg-muted text-muted-foreground"

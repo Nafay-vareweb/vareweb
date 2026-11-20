@@ -5,7 +5,7 @@ import { prisma } from '@/lib/prisma';
 import type { Prisma } from '@/generated/prisma/client';
 import { slugify, uniqueSlug } from '@/lib/server/slug';
 import { withErrorHandling } from '@/lib/server/apiHandler';
-import { recordSlugChange } from '@/lib/server/blogRedirects';
+import { recordSlugChange, releaseBlogSlug } from '@/lib/server/blogRedirects';
 import { requireEmployeeWithRole } from '@/lib/server/employeeAccess';
 import { BLOGS_ROLES } from '@/lib/roles';
 
@@ -117,6 +117,10 @@ export const PATCH = withErrorHandling(async (req: NextRequest, { params }: { pa
     revalidatePath(`/blogs/${existing.slug}`);
     // A published URL that changes keeps working: the old one forwards to the new one.
     if (existing.status === 'PUBLISHED') await recordSlugChange(existing.slug, slug, access.employee.name);
+  }
+  // A post going live at a URL (first publish, or moved there) takes over any redirect parked on it.
+  if (post.status === 'PUBLISHED' && (existing.status !== 'PUBLISHED' || slug !== existing.slug)) {
+    await releaseBlogSlug(post.slug);
   }
 
   return NextResponse.json({ ok: true, post });

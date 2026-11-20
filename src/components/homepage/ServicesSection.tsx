@@ -1,6 +1,6 @@
 import Link from 'next/link';
 
-const automationSteps = [
+export const automationSteps = [
   { label: 'New lead captured → Instant SMS reply', status: 'SENT', color: 'text-emerald-400' },
   { label: 'Day 1 email: welcome + booking link', status: 'SENT', color: 'text-emerald-400' },
   { label: 'No response → AI follow up call task', status: 'QUEUED', color: 'text-amber-400' },
@@ -8,7 +8,7 @@ const automationSteps = [
   { label: 'Job complete → review request fired', status: 'ACTIVE', color: 'text-emerald-400' },
 ];
 
-const ghlBullets = [
+export const ghlBullets = [
   'Pipelines, calendars, and sub account setup done for you',
   'Email and SMS nurture sequences that revive cold leads',
   'Missed call text back and AI booking bots',
@@ -16,7 +16,7 @@ const ghlBullets = [
   'Full reporting so you see every dollar in the pipeline',
 ];
 
-const services = [
+export const services = [
   {
     icon: '🖥️',
     title: 'Custom Web Design',

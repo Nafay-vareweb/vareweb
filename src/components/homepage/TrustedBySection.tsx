@@ -3,7 +3,7 @@ import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { Zap, Globe, Rocket, Layers, Cpu, Star, Target, Heart, Code, Database } from 'lucide-react';
 
-const companies = [
+export const companies = [
   { name: 'Google', icon: Globe, color: 'text-blue-400' },
   { name: 'Meta', icon: Layers, color: 'text-blue-500' },
   { name: 'Shopify', icon: Cpu, color: 'text-green-400' },

@@ -2,7 +2,7 @@
 
 import React, { JSX, useEffect, useRef, useState } from 'react';
 
-const tabs = [
+export const tabs = [
   {
     id: 'speed',
     title: 'Fast results',
@@ -39,7 +39,7 @@ const tabs = [
 ];
 
 /* ─── Mockup 1: Sprint Timeline ───────────────────────────────────────── */
-function SpeedMockup() {
+export function SpeedMockup() {
   const [step, setStep] = useState(0);
 
   useEffect(() => {
@@ -150,7 +150,7 @@ function SpeedMockup() {
 }
 
 /* ─── Mockup 2: Landing Page Annotation Spotlight ─────────────────────── */
-function ClarityMockup() {
+export function ClarityMockup() {
   const [spot, setSpot] = useState(0);
 
   useEffect(() => {
@@ -278,7 +278,7 @@ function ClarityMockup() {
 
 
 /* ─── Mockup 4: GoHighLevel CRM Dashboard ─────────────────────────────── */
-function GHLMockup() {
+export function GHLMockup() {
   const [phase, setPhase] = useState(0);
 
   useEffect(() => {

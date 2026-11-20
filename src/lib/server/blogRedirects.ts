@@ -1,89 +1,47 @@
 import { revalidatePath } from 'next/cache';
 import { PostStatus } from '@/generated/prisma/enums';
 import { prisma } from '@/lib/prisma';
+import { blogPath, blogSlugOfPath, normalizePath, parseSourcePath, parseTargetUrl, targetPath } from '@/lib/redirectPaths';
+import { invalidateRedirectCache } from '@/lib/server/redirectLookup';
 
-// Shared by the admin and portal redirect APIs, the blog post page (lookup)
-// and the post-save routes (auto-redirect when a published slug is renamed).
+// Redirects for ANY page on the site (a blog post, a service page, a removed
+// page…), applied by src/proxy.ts. Shared by the admin and portal redirect
+// APIs, the blog post page (fallback lookup) and the post-save routes
+// (auto-redirect when a published slug is renamed).
 
 export interface BlogRedirectRow {
   id: string;
-  fromSlug: string;
+  fromPath: string;
   toUrl: string;
   createdBy: string | null;
   createdAt: string;
   updatedAt: string;
-  /** ok = working; shadowed = a published post owns the old URL so it never fires; broken = destination post doesn't exist. */
-  health: 'ok' | 'shadowed' | 'broken';
+  /** ok = working; overrides = a published blog post lives at the old URL and this redirect hides it; broken = the destination blog post doesn't exist. */
+  health: 'ok' | 'overrides' | 'broken';
   healthNote: string | null;
 }
 
 type Result<T> = { ok: true; data: T } | { ok: false; status: number; error: string };
 
-const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-const MAX_URL_LENGTH = 2048;
-
-type DbRow = { id: string; fromSlug: string; toUrl: string; createdBy: string | null; createdAt: Date; updatedAt: Date };
+type DbRow = { id: string; fromPath: string; toUrl: string; createdBy: string | null; createdAt: Date; updatedAt: Date };
 
 function toRow(r: DbRow, health: Pick<BlogRedirectRow, 'health' | 'healthNote'> = { health: 'ok', healthNote: null }): BlogRedirectRow {
   return { ...r, createdAt: r.createdAt.toISOString(), updatedAt: r.updatedAt.toISOString(), ...health };
 }
 
-/** Pulls a bare slug out of whatever the editor pasted: "slug", "/blogs/slug", or a full blog URL. */
-export function parseOldSlug(input: string): string | null {
-  let value = input.trim();
-  if (!value) return null;
-  value = value.replace(/^https?:\/\/[^/]+/i, '').split(/[?#]/)[0];
-  value = value.replace(/^\/+/, '').replace(/\/+$/, '');
-  value = value.replace(/^blogs?\//i, '').toLowerCase();
-  return SLUG_RE.test(value) ? value : null;
+const SOURCE_HELP = 'Enter the old page URL, e.g. /services/old-page or /blogs/my-old-post. Admin, portal and API URLs cannot be redirected.';
+const TARGET_HELP = 'Enter a destination: a path like /services/new-page, or a full https:// URL.';
+
+function revalidateSource(fromPath: string) {
+  revalidatePath(fromPath);
+  const slug = blogSlugOfPath(fromPath);
+  if (slug) revalidatePath(`/blog/${slug}`);
 }
 
-/**
- * Accepts a site path ("/blogs/x", "/services"), an absolute http(s) URL, or a
- * bare post slug (expanded to "/blogs/<slug>"). Rejects anything else —
- * notably "//host" and "javascript:" style values.
- */
-export function parseTargetUrl(input: string): string | null {
-  const value = input.trim();
-  if (!value || value.length > MAX_URL_LENGTH || /\s/.test(value)) return null;
-  if (value.startsWith('//')) return null;
-  if (value.startsWith('/')) return value;
-  if (/^https?:\/\//i.test(value)) {
-    try {
-      const url = new URL(value);
-      return url.hostname ? url.toString() : null;
-    } catch {
-      return null;
-    }
-  }
-  return SLUG_RE.test(value.toLowerCase()) ? `/blogs/${value.toLowerCase()}` : null;
-}
-
-/** The blog slug a destination points at, when it points at one of our own posts. */
-function targetPostSlug(toUrl: string): string | null {
-  let path = toUrl;
-  if (/^https?:\/\//i.test(toUrl)) {
-    try {
-      const url = new URL(toUrl);
-      if (!/(^|\.)vareweb\.com$/i.test(url.hostname)) return null;
-      path = url.pathname;
-    } catch {
-      return null;
-    }
-  }
-  const match = path.split(/[?#]/)[0].replace(/\/+$/, '').match(/^\/blogs?\/([^/]+)$/i);
-  return match ? match[1].toLowerCase() : null;
-}
-
-function revalidateSlug(slug: string) {
-  revalidatePath(`/blogs/${slug}`);
-  revalidatePath(`/blog/${slug}`);
-}
-
-/** Where /blogs/[slug] should forward to when no published post owns it. Never throws. */
+/** Fallback for /blogs/[slug]: the proxy normally forwards first, this covers a stale in-memory copy. Never throws. */
 export async function getBlogRedirectTarget(slug: string): Promise<string | null> {
   try {
-    const found = await prisma.blogRedirect.findUnique({ where: { fromSlug: slug.toLowerCase() }, select: { toUrl: true } });
+    const found = await prisma.blogRedirect.findUnique({ where: { fromPath: blogPath(slug.toLowerCase()) }, select: { toUrl: true } });
     return found?.toUrl ?? null;
   } catch (error) {
     console.error('Failed to look up blog redirect:', error);
@@ -94,72 +52,85 @@ export async function getBlogRedirectTarget(slug: string): Promise<string | null
 /** Redirects plus a health check on each, so a backwards or dead redirect is visible instead of silently doing nothing. */
 export async function listBlogRedirects(): Promise<BlogRedirectRow[]> {
   const rows = await prisma.blogRedirect.findMany({ orderBy: { updatedAt: 'desc' } });
-  const targets = rows.map((r) => targetPostSlug(r.toUrl));
-  const wanted = [...new Set([...rows.map((r) => r.fromSlug), ...targets.filter((t): t is string => Boolean(t))])];
+  const sources = rows.map((r) => blogSlugOfPath(r.fromPath));
+  const targets = rows.map((r) => {
+    const path = targetPath(r.toUrl);
+    return path ? blogSlugOfPath(path) : null;
+  });
+  const wanted = [...new Set([...sources, ...targets].filter((s): s is string => Boolean(s)))];
   const published = new Set(
-    (await prisma.blogPost.findMany({ where: { slug: { in: wanted }, status: PostStatus.PUBLISHED }, select: { slug: true } })).map((p) => p.slug)
+    wanted.length
+      ? (await prisma.blogPost.findMany({ where: { slug: { in: wanted }, status: PostStatus.PUBLISHED }, select: { slug: true } })).map((p) => p.slug)
+      : []
   );
-  const redirectSources = new Set(rows.map((r) => r.fromSlug));
+  const redirectSources = new Set(rows.map((r) => r.fromPath));
   return rows.map((r, i) => {
-    if (published.has(r.fromSlug)) {
-      return toRow(r, { health: 'shadowed', healthNote: 'Not used: a published post already lives at this URL, so visitors see that post instead.' });
+    const source = sources[i];
+    if (source && published.has(source)) {
+      return toRow(r, { health: 'overrides', healthNote: 'A published post lives at this URL, but this redirect sends visitors away from it. Remove the redirect to show the post again.' });
     }
     const target = targets[i];
-    if (target && !published.has(target) && !redirectSources.has(target)) {
+    if (target && !published.has(target) && !redirectSources.has(blogPath(target))) {
       return toRow(r, { health: 'broken', healthNote: `Destination not found: no published post at /blogs/${target}.` });
     }
     return toRow(r);
   });
 }
 
-async function validate(fromSlug: string, toUrl: string, ignoreId?: string): Promise<string | null> {
-  const targetSlug = targetPostSlug(toUrl);
-  if (targetSlug === fromSlug) return 'A URL cannot redirect to itself.';
+async function validate(fromPath: string, toUrl: string, ignoreId?: string): Promise<string | null> {
+  const destination = targetPath(toUrl);
+  if (destination === fromPath) return 'A URL cannot redirect to itself.';
 
-  if (targetSlug) {
+  const destinationSlug = destination ? blogSlugOfPath(destination) : null;
+  if (destinationSlug) {
     const [post, hop] = await Promise.all([
-      prisma.blogPost.findFirst({ where: { slug: targetSlug, status: PostStatus.PUBLISHED }, select: { id: true } }),
-      prisma.blogRedirect.findUnique({ where: { fromSlug: targetSlug }, select: { id: true } }),
+      prisma.blogPost.findFirst({ where: { slug: destinationSlug, status: PostStatus.PUBLISHED }, select: { id: true } }),
+      prisma.blogRedirect.findUnique({ where: { fromPath: blogPath(destinationSlug) }, select: { id: true } }),
     ]);
     if (!post && !hop) {
-      return `There is no published post at /blogs/${targetSlug}, so visitors would land on a "Not found" page. Check the destination, or publish that post first.`;
+      return `There is no published post at /blogs/${destinationSlug}, so visitors would land on a "Not found" page. Check the destination, or publish that post first.`;
     }
   }
 
-  const owner = await prisma.blogPost.findFirst({ where: { slug: fromSlug, status: PostStatus.PUBLISHED }, select: { title: true } });
-  if (owner) {
-    return `"${owner.title}" is still published at this URL, so a redirect here would never be used. Rename or unpublish that post first.`;
+  // A redirect fires before the page does, so one parked on a live post's URL would hide that post.
+  const sourceSlug = blogSlugOfPath(fromPath);
+  if (sourceSlug) {
+    const owner = await prisma.blogPost.findFirst({ where: { slug: sourceSlug, status: PostStatus.PUBLISHED }, select: { title: true } });
+    if (owner) {
+      return `"${owner.title}" is still published at this URL, so a redirect here would hide it. Rename or unpublish that post first.`;
+    }
   }
 
   // Follow the destination through existing redirects to catch loops (A → B → A).
-  const seen = new Set<string>([fromSlug]);
-  let next = targetSlug;
+  const seen = new Set<string>([fromPath]);
+  let next = destination;
   for (let hops = 0; next && hops < 10; hops++) {
     if (seen.has(next)) return 'That would create a redirect loop.';
     seen.add(next);
-    const hop = await prisma.blogRedirect.findUnique({ where: { fromSlug: next }, select: { id: true, toUrl: true } });
+    const hop = await prisma.blogRedirect.findUnique({ where: { fromPath: next }, select: { id: true, toUrl: true } });
     if (!hop || hop.id === ignoreId) break;
-    next = targetPostSlug(hop.toUrl);
+    next = targetPath(hop.toUrl);
   }
   return null;
 }
 
-export async function saveBlogRedirect(input: { fromSlug: string; toUrl: string }, actorName: string): Promise<Result<BlogRedirectRow>> {
-  const fromSlug = parseOldSlug(input.fromSlug ?? '');
-  if (!fromSlug) return { ok: false, status: 400, error: 'Enter the old blog URL or slug, e.g. /blogs/my-old-post.' };
+export async function saveBlogRedirect(input: { fromPath: string; toUrl: string }, actorName: string): Promise<Result<BlogRedirectRow>> {
+  const fromPath = parseSourcePath(input.fromPath ?? '');
+  if (!fromPath) return { ok: false, status: 400, error: SOURCE_HELP };
   const toUrl = parseTargetUrl(input.toUrl ?? '');
-  if (!toUrl) return { ok: false, status: 400, error: 'Enter a destination: a path like /blogs/new-post, or a full https:// URL.' };
+  if (!toUrl) return { ok: false, status: 400, error: TARGET_HELP };
 
-  const existing = await prisma.blogRedirect.findUnique({ where: { fromSlug }, select: { id: true } });
-  const problem = await validate(fromSlug, toUrl, existing?.id);
+  const existing = await prisma.blogRedirect.findUnique({ where: { fromPath }, select: { id: true } });
+  const problem = await validate(fromPath, toUrl, existing?.id);
   if (problem) return { ok: false, status: 400, error: problem };
 
   const row = await prisma.blogRedirect.upsert({
-    where: { fromSlug },
-    create: { fromSlug, toUrl, createdBy: actorName },
+    where: { fromPath },
+    create: { fromPath, toUrl, createdBy: actorName },
     update: { toUrl },
   });
-  revalidateSlug(fromSlug);
+  invalidateRedirectCache();
+  revalidateSource(fromPath);
   return { ok: true, data: toRow(row) };
 }
 
@@ -167,13 +138,14 @@ export async function updateBlogRedirect(id: string, input: { toUrl: string }): 
   const existing = await prisma.blogRedirect.findUnique({ where: { id } });
   if (!existing) return { ok: false, status: 404, error: 'Redirect not found.' };
   const toUrl = parseTargetUrl(input.toUrl ?? '');
-  if (!toUrl) return { ok: false, status: 400, error: 'Enter a destination: a path like /blogs/new-post, or a full https:// URL.' };
+  if (!toUrl) return { ok: false, status: 400, error: TARGET_HELP };
 
-  const problem = await validate(existing.fromSlug, toUrl, id);
+  const problem = await validate(existing.fromPath, toUrl, id);
   if (problem) return { ok: false, status: 400, error: problem };
 
   const row = await prisma.blogRedirect.update({ where: { id }, data: { toUrl } });
-  revalidateSlug(row.fromSlug);
+  invalidateRedirectCache();
+  revalidateSource(row.fromPath);
   return { ok: true, data: toRow(row) };
 }
 
@@ -181,7 +153,8 @@ export async function deleteBlogRedirect(id: string): Promise<Result<null>> {
   const existing = await prisma.blogRedirect.findUnique({ where: { id } });
   if (!existing) return { ok: false, status: 404, error: 'Redirect not found.' };
   await prisma.blogRedirect.delete({ where: { id } });
-  revalidateSlug(existing.fromSlug);
+  invalidateRedirectCache();
+  revalidateSource(existing.fromPath);
   return { ok: true, data: null };
 }
 
@@ -194,20 +167,36 @@ export async function deleteBlogRedirect(id: string): Promise<Result<null>> {
 export async function recordSlugChange(oldSlug: string, newSlug: string, actorName: string): Promise<void> {
   if (oldSlug === newSlug) return;
   try {
-    const toUrl = `/blogs/${newSlug}`;
-    await prisma.blogRedirect.deleteMany({ where: { fromSlug: newSlug } });
+    const fromPath = blogPath(oldSlug);
+    const toUrl = blogPath(newSlug);
+    await prisma.blogRedirect.deleteMany({ where: { fromPath: toUrl } });
     await prisma.blogRedirect.upsert({
-      where: { fromSlug: oldSlug },
-      create: { fromSlug: oldSlug, toUrl, createdBy: actorName },
+      where: { fromPath },
+      create: { fromPath, toUrl, createdBy: actorName },
       update: { toUrl },
     });
-    const pointingAtOld = await prisma.blogRedirect.findMany({ where: { toUrl: `/blogs/${oldSlug}` }, select: { id: true, fromSlug: true } });
+    const pointingAtOld = await prisma.blogRedirect.findMany({ where: { toUrl: fromPath }, select: { id: true, fromPath: true } });
     for (const r of pointingAtOld) {
       await prisma.blogRedirect.update({ where: { id: r.id }, data: { toUrl } });
-      revalidateSlug(r.fromSlug);
+      revalidateSource(r.fromPath);
     }
-    revalidateSlug(oldSlug);
+    invalidateRedirectCache();
+    revalidateSource(fromPath);
   } catch (error) {
     console.error('Failed to record blog slug change redirect:', error);
+  }
+}
+
+/**
+ * A post that goes live at a URL takes over any redirect parked there —
+ * redirects fire before the page does, so leaving it would hide the new post.
+ * Never throws.
+ */
+export async function releaseBlogSlug(slug: string): Promise<void> {
+  try {
+    const { count } = await prisma.blogRedirect.deleteMany({ where: { fromPath: normalizePath(blogPath(slug)) } });
+    if (count > 0) invalidateRedirectCache();
+  } catch (error) {
+    console.error('Failed to release blog redirect for a published post:', error);
   }
 }

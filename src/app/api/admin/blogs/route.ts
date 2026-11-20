@@ -5,6 +5,7 @@ import { prisma } from '@/lib/prisma';
 import type { Prisma } from '@/generated/prisma/client';
 import { slugify, uniqueSlug } from '@/lib/server/slug';
 import { withErrorHandling } from '@/lib/server/apiHandler';
+import { releaseBlogSlug } from '@/lib/server/blogRedirects';
 
 export const GET = withErrorHandling(async (req: NextRequest) => {
   const { searchParams } = new URL(req.url);
@@ -95,6 +96,8 @@ export const POST = withErrorHandling(async (req: NextRequest) => {
     revalidatePath('/blogs');
     revalidatePath(`/blog/${slug}`);
     revalidatePath(`/blogs/${slug}`);
+    // A redirect left on this URL would send visitors away from the new post.
+    await releaseBlogSlug(slug);
   }
 
   return NextResponse.json({ ok: true, post }, { status: 201 });

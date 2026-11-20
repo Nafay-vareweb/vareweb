@@ -1,4 +1,4 @@
-const features = [
+export const features = [
   { label: 'Semantic HTML & heading structure', status: 'SHIPPED' },
   { label: 'Schema markup (Organization, Service, FAQ)', status: 'SHIPPED' },
   { label: 'Fast Core Web Vitals & mobile UX', status: 'SHIPPED' },
