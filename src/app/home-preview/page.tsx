@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false, googleBot: { index: false, follow: false } },
   alternates: { canonical: 'https://vareweb.com' },
 };
-
+ 
 export const revalidate = 300;
 
 export default async function HomePreviewPage() {
