@@ -1,9 +1,10 @@
+import { cache } from 'react';
 import { prisma } from '@/lib/prisma';
 import { PostStatus } from '@/generated/prisma/enums';
 import type { Prisma } from '@/generated/prisma/client';
 import type { Block } from '@/lib/blocks/types';
 import { blocksToHtml } from '@/lib/blocks/renderHtml';
-import type { BlogPost } from '@/lib/blog';
+import { withDbRetry, type BlogPost } from '@/lib/blog';
 
 export type AuthorProfile = {
   id: string;
@@ -47,9 +48,11 @@ function mapPost(post: PostRow): BlogPost {
   };
 }
 
-export async function getAuthorBySlug(slug: string): Promise<AuthorProfile | null> {
-  try {
-    const author = await prisma.author.findUnique({
+// Same rule as the blog helpers: throw on DB failure (after retries) so a
+// transient error can't be cached as a 404 author page. cache() dedupes the
+// generateMetadata + page calls within one request.
+export const getAuthorBySlug = cache(async (slug: string): Promise<AuthorProfile | null> => {
+    const author = await withDbRetry(`getAuthorBySlug(${slug})`, () => prisma.author.findUnique({
       where: { slug },
       include: {
         posts: {
@@ -58,7 +61,7 @@ export async function getAuthorBySlug(slug: string): Promise<AuthorProfile | nul
           include: { author: true },
         },
       },
-    });
+    }));
     if (!author) return null;
 
     return {
@@ -76,11 +79,7 @@ export async function getAuthorBySlug(slug: string): Promise<AuthorProfile | nul
       },
       posts: author.posts.map(mapPost),
     };
-  } catch (error) {
-    console.error('Failed to fetch author by slug:', error);
-    return null;
-  }
-}
+});
 
 export async function getAllAuthorSlugs(): Promise<string[]> {
   try {

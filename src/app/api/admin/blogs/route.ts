@@ -6,6 +6,19 @@ import type { Prisma } from '@/generated/prisma/client';
 import { slugify, uniqueSlug } from '@/lib/server/slug';
 import { withErrorHandling } from '@/lib/server/apiHandler';
 
+// Everything that lists or links blog posts and must reflect a change at once.
+function revalidateBlogSurfaces(...slugs: string[]) {
+  revalidatePath('/blog');
+  revalidatePath('/blogs');
+  revalidatePath('/');            // homepage "From the blog" strip
+  revalidatePath('/sitemap.xml');
+  revalidatePath('/authors/[slug]', 'page');
+  for (const slug of slugs) {
+    revalidatePath(`/blog/${slug}`);
+    revalidatePath(`/blogs/${slug}`);
+  }
+}
+
 export const GET = withErrorHandling(async (req: NextRequest) => {
   const { searchParams } = new URL(req.url);
   const status = searchParams.get('status');
@@ -69,10 +82,7 @@ export const POST = withErrorHandling(async (req: NextRequest) => {
   });
 
   if (post.status === 'PUBLISHED') {
-    revalidatePath('/blog');
-    revalidatePath('/blogs');
-    revalidatePath(`/blog/${slug}`);
-    revalidatePath(`/blogs/${slug}`);
+    revalidateBlogSurfaces(slug);
   }
 
   return NextResponse.json({ ok: true, post }, { status: 201 });

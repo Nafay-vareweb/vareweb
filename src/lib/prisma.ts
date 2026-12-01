@@ -32,6 +32,13 @@ function parseDatabaseUrl(databaseUrl: string) {
     password: decodeURIComponent(url.password),
     database: url.pathname.replace(/^\//, ''),
     connectionLimit: 5,
+    // The mariadb driver's default connectTimeout is only 1000 ms. Opening a
+    // fresh connection from a cold serverless function to the remote MySQL
+    // host regularly takes longer than that, and every such timeout used to
+    // surface as a cached 404 on blog posts. Give it real headroom.
+    connectTimeout: 10_000,
+    // How long a query waits for a free pooled connection before erroring.
+    acquireTimeout: 15_000,
   };
 }
 

@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import { ArrowLeft, Calendar, FileText, Github, Globe, GraduationCap, Linkedin, Twitter, User } from 'lucide-react';
 import { getAuthorBySlug, getAllAuthorSlugs } from '@/lib/authors';
 
-export const revalidate = 300;
+export const revalidate = 3600;
 export const dynamicParams = true;
 
 export async function generateStaticParams() {
@@ -21,7 +21,12 @@ export async function generateMetadata({
   const author = await getAuthorBySlug(slug);
 
   if (!author) {
-    return { title: 'Author Not Found | Vareweb', description: 'The requested author profile could not be found.' };
+    return {
+      title: 'Author Not Found | Vareweb',
+      description: 'The requested author profile could not be found.',
+      alternates: { canonical: null },
+      robots: { index: false, follow: true },
+    };
   }
 
   const description =

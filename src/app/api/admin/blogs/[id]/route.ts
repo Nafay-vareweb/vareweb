@@ -6,6 +6,19 @@ import type { Prisma } from '@/generated/prisma/client';
 import { slugify, uniqueSlug } from '@/lib/server/slug';
 import { withErrorHandling } from '@/lib/server/apiHandler';
 
+// Everything that lists or links blog posts and must reflect a change at once.
+function revalidateBlogSurfaces(...slugs: string[]) {
+  revalidatePath('/blog');
+  revalidatePath('/blogs');
+  revalidatePath('/');            // homepage "From the blog" strip
+  revalidatePath('/sitemap.xml');
+  revalidatePath('/authors/[slug]', 'page');
+  for (const slug of slugs) {
+    revalidatePath(`/blog/${slug}`);
+    revalidatePath(`/blogs/${slug}`);
+  }
+}
+
 export const GET = withErrorHandling(async (_req: NextRequest, { params }: { params: Promise<{ id: string }> }) => {
   const { id } = await params;
   const post = await prisma.blogPost.findUnique({ where: { id }, include: { author: true } });
@@ -81,14 +94,7 @@ export const PATCH = withErrorHandling(async (req: NextRequest, { params }: { pa
   // Refresh the listing page plus both the old and new slug's post page —
   // otherwise publish/edit/unpublish wouldn't show up until the next
   // periodic revalidation (or a full redeploy for the listing page).
-  revalidatePath('/blog');
-  revalidatePath('/blogs');
-  revalidatePath(`/blog/${post.slug}`);
-  revalidatePath(`/blogs/${post.slug}`);
-  if (slug !== existing.slug) {
-    revalidatePath(`/blog/${existing.slug}`);
-    revalidatePath(`/blogs/${existing.slug}`);
-  }
+  revalidateBlogSurfaces(post.slug, ...(slug !== existing.slug ? [existing.slug] : []));
 
   return NextResponse.json({ ok: true, post });
 });
@@ -97,10 +103,7 @@ export const DELETE = withErrorHandling(async (_req: NextRequest, { params }: { 
   const { id } = await params;
   try {
     const deleted = await prisma.blogPost.delete({ where: { id } });
-    revalidatePath('/blog');
-    revalidatePath('/blogs');
-    revalidatePath(`/blog/${deleted.slug}`);
-    revalidatePath(`/blogs/${deleted.slug}`);
+    revalidateBlogSurfaces(deleted.slug);
     return NextResponse.json({ ok: true });
   } catch {
     return NextResponse.json({ ok: false, error: 'Post not found.' }, { status: 404 });

@@ -3,7 +3,10 @@ import { notFound } from 'next/navigation';
 import { getPublishedBlogBySlug, getAllPostSlugs } from '@/lib/blog';
 import BlogPostClient from '@/app/blog/BlogPostClient';
 
-export const revalidate = 300;
+// Admin publish/edit/delete calls revalidatePath for instant updates, so the
+// time-based refresh is only a safety net. Fewer background regenerations =
+// fewer DB round-trips to the shared MySQL host.
+export const revalidate = 3600;
 export const dynamicParams = true;
 
 export async function generateStaticParams() {
@@ -20,9 +23,13 @@ export async function generateMetadata({
   const { blog } = await getPublishedBlogBySlug(slug);
 
   if (!blog) {
+    // Genuinely missing post: don't inherit the layout's homepage canonical,
+    // and keep the 404 out of the index.
     return {
       title: 'Post Not Found | Vareweb',
       description: 'The requested blog post could not be found.',
+      alternates: { canonical: null },
+      robots: { index: false, follow: true },
     };
   }
 

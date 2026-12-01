@@ -5,7 +5,9 @@ import { getPublishedBlogPosts } from '@/lib/blog';
 // Without this the listing page is fully static (built once, cached forever)
 // while the admin API's revalidatePath calls cover instant updates on
 // publish/edit/delete — this is just the periodic safety net.
-export const revalidate = 60;
+// getPublishedBlogPosts throws on DB failure, so a failed refresh keeps the
+// last good listing instead of caching an empty blog page.
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: 'Blog - Web Design, SEO & Digital Marketing Insights | Vareweb',

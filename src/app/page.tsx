@@ -23,7 +23,9 @@ import { getPublishedBlogPosts } from '@/lib/blog';
 export const revalidate = 300;
 
 export default async function HomePage() {
-  const posts = await getPublishedBlogPosts(3);
+  // The blog strip is optional — if the DB is unreachable, render the
+  // homepage without it rather than erroring the whole page.
+  const posts = await getPublishedBlogPosts(3).catch(() => []);
 
   return (
     <main className="relative w-full">
