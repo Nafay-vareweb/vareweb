@@ -11,6 +11,7 @@ import type { Metadata } from 'next';
 // never-logged-in visitor.
 export const dynamic = 'force-dynamic';
 
+
 export const metadata: Metadata = {
   title: { absolute: 'Admin | Vareweb' },
   robots: { index: false, follow: false },
