@@ -6,6 +6,8 @@
 // just because the database was briefly unreachable. Returning null/[]
 // instead gets cached as if the posts really didn't exist.
 
+import { unstable_cache } from 'next/cache';
+
 const RETRY_DELAYS_MS = [300, 1000];
 
 /**
@@ -25,7 +27,36 @@ function isConnectionQuotaError(error: unknown): boolean {
   return /ER_USER_LIMIT_REACHED|max_connections_per_hour/.test(String(error));
 }
 
-export async function withDbRetry<T>(label: string, fn: () => Promise<T>): Promise<T> {
+/**
+ * True while `next build` runs without DATABASE_URL (it has been missing from
+ * the Vercel build environment even though the running site has it). Only
+ * then may a page be built without data; a database that is configured but
+ * down still fails the build, so the previous good deployment stays live.
+ */
+function buildingWithoutDatabase(): boolean {
+  return process.env.NEXT_PHASE === 'phase-production-build' && !process.env.DATABASE_URL;
+}
+
+// Lowers the refresh interval of the page being built to 60s: Next gives a
+// page the shortest revalidate of any cache it reads while rendering. So a
+// page built without data replaces itself with real data on its first
+// refresh at runtime, and that render (which doesn't come here) goes back to
+// the page's normal daily interval.
+const refreshSoon = unstable_cache(async () => true, ['built-without-database'], { revalidate: 60 });
+
+interface BuildFallback<T> {
+  /** What to build with when the build has no DATABASE_URL. */
+  value: T;
+  /** Make the page refresh within a minute (pages); leave false for generateStaticParams. */
+  refreshSoon: boolean;
+}
+
+export async function withDbRetry<T>(label: string, fn: () => Promise<T>, buildFallback?: BuildFallback<T>): Promise<T> {
+  if (buildFallback && buildingWithoutDatabase()) {
+    console.warn(`[db] ${label}: DATABASE_URL is not set during this build — building without data; it fills in at runtime.`);
+    if (buildFallback.refreshSoon) await refreshSoon();
+    return buildFallback.value;
+  }
   let lastError: unknown;
   for (let attempt = 0; attempt <= RETRY_DELAYS_MS.length; attempt++) {
     try {

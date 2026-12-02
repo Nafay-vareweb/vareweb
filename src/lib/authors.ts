@@ -89,7 +89,9 @@ export async function getAllAuthorSlugs(): Promise<string[]> {
     prisma.author.findMany({
       where: { posts: { some: { status: PostStatus.PUBLISHED } } },
       select: { slug: true },
-    })
+    }),
+    // Build without DATABASE_URL: author pages render on their first visit.
+    { value: [], refreshSoon: false }
   );
   return authors.map((a) => a.slug);
 }

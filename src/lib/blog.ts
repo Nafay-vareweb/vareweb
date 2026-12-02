@@ -105,7 +105,9 @@ export async function getPublishedBlogSummaries(limit = 10): Promise<BlogSummary
       orderBy: { publishedAt: 'desc' },
       take: limit,
       select: SUMMARY_SELECT,
-    })
+    }),
+    // Build without DATABASE_URL: build empty, refresh with real posts within a minute.
+    { value: [], refreshSoon: true }
   );
   return posts.map(mapSummary);
 }
@@ -179,7 +181,9 @@ export async function getAllPostSlugs(): Promise<string[]> {
     prisma.blogPost.findMany({
       where: { status: PostStatus.PUBLISHED },
       select: { slug: true },
-    })
+    }),
+    // Build without DATABASE_URL: no posts pre-rendered; each renders on its first visit.
+    { value: [], refreshSoon: false }
   );
   return posts.map((p) => p.slug);
 }
