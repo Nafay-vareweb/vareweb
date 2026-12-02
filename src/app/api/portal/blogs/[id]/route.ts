@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
-import { revalidatePath } from 'next/cache';
+import { revalidateBlogSurfaces } from '@/lib/server/blogRevalidate';
 import { prisma } from '@/lib/prisma';
 import type { Prisma } from '@/generated/prisma/client';
 import { slugify, uniqueSlug } from '@/lib/server/slug';
@@ -108,13 +108,8 @@ export const PATCH = withErrorHandling(async (req: NextRequest, { params }: { pa
     },
   });
 
-  revalidatePath('/blog');
-  revalidatePath('/blogs');
-  revalidatePath(`/blog/${post.slug}`);
-  revalidatePath(`/blogs/${post.slug}`);
+  revalidateBlogSurfaces(post.slug, existing.slug);
   if (slug !== existing.slug) {
-    revalidatePath(`/blog/${existing.slug}`);
-    revalidatePath(`/blogs/${existing.slug}`);
     // A published URL that changes keeps working: the old one forwards to the new one.
     if (existing.status === 'PUBLISHED') await recordSlugChange(existing.slug, slug, access.employee.name);
   }

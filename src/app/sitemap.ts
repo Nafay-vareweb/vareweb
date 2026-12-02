@@ -4,6 +4,12 @@ import { portfolioItems } from '@/app/portfolio/data';
 import { getPublishedBlogSummaries } from '@/lib/blog';
 import { getAllAuthorSlugs } from '@/lib/authors';
 
+// Refreshes daily as a safety net; publishing, editing or deleting a post
+// refreshes it immediately (see blogRevalidate.ts). Blog/author lookups throw
+// on DB failure, so a failed refresh keeps the last good sitemap instead of
+// publishing one with every post missing.
+export const revalidate = 86400;
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = 'https://vareweb.com';
   const now = new Date().toISOString();
@@ -36,32 +42,22 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.6,
   }));
 
-  let blogPages: MetadataRoute.Sitemap = [];
-  try {
-    const posts = await getPublishedBlogSummaries(5000);
-    blogPages = posts.map((post) => ({
-      url: `${baseUrl}/blogs/${post.slug}`,
-      // Last real edit, so search engines recrawl updated articles.
-      lastModified: post.updatedAt || post.publishedAt || now,
-      changeFrequency: 'monthly' as const,
-      priority: 0.6,
-    }));
-  } catch {
-    // Blog API unavailable — skip blog posts in sitemap
-  }
+  const posts = await getPublishedBlogSummaries(5000);
+  const blogPages: MetadataRoute.Sitemap = posts.map((post) => ({
+    url: `${baseUrl}/blogs/${post.slug}`,
+    // Last real edit, so search engines recrawl updated articles.
+    lastModified: post.updatedAt || post.publishedAt || now,
+    changeFrequency: 'monthly' as const,
+    priority: 0.6,
+  }));
 
-  let authorPages: MetadataRoute.Sitemap = [];
-  try {
-    const slugs = await getAllAuthorSlugs();
-    authorPages = slugs.map((slug) => ({
-      url: `${baseUrl}/authors/${slug}`,
-      lastModified: now,
-      changeFrequency: 'weekly' as const,
-      priority: 0.4,
-    }));
-  } catch {
-    // Author API unavailable — skip author pages in sitemap
-  }
+  const slugs = await getAllAuthorSlugs();
+  const authorPages: MetadataRoute.Sitemap = slugs.map((slug) => ({
+    url: `${baseUrl}/authors/${slug}`,
+    lastModified: now,
+    changeFrequency: 'weekly' as const,
+    priority: 0.4,
+  }));
 
   return [...staticPages, ...servicePages, ...portfolioPages, ...blogPages, ...authorPages];
 }

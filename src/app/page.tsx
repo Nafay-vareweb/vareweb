@@ -19,7 +19,10 @@ import CTABannerSection from '@/components/homepage/CTABannerSection';
 import { getPublishedBlogSummaries } from '@/lib/blog';
 
 
-export const revalidate = 300;
+// Safety-net refresh once a day. Publishing, editing or deleting a post (or
+// author) refreshes affected pages immediately (see blogRevalidate.ts), and a
+// failed refresh keeps the last good page.
+export const revalidate = 86400;
 
 export default async function HomePage() {
   const posts = await getPublishedBlogSummaries(3);

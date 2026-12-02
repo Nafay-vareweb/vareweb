@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
-import { revalidatePath } from 'next/cache';
+import { revalidateBlogSurfaces } from '@/lib/server/blogRevalidate';
 import { prisma } from '@/lib/prisma';
 import type { Prisma } from '@/generated/prisma/client';
 import { slugify, uniqueSlug } from '@/lib/server/slug';
@@ -102,13 +102,8 @@ export const PATCH = withErrorHandling(async (req: NextRequest, { params }: { pa
   // Refresh the listing page plus both the old and new slug's post page —
   // otherwise publish/edit/unpublish wouldn't show up until the next
   // periodic revalidation (or a full redeploy for the listing page).
-  revalidatePath('/blog');
-  revalidatePath('/blogs');
-  revalidatePath(`/blog/${post.slug}`);
-  revalidatePath(`/blogs/${post.slug}`);
+  revalidateBlogSurfaces(post.slug, existing.slug);
   if (slug !== existing.slug) {
-    revalidatePath(`/blog/${existing.slug}`);
-    revalidatePath(`/blogs/${existing.slug}`);
     // A published URL that changes keeps working: the old one forwards to the new one.
     if (existing.status === 'PUBLISHED') {
       const actor = await getAdminActor(req);
@@ -127,10 +122,7 @@ export const DELETE = withErrorHandling(async (_req: NextRequest, { params }: { 
   const { id } = await params;
   try {
     const deleted = await prisma.blogPost.delete({ where: { id } });
-    revalidatePath('/blog');
-    revalidatePath('/blogs');
-    revalidatePath(`/blog/${deleted.slug}`);
-    revalidatePath(`/blogs/${deleted.slug}`);
+    revalidateBlogSurfaces(deleted.slug);
     return NextResponse.json({ ok: true });
   } catch {
     return NextResponse.json({ ok: false, error: 'Post not found.' }, { status: 404 });

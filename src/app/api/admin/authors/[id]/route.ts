@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { prisma } from '@/lib/prisma';
 import { withErrorHandling } from '@/lib/server/apiHandler';
+import { revalidateAuthorSurfaces } from '@/lib/server/blogRevalidate';
 import { formErrorMessage, optionalEmailField } from '@/lib/server/fields';
 
 export const GET = withErrorHandling(async (_req: NextRequest, { params }: { params: Promise<{ id: string }> }) => {
@@ -47,6 +48,7 @@ export const PATCH = withErrorHandling(async (req: NextRequest, { params }: { pa
         ...(data.googleScholarUrl !== undefined ? { googleScholarUrl: data.googleScholarUrl || null } : {}),
       },
     });
+    revalidateAuthorSurfaces();
     return NextResponse.json({ ok: true, author });
   } catch {
     return NextResponse.json({ ok: false, error: 'Author not found.' }, { status: 404 });
@@ -57,6 +59,7 @@ export const DELETE = withErrorHandling(async (_req: NextRequest, { params }: { 
   const { id } = await params;
   try {
     await prisma.author.delete({ where: { id } });
+    revalidateAuthorSurfaces();
     return NextResponse.json({ ok: true });
   } catch {
     return NextResponse.json({ ok: false, error: 'Author not found.' }, { status: 404 });

@@ -14,8 +14,8 @@ export interface PublicBanner {
   ctaLink: string | null;
 }
 
+// Throws on failure so unstable_cache never stores a failed lookup as "no banner".
 async function loadPublicBanner(): Promise<PublicBanner | null> {
-  try {
     const banner = await currentPublicBanner();
     if (!banner) return null;
     return {
@@ -29,11 +29,6 @@ async function loadPublicBanner(): Promise<PublicBanner | null> {
       ctaText: banner.ctaText,
       ctaLink: banner.ctaLink,
     };
-  } catch (err) {
-    // No banner is better than a failed page render (e.g. DB unreachable).
-    console.error('[promo] could not load the public banner', err);
-    return null;
-  }
 }
 
 /**
@@ -42,8 +37,25 @@ async function loadPublicBanner(): Promise<PublicBanner | null> {
  * page never shifts down when it appears; the browser still re-checks
  * /api/promo-banner after load, so a just-changed campaign shows up anyway.
  */
-export const getPublicBannerForRender = unstable_cache(loadPublicBanner, ['public-promo-banner'], {
+const loadPublicBannerCached = unstable_cache(loadPublicBanner, ['public-promo-banner'], {
   revalidate: 300,
   tags: [PROMO_BANNER_TAG],
 });
+
+/**
+ * For /api/promo-banner, which every page view calls from the browser. Shares
+ * the cache above, so the database is queried about once per 5 minutes (or
+ * right after a banner edit) instead of on every page view. Throws on failure.
+ */
+export const getPublicBanner = loadPublicBannerCached;
+
+/** For server rendering: no banner is better than a failed page render. */
+export async function getPublicBannerForRender(): Promise<PublicBanner | null> {
+  try {
+    return await loadPublicBannerCached();
+  } catch (err) {
+    console.error('[promo] could not load the public banner', err);
+    return null;
+  }
+}
 

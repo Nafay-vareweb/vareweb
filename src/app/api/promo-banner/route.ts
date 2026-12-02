@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { withErrorHandling } from '@/lib/server/apiHandler';
-import { currentPublicBanner } from '@/lib/server/promo/handlers';
+import { getPublicBanner } from '@/lib/server/promo/publicBanner';
 
 // Public, unauthenticated — the site-wide banner the marketing pages render.
 // Visibility is resolved here, at read time, from each campaign's dates —
@@ -8,7 +8,9 @@ import { currentPublicBanner } from '@/lib/server/promo/handlers';
 // and an expired campaign can never reappear after downtime. When several
 // are eligible, the overlap rules in src/lib/promo/selection.ts pick one.
 export const GET = withErrorHandling(async () => {
-  const banner = await currentPublicBanner();
+  // Cached (see publicBanner.ts). On failure withErrorHandling answers ok:false
+  // and the browser keeps the server-rendered banner.
+  const banner = await getPublicBanner();
   return NextResponse.json({
     ok: true,
     banner: banner

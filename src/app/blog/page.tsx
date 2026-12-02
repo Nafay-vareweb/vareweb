@@ -3,10 +3,10 @@ import BlogListingClient from '@/app/blog/BlogListingClient';
 import { getPublishedBlogSummaries } from '@/lib/blog';
 import { BRAND_IMAGES } from '@/lib/brandImages';
 
-// Without this the listing page is fully static (built once, cached forever)
-// while the admin API's revalidatePath calls cover instant updates on
-// publish/edit/delete — this is just the periodic safety net.
-export const revalidate = 60;
+// Safety-net refresh once a day. Publishing, editing or deleting a post (or
+// author) refreshes affected pages immediately (see blogRevalidate.ts), and a
+// failed refresh keeps the last good page.
+export const revalidate = 86400;
 
 export const metadata: Metadata = {
   title: { absolute: 'Blog - Web Design, SEO & Digital Marketing Insights | Vareweb' },

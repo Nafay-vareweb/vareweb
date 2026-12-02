@@ -6,7 +6,10 @@ import { getAuthorBySlug, getAllAuthorSlugs } from '@/lib/authors';
 import { BlogImageFrame, featuredAlt } from '@/components/blog/BlogImage';
 import { jsonLdScript } from '@/lib/jsonLd';
 
-export const revalidate = 300;
+// Safety-net refresh once a day. Publishing, editing or deleting a post (or
+// author) refreshes affected pages immediately (see blogRevalidate.ts), and a
+// failed refresh keeps the last good page.
+export const revalidate = 86400;
 export const dynamicParams = true;
 
 export async function generateStaticParams() {

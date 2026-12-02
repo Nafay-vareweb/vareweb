@@ -1,4 +1,6 @@
+import { cache } from 'react';
 import { prisma } from '@/lib/prisma';
+import { withDbRetry } from '@/lib/server/dbRetry';
 import { PostStatus } from '@/generated/prisma/enums';
 import type { Prisma } from '@/generated/prisma/client';
 import type { Block } from '@/lib/blocks/types';
@@ -95,18 +97,17 @@ function mapSummary(post: SummaryRow): BlogSummary {
  * the blog index ship megabytes of HTML it never showed.
  */
 export async function getPublishedBlogSummaries(limit = 10): Promise<BlogSummary[]> {
-  try {
-    const posts = await prisma.blogPost.findMany({
+  // Throws on DB failure (see dbRetry.ts), so a failed refresh keeps the last
+  // good listing instead of caching an empty blog.
+  const posts = await withDbRetry('getPublishedBlogSummaries', () =>
+    prisma.blogPost.findMany({
       where: { status: PostStatus.PUBLISHED },
       orderBy: { publishedAt: 'desc' },
       take: limit,
       select: SUMMARY_SELECT,
-    });
-    return posts.map(mapSummary);
-  } catch (error) {
-    console.error('Failed to fetch blog posts:', error);
-    return [];
-  }
+    })
+  );
+  return posts.map(mapSummary);
 }
 
 type PostWithAuthor = Prisma.BlogPostGetPayload<{ include: { author: true } }>;
@@ -146,38 +147,39 @@ function mapPost(post: PostWithAuthor): BlogPost {
   };
 }
 
-export async function getPublishedBlogBySlug(
-  slug: string
-): Promise<{ blog: BlogPost | null; recentBlogs: BlogSummary[] }> {
-  try {
-    const [post, recent] = await Promise.all([
-      prisma.blogPost.findFirst({ where: { slug, status: PostStatus.PUBLISHED }, include: { author: true } }),
+// cache() lets generateMetadata and the page share one lookup per request.
+// Throws on DB failure (see dbRetry.ts): `blog: null` only ever means the
+// post genuinely doesn't exist, so a DB hiccup can't be cached as a 404.
+export const getPublishedBlogBySlug = cache(
+  async (slug: string): Promise<{ blog: BlogPost | null; recentBlogs: BlogSummary[] }> => {
+    // One query at a time: a single connection per render instead of two.
+    const post = await withDbRetry(`getPublishedBlogBySlug(${slug})`, () =>
+      prisma.blogPost.findFirst({ where: { slug, status: PostStatus.PUBLISHED }, include: { author: true } })
+    );
+    if (!post) return { blog: null, recentBlogs: [] };
+
+    const recent = await withDbRetry('recentBlogPosts', () =>
       prisma.blogPost.findMany({
         where: { status: PostStatus.PUBLISHED, slug: { not: slug } },
         orderBy: { publishedAt: 'desc' },
         take: 3,
         select: SUMMARY_SELECT,
-      }),
-    ]);
+      })
+    );
 
-    return {
-      blog: post ? mapPost(post) : null,
-      recentBlogs: recent.map(mapSummary),
-    };
-  } catch (error) {
-    console.error('Failed to fetch blog post by slug:', error);
-    return { blog: null, recentBlogs: [] };
+    return { blog: mapPost(post), recentBlogs: recent.map(mapSummary) };
   }
-}
+);
 
+// Pre-renders every post at build time. Throws on DB failure so a deploy
+// built while the database is unreachable fails (the previous deployment
+// stays live) instead of going out without its blog posts.
 export async function getAllPostSlugs(): Promise<string[]> {
-  try {
-    const posts = await prisma.blogPost.findMany({
+  const posts = await withDbRetry('getAllPostSlugs', () =>
+    prisma.blogPost.findMany({
       where: { status: PostStatus.PUBLISHED },
       select: { slug: true },
-    });
-    return posts.map((p) => p.slug);
-  } catch {
-    return [];
-  }
+    })
+  );
+  return posts.map((p) => p.slug);
 }

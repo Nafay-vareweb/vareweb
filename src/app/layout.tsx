@@ -259,9 +259,12 @@ const websiteSchema = {
   },
 };
 
-// Pages are regenerated in the background at most every 5 minutes, so the
-// server-rendered promo banner follows campaign start/end dates.
-export const revalidate = 300;
+// Next applies the LOWEST revalidate across a route's layout and page, so
+// this caps every page on the site. Content changes refresh pages on demand
+// (blog/author writes, and banner edits via the promo-banner cache tag), and
+// the browser re-checks /api/promo-banner on load, so scheduled campaign
+// start/end dates still show up without short page refreshes.
+export const revalidate = 86400;
 
 export default async function RootLayout({
   children,

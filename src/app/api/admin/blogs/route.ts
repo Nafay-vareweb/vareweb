@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
-import { revalidatePath } from 'next/cache';
+import { revalidateBlogSurfaces } from '@/lib/server/blogRevalidate';
 import { prisma } from '@/lib/prisma';
 import type { Prisma } from '@/generated/prisma/client';
 import { slugify, uniqueSlug } from '@/lib/server/slug';
@@ -92,10 +92,7 @@ export const POST = withErrorHandling(async (req: NextRequest) => {
   });
 
   if (post.status === 'PUBLISHED') {
-    revalidatePath('/blog');
-    revalidatePath('/blogs');
-    revalidatePath(`/blog/${slug}`);
-    revalidatePath(`/blogs/${slug}`);
+    revalidateBlogSurfaces(slug);
     // A redirect left on this URL would send visitors away from the new post.
     await releaseBlogSlug(slug);
   }
