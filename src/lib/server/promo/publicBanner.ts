@@ -37,22 +37,30 @@ async function loadPublicBanner(): Promise<PublicBanner | null> {
  * page never shifts down when it appears; the browser still re-checks
  * /api/promo-banner after load, so a just-changed campaign shows up anyway.
  */
-const loadPublicBannerCached = unstable_cache(loadPublicBanner, ['public-promo-banner'], {
+/**
+ * For /api/promo-banner, which every page view calls from the browser. Cached
+ * across visitors, so the database is queried about once per 5 minutes (or
+ * right after a banner edit) instead of on every page view, and a campaign's
+ * scheduled start/end shows up within 5 minutes. Throws on failure.
+ */
+export const getPublicBanner = unstable_cache(loadPublicBanner, ['public-promo-banner'], {
   revalidate: 300,
   tags: [PROMO_BANNER_TAG],
 });
 
-/**
- * For /api/promo-banner, which every page view calls from the browser. Shares
- * the cache above, so the database is queried about once per 5 minutes (or
- * right after a banner edit) instead of on every page view. Throws on failure.
- */
-export const getPublicBanner = loadPublicBannerCached;
+// The copy baked into page HTML. Its revalidate must not be short: Next caps
+// a page's refresh interval at the shortest cache it reads, and this one is
+// read by the root layout on every page. Banner edits still clear it at once
+// via PROMO_BANNER_TAG, and the browser's re-check above handles schedules.
+const loadPublicBannerForRender = unstable_cache(loadPublicBanner, ['public-promo-banner-render'], {
+  revalidate: 86400,
+  tags: [PROMO_BANNER_TAG],
+});
 
 /** For server rendering: no banner is better than a failed page render. */
 export async function getPublicBannerForRender(): Promise<PublicBanner | null> {
   try {
-    return await loadPublicBannerCached();
+    return await loadPublicBannerForRender();
   } catch (err) {
     console.error('[promo] could not load the public banner', err);
     return null;
