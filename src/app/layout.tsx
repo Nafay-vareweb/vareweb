@@ -232,14 +232,6 @@ const organizationSchema = {
     "@type": "QuantitativeValue",
     value: 50,
   },
-
-  aggregateRating: {
-    "@type": "AggregateRating",
-    ratingValue: "4.9",
-    reviewCount: "200",
-    bestRating: "5",
-    worstRating: "1",
-  },
 };
 
 const websiteSchema = {
