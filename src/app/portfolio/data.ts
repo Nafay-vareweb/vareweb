@@ -558,6 +558,33 @@ export const portfolioItems: PortfolioItem[] = [
   },
 
   {
+    slug: 'hvac-seo-lb-heating-and-cooling',
+    title: 'LB Heating and Cooling - Home Services SEO',
+    categories: ['SEO'],
+    featured: true,
+    description: 'Nineteen months of HVAC SEO for a family-owned Indianapolis heating and cooling company: 46 technical fixes, 16 service pages, 8 articles and 164 backlinks.',
+    gradient: 'from-vare-purple via-purple-700 to-vare-pink',
+    pattern: 'radial-gradient(circle at 70% 30%, rgba(255,255,255,0.06) 0%, transparent 50%)',
+    challenge: 'LB Heating and Cooling serves homes and light commercial buildings in Indianapolis, where HVAC demand follows the weather: furnace searches climb in late fall and AC searches in the first hot weeks. The site had 19 broken internal links, 16 duplicate titles and descriptions and 36 images without alt text, and its pages, listings and Google Business Profile weren’t working together ahead of each season.',
+    solution: 'From August 2024 to February 2026 we ran two full audits, resolved 46 technical issues, optimized 16 service and location pages, rewrote 28 titles and descriptions, added 114 internal links, published 8 articles, built 164 backlinks from 65 domains, added 42 local citations, corrected 21 more and posted 48 Google Business Profile updates.',
+    results: ['46 technical SEO issues resolved', '16 service and location pages optimized', '8 articles published and 114 internal links added', '164 backlinks from 65 domains', '42 new local citations, 21 corrected and 48 GBP posts'],
+    client: 'LB Heating and Cooling',
+    techStack: ['Technical SEO', 'Local SEO', 'Google Business Profile', 'Schema Markup', 'Content Marketing', 'Link Building'],
+    process: [
+      { step: '01', title: 'Audit & Research', description: 'Two full audits, 320+ keywords researched, 52 primary keywords chosen and five competing HVAC companies analyzed.' },
+      { step: '02', title: 'Technical Fixes', description: 'Resolved 46 technical issues, fixed broken links, compressed and described 58 images and added structured data.' },
+      { step: '03', title: 'On-page & Content', description: 'Optimized 16 service and location pages, rewrote 28 titles and descriptions and published 8 articles.' },
+      { step: '04', title: 'Local & Links', description: 'Built 42 citations, corrected 21, posted 48 GBP updates and earned 164 backlinks from 65 domains.' },
+    ],
+    gallery: [],
+    seo: {
+      title: 'LB Heating and Cooling HVAC SEO Case Study | Vareweb',
+      description: 'The HVAC SEO work Vareweb did for LB Heating and Cooling in Indianapolis over 19 months: 46 technical fixes, 16 service pages, 8 articles and 164 backlinks.',
+      publishedTime: '2026-12-03',
+    },
+  },
+
+  {
     slug: 'ghl-automation-drain-mechanics',
     title: 'Drain Mechanics - GoHighLevel Automation',
     categories: ['GHL Automation'],
