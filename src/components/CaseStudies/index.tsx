@@ -10,6 +10,12 @@ import AglDroneImageryCaseStudy from './AglDroneImageryCaseStudy';
 import FrostButtercreamCaseStudy from './FrostButtercreamCaseStudy';
 import ArzDecorCaseStudy from './ArzDecorCaseStudy';
 import DrainMechanicsCaseStudy from './DrainMechanicsCaseStudy';
+import AgencyIowaCaseStudy from './AgencyIowaCaseStudy';
+import WapsieRealtyCaseStudy from './WapsieRealtyCaseStudy';
+import RedFalconRanchCaseStudy from './RedFalconRanchCaseStudy';
+import HoneyLaneFarmsCaseStudy from './HoneyLaneFarmsCaseStudy';
+import EricsPressureWashingCaseStudy from './EricsPressureWashingCaseStudy';
+import LittleRiverFamilyDentalCaseStudy from './LittleRiverFamilyDentalCaseStudy';
 
 const caseStudyLayouts: Record<string, React.ComponentType> = {
   'ghl-automation-yola-fawaz-chiropractic': YolaFawazChiropracticCaseStudy,
@@ -24,6 +30,12 @@ const caseStudyLayouts: Record<string, React.ComponentType> = {
   'shopify-frost-buttercream': FrostButtercreamCaseStudy,
   'shopify-arz-decor': ArzDecorCaseStudy,
   'ghl-automation-drain-mechanics': DrainMechanicsCaseStudy,
+  'agency-iowa-real-estate-seo': AgencyIowaCaseStudy,
+  'wapsie-realty-real-estate-seo': WapsieRealtyCaseStudy,
+  'shopify-red-falcon-ranch': RedFalconRanchCaseStudy,
+  'woocommerce-honey-lane-farms': HoneyLaneFarmsCaseStudy,
+  'gohighlevel-erics-pressure-washing': EricsPressureWashingCaseStudy,
+  'dental-seo-little-river-family-dental': LittleRiverFamilyDentalCaseStudy,
 };
 
 export default caseStudyLayouts;

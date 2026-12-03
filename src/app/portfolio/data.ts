@@ -23,6 +23,13 @@ export interface PortfolioItem {
     author: string;
     role: string;
   };
+  /** Optional per-case-study SEO overrides; when absent the defaults in [slug]/layout.tsx apply. */
+  seo?: {
+    title?: string;
+    description?: string;
+    ogImage?: { url: string; width: number; height: number; alt: string };
+    publishedTime?: string;
+  };
 }
 
 export const portfolioItems: PortfolioItem[] = [
@@ -196,6 +203,74 @@ export const portfolioItems: PortfolioItem[] = [
   },
 
   {
+    slug: 'agency-iowa-real-estate-seo',
+    title: 'Agency Iowa - Real Estate SEO',
+    categories: ['SEO'],
+    featured: true,
+    description: 'A year of real estate SEO for an Ankeny brokerage: city pages, 96 blog posts, 400 backlinks and 200 keyword gains.',
+    gradient: 'from-vare-purple via-purple-700 to-vare-pink',
+    pattern: 'radial-gradient(circle at 70% 30%, rgba(255,255,255,0.06) 0%, transparent 50%)',
+    coverImage: 'https://res.cloudinary.com/np6wf7ks/image/upload/v1796303061/vareweb/portfolio/agency-iowa-real-estate-seo/cover-office-exterior.jpg',
+    challenge: 'Agency Iowa, a locally owned brokerage in Ankeny, had strong agents and reviews but weak search visibility. Its name overlapped with insurance and government agencies, and its Lead City IDX site generated thousands of thin pages showing the same MLS listings as every competitor.',
+    solution: 'Over 2025 we rewrote the city and community pages, published eight blog posts a month tied to those pages, built 400 local and real estate backlinks, set indexing rules for the IDX platform, cleaned up sitemaps and structured data, and cut page weight on photo-heavy listing pages.',
+    results: ['200 keywords gained by December 2025', '96 blog posts published, each supporting a city or community page', '400 backlinks from local and real estate sources', 'Indexing rules keeping thin IDX pages and expired listings out of Google'],
+    client: 'Agency Iowa',
+    techStack: ['Local SEO', 'IDX SEO', 'Content Strategy', 'Link Building', 'Technical SEO', 'Page Speed'],
+    process: [
+      { step: '01', title: 'City & Community Pages', description: 'Turned bare IDX listing grids for Ankeny, Waukee, West Des Moines and the Des Moines areas into pages that could rank.' },
+      { step: '02', title: 'Monthly Blog Publishing', description: 'Eight posts a month for twelve months, each linking back to the city or community page it supports.' },
+      { step: '03', title: 'Local Link Building', description: 'Built 400 backlinks from Iowa directories, community and local news sites, home-service businesses and real estate publications.' },
+      { step: '04', title: 'Technical SEO & Speed', description: 'Indexing rules for thin and expired IDX pages, sitemap cleanup, structured data, image compression and deferred third-party scripts.' },
+    ],
+    gallery: [],
+    seo: {
+      title: 'Agency Iowa Real Estate SEO Case Study | Vareweb',
+      description: 'How Vareweb ran SEO for Agency Iowa, an Ankeny brokerage: city and community pages, 96 blog posts, 400 backlinks, technical fixes and 200 keyword gains in a year.',
+      ogImage: {
+        url: 'https://res.cloudinary.com/np6wf7ks/image/upload/c_fill,w_1200,h_630,g_auto,f_jpg,q_auto/vareweb/portfolio/agency-iowa-real-estate-seo/cover-office-exterior.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'Agency Iowa’s brokerage office in Ankeny, Iowa',
+      },
+      publishedTime: '2026-12-03',
+    },
+  },
+
+  {
+    slug: 'wapsie-realty-real-estate-seo',
+    title: 'Wapsie Realty - Real Estate SEO',
+    categories: ['SEO'],
+    featured: true,
+    description: 'Small-town real estate SEO for a broker-owned office in Independence, Iowa: on-page rewrites, 8 posts a month and 500 backlinks.',
+    gradient: 'from-vare-purple via-purple-700 to-vare-pink',
+    pattern: 'radial-gradient(circle at 50% 80%, rgba(255,255,255,0.06) 0%, transparent 50%)',
+    coverImage: 'https://res.cloudinary.com/np6wf7ks/image/upload/v1796305580/vareweb/portfolio/wapsie-realty-real-estate-seo/cover-independence-aerial.jpg',
+    challenge: 'Wapsie Realty is a small broker-owned office in Independence, Iowa that serves buyers and sellers across seven counties. In search it was competing with national listing portals and larger offices in Waterloo and Cedar Rapids, and its Luxury Presence site needed titles, copy and county pages that answered local searches.',
+    solution: 'We mapped every page to the searches it should win, rewrote on-page content, titles and meta descriptions, added local writing to the seven county guides, fixed crawl, indexing and duplicate-title issues, published eight posts a month under the broker’s byline and built 500 backlinks from press releases, guest posts and local directories.',
+    results: ['Titles and descriptions rewritten for every core page', 'Seven county guides with original local writing', '8 blog posts a month under a licensed broker’s byline', '500 backlinks from PR, guest posts and local sources'],
+    client: 'Wapsie Realty',
+    techStack: ['On-Page SEO', 'Meta Tag Optimization', 'Technical SEO', 'Content Strategy', 'Digital PR', 'Link Building'],
+    process: [
+      { step: '01', title: 'Audit & Keyword Map', description: 'Matched every page to the searches it should answer and split or merged pages competing for the same search.' },
+      { step: '02', title: 'On-Page & Metadata', description: 'Rewrote titles, meta descriptions and page copy, and added local writing to the seven county guides.' },
+      { step: '03', title: 'Technical Fixes & Content', description: 'Fixed crawl and indexing issues, duplicate titles and heavy images, and published eight local posts a month.' },
+      { step: '04', title: '500 Backlinks', description: 'Earned links through press releases, guest posts and consistent local directory listings.' },
+    ],
+    gallery: [],
+    seo: {
+      title: 'Wapsie Realty Real Estate SEO Case Study | Vareweb',
+      description: 'How Vareweb ran SEO for Wapsie Realty in Independence, Iowa: on-page and metadata rewrites, technical fixes, eight blog posts a month and 500 backlinks.',
+      ogImage: {
+        url: 'https://res.cloudinary.com/np6wf7ks/image/upload/c_fill,w_1200,h_630,g_auto,f_jpg,q_auto/vareweb/portfolio/wapsie-realty-real-estate-seo/cover-independence-aerial.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'Aerial view of downtown Independence, Iowa, home of Wapsie Realty',
+      },
+      publishedTime: '2026-12-03',
+    },
+  },
+
+  {
     slug: 'wix-ghl-spoken-med-spa',
     title: 'Spoken Med Spa - Wix Website + GoHighLevel Automation',
     categories: ['Web Design', 'GHL Automation'],
@@ -350,6 +425,135 @@ export const portfolioItems: PortfolioItem[] = [
       quote: 'A home decor store has to feel curated, but it also has to work like retail. We built ARZ Decor\'s Shopify experience around that balance: polished visuals, simple navigation, clear product details, and enough trust signals to make the buying decision easier.',
       author: 'Vareweb Shopify Team',
       role: 'Development, UX & eCommerce Strategy',
+    },
+  },
+
+  {
+    slug: 'shopify-red-falcon-ranch',
+    title: 'Red Falcon Ranch - Shopify Build',
+    categories: ['eCommerce'],
+    featured: true,
+    description: 'An Idaho family ranch\'s Shopify store: ranch-made storefront design, a 369-variant catalog and Core Web Vitals passed.',
+    gradient: 'from-vare-purple via-purple-700 to-vare-pink',
+    pattern: 'radial-gradient(circle at 30% 70%, rgba(255,255,255,0.06) 0%, transparent 50%)',
+    coverImage: 'https://res.cloudinary.com/np6wf7ks/image/upload/v1796307315/vareweb/portfolio/shopify-red-falcon-ranch/home-desktop.webp',
+    challenge: 'Red Falcon Ranch is a family ranch in the mountains of Idaho that raises angora goats and sells $34 socks, $60 hoodies, coffee and mugs, and a $625 mohair throw. The store had to look and read like the ranch while staying fast and easy to shop on a phone, with a catalog where every size and color is easy to find.',
+    solution: 'We built the Shopify store around ranch photography, rust and cream colors and scalloped section edges, designed a product page that sells a premium blanket with photos, reviews and key points before the add-to-cart button, loaded a 369-variant catalog with consistent option names and color-matched photos, and tuned images, the video hero and app scripts until the store passed Core Web Vitals.',
+    results: ['30 products and 369 variants set up with consistent options', '268 product photos matched to their colors', '12 collections organized around how shoppers browse', 'All three Core Web Vitals passed: LCP, INP and CLS'],
+    client: 'Red Falcon Ranch',
+    techStack: ['Shopify', 'Liquid', 'Shopify Checkout', 'Product Variants', 'Collection Filters', 'Core Web Vitals'],
+    process: [
+      { step: '01', title: 'Brand & Store Direction', description: 'Turned the ranch’s photography, earthy colors and hand-made feel into a storefront look carried through every page.' },
+      { step: '02', title: 'Product & Collection Pages', description: 'Built a photo-led product page with reviews, key points, swatch buttons and detail tabs, and collection pages with filter and sort.' },
+      { step: '03', title: 'Catalog Setup', description: 'Loaded 30 products and 369 variants with consistent option names, color-matched photos and 12 collections.' },
+      { step: '04', title: 'Core Web Vitals', description: 'Handled the video hero’s first frame, image sizes and app scripts until LCP, INP and CLS all passed.' },
+    ],
+    gallery: [],
+    seo: {
+      title: 'Red Falcon Ranch Shopify Store Case Study | Vareweb',
+      description: 'How Vareweb built the Shopify store for Red Falcon Ranch, an Idaho family ranch: storefront design, catalog setup with 369 variants, and Core Web Vitals passed.',
+      ogImage: {
+        url: 'https://res.cloudinary.com/np6wf7ks/image/upload/c_fill,w_1200,h_630,g_auto,q_auto/vareweb/portfolio/shopify-red-falcon-ranch/home-desktop.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'Red Falcon Ranch Shopify homepage with the Welcome Home hero of the ranch’s goats and guardian dogs',
+      },
+      publishedTime: '2026-12-03',
+    },
+  },
+
+  {
+    slug: 'woocommerce-honey-lane-farms',
+    title: 'Honey Lane Farms - WooCommerce Build',
+    categories: ['eCommerce'],
+    featured: true,
+    description: 'A Kentucky goat milk soap farm\'s WooCommerce store: 41 products in 14 categories and Core Web Vitals passed on shared hosting.',
+    gradient: 'from-vare-purple via-purple-700 to-vare-pink',
+    pattern: 'radial-gradient(circle at 30% 70%, rgba(255,255,255,0.06) 0%, transparent 50%)',
+    coverImage: 'https://res.cloudinary.com/np6wf7ks/image/upload/v1796308294/vareweb/portfolio/woocommerce-honey-lane-farms/home-desktop.webp',
+    challenge: 'Honey Lane Farms is a family farm in Louisville, Kentucky that makes goat milk soap, body butter, lotion and honey. It needed a store that felt handmade, made 41 products easy to browse, and loaded fast on an affordable shared hosting plan instead of an expensive server.',
+    solution: 'We built the WordPress and WooCommerce store with warm farm colors and cream product cards, added Apple Pay and Google Pay to the product page, organized the catalog into five main categories with subcategories, configured Yoast SEO, and tuned LiteSpeed Cache, images, scripts and Cloudflare until the site passed Core Web Vitals on shared hosting.',
+    results: ['41 products set up in 14 categories', '84 product photos optimized and sized per screen', 'Apple Pay and Google Pay on product pages', 'All three Core Web Vitals passed on shared hosting'],
+    client: 'Honey Lane Farms',
+    techStack: ['WordPress', 'WooCommerce', 'LiteSpeed Cache', 'Cloudflare', 'Yoast SEO', 'Core Web Vitals'],
+    process: [
+      { step: '01', title: 'Store Design', description: 'Carried the farm’s colors, goat logo and cream product cards from the homepage through every category and product page.' },
+      { step: '02', title: 'Catalog Setup', description: 'Loaded 41 products into five main categories with subcategories, matching the menu, breadcrumbs and category pages.' },
+      { step: '03', title: 'SEO & Checkout', description: 'Configured Yoast SEO titles, breadcrumbs, sitemaps and structured data, and added Apple Pay and Google Pay.' },
+      { step: '04', title: 'Core Web Vitals', description: 'Tuned LiteSpeed Cache, images, deferred scripts and Cloudflare until LCP, INP and CLS all passed on shared hosting.' },
+    ],
+    gallery: [],
+    seo: {
+      title: 'Honey Lane Farms WooCommerce Store Case Study | Vareweb',
+      description: 'How Vareweb built the WooCommerce store for Honey Lane Farms, a Kentucky goat milk soap maker, and passed Core Web Vitals on shared hosting with LiteSpeed Cache.',
+      ogImage: {
+        url: 'https://res.cloudinary.com/np6wf7ks/image/upload/c_fill,w_1200,h_630,g_auto,q_auto/vareweb/portfolio/woocommerce-honey-lane-farms/home-desktop.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'Honey Lane Farms WooCommerce homepage with the Farm-Fresh Skincare hero and goat milk soap banner',
+      },
+      publishedTime: '2026-12-03',
+    },
+  },
+
+  {
+    slug: 'gohighlevel-erics-pressure-washing',
+    title: 'Eric’s Pressure Washing - GoHighLevel Automation',
+    categories: ['GHL Automation'],
+    featured: true,
+    description: 'Missed-call text-back and automated review requests in GoHighLevel for a one-owner pressure washing and lawn care business in Zephyrhills, FL.',
+    gradient: 'from-vare-purple via-purple-700 to-vare-pink',
+    pattern: 'radial-gradient(circle at 70% 30%, rgba(255,255,255,0.06) 0%, transparent 50%)',
+    coverImage: 'https://res.cloudinary.com/np6wf7ks/image/upload/v1796308849/vareweb/portfolio/gohighlevel-erics-pressure-washing/home-desktop.webp',
+    challenge: 'Eric’s Pressure Washing and Lawn Care serves Zephyrhills, Wesley Chapel and Dade City, Florida, and Eric runs it himself. Every call to action on the website leads to the phone, but while he was out on jobs more than 100 calls went unanswered, with no record of who had called and no consistent way to ask for reviews.',
+    solution: 'We set up GoHighLevel with a missed-call text-back workflow that replies from the business number, saves the caller as a contact, adds them to the pipeline and alerts Eric, plus a review workflow that texts every completed job a Google review link and follows up by email.',
+    results: ['100+ missed calls now answered with an instant text', 'Every caller saved as a contact with full conversation history', 'Review requests sent by SMS with an email reminder', 'One pipeline from new lead to completed job'],
+    client: 'Eric’s Pressure Washing and Lawn Care',
+    techStack: ['GoHighLevel CRM', 'Missed-Call Text Back', 'SMS Automation', 'Email Automation', 'Review Requests', 'Pipelines'],
+    process: [
+      { step: '01', title: 'Lead Path Review', description: 'Confirmed that every call to action on the site leads to the phone, making missed calls the one gap to close.' },
+      { step: '02', title: 'Missed-Call Text-Back', description: 'Built the workflow that texts back, creates the contact, opens a New Lead opportunity and notifies Eric.' },
+      { step: '03', title: 'Review Requests', description: 'Built the completed-job workflow: an SMS with a Google review link, a wait, and an email reminder if no review is left.' },
+      { step: '04', title: 'Pipeline & Inbox', description: 'Set up a simple pipeline and the shared inbox so Eric can run follow-up from the mobile app between jobs.' },
+    ],
+    gallery: [],
+    seo: {
+      title: 'GoHighLevel Missed-Call Automation Case Study | Vareweb',
+      description: 'How Vareweb set up GoHighLevel for Eric’s Pressure Washing in Zephyrhills, FL: missed-call text-back, review requests by SMS and email, and one place to track every lead.',
+      ogImage: {
+        url: 'https://res.cloudinary.com/np6wf7ks/image/upload/c_fill,w_1200,h_630,g_auto,q_auto/vareweb/portfolio/gohighlevel-erics-pressure-washing/home-desktop.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'Eric’s Pressure Washing and Lawn Care homepage with Call Us Now and Schedule Appointment buttons',
+      },
+      publishedTime: '2026-12-03',
+    },
+  },
+
+  {
+    slug: 'dental-seo-little-river-family-dental',
+    title: 'Little River Family Dental - Healthcare SEO',
+    categories: ['SEO'],
+    featured: true,
+    description: 'Ten months of dental SEO for a Woodstock, GA family practice: 42 technical fixes, 18 service pages, 8 patient articles and 126 backlinks.',
+    gradient: 'from-vare-purple via-purple-700 to-vare-pink',
+    pattern: 'radial-gradient(circle at 30% 70%, rgba(255,255,255,0.06) 0%, transparent 50%)',
+    challenge: 'Little River Family Dental is a family practice in Woodstock, Georgia. Its site worked for patients but was hard for search engines to read and trust: 23 broken internal links, 18 duplicate titles and descriptions, 47 images without alt text, and 18 directory listings with the wrong name, address or phone.',
+    solution: 'From August 2025 to May 2026 we resolved 42 technical issues, added Dentist and supporting structured data, optimized 18 service pages and rewrote 32 meta titles and descriptions, published 8 patient-focused articles, built 126 backlinks from 48 domains, and cleaned up local citations and the Google Business Profile across five nearby cities.',
+    results: ['42 technical SEO issues resolved', '18 service pages and 32 meta titles and descriptions optimized', '8 patient-focused articles published', '126 backlinks from 48 domains', '35 new local citations and 18 corrected'],
+    client: 'Little River Family Dental',
+    techStack: ['Technical SEO', 'Local SEO', 'Google Business Profile', 'Schema Markup', 'Content Marketing', 'Link Building'],
+    process: [
+      { step: '01', title: 'Audit & Research', description: 'A full site audit, 250+ keywords researched, 45 primary keywords chosen and five competing practices analyzed.' },
+      { step: '02', title: 'Technical Fixes', description: 'Resolved 42 technical issues, fixed broken links, compressed and described 65 images and added structured data.' },
+      { step: '03', title: 'On-page & Content', description: 'Optimized 18 service pages, rewrote 32 titles and descriptions, and published 8 articles answering patient questions.' },
+      { step: '04', title: 'Local & Links', description: 'Built 35 citations, corrected 18, posted 30 GBP updates and earned 126 backlinks from 48 domains.' },
+    ],
+    gallery: [],
+    seo: {
+      title: 'Little River Family Dental SEO Case Study | Vareweb',
+      description: 'The dental SEO work Vareweb did for Little River Family Dental in Woodstock, GA: 42 technical fixes, 18 service pages, 8 patient articles and 126 backlinks over 10 months.',
+      publishedTime: '2026-12-03',
     },
   },
 

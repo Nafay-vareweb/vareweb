@@ -21,7 +21,8 @@ import {
   Layers,
   Layout,
   MousePointerClick,
-  CheckCircle2
+  CheckCircle2,
+  Search
 } from 'lucide-react';
 import { useSearchParams } from 'next/navigation';
 import { Suspense } from 'react';
@@ -35,6 +36,7 @@ gsap.registerPlugin(ScrollTrigger);
 const filterCategories = [
   'All',
   'Web Design',
+  'SEO',
   'eCommerce',
   'Mobile Apps',
   'GHL Automation',
@@ -42,6 +44,7 @@ const filterCategories = [
 
 const categoryIcons: Record<string, React.ReactNode> = {
   'Web Design': <Globe className="w-3.5 h-3.5" />,
+  'SEO': <Search className="w-3.5 h-3.5" />,
   'eCommerce': <ShoppingCart className="w-3.5 h-3.5" />,
   'Mobile Apps': <Smartphone className="w-3.5 h-3.5" />,
   'GHL Automation': <Zap className="w-3.5 h-3.5" />,

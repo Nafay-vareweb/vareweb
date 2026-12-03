@@ -23,14 +23,17 @@ export async function generateMetadata({
     };
   }
 
-  const title = `${item.title} - Case Study | Vareweb`;
+  const seo = item.seo;
+  const title = seo?.title ?? `${item.title} - Case Study | Vareweb`;
   const description =
-    item.description && item.description.length > 10
+    seo?.description ??
+    (item.description && item.description.length > 10
       ? item.description
-      : (item.challenge || '').substring(0, 160);
+      : (item.challenge || '').substring(0, 160));
 
   return {
-    title,
+    // An override title is already complete, so skip the root "%s | Vareweb" template.
+    title: seo?.title ? { absolute: seo.title } : title,
     description,
     alternates: {
       canonical: `https://vareweb.com/portfolio/${item.slug}`,
@@ -42,14 +45,18 @@ export async function generateMetadata({
       type: 'article',
       locale: 'en_US',
       siteName: 'Vareweb',
-      images: item.gallery && item.gallery.length > 0
-        ? [{ url: item.gallery[0], width: 1200, height: 630, alt: item.title }]
-        : [{ url: BRAND_IMAGES.ogImage, width: 1200, height: 630, alt: item.title }],
+      ...(seo?.publishedTime ? { publishedTime: seo.publishedTime } : {}),
+      images: seo?.ogImage
+        ? [seo.ogImage]
+        : item.gallery && item.gallery.length > 0
+          ? [{ url: item.gallery[0], width: 1200, height: 630, alt: item.title }]
+          : [{ url: BRAND_IMAGES.ogImage, width: 1200, height: 630, alt: item.title }],
     },
     twitter: {
       card: 'summary_large_image',
       title,
       description,
+      ...(seo?.ogImage ? { images: [seo.ogImage.url] } : {}),
     },
   };
 }
