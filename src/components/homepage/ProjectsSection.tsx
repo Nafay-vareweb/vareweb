@@ -24,14 +24,38 @@ function matchesFilter(item: PortfolioItem, filter: string) {
   return (item.categories || []).includes(filter);
 }
 
+/**
+ * Projects to show for a filter, at most MAX_PROJECTS.
+ * New case studies are added toward the end of data.ts, so later entries count as newer.
+ * - A category: its newest projects first (featured before non-featured).
+ * - "All": a mix, taking the newest remaining project from each category in turn,
+ *   so the homepage shows the range of services rather than one category.
+ */
+function pickProjects(filter: string): PortfolioItem[] {
+  const newestFirst = [...portfolioItems].reverse();
+  const ranked = [...newestFirst.filter((p) => p.featured), ...newestFirst.filter((p) => !p.featured)];
+  if (filter !== 'All') return ranked.filter((p) => matchesFilter(p, filter)).slice(0, MAX_PROJECTS);
+
+  const queues = FILTERS.filter((f) => f !== 'All').map((f) => ranked.filter((p) => matchesFilter(p, f)));
+  const picked: PortfolioItem[] = [];
+  const seen = new Set<string>();
+  while (picked.length < MAX_PROJECTS && queues.some((q) => q.length)) {
+    for (const q of queues) {
+      while (q.length && seen.has(q[0].slug)) q.shift();
+      const next = q.shift();
+      if (!next) continue;
+      seen.add(next.slug);
+      picked.push(next);
+      if (picked.length === MAX_PROJECTS) break;
+    }
+  }
+  return picked;
+}
+
 export default function ProjectsSection() {
   const [activeFilter, setActiveFilter] = useState('All');
 
-  // Featured projects first, then the rest, in data.ts order; capped at MAX_PROJECTS.
-  const filtered = useMemo(() => {
-    const matching = portfolioItems.filter((p) => matchesFilter(p, activeFilter));
-    return [...matching.filter((p) => p.featured), ...matching.filter((p) => !p.featured)].slice(0, MAX_PROJECTS);
-  }, [activeFilter]);
+  const filtered = useMemo(() => pickProjects(activeFilter), [activeFilter]);
 
   const viewAllHref = activeFilter === 'All' ? '/portfolio' : `/portfolio?filter=${encodeURIComponent(activeFilter)}`;
 
