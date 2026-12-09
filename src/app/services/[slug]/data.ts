@@ -44,6 +44,8 @@ export interface ServiceData {
   faqs: FAQ[];
   metaTitle: string;
   metaDesc: string;
+  /** The layout renders its own JSON-LD, so the route skips its generic Service/Breadcrumb/FAQ schema. */
+  ownSchema?: boolean;
 }
 
 export const servicesData: ServiceData[] = [
@@ -267,8 +269,9 @@ export const servicesData: ServiceData[] = [
       { question: 'How do you handle abandoned cart recovery?', answer: 'We implement automated abandoned cart email sequences triggered at strategic intervals (1 hour, 24 hours, 72 hours), exit-intent popups with discount offers, and retargeting pixel integration for social media advertising. Our clients typically recover 10-15% of abandoned carts.' },
       { question: 'Will my store be fast enough to handle high traffic?', answer: 'Absolutely. We build stores with scalability in mind, using CDN integration, database optimization, caching strategies, and cloud infrastructure that can handle traffic spikes during sales events, product launches, and holiday seasons without performance degradation.' },
     ],
-    metaTitle: 'Ecommerce Web Development Services Built to Sell - Vareweb',
-    metaDesc: 'Vareweb delivers custom eCommerce web design and Ecommerce web development services for Shopify and WooCommerce stores built to convert, scale and grow online.',
+    metaTitle: 'Ecommerce Website Development Services | Vareweb',
+    metaDesc: 'Ecommerce website development for US brands on Shopify, WooCommerce and other platforms. Small projects from $1,000, full store builds in 6 to 10 weeks.',
+    ownSchema: true,
   },
 
   // 8 ── GHL Development

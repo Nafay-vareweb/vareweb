@@ -106,6 +106,9 @@ export default async function ServiceDetailPage({
       }
     : null;
 
+  // Some layouts ship a richer JSON-LD graph of their own; don't duplicate it.
+  if (service.ownSchema) return <ServiceDetailClient slug={slug} />;
+
   return (
     <>
       <script
