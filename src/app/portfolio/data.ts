@@ -538,6 +538,7 @@ export const portfolioItems: PortfolioItem[] = [
     description: 'Ten months of dental SEO for a Woodstock, GA family practice: 42 technical fixes, 18 service pages, 8 patient articles and 126 backlinks.',
     gradient: 'from-vare-purple via-purple-700 to-vare-pink',
     pattern: 'radial-gradient(circle at 30% 70%, rgba(255,255,255,0.06) 0%, transparent 50%)',
+    coverImage: 'https://res.cloudinary.com/np6wf7ks/image/upload/f_auto,q_auto,c_limit,w_1600/v1796824802/vareweb/portfolio/dental-seo-little-river-family-dental/cover-dentist-patient.jpg',
     challenge: 'Little River Family Dental is a family practice in Woodstock, Georgia. Its site worked for patients but was hard for search engines to read and trust: 23 broken internal links, 18 duplicate titles and descriptions, 47 images without alt text, and 18 directory listings with the wrong name, address or phone.',
     solution: 'From August 2025 to May 2026 we resolved 42 technical issues, added Dentist and supporting structured data, optimized 18 service pages and rewrote 32 meta titles and descriptions, published 8 patient-focused articles, built 126 backlinks from 48 domains, and cleaned up local citations and the Google Business Profile across five nearby cities.',
     results: ['42 technical SEO issues resolved', '18 service pages and 32 meta titles and descriptions optimized', '8 patient-focused articles published', '126 backlinks from 48 domains', '35 new local citations and 18 corrected'],
@@ -553,6 +554,12 @@ export const portfolioItems: PortfolioItem[] = [
     seo: {
       title: 'Little River Family Dental SEO Case Study | Vareweb',
       description: 'The dental SEO work Vareweb did for Little River Family Dental in Woodstock, GA: 42 technical fixes, 18 service pages, 8 patient articles and 126 backlinks over 10 months.',
+      ogImage: {
+        url: 'https://res.cloudinary.com/np6wf7ks/image/upload/c_fill,w_1200,h_630,g_auto,q_auto/vareweb/portfolio/dental-seo-little-river-family-dental/cover-dentist-patient.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'A dentist talking with a smiling patient in a bright, modern dental treatment room',
+      },
       publishedTime: '2026-12-03',
     },
   },
@@ -565,6 +572,7 @@ export const portfolioItems: PortfolioItem[] = [
     description: 'Nineteen months of HVAC SEO for a family-owned Indianapolis heating and cooling company: 46 technical fixes, 16 service pages, 8 articles and 164 backlinks.',
     gradient: 'from-vare-purple via-purple-700 to-vare-pink',
     pattern: 'radial-gradient(circle at 70% 30%, rgba(255,255,255,0.06) 0%, transparent 50%)',
+    coverImage: 'https://res.cloudinary.com/np6wf7ks/image/upload/f_auto,q_auto,c_limit,w_1600/v1796824803/vareweb/portfolio/hvac-seo-lb-heating-and-cooling/cover-ac-service.jpg',
     challenge: 'LB Heating and Cooling serves homes and light commercial buildings in Indianapolis, where HVAC demand follows the weather: furnace searches climb in late fall and AC searches in the first hot weeks. The site had 19 broken internal links, 16 duplicate titles and descriptions and 36 images without alt text, and its pages, listings and Google Business Profile weren’t working together ahead of each season.',
     solution: 'From August 2024 to February 2026 we ran two full audits, resolved 46 technical issues, optimized 16 service and location pages, rewrote 28 titles and descriptions, added 114 internal links, published 8 articles, built 164 backlinks from 65 domains, added 42 local citations, corrected 21 more and posted 48 Google Business Profile updates.',
     results: ['46 technical SEO issues resolved', '16 service and location pages optimized', '8 articles published and 114 internal links added', '164 backlinks from 65 domains', '42 new local citations, 21 corrected and 48 GBP posts'],
@@ -580,6 +588,12 @@ export const portfolioItems: PortfolioItem[] = [
     seo: {
       title: 'LB Heating and Cooling HVAC SEO Case Study | Vareweb',
       description: 'The HVAC SEO work Vareweb did for LB Heating and Cooling in Indianapolis over 19 months: 46 technical fixes, 16 service pages, 8 articles and 164 backlinks.',
+      ogImage: {
+        url: 'https://res.cloudinary.com/np6wf7ks/image/upload/c_fill,w_1200,h_630,g_auto,q_auto/vareweb/portfolio/hvac-seo-lb-heating-and-cooling/cover-ac-service.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'An HVAC technician connecting a service hose to an outdoor air conditioning unit',
+      },
       publishedTime: '2026-12-03',
     },
   },
