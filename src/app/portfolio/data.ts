@@ -599,6 +599,40 @@ export const portfolioItems: PortfolioItem[] = [
   },
 
   {
+    slug: 'shopify-meanwhile-back-on-the-farm',
+    title: 'Meanwhile Back on the Farm - Shopify Build',
+    categories: ['eCommerce'],
+    featured: true,
+    description: 'A Shopify store for a Lynchburg, Virginia maker of waxed canvas and leather bags: 50+ products, collection pages built for SEO and AEO, and Core Web Vitals passed.',
+    gradient: 'from-vare-purple via-purple-700 to-vare-pink',
+    pattern: 'radial-gradient(circle at 30% 70%, rgba(255,255,255,0.06) 0%, transparent 50%)',
+    coverImage: 'https://res.cloudinary.com/np6wf7ks/image/upload/f_auto,q_auto,c_limit,w_1600/v1796827394/vareweb/portfolio/shopify-meanwhile-back-on-the-farm/home-desktop.webp',
+    challenge: 'Meanwhile Back on the Farm hand sews waxed canvas and leather bags in Lynchburg, Virginia. It needed a Shopify store that let its lifestyle photography lead, a full catalog on launch, collection pages that search engines and AI answer engines could read and quote, and fast load times despite large photos and several apps.',
+    solution: 'We built the store from scratch on an Online Store 2.0 theme shaped around the brand, uploaded 50+ products with descriptions, carry options, galleries and add-on items, wrote titles, meta descriptions and intros for each collection, tuned images, loading order and app scripts until the store passed Core Web Vitals, and wrote 8 posts for the brand’s blog.',
+    results: ['Shopify store built from scratch', '50+ products uploaded with full listings', 'Collection pages optimized for SEO and AEO', 'All three Core Web Vitals passed: LCP, INP and CLS', '8 blog posts written and published'],
+    client: 'Meanwhile Back on the Farm',
+    techStack: ['Shopify', 'Online Store 2.0', 'Liquid', 'Shopify Checkout', 'Collection SEO', 'Core Web Vitals'],
+    process: [
+      { step: '01', title: 'Store Build', description: 'Built the storefront on an Online Store 2.0 theme around the rooster logo, a split menu and photography-led sections.' },
+      { step: '02', title: 'Catalog Upload', description: 'Uploaded 50+ products with descriptions, carry options, photo galleries, pricing and one-click add-on items.' },
+      { step: '03', title: 'Collection SEO & AEO', description: 'Wrote a title tag, meta description, H1 and short quotable intro for each collection page.' },
+      { step: '04', title: 'Speed & Content', description: 'Tuned images, loading order and app scripts to pass Core Web Vitals, and published 8 blog posts.' },
+    ],
+    gallery: [],
+    seo: {
+      title: 'Meanwhile Back on the Farm Shopify Store Case Study | Vareweb',
+      description: 'How Vareweb built the Shopify store for Meanwhile Back on the Farm, a Virginia bag maker: store build, 50+ products uploaded, collection pages optimized for SEO and AEO, Core Web Vitals passed and 8 blog posts.',
+      ogImage: {
+        url: 'https://res.cloudinary.com/np6wf7ks/image/upload/c_fill,w_1200,h_630,g_auto,q_auto/vareweb/portfolio/shopify-meanwhile-back-on-the-farm/home-desktop.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'Meanwhile Back on the Farm Shopify homepage with the Holiday Shop and gift collections',
+      },
+      publishedTime: '2026-12-03',
+    },
+  },
+
+  {
     slug: 'ghl-automation-drain-mechanics',
     title: 'Drain Mechanics - GoHighLevel Automation',
     categories: ['GHL Automation'],

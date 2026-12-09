@@ -17,6 +17,7 @@ import HoneyLaneFarmsCaseStudy from './HoneyLaneFarmsCaseStudy';
 import EricsPressureWashingCaseStudy from './EricsPressureWashingCaseStudy';
 import LittleRiverFamilyDentalCaseStudy from './LittleRiverFamilyDentalCaseStudy';
 import LBHeatingAndCoolingCaseStudy from './LBHeatingAndCoolingCaseStudy';
+import MeanwhileBackOnTheFarmCaseStudy from './MeanwhileBackOnTheFarmCaseStudy';
 
 const caseStudyLayouts: Record<string, React.ComponentType> = {
   'ghl-automation-yola-fawaz-chiropractic': YolaFawazChiropracticCaseStudy,
@@ -38,6 +39,7 @@ const caseStudyLayouts: Record<string, React.ComponentType> = {
   'gohighlevel-erics-pressure-washing': EricsPressureWashingCaseStudy,
   'dental-seo-little-river-family-dental': LittleRiverFamilyDentalCaseStudy,
   'hvac-seo-lb-heating-and-cooling': LBHeatingAndCoolingCaseStudy,
+  'shopify-meanwhile-back-on-the-farm': MeanwhileBackOnTheFarmCaseStudy,
 };
 
 export default caseStudyLayouts;
