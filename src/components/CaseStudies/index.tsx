@@ -18,6 +18,9 @@ import EricsPressureWashingCaseStudy from './EricsPressureWashingCaseStudy';
 import LittleRiverFamilyDentalCaseStudy from './LittleRiverFamilyDentalCaseStudy';
 import LBHeatingAndCoolingCaseStudy from './LBHeatingAndCoolingCaseStudy';
 import MeanwhileBackOnTheFarmCaseStudy from './MeanwhileBackOnTheFarmCaseStudy';
+import SoapsByAChemistCaseStudy from './SoapsByAChemistCaseStudy';
+import HoneyBeeSoapCoCaseStudy from './HoneyBeeSoapCoCaseStudy';
+import ItsAboutTimeBoutiqueCaseStudy from './ItsAboutTimeBoutiqueCaseStudy';
 
 const caseStudyLayouts: Record<string, React.ComponentType> = {
   'ghl-automation-yola-fawaz-chiropractic': YolaFawazChiropracticCaseStudy,
@@ -40,6 +43,9 @@ const caseStudyLayouts: Record<string, React.ComponentType> = {
   'dental-seo-little-river-family-dental': LittleRiverFamilyDentalCaseStudy,
   'hvac-seo-lb-heating-and-cooling': LBHeatingAndCoolingCaseStudy,
   'shopify-meanwhile-back-on-the-farm': MeanwhileBackOnTheFarmCaseStudy,
+  'shopify-soaps-by-a-chemist': SoapsByAChemistCaseStudy,
+  'woocommerce-honey-bee-soap-co': HoneyBeeSoapCoCaseStudy,
+  'woocommerce-its-about-time-boutique': ItsAboutTimeBoutiqueCaseStudy,
 };
 
 export default caseStudyLayouts;
