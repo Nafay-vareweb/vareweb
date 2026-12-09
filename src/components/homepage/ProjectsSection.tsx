@@ -1,12 +1,25 @@
 'use client';
 import Link from 'next/link';
 import Image from 'next/image';
-import { useMemo, useState } from 'react';
-import { portfolioItems } from '@/app/portfolio/data';
+import { useMemo, useState, type ReactNode } from 'react';
+import { ArrowRight, Globe, Search, ShoppingCart, Smartphone, Zap } from 'lucide-react';
+import { portfolioItems, PORTFOLIO_FILTERS, type PortfolioItem } from '@/app/portfolio/data';
 
-export const FILTERS = ['All', 'Web Design', 'eCommerce', 'Mobile Apps', 'GHL Automation'];
+// Same filters as the portfolio page (shared from data.ts).
+export const FILTERS = PORTFOLIO_FILTERS;
 
-function matchesFilter(item: any, filter: string) {
+/** Most projects shown on the homepage for any filter; the rest are on /portfolio. */
+const MAX_PROJECTS = 6;
+
+const FILTER_ICONS: Record<string, ReactNode> = {
+  'Web Design': <Globe aria-hidden className="w-3.5 h-3.5" />,
+  'SEO': <Search aria-hidden className="w-3.5 h-3.5" />,
+  'eCommerce': <ShoppingCart aria-hidden className="w-3.5 h-3.5" />,
+  'Mobile Apps': <Smartphone aria-hidden className="w-3.5 h-3.5" />,
+  'GHL Automation': <Zap aria-hidden className="w-3.5 h-3.5" />,
+};
+
+function matchesFilter(item: PortfolioItem, filter: string) {
   if (filter === 'All') return true;
   return (item.categories || []).includes(filter);
 }
@@ -14,10 +27,13 @@ function matchesFilter(item: any, filter: string) {
 export default function ProjectsSection() {
   const [activeFilter, setActiveFilter] = useState('All');
 
+  // Featured projects first, then the rest, in data.ts order; capped at MAX_PROJECTS.
   const filtered = useMemo(() => {
-    if (activeFilter === 'All') return portfolioItems.filter((p) => p.featured);
-    return portfolioItems.filter((p) => matchesFilter(p, activeFilter));
+    const matching = portfolioItems.filter((p) => matchesFilter(p, activeFilter));
+    return [...matching.filter((p) => p.featured), ...matching.filter((p) => !p.featured)].slice(0, MAX_PROJECTS);
   }, [activeFilter]);
+
+  const viewAllHref = activeFilter === 'All' ? '/portfolio' : `/portfolio?filter=${encodeURIComponent(activeFilter)}`;
 
   return (
     <section className="py-18 sm:py-20 bg-white dark:bg-[#0a0612]">
@@ -32,18 +48,22 @@ export default function ProjectsSection() {
           </h2>
         </div>
 
-        <div className="flex items-center justify-center mb-6">
-          <div className="flex gap-2 overflow-auto py-2 px-2">
-            {FILTERS.map((f) => (
-              <button
-                key={f}
-                onClick={() => setActiveFilter(f)}
-                className={`whitespace-nowrap px-4 py-2 rounded-full text-sm font-semibold transition ${activeFilter === f ? 'bg-gradient-to-r from-[#EC008C] to-[#633585] text-white' : 'bg-gray-100 dark:bg-white/[0.08] text-black dark:text-white/80 hover:bg-gray-200 dark:hover:bg-white/[0.12]'}`}
-              >
-                {f}
-              </button>
-            ))}
-          </div>
+        <div role="group" aria-label="Filter projects" className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 px-3 sm:px-0 mb-10">
+          {FILTERS.map((f) => (
+            <button
+              key={f}
+              type="button"
+              aria-pressed={activeFilter === f}
+              onClick={() => setActiveFilter(f)}
+              className={`inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-sm font-medium transition-all duration-300 cursor-pointer ${activeFilter === f
+                  ? 'gradient-purple text-white shadow-lg shadow-purple-500/25 scale-105'
+                  : 'bg-gray-50 dark:bg-white/5 text-black dark:text-white hover:bg-gray-100 dark:hover:bg-white/[0.08] hover:shadow-md border border-gray-200 dark:border-white/[0.08] hover:border-purple-500/30'
+                }`}
+            >
+              {f !== 'All' && FILTER_ICONS[f]}
+              {f}
+            </button>
+          ))}
         </div>
 
         {filtered.length === 0 ? (
@@ -108,7 +128,9 @@ export default function ProjectsSection() {
         )}
 
         <div className="mt-8 text-center">
-          <Link href="/portfolio" className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-[#EC008C] to-[#633585] text-white font-semibold">See all projects</Link>
+          <Link href={viewAllHref} className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-gradient-to-r from-[#EC008C] to-[#633585] text-white font-semibold transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_10px_40px_rgba(99,53,133,0.35)]">
+            View All Projects <ArrowRight aria-hidden className="w-4 h-4" />
+          </Link>
         </div>
       </div>
     </section>

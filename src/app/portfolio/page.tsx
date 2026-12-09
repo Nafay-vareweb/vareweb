@@ -5,7 +5,7 @@ import Link from 'next/link';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Navigation from '@/components/Navigation';
-import { portfolioItems, type PortfolioItem } from './data';
+import { portfolioItems, PORTFOLIO_FILTERS, type PortfolioItem } from './data';
 import {
   ArrowRight,
   Sparkles,
@@ -33,14 +33,7 @@ gsap.registerPlugin(ScrollTrigger);
    DATA
    ────────────────────────────────────────────── */
 
-const filterCategories = [
-  'All',
-  'Web Design',
-  'SEO',
-  'eCommerce',
-  'Mobile Apps',
-  'GHL Automation',
-];
+const filterCategories = PORTFOLIO_FILTERS;
 
 const categoryIcons: Record<string, React.ReactNode> = {
   'Web Design': <Globe className="w-3.5 h-3.5" />,

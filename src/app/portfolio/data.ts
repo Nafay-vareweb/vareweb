@@ -32,6 +32,9 @@ export interface PortfolioItem {
   };
 }
 
+/** Category filters shared by the portfolio page and the homepage projects section. */
+export const PORTFOLIO_FILTERS: string[] = ['All', 'Web Design', 'SEO', 'eCommerce', 'Mobile Apps', 'GHL Automation'];
+
 export const portfolioItems: PortfolioItem[] = [
   {
     slug: 'ghl-automation-yola-fawaz-chiropractic',
