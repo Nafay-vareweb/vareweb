@@ -643,8 +643,9 @@ export const servicesData: ServiceData[] = [
       { question: 'Can you fix our Google Merchant Center disapprovals?', answer: 'Yes. Feed audits and fixes are part of our standard eCommerce SEO engagement.' },
       { question: 'How long before we see ranking improvements?', answer: 'Technical fixes can show movement within 4 to 8 weeks. Content and link-building gains compound over 3 to 6 months.' },
     ],
-    metaTitle: 'SEO Services for eCommerce Rankings And Revenue - Vareweb',
-    metaDesc: 'Vareweb provides SEO services for eCommerce websites, improving category and product rankings, technical health, Shopping visibility and organic revenue',
+    metaTitle: 'Ecommerce SEO Services | Ecommerce AEO Services - Vareweb',
+    metaDesc: 'Ecommerce SEO services and ecommerce AEO services that get your store ranked in Google and AI engines. Free store SEO audit first, plans from $500 a month.',
+    ownSchema: true,
   },
 
   // 19 ── WooCommerce Development

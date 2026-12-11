@@ -1,503 +1,1360 @@
-﻿'use client';
+// EcommerceSEOLayout.tsx
+// Full-page layout for /services/ecommerce-seo, rendered by ServiceDetailClient
+// inside the site's global header and footer. Title/description come from
+// services/[slug]/data.ts; this layout ships its own JSON-LD (ownSchema: true).
+//
+// Same fonts and brand colours as the rest of vareweb.com. Its own layout, built
+// around search itself: a centred hero with a search bar and the three places a
+// store can show up, section labels written as search queries, a problems table,
+// an annotated real category page, an AI answer traced back to its four sources
+// (product data, page copy, backlinks and brand mentions, reviews), a
+// month-by-month chart, and case studies.
+// It shares no structure with the ecommerce development page or the old
+// service-page template.
+//
+// Server component. No hooks, no client JS. FAQ uses <details>; the only motion
+// is one staged hero entrance and a blinking caret, both off under
+// prefers-reduced-motion.
 
-import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
-import { ServiceData } from '../../app/services/[slug]/data';
-import { CheckCircle, Search, ShoppingCart, AlertTriangle } from 'lucide-react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import ServiceBlogSection from '../ServiceBlogSection';
-import ServiceCaseStudiesSection from '../ServiceCaseStudiesSection';
+import type { ReactNode } from 'react';
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Check,
+  FileSearch,
+  Gauge,
+  LayoutGrid,
+  LineChart,
+  Link2,
+  Plus,
+  Search,
+  ShoppingBag,
+  Sparkles,
+  Star,
+  Tags,
+} from 'lucide-react';
 
-gsap.registerPlugin(ScrollTrigger);
+const PAGE_URL = 'https://vareweb.com/services/ecommerce-seo';
 
-export default function EcommerceSEOLayout({ service }: { service: ServiceData }) {
-  const [openFaq, setOpenFaq] = useState<number | null>(null);
-  const [scanStep, setScanStep] = useState(0);
-  const [scanning, setScanning] = useState(false);
-  const sectionRef = useRef<HTMLDivElement>(null);
+// Update whenever facts on this page change. Schema only; nothing visible shows a year.
+const LAST_REVIEWED = '2026-12-10';
 
-  useEffect(() => {
-    if (!sectionRef.current) return;
-    const ctx = gsap.context(() => {
-      gsap.utils.toArray<HTMLElement>('.es-fade').forEach((el) => {
-        gsap.fromTo(el, { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 85%' } });
-      });
-    }, sectionRef.current);
-    return () => ctx.revert();
-  }, []);
+const cld = (path: string, w: number) =>
+  `https://res.cloudinary.com/np6wf7ks/image/upload/f_auto,q_auto,c_limit,w_${w}/${path}`;
+const pf = (path: string, w: number) => cld(`vareweb/portfolio/${path}`, w);
 
-  const scanIssues = [
-    { label: 'Scanning category page cannibalization...', status: '14 duplicate category pages', color: 'text-red-400' },
-    { label: 'Checking product schema coverage...', status: 'Missing on 68% of PDPs', color: 'text-red-400' },
-    { label: 'Merchant Center feed validation...', status: '23 disapprovals active', color: 'text-amber-400' },
-    { label: 'Faceted navigation crawl analysis...', status: '12,400 junk URLs indexed', color: 'text-red-400' },
-    { label: 'Collection page content depth...', status: '31 pages under 50 words', color: 'text-amber-400' },
-    { label: 'Internal linking structure audit...', status: 'Orphaned product clusters found', color: 'text-amber-400' },
-  ];
+/* ------------------------------------------------------------------ */
+/* FAQ (page + JSON-LD)                                                */
+/* ------------------------------------------------------------------ */
 
-  const runScan = () => {
-    if (scanning) return;
-    setScanning(true); setScanStep(0);
-    let step = 0;
-    const interval = setInterval(() => { step++; setScanStep(step); if (step >= 6) { clearInterval(interval); setScanning(false); } }, 800);
-  };
+const faqs: { q: string; a: string }[] = [
+  {
+    q: 'How long does ecommerce SEO take to work?',
+    a: 'Technical fixes and feed clean-up can show results in 4 to 8 weeks. Gains from category pages and content build over 3 to 6 months, depending on your catalog size and how competitive your products are.',
+  },
+  {
+    q: 'How much do ecommerce SEO services cost?',
+    a: 'Monthly ecommerce SEO plans run from $500 for a small store to $3,000 for stores with 1,000+ products and collections, with no long-term lock-in. A one-time basic SEO setup costs $499. Stores that don’t fit a plan get a custom quote.',
+  },
+  {
+    q: 'Do you offer Shopify SEO and WooCommerce SEO services?',
+    a: 'Yes. Most of the stores we work on run on Shopify or WooCommerce, and we also work on BigCommerce, Magento, Wix and Squarespace. Each platform has its own SEO quirks, so the plan is written for yours.',
+  },
+  {
+    q: 'Do you handle Google Merchant Center and Shopping feeds?',
+    a: 'Yes. We watch the feed for disapprovals, fix missing GTINs and price mismatches, map products to the right Google categories and keep your free product listings running alongside your organic results.',
+  },
+  {
+    q: 'How do I get my store recommended by ChatGPT and other AI engines?',
+    a: 'AI engines recommend stores they can read and that other sources vouch for. That takes complete product schema, accurate prices and stock, plain-language category copy, detailed reviews, and mentions of your brand on other sites. This work is called AEO, or answer engine optimization. Nobody can guarantee a citation.',
+  },
+  {
+    q: 'Do you build backlinks for ecommerce stores?',
+    a: 'Yes. We earn backlinks and brand mentions from gift guides, niche blogs, suppliers and local press that cover what you sell. We don’t buy links from link farms or private blog networks, because those put a store at risk of a Google penalty.',
+  },
+  {
+    q: 'Do product reviews help ecommerce SEO?',
+    a: 'Yes. Reviews add fresh, specific text to product pages, review schema can show star ratings in search results, and AI engines lean on reviews when they compare products. We set up review requests after purchase and mark the reviews up correctly.',
+  },
+  {
+    q: 'What does the free store SEO audit include?',
+    a: 'A crawl of your store, a check for category pages that overlap, a review of filter and out-of-stock URLs, a product schema test, a look at your Merchant Center feed, and a check of your backlinks, reviews and whether AI engines mention your store. You get a short list of fixes in priority order, whether or not you hire us.',
+  },
+];
 
+/* ------------------------------------------------------------------ */
+/* JSON-LD. No aggregateRating.                                        */
+/* ------------------------------------------------------------------ */
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      '@id': `${PAGE_URL}#webpage`,
+      url: PAGE_URL,
+      name: 'Ecommerce SEO Services and Ecommerce AEO Services',
+      isPartOf: { '@id': 'https://vareweb.com/#website' },
+      about: { '@id': `${PAGE_URL}#service` },
+      dateModified: LAST_REVIEWED,
+      mentions: [
+        { '@type': 'SoftwareApplication', name: 'Shopify', sameAs: 'https://en.wikipedia.org/wiki/Shopify' },
+        { '@type': 'SoftwareApplication', name: 'WooCommerce', sameAs: 'https://en.wikipedia.org/wiki/WooCommerce' },
+        { '@type': 'Thing', name: 'Google Merchant Center', sameAs: 'https://en.wikipedia.org/wiki/Google_Shopping' },
+      ],
+      breadcrumb: { '@id': `${PAGE_URL}#breadcrumb` },
+    },
+    {
+      '@type': 'Service',
+      '@id': `${PAGE_URL}#service`,
+      name: 'Ecommerce SEO Services',
+      serviceType: 'Ecommerce SEO',
+      description:
+        'SEO for online stores on Shopify, WooCommerce and other platforms: category and collection pages, product pages and schema, technical crawl and indexing fixes, Google Merchant Center feeds, answer engine optimization (AEO) for AI search, backlinks and brand mentions, product reviews, supporting content and monthly reporting.',
+      url: PAGE_URL,
+      provider: { '@id': 'https://vareweb.com/#organization' },
+      areaServed: { '@type': 'Country', name: 'United States' },
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: 'Ecommerce SEO services',
+        itemListElement: [
+          { '@type': 'Offer', price: 0, priceCurrency: 'USD', itemOffered: { '@type': 'Service', name: 'Free store SEO audit' } },
+          { '@type': 'Offer', price: 499, priceCurrency: 'USD', itemOffered: { '@type': 'Service', name: 'One-time basic SEO setup' } },
+          {
+            '@type': 'Offer',
+            priceSpecification: {
+              '@type': 'UnitPriceSpecification',
+              minPrice: 500,
+              maxPrice: 3000,
+              priceCurrency: 'USD',
+              unitText: 'MONTH',
+            },
+            itemOffered: { '@type': 'Service', name: 'Monthly ecommerce SEO plan' },
+          },
+          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Category and collection page SEO' } },
+          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Product page SEO and product schema' } },
+          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Technical SEO for ecommerce websites' } },
+          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Google Merchant Center feed optimization' } },
+          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'AEO for ecommerce (answer engine optimization)' } },
+          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Ecommerce link building and brand mentions' } },
+          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Product review collection and review schema' } },
+        ],
+      },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${PAGE_URL}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://vareweb.com' },
+        { '@type': 'ListItem', position: 2, name: 'Services', item: 'https://vareweb.com/services' },
+        { '@type': 'ListItem', position: 3, name: 'Ecommerce SEO Services', item: PAGE_URL },
+      ],
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${PAGE_URL}#faq`,
+      mainEntity: faqs.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    },
+  ],
+};
+
+/* ------------------------------------------------------------------ */
+/* Page-scoped CSS                                                     */
+/* ------------------------------------------------------------------ */
+
+const pageCss = `
+@keyframes vs-rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes vs-blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+.vs-rise{opacity:0;animation:vs-rise .7s cubic-bezier(.2,.7,.2,1) forwards}
+.vs-caret{animation:vs-blink 1.1s steps(1) infinite}
+.vs-dots{background-image:radial-gradient(rgba(124,77,187,.16) 1px,transparent 1px);background-size:22px 22px;mask-image:radial-gradient(ellipse at 50% 20%,#000 20%,transparent 70%);-webkit-mask-image:radial-gradient(ellipse at 50% 20%,#000 20%,transparent 70%)}
+@media (prefers-reduced-motion:reduce){.vs-rise{opacity:1;animation:none}.vs-caret{animation:none}}
+`;
+
+/* ------------------------------------------------------------------ */
+/* Building blocks                                                     */
+/* ------------------------------------------------------------------ */
+
+function A({ href, children, onDark = false }: { href: string; children: ReactNode; onDark?: boolean }) {
   return (
-    <div ref={sectionRef} className="bg-white dark:bg-[#0a0e1a]">
+    <Link
+      href={href}
+      className={
+        onDark
+          ? 'font-semibold text-white underline decoration-white/40 underline-offset-4 transition-colors hover:decoration-white'
+          : 'font-semibold text-vare-purple underline decoration-vare-purple/30 underline-offset-4 transition-colors hover:decoration-vare-purple dark:text-vare-purple-light'
+      }
+    >
+      {children}
+    </Link>
+  );
+}
 
-      {/* ─── Hero ─── */}
-      <section className="relative pt-40 pb-28 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-b from-white via-gray-50 to-white dark:from-[#0a0e1a] dark:via-[#0d1225] dark:to-[#0a0e1a]" />
-        <div className="absolute top-1/4 left-1/6 w-[600px] h-[600px] bg-vare-purple/[0.04] dark:bg-vare-purple/[0.05] rounded-full blur-[150px]" />
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-            <div>
-              <nav className="es-fade flex items-center gap-2 text-[13px] text-black/60 dark:text-white/60 mb-4">
-                <Link href="/services" className="hover:text-vare-purple transition-colors">Services</Link><span>/</span>
-                <span>SEO</span><span>/</span>
-                <span className="text-black dark:text-white">eCommerce</span>
-              </nav>
-              <div className="es-fade mb-8">
-                <span className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em]">
-                  <span className="w-2 h-2 rounded-full bg-vare-purple" />
-                  <span className="text-black/60 dark:text-white/60">Ecommerce SEO Agency</span>
-                  <span className="text-black/20 dark:text-white/20 mx-1">&middot;</span>
-                  <span className="text-black/60 dark:text-white/60">Dallas, TX</span>
-                  <span className="text-black/20 dark:text-white/20 mx-1">&middot;</span>
-                  <span className="text-black/60 dark:text-white/60">2026</span>
+/** Section label written as the search query the section answers. */
+function Query({ children, onDark = false }: { children: ReactNode; onDark?: boolean }) {
+  return (
+    <p
+      className={
+        onDark
+          ? 'mb-6 inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.07] py-2 pl-3.5 pr-5 text-sm text-white/75'
+          : 'mb-6 inline-flex items-center gap-2.5 rounded-full border border-gray-200 bg-white py-2 pl-3.5 pr-5 text-sm text-gray-600 shadow-sm dark:border-white/15 dark:bg-white/[0.07] dark:text-white/75'
+      }
+    >
+      <Search size={15} aria-hidden className="text-vare-pink" />
+      {children}
+    </p>
+  );
+}
+
+const H2 = ({ id, children, className = '' }: { id?: string; children: ReactNode; className?: string }) => (
+  <h2 id={id} className={`scroll-mt-32 text-4xl font-black leading-[1.06] tracking-[-0.02em] md:text-5xl ${className}`}>
+    {children}
+  </h2>
+);
+
+function PrimaryButton({ href, children }: { href: string; children: ReactNode }) {
+  return (
+    <Link
+      href={href}
+      className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light px-8 py-4 text-sm font-bold text-white transition-all hover:-translate-y-0.5 hover:shadow-[0_10px_40px_rgba(236,0,140,0.35)]"
+    >
+      {children}
+      <ArrowRight size={16} aria-hidden />
+    </Link>
+  );
+}
+
+/** Slim call to action placed at the end of a section. */
+function InlineCta({ title, note, button }: { title: string; note: string; button: string }) {
+  return (
+    <div className="mt-10 flex flex-wrap items-center justify-between gap-x-8 gap-y-5 rounded-3xl border border-vare-purple/20 bg-gradient-to-r from-vare-purple/[0.07] via-vare-pink/[0.05] to-transparent px-6 py-6 sm:px-8 dark:border-white/15">
+      <p>
+        <span className="block text-xl font-extrabold leading-snug">{title}</span>
+        <span className="mt-1 block text-gray-600 dark:text-white/60">{note}</span>
+      </p>
+      <PrimaryButton href="/contact">{button}</PrimaryButton>
+    </div>
+  );
+}
+
+/** Citation marker inside the AI answer illustration. */
+function Cite({ n }: { n: string }) {
+  return (
+    <sup className="mx-0.5 inline-grid h-4 w-4 place-items-center rounded bg-vare-purple/10 align-super text-[10px] font-black leading-none text-vare-purple">
+      {n}
+    </sup>
+  );
+}
+
+function BrowserFrame({ children, className = '' }: { children: ReactNode; className?: string }) {
+  return (
+    <div className={`overflow-hidden rounded-2xl bg-white shadow-2xl ${className}`}>
+      <div className="flex items-center gap-1.5 border-b border-gray-200 bg-gray-100 px-4 py-2.5">
+        <span aria-hidden className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
+        <span aria-hidden className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
+        <span aria-hidden className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
+      </div>
+      {children}
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Data                                                                */
+/* ------------------------------------------------------------------ */
+
+const included: { icon: ReactNode; title: string; body: string }[] = [
+  {
+    icon: <LayoutGrid size={20} aria-hidden />,
+    title: 'Category and collection pages',
+    body: 'One strong page per search, with a short intro Google can read and shoppers can use.',
+  },
+  {
+    icon: <Tags size={20} aria-hidden />,
+    title: 'Product pages and schema',
+    body: 'Titles, descriptions and Product schema so price, stock and reviews show in results.',
+  },
+  {
+    icon: <Gauge size={20} aria-hidden />,
+    title: 'Technical fixes',
+    body: 'Crawling, indexing, filter URLs, redirects and Core Web Vitals.',
+  },
+  {
+    icon: <ShoppingBag size={20} aria-hidden />,
+    title: 'Shopping feeds',
+    body: 'Google Merchant Center kept clean, so products stay in free and paid listings.',
+  },
+  {
+    icon: <Sparkles size={20} aria-hidden />,
+    title: 'AEO for AI engines',
+    body: 'Pages and product data set up so ChatGPT, Perplexity and Google’s AI answers can cite your store.',
+  },
+  {
+    icon: <Link2 size={20} aria-hidden />,
+    title: 'Backlinks and brand mentions',
+    body: 'Links and mentions from gift guides, niche blogs and suppliers that write about what you sell.',
+  },
+  {
+    icon: <Star size={20} aria-hidden />,
+    title: 'Product reviews',
+    body: 'More reviews collected after purchase, marked up so the stars show in results.',
+  },
+  {
+    icon: <LineChart size={20} aria-hidden />,
+    title: 'Content and reporting',
+    body: 'Buying guides that link to your categories, and a monthly report tied to organic revenue.',
+  },
+];
+
+const problems: { find: string; cost: string; fix: string }[] = [
+  {
+    find: 'Category pages competing with each other',
+    cost: '“Men’s shoes” and “Men’s footwear” split the ranking that one page should get.',
+    fix: 'Merge them into one page per search, and redirect the rest.',
+  },
+  {
+    find: 'Collection pages with only a product grid',
+    cost: 'Google has nothing to read, so the page can’t rank on its own.',
+    fix: 'Add a short intro that says what the products are and who they’re for.',
+  },
+  {
+    find: 'Filter URLs flooding the index',
+    cost: 'Color, size and sort combinations create thousands of near-duplicate pages.',
+    fix: 'Point filter URLs back to the main collection and keep the rest out of the index.',
+  },
+  {
+    find: 'Out-of-stock pages deleted',
+    cost: 'Rankings built over months disappear the day the product sells out.',
+    fix: 'Keep the page live with a back-in-stock notice. Redirect only what’s discontinued.',
+  },
+  {
+    find: 'Merchant Center disapprovals',
+    cost: 'Products quietly drop out of Google Shopping, often for weeks.',
+    fix: 'Fix GTINs and price mismatches, and make the page schema match the feed.',
+  },
+  {
+    find: 'Nobody else mentions the store',
+    cost: 'With few backlinks, brand mentions or reviews, Google and AI engines have no outside proof to go on.',
+    fix: 'Earn links and mentions from sites in your niche, and ask every buyer for a review.',
+  },
+];
+
+// The four kinds of evidence behind an AI product answer. Numbers match the
+// citation markers in the illustration.
+const signals: { n: string; title: string; body: string; source: string; where: string }[] = [
+  {
+    n: '1',
+    title: 'Product data AI can read',
+    body: 'Product schema with price, stock, GTIN and ratings, matched to your Merchant Center feed. We also check that robots.txt isn’t blocking AI crawlers such as OAI-SearchBot and PerplexityBot.',
+    source: 'Product page',
+    where: 'yourstore.com',
+  },
+  {
+    n: '2',
+    title: 'Answers written into your pages',
+    body: 'Category intros, product FAQs and buying guides that answer what a shopper would type, in sentences an AI engine can quote.',
+    source: 'Category page',
+    where: 'yourstore.com',
+  },
+  {
+    n: '3',
+    title: 'Backlinks and brand mentions',
+    body: 'Outreach to gift guides, niche blogs, suppliers and local press that cover what you sell. A backlink lifts your rankings, and even an unlinked mention tells AI engines your brand belongs in the answer.',
+    source: 'Gift guide',
+    where: 'Another site',
+  },
+  {
+    n: '4',
+    title: 'Reviews, on your store and off it',
+    body: 'Review requests after every order, shown with review schema so the stars appear in results. We help you build reviews on Google and third-party sites too, because AI engines read those.',
+    source: 'Customer reviews',
+    where: 'Store and Google',
+  },
+];
+
+const anatomy: { pin: string; title: string; body: string }[] = [
+  {
+    pin: 'A',
+    title: 'An intro in plain sentences',
+    body: 'Two or three lines saying what the bags are made of and where. Shoppers read it, and Google and AI tools can quote it.',
+  },
+  {
+    pin: 'B',
+    title: 'Filters that don’t create duplicates',
+    body: 'Shoppers can filter and sort, while Google is pointed at the one main collection URL.',
+  },
+  {
+    pin: 'C',
+    title: 'A product grid with real data behind it',
+    body: 'Every product carries schema for price, availability and reviews, so those details show in search results.',
+  },
+];
+
+const months = ['Month 1', 'Month 2', 'Month 3', 'Month 4', 'Month 5', 'Month 6'];
+
+const plan: { label: string; when: string; note: string; span: string; tone: string }[] = [
+  {
+    label: 'Store audit',
+    when: 'Weeks 1 to 2',
+    note: 'Crawl, category overlap, schema test, feed check',
+    span: 'col-span-6 sm:col-start-1 sm:col-span-1',
+    tone: 'bg-[#1a1028] text-white',
+  },
+  {
+    label: 'Technical fixes and schema',
+    when: 'Months 1 to 2',
+    note: 'First results usually show in weeks 4 to 8',
+    span: 'col-span-6 sm:col-start-1 sm:col-span-2',
+    tone: 'bg-vare-purple text-white',
+  },
+  {
+    label: 'Category and product pages',
+    when: 'Months 2 to 4',
+    note: 'Merged categories, new intros, rewritten titles',
+    span: 'col-span-6 sm:col-start-2 sm:col-span-3',
+    tone: 'bg-gradient-to-r from-vare-purple-light to-vare-pink text-white',
+  },
+  {
+    label: 'Supporting content and feed work',
+    when: 'Months 3 to 6',
+    note: 'Category gains build through months 3 to 6',
+    span: 'col-span-6 sm:col-start-3 sm:col-span-4',
+    tone: 'bg-vare-pink text-white',
+  },
+  {
+    label: 'Backlinks, brand mentions and reviews',
+    when: 'Months 2 to 6',
+    note: 'Outreach and review requests run every month',
+    span: 'col-span-6 sm:col-start-2 sm:col-span-5',
+    tone: 'bg-vare-purple-light text-white',
+  },
+  {
+    label: 'Reporting',
+    when: 'Every month',
+    note: 'Rankings, AI citations and organic revenue',
+    span: 'col-span-6',
+    tone: 'bg-gray-200 text-gray-800 dark:bg-white/15 dark:text-white',
+  },
+];
+
+const moreStores: { name: string; slug: string; img: string; alt: string; platform: string; line: string }[] = [
+  {
+    name: 'Meanwhile Back on the Farm',
+    slug: 'shopify-meanwhile-back-on-the-farm',
+    img: pf('shopify-meanwhile-back-on-the-farm/home-desktop.webp', 900),
+    alt: 'Meanwhile Back on the Farm Shopify store home page',
+    platform: 'Shopify',
+    line: 'Every collection got its own title tag, meta description, H1 and intro. Eight blog posts lead back to the bags.',
+  },
+  {
+    name: 'Honey Bee Soap Co',
+    slug: 'woocommerce-honey-bee-soap-co',
+    img: pf('woocommerce-honey-bee-soap-co/product-grid.webp', 900),
+    alt: 'Honey Bee Soap Co WooCommerce product grid',
+    platform: 'WooCommerce',
+    line: 'Technical SEO end to end: Rank Math schema, unique meta tags, alt text, WebP images and caching.',
+  },
+  {
+    name: 'It’s About Time Boutique',
+    slug: 'woocommerce-its-about-time-boutique',
+    img: pf('woocommerce-its-about-time-boutique/luminox-category.webp', 900),
+    alt: 'It’s About Time Boutique Luminox category page',
+    platform: 'WooCommerce',
+    line: 'A category page for every watch brand, plus Google Tag Manager tracking for calls, leads and purchases.',
+  },
+];
+
+// Confirm every figure and inclusion here before publishing.
+const pricing: {
+  tag: string;
+  name: string;
+  price: string;
+  unit: string;
+  who: string;
+  points: string[];
+  cta: string;
+  look: 'plain' | 'dark' | 'dashed';
+}[] = [
+  {
+    tag: 'One time',
+    name: 'Basic SEO setup',
+    price: '$499',
+    unit: 'one time',
+    who: 'For new and small stores that need the foundations in place.',
+    points: [
+      'Title tags and meta descriptions for your main pages',
+      'Product schema set up and tested',
+      'Search Console and sitemap connected',
+      'A short list of what to fix next',
+    ],
+    cta: 'Book the setup',
+    look: 'plain',
+  },
+  {
+    tag: 'Monthly',
+    name: 'Basic plan',
+    price: 'From $500',
+    unit: 'a month',
+    who: 'For small stores, usually under 100 products.',
+    points: [
+      'Collection page intros',
+      'Product titles, descriptions and schema',
+      'Technical fixes and feed health',
+      'A small blog cluster',
+    ],
+    cta: 'Start with a free audit',
+    look: 'dark',
+  },
+  {
+    tag: 'Monthly',
+    name: 'Large catalog plan',
+    price: 'Up to $3,000',
+    unit: 'a month',
+    who: 'For stores with 1,000+ products and collections.',
+    points: [
+      'Crawl budget and index clean-up',
+      'Title and meta templates at scale',
+      'Out-of-stock rules and feed automation',
+      'Backlinks, brand mentions and AEO tracking',
+    ],
+    cta: 'Start with a free audit',
+    look: 'plain',
+  },
+  {
+    tag: 'Custom',
+    name: 'Custom quote',
+    price: 'Let’s talk',
+    unit: 'priced per project',
+    who: 'For multiple stores, migrations, or anything that doesn’t fit a plan.',
+    points: [
+      'Scope written around your store',
+      'SEO and development together if needed',
+      'A fixed quote before any work starts',
+    ],
+    cta: 'Request a quote',
+    look: 'dashed',
+  },
+];
+
+const platforms: { name: string; body: ReactNode }[] = [
+  {
+    name: 'Shopify SEO',
+    body: (
+      <>
+        Shopify creates duplicate product URLs under collections, and app scripts slow pages down. See our guides to{' '}
+        <A href="/blogs/common-shopify-seo-issues-and-how-to-fix-them">common Shopify SEO issues</A> and{' '}
+        <A href="/blogs/how-to-get-shopify-to-rank-for-keywords">how to get Shopify to rank</A>.
+      </>
+    ),
+  },
+  {
+    name: 'WooCommerce SEO',
+    body: (
+      <>
+        WooCommerce gives you full control, which means more to get wrong: hosting speed, plugin weight and duplicate
+        archives. Start with our <A href="/blogs/woocommerce-seo-checklist">WooCommerce SEO checklist</A> and the{' '}
+        <A href="/blogs/common-woocommerce-seo-issues-and-how-to-fix-them">issues we fix most often</A>.
+      </>
+    ),
+  },
+  {
+    name: 'Other platforms',
+    body: (
+      <>
+        We also work on BigCommerce, Magento, Wix and Squarespace. If the platform is holding rankings back, our{' '}
+        <A href="/services/ecommerce-development">ecommerce development</A> team can move the store, and here’s{' '}
+        <A href="/blogs/how-to-migrate-your-website-without-losing-seo-rankings">how to migrate without losing rankings</A>.
+      </>
+    ),
+  },
+];
+
+// All three featured images share the same 1.9:1 shape as the card image area.
+const blogCards: { href: string; title: string; topic: string; img: string; alt: string }[] = [
+  {
+    href: '/blogs/how-to-optimize-ecommerce-category-pages-for-seo-in-2026',
+    title: 'How to Optimize Ecommerce Category Pages for SEO',
+    topic: 'Category pages',
+    img: cld('v1785281194/vareweb/legacy-uploads/legacy/2026/06/How-to-Optimize-Ecommerce-Category-Pages-for-SEO-in-2026.webp', 1000),
+    alt: 'How to optimize ecommerce category pages for SEO',
+  },
+  {
+    href: '/blogs/common-shopify-seo-issues-and-how-to-fix-them',
+    title: 'Common Shopify SEO Issues and How to Fix Them',
+    topic: 'Shopify SEO',
+    img: cld('v1788274114/vareweb/featured/2026/09/788d9722-aaaf-4c25-a457-22aad4dd9e18.webp', 1000),
+    alt: 'Common Shopify SEO issues',
+  },
+  {
+    href: '/blogs/how-to-structure-product-schema-for-ai-overviews-and-chatgpt-citations',
+    title: 'How to Structure Product Schema for AI Overviews and ChatGPT Citations',
+    topic: 'Product schema',
+    img: cld('v1789711791/vareweb/featured/2026/09/89ae6727-633e-4e1a-b075-86c0ed833301.webp', 1000),
+    alt: 'Product schema for AI Overviews and ChatGPT citations',
+  },
+];
+
+const relatedServices: [string, string][] = [
+  ['/services/ecommerce-development', 'Ecommerce development'],
+  ['/services/shopify-development', 'Shopify development'],
+  ['/services/woocommerce-development', 'WooCommerce development'],
+  ['/services/search-engine-optimization', 'SEO services'],
+  ['/services/local-seo', 'Local SEO'],
+];
+
+const auditChecks = [
+  'Which category pages overlap or compete',
+  'Whether filters and out-of-stock pages are wasting your crawl',
+  'What your product schema and Shopping feed are missing',
+  'Whether AI engines mention your store today',
+];
+
+/* ------------------------------------------------------------------ */
+/* Page                                                                */
+/* ------------------------------------------------------------------ */
+
+export default function EcommerceSEOLayout(_props: { service?: unknown }) {
+  return (
+    <div className="bg-white text-black dark:bg-[#0a0612] dark:text-white">
+      <style dangerouslySetInnerHTML={{ __html: pageCss }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+
+      {/* ================= HERO: centred, built around a search ================= */}
+      <section className="relative isolate overflow-hidden pt-40 pb-14 sm:pb-16">
+        <div aria-hidden className="vs-dots pointer-events-none absolute inset-0 -z-10" />
+        <div aria-hidden className="pointer-events-none absolute left-1/2 top-24 -z-10 h-[420px] w-[820px] -translate-x-1/2 rounded-full bg-gradient-to-r from-vare-purple-light/20 via-vare-pink/15 to-vare-purple/20 blur-[110px]" />
+
+        <div className="mx-auto max-w-5xl px-6 text-center">
+          <nav aria-label="Breadcrumb" className="mb-6 text-sm text-gray-500 dark:text-white/45">
+            <Link href="/" className="hover:text-vare-purple">Home</Link>
+            <span className="mx-2">/</span>
+            <Link href="/services" className="hover:text-vare-purple">Services</Link>
+            <span className="mx-2">/</span>
+            <span className="text-gray-800 dark:text-white/75">Ecommerce SEO</span>
+          </nav>
+          <h1 className="mx-auto mb-7 max-w-4xl text-[clamp(2.5rem,5.4vw,4.4rem)] font-black leading-[1.02] tracking-[-0.03em]">
+            Ecommerce SEO services that put your products <br className="hidden sm:block" />
+            <span className="bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light bg-clip-text text-transparent">
+              in front of buyers.
+            </span>
+          </h1>
+          <p className="mx-auto mb-10 max-w-2xl text-lg leading-[1.7] text-gray-700 dark:text-white/65">
+            We do SEO and AEO for online stores on Shopify, WooCommerce and other platforms. That covers the category
+            pages, product data, backlinks and reviews that decide whether Google and AI engines show your store or a
+            competitor.
+          </p>
+          <div className="mb-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-4">
+            <PrimaryButton href="/contact">Get a free store SEO audit</PrimaryButton>
+            <Link
+              href="#work"
+              className="inline-flex items-center gap-2 rounded-full border border-gray-300 bg-white/70 px-7 py-4 text-sm font-bold transition-colors hover:border-vare-purple hover:text-vare-purple dark:border-white/20 dark:bg-transparent dark:hover:bg-white/10 dark:hover:text-white"
+            >
+              See stores we’ve worked on
+            </Link>
+          </div>
+          <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm font-semibold text-gray-600 dark:text-white/60">
+            {['Free audit first', 'Plans from $500 a month', 'No long-term lock-in'].map((t) => (
+              <li key={t} className="flex items-center gap-2">
+                <Check size={16} strokeWidth={3} aria-hidden className="text-vare-pink" />
+                {t}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Search bar + the three places a store can show up */}
+        <div
+          role="img"
+          aria-label="Illustration: one product search, and the three places a store can appear for it: an AI answer, an organic result with price and reviews, and a free product listing"
+          className="mx-auto mt-12 max-w-6xl px-6"
+        >
+          <div aria-hidden>
+            <div className="vs-rise mx-auto mb-8 flex max-w-2xl items-center gap-4 rounded-full bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light p-[2px] shadow-[0_20px_60px_-15px_rgba(99,53,133,0.45)]">
+              <div className="flex w-full items-center gap-4 rounded-full bg-white px-6 py-4 text-left text-black">
+                <Search size={20} className="shrink-0 text-vare-purple" />
+                <span className="truncate text-base font-medium sm:text-lg">
+                  goat milk soap gift set
+                  <span className="vs-caret ml-0.5 inline-block h-5 w-[2px] translate-y-1 bg-vare-pink" />
                 </span>
               </div>
-              <h1 className="es-fade text-[clamp(2rem,4vw,3rem)] font-black text-black dark:text-white leading-[1.08] mb-8">
-                SEO Services for eCommerce That Go After Revenue, Not Just Rankings
-              </h1>
-              <p className="es-fade text-black/60 dark:text-white/45 text-lg leading-[1.75] mb-10 max-w-[520px]">
-                Category pages cannibalizing each other. Thousands of faceted URLs Google should never crawl. Product feeds disapproved in Merchant Center. We fix the eCommerce-specific problems generic SEO agencies don&apos;t even know to look for.
+            </div>
+
+            <div className="-mx-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-6 text-left [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:px-0 md:pb-0">
+              {/* AI answer */}
+              <div className="vs-rise w-[84%] shrink-0 snap-center rounded-3xl border border-gray-200 bg-white p-6 text-black shadow-xl shadow-vare-purple/10 md:w-auto" style={{ animationDelay: '.15s' }}>
+                <p className="mb-4 flex items-center gap-2 text-xs font-bold text-vare-purple">
+                  <span className="grid h-6 w-6 place-items-center rounded-full bg-gradient-to-r from-vare-purple-light to-vare-pink text-white">
+                    <Sparkles size={13} />
+                  </span>
+                  AI answers
+                </p>
+                <p className="mb-4 text-[0.95rem] leading-relaxed text-gray-700">
+                  For a gift under $40, <strong className="text-black">Your Store</strong> sells goat milk soap sets made
+                  in small batches, with free shipping.
+                </p>
+                <span className="inline-flex items-center gap-2 rounded-full bg-gray-100 px-3 py-1.5 text-xs font-semibold text-gray-600">
+                  <span className="h-2 w-2 rounded-full bg-vare-pink" /> Source: yourstore.com
+                </span>
+              </div>
+
+              {/* Organic result */}
+              <div className="vs-rise w-[84%] shrink-0 snap-center rounded-3xl border border-gray-200 bg-white p-6 text-black shadow-xl shadow-vare-purple/10 md:w-auto" style={{ animationDelay: '.3s' }}>
+                <p className="mb-4 flex items-center gap-2 text-xs font-bold text-vare-purple">
+                  <span className="grid h-6 w-6 place-items-center rounded-full bg-gradient-to-r from-vare-purple-light to-vare-pink text-white">
+                    <Search size={13} />
+                  </span>
+                  Organic results
+                </p>
+                <p className="mb-1 truncate text-xs text-gray-500">yourstore.com › collections › gift-sets</p>
+                <p className="mb-2 text-lg font-bold leading-snug text-vare-purple">Goat Milk Soap Gift Sets | Your Store</p>
+                <p className="mb-3 flex flex-wrap items-center gap-x-2 text-xs font-semibold text-gray-600">
+                  <span className="flex text-[#f5a623]">
+                    {[0, 1, 2, 3, 4].map((i) => (
+                      <Star key={i} size={12} fill="currentColor" strokeWidth={0} />
+                    ))}
+                  </span>
+                  $28.00
+                  <span className="text-[#1a8a3c]">In stock</span>
+                </p>
+                <span className="mb-1.5 block h-2 w-full rounded-full bg-gray-200" />
+                <span className="block h-2 w-3/4 rounded-full bg-gray-200" />
+              </div>
+
+              {/* Free listing */}
+              <div className="vs-rise w-[84%] shrink-0 snap-center rounded-3xl border border-gray-200 bg-white p-6 text-black shadow-xl shadow-vare-purple/10 md:w-auto" style={{ animationDelay: '.45s' }}>
+                <p className="mb-4 flex items-center gap-2 text-xs font-bold text-vare-purple">
+                  <span className="grid h-6 w-6 place-items-center rounded-full bg-gradient-to-r from-vare-purple-light to-vare-pink text-white">
+                    <ShoppingBag size={13} />
+                  </span>
+                  Free product listings
+                </p>
+                <div className="flex items-center gap-4">
+                  <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-2xl bg-gradient-to-br from-[#f1e6fb] to-[#ffe0f1]">
+                    <span className="absolute bottom-3 left-3 h-9 w-11 rounded-md bg-gradient-to-b from-vare-purple-light to-vare-purple shadow-md" />
+                    <span className="absolute bottom-3 right-3 h-12 w-8 rounded-md bg-gradient-to-b from-vare-pink to-[#a3005f] shadow-md" />
+                  </div>
+                  <div>
+                    <p className="text-sm font-bold leading-snug">Goat Milk Soap Gift Set</p>
+                    <p className="text-lg font-black">$28.00</p>
+                    <p className="text-xs text-gray-500">Your Store · Free delivery</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p className="mt-1 text-center text-xs text-gray-500 md:mt-5 dark:text-white/40">
+              Illustration of the three places one product search can show a store.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* ================= DEFINITION + WHAT'S INCLUDED ================= */}
+      <section className="border-t border-gray-200 bg-gray-50 py-16 sm:py-20 dark:border-white/10 dark:bg-[#0d1225]/50">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+          <div>
+            <Query>what are ecommerce seo services</Query>
+            <H2 id="what-it-is" className="mb-6">What are ecommerce SEO services?</H2>
+            <p className="mb-5 text-lg leading-[1.75] text-gray-700 dark:text-white/65">
+              Ecommerce SEO services are the work of getting an online store’s category and product pages to rank in
+              search engines, Shopping results and AI answers. They cover page copy, product data, site structure and
+              speed, plus the backlinks, brand mentions and reviews that show the store can be trusted.
+            </p>
+            <p className="text-lg leading-[1.75] text-gray-700 dark:text-white/65">
+              It’s a different job from <A href="/services/search-engine-optimization">general SEO</A>. On a store, the
+              money pages are categories and products, and that is where we spend most of the time.
+            </p>
+          </div>
+          <ul className="grid gap-x-8 gap-y-6 rounded-3xl border border-gray-200 bg-white p-6 sm:grid-cols-2 sm:p-8 dark:border-white/10 dark:bg-white/[0.04]">
+            {included.map((it) => (
+              <li key={it.title} className="flex gap-4">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-vare-purple/10 text-vare-purple dark:bg-white/10 dark:text-white">
+                  {it.icon}
+                </span>
+                <div>
+                  <h3 className="mb-1 font-extrabold leading-snug">{it.title}</h3>
+                  <p className="text-sm leading-relaxed text-gray-600 dark:text-white/60">{it.body}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* ================= PROBLEMS TABLE ================= */}
+      <section className="py-16 sm:py-20">
+        <div className="mx-auto max-w-7xl px-6">
+          <div className="mb-10 max-w-3xl">
+            <Query>why is my online store not ranking</Query>
+            <H2 id="problems" className="mb-6">Six problems we find on most stores</H2>
+            <p className="text-lg leading-[1.75] text-gray-700 dark:text-white/65">
+              Most stores that don’t rank have the same handful of problems. None of them are fixed by writing more
+              blog posts.
+            </p>
+          </div>
+          <p className="mb-3 text-xs font-semibold text-gray-500 md:hidden dark:text-white/45">Swipe to see the fix</p>
+          <div className="overflow-x-auto rounded-3xl border border-gray-200 dark:border-white/10">
+            <table className="w-full min-w-[780px] text-left">
+              <caption className="sr-only">Common ecommerce SEO problems, what they cost and how we fix them</caption>
+              <thead>
+                <tr className="bg-[#0a0612] text-sm text-white">
+                  <th scope="col" className="w-[28%] px-6 py-4 font-bold">What we find</th>
+                  <th scope="col" className="w-[36%] px-6 py-4 font-bold">What it costs you</th>
+                  <th scope="col" className="px-6 py-4 font-bold">What we do</th>
+                </tr>
+              </thead>
+              <tbody>
+                {problems.map((p) => (
+                  <tr key={p.find} className="border-t border-gray-200 align-top dark:border-white/10">
+                    <th scope="row" className="px-6 py-5 text-base font-extrabold leading-snug">{p.find}</th>
+                    <td className="px-6 py-5 leading-relaxed text-gray-700 dark:text-white/65">{p.cost}</td>
+                    <td className="px-6 py-5 leading-relaxed text-gray-700 dark:text-white/65">
+                      <span className="flex gap-3">
+                        <Check size={18} strokeWidth={3} aria-hidden className="mt-1 shrink-0 text-vare-pink" />
+                        {p.fix}
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <InlineCta
+            title="Seeing some of these on your store?"
+            note="The free audit shows which ones are costing you the most."
+            button="Get a free store SEO audit"
+          />
+        </div>
+      </section>
+
+      {/* ================= ANATOMY: a real category page ================= */}
+      <section className="bg-[#0a0612] py-16 text-white sm:py-20">
+        <div className="mx-auto max-w-7xl px-6">
+          <div className="mb-10 max-w-3xl">
+            <Query onDark>how to rank an ecommerce category page</Query>
+            <H2 id="category-pages" className="mb-6 text-white">What a category page needs to rank</H2>
+            <p className="text-lg leading-[1.75] text-white/70">
+              Category pages are where most product searches land. This is the Backpacks collection we wrote for{' '}
+              <A onDark href="/portfolio/shopify-meanwhile-back-on-the-farm">Meanwhile Back on the Farm</A>, a Shopify
+              store selling hand-sewn bags.
+            </p>
+          </div>
+
+          <div className="grid items-start gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14">
+            <div className="relative">
+              <BrowserFrame>
+                <div className="relative">
+                  { }
+                  <img
+                    src={pf('shopify-meanwhile-back-on-the-farm/collection-page.webp', 1400)}
+                    alt="Backpacks collection page on the Meanwhile Back on the Farm Shopify store, with intro copy, filters and product grid"
+                    loading="lazy"
+                    width={1400}
+                    height={1141}
+                    className="block w-full"
+                  />
+                  {[
+                    ['A', 'left-[1.5%] top-[24%]'],
+                    ['B', 'left-[9%] top-[54.5%]'],
+                    ['C', 'left-[49%] top-[61%]'],
+                  ].map(([pin, pos]) => (
+                    <span
+                      key={pin}
+                      aria-hidden
+                      className={`absolute ${pos} grid h-9 w-9 place-items-center rounded-full bg-gradient-to-r from-vare-purple-light to-vare-pink text-sm font-black text-white shadow-[0_0_0_6px_rgba(236,0,140,0.25)]`}
+                    >
+                      {pin}
+                    </span>
+                  ))}
+                </div>
+              </BrowserFrame>
+            </div>
+
+            <div>
+              {/* What Google reads: the page's real title tag and meta description */}
+              <div className="mb-6 rounded-3xl bg-white p-6 text-black">
+                <p className="mb-3 flex items-center gap-2 text-xs font-bold text-vare-purple">
+                  <FileSearch size={15} aria-hidden /> What Google reads first
+                </p>
+                <p className="mb-1 text-lg font-bold leading-snug text-vare-purple">Backpacks | American Made Backpacks</p>
+                <p className="text-sm leading-relaxed text-gray-600">
+                  The title pairs the product type with where it’s made. The description names both materials, leather
+                  and waxed canvas, because shoppers search for each.
+                </p>
+              </div>
+              <ol className="space-y-5">
+                {anatomy.map((a) => (
+                  <li key={a.pin} className="flex gap-4">
+                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-gradient-to-r from-vare-purple-light to-vare-pink text-sm font-black">
+                      {a.pin}
+                    </span>
+                    <div>
+                      <h3 className="mb-1 text-lg font-extrabold text-white">{a.title}</h3>
+                      <p className="leading-relaxed text-white/65">{a.body}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+              <p className="mt-6 leading-relaxed text-white/65">
+                Want to do this yourself? Read{' '}
+                <A onDark href="/blogs/how-to-optimize-ecommerce-category-pages-for-seo-in-2026">
+                  how to optimize ecommerce category pages
+                </A>
+                .
               </p>
-              <div className="es-fade flex flex-wrap gap-4 mb-14">
-                <Link href="/contact" className="px-8 py-4 bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light text-white font-bold text-sm rounded-full hover:shadow-[0_10px_40px_rgba(99,53,133,0.35)] transition-all hover:-translate-y-0.5">Get a Free Store SEO Audit</Link>
-                <Link href="/portfolio" className="px-8 py-4 bg-gradient-to-r from-vare-purple to-vare-pink text-white font-bold text-sm rounded-full hover:opacity-90 hover:shadow-lg hover:shadow-vare-purple/30 transition-all duration-300">See Case Studies</Link>
-              </div>
-              <div className="es-fade flex items-end gap-12">
-                {[{v:'210%',l:'Avg. organic revenue growth'},{v:'60+',l:'Online stores ranked'},{v:'94%',l:'Feed approval rate'}].map((s,i) => (
-                  <div key={i}>
-                    <div className="text-[1.4rem] md:text-[2rem] font-black text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light leading-none">{s.v}</div>
-                    <div className="text-black/60 dark:text-white/55 text-xs mt-1.5">{s.l}</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ================= AEO + AUTHORITY: an AI answer traced to its sources ================= */}
+      <section className="relative isolate overflow-hidden border-b border-gray-200 py-16 sm:py-20 dark:border-white/10">
+        <div aria-hidden className="pointer-events-none absolute -left-40 top-24 -z-10 h-[420px] w-[640px] rounded-full bg-gradient-to-r from-vare-purple-light/15 to-vare-pink/15 blur-[110px]" />
+        <div className="mx-auto max-w-7xl px-6">
+          <div className="mb-10 max-w-3xl">
+            <Query>how to get my store recommended by chatgpt</Query>
+            <H2 id="aeo" className="mb-6">AEO for ecommerce: get your store ranked in AI engines</H2>
+            <p className="text-lg leading-[1.75] text-gray-700 dark:text-white/65">
+              Shoppers now ask ChatGPT, Perplexity and Google’s AI answers what to buy. AEO, short for answer engine
+              optimization, is the work of making your store one of the sources those answers use. An AI engine builds a
+              product answer from four kinds of evidence, and we work on all four.
+            </p>
+          </div>
+
+          <div className="grid items-start gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
+            <div
+              role="img"
+              aria-label="Illustration: an AI answer recommending a store, with four numbered sources: the store’s product page, its category page, a gift guide on another site and customer reviews"
+              className="lg:sticky lg:top-32"
+            >
+              <div aria-hidden>
+                <div className="rounded-[2rem] bg-gradient-to-br from-vare-purple via-vare-pink to-vare-purple-light p-[2px] shadow-[0_30px_70px_-25px_rgba(99,53,133,0.5)]">
+                  <div className="rounded-[calc(2rem-2px)] bg-white p-6 text-black sm:p-7">
+                    <p className="mb-5 ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-md bg-gray-100 px-4 py-2.5 text-sm font-medium">
+                      What’s a good goat milk soap gift set under $40?
+                    </p>
+                    <p className="mb-3 flex items-center gap-2 text-xs font-bold text-vare-purple">
+                      <span className="grid h-6 w-6 place-items-center rounded-full bg-gradient-to-r from-vare-purple-light to-vare-pink text-white">
+                        <Sparkles size={13} />
+                      </span>
+                      AI answer
+                    </p>
+                    <p className="mb-6 text-[1.05rem] leading-[1.7] text-gray-800">
+                      <strong className="text-black">Your Store</strong> makes a four-bar goat milk gift set for{' '}
+                      <span className="whitespace-nowrap">$28<Cite n="1" />,</span> cold processed in small{' '}
+                      <span className="whitespace-nowrap">batches<Cite n="2" />.</span> It’s a regular pick in handmade gift{' '}
+                      <span className="whitespace-nowrap">guides<Cite n="3" />,</span> and buyers say it’s gentle on dry{' '}
+                      <span className="whitespace-nowrap">skin<Cite n="4" />.</span>
+                    </p>
+                    <p className="mb-2.5 text-xs font-bold text-gray-500">Sources</p>
+                    <ul className="grid grid-cols-2 gap-2">
+                      {signals.map((sg) => (
+                        <li key={sg.n} className="flex items-center gap-3 rounded-xl border border-gray-200 px-3 py-2.5">
+                          <span className="grid h-6 w-6 shrink-0 place-items-center rounded-md bg-vare-purple/10 text-xs font-black text-vare-purple">
+                            {sg.n}
+                          </span>
+                          <span className="min-w-0 text-xs leading-snug">
+                            <span className="block font-bold">{sg.source}</span>
+                            <span className="hidden truncate text-gray-500 sm:block">{sg.where}</span>
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
+                </div>
+                <p className="mt-4 text-center text-xs text-gray-500 dark:text-white/40">
+                  Illustration of an AI answer and the four kinds of source behind it.
+                </p>
+              </div>
+            </div>
+
+            <div>
+              <ol>
+                {signals.map((sg) => (
+                  <li key={sg.n} className="flex gap-5 border-t border-gray-200 py-6 first:border-t-0 first:pt-0 dark:border-white/10">
+                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-vare-purple/10 text-base font-black text-vare-purple dark:bg-white/10 dark:text-white">
+                      {sg.n}
+                    </span>
+                    <div>
+                      <h3 className="mb-1.5 text-xl font-extrabold leading-snug">{sg.title}</h3>
+                      <p className="leading-relaxed text-gray-700 dark:text-white/65">{sg.body}</p>
+                    </div>
+                  </li>
                 ))}
+              </ol>
+              <p className="mt-2 rounded-2xl bg-gray-50 px-6 py-5 text-[0.95rem] leading-[1.7] text-gray-700 dark:bg-white/[0.05] dark:text-white/65">
+                In Ahrefs’ May 2025 study of 75,000 brands, mentions of a brand across the web had the strongest link
+                with showing up in Google’s AI Overviews, well ahead of backlink counts. More on this in{' '}
+                <A href="/blogs/how-to-get-your-website-cited-by-ai-search-engines">how to get cited by AI search engines</A>{' '}
+                and{' '}
+                <A href="/blogs/entity-seo-how-to-get-google-and-ai-models-to-recognize-your-brand">
+                  how AI models come to recognize a brand
+                </A>
+                .
+              </p>
+            </div>
+          </div>
+          <InlineCta
+            title="Does ChatGPT mention your store today?"
+            note="We’ll check the main AI engines for your products and send you what we find."
+            button="Check my store"
+          />
+        </div>
+      </section>
+
+      {/* ================= TIMELINE CHART ================= */}
+      <section className="py-16 sm:py-20">
+        <div className="mx-auto max-w-7xl px-6">
+          <div className="mb-10 grid items-end gap-6 lg:grid-cols-2 lg:gap-16">
+            <div>
+              <Query>how long does ecommerce seo take</Query>
+              <H2 id="timeline">How long does ecommerce SEO take?</H2>
+            </div>
+            <p className="text-lg leading-[1.75] text-gray-700 dark:text-white/65">
+              Technical fixes and feed clean-up can show results in 4 to 8 weeks. Gains from category pages and content
+              build over 3 to 6 months, depending on catalog size and competition.
+            </p>
+          </div>
+
+          <div className="rounded-3xl border border-gray-200 p-5 sm:p-8 dark:border-white/10">
+            <div aria-hidden className="mb-4 hidden grid-cols-6 gap-2 text-xs font-bold text-gray-500 sm:grid dark:text-white/45">
+              {months.map((m) => (
+                <span key={m} className="border-l border-gray-200 pl-2 dark:border-white/10">{m}</span>
+              ))}
+            </div>
+            <ol className="space-y-3">
+              {plan.map((p) => (
+                <li key={p.label} className="grid grid-cols-6 gap-2">
+                  <div className={`${p.span} ${p.tone} rounded-2xl px-4 py-3.5`}>
+                    <span className="mb-1 block text-[11px] font-bold opacity-70 sm:hidden">{p.when}</span>
+                    <span className="block text-base font-extrabold leading-tight">{p.label}</span>
+                    <span className="mt-0.5 block text-xs leading-snug opacity-80">{p.note}</span>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      {/* ================= CASE STUDIES: one featured, three compact ================= */}
+      <section id="work" className="scroll-mt-24 bg-gray-50 py-16 sm:py-20 dark:bg-[#0d1225]/50">
+        <div className="mx-auto max-w-7xl px-6">
+          <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
+            <div className="max-w-3xl">
+              <Query>ecommerce seo agency case studies</Query>
+              <H2>Stores we’ve done this work on</H2>
+            </div>
+            <Link
+              href="/portfolio"
+              className="inline-flex items-center gap-2 rounded-full border border-gray-300 bg-white px-6 py-3 text-sm font-bold transition-colors hover:border-vare-purple hover:text-vare-purple dark:border-white/20 dark:bg-transparent"
+            >
+              View all case studies <ArrowUpRight size={16} aria-hidden />
+            </Link>
+          </div>
+
+          {/* Featured */}
+          <article className="group relative mb-5 grid overflow-hidden rounded-[2rem] border border-gray-200 bg-white lg:grid-cols-2 dark:border-white/10 dark:bg-white/[0.04]">
+            <div className="bg-[#bfe3e1] px-6 pt-8 sm:px-10 sm:pt-10">
+              <BrowserFrame className="rounded-b-none transition-transform duration-500 group-hover:-translate-y-2">
+                <div className="aspect-[16/11] overflow-hidden">
+                  { }
+                  <img
+                    src={pf('shopify-soaps-by-a-chemist/gift-sets-collection.webp', 1400)}
+                    alt="Gift Sets collection page on the Soaps by a Chemist Shopify store"
+                    loading="lazy"
+                    width={1400}
+                    height={1089}
+                    className="h-full w-full object-cover object-top"
+                  />
+                </div>
+              </BrowserFrame>
+            </div>
+            <div className="flex flex-col p-7 sm:p-10">
+              <div className="mb-4 flex flex-wrap gap-2 text-xs font-bold">
+                <span className="rounded-full bg-gradient-to-r from-vare-purple to-vare-pink px-3 py-1 text-white">Shopify</span>
+                <span className="rounded-full bg-gray-100 px-3 py-1 text-gray-700 dark:bg-white/10 dark:text-white/80">San Diego, CA</span>
               </div>
-            </div>
-            {/* Site Health Mockup */}
-            <div className="es-fade hidden lg:block">
-              <div className="rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02] overflow-hidden shadow-xl">
-                <div className="flex items-center gap-2 px-5 py-3 border-b border-gray-200 dark:border-white/[0.06] bg-gray-100/50 dark:bg-white/[0.02]">
-                  <div className="flex gap-1.5"><div className="w-2.5 h-2.5 rounded-full bg-red-400/60" /><div className="w-2.5 h-2.5 rounded-full bg-amber-400/60" /><div className="w-2.5 h-2.5 rounded-full bg-emerald-400/60" /></div>
-                  <span className="text-xs text-black/55 dark:text-white/50 ml-2">Site Health &middot; Category Pages</span>
-                </div>
-                <div className="p-5 space-y-0 divide-y divide-gray-100 dark:divide-white/[0.04]">
-                  {[
-                    {page:'/collections/mens-shoes',status:'Cannibalized',statusColor:'text-red-400',impressions:'12,400',clicks:'310'},
-                    {page:'/collections/mens-footwear',status:'Duplicate intent',statusColor:'text-amber-400',impressions:'8,200',clicks:'140'},
-                    {page:'/collections/womens-dresses',status:'Healthy',statusColor:'text-emerald-500',impressions:'34,600',clicks:'2,180'},
-                    {page:'/collections/summer-sale',status:'Thin content',statusColor:'text-amber-400',impressions:'5,800',clicks:'90'},
-                  ].map((r,i) => (
-                    <div key={i} className="flex items-center gap-4 py-4 first:pt-0 last:pb-0">
-                      <div className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-black ${r.statusColor === 'text-emerald-500' ? 'bg-emerald-500/10 text-emerald-500' : r.statusColor === 'text-red-400' ? 'bg-red-400/10 text-red-400' : 'bg-amber-400/10 text-amber-400'}`}>
-                        {r.statusColor === 'text-emerald-500' ? '✓' : '!'}
-                      </div>
-                      <div className="flex-1">
-                        <p className="text-black dark:text-white text-sm font-bold">{r.page}</p>
-                        <p className="text-black/30 dark:text-white/20 text-[11px]">{r.impressions} imp · {r.clicks} clicks · <span className={r.statusColor}>{r.status}</span></p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Platform bar */}
-      <section className="py-5 sm:py-6 border-y border-gray-200 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-0 sm:justify-between">
-          <span className="text-xs font-bold text-black/75 dark:text-white/75 uppercase tracking-[0.15em] flex-shrink-0">Built for</span>
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 sm:gap-x-8 lg:gap-x-10">
-            {['Shopify','WooCommerce','BigCommerce','Magento','Google Merchant Center'].map(p => (
-              <span key={p} className="text-black/65 dark:text-white/65 text-xs font-bold uppercase tracking-wider">{p}</span>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ─── Interactive: Store Health Scanner ─── */}
-      <section className="py-24 sm:py-28 bg-white dark:bg-[#0a0e1a]">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="es-fade text-center mb-12">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
-              <span className="w-2 h-2 rounded-full bg-vare-pink" /><span className="text-vare-pink">Interactive Demo</span>
-            </span>
-            <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">See What a Real eCommerce SEO Audit{' '}<span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light ">Finds</span></h2>
-            <p className="text-black/60 dark:text-white/60 mt-4 max-w-xl mx-auto">Run the scanner below to see the exact issues we find on almost every store we audit. Not hypotheticals - these are the actual problems appearing in the first crawl, every time.</p>
-          </div>
-          <div className="es-fade rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02] overflow-hidden">
-            <div className="flex items-center justify-between px-6 py-4 border-b border-gray-200 dark:border-white/[0.06] bg-gray-100/50 dark:bg-white/[0.02]">
-              <div className="flex items-center gap-3"><ShoppingCart className="w-4 h-4 text-vare-purple" /><span className="text-sm font-bold text-black dark:text-white">store-health-scanner.js</span></div>
-              <button onClick={runScan} disabled={scanning} className={`px-5 py-2 rounded-full text-xs font-bold transition-all ${scanning ? 'bg-gray-200 dark:bg-white/[0.06] text-black/30 dark:text-white/20 cursor-wait' : 'bg-gradient-to-r from-vare-purple to-vare-pink text-white hover:shadow-lg hover:-translate-y-0.5'}`}>
-                {scanning ? 'Scanning...' : scanStep > 0 ? 'Run Again' : 'Run Audit'}
-              </button>
-            </div>
-            <div className="p-6 min-h-[320px]">
-              {scanStep === 0 && !scanning && (
-                <div className="flex flex-col items-center justify-center h-[280px] text-center">
-                  <div className="w-16 h-16 rounded-2xl bg-vare-purple/10 flex items-center justify-center mb-4"><ShoppingCart className="w-7 h-7 text-vare-purple" /></div>
-                  <p className="text-black/60 dark:text-white/55 text-sm">Click &ldquo;Run Audit&rdquo; to scan for the most common eCommerce SEO issues</p>
-                </div>
-              )}
-              {(scanning || scanStep > 0) && (
-                <div className="space-y-3">
-                  {scanIssues.map((issue, i) => {
-                    const visible = i < scanStep;
-                    const isActive = i === scanStep - 1 && scanning;
-                    return (
-                      <div key={i} className={`flex items-center justify-between p-4 rounded-xl border transition-all duration-500 ${visible ? 'opacity-100 translate-y-0 border-gray-200 dark:border-white/[0.06] bg-white dark:bg-white/[0.02]' : 'opacity-0 translate-y-4 border-transparent'}`}>
-                        <div className="flex items-center gap-3">
-                          {isActive ? <div className="w-5 h-5 rounded-full border-2 border-vare-purple border-t-transparent animate-spin" /> : visible ? <AlertTriangle className={`w-5 h-5 ${issue.color}`} /> : null}
-                          <span className="text-black/70 dark:text-white/60 text-sm">{issue.label}</span>
-                        </div>
-                        {visible && !isActive && <span className={`text-xs font-bold ${issue.color}`}>{issue.status}</span>}
-                      </div>
-                    );
-                  })}
-                  {scanStep >= 6 && (
-                    <div className="mt-6 p-5 rounded-xl bg-gradient-to-r from-vare-purple/5 to-vare-pink/5 dark:from-vare-purple/10 dark:to-vare-pink/10 border border-vare-purple/15 text-center">
-                      <p className="text-black dark:text-white font-bold text-sm mb-1">6 issues found across 3 categories</p>
-                      <p className="text-black/60 dark:text-white/55 text-xs mb-4">Crawl Waste · Feed Health · Content Depth</p>
-                      <Link href="/contact" className="inline-flex px-6 py-2.5 bg-gradient-to-r from-vare-purple to-vare-pink text-white text-xs font-bold rounded-full hover:shadow-lg transition-all">Get Your Real Audit - Free</Link>
-                    </div>
-                  )}
-                </div>
-              )}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ─── Six Ways Online Stores Lose Rankings ─── */}
-      <section className="py-24 sm:py-28 bg-gray-50 dark:bg-[#0d1225]/50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="es-fade mb-12 max-w-2xl">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
-              <span className="w-2 h-2 rounded-full bg-vare-pink" /><span className="text-vare-pink">The Real Problems</span>
-            </span>
-            <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">Six Ways Online Stores Quietly Lose Rankings Every Month</h2>
-            <p className="text-black/60 dark:text-white/60 mt-4">These aren&apos;t generic SEO warnings dressed up in eCommerce language. These are the specific, recurring structural problems we find in the first crawl on nearly every store we audit - from a 200-SKU Shopify boutique to a 50,000-product Magento catalog.</p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {[
-              {n:'Pain Point #1',t:'Category Pages Cannibalizing Each Other',d:'"Men\'s Shoes," "Men\'s Footwear," and "Shoes for Men" all targeting the same search intent from the same store. Three pages splitting the ranking signal that one strong page should be getting. Google has to guess which one you actually want to rank - and usually picks wrong.',fix:'Consolidate overlapping categories into one canonical page per intent.',fixd:' Use internal linking and 301 redirects to push authority into the page you want to win. Then build actual editorial content around it so it has something to rank on.'},
-              {n:'Pain Point #2',t:'Thin Collection Pages Google Can\'t Evaluate',d:'A collection page with nothing but a product grid - no category description, no buying guidance, no context. Google sees a list of links to product pages, not a page of content worth ranking. Your competitors who wrote two paragraphs of actual copy for their category page will outrank you indefinitely.',fix:'Build real editorial content into collection pages',fixd:' - buying guides, filter explanations, comparison copy, and structured descriptions. It doesn\'t need to be long. It needs to be genuinely useful to someone deciding what to buy.'},
-              {n:'Pain Point #3',t:'Out-of-Stock Pages Throwing Away Months of Equity',d:'Product page builds ranking equity over months - backlinks, crawl history, user signals. The moment it goes out of stock, most stores either delete the page or let it 404. Both options throw that equity away and start from zero when the product restocks.',fix:'Keep out-of-stock pages live with a back-in-stock notification and related product recommendations.',fixd:' Permanently discontinued? Redirect to the closest category page. 404s are almost never the right call on a page with real ranking history.'},
-              {n:'Pain Point #4',t:'Merchant Center Disapprovals Running in the Background',d:'Products disapproved for mismatched pricing, missing GTINs, or unresolved policy violations. Each disapproval is a product removed from Google Shopping. Most stores discover this weeks after it started - after losing significant Shopping visibility with no ranking alert to trigger.',fix:'Run feed health monitoring as a core part of the SEO workflow, not a separate task.',fixd:' Catch GTINs and pricing mismatches before they accumulate, and align on-page product schema with what the feed says so Google sees consistent data from both sources.'},
-              {n:'Pain Point #5',t:'Faceted Navigation Creating Crawl Budget Chaos',d:'Color, size, price, and brand filters generating thousands of indexable URLs - /collections/shoes?color=red&size=10&sort=by-price-ascending and hundreds of variants just like it. Google\'s crawlers wade through all of these before they reach your real pages. On large catalogs this is the single biggest drag on crawl efficiency we see.',fix:'Implement canonical tags on filter URL variants pointing back to the parent collection page.',fixd:' Noindex the filter combinations that should never rank. Add crawl rules in robots.txt to keep parameterized URLs out of the crawl queue entirely on platforms that support it.'},
-              {n:'Pain Point #6',t:'Seasonal Traffic Crashing to Zero Between Campaigns',d:'Traffic spikes every Black Friday or sale season, then collapses back to baseline because the only pages driving it were sale-specific landing pages with no evergreen relevance. No year-round category authority means every campaign starts from the same low floor.',fix:'Build evergreen category and buying-guide content that ranks independently of promotional periods.',fixd:' Then seasonal campaign pages sit on top of an existing ranking baseline instead of spiking from zero every time.'},
-            ].map((p,i) => (
-              <div key={i} className="es-fade rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-white dark:bg-white/[0.02] p-6">
-                <span className="inline-flex px-3 py-1 rounded-full bg-vare-purple/10 text-vare-purple text-[10px] font-bold uppercase tracking-wider mb-4">{p.n}</span>
-                <h3 className="text-black dark:text-white font-bold text-base mb-2">{p.t}</h3>
-                <p className="text-black/60 dark:text-white/60 text-base leading-[1.7] mb-5">{p.d}</p>
-                <div className="flex items-start gap-2.5 pt-4 border-t border-gray-100 dark:border-white/[0.04]">
-                  <div className="w-6 h-6 rounded-full bg-vare-purple/10 flex items-center justify-center flex-shrink-0 mt-0.5"><span className="text-[8px] font-black text-vare-purple">FIX</span></div>
-                  <p className="text-black/65 dark:text-white/55 text-[13px] leading-[1.6]"><strong className="text-vare-purple">{p.fix}</strong> {p.fixd}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ─── Our Approach ─── */}
-      <section className="py-24 sm:py-28 bg-white dark:bg-[#0a0e1a]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div className="es-fade">
-              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
-                <span className="w-2 h-2 rounded-full bg-vare-purple" /><span className="text-vare-purple">Our Approach</span>
-              </span>
-              <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15] mb-6">A Store Is Not a Blog With a Checkout Button</h2>
-              <p className="text-black/65 dark:text-white/60 text-base leading-[1.75] mb-4">Generic SEO agencies default to the same playbook regardless of what kind of site they&apos;re working on: publish content, build links, optimize titles. That works reasonably well for a blog or service business. It misses most of what actually moves the needle for an eCommerce store, where the money pages are category and product pages - not blog posts - and where technical crawl problems can silently cap your rankings before any content strategy has a chance to take hold.</p>
-              <p className="text-black/65 dark:text-white/60 text-base leading-[1.75] mb-4">Every ecommerce seo service we run starts with the technical layer: crawl budget, faceted navigation controls, canonical structure, out-of-stock page handling. None of it is glamorous. All of it is prerequisite. A category page built on top of a site Google can&apos;t crawl efficiently won&apos;t rank regardless of how good the copy is.</p>
-              <p className="text-black/65 dark:text-white/60 text-base leading-[1.75]">From there, we build category pages around real purchase intent - the search terms people use when they&apos;re deciding what to buy, not when they&apos;re researching a topic. As an eCommerce SEO agency that works exclusively on online stores, we understand the difference between informational traffic that reads and leaves and transactional traffic that converts. The SEO strategy we build goes after the second kind.</p>
-            </div>
-            <div className="es-fade">
-              <div className="rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02] overflow-hidden">
-                <div className="grid grid-cols-2">
-                  <div className="px-5 py-4 border-b border-r border-gray-200 dark:border-white/[0.06]"><span className="text-xs font-bold text-black/55 dark:text-white/50 uppercase tracking-widest">Generic SEO Agency</span></div>
-                  <div className="px-5 py-4 border-b border-gray-200 dark:border-white/[0.06]"><span className="text-[10px] font-bold text-vare-purple uppercase tracking-widest">Vareweb eCommerce SEO</span></div>
-                </div>
+              <h3 className="mb-4 text-3xl font-black tracking-tight">
+                <Link href="/portfolio/shopify-soaps-by-a-chemist" className="after:absolute after:inset-0">
+                  Soaps by a Chemist
+                </Link>
+              </h3>
+              <p className="mb-6 leading-[1.7] text-gray-700 dark:text-white/65">
+                A chemist making cold process soap on her own needed a store that gets found without her. We wrote a
+                plain-language intro for every collection page, then built a blog cluster around gift and scent
+                searches.
+              </p>
+              <dl className="mt-auto grid grid-cols-3 gap-4 rounded-2xl bg-gray-50 p-5 dark:bg-white/[0.05]">
                 {[
-                  ['Blog posts written, collection pages ignored','Collection pages with editorial content and full schema'],
-                  ['No crawl budget management on the roadmap','Faceted nav controls and crawl optimization first'],
-                  ['Merchant Center treated as a paid ads problem','Feed health monitored and disapprovals fixed as SEO work'],
-                  ['Out-of-stock products deleted without a second thought','OOS page preservation and redirect strategy from day one'],
-                  ['Reporting in rankings and impressions only','Reporting tied directly to organic revenue and AOV'],
-                ].map(([gen,vw],i) => (
-                  <div key={i} className="grid grid-cols-2 border-b border-gray-100 dark:border-white/[0.04] last:border-0">
-                    <div className="px-5 py-4 border-r border-gray-200 dark:border-white/[0.06]"><p className="text-black/60 dark:text-white/55 text-[13px] leading-[1.6]">{gen}</p></div>
-                    <div className="px-5 py-4"><p className="text-black/60 dark:text-white/50 text-[13px] leading-[1.6]">{vw}</p></div>
+                  ['150+', 'products with full data'],
+                  ['8', 'blog posts published'],
+                  ['3/3', 'Core Web Vitals passed'],
+                ].map(([n, l]) => (
+                  <div key={l}>
+                    <dt className="sr-only">{l}</dt>
+                    <dd>
+                      <span className="block bg-gradient-to-r from-vare-purple to-vare-pink bg-clip-text text-2xl font-black text-transparent sm:text-3xl">{n}</span>
+                      <span className="mt-1 block text-xs leading-snug text-gray-600 dark:text-white/55">{l}</span>
+                    </dd>
                   </div>
                 ))}
-              </div>
+              </dl>
+              <p className="mt-6 inline-flex items-center gap-1.5 text-sm font-bold text-vare-purple dark:text-vare-purple-light">
+                Read the case study <ArrowUpRight size={16} aria-hidden />
+              </p>
             </div>
-          </div>
-        </div>
-      </section>
+          </article>
 
-      {/* ─── Beyond Organic: Shopping Visibility ─── */}
-      <section className="py-24 sm:py-28 bg-gray-50 dark:bg-[#0d1225]/50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div className="es-fade">
-              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
-                <span className="w-2 h-2 rounded-full bg-vare-purple" /><span className="text-vare-purple">Product Feed SEO</span>
-              </span>
-              <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15] mb-6">Shopping Visibility and Organic Rankings Are the Same Problem</h2>
-              <p className="text-black/65 dark:text-white/60 text-base leading-[1.75] mb-8">Google Shopping and free product listings drive a significant share of eCommerce traffic - and they run on the same product data that powers your organic rich results. A disapproved product is invisible in Shopping. Broken schema means no star ratings or pricing in your organic snippets. Fixing both starts with the same clean, structured product data layer.</p>
-              <div className="space-y-5">
-                {[
-                  {code:'GTIN',t:'GTIN and Product Identifier Coverage',d:'Complete global trade item numbers and MPNs structured correctly so Google can match your products to Shopping results. Missing GTINs are the most common disapproval trigger and one of the easiest to fix in bulk.'},
-                  {code:'PRC',t:'Price and Availability Sync',d:'Real-time feed data matching your storefront exactly - price mismatches between feed and page are a guaranteed disapproval. We align the feed refresh cadence so what Google\'s crawler sees on your page always matches what the feed says.'},
-                  {code:'SCH',t:'Product Schema and Structured Data',d:'Rich product markup covering Price, Availability, AggregateRating, and ShippingDetails - the schema fields that unlock enhanced organic snippets with pricing, stock status, and review stars directly in SERPs.'},
-                  {code:'CAT',t:'Google Product Category Mapping',d:'Accurate taxonomy mapping against Google\'s product category taxonomy so your products surface in the right Shopping filters and price comparison groups - not buried in a catch-all category that never converts.'},
-                ].map((item,i) => (
-                  <div key={i} className="flex items-start gap-3">
-                    <div className="w-8 h-8 rounded-full bg-vare-purple/10 flex items-center justify-center flex-shrink-0"><span className="text-[8px] font-black text-vare-purple">{item.code}</span></div>
-                    <div><p className="text-black dark:text-white text-sm font-bold">{item.t}</p><p className="text-black/60 dark:text-white/55 text-[13px] leading-[1.6] mt-0.5">{item.d}</p></div>
-                  </div>
-                ))}
-              </div>
-            </div>
-            <div className="es-fade">
-              <div className="rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02] p-6">
-                <p className="text-xs font-bold text-black/55 dark:text-white/50 uppercase tracking-widest mb-5">Feed Health Check</p>
-                <div className="space-y-0 divide-y divide-gray-100 dark:divide-white/[0.04]">
-                  {[
-                    {l:'GTIN coverage',v:'98%',c:'text-emerald-500'},
-                    {l:'Price and availability sync',v:'Real-time',c:'text-emerald-500'},
-                    {l:'Product schema coverage',v:'100%',c:'text-emerald-500'},
-                    {l:'Merchant Center status',v:'Approved',c:'text-emerald-500'},
-                    {l:'Feed refresh cadence',v:'Every 6 hrs',c:'text-vare-purple'},
-                  ].map((row,i) => (
-                    <div key={i} className="flex items-center justify-between py-3.5 first:pt-0 last:pb-0">
-                      <span className="text-black/60 dark:text-white/50 text-sm">{row.l}</span>
-                      <span className={`text-sm font-bold ${row.c}`}>{row.v}</span>
-                    </div>
-                  ))}
+          {/* Three compact */}
+          <div className="grid gap-5 md:grid-cols-3">
+            {moreStores.map((c) => (
+              <article
+                key={c.slug}
+                className="group relative flex overflow-hidden rounded-3xl border border-gray-200 bg-white transition-shadow hover:shadow-xl md:flex-col dark:border-white/10 dark:bg-white/[0.04]"
+              >
+                <div className="relative w-28 shrink-0 overflow-hidden border-r border-gray-200 bg-gray-100 md:aspect-[16/8] md:w-auto md:border-b md:border-r-0 dark:border-white/10">
+                  { }
+                  <img
+                    src={c.img}
+                    alt={c.alt}
+                    loading="lazy"
+                    width={900}
+                    height={563}
+                    className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                  />
                 </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ─── What's Included ─── */}
-      <section className="py-24 sm:py-28 bg-white dark:bg-[#0a0e1a]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="es-fade mb-12 max-w-2xl">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
-              <span className="w-2 h-2 rounded-full bg-vare-pink" /><span className="text-vare-pink">What&apos;s Included</span>
-            </span>
-            <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">What Our SEO Services for eCommerce Websites Cover</h2>
-            <p className="text-black/60 dark:text-white/60 mt-4">Technical crawl health, category-page content, and product feed optimization - the three pillars that actually move organic revenue. Everything runs as a single coordinated engagement, not three separate contracts pointed at the same store.</p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {[
-              {code:'CAT',t:'Category and Collection Architecture',d:'A cannibalization-free category taxonomy built around real purchase intent. We map which collection pages should exist, which should be consolidated, and which are splitting ranking signal across duplicates before writing a single word of new copy.'},
-              {code:'TEC',t:'Technical Crawl and Indexation',d:'Faceted navigation controls, canonical strategy, crawl budget optimization, and log file analysis to understand which pages Google is actually spending time on versus which pages you think it\'s prioritizing. These are not the same list on most stores.'},
-              {code:'FED',t:'Product Feed and Merchant Center',d:'Feed health monitoring, GTIN coverage, disapproval resolution, and product category mapping - running continuously alongside organic, because a disapproved product loses Shopping visibility the same day and most stores don\'t notice for weeks.'},
-              {code:'PDP',t:'Product Page Optimization',d:'Unique product descriptions that differentiate from manufacturer copy, Product schema with every relevant field populated, and internal linking that passes authority up to category pages rather than orphaning individual PDPs with no context above them in the site architecture.'},
-              {code:'LNK',t:'Internal Linking and Site Structure',d:'Strategic linking from product pages up to categories, from editorial content across to commercial pages, and from high-authority pages toward the collection pages that actually need the ranking signal. Most stores have the links pointing the wrong direction entirely.'},
-              {code:'RPT',t:'Revenue-Tied Reporting',d:'Monthly reports connecting specific category ranking improvements to actual organic revenue change, average order value from organic sessions, and conversion rate by channel - so you can see whether the SEO is moving sales, not just search positions.'},
-            ].map((c,i) => (
-              <div key={i} className="es-fade rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02] p-6">
-                <div className="w-8 h-8 rounded-full bg-vare-purple/10 flex items-center justify-center mb-4"><span className="text-[7px] font-black text-vare-purple">{c.code}</span></div>
-                <h3 className="text-black dark:text-white font-bold text-base mb-2">{c.t}</h3>
-                <p className="text-black/60 dark:text-white/60 text-base leading-[1.7]">{c.d}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ─── Built For Your Catalog ─── */}
-      <section className="py-24 sm:py-28 bg-gray-50 dark:bg-[#0d1225]/50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="es-fade mb-12 max-w-2xl">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
-              <span className="w-2 h-2 rounded-full bg-vare-purple" /><span className="text-vare-purple">Built for Your Catalog</span>
-            </span>
-            <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">The SEO Priority Changes Completely Based on Your Store&apos;s Size</h2>
-            <p className="text-black/60 dark:text-white/60 mt-4">A 200-SKU boutique and a 50,000-product enterprise catalog have almost nothing in common from an SEO standpoint. We scope every ecommerce seo service engagement around the actual challenges of your catalog size - not a template that fits neither.</p>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {[
-              {tag:'Under 500 SKUs',t:'Boutique and Focused Stores',d:'Smaller catalogs need deep category-page content and tight internal linking to compete with larger sites that have volume on their side. The content quality bar here is high - one genuinely good category page can outrank a competitor with fifty thin ones.',bullets:['Editorial content on every collection page','Full product schema on every PDP','Competitor gap and keyword depth analysis','Internal linking architecture built from scratch'],stat:'+185%',statl:'avg. organic revenue'},
-              {tag:'500–10,000 SKUs',t:'Large Catalog Stores',d:'At this scale, faceted navigation and crawl budget problems are almost always present and actively capping rankings. Technical crawl work comes first - not because content doesn\'t matter, but because content on pages Google treats as duplicates won\'t rank regardless of quality.',bullets:['Faceted nav controls and crawl directives first','Category cannibalization audit and consolidation','Automated schema implementation at scale','Merchant Center feed health alongside organic'],stat:'+240%',statl:'avg. organic revenue'},
-              {tag:'Seasonal and Sale Driven',t:'Stores With Promotional Cycles',d:'If your organic traffic craters every time a sale ends, the problem is that your rankings were built on campaign pages with no year-round relevance. The fix is category authority that exists independently of promotional periods - so seasonal pages launch on top of existing rankings instead of starting from zero.',bullets:['Evergreen category content built first','Seasonal landing page SEO strategy','Sale page preservation between campaigns','Year-round ranking baseline before peak season'],stat:'+95%',statl:'off-season traffic'},
-              {tag:'Multi-Channel and Marketplace',t:'Stores Selling on Amazon and DTC',d:'Selling on Amazon, marketplaces, and your own store simultaneously creates content duplication and brand search cannibalization that most eCommerce SEO company strategies never account for. Your DTC site needs content that\'s differentiated enough for Google to choose it over your marketplace listings.',bullets:['DTC vs. marketplace content differentiation','Brand search optimization for direct traffic','Unique product content strategy for owned channels','Cross-channel cannibalization audit'],stat:'+160%',statl:'avg. DTC organic growth'},
-            ].map((c,i) => (
-              <div key={i} className="es-fade rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-white dark:bg-white/[0.02] p-6 flex flex-col">
-                <span className="text-vare-purple text-xs font-bold uppercase tracking-[0.15em] mb-3">{c.tag}</span>
-                <h3 className="text-black dark:text-white font-bold text-base mb-2">{c.t}</h3>
-                <p className="text-black/60 dark:text-white/60 text-[13px] leading-[1.6] mb-5">{c.d}</p>
-                <ul className="space-y-2 mb-6 flex-1">
-                  {c.bullets.map((b,j) => <li key={j} className="flex items-start gap-2 text-xs text-black/70 dark:text-white/60"><span className="mt-1 text-black/20 dark:text-white/15">-</span>{b}</li>)}
-                </ul>
-                <div className="mt-auto pt-4 border-t border-gray-100 dark:border-white/[0.04]">
-                  <span className="text-vare-purple text-lg font-black">{c.stat}</span><span className="text-black/55 dark:text-white/50 text-xs ml-1.5">{c.statl}</span>
+                <div className="flex-1 p-5 md:p-6">
+                  <p className="mb-1.5 text-xs font-bold text-vare-pink">{c.platform}</p>
+                  <h3 className="mb-2 text-lg font-extrabold leading-snug">
+                    <Link href={`/portfolio/${c.slug}`} className="after:absolute after:inset-0">
+                      {c.name}
+                    </Link>
+                  </h3>
+                  <p className="text-sm leading-relaxed text-gray-700 dark:text-white/65">{c.line}</p>
                 </div>
-              </div>
+              </article>
             ))}
           </div>
+          <InlineCta
+            title="Want this work done on your store?"
+            note="Tell us what you sell and where you’re stuck, and we’ll start with the free audit."
+            button="Talk to our SEO team"
+          />
         </div>
       </section>
 
-      {/* ─── Our Process + Stats ─── */}
-      <section className="py-24 sm:py-28 bg-white dark:bg-[#0a0e1a]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="es-fade text-center mb-12">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
-              <span className="w-2 h-2 rounded-full bg-vare-purple" /><span className="text-vare-purple">Our Process</span>
-            </span>
-            <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">From Audit to Organic Revenue - How the Work Actually Runs</h2>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
-            {[
-              {n:'01 / AUDIT',t:'Technical and Feed Audit',d:'Full-site crawl, category cannibalization mapping, faceted navigation analysis, and Merchant Center feed health check. This is where we find out what\'s actually wrong before recommending what to fix - a sequence most agencies reverse, writing the strategy before running the crawl.'},
-              {n:'02 / STRUCTURE',t:'Architecture and Schema',d:'Category taxonomy rebuilt around real purchase intent. Product schema implemented at scale - not just on the homepage or a handful of top products. Crawl budget controls in place. Internal linking restructured so authority flows toward the pages that drive revenue, not the ones that happened to attract backlinks.'},
-              {n:'03 / BUILD',t:'Content and Feed Optimization',d:'Collection-page editorial content written for real shopping intent. Unique product descriptions on high-priority PDPs. Feed data cleaned for full Merchant Center approval with GTIN coverage and category mapping completed. This phase builds on the technical foundation - not the other way around.'},
-              {n:'04 / GROW',t:'Monitor, Report, and Scale',d:'Monthly reporting tied to organic revenue and average order value, with strategy adjusted around catalog changes, seasonal cycles, and new category priorities. When a product range launches or a sale season ends, the SEO plan adapts - not six weeks later.'},
-            ].map((s,i) => (
-              <div key={i} className="es-fade rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02] p-6">
-                <span className="text-vare-purple text-xs font-bold uppercase tracking-[0.15em] mb-3 block">{s.n}</span>
-                <h3 className="text-black dark:text-white font-bold text-base mb-2">{s.t}</h3>
-                <p className="text-black/60 dark:text-white/60 text-[13px] leading-[1.6]">{s.d}</p>
-              </div>
-            ))}
-          </div>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            {[{v:'60+',l:'Online Stores Ranked'},{v:'210%',l:'Avg. Organic Revenue Growth'},{v:'94%',l:'Feed Approval Rate'},{v:'4.8/5',l:'Average Client Rating'}].map((s,i) => (
-              <div key={i} className="es-fade text-center"><div className="text-4xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">{s.v}</div><div className="text-black/55 dark:text-white/50 text-xs mt-2">{s.l}</div></div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <ServiceCaseStudiesSection
-        keywords={['eCommerce', 'SEO']}
-        heading="eCommerce SEO"
-        accentText="Case Studies"
-        fadeClass="es-fade"
-      />
-
-      {/* ─── Optimized for Google Shopping & AI ─── */}
-      <section className="py-24 sm:py-28 bg-white dark:bg-[#0a0e1a]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div className="es-fade">
-              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
-                <span className="w-2 h-2 rounded-full bg-vare-purple" /><span className="text-vare-purple">Built for 2026</span>
-              </span>
-              <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15] mb-6">Optimized for Google Shopping, AI Overviews, and the New Product Discovery Layer</h2>
-              <p className="text-black/65 dark:text-white/60 text-base leading-[1.75] mb-8">A growing share of product research now starts inside AI tools before a shopper ever visits a store. When someone asks &ldquo;what&apos;s the best running shoe under $150,&rdquo; ChatGPT and Perplexity pull answers from sources with clean product data, strong category authority, and the schema signals that make product information machine-readable. The eCommerce SEO foundation that wins organic and Shopping is the same one that makes your products eligible for that AI-driven recommendation layer.</p>
-              <div className="space-y-3">
-                {['Structured product data that feeds both Shopping results and AI citation eligibility','Clean Merchant Center feed with full GTIN coverage and zero active disapprovals','Category authority signals AI shopping assistants can reference and verify','Coordinated directly with our paid media and eCommerce dev teams'].map((item,i) => (
-                  <div key={i} className="flex items-center gap-3"><CheckCircle className="w-4 h-4 text-vare-purple flex-shrink-0" /><span className="text-black/65 dark:text-white/55 text-sm">{item}</span></div>
-                ))}
-              </div>
+      {/* ================= PRICING ================= */}
+      <section className="py-16 sm:py-20">
+        <div className="mx-auto max-w-7xl px-6">
+          <div className="mb-10 grid items-end gap-6 lg:grid-cols-2 lg:gap-16">
+            <div>
+              <Query>ecommerce seo services cost</Query>
+              <H2 id="cost">How much do ecommerce SEO services cost?</H2>
             </div>
-            <div className="es-fade">
-              <div className="rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-white dark:bg-white/[0.02] p-6">
-                <div className="space-y-0 divide-y divide-gray-100 dark:divide-white/[0.04]">
-                  {[
-                    {l:'Product schema coverage',v:'100%',c:'text-emerald-500'},
-                    {l:'Merchant Center status',v:'Approved',c:'text-emerald-500'},
-                    {l:'Category authority',v:'Strong',c:'text-emerald-500'},
-                    {l:'AI citation readiness',v:'Ready',c:'text-emerald-500'},
-                    {l:'Reporting cadence',v:'Monthly',c:'text-vare-purple'},
-                  ].map((row,i) => (
-                    <div key={i} className="flex items-center justify-between py-3.5 first:pt-0 last:pb-0">
-                      <span className="text-black/60 dark:text-white/50 text-sm">{row.l}</span>
-                      <span className={`text-sm font-bold ${row.c}`}>{row.v}</span>
-                    </div>
-                  ))}
+            <p className="text-lg leading-[1.75] text-gray-700 dark:text-white/65">
+              Our monthly ecommerce SEO plans run from $500 for a small store to $3,000 for stores with 1,000+ products
+              and collections. A one-time basic SEO setup is $499. There’s no long-term lock-in on any plan.
+            </p>
+          </div>
+
+          <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+            {pricing.map((p) => {
+              const dark = p.look === 'dark';
+              return (
+                <article
+                  key={p.name}
+                  className={
+                    dark
+                      ? 'flex flex-col rounded-[2rem] bg-[#0a0612] p-7 text-white shadow-[0_30px_60px_-30px_rgba(99,53,133,0.7)]'
+                      : p.look === 'dashed'
+                        ? 'flex flex-col rounded-[2rem] border-2 border-dashed border-gray-300 p-7 dark:border-white/20'
+                        : 'flex flex-col rounded-[2rem] border border-gray-200 bg-white p-7 dark:border-white/10 dark:bg-white/[0.04]'
+                  }
+                >
+                  <p
+                    className={
+                      dark
+                        ? 'mb-5 w-fit rounded-full bg-gradient-to-r from-vare-purple-light to-vare-pink px-3 py-1 text-xs font-bold text-white'
+                        : 'mb-5 w-fit rounded-full bg-vare-purple/10 px-3 py-1 text-xs font-bold text-vare-purple dark:bg-white/10 dark:text-white'
+                    }
+                  >
+                    {p.tag}
+                  </p>
+                  <h3 className={dark ? 'mb-3 text-lg font-extrabold text-white' : 'mb-3 text-lg font-extrabold'}>{p.name}</h3>
+                  <p className="mb-4">
+                    <span className="block text-[2rem] font-black leading-none tracking-tight">{p.price}</span>
+                    <span className={dark ? 'mt-1.5 block text-sm text-white/60' : 'mt-1.5 block text-sm text-gray-500 dark:text-white/50'}>{p.unit}</span>
+                  </p>
+                  <p className={dark ? 'mb-5 text-sm leading-relaxed text-white/70' : 'mb-5 text-sm leading-relaxed text-gray-600 dark:text-white/60'}>
+                    {p.who}
+                  </p>
+                  <ul className={dark ? 'mb-7 space-y-2.5 border-t border-white/10 pt-5 text-sm font-medium' : 'mb-7 space-y-2.5 border-t border-gray-200 pt-5 text-sm font-medium dark:border-white/10'}>
+                    {p.points.map((pt) => (
+                      <li key={pt} className="flex gap-2.5">
+                        <Check size={16} strokeWidth={3} aria-hidden className="mt-0.5 shrink-0 text-vare-pink" />
+                        {pt}
+                      </li>
+                    ))}
+                  </ul>
+                  <Link
+                    href="/contact"
+                    className={
+                      dark
+                        ? 'mt-auto inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light px-6 py-3.5 text-sm font-bold text-white transition-transform hover:-translate-y-0.5'
+                        : 'mt-auto inline-flex items-center justify-center gap-2 rounded-full border border-gray-300 px-6 py-3.5 text-sm font-bold transition-colors hover:border-vare-purple hover:text-vare-purple dark:border-white/20 dark:hover:bg-white/10 dark:hover:text-white'
+                    }
+                  >
+                    {p.cta} <ArrowRight size={15} aria-hidden />
+                  </Link>
+                </article>
+              );
+            })}
+          </div>
+
+          <p className="mt-8 max-w-4xl leading-[1.75] text-gray-600 dark:text-white/55">
+            Stores between 100 and 1,000 products are priced between the two monthly plans, by catalog size, after the
+            free audit. For context: in Goodfirms’ April to May 2026 survey of more than 300 SEO agencies, 48% charged
+            between $1,500 and $5,000 a month. Our guide to{' '}
+            <A href="/blogs/how-much-does-ecommerce-seo-cost-and-what-to-expect">what ecommerce SEO costs</A> breaks that
+            down.
+          </p>
+        </div>
+      </section>
+
+      {/* ================= PLATFORMS ================= */}
+      <section className="border-y border-gray-200 bg-gray-50 py-14 dark:border-white/10 dark:bg-[#0d1225]/50">
+        <div className="mx-auto max-w-7xl px-6">
+          <h2 id="platforms" className="mb-8 scroll-mt-32 text-3xl font-black tracking-tight md:text-4xl">
+            SEO for the platform your store runs on
+          </h2>
+          <div className="grid gap-8 md:grid-cols-3">
+            {platforms.map((p) => (
+              <div key={p.name} className="border-t-4 border-vare-purple pt-5 dark:border-vare-purple-light">
+                <h3 className="mb-3 text-xl font-extrabold">{p.name}</h3>
+                <p className="leading-[1.75] text-gray-700 dark:text-white/65">{p.body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ================= BLOG ================= */}
+      <section className="py-16 sm:py-20">
+        <div className="mx-auto max-w-7xl px-6">
+          <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
+            <H2 id="guides">Ecommerce SEO guides from our team</H2>
+            <Link
+              href="/blogs"
+              className="inline-flex items-center gap-2 rounded-full border border-gray-300 px-6 py-3 text-sm font-bold transition-colors hover:border-vare-purple hover:text-vare-purple dark:border-white/20"
+            >
+              View all articles <ArrowUpRight size={16} aria-hidden />
+            </Link>
+          </div>
+          <div className="-mx-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-4 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:px-0 md:pb-0">
+            {blogCards.map((b) => (
+              <article
+                key={b.href}
+                className="group relative flex w-[84%] shrink-0 snap-center flex-col overflow-hidden rounded-3xl border border-gray-200 bg-white transition-shadow hover:shadow-xl md:w-auto dark:border-white/10 dark:bg-white/[0.04]"
+              >
+                <div className="aspect-[1200/630] overflow-hidden bg-[#e9e2f3]">
+                  { }
+                  <img src={b.img} alt={b.alt} loading="lazy" width={1000} height={525} className="h-full w-full object-cover" />
                 </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ─── FAQ ─── */}
-      <section className="py-24 sm:py-28 bg-gray-50 dark:bg-[#0d1225]/50">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="es-fade text-center mb-12">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
-              <span className="w-2 h-2 rounded-full bg-vare-pink" /><span className="text-vare-pink">Questions &amp; Answers</span>
-            </span>
-            <h2 className="text-2xl md:text-3xl font-black text-black dark:text-white">eCommerce SEO{' '}<span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light ">FAQ</span></h2>
-            <p className="text-black/60 dark:text-white/60 mt-3 text-sm">The questions online store owners actually ask before starting - not the ones that make the agency look good. Have one we haven&apos;t covered? <Link href="/contact" className="text-vare-pink hover:underline">Ask us directly.</Link></p>
-          </div>
-          <div className="divide-y divide-gray-200 dark:divide-white/[0.06]">
-            {[
-              {q:'How is eCommerce SEO different from regular SEO?',a:'eCommerce sites have problems generic SEO doesn\'t account for - thousands of product pages creating crawl waste, category taxonomies that cannibalize each other, faceted navigation generating near-duplicate URLs, and product feeds that need to stay healthy alongside organic rankings. Generic SEO playbooks built around blog content usually miss these entirely.'},
-              {q:'What happens to our SEO when products go out of stock?',a:'Instead of deleting out-of-stock pages and losing their SEO equity, we keep them live with back-in-stock signals and related product recommendations. If a product is permanently discontinued, we redirect it to the most relevant category or replacement product - so the ranking value carries forward instead of resetting to zero.'},
-              {q:'Do you handle Google Merchant Center and Shopping feeds?',a:'Yes. Feed health is a core part of our eCommerce SEO engagement. We monitor for disapprovals, fix GTIN and pricing mismatches, optimize product categories, and keep your free product listings running cleanly alongside your organic strategy.'},
-              {q:'How do you handle sites with thousands of product pages?',a:'At scale, the priority shifts to crawl budget management - making sure Google spends its time on your real category and product pages instead of thousands of faceted navigation URLs. We implement canonical strategies, noindex rules, and crawl directives that keep your index clean.'},
-              {q:'How long before we see revenue impact from eCommerce SEO?',a:'Technical crawl fixes and feed health improvements can show impact within 4 to 8 weeks. Category-level content and authority-building gains typically compound over 3 to 6 months, depending on catalog size and competition in your product categories.'},
-              {q:'Will this work alongside our paid Shopping campaigns?',a:'Yes. Clean product data and strong category pages improve both organic and paid Shopping performance. Our SEO and paid media teams coordinate directly when both engagements run together, and strong organic category pages often improve paid landing page quality scores.'},
-            ].map((faq,i) => (
-              <div key={i} className="es-fade">
-                <button onClick={() => setOpenFaq(openFaq === i ? null : i)} className="w-full flex items-center justify-between gap-4 py-6 text-left">
-                  <span className={`text-base font-bold transition-colors ${openFaq === i ? 'text-vare-purple' : 'text-black dark:text-white'}`}>{faq.q}</span>
-                  <span className={`text-vare-purple transition-transform duration-300 flex-shrink-0 ${openFaq === i ? 'rotate-45' : ''}`}>+</span>
-                </button>
-                <div className={`overflow-hidden transition-all duration-500 ${openFaq === i ? 'max-h-96 opacity-100 pb-6' : 'max-h-0 opacity-0'}`}>
-                  <p className="text-black/60 dark:text-white/60 text-base leading-[1.7]">{faq.a}</p>
+                <div className="flex flex-1 flex-col p-6">
+                  <p className="mb-3 text-xs font-bold text-vare-pink">{b.topic}</p>
+                  <h3 className="mb-5 text-xl font-extrabold leading-snug">
+                    <Link href={b.href} className="after:absolute after:inset-0">
+                      {b.title}
+                    </Link>
+                  </h3>
+                  <p className="mt-auto inline-flex items-center gap-1.5 text-sm font-bold text-vare-purple dark:text-vare-purple-light">
+                    Read article <ArrowUpRight size={16} aria-hidden />
+                  </p>
                 </div>
-              </div>
+              </article>
             ))}
           </div>
         </div>
       </section>
 
-      <ServiceBlogSection
-        keyword="ecommerce SEO"
-        heading="eCommerce SEO"
-        accentText="Insights"
-        fadeClass="es-fade"
-        className="bg-gray-50 dark:bg-[#0d1225]/50"
-      />
+      {/* ================= FAQ ================= */}
+      <section className="bg-gray-50 py-16 sm:py-20 dark:bg-[#0d1225]/50">
+        <div className="mx-auto max-w-4xl px-6">
+          <div className="mb-8 text-center">
+            <H2 id="faq">Ecommerce SEO questions, answered</H2>
+          </div>
+          <div className="space-y-3">
+            {faqs.map((f) => (
+              <details
+                key={f.q}
+                className="group rounded-3xl border border-gray-200 bg-white px-7 py-4 open:shadow-lg dark:border-white/10 dark:bg-white/[0.04]"
+              >
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-lg font-extrabold [&::-webkit-details-marker]:hidden">
+                  <h3>{f.q}</h3>
+                  <span
+                    aria-hidden
+                    className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-vare-purple/10 text-vare-purple transition-transform group-open:rotate-45 dark:bg-white/10 dark:text-white"
+                  >
+                    <Plus size={18} strokeWidth={2.5} />
+                  </span>
+                </summary>
+                <p className="mt-4 leading-[1.75] text-gray-700 dark:text-white/65">{f.a}</p>
+              </details>
+            ))}
+          </div>
 
-      {/* ─── CTA ─── */}
-      <section className="py-20 bg-white dark:bg-[#0a0e1a]">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="rounded-[2rem] bg-gradient-to-br from-gray-100 via-gray-50 to-white dark:from-[#0d1225] dark:via-[#0a0e1a] dark:to-[#0a0e1a] border border-gray-200 dark:border-white/[0.06] relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-vare-purple/[0.06] dark:bg-vare-purple/[0.08] rounded-full blur-[150px]" />
-            <div className="relative z-10 py-16 sm:py-20 px-8 sm:px-12 md:px-20 text-center">
-              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-8"><span className="w-2 h-2 rounded-full bg-vare-purple" /><span className="text-vare-purple">Start Ranking</span></span>
-              <h2 className="text-4xl md:text-5xl font-black text-black dark:text-white mb-6 leading-[1.15]">Find Out What&apos;s Actually{' '}<span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light ">Costing You Organic Revenue</span></h2>
-              <p className="text-black/60 dark:text-white/60 max-w-xl mx-auto mb-10 text-base leading-relaxed">Get a free eCommerce store SEO audit from a Texas-based eCommerce SEO agency that will show you exactly which category pages, crawl issues, and feed problems are holding your organic revenue back - with specific fixes, not a generic recommendations report.</p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Link href="/contact" className="px-10 py-4 bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light text-white font-bold text-sm rounded-full hover:shadow-[0_10px_40px_rgba(99,53,133,0.35)] transition-all hover:-translate-y-0.5">Get a Free Store SEO Audit</Link>
-                <Link href="/contact" className="px-10 py-4 bg-transparent text-black/80 dark:text-white/80 font-bold text-sm rounded-full border border-gray-300 dark:border-white/15 hover:bg-gray-100 dark:hover:bg-white/5 transition-all">Talk to Our Team</Link>
-              </div>
-              <div className="flex items-center justify-center gap-6 mt-8">
-                {['Free Audit','Platform-Specific Strategy','No Long-Term Lock-In'].map((t,i) => (
-                  <span key={i} className="text-black/50 dark:text-white/45 text-xs">{t}</span>
-                ))}
-              </div>
-            </div>
+          <div className="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-4">
+            <p className="font-extrabold">Related services</p>
+            <ul className="flex flex-wrap justify-center gap-3">
+              {relatedServices.map(([href, label]) => (
+                <li key={href}>
+                  <Link
+                    href={href}
+                    className="inline-flex items-center gap-2 rounded-full border border-gray-300 bg-white px-5 py-2.5 text-sm font-bold transition-colors hover:border-vare-purple hover:text-vare-purple dark:border-white/20 dark:bg-transparent"
+                  >
+                    {label} <ArrowUpRight size={14} aria-hidden />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* ================= CLOSING CTA: the audit ================= */}
+      <section className="px-6 py-16 sm:py-20">
+        <div className="relative isolate mx-auto grid max-w-7xl gap-10 overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-vare-purple via-[#8a2a8e] to-vare-pink px-8 py-12 text-white sm:px-14 sm:py-16 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
+          <div>
+            <h2 className="mb-6 text-[clamp(2.1rem,4.6vw,3.6rem)] font-black leading-[1.04] tracking-[-0.03em] text-white">
+              Find out what’s keeping your store off page one.
+            </h2>
+            <p className="mb-9 max-w-xl text-lg leading-[1.7] text-white/85">
+              The audit is free. You get a short list of fixes in priority order, whether or not you hire us.
+            </p>
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-2 rounded-full bg-white px-8 py-4 text-sm font-bold text-vare-purple transition-all hover:-translate-y-0.5 hover:shadow-[0_10px_40px_rgba(0,0,0,0.25)]"
+            >
+              Get a free store SEO audit <ArrowRight size={16} aria-hidden />
+            </Link>
+          </div>
+          <div className="rounded-3xl bg-white/10 p-7 backdrop-blur">
+            <p className="mb-5 text-sm font-bold text-white/80">The audit tells you</p>
+            <ul className="space-y-4">
+              {auditChecks.map((t) => (
+                <li key={t} className="flex gap-3 text-lg font-semibold leading-snug">
+                  <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-white text-vare-purple">
+                    <Check size={14} strokeWidth={3.5} aria-hidden />
+                  </span>
+                  {t}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
