@@ -233,7 +233,8 @@ export const servicesData: ServiceData[] = [
       { question: 'Will SEO work conflict with my paid advertising?', answer: 'Not at all - SEO and PPC complement each other perfectly. SEO builds long-term organic visibility while PPC provides immediate results. Our integrated approach ensures both channels work together, sharing keyword data and conversion insights for maximum ROI across your entire digital marketing strategy.' },
     ],
     metaTitle: 'Professional SEO Services for Google & AI Search - Vareweb',
-    metaDesc: 'Vareweb delivers professional SEO services, AEO and GEO strategies that improve rankings across Google and AI search engines and attract qualified traffic.',
+    metaDesc: 'An SEO agency that counts its work: pages optimized, backlinks built and blog posts published every month. Rank on Google and in AI answers. Free audit.',
+    ownSchema: true,
   },
 
   // 6 ── eCommerce Design & Development
@@ -684,7 +685,8 @@ export const servicesData: ServiceData[] = [
       { question: 'Do you handle ongoing updates and security after launch?', answer: 'Yes - ongoing maintenance packages cover scheduled updates, security monitoring, and backups, since self-hosted WordPress requires active maintenance in a way Shopify doesn\'t.' },
     ],
     metaTitle: 'WooCommerce Website Development Services - Vareweb',
-    metaDesc: 'Vareweb provides WooCommerce website development services with custom themes, lean plugin stacks, secure integrations and performance-focused builds.',
+    metaDesc: 'WooCommerce development services for stores that load fast and rank: hosting, caching and speed fixed, category pages rebuilt for search. Get a free audit.',
+    ownSchema: true,
   },
 
   // 20 ── Shopify Development
@@ -722,8 +724,9 @@ export const servicesData: ServiceData[] = [
       { question: 'How many apps will our store actually need?', answer: 'Far fewer than most existing Shopify stores have. We typically consolidate to 6-10 well-chosen apps, with lightweight custom code handling anything an app would otherwise do poorly or redundantly.' },
       { question: 'Do you handle ongoing theme and app maintenance?', answer: 'Yes - ongoing maintenance packages cover theme updates, app compatibility monitoring, and performance checks, since even Shopify\'s managed platform requires active theme-level care.' },
     ],
-    metaTitle: 'Shopify Development Services for Scalable Stores  - Vareweb',
-    metaDesc: 'Vareweb provides Shopify development services, including custom store design, theme development, app integrations, migrations and performance optimization.',
+    metaTitle: 'Shopify Development Services for Scalable Stores - Vareweb',
+    metaDesc: 'Shopify development services for new and growing stores. We build, fix and migrate stores you can edit yourself, with SEO built in. Get a free quote.',
+    ownSchema: true,
   },
 
   // 21 ── Local SEO
@@ -762,6 +765,7 @@ export const servicesData: ServiceData[] = [
       { question: 'Does this work for any industry?', answer: 'Yes - local SEO fundamentals apply across industries, though execution details vary. We tailor category selection, content, and citation strategy to your specific business type rather than running an identical playbook for every client.' },
     ],
     metaTitle: 'Local SEO Services to Rank Higher on Google Maps - Vareweb',
-    metaDesc: 'Vareweb provides local SEO services, Google Business Profile optimization and citation management to improve map rankings and attract more local customers.',
+    metaDesc: 'Not showing up when people nearby search for what you do? We fix your Google listing, reviews and local pages so they find you first. Get a free audit.',
+    ownSchema: true,
   },
 ];

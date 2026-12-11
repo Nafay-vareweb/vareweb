@@ -1,556 +1,1207 @@
-﻿'use client';
+// WooCommerceLayout.tsx (from WooCommerceDevelopmentLayout.tsx)
+// Full-page layout for /services/woocommerce-development, rendered by ServiceDetailClient
+// inside the site's global header and footer. Title/description come from
+// services/[slug]/data.ts; this layout ships its own JSON-LD (ownSchema: true).
+//
+// Same fonts and brand colours as the rest of vareweb.com. A deliberately neat,
+// light layout: white background, hairline borders, one accent colour. A split
+// hero with a drawn speed gauge, services as a ruled grid, a four-step speed fix
+// (hosting, caching, images and scripts, plugins and database), default versus
+// rebuilt category and blog layouts drawn as wireframes, case studies as a dark
+// bento of bleeding screenshots, pricing as three aligned columns plus two real tables. It shares
+// no structure with the Shopify, ecommerce development or ecommerce SEO pages.
+//
+// Server component. No hooks, no client JS. FAQ uses <details>. The only motion
+// is the gauge needle sweeping once, off under prefers-reduced-motion.
 
-import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
-import { ServiceData } from '../../app/services/[slug]/data';
-import { CheckCircle, ShoppingCart, Package, Shield, Zap, AlertTriangle, Trash2, RefreshCw } from 'lucide-react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import ServiceBlogSection from '../ServiceBlogSection';
-import ServiceCaseStudiesSection from '../ServiceCaseStudiesSection';
+import type { ReactNode } from 'react';
+import {
+  ArrowLeftRight,
+  ArrowRight,
+  ArrowUpRight,
+  Check,
+  CodeXml,
+  Database,
+  Gauge,
+  Image as ImageIcon,
+  Paintbrush,
+  Plus,
+  Server,
+  ShieldCheck,
+  Store,
+  Zap,
+} from 'lucide-react';
 
-gsap.registerPlugin(ScrollTrigger);
+const PAGE_URL = 'https://vareweb.com/services/woocommerce-development';
 
-const pluginList = [
-  { name: 'Yoast SEO', status: 'keep', size: '2.1 MB' },
-  { name: 'WooCommerce', status: 'keep', size: '8.4 MB' },
-  { name: 'Elementor Pro', status: 'remove', size: '12.3 MB', reason: 'Conflicts with checkout' },
-  { name: 'WP Super Cache', status: 'replace', size: '0.8 MB', reason: 'Breaks cart state' },
-  { name: 'Jetpack', status: 'remove', size: '14.2 MB', reason: '90% features unused' },
+// Update whenever facts on this page change. Schema only; nothing visible shows a year.
+const LAST_REVIEWED = '2026-12-10';
+
+const cld = (path: string, w: number) =>
+  `https://res.cloudinary.com/np6wf7ks/image/upload/f_auto,q_auto,c_limit,w_${w}/${path}`;
+const pf = (path: string, w: number) => cld(`vareweb/portfolio/${path}`, w);
+
+/* ------------------------------------------------------------------ */
+/* FAQ (page + JSON-LD)                                                */
+/* ------------------------------------------------------------------ */
+
+const faqs: { q: string; a: string }[] = [
+  {
+    q: 'How much does WooCommerce development cost?',
+    a: 'Our WooCommerce packages have fixed prices. A Store Tune-Up for a live store is $499, a Full Store with up to 1,000 products and 100 category pages is $999, and a Custom Store with a migration or custom features costs up to $2,000. Single fixes start at $99.',
+  },
+  {
+    q: 'What is included in the $999 WooCommerce store package?',
+    a: 'The Full Store package covers WordPress and WooCommerce set up on your hosting, theme design in your branding, up to 1,000 products uploaded, up to 100 SEO-optimized category pages, custom category and blog layouts, caching and image optimization, payments, shipping and taxes, up to 10 plugins, two rounds of revisions and 30 days of support.',
+  },
+  {
+    q: 'What is not included in the package prices?',
+    a: 'Hosting, your domain, paid plugins or extensions, a paid theme licence, product photography and writing product descriptions from scratch are not included. You send product details in a spreadsheet and we upload them.',
+  },
+  {
+    q: 'How long does it take to build a WooCommerce store?',
+    a: 'A Full Store takes 6 to 8 weeks from kickoff to launch and a Custom Store takes 8 to 12 weeks. A Store Tune-Up takes 15 days, and most single fixes take 2 to 3 days.',
+  },
+  {
+    q: 'Why is my WooCommerce store so slow?',
+    a: 'It is rarely WooCommerce itself. The usual causes are hosting that is too small for the store, no caching, heavy images and scripts, and too many plugins with a bloated database behind them. An audit normally finds the main cause in the first review.',
+  },
+  {
+    q: 'Do I need special hosting for WooCommerce?',
+    a: 'Not always. We recommend hosting built for WooCommerce over generic shared plans for busy stores, but a small catalog can pass Core Web Vitals on shared hosting when caching is set up properly. We work with your current host if it is a good fit and recommend a move if it is the limit.',
+  },
+  {
+    q: 'How many plugins does a WooCommerce store need?',
+    a: 'Fewer than most stores have. Around 10 to 15 well-maintained plugins cover what a typical store needs, with a little custom code in place of plugins that do one small thing badly.',
+  },
+  {
+    q: 'Should I hire a WooCommerce development agency or a freelancer?',
+    a: 'A freelancer is fine for a single fix. A WooCommerce development agency makes sense when the job needs several skills at once, such as design, development, speed and SEO, and someone to maintain the store afterwards. With us you get one team and a fixed price.',
+  },
+  {
+    q: 'Should I use WooCommerce or Shopify?',
+    a: 'WooCommerce is the better fit if content, blogging, custom logic or avoiding platform fees matter to you. Shopify is simpler if you mainly want low-maintenance product sales. We build on both and will tell you which one suits your store.',
+  },
+  {
+    q: 'Can you migrate my store from Shopify to WooCommerce?',
+    a: 'Yes, and in the other direction too. We move products, customers and content, then map every old URL to its new one with redirects so your search rankings carry over.',
+  },
+  {
+    q: 'Do you handle updates and security after launch?',
+    a: 'Yes. A monthly care plan covers WordPress, WooCommerce and plugin updates, backups, security checks and small fixes, because a self-hosted store needs regular maintenance.',
+  },
 ];
 
-function HeroPluginMockup() {
-  const [auditRun, setAuditRun] = useState(false);
-  const [scanning, setScanning] = useState(false);
-  const [scanIdx, setScanIdx] = useState(0);
+/* ------------------------------------------------------------------ */
+/* JSON-LD. No aggregateRating.                                        */
+/* ------------------------------------------------------------------ */
 
-  const runAudit = () => {
-    if (scanning) return;
-    setAuditRun(false); setScanning(true); setScanIdx(0);
-    let idx = 0;
-    const interval = setInterval(() => {
-      idx++;
-      setScanIdx(idx);
-      if (idx >= 4) { clearInterval(interval); setScanning(false); setAuditRun(true); }
-    }, 600);
-  };
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      '@id': `${PAGE_URL}#webpage`,
+      url: PAGE_URL,
+      name: 'WooCommerce Development Services',
+      isPartOf: { '@id': 'https://vareweb.com/#website' },
+      about: { '@id': `${PAGE_URL}#service` },
+      dateModified: LAST_REVIEWED,
+      mentions: [
+        { '@type': 'SoftwareApplication', name: 'WooCommerce', sameAs: 'https://en.wikipedia.org/wiki/WooCommerce' },
+        { '@type': 'SoftwareApplication', name: 'WordPress', sameAs: 'https://en.wikipedia.org/wiki/WordPress' },
+      ],
+      breadcrumb: { '@id': `${PAGE_URL}#breadcrumb` },
+    },
+    {
+      '@type': 'Service',
+      '@id': `${PAGE_URL}#service`,
+      name: 'WooCommerce Development Services',
+      serviceType: 'WooCommerce development',
+      description:
+        'Vareweb is a WooCommerce development agency offering store builds, theme customization, speed optimization with hosting and caching setup, custom category and blog layouts, migrations, custom features and ongoing maintenance.',
+      url: PAGE_URL,
+      provider: { '@id': 'https://vareweb.com/#organization' },
+      areaServed: { '@type': 'Country', name: 'United States' },
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: 'WooCommerce development services',
+        itemListElement: [
+          { '@type': 'Offer', price: 0, priceCurrency: 'USD', itemOffered: { '@type': 'Service', name: 'Free WooCommerce audit' } },
+          { '@type': 'Offer', price: 499, priceCurrency: 'USD', itemOffered: { '@type': 'Service', name: 'WooCommerce Store Tune-Up: speed, caching and SEO for up to 50 category pages and 500 products' } },
+          { '@type': 'Offer', price: 999, priceCurrency: 'USD', itemOffered: { '@type': 'Service', name: 'Full WooCommerce Store: up to 1,000 products and 100 SEO-optimized category pages' } },
+          {
+            '@type': 'Offer',
+            priceSpecification: { '@type': 'PriceSpecification', maxPrice: 2000, priceCurrency: 'USD' },
+            itemOffered: { '@type': 'Service', name: 'Custom WooCommerce Store: up to 3,000 products, migration and custom features' },
+          },
+          {
+            '@type': 'Offer',
+            priceSpecification: { '@type': 'PriceSpecification', minPrice: 99, priceCurrency: 'USD' },
+            itemOffered: { '@type': 'Service', name: 'Single WooCommerce fixes and small jobs' },
+          },
+          { '@type': 'Offer', price: 349, priceCurrency: 'USD', itemOffered: { '@type': 'Service', name: 'WooCommerce speed optimization' } },
+          { '@type': 'Offer', price: 199, priceCurrency: 'USD', itemOffered: { '@type': 'Service', name: 'WooCommerce monthly care plan' } },
+        ],
+      },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${PAGE_URL}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://vareweb.com' },
+        { '@type': 'ListItem', position: 2, name: 'Services', item: 'https://vareweb.com/services' },
+        { '@type': 'ListItem', position: 3, name: 'WooCommerce Development Services', item: PAGE_URL },
+      ],
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${PAGE_URL}#faq`,
+      mainEntity: faqs.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    },
+  ],
+};
 
-  const items = [
-    { name: 'WooCommerce Core', sub: 'v9.x · up to date', badge: 'Healthy', bc: 'bg-emerald-500/10 text-emerald-500' },
-    { name: 'SEO Plugin', sub: '1 active, no conflicts', badge: 'Healthy', bc: 'bg-emerald-500/10 text-emerald-500' },
-    { name: 'Page Builder Bloat', sub: '3 unused builders found', badge: 'Removed', bc: 'bg-red-500/10 text-red-400' },
-    { name: 'Hosting & Caching', sub: 'Managed WooCommerce hosting', badge: 'Optimized', bc: 'bg-vare-purple/10 text-vare-purple' },
+/* ------------------------------------------------------------------ */
+/* Page-scoped CSS                                                     */
+/* ------------------------------------------------------------------ */
+
+const ring = 'radial-gradient(farthest-side,transparent calc(100% - 40px),#000 calc(100% - 39px))';
+const pageCss = `
+@keyframes wc-sweep{from{transform:rotate(-82deg)}to{transform:rotate(58deg)}}
+.wc-ring{mask:${ring};-webkit-mask:${ring}}
+.wc-track{background:rgba(255,255,255,.75)}
+.wc-arc{background:conic-gradient(from 270deg,#d9c8f5 0deg,#7c4dbb 70deg,#ec008c 180deg,transparent 180deg)}
+.wc-needle{transform:rotate(58deg);animation:wc-sweep 1.7s cubic-bezier(.2,.8,.2,1) .25s both}
+@media (prefers-reduced-motion:reduce){.wc-needle{animation:none}}
+`;
+
+/* ------------------------------------------------------------------ */
+/* Building blocks                                                     */
+/* ------------------------------------------------------------------ */
+
+function A({ href, children, onDark = false }: { href: string; children: ReactNode; onDark?: boolean }) {
+  return (
+    <Link
+      href={href}
+      className={
+        onDark
+          ? 'font-semibold text-white underline decoration-white/40 underline-offset-4 transition-colors hover:decoration-white'
+          : 'font-semibold text-vare-purple underline decoration-vare-purple/30 underline-offset-4 transition-colors hover:decoration-vare-purple dark:text-vare-purple-light'
+      }
+    >
+      {children}
+    </Link>
+  );
+}
+
+const H2 = ({ id, children, className = '' }: { id?: string; children: ReactNode; className?: string }) => (
+  <h2 id={id} className={`scroll-mt-32 text-[2.1rem] font-black leading-[1.08] tracking-[-0.03em] md:text-[2.9rem] ${className}`}>
+    {children}
+  </h2>
+);
+
+function PrimaryButton({ href, children }: { href: string; children: ReactNode }) {
+  return (
+    <Link
+      href={href}
+      className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light px-8 py-4 text-sm font-bold text-white transition-all hover:-translate-y-0.5 hover:shadow-[0_10px_40px_rgba(236,0,140,0.35)]"
+    >
+      {children}
+      <ArrowRight size={16} aria-hidden />
+    </Link>
+  );
+}
+
+function GhostButton({ href, children }: { href: string; children: ReactNode }) {
+  return (
+    <Link
+      href={href}
+      className="inline-flex items-center gap-2 rounded-full border border-gray-300 px-7 py-4 text-sm font-bold transition-colors hover:border-vare-purple hover:text-vare-purple dark:border-white/20 dark:hover:bg-white/10 dark:hover:text-white"
+    >
+      {children}
+    </Link>
+  );
+}
+
+/** Light call to action bar at the end of a section. */
+function CtaBar({ title, note, button }: { title: string; note: string; button: string }) {
+  return (
+    <div className="mt-14 flex flex-wrap items-center justify-between gap-x-10 gap-y-6 rounded-3xl bg-vare-purple/[0.06] px-8 py-8 sm:px-10 dark:bg-white/[0.06]">
+      <p>
+        <span className="block text-2xl font-black leading-tight tracking-tight">{title}</span>
+        <span className="mt-1.5 block text-lg text-gray-600 dark:text-white/60">{note}</span>
+      </p>
+      <PrimaryButton href="/contact">{button}</PrimaryButton>
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Hero illustration: a speed gauge with the four fixes around it      */
+/* ------------------------------------------------------------------ */
+
+function SpeedPanel() {
+  const chips: { icon: ReactNode; label: string; pos: string }[] = [
+    { icon: <Server size={16} />, label: 'Hosting', pos: 'left-5 top-6 sm:left-8 sm:top-9' },
+    { icon: <Zap size={16} />, label: 'Caching', pos: 'right-5 top-6 sm:right-8 sm:top-9' },
+    { icon: <ImageIcon size={16} />, label: 'Images', pos: 'bottom-6 left-5 sm:bottom-9 sm:left-8' },
+    { icon: <Database size={16} />, label: 'Plugins', pos: 'bottom-6 right-5 sm:bottom-9 sm:right-8' },
   ];
-
   return (
-    <div className="rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02] overflow-hidden shadow-xl">
-      <div className="flex items-center justify-between px-5 py-3 border-b border-gray-200 dark:border-white/[0.06] bg-gray-100/50 dark:bg-white/[0.02]">
-        <div className="flex items-center gap-2">
-          <div className="flex gap-1.5"><div className="w-2.5 h-2.5 rounded-full bg-red-400/60" /><div className="w-2.5 h-2.5 rounded-full bg-amber-400/60" /><div className="w-2.5 h-2.5 rounded-full bg-emerald-400/60" /></div>
-          <span className="text-xs text-black/55 dark:text-white/50 ml-2">Site Health - Plugin &amp; Stack Audit</span>
+    <div
+      role="img"
+      aria-label="Illustration: a speed gauge with its needle in the fast range and Core Web Vitals passed, surrounded by the four things we fix: hosting, caching, images and plugins"
+      className="relative isolate flex min-h-[460px] items-center justify-center overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-[#eadcfb] via-[#f8dff0] to-[#ffe6f3] px-6 py-24 sm:min-h-[540px] dark:from-vare-purple/50 dark:via-[#2a1238] dark:to-vare-pink/30"
+    >
+      <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 -z-10 h-80 w-80 rounded-full bg-white/60 blur-[70px] dark:bg-white/10" />
+      <div aria-hidden className="w-full max-w-[400px] text-[#1a1028]">
+        <div className="relative aspect-[2/1] w-full overflow-hidden">
+          <div className="wc-ring wc-track absolute inset-x-0 top-0 aspect-square rounded-full" />
+          <div className="wc-ring wc-arc absolute inset-x-0 top-0 aspect-square rounded-full" />
+          <div className="wc-needle absolute bottom-0 left-1/2 -ml-[3px] h-[74%] w-1.5 origin-bottom rounded-full bg-[#1a1028]" />
+          <div className="absolute -bottom-4 left-1/2 h-8 w-8 -translate-x-1/2 rounded-full bg-[#1a1028] ring-[5px] ring-white" />
         </div>
-        <button onClick={runAudit} disabled={scanning} className={`px-3 py-1 rounded-full text-[9px] font-bold transition-all ${scanning ? 'bg-gray-200 dark:bg-white/[0.06] text-black/20 dark:text-white/15' : 'bg-vare-purple/10 text-vare-purple hover:bg-vare-purple/20'}`}>
-          {scanning ? 'Scanning...' : auditRun ? 'Run Again' : 'Run Audit'}
-        </button>
+        <p className="mt-3 flex justify-between px-1 text-xs font-bold text-[#1a1028]/55">
+          <span>Slow</span>
+          <span>Fast</span>
+        </p>
+        <div className="mt-5 rounded-3xl bg-white px-6 py-5 text-center shadow-[0_30px_60px_-30px_rgba(99,53,133,0.5)]">
+          <p className="mb-1 text-sm font-semibold text-gray-500">Core Web Vitals</p>
+          <p className="mb-4 flex items-center justify-center gap-2.5 text-3xl font-black tracking-tight">
+            <span className="grid h-7 w-7 place-items-center rounded-full bg-[#1f9d48] text-white">
+              <Check size={16} strokeWidth={3.5} />
+            </span>
+            Passed
+          </p>
+          <p className="flex justify-center gap-2 text-xs font-bold">
+            {['Loads fast', 'Responds fast', 'Stays steady'].map((v) => (
+              <span key={v} className="rounded-full bg-[#e7f6ec] px-2.5 py-1 text-[#157a35]">{v}</span>
+            ))}
+          </p>
+        </div>
       </div>
-      <div className="p-5 space-y-0 divide-y divide-gray-100 dark:divide-white/[0.04]">
-        {items.map((item, i) => {
-          const visible = !scanning && !auditRun ? true : scanIdx > i || auditRun;
-          const isActive = scanning && scanIdx === i;
-          return (
-            <div key={i} className={`flex items-center justify-between py-4 first:pt-0 last:pb-0 transition-all duration-500 ${visible ? 'opacity-100' : 'opacity-30'}`}>
-              <div>
-                <p className="text-black dark:text-white text-sm font-bold">{item.name}</p>
-                <p className="text-black/30 dark:text-white/20 text-[11px]">{item.sub}</p>
-              </div>
-              {isActive ? (
-                <div className="w-5 h-5 rounded-full border-2 border-vare-purple border-t-transparent animate-spin" />
-              ) : (
-                <span className={`px-3 py-1 rounded-full text-[10px] font-bold ${item.bc}`}>{item.badge}</span>
-              )}
-            </div>
-          );
-        })}
+      {chips.map((c) => (
+        <span
+          key={c.label}
+          aria-hidden
+          className={`absolute ${c.pos} flex items-center gap-2 rounded-full bg-white py-2 pl-2 pr-4 text-sm font-bold text-[#1a1028] shadow-[0_14px_30px_-14px_rgba(99,53,133,0.55)]`}
+        >
+          <span className="grid h-7 w-7 place-items-center rounded-full bg-vare-purple text-white">{c.icon}</span>
+          {c.label}
+        </span>
+      ))}
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Wireframes: default layout versus the one we build                  */
+/* ------------------------------------------------------------------ */
+
+const bar = 'block h-2 rounded-full';
+
+function Frame({ label, ours = false, children }: { label: string; ours?: boolean; children: ReactNode }) {
+  return (
+    <div className="flex-1">
+      <p className={ours ? 'mb-3 text-sm font-bold text-vare-purple dark:text-vare-purple-light' : 'mb-3 text-sm font-bold text-gray-500 dark:text-white/50'}>
+        {label}
+      </p>
+      <div
+        className={
+          ours
+            ? 'h-[340px] overflow-hidden rounded-2xl border-2 border-vare-purple/60 bg-white p-4'
+            : 'h-[340px] overflow-hidden rounded-2xl border border-gray-200 bg-gray-50 p-4'
+        }
+      >
+        {children}
       </div>
     </div>
   );
 }
 
-function PluginCleanupDemo() {
-  const [cleaned, setCleaned] = useState<Set<number>>(new Set());
-  const [cleaning, setCleaning] = useState<number | null>(null);
-
-  const cleanPlugin = (idx: number) => {
-    if (cleaning !== null || cleaned.has(idx)) return;
-    setCleaning(idx);
-    setTimeout(() => {
-      setCleaned(prev => new Set(prev).add(idx));
-      setCleaning(null);
-    }, 1200);
-  };
-
-  const resetAll = () => { setCleaned(new Set()); setCleaning(null); };
-
-  const removable = pluginList.filter(p => p.status !== 'keep');
-  const allCleaned = removable.every((_, i) => cleaned.has(pluginList.indexOf(removable[i])));
-  const savedMB = pluginList.filter((p, i) => cleaned.has(i) && p.status !== 'keep').reduce((sum, p) => sum + parseFloat(p.size), 0);
-
+function Tag({ children }: { children: ReactNode }) {
   return (
-    <div className="rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02] overflow-hidden">
-      <div className="flex items-center justify-between px-6 py-4 border-b border-gray-200 dark:border-white/[0.06] bg-gray-100/50 dark:bg-white/[0.02]">
-        <div className="flex items-center gap-3"><Package className="w-4 h-4 text-vare-purple" /><span className="text-sm font-bold text-black dark:text-white">Live Plugin Cleanup</span></div>
-        <div className="flex items-center gap-3">
-          <span className="text-xs text-black dark:text-white">{cleaned.size} cleaned · {savedMB.toFixed(1)} MB saved</span>
-          {cleaned.size > 0 && <button onClick={resetAll} className="text-[10px] text-vare-purple font-bold hover:underline">Reset</button>}
+    <span className="mb-1.5 inline-block rounded bg-vare-purple px-1.5 py-0.5 text-[9px] font-bold leading-none text-white">{children}</span>
+  );
+}
+
+function CategoryWireframes() {
+  const tiles = [0, 1, 2, 3, 4, 5];
+  return (
+    <div aria-hidden className="flex gap-4 sm:gap-6">
+      <Frame label="Default layout">
+        <span className={`${bar} mb-5 w-1/2 bg-gray-300`} />
+        <div className="grid grid-cols-3 gap-2.5">
+          {tiles.map((i) => (
+            <span key={i}>
+              <span className="mb-2 block aspect-square rounded-lg bg-gray-200" />
+              <span className={`${bar} w-3/4 bg-gray-200`} />
+            </span>
+          ))}
         </div>
-      </div>
-      <div className="p-5 space-y-3">
-        {pluginList.map((plugin, i) => {
-          const isClean = cleaned.has(i);
-          const isActive = cleaning === i;
-          const actionable = plugin.status !== 'keep';
-          return (
-            <div key={i} onClick={() => actionable && cleanPlugin(i)} className={`rounded-xl border p-4 transition-all duration-500 ${isClean ? 'border-emerald-500/20 bg-emerald-500/5 dark:bg-emerald-500/10' : isActive ? 'border-vare-purple/30 bg-vare-purple/5' : actionable ? 'border-gray-200 dark:border-white/[0.06] bg-white dark:bg-white/[0.02] cursor-pointer hover:border-red-400/30' : 'border-gray-100 dark:border-white/[0.04] bg-gray-50/50 dark:bg-white/[0.01]'}`}>
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${isClean ? 'bg-emerald-500/10' : plugin.status === 'keep' ? 'bg-gray-100 dark:bg-white/[0.04]' : 'bg-red-500/10'}`}>
-                    {isActive ? <div className="w-4 h-4 rounded-full border-2 border-vare-purple border-t-transparent animate-spin" /> : isClean ? <CheckCircle className="w-4 h-4 text-emerald-500" /> : plugin.status === 'keep' ? <CheckCircle className="w-4 h-4 text-emerald-500/50" /> : plugin.status === 'remove' ? <Trash2 className="w-4 h-4 text-red-400" /> : <RefreshCw className="w-4 h-4 text-amber-400" />}
-                  </div>
-                  <div>
-                    <p className={`text-sm font-bold ${isClean ? 'text-black/50 dark:text-white/50 line-through' : 'text-black dark:text-white'}`}>{plugin.name}</p>
-                    <p className="text-[10px] text-black dark:text-white">{plugin.size}{plugin.reason ? ` · ${plugin.reason}` : ''}</p>
-                  </div>
-                </div>
-                {!isClean && !isActive && actionable && (
-                  <span className={`px-2.5 py-1 rounded-full text-[9px] font-bold ${plugin.status === 'remove' ? 'bg-red-500/10 text-red-400' : 'bg-amber-500/10 text-amber-400'}`}>
-                    {plugin.status === 'remove' ? 'Remove' : 'Replace'}
-                  </span>
-                )}
-                {plugin.status === 'keep' && <span className="px-2.5 py-1 rounded-full text-[9px] font-bold bg-emerald-500/10 text-emerald-500">Keep</span>}
-                {isClean && <span className="text-[10px] text-emerald-500 font-bold">Done ✓</span>}
-              </div>
-            </div>
-          );
-        })}
-        {allCleaned && (
-          <div className="mt-4 p-5 rounded-xl bg-gradient-to-r from-vare-purple/5 to-vare-pink/5 dark:from-vare-purple/10 dark:to-vare-pink/10 border border-vare-purple/15 text-center">
-            <p className="text-black dark:text-white font-bold text-sm mb-1">Plugin stack cleaned - {savedMB.toFixed(1)} MB removed</p>
-            <p className="text-black/60 dark:text-white/55 text-xs mb-4">From 47 plugins down to 12 · Load time: 4.1s → 1.3s</p>
-            <Link href="/contact" className="inline-flex px-6 py-2.5 bg-gradient-to-r from-vare-purple to-vare-pink text-white text-xs font-bold rounded-full hover:shadow-lg transition-all">Get This for Your Store - Free Audit</Link>
-          </div>
-        )}
-      </div>
+        <span className="mt-6 flex justify-center gap-1.5">
+          <span className="h-2 w-2 rounded-full bg-gray-300" />
+          <span className="h-2 w-2 rounded-full bg-gray-200" />
+          <span className="h-2 w-2 rounded-full bg-gray-200" />
+        </span>
+      </Frame>
+      <Frame label="What we build" ours>
+        <span className={`${bar} mb-2 w-1/2 bg-gray-800`} />
+        <Tag>Intro copy</Tag>
+        <span className={`${bar} mb-1.5 w-full bg-vare-purple/25`} />
+        <span className={`${bar} mb-3 w-4/5 bg-vare-purple/25`} />
+        <Tag>Clean filters</Tag>
+        <span className="mb-3 flex gap-1.5">
+          <span className="h-4 w-10 rounded-full bg-gray-200" />
+          <span className="h-4 w-12 rounded-full bg-gray-200" />
+          <span className="h-4 w-9 rounded-full bg-gray-200" />
+        </span>
+        <div className="mb-3 grid grid-cols-3 gap-2">
+          {[0, 1, 2].map((i) => (
+            <span key={i}>
+              <span className="mb-1.5 block aspect-[4/3] rounded-md bg-gray-200" />
+              <span className={`${bar} mb-1 w-3/4 bg-gray-300`} />
+              <span className={`${bar} w-1/2 bg-vare-pink/50`} />
+            </span>
+          ))}
+        </div>
+        <Tag>FAQ with schema</Tag>
+        <span className="mb-1.5 flex items-center justify-between rounded bg-gray-100 px-2 py-1.5">
+          <span className={`${bar} w-2/3 bg-gray-300`} />
+          <Plus size={10} className="text-gray-400" />
+        </span>
+        <span className="flex items-center justify-between rounded bg-gray-100 px-2 py-1.5">
+          <span className={`${bar} w-1/2 bg-gray-300`} />
+          <Plus size={10} className="text-gray-400" />
+        </span>
+      </Frame>
     </div>
   );
 }
 
-export default function WooCommerceLayout({ service }: { service: ServiceData }) {
-  const [openFaq, setOpenFaq] = useState<number | null>(null);
-  const sectionRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (!sectionRef.current) return;
-    const ctx = gsap.context(() => {
-      gsap.utils.toArray<HTMLElement>('.wc-fade').forEach((el) => {
-        gsap.fromTo(el, { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 85%' } });
-      });
-    }, sectionRef.current);
-    return () => ctx.revert();
-  }, []);
-
+function BlogWireframes() {
   return (
-    <div ref={sectionRef} className="bg-white dark:bg-[#0a0e1a]">
+    <div aria-hidden className="flex gap-4 sm:gap-6">
+      <Frame label="Default layout">
+        <span className={`${bar} mb-2 w-3/4 bg-gray-300`} />
+        <span className={`${bar} mb-6 w-1/4 bg-gray-200`} />
+        {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => (
+          <span key={i} className={`${bar} mb-2.5 bg-gray-200 ${i % 4 === 3 ? 'w-2/3' : 'w-full'}`} />
+        ))}
+      </Frame>
+      <Frame label="What we build" ours>
+        <span className={`${bar} mb-2.5 w-3/4 bg-gray-800`} />
+        <span className="mb-3 flex items-center gap-2">
+          <span className="h-4 w-4 rounded-full bg-vare-purple/40" />
+          <span className={`${bar} w-1/3 bg-gray-300`} />
+        </span>
+        <Tag>Short answer</Tag>
+        <span className="mb-3 block rounded-lg bg-vare-purple/10 p-2.5">
+          <span className={`${bar} mb-1.5 w-full bg-vare-purple/30`} />
+          <span className={`${bar} w-3/5 bg-vare-purple/30`} />
+        </span>
+        <Tag>Contents</Tag>
+        <span className={`${bar} mb-1.5 w-2/5 bg-gray-300`} />
+        <span className={`${bar} mb-3 w-1/3 bg-gray-300`} />
+        <span className={`${bar} mb-2 w-full bg-gray-200`} />
+        <span className={`${bar} mb-3 w-4/5 bg-gray-200`} />
+        <Tag>Product link</Tag>
+        <span className="flex items-center gap-2.5 rounded-lg border border-gray-200 p-2">
+          <span className="h-8 w-8 shrink-0 rounded-md bg-gray-200" />
+          <span className="flex-1">
+            <span className={`${bar} mb-1.5 w-3/4 bg-gray-300`} />
+            <span className={`${bar} w-1/3 bg-vare-pink/50`} />
+          </span>
+        </span>
+      </Frame>
+    </div>
+  );
+}
 
-      {/* ─── Hero ─── */}
-      <section className="relative pt-40 pb-28 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-b from-white via-gray-50 to-white dark:from-[#0a0e1a] dark:via-[#0d1225] dark:to-[#0a0e1a]" />
-        <div className="absolute top-1/4 left-1/6 w-[600px] h-[600px] bg-vare-purple/[0.04] dark:bg-vare-purple/[0.05] rounded-full blur-[150px]" />
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-            <div>
-              <nav className="wc-fade flex items-center gap-2 text-[13px] text-black/60 dark:text-white/60 mb-4">
-                <Link href="/services" className="hover:text-vare-purple transition-colors">Services</Link><span>/</span>
-                <span>eCommerce Development</span><span>/</span>
-                <span className="text-black dark:text-white">WooCommerce</span>
-              </nav>
-              <div className="wc-fade mb-8">
-                <span className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em]">
-                  <span className="w-2 h-2 rounded-full bg-vare-purple animate-pulse" />
-                  <span className="text-black dark:text-white">WooCommerce Development Agency</span>
-                  <span className="text-black/20 dark:text-white/20 mx-1">&middot;</span>
-                  <span className="text-black dark:text-white">Dallas, TX</span>
-                  <span className="text-black/20 dark:text-white/20 mx-1">&middot;</span>
-                  <span className="text-black dark:text-white">2026</span>
+/* ------------------------------------------------------------------ */
+/* Data                                                                */
+/* ------------------------------------------------------------------ */
+
+const services: { icon: ReactNode; title: string; body: string }[] = [
+  {
+    icon: <Store size={22} aria-hidden />,
+    title: 'WooCommerce store development',
+    body: 'A new store on WordPress, from hosting and theme to products, payments and launch.',
+  },
+  {
+    icon: <Paintbrush size={22} aria-hidden />,
+    title: 'Theme and layout customization',
+    body: 'Category, product and blog templates rebuilt around how people shop and search.',
+  },
+  {
+    icon: <Gauge size={22} aria-hidden />,
+    title: 'WooCommerce speed optimization',
+    body: 'Hosting, caching, images and plugins tuned until the store passes Core Web Vitals.',
+  },
+  {
+    icon: <CodeXml size={22} aria-hidden />,
+    title: 'Custom WooCommerce development',
+    body: 'Subscriptions, bookings, wholesale pricing and other features a plugin can’t handle cleanly.',
+  },
+  {
+    icon: <ArrowLeftRight size={22} aria-hidden />,
+    title: 'WooCommerce migration',
+    body: 'A move from Shopify, Wix or Squarespace with products, customers and redirects intact.',
+  },
+  {
+    icon: <ShieldCheck size={22} aria-hidden />,
+    title: 'Maintenance and security',
+    body: 'Updates, backups and security checks every month, so nothing breaks quietly.',
+  },
+];
+
+const speedSteps: { icon: ReactNode; name: string; problem: string; fix: string }[] = [
+  {
+    icon: <Server size={22} aria-hidden />,
+    name: 'Hosting',
+    problem: 'Cheap shared plans put hundreds of sites on one server, so every page waits on a slow first response.',
+    fix: 'We test the server first. If the host is the limit, we move the store to hosting sized for WooCommerce on a current PHP version.',
+  },
+  {
+    icon: <Zap size={22} aria-hidden />,
+    name: 'Caching',
+    problem: 'Without caching, WordPress rebuilds every page from the database for every visitor.',
+    fix: 'Page caching for home, category and product pages, with cart, checkout and account left out so they stay correct. Object caching and a CDN on top.',
+  },
+  {
+    icon: <ImageIcon size={22} aria-hidden />,
+    name: 'Images and scripts',
+    problem: 'Oversized photos and scripts from every plugin load on every page, needed or not.',
+    fix: 'Images converted to WebP, resized and lazy-loaded. Scripts deferred and loaded only on the pages that use them.',
+  },
+  {
+    icon: <Database size={22} aria-hidden />,
+    name: 'Plugins and database',
+    problem: 'Stores collect plugins for years. Each one adds code, queries and clutter in the database.',
+    fix: 'We cut the list to the 10 to 15 that earn their place, clean the database and turn on High-Performance Order Storage.',
+  },
+];
+
+const categoryPoints = [
+  'Intro copy above the grid that says what the category is and who it’s for',
+  'Filters that don’t create thousands of duplicate URLs',
+  'Product cards with price, stock and review stars backed by schema',
+  'A short buying guide and FAQ below the grid, with FAQ schema',
+  'Links to related categories and guides',
+];
+
+const blogPoints = [
+  'A short answer at the top of every post, where AI engines look first',
+  'A table of contents with jump links',
+  'The author’s name and a last-updated date',
+  'Product and category links inside the post',
+  'An FAQ block with schema, and related posts by topic',
+];
+
+const stores: { name: string; slug: string; place: string; img: string; alt: string; line: string; facts: [string, string][] }[] = [
+  {
+    name: 'Honey Lane Farms',
+    slug: 'woocommerce-honey-lane-farms',
+    place: 'Louisville, KY',
+    img: pf('woocommerce-honey-lane-farms/home-desktop.webp', 1400),
+    alt: 'Honey Lane Farms WooCommerce store home page',
+    line: 'A family farm’s store that passes Core Web Vitals on shared hosting, with LiteSpeed Cache doing the work.',
+    facts: [
+      ['41', 'products'],
+      ['14', 'categories'],
+      ['3/3', 'Core Web Vitals'],
+    ],
+  },
+  {
+    name: 'Honey Bee Soap Co',
+    slug: 'woocommerce-honey-bee-soap-co',
+    place: 'Soap and candles',
+    img: pf('woocommerce-honey-bee-soap-co/home-desktop.webp', 1000),
+    alt: 'Honey Bee Soap Co WooCommerce store home page',
+    line: 'Built from scratch with Rank Math schema, WebP images, and page and browser caching.',
+    facts: [
+      ['40+', 'products'],
+      ['3/3', 'Core Web Vitals'],
+    ],
+  },
+  {
+    name: 'It’s About Time Boutique',
+    slug: 'woocommerce-its-about-time-boutique',
+    place: 'Cartersville, GA',
+    img: pf('woocommerce-its-about-time-boutique/luminox-category.webp', 1000),
+    alt: 'Luminox category page on the It’s About Time Boutique WooCommerce store',
+    line: 'Brand and product-type category pages with intro copy, plus tracking for calls, leads and purchases.',
+    facts: [
+      ['40+', 'products'],
+      ['3/3', 'Core Web Vitals'],
+    ],
+  },
+];
+
+// Confirm every figure, limit and inclusion here before publishing.
+const planRows = [
+  'Best for',
+  'Products',
+  'SEO-optimized category pages',
+  'Custom layouts',
+  'Speed setup',
+  'Hosting',
+  'Plugins set up',
+  'Migration with redirects',
+  'Custom features',
+  'Revisions',
+  'Support after launch',
+];
+
+const plans: { name: string; price: string; time: string; cta: string; featured?: boolean; cells: string[] }[] = [
+  {
+    name: 'Store Tune-Up',
+    price: '$499',
+    time: 'Done in 15 days',
+    cta: 'Book a tune-up',
+    cells: [
+      'A live store that is slow or untidy',
+      'Up to 500 optimized',
+      'Up to 50',
+      'Category page layout',
+      'Caching, images, plugin audit',
+      'Review and advice',
+      'Clean-up of what’s there',
+      'Not included',
+      'Not included',
+      '1 round',
+      '14 days',
+    ],
+  },
+  {
+    name: 'Full Store',
+    price: '$999',
+    time: 'Live in 6 to 8 weeks',
+    cta: 'Start my store',
+    featured: true,
+    cells: [
+      'A new store or a rebuild',
+      'Up to 1,000 uploaded',
+      'Up to 100',
+      'Category and blog layouts',
+      'Caching, images, lean plugin list',
+      'Setup on your host',
+      'Up to 10',
+      'Add for $699',
+      'Add from $149 each',
+      '2 rounds',
+      '30 days',
+    ],
+  },
+  {
+    name: 'Custom Store',
+    price: 'Up to $2,000',
+    time: 'Live in 8 to 12 weeks',
+    cta: 'Request a quote',
+    cells: [
+      'A bigger catalog, a platform move or custom features',
+      'Up to 3,000 uploaded',
+      'Up to 250',
+      'Category, product and blog layouts',
+      'Plus object caching and a CDN',
+      'Setup or move to a new host',
+      'Up to 15',
+      'Included',
+      'Up to 5, such as subscriptions or wholesale',
+      '3 rounds',
+      '60 days',
+    ],
+  },
+];
+
+const singleJobs: [string, string, string][] = [
+  ['Bug or plugin conflict fix', 'One issue found and fixed', '$99'],
+  ['Plugin setup', 'One plugin installed, configured and tested', '$99'],
+  ['Hosting migration', 'Your store moved to a new host and tested', '$149'],
+  ['Custom category page layout', 'Intro, filters, FAQ and schema on one template', '$199'],
+  ['Custom blog layout', 'Short answer, contents, author and product links', '$199'],
+  ['Product page redesign', 'One template with reviews, FAQs and add-ons', '$299'],
+  ['WooCommerce speed optimization', 'Caching, images, scripts and database clean-up', '$349'],
+  ['Migration to WooCommerce', 'Up to 500 products, with redirects', '$699'],
+  ['Monthly care plan', 'Updates, backups, security and up to 5 hours of fixes', '$199 a month'],
+  ['Extra developer time', 'For anything outside a package', '$40 an hour'],
+];
+
+const runningCosts: [string, string][] = [
+  ['WooCommerce and WordPress', 'Free'],
+  ['Hosting', '$25 to $350 a month for most stores, by WooCommerce’s own estimate. Small catalogs can run well on less.'],
+  ['Domain', 'About $10 to $20 a year'],
+  ['Paid extensions', '$29 to $299 a year each, only if you need them'],
+  ['Card processing', 'About 2.9% plus 30 cents per sale with WooPayments'],
+];
+
+const blogCards: { href: string; title: string; topic: string; img: string; alt: string }[] = [
+  {
+    href: '/blogs/why-your-woocommerce-store-is-so-slow',
+    title: 'Why Your WooCommerce Store is So Slow',
+    topic: 'Speed',
+    img: cld('v1792549560/vareweb/featured/2026/10/e1738f3c-eee5-4deb-a6cd-1cd2ec6c2634.webp', 1000),
+    alt: 'Why a WooCommerce store is slow',
+  },
+  {
+    href: '/blogs/woocommerce-seo-checklist',
+    title: 'The Ultimate WooCommerce SEO Checklist',
+    topic: 'SEO',
+    img: cld('v1792031283/vareweb/featured/2026/10/420d6183-427f-4518-ac3f-a45061f99c6e.webp', 1000),
+    alt: 'WooCommerce SEO checklist',
+  },
+  {
+    href: '/blogs/the-best-woocommerce-product-page-layout-for-high-conversions',
+    title: 'The Best WooCommerce Product Page Layout for High Conversions',
+    topic: 'Product pages',
+    img: cld('v1792733575/vareweb/featured/2026/10/0a2e8772-59fc-4718-b0de-34959397d40c.webp', 1000),
+    alt: 'WooCommerce product page layout',
+  },
+];
+
+const moreGuides: [string, string][] = [
+  ['/blogs/the-13-best-woocommerce-plugins', 'The best WooCommerce plugins'],
+  ['/blogs/woocommerce-security-checklist', 'WooCommerce security checklist'],
+  ['/blogs/shopify-vs-woocommerce', 'Shopify vs WooCommerce'],
+  ['/blogs/how-to-migrate-your-website-without-losing-seo-rankings', 'Migrating without losing rankings'],
+];
+
+const relatedServices: [string, string][] = [
+  ['/services/ecommerce-development', 'Ecommerce development'],
+  ['/services/shopify-development', 'Shopify development'],
+  ['/services/ecommerce-seo', 'Ecommerce SEO'],
+  ['/services/search-engine-optimization', 'SEO services'],
+];
+
+/* ------------------------------------------------------------------ */
+/* Page                                                                */
+/* ------------------------------------------------------------------ */
+
+export default function WooCommerceLayout(_props: { service?: unknown }) {
+  return (
+    <div className="bg-white text-black dark:bg-[#0a0612] dark:text-white">
+      <style dangerouslySetInnerHTML={{ __html: pageCss }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+
+      {/* ================= HERO: headline left, speed gauge right ================= */}
+      <section className="pt-32 pb-16 sm:pb-20">
+        <div className="mx-auto grid max-w-7xl items-stretch gap-10 px-6 lg:grid-cols-2 lg:gap-14">
+          <div className="flex flex-col justify-center py-4">
+            <nav aria-label="Breadcrumb" className="mb-8 text-sm text-gray-500 dark:text-white/45">
+              <Link href="/" className="hover:text-vare-purple">Home</Link>
+              <span className="mx-2">/</span>
+              <Link href="/services" className="hover:text-vare-purple">Services</Link>
+              <span className="mx-2">/</span>
+              <span className="text-gray-800 dark:text-white/75">WooCommerce development</span>
+            </nav>
+            <h1 className="mb-7">
+              <span className="mb-5 block text-xl font-extrabold tracking-tight text-vare-purple sm:text-2xl dark:text-vare-purple-light">
+                WooCommerce development services
+              </span>
+              <span className="block text-[clamp(2.8rem,5.6vw,4.6rem)] font-black leading-[0.98] tracking-[-0.04em]">
+                Stores that load fast and{' '}
+                <span className="whitespace-nowrap bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light bg-clip-text text-transparent">
+                  get found.
                 </span>
-              </div>
-              <h1 className="wc-fade text-[clamp(2rem,4vw,3rem)] font-black text-black dark:text-white leading-[1.08] mb-8">
-                WooCommerce Website Development Services <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light">Built Without the Bloat That Usually Ships With Them</span>
-              </h1>
-              <p className="wc-fade text-black dark:text-white/45 text-lg leading-[1.75] mb-10 max-w-[520px]">
-                VareWeb is a WooCommerce development agency in Texas delivering custom WooCommerce development services for stores that need the content-and-commerce flexibility WordPress does better than Shopify - without the slow, conflict-prone plugin stack most agencies hand over at launch and leave for you to figure out.
+              </span>
+            </h1>
+            <p className="mb-9 max-w-xl text-xl leading-[1.65] text-gray-700 dark:text-white/65">
+              We’re a WooCommerce development agency that builds, fixes and speeds up stores. That means the right
+              hosting and caching, a lean plugin list, and category and blog pages rebuilt so Google and AI engines
+              can read them.
+            </p>
+            <div className="mb-10 flex flex-wrap items-center gap-x-5 gap-y-4">
+              <PrimaryButton href="/contact">Get a free WooCommerce audit</PrimaryButton>
+              <GhostButton href="#cost">See packages</GhostButton>
+            </div>
+            <dl className="flex flex-wrap gap-x-10 gap-y-5 border-t border-gray-200 pt-8 dark:border-white/15">
+              {[
+                ['$499', 'store tune-up'],
+                ['$999', 'full WooCommerce store'],
+                ['15 days', 'for a tune-up'],
+              ].map(([n, l]) => (
+                <div key={l}>
+                  <dt className="sr-only">{l}</dt>
+                  <dd>
+                    <span className="block text-2xl font-black tracking-tight">{n}</span>
+                    <span className="mt-0.5 block text-sm text-gray-600 dark:text-white/55">{l}</span>
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          <SpeedPanel />
+        </div>
+      </section>
+
+      {/* ================= WHAT'S INCLUDED: ruled grid ================= */}
+      <section className="border-t border-gray-200 py-20 sm:py-24 dark:border-white/10">
+        <div className="mx-auto max-w-6xl px-6">
+          <div className="mb-14 grid gap-8 lg:grid-cols-2 lg:gap-16">
+            <H2 id="what-it-is">What do WooCommerce development services include?</H2>
+            <div>
+              <p className="mb-4 text-xl leading-[1.65] text-gray-800 dark:text-white/75">
+                WooCommerce development services cover building, customizing, speeding up and maintaining an online
+                store that runs on WordPress and WooCommerce. As a WooCommerce development agency, we handle all six
+                of these in-house.
               </p>
-              <div className="wc-fade flex flex-wrap gap-4 mb-14">
-                <Link href="/contact" className="px-8 py-4 bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light text-white font-bold text-sm rounded-full hover:shadow-[0_10px_40px_rgba(99,53,133,0.35)] transition-all hover:-translate-y-0.5">Get a Free WooCommerce Audit</Link>
-                <Link href="/portfolio" className="px-8 py-4 bg-gradient-to-r from-vare-purple to-vare-pink text-white font-bold text-sm rounded-full hover:opacity-90 hover:shadow-lg hover:shadow-vare-purple/30 transition-all duration-300">See Our Work</Link>
-              </div>
-              <div className="wc-fade flex flex-wrap items-end gap-8 sm:gap-12">
-                {[{v:'80+',l:'WooCommerce stores built'},{v:'<1.5s',l:'Avg. page load time'},{v:'-60%',l:'Avg. plugin count reduction'}].map((s,i) => (
-                  <div key={i}><div className="text-[1.4rem] md:text-[2rem] font-black text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light leading-none">{s.v}</div><div className="text-black/60 dark:text-white/55 text-xs mt-1.5">{s.l}</div></div>
-                ))}
-              </div>
+              <p className="text-lg leading-[1.7] text-gray-600 dark:text-white/55">
+                It’s one part of our <A href="/services/ecommerce-development">ecommerce development services</A>. If
+                you’d rather not manage hosting and updates, look at{' '}
+                <A href="/services/shopify-development">Shopify development</A>, or read{' '}
+                <A href="/blogs/shopify-vs-woocommerce">Shopify vs WooCommerce</A> to compare the two.
+              </p>
             </div>
-            <div className="wc-fade"><HeroPluginMockup /></div>
+          </div>
+          <ul className="grid overflow-hidden rounded-3xl border border-gray-200 sm:grid-cols-2 lg:grid-cols-3 dark:border-white/10">
+            {services.map((s) => (
+              <li key={s.title} className="-ml-px -mt-px border-l border-t border-gray-200 p-8 dark:border-white/10">
+                <span className="mb-6 block text-vare-purple dark:text-vare-purple-light">{s.icon}</span>
+                <h3 className="mb-2 text-xl font-extrabold leading-snug">{s.title}</h3>
+                <p className="leading-relaxed text-gray-600 dark:text-white/60">{s.body}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* ================= SPEED: hosting, caching, images, plugins ================= */}
+      <section className="bg-gray-50 py-20 sm:py-24 dark:bg-[#0d1225]/50">
+        <div className="mx-auto max-w-6xl px-6">
+          <div className="mb-14 grid gap-8 lg:grid-cols-2 lg:gap-16">
+            <H2 id="speed">Why is WooCommerce slow, and how do we fix it?</H2>
+            <div>
+              <p className="mb-4 text-xl leading-[1.65] text-gray-800 dark:text-white/75">
+                WooCommerce itself is rarely the problem. A slow store almost always comes down to four things:
+                hosting, caching, images and scripts, and plugins. We fix them in that order, because each one limits
+                the next.
+              </p>
+              <p className="text-lg leading-[1.7] text-gray-600 dark:text-white/55">
+                Our guide on <A href="/blogs/why-your-woocommerce-store-is-so-slow">why a WooCommerce store is slow</A>{' '}
+                shows how to check each one yourself.
+              </p>
+            </div>
+          </div>
+
+          <ol className="grid gap-px overflow-hidden rounded-3xl bg-gray-200 md:grid-cols-2 xl:grid-cols-4 dark:bg-white/10">
+            {speedSteps.map((s, i) => (
+              <li key={s.name} className="bg-white p-8 dark:bg-[#0f0a1c]">
+                <p className="mb-7 flex items-center justify-between">
+                  <span className="grid h-12 w-12 place-items-center rounded-2xl bg-vare-purple/10 text-vare-purple dark:bg-white/10 dark:text-white">
+                    {s.icon}
+                  </span>
+                  <span className="text-sm font-bold text-gray-400 dark:text-white/35">Step {i + 1}</span>
+                </p>
+                <h3 className="mb-4 text-2xl font-black tracking-tight">{s.name}</h3>
+                <p className="mb-5 leading-relaxed text-gray-600 dark:text-white/60">{s.problem}</p>
+                <p className="flex gap-3 border-t border-gray-200 pt-5 font-semibold leading-relaxed dark:border-white/10">
+                  <Check size={18} strokeWidth={3} aria-hidden className="mt-1 shrink-0 text-vare-pink" />
+                  {s.fix}
+                </p>
+              </li>
+            ))}
+          </ol>
+
+          <p className="mt-10 max-w-3xl text-lg leading-[1.7] text-gray-700 dark:text-white/65">
+            Good hosting doesn’t have to be expensive hosting.{' '}
+            <A href="/portfolio/woocommerce-honey-lane-farms">Honey Lane Farms</A> passes Core Web Vitals on a shared
+            plan, because LiteSpeed Cache is set up properly.
+          </p>
+
+          <CtaBar
+            title="Is your WooCommerce store slow?"
+            note="The audit is free and tells you which of the four is holding it back."
+            button="Get a free WooCommerce audit"
+          />
+        </div>
+      </section>
+
+      {/* ================= LAYOUTS: default versus rebuilt ================= */}
+      <section className="py-20 sm:py-24">
+        <div className="mx-auto max-w-6xl px-6">
+          <div className="mb-16 max-w-3xl">
+            <H2 id="layouts" className="mb-6">Why default WooCommerce category and blog pages don’t rank</H2>
+            <p className="text-xl leading-[1.65] text-gray-800 dark:text-white/75">
+              A default WooCommerce category page is a title and a product grid. A default blog post is a wall of
+              text. Neither gives Google or an AI engine anything to quote, so we rebuild both templates.
+            </p>
+          </div>
+
+          <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+            <div>
+              <h3 className="mb-4 text-[1.75rem] font-black leading-tight tracking-tight">Custom WooCommerce category pages</h3>
+              <p className="mb-6 text-lg leading-[1.7] text-gray-600 dark:text-white/60">
+                Category pages are where most product searches land. Ours carry:
+              </p>
+              <ul className="mb-7 space-y-3.5 text-lg">
+                {categoryPoints.map((c) => (
+                  <li key={c} className="flex gap-3.5">
+                    <Check size={19} strokeWidth={3} aria-hidden className="mt-1.5 shrink-0 text-vare-pink" />
+                    {c}
+                  </li>
+                ))}
+              </ul>
+              <p className="leading-[1.7] text-gray-600 dark:text-white/55">
+                See it on <A href="/portfolio/woocommerce-its-about-time-boutique">It’s About Time Boutique</A>, or
+                read <A href="/blogs/how-to-optimize-ecommerce-category-pages-for-seo-in-2026">how to optimize category pages</A>.
+              </p>
+            </div>
+            <CategoryWireframes />
+          </div>
+
+          <div className="mt-20 grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+            <div className="lg:order-2">
+              <h3 className="mb-4 text-[1.75rem] font-black leading-tight tracking-tight">A blog layout built for answers</h3>
+              <p className="mb-6 text-lg leading-[1.7] text-gray-600 dark:text-white/60">
+                WooCommerce’s edge over other platforms is the WordPress blog beside the store. Ours carry:
+              </p>
+              <ul className="mb-7 space-y-3.5 text-lg">
+                {blogPoints.map((c) => (
+                  <li key={c} className="flex gap-3.5">
+                    <Check size={19} strokeWidth={3} aria-hidden className="mt-1.5 shrink-0 text-vare-pink" />
+                    {c}
+                  </li>
+                ))}
+              </ul>
+              <p className="leading-[1.7] text-gray-600 dark:text-white/55">
+                For the full list, see our <A href="/blogs/woocommerce-seo-checklist">WooCommerce SEO checklist</A> and
+                the <A href="/blogs/common-woocommerce-seo-issues-and-how-to-fix-them">SEO issues we fix most often</A>.
+                Ongoing work is covered by our <A href="/services/ecommerce-seo">ecommerce SEO services</A>.
+              </p>
+            </div>
+            <BlogWireframes />
           </div>
         </div>
       </section>
 
-      {/* Platform bar */}
-      <section className="py-5 sm:py-6 border-y border-gray-200 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-0 sm:justify-between">
-          <span className="text-xs font-bold text-black/75 dark:text-white/75 uppercase tracking-[0.15em] flex-shrink-0">Built With</span>
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 sm:gap-x-8 lg:gap-x-10">
-            {['WooCommerce','WordPress','Elementor / Custom Themes','WP Engine / Kinsta','WP CLI'].map(p => (
-              <span key={p} className="text-black/65 dark:text-white/65 text-xs font-bold uppercase tracking-wider">{p}</span>
+      {/* ================= CASE STUDIES: dark bento with bleeding screenshots ================= */}
+      <section id="work" className="relative isolate scroll-mt-24 overflow-hidden bg-[#0a0612] py-20 text-white sm:py-24">
+        <div aria-hidden className="pointer-events-none absolute -left-40 top-0 -z-10 h-[420px] w-[700px] rounded-full bg-vare-purple opacity-40 blur-[140px]" />
+        <div aria-hidden className="pointer-events-none absolute -bottom-40 right-0 -z-10 h-[380px] w-[620px] rounded-full bg-vare-pink opacity-20 blur-[140px]" />
+        <div className="mx-auto max-w-7xl px-6">
+          <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
+            <div className="max-w-2xl">
+              <H2 className="mb-5 text-white">WooCommerce stores we’ve built</H2>
+              <p className="text-xl leading-[1.65] text-white/70">
+                Three stores our WooCommerce development agency built from scratch. All three pass Core Web Vitals.
+              </p>
+            </div>
+            <Link
+              href="/portfolio"
+              className="inline-flex items-center gap-2 rounded-full border border-white/25 px-6 py-3 text-sm font-bold transition-colors hover:bg-white/10"
+            >
+              View all case studies <ArrowUpRight size={16} aria-hidden />
+            </Link>
+          </div>
+
+          <div className="grid gap-6 lg:grid-cols-2">
+            {stores.map((c, i) =>
+              i === 0 ? (
+                <article
+                  key={c.slug}
+                  className="group relative flex flex-col overflow-hidden rounded-[2rem] bg-gradient-to-br from-vare-purple via-[#4a2168] to-[#1d0f2e] ring-1 ring-white/10 lg:row-span-2"
+                >
+                  <div className="p-8 sm:p-10">
+                    <p className="mb-4 w-fit rounded-full bg-white/15 px-3.5 py-1.5 text-xs font-bold">WooCommerce · {c.place}</p>
+                    <h3 className="mb-4 text-4xl font-black leading-[1.05] tracking-tight text-white sm:text-[2.75rem]">
+                      <Link href={`/portfolio/${c.slug}`} className="after:absolute after:inset-0">
+                        {c.name}
+                      </Link>
+                    </h3>
+                    <p className="mb-8 max-w-md text-lg leading-relaxed text-white/75">{c.line}</p>
+                    <dl className="flex flex-wrap gap-x-10 gap-y-4">
+                      {c.facts.map(([n, l]) => (
+                        <div key={l}>
+                          <dt className="sr-only">{l}</dt>
+                          <dd>
+                            <span className="block text-4xl font-black tracking-tight">{n}</span>
+                            <span className="block text-sm text-white/60">{l}</span>
+                          </dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </div>
+                  <div className="mx-8 mt-auto overflow-hidden rounded-t-2xl border border-b-0 border-white/20 shadow-[0_-20px_60px_rgba(0,0,0,0.45)] transition-transform duration-700 group-hover:-translate-y-3 sm:mx-10">
+                    { }
+                    <img src={c.img} alt={c.alt} loading="lazy" width={1400} height={875} className="block aspect-[16/10] w-full object-cover object-top" />
+                  </div>
+                  <span aria-hidden className="absolute right-8 top-8 grid h-12 w-12 place-items-center rounded-full bg-white text-[#0a0612] transition-transform group-hover:rotate-45 sm:right-10 sm:top-10">
+                    <ArrowUpRight size={20} />
+                  </span>
+                </article>
+              ) : (
+                <article
+                  key={c.slug}
+                  className="group relative grid overflow-hidden rounded-[2rem] bg-white/[0.06] ring-1 ring-white/10 sm:grid-cols-[1.05fr_0.95fr]"
+                >
+                  <div className="p-8">
+                    <p className="mb-3 text-xs font-bold text-[#ff8fcf]">WooCommerce · {c.place}</p>
+                    <h3 className="mb-3 text-[1.75rem] font-black leading-tight tracking-tight text-white">
+                      <Link href={`/portfolio/${c.slug}`} className="after:absolute after:inset-0">
+                        {c.name}
+                      </Link>
+                    </h3>
+                    <p className="mb-6 leading-relaxed text-white/70">{c.line}</p>
+                    <dl className="flex gap-8">
+                      {c.facts.map(([n, l]) => (
+                        <div key={l}>
+                          <dt className="sr-only">{l}</dt>
+                          <dd>
+                            <span className="block text-2xl font-black tracking-tight">{n}</span>
+                            <span className="block text-xs text-white/55">{l}</span>
+                          </dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </div>
+                  <div className="ml-8 mt-2 overflow-hidden rounded-tl-2xl border-l border-t border-white/20 shadow-[-20px_-10px_50px_rgba(0,0,0,0.4)] transition-transform duration-700 group-hover:-translate-x-2 group-hover:-translate-y-2 sm:ml-0 sm:mt-10">
+                    { }
+                    <img src={c.img} alt={c.alt} loading="lazy" width={1000} height={644} className="block h-full min-h-[200px] w-full object-cover object-left-top" />
+                  </div>
+                </article>
+              ),
+            )}
+          </div>
+
+          <p className="mt-10 text-lg text-white/70">
+            A bigger build: <A onDark href="/portfolio/woocommerce-jackets-collection">JacketsCollection</A>, 220+
+            products across 15+ categories, live in 8 weeks.
+          </p>
+        </div>
+      </section>
+
+      {/* ================= PRICING: aligned columns + two tables ================= */}
+      <section className="bg-gray-50 py-20 sm:py-24 dark:bg-[#0d1225]/50">
+        <div className="mx-auto max-w-6xl px-6">
+          <div className="mb-14 grid gap-8 lg:grid-cols-2 lg:gap-16">
+            <H2 id="cost">How much does WooCommerce development cost?</H2>
+            <p className="text-xl leading-[1.65] text-gray-800 dark:text-white/75">
+              Our WooCommerce development services have fixed prices: $499 for a tune-up of a live store, $999 for a
+              full store with up to 1,000 products, and up to $2,000 for a custom store. Single fixes start at $99.
+            </p>
+          </div>
+
+          {/* three plans; rows line up across columns on desktop */}
+          <div className="grid gap-6 lg:grid-cols-3 lg:gap-0 lg:overflow-hidden lg:rounded-3xl lg:border lg:border-gray-200 lg:bg-white dark:lg:border-white/10 dark:lg:bg-white/[0.03]">
+            {plans.map((p, pi) => (
+              <article
+                key={p.name}
+                className={`rounded-3xl border border-gray-200 bg-white lg:row-span-[14] lg:grid lg:grid-rows-subgrid lg:rounded-none lg:border-0 lg:bg-transparent dark:border-white/10 dark:bg-white/[0.03] ${pi > 0 ? 'lg:border-l lg:border-gray-200 dark:lg:border-white/10' : ''} ${p.featured ? 'lg:bg-vare-purple/[0.05] dark:lg:bg-white/[0.05]' : ''}`}
+              >
+                <div className="px-7 pt-8 sm:px-8">
+                  <h3 className="mb-5 flex items-center gap-3 text-xl font-extrabold">
+                    {p.name}
+                    {p.featured && (
+                      <span className="rounded-full bg-vare-purple px-2.5 py-0.5 text-[11px] font-bold text-white">New stores</span>
+                    )}
+                  </h3>
+                  <p className="text-[2.6rem] font-black leading-none tracking-[-0.03em]">{p.price}</p>
+                  <p className="mt-2.5 text-gray-600 dark:text-white/55">{p.time}</p>
+                </div>
+                <div className="px-7 pb-2 pt-7 sm:px-8">
+                  <Link
+                    href="/contact"
+                    className={
+                      p.featured
+                        ? 'flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light px-6 py-3.5 text-sm font-bold text-white transition-transform hover:-translate-y-0.5'
+                        : 'flex items-center justify-center gap-2 rounded-full border border-gray-300 px-6 py-3.5 text-sm font-bold transition-colors hover:border-vare-purple hover:text-vare-purple dark:border-white/20 dark:hover:bg-white/10 dark:hover:text-white'
+                    }
+                  >
+                    {p.cta} <ArrowRight size={15} aria-hidden />
+                  </Link>
+                </div>
+                <dl className="contents">
+                  {planRows.map((label, ri) => (
+                    <div key={label} className={`mx-7 border-t border-gray-200 py-4 sm:mx-8 dark:border-white/10 ${ri === 0 ? 'mt-6' : ''}`}>
+                      <dt className="mb-1 text-sm font-semibold text-gray-500 dark:text-white/45">{label}</dt>
+                      <dd className={p.cells[ri] === 'Not included' ? 'text-gray-400 dark:text-white/35' : 'font-semibold leading-snug'}>
+                        {p.cells[ri]}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+                <div className="h-4" />
+              </article>
             ))}
           </div>
+          <p className="mt-6 text-gray-600 dark:text-white/55">
+            Bigger than this? Marketplaces, custom plugins and catalogs over 3,000 products are quoted separately.{' '}
+            <A href="/contact">Tell us what you need</A>.
+          </p>
+
+          {/* single jobs */}
+          <div className="mt-20 grid gap-10 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16">
+            <div>
+              <h3 className="mb-5 text-3xl font-black tracking-tight md:text-[2.1rem]">Only need one thing done?</h3>
+              <p className="text-lg leading-[1.7] text-gray-700 dark:text-white/65">
+                Single WooCommerce jobs have fixed prices too, and most are finished in 2 to 3 days.
+              </p>
+            </div>
+            <div className="min-w-0 overflow-hidden rounded-3xl border border-gray-200 bg-white dark:border-white/10 dark:bg-white/[0.03]">
+              <table className="w-full table-fixed text-left">
+                <caption className="sr-only">Fixed prices for single WooCommerce jobs</caption>
+                <colgroup>
+                  <col />
+                  <col className="w-[7.5rem] sm:w-52" />
+                </colgroup>
+                <thead className="sr-only">
+                  <tr>
+                    <th scope="col">Job</th>
+                    <th scope="col" className="w-[7.5rem] sm:w-52">Price</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {singleJobs.map(([job, note, price], i) => (
+                    <tr key={job} className={i > 0 ? 'border-t border-gray-200 dark:border-white/10' : ''}>
+                      <th scope="row" className="px-5 py-5 font-normal sm:px-7">
+                        <span className="block text-lg font-extrabold leading-snug">{job}</span>
+                        <span className="block text-gray-600 dark:text-white/55">{note}</span>
+                      </th>
+                      <td className="w-[7.5rem] px-5 py-5 text-right text-lg font-black leading-tight tracking-tight text-vare-purple sm:w-44 sm:px-7 sm:text-xl dark:text-vare-purple-light">
+                        {price}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          {/* running costs */}
+          <div className="mt-20 grid gap-10 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16">
+            <div>
+              <h3 className="mb-5 text-3xl font-black tracking-tight md:text-[2.1rem]">What a WooCommerce store costs to run</h3>
+              <p className="text-lg leading-[1.7] text-gray-700 dark:text-white/65">
+                These go to your host and other providers, not to us. Our prices also leave out product photography
+                and writing product descriptions from scratch. You send product details in a spreadsheet and we
+                upload them.
+              </p>
+            </div>
+            <div className="min-w-0 overflow-hidden rounded-3xl border border-gray-200 bg-white dark:border-white/10 dark:bg-white/[0.03]">
+              <table className="w-full table-fixed text-left">
+                <caption className="sr-only">Typical running costs of a WooCommerce store</caption>
+                <colgroup>
+                  <col className="w-[40%]" />
+                  <col />
+                </colgroup>
+                <thead className="sr-only">
+                  <tr>
+                    <th scope="col" className="w-[40%]">Item</th>
+                    <th scope="col">Typical cost</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {runningCosts.map(([item, cost], i) => (
+                    <tr key={item} className={`align-top ${i > 0 ? 'border-t border-gray-200 dark:border-white/10' : ''}`}>
+                      <th scope="row" className="w-[40%] px-5 py-5 text-base font-extrabold leading-snug sm:px-7 sm:text-lg">{item}</th>
+                      <td className="px-5 py-5 text-base leading-relaxed text-gray-700 sm:px-7 sm:text-lg dark:text-white/65">{cost}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* ─── Interactive: Plugin Cleanup ─── */}
-      <section className="py-24 sm:py-28 bg-white dark:bg-[#0a0e1a]">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="wc-fade text-center mb-12">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
-              <span className="w-2 h-2 rounded-full bg-vare-pink" /><span className="text-vare-pink">Interactive Demo</span>
-            </span>
-            <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">
-              Clean a Real Plugin Stack <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">in Real Time</span>
+      {/* ================= BLOG ================= */}
+      <section className="py-20 sm:py-24">
+        <div className="mx-auto max-w-6xl px-6">
+          <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
+            <H2 id="guides">WooCommerce guides from our team</H2>
+            <Link
+              href="/blogs"
+              className="inline-flex items-center gap-2 rounded-full border border-gray-300 px-6 py-3 text-sm font-bold transition-colors hover:border-vare-purple hover:text-vare-purple dark:border-white/20"
+            >
+              View all articles <ArrowUpRight size={16} aria-hidden />
+            </Link>
+          </div>
+          <div className="-mx-6 flex snap-x snap-mandatory gap-5 overflow-x-auto px-6 pb-4 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-3 md:gap-8 md:overflow-visible md:px-0 md:pb-0">
+            {blogCards.map((b) => (
+              <article key={b.href} className="group relative w-[84%] shrink-0 snap-center md:w-auto">
+                <div className="mb-6 aspect-[1200/630] overflow-hidden rounded-2xl border border-gray-200 bg-[#e9e2f3] dark:border-white/10">
+                  { }
+                  <img src={b.img} alt={b.alt} loading="lazy" width={1000} height={525} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
+                </div>
+                <p className="mb-2.5 text-sm font-bold text-vare-pink">{b.topic}</p>
+                <h3 className="text-[1.35rem] font-extrabold leading-snug tracking-tight transition-colors group-hover:text-vare-purple dark:group-hover:text-vare-purple-light">
+                  <Link href={b.href} className="after:absolute after:inset-0">
+                    {b.title}
+                  </Link>
+                </h3>
+              </article>
+            ))}
+          </div>
+          <p className="mt-12 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-gray-200 pt-8 dark:border-white/10">
+            <span className="font-extrabold">More reading:</span>
+            {moreGuides.map(([href, label]) => (
+              <A key={href} href={href}>{label}</A>
+            ))}
+          </p>
+        </div>
+      </section>
+
+      {/* ================= FAQ ================= */}
+      <section className="border-t border-gray-200 py-20 sm:py-24 dark:border-white/10">
+        <div className="mx-auto max-w-3xl px-6">
+          <H2 id="faq" className="mb-10 text-center">WooCommerce development questions</H2>
+          <div className="border-t border-gray-200 dark:border-white/10">
+            {faqs.map((f) => (
+              <details key={f.q} className="group border-b border-gray-200 py-6 dark:border-white/10">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-xl font-extrabold leading-snug [&::-webkit-details-marker]:hidden">
+                  <h3>{f.q}</h3>
+                  <span aria-hidden className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-gray-300 transition-transform group-open:rotate-45 dark:border-white/20">
+                    <Plus size={17} strokeWidth={2.5} />
+                  </span>
+                </summary>
+                <p className="mt-4 text-lg leading-[1.7] text-gray-700 dark:text-white/65">{f.a}</p>
+              </details>
+            ))}
+          </div>
+          <div className="mt-12 flex flex-wrap items-center justify-center gap-x-5 gap-y-4">
+            <p className="font-extrabold">Related services</p>
+            <ul className="flex flex-wrap justify-center gap-2.5">
+              {relatedServices.map(([href, label]) => (
+                <li key={href}>
+                  <Link
+                    href={href}
+                    className="inline-flex items-center gap-2 rounded-full border border-gray-300 px-4 py-2 text-sm font-bold transition-colors hover:border-vare-purple hover:text-vare-purple dark:border-white/20"
+                  >
+                    {label} <ArrowUpRight size={14} aria-hidden />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* ================= CLOSING CTA ================= */}
+      <section className="px-6 pb-20 sm:pb-24">
+        <div className="mx-auto grid max-w-6xl gap-10 rounded-3xl bg-[#0a0612] px-8 py-14 text-white sm:px-14 sm:py-16 lg:grid-cols-[1.3fr_0.7fr] lg:items-center">
+          <div>
+            <h2 className="mb-5 text-[clamp(2.1rem,4.4vw,3.4rem)] font-black leading-[1.04] tracking-[-0.03em] text-white">
+              Find out what’s slowing your WooCommerce store down.
             </h2>
-            <p className="text-black dark:text-white/60 mt-4 max-w-xl mx-auto">Click each bloated or conflicting plugin to remove or replace it. This is what a real WooCommerce store development services audit looks like - and the scale of speed improvement it typically produces.</p>
+            <p className="max-w-xl text-xl leading-[1.65] text-white/75">
+              The audit is free. Our WooCommerce development agency sends you a short list of fixes in priority
+              order, with a fixed price beside each one.
+            </p>
           </div>
-          <div className="wc-fade"><PluginCleanupDemo /></div>
-        </div>
-      </section>
-
-      {/* ─── The Six Ways ─── */}
-      <section className="py-24 sm:py-28 bg-gray-50 dark:bg-[#0d1225]/50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="wc-fade mb-6 max-w-2xl">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
-              <span className="w-2 h-2 rounded-full bg-vare-pink" /><span className="text-vare-pink">The Real Problems</span>
-            </span>
-            <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">The Six Ways <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">WooCommerce Stores Go Wrong</span></h2>
-          </div>
-          <div className="wc-fade rounded-xl border-l-2 border-vare-purple/30 bg-gray-100 dark:bg-white/[0.03] p-5 mb-10 max-w-2xl">
-            <p className="text-black/75 dark:text-white/65 text-base leading-[1.7]">Most WooCommerce stores underperform because of plugin bloat, inadequate hosting, and unmaintained themes - not because WooCommerce itself is a weak platform. These are the six patterns that show up in almost every store we audit, regardless of the industry or catalog size.</p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {[
-              {n:'Pain Point 01',t:'Plugin Bloat From Years of "Just Add One More"',d:'Forty-plus plugins, half of them abandoned by their original developers, all loading PHP and JavaScript on every page regardless of whether they\'re doing anything useful on that page. This is the single most common cause of slow WooCommerce stores - and it compounds silently, because each new plugin looked harmless in isolation.',fix:'A full plugin audit and consolidation pass,',fixd:' replacing redundant tools with clean custom code where it\'s actually faster, and removing anything that hasn\'t been updated in 12 months and has no replacement. Our custom WooCommerce development services always start here before a single line of theme code gets written.'},
-              {n:'Pain Point 02',t:'Shared Hosting Running a Store That Deserves Better',d:'WooCommerce performance is entirely determined by hosting and server configuration - and a store processing real transaction volume on $5/month shared hosting with no OPcache configured and no object caching layer is fighting a battle that more optimization work cannot win. The ceiling is the server, not the code.',fix:'Move to WooCommerce-optimized managed hosting -',fixd:' WP Engine, Kinsta, or Pressable - with object caching, OPcache, and PHP worker configuration tuned for WooCommerce specifically. This single change frequently outperforms months of other optimization work combined.'},
-              {n:'Pain Point 03',t:'Page Builder Conflicts Breaking Checkout at the Worst Moment',d:'A drag-and-drop builder loading its own CSS framework on top of WooCommerce\'s checkout templates, fighting with a checkout optimization plugin, all inside a theme with its own styling layer - the classic WordPress conflict triangle that breaks checkout silently and at high volume. Nobody discovers it during staging. Everyone discovers it during a traffic spike.',fix:'Build checkout with clean, minimal Liquid-free code',fixd:' separate from any page-builder modules, so there\'s nothing for WooCommerce\'s checkout templates to conflict with. Checkout is too important to let a general-purpose layout tool near it.'},
-              {n:'Pain Point 04',t:'A WordPress Blog That Has Never Touched the Store It Sits Next To',d:'A WordPress blog running in a silo - publishing articles that attract search traffic but never link to the products they\'re actually about, never surface in-context purchase opportunities, never pass any of their organic authority down to the catalog. This wastes the single biggest structural advantage WooCommerce has over Shopify.',fix:'Build genuine content-to-product integration -',fixd:' contextual product blocks inside editorial content, buying guides that link directly into category and product pages, and internal link architecture that moves organic equity from high-performing blog content toward commercial pages.'},
-              {n:'Pain Point 05',t:'Security Patches Waiting Until After Something Goes Wrong',d:'Self-hosted WordPress means security is the site owner\'s responsibility, not the platform\'s. Outdated plugins with known CVEs on a store handling payment data is not a theoretical risk. It\'s the most common attack vector we see in incident reports from clients who came to us after something already happened.',fix:'A managed update and security schedule',fixd:' so patches run on a cadence, not reactively after a breach notification. WooCommerce\'s HPOS (High Performance Order Storage) also requires a specific migration process to keep order data secure and queryable as volume grows - we handle this proactively.'},
-              {n:'Pain Point 06',t:'A Theme Nobody on the Team Fully Understands Anymore',d:'Years of agency handoffs leave behind layers of child theme overrides, custom functions.php additions nobody documented, and CSS patches applied on top of patches applied on top of the original theme. Every future change takes twice as long because no one can be confident what touching one thing will break in another.',fix:'Rebuild on a clean, documented codebase',fixd:' where every component has a clear reason for existing and future changes don\'t require archaeological investigation first. The rebuild pays for itself in reduced development costs within 12 months of any actively developed store.'},
-            ].map((p,i) => (
-              <div key={i} className="wc-fade rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-white dark:bg-white/[0.02] p-6">
-                <span className="inline-flex px-3 py-1 rounded-full bg-vare-purple/10 text-vare-purple text-[10px] font-bold uppercase tracking-wider mb-4">{p.n}</span>
-                <h3 className="text-black dark:text-white font-bold text-base mb-2">{p.t}</h3>
-                <p className="text-black/60 dark:text-white/60 text-base leading-[1.7] mb-5">{p.d}</p>
-                <div className="flex items-start gap-2.5 pt-4 border-t border-gray-100 dark:border-white/[0.04]">
-                  <div className="w-6 h-6 rounded-full bg-vare-purple/10 flex items-center justify-center flex-shrink-0 mt-0.5"><span className="text-[8px] font-black text-vare-purple">FIX</span></div>
-                  <p className="text-black/65 dark:text-white/55 text-[13px] leading-[1.6]"><strong className="text-vare-purple">{p.fix}</strong> {p.fixd}</p>
-                </div>
-              </div>  
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ─── Our Approach ─── */}
-      <section className="py-24 sm:py-28 bg-white dark:bg-[#0a0e1a]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div className="wc-fade">
-              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
-                <span className="w-2 h-2 rounded-full bg-vare-purple" /><span className="text-vare-purple">Our Approach</span>
-              </span>
-              <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15] mb-6">WooCommerce&apos;s Biggest Strength Is Also <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Its Biggest Risk</span></h2>
-              <div className="rounded-xl border-l-2 border-vare-purple/30 bg-gray-50 dark:bg-white/[0.03] p-5 mb-6">
-                <p className="text-black/75 dark:text-white/65 text-base leading-[1.7]">WooCommerce&apos;s open, plugin-based architecture gives it genuine flexibility that Shopify&apos;s more constrained model simply doesn&apos;t offer - custom checkout logic, deep content integration, no transaction fees, total control over hosting and code. But that same openness is exactly what produces most WooCommerce performance and security problems. There&apos;s no platform guardrail stopping a site from accumulating 50 plugins, running on inadequate hosting, and shipping with checkout conflicts nobody caught in staging.</p>
-              </div>
-              <p className="text-black/65 dark:text-white text-base leading-[1.75] mb-4">That&apos;s why so many WooCommerce horror stories exist alongside genuinely excellent WooCommerce stores running fast at real scale. The platform isn&apos;t the variable. The build discipline is. As a dedicated WooCommerce development agency, we&apos;ve seen both sides of this enough times to have a strong opinion about which decisions actually matter.</p>
-              <p className="text-black/65 dark:text-white text-base leading-[1.75]">We treat every WooCommerce store development engagement as a full-stack decision: the right hosting tier and configuration, a minimal and intentional plugin list, and clean custom code wherever a plugin would do the same job worse and slower. That&apos;s what makes WooCommerce&apos;s flexibility a genuine advantage rather than a maintenance liability three years down the road.</p>
-            </div>
-            <div className="wc-fade">
-              <div className="rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02] overflow-hidden">
-                <div className="grid grid-cols-2">
-                  <div className="px-5 py-4 border-b border-r border-gray-200 dark:border-white/[0.06]"><span className="text-xs font-bold text-black/55 dark:text-white/50 uppercase tracking-widest">Typical WooCommerce Build</span></div>
-                  <div className="px-5 py-4 border-b border-gray-200 dark:border-white/[0.06]"><span className="text-[10px] font-bold text-vare-purple uppercase tracking-widest">Vareweb WooCommerce Build</span></div>
-                </div>
-                {[
-                  ['40+ plugins, several redundant','Minimal, intentional plugin stack'],
-                  ['Generic shared hosting','WooCommerce-optimized managed hosting'],
-                  ['Page builder stacked on checkout','Clean custom checkout code'],
-                  ['Updates applied reactively, if at all','Scheduled update & security management'],
-                ].map(([gen,vw],i) => (
-                  <div key={i} className="grid grid-cols-2 border-b border-gray-100 dark:border-white/[0.04] last:border-0">
-                    <div className="px-5 py-4 border-r border-gray-200 dark:border-white/[0.06]"><p className="text-black/60 dark:text-white/55 text-[13px] leading-[1.6]">{gen}</p></div>
-                    <div className="px-5 py-4"><p className="text-black/60 dark:text-white/50 text-[13px] leading-[1.6]">{vw}</p></div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ─── Performance & Hosting ─── */}
-      <section className="py-24 sm:py-28 bg-gray-50 dark:bg-[#0d1225]/50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div className="wc-fade">
-              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
-                <span className="w-2 h-2 rounded-full bg-vare-purple" /><span className="text-vare-purple">Performance &amp; Hosting</span>
-              </span>
-              <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15] mb-6">On WooCommerce, Hosting Is Not Infrastructure - <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">It&apos;s Half the Build</span></h2>
-              <div className="rounded-xl border-l-2 border-vare-purple/30 bg-gray-100 dark:bg-white/[0.03] p-5 mb-6">
-                <p className="text-black/75 dark:text-white/65 text-base leading-[1.7]">Shopify handles hosting invisibly. WooCommerce doesn&apos;t. Every layer of server configuration - OPcache, object caching, PHP worker count, database query optimization, WooCommerce sessions cleanup - lives at the hosting level and is under no one&apos;s management by default. Getting this wrong produces a slow store. Getting it right is one of the highest-leverage decisions in any woocommerce store development services engagement.</p>
-              </div>
-              <div className="space-y-5">
-                {[
-                  {code:'HST',t:'WooCommerce-Optimized Hosting',d:'Managed hosting built for WooCommerce\'s specific database and caching requirements - not generic WordPress hosting that happens to run WooCommerce. The difference in baseline performance is significant and visible in the first load time measurement.'},
-                  {code:'CCH',t:'Object and Page Caching',d:'Caching configured to respect WooCommerce\'s cart and session state - because naive full-page caching breaks WooCommerce fast, serving cached pages without customer-specific cart data to users who expect a live checkout.'},
-                  {code:'DB',t:'Database Optimization',d:'Cleanup of bloated WooCommerce sessions tables, expired transients, and post revisions that accumulate silently over time and slow query performance. WooCommerce session data in particular grows fast on active stores and is almost never managed proactively.'},
-                  {code:'CDN',t:'CDN and Image Delivery',d:'Global content delivery for static assets and product photography, with image optimization and lazy loading reducing the payload that\'s typically responsible for the most significant portion of WooCommerce page weight on product-heavy catalogs.'},
-                ].map((item,i) => (
-                  <div key={i} className="flex items-start gap-3">
-                    <div className="w-8 h-8 rounded-full bg-vare-purple/10 flex items-center justify-center flex-shrink-0"><span className="text-[8px] font-black text-vare-purple">{item.code}</span></div>
-                    <div><p className="text-black dark:text-white text-sm font-bold">{item.t}</p><p className="text-black/60 dark:text-white/55 text-[13px] leading-[1.6] mt-0.5">{item.d}</p></div>
-                  </div>
-                ))}
-              </div>
-            </div>
-            <div className="wc-fade">
-              <div className="rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02] p-6">
-                <p className="text-xs font-bold text-black/55 dark:text-white/50 uppercase tracking-widest mb-5">Stack Health Check</p>
-                <div className="space-y-0 divide-y divide-gray-100 dark:divide-white/[0.04]">
-                  {[
-                    {l:'Active plugin count',v:'12 (was 47)',c:'text-emerald-500'},
-                    {l:'Avg. page load time',v:'1.3s',c:'text-emerald-500'},
-                    {l:'Database size optimized',v:'-68%',c:'text-emerald-500'},
-                    {l:'Core Web Vitals',v:'All green ✓',c:'text-emerald-500'},
-                    {l:'Security update cadence',v:'Weekly',c:'text-vare-purple'},
-                  ].map((row,i) => (
-                    <div key={i} className="flex items-center justify-between py-3.5 first:pt-0 last:pb-0">
-                      <span className="text-black/60 dark:text-white/50 text-sm">{row.l}</span>
-                      <span className={`text-sm font-bold ${row.c}`}>{row.v}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ─── What's Included ─── */}
-      <section className="py-24 sm:py-28 bg-white dark:bg-[#0a0e1a]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="wc-fade mb-12 max-w-2xl">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
-              <span className="w-2 h-2 rounded-full bg-vare-pink" /><span className="text-vare-pink">What&apos;s Included</span>
-            </span>
-            <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">What Our WooCommerce Store <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Development Services Cover</span></h2>
-            <p className="text-black dark:text-white/60 mt-4">Design, development, hosting configuration, plugin consolidation, and the ongoing discipline that keeps a WooCommerce store fast, secure, and maintainable - delivered as a single coordinated engagement, not a series of disconnected handoffs.</p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {[
-              {code:'DEV',t:'Custom Theme Development',d:'A custom or carefully built theme designed around your brand and your catalog - not a stock theme stretched past its design intent, and not a page builder configuration that will conflict with WooCommerce\'s own template system six months after launch.'},
-              {code:'CHK',t:'Checkout and Payment Setup',d:'Custom checkout flows, payment gateway configuration for Stripe, PayPal, and any region-specific processors, and tax and shipping logic built to minimize abandonment at the point where most WooCommerce stores lose the most revenue.'},
-              {code:'HST',t:'Hosting and Performance Setup',d:'Migration to or full configuration of WooCommerce-optimized hosting, with object caching, OPcache, CDN, and WooCommerce sessions management tuned specifically for your store\'s traffic pattern and catalog size. Hosting is a development decision, not an afterthought.'},
-              {code:'PLG',t:'Plugin Audit and Consolidation',d:'A full audit of every active plugin, identifying redundant, conflicting, or abandoned tools and replacing them with clean custom code or a smaller set of actively maintained alternatives. This is always the first step in any woocommerce development company engagement we run.'},
-              {code:'CNT',t:'Content and Commerce Integration',d:'Blog-to-product linking, in-content product blocks, and buying guide architecture that connects WooCommerce\'s organic content strength directly to commercial pages - the capability that makes WooCommerce genuinely better than Shopify for content-driven stores.'},
-              {code:'SEC',t:'Security and Maintenance',d:'Scheduled WordPress core, theme, and plugin updates, security monitoring, backup management, and WooCommerce sessions table cleanup on a regular cadence - because self-hosted WordPress requires active maintenance that Shopify handles automatically by default.'},
-            ].map((c,i) => (
-              <div key={i} className="wc-fade rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02] p-6">
-                <div className="w-8 h-8 rounded-full bg-vare-purple/10 flex items-center justify-center mb-4"><span className="text-[7px] font-black text-vare-purple">{c.code}</span></div>
-                <h3 className="text-black dark:text-white font-bold text-base mb-2">{c.t}</h3>
-                <p className="text-black/60 dark:text-white/60 text-base leading-[1.7]">{c.d}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ─── Built For Your Situation ─── */}
-      <section className="py-24 sm:py-28 bg-gray-50 dark:bg-[#0d1225]/50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="wc-fade mb-12 max-w-2xl">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
-              <span className="w-2 h-2 rounded-full bg-vare-purple" /><span className="text-vare-purple">Built for Your Situation</span>
-            </span>
-            <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">The Right Starting Point <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Depends on Where You Are Now</span></h2>
-            <p className="text-black dark:text-white/60 mt-4">A brand-new build, a platform migration, an existing store that&apos;s become too slow to manage, and a growing catalog that&apos;s outgrown its setup all need a different scope. Our woocommerce website development services are structured around your actual starting point, not a standard package that fits none of them particularly well.</p>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {[
-              {tag:'Greenfield',t:'New WooCommerce Builds',d:'Starting from scratch with the right hosting, a minimal plugin foundation, and content-commerce architecture built in from day one - not retrofitted after the first performance audit six months later. Getting the stack decisions right at the start is what separates stores that stay fast from ones that become rescue projects.',bullets:['Custom theme and design built from scratch','WooCommerce-optimized hosting configured','Lean, intentional plugin stack from day one','Content and commerce architecture included'],stat:'6–10 wks',statl:'avg. build timeline'},
-              {tag:'Migration',t:'Shopify to WooCommerce Migration',d:'Moving to WooCommerce for content flexibility, custom logic requirements, or to escape Shopify\'s platform fees - with a full product, customer, and order migration, 301 redirect mapping to protect existing SEO rankings, and a feature gap analysis before cutover so there are no surprises on launch day.',bullets:['Full product and customer data migration','301 redirect mapping for SEO preservation','Feature parity gap analysis before cutover','Parallel staging and safe launch process'],stat:'Zero',statl:'SEO equity lost'},
-              {tag:'Rescue',t:'Slow or Broken Store Rebuilds',d:'An existing WooCommerce store that has become slow, insecure, or too fragile to update safely. The audit typically finds the root cause within the first session - plugin bloat and inadequate hosting account for the majority of what we encounter. The cleanup starts making a measurable difference before the rebuild is complete.',bullets:['Full plugin and theme audit first','Performance and security remediation','Clean rebuild of conflicting custom code','Hosting migration if the root cause is server-level'],stat:'-60%',statl:'avg. plugin count reduction'},
-              {tag:'Scale-Up',t:'Growing Catalog and Traffic',d:'A store that\'s outgrown its current setup as catalog size, traffic volume, or order count grows - requiring HPOS migration, enterprise hosting tier configuration, caching strategy optimized for concurrent sessions, and custom API or integration work that standard plugin solutions can\'t handle at this volume.',bullets:['HPOS migration and database optimization','Enterprise hosting tier and caching setup','Performance tuning for high-traffic sessions','Custom API and third-party integration layer'],stat:'99.9%',statl:'avg. uptime at scale'},
-            ].map((c,i) => (
-              <div key={i} className="wc-fade rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-white dark:bg-white/[0.02] p-6 flex flex-col">
-                <span className="text-vare-purple text-xs font-bold uppercase tracking-[0.15em] mb-3">{c.tag}</span>
-                <h3 className="text-black dark:text-white font-bold text-base mb-2">{c.t}</h3>
-                <p className="text-black/60 dark:text-white/60 text-[13px] leading-[1.6] mb-5">{c.d}</p>
-                <ul className="space-y-2 mb-6 flex-1">{c.bullets.map((b,j) => <li key={j} className="flex items-start gap-2 text-xs text-black/70 dark:text-white/60"><span className="mt-1 text-black/20 dark:text-white/15">→</span>{b}</li>)}</ul>
-                <div className="mt-auto pt-4 border-t border-gray-100 dark:border-white/[0.04]"><span className="text-vare-purple text-lg font-black">{c.stat}</span><span className="text-black/55 dark:text-white/50 text-xs ml-1.5">{c.statl}</span></div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ─── Our Process + Stats ─── */}
-      <section className="py-24 sm:py-28 bg-white dark:bg-[#0a0e1a]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="wc-fade text-center mb-12">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
-              <span className="w-2 h-2 rounded-full bg-vare-purple" /><span className="text-vare-purple">Our Process</span>
-            </span>
-            <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">From Audit <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">to a Fast, Stable Store</span></h2>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
-            {[
-              {n:'01 / Audit',t:'Stack and Hosting Audit',d:'Full plugin, theme, and hosting review to find exactly what\'s slowing the site down or creating security exposure. For Texas businesses specifically, we also check local citation consistency for any WooCommerce stores with a physical location - since that affects both map-pack and local organic visibility alongside the technical build.'},
-              {n:'02 / Plan',t:'Architecture and Hosting Plan',d:'A clear, specific plan covering plugin consolidation, hosting migration scope if required, custom development requirements, and content-commerce integration architecture. You know what\'s being built and why before any development sprint starts - not a vague scope that expands after contract signing.'},
-              {n:'03 / Build',t:'Development and Migration',d:'Theme and custom development on a staging environment, with migrations tested thoroughly before anything goes near the live store. Content architecture, schema, and performance configuration are built during this phase rather than added after launch as a separate engagement.'},
-              {n:'04 / Maintain',t:'Launch and Ongoing Care',d:'Coordinated launch followed by scheduled plugin updates, security monitoring, database optimization, and performance tracking on a recurring cadence. WooCommerce\'s self-hosted model requires ongoing maintenance - we can take that off your plate entirely so you\'re not managing it reactively.'},
-            ].map((s,i) => (
-              <div key={i} className="wc-fade rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02] p-6">
-                <span className="text-vare-purple text-xs font-bold uppercase tracking-[0.15em] mb-3 block">{s.n}</span>
-                <h3 className="text-black dark:text-white font-bold text-base mb-2">{s.t}</h3>
-                <p className="text-black/60 dark:text-white/60 text-[13px] leading-[1.6]">{s.d}</p>
-              </div>
-            ))}
-          </div>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            {[{v:'80+',l:'WooCommerce Stores Built'},{v:'<1.5s',l:'Avg. Page Load Time'},{v:'-60%',l:'Avg. Plugin Count Reduction'},{v:'4.8/5',l:'Average Client Rating'}].map((s,i) => (
-              <div key={i} className="wc-fade text-center"><div className="text-4xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">{s.v}</div><div className="text-black/55 dark:text-white/50 text-xs mt-2">{s.l}</div></div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <ServiceCaseStudiesSection
-        keywords={['woocommerce']}
-        heading="WooCommerce"
-        accentText="Case Studies"
-        fadeClass="wc-fade"
-      />
-
-      {/* ─── Built for Search and AI ─── */}
-      <section className="py-24 sm:py-28 bg-white dark:bg-[#0a0e1a]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div className="wc-fade">
-              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
-                <span className="w-2 h-2 rounded-full bg-vare-purple" /><span className="text-vare-purple">Built for Search and AI</span>
-              </span>
-              <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15] mb-6">A Fast WooCommerce Store <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Is Also a More Visible One</span></h2>
-              <p className="text-black/65 dark:text-white text-base leading-[1.75] mb-8">Page speed, clean semantic markup, and a genuine content architecture aren&apos;t just user experience improvements - they&apos;re direct inputs into how Google ranks and how AI systems parse your store as a potential citation source. A WooCommerce build done with real discipline gives our SEO team a foundation that&apos;s ready to work on from day one, not technical debt to clear before any ranking work can actually start.</p>
-              <div className="space-y-3">
-                {['Clean, semantic WordPress and WooCommerce markup from the theme architecture up','Product and FAQ schema implemented on every relevant template by default at build','Content-to-product architecture that lets blog authority flow toward commercial pages','Core Web Vitals benchmarked throughout the build and monitored after launch'].map((item,i) => (
-                  <div key={i} className="flex items-center gap-3"><CheckCircle className="w-4 h-4 text-vare-purple flex-shrink-0" /><span className="text-black/65 dark:text-white/55 text-sm">{item}</span></div>
-                ))}
-              </div>
-            </div>
-            <div className="wc-fade">
-              <div className="rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-white dark:bg-white/[0.02] p-6">
-                <div className="space-y-0 divide-y divide-gray-100 dark:divide-white/[0.04]">
-                  {[
-                    {l:'Core Web Vitals',v:'All green ✓',c:'text-emerald-500'},
-                    {l:'Product schema coverage',v:'100%',c:'text-emerald-500'},
-                    {l:'Plugin conflict scan',v:'Clean ✓',c:'text-emerald-500'},
-                    {l:'Mobile performance score',v:'94 / 100',c:'text-emerald-500'},
-                    {l:'Maintenance cadence',v:'Weekly',c:'text-vare-purple'},
-                  ].map((row,i) => (
-                    <div key={i} className="flex items-center justify-between py-3.5 first:pt-0 last:pb-0">
-                      <span className="text-black/60 dark:text-white/50 text-sm">{row.l}</span>
-                      <span className={`text-sm font-bold ${row.c}`}>{row.v}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ─── FAQ ─── */}
-      <section className="py-24 sm:py-28 bg-gray-50 dark:bg-[#0d1225]/50">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="wc-fade text-center mb-12">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
-              <span className="w-2 h-2 rounded-full bg-vare-pink" /><span className="text-vare-pink">Questions &amp; Answers</span>
-            </span>
-            <h2 className="text-2xl md:text-3xl font-black text-black dark:text-white">WooCommerce Development <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">FAQ</span></h2>
-            <p className="text-black/60 dark:text-white/60 mt-3 text-sm">Straight answers to the questions we hear most often from new clients.</p>
-          </div>
-          <div className="divide-y divide-gray-200 dark:divide-white/[0.06]">
-            {[
-              {q:'Is WooCommerce actually a good choice, or should we just use Shopify?',a:'It depends on what your store actually needs. WooCommerce is the better fit when content and blogging are central to how you attract traffic, when you need custom checkout logic or product pricing that Shopify\'s architecture resists, or when avoiding Shopify\'s monthly platform fees matters for your margin model. If you mainly need straightforward product sales with minimal maintenance overhead, Shopify is usually simpler. Any honest WooCommerce development agency should give you a direct answer to this based on your actual situation - not a default recommendation toward whichever platform produces the larger project scope.'},
-              {q:'Why is our WooCommerce store so slow?',a:'In almost every store we audit, it\'s plugin bloat combined with inadequate hosting - rarely WooCommerce itself. Forty-plus plugins loading PHP and JavaScript on every page, running on shared hosting with no OPcache configured and no object caching layer, compounds into a site that fails Core Web Vitals across every metric. The WooCommerce sessions table also accumulates uncleared data silently over time and slows every database query. A full stack audit identifies the specific causes in the first session. Moving to WooCommerce-optimized managed hosting alone routinely produces more improvement than months of theme-level optimization work.'},
-              {q:'Do you require a specific hosting provider?',a:'No, but we recommend WooCommerce-optimized managed hosting - WP Engine, Kinsta, or Pressable - over generic WordPress hosting, because WooCommerce performance is directly shaped by server configuration in a way that Shopify\'s managed infrastructure removes entirely. Object caching, OPcache, PHP worker count, and database optimization all live at the hosting level, not the theme level. We can work with your current provider if it\'s appropriate for your store\'s volume, or recommend a migration if the hosting is the root cause of the performance problem.'},
-              {q:'Can you migrate us from Shopify to WooCommerce, or the other way?',a:'Yes, in both directions. Our custom WooCommerce development services include full product, customer, and content migrations with 301 redirect mapping to protect existing organic rankings through the transition. Every migration includes a feature parity gap analysis before work starts, so you understand upfront which functionality behaves differently on the destination platform and what decisions need to be made before cutover day - rather than discovering platform limitations during a live launch window.'},
-              {q:'How many plugins should a WooCommerce store actually have?',a:'Far fewer than most existing stores have accumulated - typically 10 to 15 well-chosen, actively maintained plugins covering genuine business requirements, with custom code handling anything a plugin would otherwise do redundantly or poorly. The stores we audit most frequently come in with 35 to 50 plugins, multiple of which haven\'t been updated in a year and several of which duplicate functionality available in WooCommerce or WordPress natively. Our woocommerce store development services always include a plugin consolidation pass before development begins, because building on a bloated foundation reliably produces a bloated result.'},
-              {q:'Do you handle ongoing updates and security after launch?',a:'Yes. Ongoing maintenance packages cover scheduled WordPress core, theme, and plugin updates, security monitoring, and database optimization including WooCommerce sessions and transient data cleanup. Self-hosted WordPress requires active maintenance that Shopify handles automatically - an eCommerce store on outdated plugins with unmonitored security exposure is a liability, not a hypothetical. We can take over this responsibility entirely so your team isn\'t managing it reactively after something goes wrong.'},
-              {q:'Are you a WooCommerce development company based in Texas?',a:'Yes. VareWeb is a WooCommerce development agency and woocommerce website development company based in Dallas, Texas, working with clients across the state - including Houston, Austin, San Antonio, and Fort Worth - as well as businesses throughout the USA. We\'ve built and rebuilt WooCommerce stores for home goods retailers, content publishers, fashion brands, and B2B wholesale catalogs. If you\'re looking for a WooCommerce development company in Texas with verifiable results and a frank approach to plugin and hosting decisions, start with a free store audit.'},
-              {q:'What should I look for in a WooCommerce website development company?',a:'A credible woocommerce website development company should be able to tell you specifically how they approach plugin selection - not "we use best practices," but a concrete position on when to use a plugin versus writing custom code and how they prevent conflict patterns at checkout. They should have a clear hosting recommendation and understand why WooCommerce-optimized managed hosting matters differently from generic WordPress hosting. They should know what WooCommerce-specific performance problems look like in practice - sessions table bloat, uncached database queries, page-builder conflicts with checkout templates. And they should report on actual outcomes: load time, Core Web Vitals, uptime, and organic revenue - not a list of completed tasks.'},
-              {q:'How is a WooCommerce development agency different from a general web agency?',a:'A dedicated WooCommerce development agency understands the platform\'s specific failure patterns at a level a general agency typically encounters only when something breaks on a live store. Which plugin categories reliably conflict with WooCommerce\'s own checkout templates. How HPOS changes the database architecture and what that means for any custom order queries. How the WooCommerce sessions and transient tables accumulate data at scale and how to manage them. How object caching must be configured to respect cart state without serving cached pages to logged-in customers. These aren\'t edge cases - they\'re the decisions that determine whether a WooCommerce store stays stable at real volume or becomes a recurring maintenance problem.'},
-              {q:'What is included in your custom WooCommerce development services?',a:'Our custom WooCommerce development services cover the full build scope: custom theme development built around your brand, checkout and payment gateway configuration, migration to WooCommerce-optimized managed hosting with caching tuned for cart and checkout state, a full plugin audit and consolidation, content-to-product integration using WordPress\'s native tools, and an ongoing maintenance schedule covering security and performance. We treat hosting and development as the same decision on WooCommerce because they are. A fast theme on inadequate hosting is still a slow store.'},
-            ].map((faq,i) => (
-              <div key={i} className="wc-fade">
-                <button onClick={() => setOpenFaq(openFaq === i ? null : i)} className="w-full flex items-center justify-between gap-4 py-6 text-left">
-                  <span className={`text-base font-bold transition-colors ${openFaq === i ? 'text-vare-purple' : 'text-black dark:text-white'}`}>{faq.q}</span>
-                  <span className={`text-vare-purple transition-transform duration-300 flex-shrink-0 ${openFaq === i ? 'rotate-45' : ''}`}>+</span>
-                </button>
-                <div className={`overflow-hidden transition-all duration-500 ${openFaq === i ? 'max-h-[32rem] opacity-100 pb-6' : 'max-h-0 opacity-0'}`}>
-                  <p className="text-black dark:text-white/60 text-base leading-[1.7]">{faq.a}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <ServiceBlogSection
-        keyword="WooCommerce"
-        heading="WooCommerce"
-        accentText="Insights"
-        fadeClass="wc-fade"
-      />
-
-      {/* ─── CTA ─── */}
-      <section className="py-20 bg-white dark:bg-[#0a0e1a]">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="rounded-[2rem] bg-gradient-to-br from-gray-100 via-gray-50 to-white dark:from-[#0d1225] dark:via-[#0a0e1a] dark:to-[#0a0e1a] border border-gray-200 dark:border-white/[0.06] relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-vare-purple/[0.06] dark:bg-vare-purple/[0.08] rounded-full blur-[150px]" />
-            <div className="relative z-10 py-16 sm:py-20 px-8 sm:px-12 md:px-20 text-center">
-              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-8"><span className="w-2 h-2 rounded-full bg-vare-purple" /><span className="text-vare-purple">Start Building</span></span>
-              <h2 className="text-4xl md:text-5xl font-black text-black dark:text-white mb-6 leading-[1.15]">Find Out What Is Actually <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light">Slowing Your WooCommerce Store Down</span></h2>
-              <p className="text-black dark:text-white/60 max-w-xl mx-auto mb-10 text-base leading-relaxed">Get a free WooCommerce store audit from a Texas-based woocommerce development agency - and see exactly which plugins, hosting decisions, and code problems are costing you speed, sales, and maintenance time, with specific fixes rather than a generic report.</p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Link href="/contact" className="px-10 py-4 bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light text-white font-bold text-sm rounded-full hover:shadow-[0_10px_40px_rgba(99,53,133,0.35)] transition-all hover:-translate-y-0.5">Get a Free WooCommerce Audit</Link>
-                <Link href="/contact" className="px-10 py-4 bg-transparent text-black/80 dark:text-white/80 font-bold text-sm rounded-full border border-gray-300 dark:border-white/15 hover:bg-gray-100 dark:hover:bg-white/5 transition-all">Talk to Our Team</Link>
-              </div>
-              <div className="flex items-center justify-center gap-6 mt-8">
-                {['Free Stack Audit','Transparent Timeline','No Long-Term Lock-In'].map((t,i) => (
-                  <span key={i} className="text-black/50 dark:text-white/45 text-xs">{t}</span>
-                ))}
-              </div>
-            </div>
+          <div className="flex flex-col items-start gap-4 lg:items-end">
+            <PrimaryButton href="/contact">Get a free WooCommerce audit</PrimaryButton>
+            <a
+              href="tel:+14694666031"
+              className="inline-flex items-center gap-2 rounded-full border border-white/25 px-7 py-4 text-sm font-bold transition-colors hover:bg-white/10"
+            >
+              Call +1 (469) 466-6031
+            </a>
           </div>
         </div>
       </section>

@@ -1,621 +1,1154 @@
-﻿'use client';
+// ShopifyLayout.tsx (from ShopifyDevelopmentLayout.tsx)
+// Full-page layout for /services/shopify-development, rendered by ServiceDetailClient
+// inside the site's global header and footer. Title/description come from
+// services/[slug]/data.ts; this layout ships its own JSON-LD (ownSchema: true).
+//
+// Same fonts and brand colours as the rest of vareweb.com. Its own layout: a
+// dark hero stage with a store drawn as stacked sections, services as a large
+// type list, four problem-and-fix cards, a migration panel, a three-step
+// timeline, case studies as full-bleed cover cards, three pricing cards and a
+// gradient SEO panel. Few elements per section and
+// generous spacing. It shares no structure with the ecommerce development page,
+// the ecommerce SEO page or the old template.
+//
+// Server component. No hooks, no client JS. FAQ uses <details>. The only motion
+// is the hero sections dropping into place once, off under prefers-reduced-motion.
 
-import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
-import { ServiceData } from '../../app/services/[slug]/data';
-import { CheckCircle, Package, Trash2, RefreshCw } from 'lucide-react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import ServiceBlogSection from '../ServiceBlogSection';
-import ServiceCaseStudiesSection from '../ServiceCaseStudiesSection';
+import type { ReactNode } from 'react';
+import {
+  ArrowLeftRight,
+  ArrowRight,
+  ArrowUpRight,
+  Check,
+  CodeXml,
+  FileText,
+  Gauge,
+  Layers,
+  Link2,
+  Package,
+  Paintbrush,
+  Plus,
+  Puzzle,
+  Search,
+  ShoppingBag,
+  Star,
+  Store,
+  Users,
+  Zap,
+} from 'lucide-react';
 
-gsap.registerPlugin(ScrollTrigger);
+const PAGE_URL = 'https://vareweb.com/services/shopify-development';
 
-const appList = [
-  { name: 'Shopify Analytics', status: 'keep', size: '0 MB' },
-  { name: 'Klaviyo Email', status: 'keep', size: 'lightweight' },
-  { name: 'Privy Pop-ups', status: 'remove', size: '3.2 MB', reason: 'Injecting scripts on every page' },
-  { name: 'PageFly Builder', status: 'remove', size: '8.1 MB', reason: 'Conflicting with theme sections' },
-  { name: 'Loox Reviews', status: 'keep', size: 'lightweight' },
-  { name: 'Trackify Pixels', status: 'remove', size: '2.4 MB', reason: 'Redundant with Shopify Pixels' },
-  { name: 'Bold Upsell', status: 'replace', size: '4.7 MB', reason: 'Replace with native cart logic' },
-  { name: 'ReConvert Thank You', status: 'remove', size: '3.8 MB', reason: 'Breaking checkout flow' },
+// Update whenever facts on this page change. Schema only; nothing visible shows a year.
+const LAST_REVIEWED = '2026-12-10';
+
+const cld = (path: string, w: number) =>
+  `https://res.cloudinary.com/np6wf7ks/image/upload/f_auto,q_auto,c_limit,w_${w}/${path}`;
+const pf = (path: string, w: number) => cld(`vareweb/portfolio/${path}`, w);
+
+/* ------------------------------------------------------------------ */
+/* FAQ (page + JSON-LD)                                                */
+/* ------------------------------------------------------------------ */
+
+const faqs: { q: string; a: string }[] = [
+  {
+    q: 'How much does it cost to hire a Shopify developer?',
+    a: 'Our Shopify packages have fixed prices. A Store Tune-Up for a live store is $499, a Full Store with up to 1,000 products and 100 collection pages is $999, and a Growth Store with up to 3,000 products and a migration is $1,999. Single fixes start at $99. Custom themes and Shopify Plus work are quoted.',
+  },
+  {
+    q: 'What is included in the $999 Shopify store package?',
+    a: 'The Full Store package covers theme setup and design in your branding, up to 1,000 products uploaded, up to 100 SEO-optimized collection pages, a home page and five content pages, payments, shipping and taxes, up to five apps, two rounds of revisions and 30 days of support after launch.',
+  },
+  {
+    q: 'What is not included in the package prices?',
+    a: 'Your Shopify plan, paid apps, a paid theme licence, product photography and writing product descriptions from scratch are not included. You send product details in a spreadsheet and we upload them.',
+  },
+  {
+    q: 'How long does it take to build a Shopify store?',
+    a: 'A Full Store takes 6 to 8 weeks from kickoff to launch and a Growth Store takes 8 to 12 weeks. A Store Tune-Up takes 15 days and most single fixes take 2 to 3 days. The biggest factor is how quickly product details and photos are ready.',
+  },
+  {
+    q: 'How much does Shopify itself cost each month?',
+    a: 'Shopify’s plan fee is separate from development and is paid to Shopify. Basic is $29 a month billed yearly or $39 billed monthly, Grow is $79 or $105, and Advanced is $299 or $399. Online card rates start at 2.9% plus 30 cents on Basic. Most new stores start on Basic.',
+  },
+  {
+    q: 'Will I be able to update the store myself?',
+    a: 'Yes. We build with Shopify sections and blocks, so you can change text, images, banners and product layouts in the theme editor without a developer. Every project ends with a walkthrough of your own store.',
+  },
+  {
+    q: 'Do I need a custom Shopify theme or headless Shopify?',
+    a: 'Usually not. Most stores do best on a free or paid Shopify theme customized to the brand. A custom theme is worth it when the design or product page is costing you sales. Headless Shopify suits a small number of large stores with their own developers.',
+  },
+  {
+    q: 'Can you move my store to Shopify from WooCommerce, Etsy or Squarespace?',
+    a: 'Yes. We move products, customers and content, then map every old URL to its new one with redirects so your search rankings carry over. Orders keep coming in on the old store until the new one is tested.',
+  },
+  {
+    q: 'Do I need Shopify Plus?',
+    a: 'Most single-brand stores don’t. Standard Shopify plans cover the catalog, checkout and apps a small or mid-size store needs. Plus, which starts at $2,300 a month, is worth it when you need custom logic inside checkout, several storefronts or higher API limits.',
+  },
+  {
+    q: 'Can you customize the Shopify checkout?',
+    a: 'On standard plans you can change checkout branding and add to the thank-you and order status pages. Custom fields, upsells and logic inside the checkout steps need Shopify Plus. We tell you up front which side of that line your idea falls on.',
+  },
+  {
+    q: 'Why is my Shopify store slow?',
+    a: 'It is usually too many apps, each loading its own scripts, on top of a theme that has been patched many times. We audit the theme and the app list, remove what isn’t earning its place and replace heavy apps with light code.',
+  },
 ];
 
-const speedToggles = [
-  { label: 'Remove unused apps', boost: 18, detail: '-4 apps, -22.2 MB scripts' },
-  { label: 'Upgrade to OS 2.0 theme', boost: 15, detail: 'Sections & blocks everywhere' },
-  { label: 'Optimize images & lazy load', boost: 14, detail: '-68% image payload' },
-  { label: 'Clean metafields & schema', boost: 15, detail: 'Product + FAQ schema live' },
-];
+/* ------------------------------------------------------------------ */
+/* JSON-LD. No aggregateRating.                                        */
+/* ------------------------------------------------------------------ */
 
-function HeroSpeedDashboard() {
-  const [toggles, setToggles] = useState([false, false, false, false]);
-  const score = 34 + speedToggles.reduce((sum, t, i) => sum + (toggles[i] ? t.boost : 0), 0);
-  const color = score >= 90 ? 'text-emerald-500' : score >= 60 ? 'text-amber-400' : 'text-red-400';
-  const ring = score >= 90 ? 'stroke-emerald-500' : score >= 60 ? 'stroke-amber-400' : 'stroke-red-400';
-  const pct = (score / 100) * 283;
-  const allOn = toggles.every(Boolean);
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      '@id': `${PAGE_URL}#webpage`,
+      url: PAGE_URL,
+      name: 'Shopify Development Services',
+      isPartOf: { '@id': 'https://vareweb.com/#website' },
+      about: { '@id': `${PAGE_URL}#service` },
+      dateModified: LAST_REVIEWED,
+      mentions: [{ '@type': 'SoftwareApplication', name: 'Shopify', sameAs: 'https://en.wikipedia.org/wiki/Shopify' }],
+      breadcrumb: { '@id': `${PAGE_URL}#breadcrumb` },
+    },
+    {
+      '@type': 'Service',
+      '@id': `${PAGE_URL}#service`,
+      name: 'Shopify Development Services',
+      serviceType: 'Shopify development',
+      description:
+        'Shopify store setup and builds, theme customization, custom Shopify theme development, migrations to Shopify, app integration and custom features, speed fixes and ongoing support.',
+      url: PAGE_URL,
+      provider: { '@id': 'https://vareweb.com/#organization' },
+      areaServed: { '@type': 'Country', name: 'United States' },
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: 'Shopify development services',
+        itemListElement: [
+          { '@type': 'Offer', price: 499, priceCurrency: 'USD', itemOffered: { '@type': 'Service', name: 'Shopify Store Tune-Up: speed, theme fixes and SEO for up to 50 collection pages and 500 products' } },
+          { '@type': 'Offer', price: 999, priceCurrency: 'USD', itemOffered: { '@type': 'Service', name: 'Full Shopify Store: up to 1,000 products and 100 SEO-optimized collection pages' } },
+          { '@type': 'Offer', price: 1999, priceCurrency: 'USD', itemOffered: { '@type': 'Service', name: 'Shopify Growth Store: up to 3,000 products, 250 collection pages and migration' } },
+          {
+            '@type': 'Offer',
+            priceSpecification: { '@type': 'PriceSpecification', minPrice: 99, priceCurrency: 'USD' },
+            itemOffered: { '@type': 'Service', name: 'Single Shopify fixes and small jobs' },
+          },
+          { '@type': 'Offer', price: 699, priceCurrency: 'USD', itemOffered: { '@type': 'Service', name: 'Shopify migration services, up to 500 products' } },
+          { '@type': 'Offer', price: 199, priceCurrency: 'USD', itemOffered: { '@type': 'Service', name: 'Shopify monthly care plan' } },
+          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Custom Shopify theme development and Shopify Plus work' } },
+        ],
+      },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${PAGE_URL}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://vareweb.com' },
+        { '@type': 'ListItem', position: 2, name: 'Services', item: 'https://vareweb.com/services' },
+        { '@type': 'ListItem', position: 3, name: 'Shopify Development Services', item: PAGE_URL },
+      ],
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${PAGE_URL}#faq`,
+      mainEntity: faqs.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    },
+  ],
+};
 
+/* ------------------------------------------------------------------ */
+/* Page-scoped CSS                                                     */
+/* ------------------------------------------------------------------ */
+
+const pageCss = `
+@keyframes sd-drop{from{opacity:0;transform:translateY(-54px)}to{opacity:1;transform:none}}
+.sd-drop{opacity:0;animation:sd-drop .9s cubic-bezier(.2,.8,.2,1) forwards}
+.sd-iso{transform:rotateX(58deg) rotateZ(-42deg)}
+.sd-lines{background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at 70% 40%,#000 10%,transparent 70%);-webkit-mask-image:radial-gradient(ellipse at 70% 40%,#000 10%,transparent 70%)}
+@media (prefers-reduced-motion:reduce){.sd-drop{opacity:1;animation:none}}
+`;
+
+/* ------------------------------------------------------------------ */
+/* Building blocks                                                     */
+/* ------------------------------------------------------------------ */
+
+function A({ href, children, onDark = false }: { href: string; children: ReactNode; onDark?: boolean }) {
   return (
-    <div className="rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02] overflow-hidden shadow-xl">
-      <div className="flex items-center gap-2 px-5 py-3 border-b border-gray-200 dark:border-white/[0.06] bg-gray-100/50 dark:bg-white/[0.02]">
-        <div className="flex gap-1.5"><div className="w-2.5 h-2.5 rounded-full bg-red-400" /><div className="w-2.5 h-2.5 rounded-full bg-amber-400" /><div className="w-2.5 h-2.5 rounded-full bg-emerald-400" /></div>
-        <span className="text-xs text-black dark:text-white ml-2">Performance Score - Live</span>
+    <Link
+      href={href}
+      className={
+        onDark
+          ? 'font-semibold text-white underline decoration-white/40 underline-offset-4 transition-colors hover:decoration-white'
+          : 'font-semibold text-vare-purple underline decoration-vare-purple/30 underline-offset-4 transition-colors hover:decoration-vare-purple dark:text-vare-purple-light'
+      }
+    >
+      {children}
+    </Link>
+  );
+}
+
+const H2 = ({ id, children, className = '' }: { id?: string; children: ReactNode; className?: string }) => (
+  <h2 id={id} className={`scroll-mt-32 text-[2.4rem] font-black leading-[1.04] tracking-[-0.03em] md:text-[3.4rem] ${className}`}>
+    {children}
+  </h2>
+);
+
+function PrimaryButton({ href, children }: { href: string; children: ReactNode }) {
+  return (
+    <Link
+      href={href}
+      className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light px-8 py-4 text-sm font-bold text-white transition-all hover:-translate-y-0.5 hover:shadow-[0_10px_40px_rgba(236,0,140,0.45)]"
+    >
+      {children}
+      <ArrowRight size={16} aria-hidden />
+    </Link>
+  );
+}
+
+/** Call to action bar placed at the end of a section. */
+function CtaBar({ title, note, button }: { title: string; note: string; button: string }) {
+  return (
+    <div className="relative isolate mt-14 flex flex-wrap items-center justify-between gap-x-10 gap-y-6 overflow-hidden rounded-[2rem] bg-[#0a0612] px-8 py-8 text-white sm:px-12 sm:py-10">
+      <div aria-hidden className="pointer-events-none absolute -right-20 top-1/2 -z-10 h-64 w-96 -translate-y-1/2 rounded-full bg-gradient-to-r from-vare-purple to-vare-pink opacity-50 blur-[90px]" />
+      <p>
+        <span className="block text-2xl font-black leading-tight tracking-tight sm:text-[1.75rem]">{title}</span>
+        <span className="mt-2 block text-white/65">{note}</span>
+      </p>
+      <PrimaryButton href="/contact">{button}</PrimaryButton>
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Hero illustration: a store drawn as four stacked sections           */
+/* ------------------------------------------------------------------ */
+
+const layers: { key: string; label: string; top: number; z: string; side: 'left' | 'right'; delay: string }[] = [
+  { key: 'header', label: 'Header', top: 0, z: 'z-40', side: 'right', delay: '.75s' },
+  { key: 'banner', label: 'Banner', top: 76, z: 'z-30', side: 'left', delay: '.5s' },
+  { key: 'products', label: 'Products', top: 152, z: 'z-20', side: 'right', delay: '.25s' },
+  { key: 'reviews', label: 'Reviews', top: 228, z: 'z-10', side: 'left', delay: '0s' },
+];
+
+function LayerFace({ kind }: { kind: string }) {
+  if (kind === 'header') {
+    return (
+      <div className="h-full rounded-[1.3rem] bg-white p-5">
+        <div className="mb-5 flex items-center justify-between">
+          <span className="h-8 w-8 rounded-full bg-gradient-to-br from-vare-purple-light to-vare-pink" />
+          <span className="flex gap-2.5">
+            <span className="h-2 w-9 rounded-full bg-gray-300" />
+            <span className="h-2 w-9 rounded-full bg-gray-300" />
+            <span className="h-2 w-9 rounded-full bg-gray-300" />
+          </span>
+          <span className="h-8 w-8 rounded-full bg-[#1a1028]" />
+        </div>
+        <span className="mb-2.5 block h-2.5 w-full rounded-full bg-gray-100" />
+        <span className="block h-2.5 w-2/3 rounded-full bg-gray-100" />
       </div>
-      <div className="p-5">
-        <div className="flex items-center justify-center mb-5">
-          <div className="relative w-28 h-28">
-            <svg className="w-full h-full -rotate-90" viewBox="0 0 100 100">
-              <circle cx="50" cy="50" r="45" fill="none" strokeWidth="6" className="stroke-gray-200 dark:stroke-white/[0.06]" />
-              <circle cx="50" cy="50" r="45" fill="none" strokeWidth="6" strokeLinecap="round" className={`${ring} transition-all duration-700`} strokeDasharray="283" strokeDashoffset={283 - pct} />
-            </svg>
-            <div className="absolute inset-0 flex flex-col items-center justify-center">
-              <span className={`text-3xl font-black transition-colors duration-500 ${color}`}>{score}</span>
-              <span className="text-[8px] text-black dark:text-white uppercase tracking-wider">/ 100</span>
+    );
+  }
+  if (kind === 'banner') {
+    return (
+      <div className="flex h-full flex-col justify-center rounded-[1.3rem] bg-gradient-to-br from-vare-purple-light via-vare-pink to-[#ff7ac3] p-6">
+        <span className="mb-3 block h-4 w-40 rounded-full bg-white" />
+        <span className="mb-5 block h-3 w-28 rounded-full bg-white/70" />
+        <span className="block h-8 w-24 rounded-full bg-[#1a1028]" />
+      </div>
+    );
+  }
+  if (kind === 'products') {
+    return (
+      <div className="grid h-full grid-cols-3 gap-3 rounded-[1.3rem] bg-white p-4">
+        {['from-[#e9dcfb] to-[#cdb5f2]', 'from-[#ffd9ec] to-[#ffb3d6]', 'from-[#f4ead9] to-[#e6d2ae]'].map((t) => (
+          <span key={t} className="flex flex-col">
+            <span className={`mb-2.5 block flex-1 rounded-xl bg-gradient-to-br ${t}`} />
+            <span className="mb-1.5 block h-2 w-full rounded-full bg-gray-300" />
+            <span className="block h-2 w-1/2 rounded-full bg-gray-200" />
+          </span>
+        ))}
+      </div>
+    );
+  }
+  return (
+    <div className="flex h-full flex-col justify-center rounded-[1.3rem] border border-white/15 bg-[#22163a] p-6">
+      <span className="mb-4 flex gap-1.5 text-[#ffc44d]">
+        {[0, 1, 2, 3, 4].map((i) => (
+          <Star key={i} size={22} fill="currentColor" strokeWidth={0} />
+        ))}
+      </span>
+      <span className="mb-2.5 block h-2.5 w-full rounded-full bg-white/25" />
+      <span className="block h-2.5 w-3/5 rounded-full bg-white/25" />
+    </div>
+  );
+}
+
+function SectionStack() {
+  return (
+    <div
+      role="img"
+      aria-label="Illustration: a Shopify store page drawn as four stacked sections, a header, a banner, a product grid and customer reviews, with room to add more"
+      className="relative mx-auto h-[360px] w-full max-w-[560px] sm:h-[440px] lg:h-[500px]"
+    >
+      <div aria-hidden className="absolute inset-0 origin-top scale-[0.8] sm:scale-100 lg:scale-[1.15]">
+        <div className="absolute left-1/2 top-10 h-72 w-72 -translate-x-1/2 rounded-full bg-gradient-to-r from-vare-purple-light to-vare-pink opacity-40 blur-[90px]" />
+        {layers.map((l) => (
+          <div key={l.key} className={`sd-drop absolute inset-x-0 ${l.z}`} style={{ top: l.top, animationDelay: l.delay }}>
+            <div className="sd-iso mx-auto h-[170px] w-[260px] rounded-[1.3rem] shadow-[-34px_34px_50px_rgba(0,0,0,0.55)]">
+              <LayerFace kind={l.key} />
+            </div>
+            <span
+              className={
+                l.side === 'right'
+                  ? 'absolute left-[calc(50%+160px)] top-[56px] hidden items-center gap-2 sm:flex'
+                  : 'absolute right-[calc(50%+160px)] top-[84px] hidden flex-row-reverse items-center gap-2 sm:flex'
+              }
+            >
+              <span className="h-px w-6 bg-white/40" />
+              <span className="rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-bold text-white backdrop-blur">
+                {l.label}
+              </span>
+            </span>
+          </div>
+        ))}
+        <span className="absolute left-1/2 top-[392px] flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full border border-dashed border-white/35 px-4 py-2 text-xs font-bold text-white/80">
+          <Plus size={14} /> Add a section, no developer needed
+        </span>
+      </div>
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Data                                                                */
+/* ------------------------------------------------------------------ */
+
+const services: { icon: ReactNode; title: string; body: string }[] = [
+  {
+    icon: <Store size={24} aria-hidden />,
+    title: 'Shopify store setup and build',
+    body: 'A new store from theme to launch: design, products, payments, shipping and taxes.',
+  },
+  {
+    icon: <Paintbrush size={24} aria-hidden />,
+    title: 'Shopify theme customization',
+    body: 'Changes to the theme you already have, such as new sections, a better product page or a cart drawer.',
+  },
+  {
+    icon: <CodeXml size={24} aria-hidden />,
+    title: 'Custom Shopify theme development',
+    body: 'A theme designed and coded for your brand, when a ready-made one can’t do the job.',
+  },
+  {
+    icon: <ArrowLeftRight size={24} aria-hidden />,
+    title: 'Shopify migration services',
+    body: 'A move from WooCommerce, Etsy, Squarespace or Wix with products, customers and redirects intact.',
+  },
+  {
+    icon: <Puzzle size={24} aria-hidden />,
+    title: 'App integration and custom features',
+    body: 'Subscriptions, bundles, reviews and wholesale set up properly, with light code in place of heavy apps.',
+  },
+  {
+    icon: <Gauge size={24} aria-hidden />,
+    title: 'Speed, fixes and support',
+    body: 'Core Web Vitals work, bug fixes and monthly care for a store that is already live.',
+  },
+];
+
+const fixes: { icon: ReactNode; problem: string; why: string; fix: string }[] = [
+  {
+    icon: <Zap size={26} aria-hidden />,
+    problem: 'The store is slow',
+    why: 'Too many apps, each loading its own scripts on every page.',
+    fix: 'We audit the app list, remove what isn’t used and replace heavy apps with light code.',
+  },
+  {
+    icon: <Layers size={26} aria-hidden />,
+    problem: 'Every theme edit breaks something',
+    why: 'Years of quick patches have left the theme fragile.',
+    fix: 'We clean it up, or move your design onto a current theme with editable sections.',
+  },
+  {
+    icon: <ShoppingBag size={26} aria-hidden />,
+    problem: 'Product pages don’t sell',
+    why: 'Every product uses the same thin layout, whatever it costs.',
+    fix: 'We add what each product needs: size guides, reviews, FAQs and add-on items.',
+  },
+  {
+    icon: <Search size={26} aria-hidden />,
+    problem: 'Collections don’t rank',
+    why: 'A collection page with only a product grid gives Google nothing to read.',
+    fix: 'We write an intro, a title and a meta description for every collection.',
+  },
+];
+
+const moved: { icon: ReactNode; what: string; detail: string; status: string }[] = [
+  { icon: <Package size={22} aria-hidden />, what: 'Products and variants', detail: 'Titles, photos, prices and stock', status: 'Moved' },
+  { icon: <Users size={22} aria-hidden />, what: 'Customers', detail: 'Accounts and contact details', status: 'Moved' },
+  { icon: <FileText size={22} aria-hidden />, what: 'Pages and blog posts', detail: 'Copy and images', status: 'Moved' },
+  { icon: <Link2 size={22} aria-hidden />, what: 'Old URLs', detail: 'Each one pointed to its new page', status: 'Redirected' },
+];
+
+const phases: { name: string; body: string }[] = [
+  { name: 'Plan', body: 'We agree the pages, the theme and the apps, and you get a fixed quote.' },
+  { name: 'Build', body: 'We build the theme and load products, payments, shipping and taxes.' },
+  { name: 'Launch', body: 'We test everything, go live and walk you through your store.' },
+];
+
+const launchChecks = [
+  'Test orders on every payment method',
+  'Shipping rates and taxes for each zone',
+  'Old URLs redirected',
+  'Product schema and meta tags',
+  'Core Web Vitals passed on mobile',
+  'Unused apps removed',
+  'Purchase tracking firing',
+];
+
+const stores: { name: string; slug: string; place: string; img: string; alt: string; line: string; facts: [string, string][] }[] = [
+  {
+    name: 'Red Falcon Ranch',
+    slug: 'shopify-red-falcon-ranch',
+    place: 'Idaho',
+    img: pf('shopify-red-falcon-ranch/home-mobile.webp', 780),
+    alt: 'Red Falcon Ranch Shopify store home page',
+    line: 'A family ranch selling mohair goods, apparel and coffee from one store.',
+    facts: [
+      ['369', 'variants set up'],
+      ['3/3', 'Core Web Vitals'],
+    ],
+  },
+  {
+    name: 'Soaps by a Chemist',
+    slug: 'shopify-soaps-by-a-chemist',
+    place: 'San Diego, CA',
+    img: pf('shopify-soaps-by-a-chemist/home-mobile.webp', 780),
+    alt: 'Soaps by a Chemist Shopify store home page',
+    line: 'A one-person soap maker with a full catalog and collection pages that rank.',
+    facts: [
+      ['150+', 'products uploaded'],
+      ['3/3', 'Core Web Vitals'],
+    ],
+  },
+  {
+    name: 'Meanwhile Back on the Farm',
+    slug: 'shopify-meanwhile-back-on-the-farm',
+    place: 'Lynchburg, VA',
+    img: pf('shopify-meanwhile-back-on-the-farm/home-mobile.webp', 780),
+    alt: 'Meanwhile Back on the Farm Shopify store home page',
+    line: 'Hand-sewn bags, with add-on items on the product page and a blog that feeds it.',
+    facts: [
+      ['50+', 'products uploaded'],
+      ['3/3', 'Core Web Vitals'],
+    ],
+  },
+];
+
+const moreBuilds: [string, string][] = [
+  ['/portfolio/shopify-viking-coffee-co', 'Viking Coffee Co'],
+  ['/portfolio/shopify-frost-buttercream', 'Frost Buttercream'],
+  ['/portfolio/shopify-arz-decor', 'ARZ Decor'],
+];
+
+// Confirm every figure, limit and inclusion here before publishing.
+const plans: { name: string; who: string; price: string; time: string; includes: string[]; cta: string; featured?: boolean }[] = [
+  {
+    name: 'Store Tune-Up',
+    who: 'For a store that is already live.',
+    price: '$499',
+    time: 'Done in 15 days',
+    includes: [
+      'Speed fix for Core Web Vitals',
+      'Up to 5 theme fixes or new sections',
+      'One product page template improved',
+      'SEO for up to 50 collection pages',
+      'Titles, meta and schema for up to 500 products',
+    ],
+    cta: 'Book a tune-up',
+  },
+  {
+    name: 'Full Store',
+    who: 'For a new store, or a rebuild of an old one.',
+    price: '$999',
+    time: 'Live in 6 to 8 weeks',
+    includes: [
+      'Theme setup and design in your branding',
+      'Up to 1,000 products uploaded',
+      'Up to 100 SEO-optimized collection pages',
+      'Home page plus 5 content pages',
+      'Payments, shipping and taxes',
+      'Up to 5 apps set up',
+    ],
+    cta: 'Start my store',
+    featured: true,
+  },
+  {
+    name: 'Growth Store',
+    who: 'For bigger catalogs and stores moving platform.',
+    price: '$1,999',
+    time: 'Live in 8 to 12 weeks',
+    includes: [
+      'Everything in Full Store',
+      'Up to 3,000 products uploaded',
+      'Up to 250 SEO-optimized collection pages',
+      'Migration with redirects',
+      'Up to 5 custom-coded sections',
+      'Subscriptions, bundles or wholesale',
+    ],
+    cta: 'Start my store',
+  },
+];
+
+const compareCols = ['Store Tune-Up', 'Full Store', 'Growth Store'];
+
+const compareRows: { label: string; cells: [string, string, string] }[] = [
+  { label: 'Price', cells: ['$499', '$999', '$1,999'] },
+  { label: 'Best for', cells: ['A live store that needs fixing', 'A new store or a rebuild', 'A bigger catalog or a platform move'] },
+  { label: 'Delivery', cells: ['15 days', '6 to 8 weeks', '8 to 12 weeks'] },
+  { label: 'Products', cells: ['Up to 500 optimized', 'Up to 1,000 uploaded', 'Up to 3,000 uploaded'] },
+  { label: 'SEO-optimized collection pages', cells: ['Up to 50', 'Up to 100', 'Up to 250'] },
+  { label: 'Apps set up', cells: ['App clean-up', 'Up to 5', 'Up to 10'] },
+  { label: 'Migration with redirects', cells: ['Not included', 'Add for $699', 'Included'] },
+  { label: 'Custom-coded sections', cells: ['Not included', 'Add for $149 each', 'Up to 5'] },
+  { label: 'Rounds of revisions', cells: ['1', '2', '3'] },
+  { label: 'Support after launch', cells: ['14 days', '30 days', '60 days'] },
+];
+
+const singleJobs: [string, string, string][] = [
+  ['Theme fix or small change', 'A bug, a layout tweak or a content update', '$99'],
+  ['App setup', 'One app installed, configured and tested', '$99'],
+  ['New custom section', 'A section built for your theme, editable by you', '$149'],
+  ['Product page redesign', 'One template with reviews, FAQs and add-ons', '$299'],
+  ['Speed optimization', 'App and theme clean-up for Core Web Vitals', '$349'],
+  ['Migration to Shopify', 'Up to 500 products, with redirects', '$699'],
+  ['Monthly care plan', 'Up to 5 hours of updates and fixes a month', '$199 a month'],
+  ['Extra developer time', 'For anything outside a package', '$40 an hour'],
+];
+
+const seoLinks: [string, string, string][] = [
+  ['/blogs/how-to-structure-product-schema-for-ai-overviews-and-chatgpt-citations', 'Product schema on every product', 'So price, stock and reviews can show in results and AI answers'],
+  ['/blogs/how-to-get-shopify-to-rank-for-keywords', 'Collection pages with real copy', 'So each collection can rank for what it sells'],
+  ['/blogs/common-shopify-seo-issues-and-how-to-fix-them', 'A fast theme with few apps', 'So the usual Shopify SEO traps never get built in'],
+];
+
+const blogCards: { href: string; title: string; topic: string; img: string; alt: string }[] = [
+  {
+    href: '/blogs/free-shopify-themes-vs-premium-vs-custom',
+    title: 'Free Shopify Themes vs. Premium vs. Custom: Which Is Right for You?',
+    topic: 'Themes',
+    img: cld('v1791516665/vareweb/featured/2026/10/3fec76d9-23fc-4efa-9c53-41b62ef4c2ec.webp', 1000),
+    alt: 'Free, premium and custom Shopify themes compared',
+  },
+  {
+    href: '/blogs/how-to-customize-the-shopify-checkout-page',
+    title: 'How to Customize the Shopify Checkout Page',
+    topic: 'Checkout',
+    img: cld('v1791784393/vareweb/featured/2026/10/d2b0d408-a773-4463-af02-a02e54404bf1.webp', 1000),
+    alt: 'Customizing the Shopify checkout page',
+  },
+  {
+    href: '/blogs/moving-from-etsy-or-amazon-to-shopify',
+    title: 'Moving from Etsy or Amazon to Shopify: The Ultimate Transition Guide',
+    topic: 'Migration',
+    img: cld('v1791772418/vareweb/featured/2026/10/e818e5f1-b496-4d9f-a40c-d6b6d32452de.webp', 1000),
+    alt: 'Moving a shop from Etsy or Amazon to Shopify',
+  },
+];
+
+const moreGuides: [string, string][] = [
+  ['/blogs/shopify-vs-woocommerce', 'Shopify vs WooCommerce'],
+  ['/blogs/headless-shopify-what-it-is-how-it-works-and-do-you-really-need-it', 'Do you need headless Shopify?'],
+  ['/blogs/how-to-migrate-your-website-without-losing-seo-rankings', 'Migrating without losing rankings'],
+  ['/blogs/squarespace-vs-shopify', 'Squarespace vs Shopify'],
+];
+
+const relatedServices: [string, string][] = [
+  ['/services/ecommerce-development', 'Ecommerce development'],
+  ['/services/woocommerce-development', 'WooCommerce development'],
+  ['/services/ecommerce-seo', 'Ecommerce SEO'],
+  ['/services/ui-ux-design', 'UI/UX design'],
+];
+
+/* ------------------------------------------------------------------ */
+/* Page                                                                */
+/* ------------------------------------------------------------------ */
+
+export default function ShopifyLayout(_props: { service?: unknown }) {
+  return (
+    <div className="bg-white text-black dark:bg-[#0a0612] dark:text-white">
+      <style dangerouslySetInnerHTML={{ __html: pageCss }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+
+      {/* ================= HERO: a dark stage set below the site nav ================= */}
+      <section className="px-3 pt-28 sm:px-5">
+        <div className="relative isolate overflow-hidden rounded-[2.5rem] bg-[#0a0612] text-white ring-1 ring-white/10">
+          <div aria-hidden className="sd-lines pointer-events-none absolute inset-0 -z-10" />
+          <div aria-hidden className="pointer-events-none absolute -left-40 -top-40 -z-10 h-[460px] w-[620px] rounded-full bg-vare-purple opacity-50 blur-[130px]" />
+          <div aria-hidden className="pointer-events-none absolute -bottom-52 right-0 -z-10 h-[420px] w-[620px] rounded-full bg-vare-pink opacity-25 blur-[140px]" />
+
+          <div className="mx-auto max-w-7xl px-6 pb-12 pt-12 sm:px-10 lg:pb-16 lg:pt-20">
+            <nav aria-label="Breadcrumb" className="mb-7 text-sm text-white/45">
+              <Link href="/" className="hover:text-white">Home</Link>
+              <span className="mx-2">/</span>
+              <Link href="/services" className="hover:text-white">Services</Link>
+              <span className="mx-2">/</span>
+              <span className="text-white/80">Shopify development</span>
+            </nav>
+            <h1 className="text-[clamp(2.6rem,5.6vw,4.3rem)] font-black leading-[1.02] tracking-[-0.035em] text-white">
+              Shopify development services <br className="hidden xl:block" />
+              <span className="bg-gradient-to-r from-[#c9a6ff] via-[#ff5fb8] to-[#ffa3d8] bg-clip-text text-transparent">
+                for stores you run yourself.
+              </span>
+            </h1>
+
+            <div className="mt-10 grid items-center gap-12 lg:mt-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-10">
+              <div>
+                <p className="mb-9 max-w-xl text-xl leading-[1.65] text-white/70">
+                  We’re Shopify developers who set up, customize and fix stores for small and growing brands. Every
+                  page is built from sections you can edit yourself.
+                </p>
+                <div className="mb-12 flex flex-wrap items-center gap-x-5 gap-y-4">
+                  <PrimaryButton href="/contact">Get a free quote</PrimaryButton>
+                  <Link
+                    href="#work"
+                    className="inline-flex items-center gap-2 rounded-full border border-white/25 px-7 py-4 text-sm font-bold transition-colors hover:bg-white/10"
+                  >
+                    See stores we’ve built
+                  </Link>
+                </div>
+                <dl className="flex flex-wrap gap-x-10 gap-y-5 border-t border-white/15 pt-8">
+                  {[
+                    ['$499', 'store tune-up'],
+                    ['$999', 'full Shopify store'],
+                    ['6 to 8 weeks', 'to launch a new store'],
+                  ].map(([n, l]) => (
+                    <div key={l}>
+                      <dt className="sr-only">{l}</dt>
+                      <dd>
+                        <span className="block text-2xl font-black tracking-tight">{n}</span>
+                        <span className="mt-0.5 block text-sm text-white/55">{l}</span>
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+              <SectionStack />
             </div>
           </div>
         </div>
-        <div className="space-y-2.5">
-          {speedToggles.map((t, i) => (
-            <button key={i} onClick={() => setToggles(prev => { const n = [...prev]; n[i] = !n[i]; return n; })} className={`w-full flex items-center justify-between p-3 rounded-xl border transition-all duration-300 ${toggles[i] ? 'border-emerald-500/20 bg-emerald-500/5 dark:bg-emerald-500/10' : 'border-gray-200 dark:border-white/[0.06] bg-white dark:bg-white/[0.02] hover:border-vare-purple/20'}`}>
-              <div className="flex items-center gap-3">
-                <div className={`w-8 h-4 rounded-full relative transition-all duration-300 ${toggles[i] ? 'bg-emerald-500' : 'bg-gray-300 dark:bg-white/10'}`}>
-                  <div className={`absolute top-0.5 w-3 h-3 rounded-full bg-white shadow-sm transition-all duration-300 ${toggles[i] ? 'left-[18px]' : 'left-0.5'}`} />
-                </div>
-                <div className="text-left">
-                  <p className={`text-[13px] font-bold ${toggles[i] ? 'text-emerald-600 dark:text-emerald-400' : 'text-black dark:text-white'}`}>{t.label}</p>
-                  <p className="text-[9px] text-black dark:text-white">{t.detail}</p>
-                </div>
-              </div>
-              <span className={`text-[10px] font-black ${toggles[i] ? 'text-emerald-500' : 'text-black dark:text-white'}`}>+{t.boost}</span>
-            </button>
-          ))}
-        </div>
-        {allOn && <p className="text-center text-[10px] text-emerald-500 font-bold mt-3">Score: 34 → 96 - ready to ship</p>}
-      </div>
-    </div>
-  );
-}
+      </section>
 
-const themeSections = [
-  { id: 'hero', label: 'Hero Banner', h: 'h-16', color: 'bg-gradient-to-r from-vare-purple/20 to-vare-pink/10', desc: 'Full-width hero with product image' },
-  { id: 'gallery', label: 'Product Gallery', h: 'h-20', color: 'bg-gradient-to-r from-blue-500/15 to-cyan-500/10', desc: 'Zoomable image carousel' },
-  { id: 'details', label: 'Product Details', h: 'h-12', color: 'bg-gradient-to-r from-amber-500/15 to-orange-500/10', desc: 'Title, price, variant picker, add to cart' },
-  { id: 'reviews', label: 'Customer Reviews', h: 'h-10', color: 'bg-gradient-to-r from-emerald-500/15 to-teal-500/10', desc: 'Star ratings & review carousel' },
-  { id: 'faq', label: 'Product FAQ', h: 'h-8', color: 'bg-gradient-to-r from-rose-500/15 to-pink-500/10', desc: 'Structured Q&A with schema' },
-  { id: 'related', label: 'Related Products', h: 'h-14', color: 'bg-gradient-to-r from-indigo-500/15 to-violet-500/10', desc: 'AI-powered recommendations' },
-];
-
-function ThemeSectionBuilder() {
-  const [added, setAdded] = useState<string[]>([]);
-  const [adding, setAdding] = useState<string | null>(null);
-
-  const addSection = (id: string) => {
-    if (adding || added.includes(id)) return;
-    setAdding(id);
-    setTimeout(() => { setAdded(prev => [...prev, id]); setAdding(null); }, 600);
-  };
-  const resetAll = () => { setAdded([]); setAdding(null); };
-  const allAdded = added.length === themeSections.length;
-
-  return (
-    <div className="rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02] overflow-hidden">
-      <div className="flex items-center justify-between px-6 py-4 border-b border-gray-200 dark:border-white/[0.06] bg-gray-100/50 dark:bg-white/[0.02]">
-        <div className="flex items-center gap-3"><Package className="w-4 h-4 text-vare-purple" /><span className="text-sm font-bold text-black dark:text-white">Product Page Section Builder</span></div>
-        <div className="flex items-center gap-3"><span className="text-xs text-black/55 dark:text-white/50">{added.length}/{themeSections.length} sections</span>{added.length > 0 && <button onClick={resetAll} className="text-[10px] text-vare-purple font-bold hover:underline">Reset</button>}</div>
-      </div>
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-0">
-        {/* Section palette */}
-        <div className="p-5 space-y-2 border-r border-gray-200 dark:border-white/[0.06]">
-          <p className="text-[9px] text-black/30 dark:text-white/20 uppercase tracking-widest mb-3">Click to add sections</p>
-          {themeSections.map((sec) => {
-            const isAdded = added.includes(sec.id);
-            const isAdding = adding === sec.id;
-            return (
-              <button key={sec.id} onClick={() => addSection(sec.id)} disabled={isAdded || adding !== null} className={`w-full flex items-center justify-between p-3 rounded-xl border transition-all duration-300 text-left ${isAdded ? 'border-emerald-500/20 bg-emerald-500/5 dark:bg-emerald-500/10' : isAdding ? 'border-vare-purple/30 bg-vare-purple/5' : 'border-gray-200 dark:border-white/[0.06] bg-white dark:bg-white/[0.02] hover:border-vare-purple/20 cursor-pointer'}`}>
-                <div>
-                  <p className={`text-[13px] font-bold ${isAdded ? 'text-emerald-600 dark:text-emerald-400' : 'text-black dark:text-white'}`}>{sec.label}</p>
-                  <p className="text-[9px] text-black/25 dark:text-white/15">{sec.desc}</p>
-                </div>
-                {isAdding ? <div className="w-4 h-4 rounded-full border-2 border-vare-purple border-t-transparent animate-spin" /> : isAdded ? <CheckCircle className="w-4 h-4 text-emerald-500" /> : <span className="text-[9px] text-vare-purple font-bold">+ Add</span>}
-              </button>
-            );
-          })}
-        </div>
-        {/* Live preview */}
-        <div className="p-5">
-          <p className="text-[9px] text-black/30 dark:text-white/20 uppercase tracking-widest mb-3">Live page preview</p>
-          <div className="rounded-xl border border-gray-200 dark:border-white/[0.06] bg-white dark:bg-white/[0.02] p-3 min-h-[300px] space-y-2">
-            {added.length === 0 && <div className="flex items-center justify-center h-[280px] text-[11px] text-black/20 dark:text-white/10">Add sections to build your page</div>}
-            {added.map((id) => {
-              const sec = themeSections.find(s => s.id === id)!;
-              return (<div key={id} className={`${sec.h} ${sec.color} rounded-lg border border-gray-100 dark:border-white/[0.04] flex items-center px-4 transition-all duration-500`}><span className="text-[10px] font-bold text-black dark:text-white/55">{sec.label}</span></div>);
-            })}
-          </div>
-          {allAdded && (<div className="mt-4 p-4 rounded-xl bg-gradient-to-r from-vare-purple/5 to-vare-pink/5 dark:from-vare-purple/10 dark:to-vare-pink/10 border border-vare-purple/15 text-center"><p className="text-black dark:text-white font-bold text-xs mb-1">Product page complete - 6 custom sections</p><p className="text-black/65 dark:text-white text-xs mb-3">Schema-ready · Merchant-editable · OS 2.0</p><Link href="/contact" className="inline-flex px-5 py-2 bg-gradient-to-r from-vare-purple to-vare-pink text-white text-[10px] font-bold rounded-full hover:shadow-lg transition-all">Build This for Your Store</Link></div>)}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-export default function ShopifyLayout({ service }: { service: ServiceData }) {
-  const [openFaq, setOpenFaq] = useState<number | null>(null);
-  const sectionRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (!sectionRef.current) return;
-    const ctx = gsap.context(() => {
-      gsap.utils.toArray<HTMLElement>('.sp-fade').forEach((el) => {
-        gsap.fromTo(el, { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 85%' } });
-      });
-    }, sectionRef.current);
-    return () => ctx.revert();
-  }, []);
-
-  return (
-    <div ref={sectionRef} className="bg-white dark:bg-[#0a0e1a]">
-
-      {/* ─── Hero ─── */}
-      <section className="relative pt-40 pb-28 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-b from-white via-gray-50 to-white dark:from-[#0a0e1a] dark:via-[#0d1225] dark:to-[#0a0e1a]" />
-        <div className="absolute top-1/4 left-1/6 w-[600px] h-[600px] bg-vare-purple/[0.04] dark:bg-vare-purple/[0.05] rounded-full blur-[150px]" />
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+      {/* ================= WHAT'S INCLUDED: large type list ================= */}
+      <section className="py-20 sm:py-28">
+        <div className="mx-auto max-w-7xl px-6">
+          <div className="mb-14 grid gap-8 lg:grid-cols-2 lg:gap-20">
+            <H2 id="what-it-is">What do Shopify development services include?</H2>
             <div>
-              <nav className="sp-fade flex items-center gap-2 text-[13px] text-black dark:text-white mb-4">
-                <Link href="/services" className="hover:text-vare-purple transition-colors">Services</Link><span>/</span>
-                <span>eCommerce Development</span><span>/</span>
-                <span className="text-black dark:text-white">Shopify</span>
-              </nav>
-              <div className="sp-fade mb-8">
-                <span className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em]">
-                  <span className="w-2 h-2 rounded-full bg-vare-purple animate-pulse" />
-                  <span className="text-black dark:text-white">Shopify Development Services</span>
-                  <span className="text-black/20 dark:text-white/20 mx-1">&middot;</span>
-                  <span className="text-black dark:text-white">Dallas, TX</span>
-                  <span className="text-black/20 dark:text-white/20 mx-1">&middot;</span>
-                  <span className="text-black dark:text-white">2026</span>
-                </span>
-              </div>
-              <h1 className="sp-fade text-[clamp(2rem,4vw,3rem)] font-black text-black dark:text-white leading-[1.08] mb-8">
-                Shopify Development Services That Work <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light">With the Platform, Not Around Its Limits</span>
-              </h1>
-              <p className="sp-fade text-black dark:text-white/45 text-lg leading-[1.75] mb-10 max-w-[520px]">
-                VareWeb is a Shopify web design agency and development team in Texas - building custom Online Store 2.0 storefronts, cleaning up app-heavy stores, and migrating brands from WooCommerce to Shopify without losing their search rankings. Fast, conversion-focused Shopify store development services with a deliberately lean app stack.
+              <p className="mb-4 text-xl leading-[1.65] text-gray-800 dark:text-white/75">
+                Shopify development services cover building, customizing and maintaining a store on Shopify, from the
+                first setup to fixes years later.
               </p>
-              <div className="sp-fade flex flex-wrap gap-4 mb-14">
-                <Link href="/contact" className="px-8 py-4 bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light text-white font-bold text-sm rounded-full hover:shadow-[0_10px_40px_rgba(99,53,133,0.35)] transition-all hover:-translate-y-0.5">Get a Free Shopify Audit</Link>
-                <Link href="/portfolio" className="px-8 py-4 bg-gradient-to-r from-vare-purple to-vare-pink text-white font-bold text-sm rounded-full hover:opacity-90 hover:shadow-lg hover:shadow-vare-purple/30 transition-all duration-300">See Our Work</Link>
-              </div>
-              <div className="sp-fade flex flex-wrap items-end gap-8 sm:gap-12">
-                {[{v:'95+',l:'Shopify stores built'},{v:'<1.3s',l:'Avg. page load time'},{v:'-55%',l:'Avg. app count reduction'}].map((s,i) => (
-                  <div key={i}><div className="text-[1.4rem] md:text-[2rem] font-black text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light leading-none">{s.v}</div><div className="text-black dark:text-white/55 text-xs mt-1.5">{s.l}</div></div>
-                ))}
-              </div>
+              <p className="text-lg leading-[1.7] text-gray-600 dark:text-white/55">
+                You’ll also see it called Shopify store development or Shopify website development. Still choosing a
+                platform? Read <A href="/blogs/shopify-vs-woocommerce">Shopify vs WooCommerce</A>.
+              </p>
             </div>
-            <div className="sp-fade"><HeroSpeedDashboard /></div>
           </div>
+
+          <ul className="border-t border-gray-200 dark:border-white/10">
+            {services.map((s) => (
+              <li
+                key={s.title}
+                className="group grid gap-x-10 gap-y-3 border-b border-gray-200 py-8 md:grid-cols-[auto_1fr_1fr] md:items-center dark:border-white/10"
+              >
+                <span className="grid h-14 w-14 place-items-center rounded-2xl bg-vare-purple/10 text-vare-purple transition-colors duration-300 group-hover:bg-gradient-to-br group-hover:from-vare-purple group-hover:to-vare-pink group-hover:text-white dark:bg-white/10 dark:text-white">
+                  {s.icon}
+                </span>
+                <h3 className="text-2xl font-black leading-tight tracking-tight md:text-[1.75rem]">{s.title}</h3>
+                <p className="text-lg leading-relaxed text-gray-600 dark:text-white/60">{s.body}</p>
+              </li>
+            ))}
+          </ul>
+
         </div>
       </section>
 
-      {/* Platform bar */}
-      <section className="py-5 sm:py-6 border-y border-gray-200 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-0 sm:justify-between">
-          <span className="text-xs font-bold text-black/75 dark:text-white/75 uppercase tracking-[0.15em] flex-shrink-0">Built With</span>
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 sm:gap-x-8 lg:gap-x-10">
-            {['Shopify','Shopify Plus','Liquid','Online Store 2.0','Hydrogen / Headless'].map(p => (
-              <span key={p} className="text-black/65 dark:text-white/65 text-xs font-bold uppercase tracking-wider">{p}</span>
+      {/* ================= FIXES: problem and fix cards ================= */}
+      <section className="bg-gray-50 py-20 sm:py-28 dark:bg-[#0d1225]/50">
+        <div className="mx-auto max-w-7xl px-6">
+          <div className="mb-14 grid gap-8 lg:grid-cols-2 lg:gap-20">
+            <H2 id="fixes">What can a Shopify developer fix on a live store?</H2>
+            <p className="text-xl leading-[1.65] text-gray-800 dark:text-white/75">
+              A Shopify developer can fix slow pages, a theme that breaks when you edit it, product pages that don’t
+              convert and collections that don’t rank. These are the four we’re asked about most, and most are small
+              jobs.
+            </p>
+          </div>
+
+          <div className="grid gap-6 md:grid-cols-2">
+            {fixes.map((f) => (
+              <article key={f.problem} className="rounded-[2rem] bg-white p-8 sm:p-10 dark:bg-white/[0.05]">
+                <span className="mb-7 grid h-14 w-14 place-items-center rounded-2xl bg-gradient-to-br from-vare-purple to-vare-pink text-white">
+                  {f.icon}
+                </span>
+                <h3 className="mb-3 text-[1.75rem] font-black leading-tight tracking-tight">{f.problem}</h3>
+                <p className="mb-7 text-lg leading-relaxed text-gray-600 dark:text-white/60">{f.why}</p>
+                <p className="flex gap-3.5 border-t border-gray-200 pt-7 text-lg font-semibold leading-relaxed dark:border-white/10">
+                  <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-vare-pink text-white">
+                    <Check size={14} strokeWidth={3.5} aria-hidden />
+                  </span>
+                  {f.fix}
+                </p>
+              </article>
             ))}
           </div>
+
+          <CtaBar
+            title="Seeing one of these on your store?"
+            note="The $499 Store Tune-Up covers all four. Single fixes start at $99."
+            button="Talk to a Shopify developer"
+          />
         </div>
       </section>
 
-      {/* ─── Interactive: App Stack Cleanup ─── */}
-      <section className="py-24 sm:py-28 bg-white dark:bg-[#0a0e1a]">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="sp-fade text-center mb-12">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
-              <span className="w-2 h-2 rounded-full bg-vare-pink" /><span className="text-vare-pink">Interactive Demo</span>
-            </span>
-            <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">
-              Build a Product Page <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Section by Section</span>
-            </h2>
-            <p className="text-black dark:text-white mt-4 max-w-xl mx-auto">Click each section to add it to a live product page. This is how we build Online Store 2.0 themes - modular, merchant-editable, and schema-ready from launch.</p>
+      {/* ================= MIGRATION: what moves ================= */}
+      <section className="py-20 sm:py-28">
+        <div className="mx-auto grid max-w-7xl items-center gap-14 px-6 lg:grid-cols-2 lg:gap-20">
+          <div>
+            <H2 id="migration" className="mb-7">Shopify migration services, without losing sales or rankings</H2>
+            <p className="mb-5 text-xl leading-[1.65] text-gray-800 dark:text-white/75">
+              We move stores to Shopify from WooCommerce, Etsy, Squarespace and Wix. Your old store keeps taking
+              orders until the new one is tested, and every old URL is redirected so your rankings carry over.
+              Migration is part of the $1,999 Growth Store, or $699 on its own for up to 500 products.
+            </p>
+            <p className="mb-9 text-lg leading-[1.7] text-gray-600 dark:text-white/55">
+              Planning a move? Read our guides on{' '}
+              <A href="/blogs/moving-from-etsy-or-amazon-to-shopify">moving from Etsy or Amazon to Shopify</A> and{' '}
+              <A href="/blogs/how-to-migrate-your-website-without-losing-seo-rankings">migrating without losing rankings</A>.
+            </p>
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-2 rounded-full border border-gray-300 px-7 py-4 text-sm font-bold transition-colors hover:border-vare-purple hover:text-vare-purple dark:border-white/20 dark:hover:bg-white/10 dark:hover:text-white"
+            >
+              Plan my move to Shopify <ArrowRight size={16} aria-hidden />
+            </Link>
           </div>
-          <div className="sp-fade"><ThemeSectionBuilder /></div>
+
+          <div className="rounded-[2.5rem] bg-gradient-to-br from-[#efe4fc] via-[#f9e3f2] to-[#ffeaf5] p-5 sm:p-8 dark:from-vare-purple/40 dark:via-[#2a1238] dark:to-vare-pink/25">
+            <p className="mb-5 flex flex-wrap items-center gap-3 px-2 text-sm font-bold text-[#1a1028] dark:text-white">
+              <span className="rounded-full bg-white/70 px-4 py-2 dark:bg-white/10">Your current store</span>
+              <ArrowRight size={18} aria-hidden className="text-vare-pink" />
+              <span className="rounded-full bg-[#1a1028] px-4 py-2 text-white">Shopify</span>
+            </p>
+            <ul className="space-y-3">
+              {moved.map((m) => (
+                <li key={m.what} className="flex items-center gap-4 rounded-3xl bg-white px-5 py-5 text-black shadow-sm sm:px-6">
+                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-vare-purple/10 text-vare-purple">{m.icon}</span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-lg font-extrabold leading-snug">{m.what}</span>
+                    <span className="block text-gray-600">{m.detail}</span>
+                  </span>
+                  <span className="hidden items-center gap-1.5 rounded-full bg-vare-purple/10 px-3.5 py-1.5 text-xs font-bold text-vare-purple sm:flex">
+                    <Check size={13} strokeWidth={3.5} aria-hidden /> {m.status}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 
-      {/* ─── The Six Ways ─── */}
-      <section className="py-24 sm:py-28 bg-gray-50 dark:bg-[#0d1225]/50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="sp-fade mb-6 max-w-2xl">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
-              <span className="w-2 h-2 rounded-full bg-vare-pink" /><span className="text-vare-pink">The Real Problems</span>
-            </span>
-            <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">Six Ways <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Shopify Stores Go Wrong</span></h2>
+      {/* ================= TIMELINE: three steps + launch checks ================= */}
+      <section className="relative isolate overflow-hidden bg-[#0a0612] py-20 text-white sm:py-28">
+        <div aria-hidden className="pointer-events-none absolute left-1/2 top-0 -z-10 h-[380px] w-[900px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-r from-vare-purple to-vare-pink opacity-35 blur-[130px]" />
+        <div className="mx-auto max-w-7xl px-6">
+          <div className="mx-auto mb-16 max-w-3xl text-center">
+            <H2 id="timeline" className="mb-6 text-white">How long does it take to build a Shopify store?</H2>
+            <p className="text-xl leading-[1.65] text-white/70">
+              A Full Store takes 6 to 8 weeks from kickoff to launch, and a Growth Store takes 8 to 12. A Store
+              Tune-Up is done in 15 days. <A onDark href="/portfolio/shopify-viking-coffee-co">Viking Coffee Co</A>{' '}
+              went live in 6 weeks.
+            </p>
           </div>
-          <div className="sp-fade rounded-xl border-l-2 border-vare-purple/30 bg-gray-100 dark:bg-white/[0.03] p-5 mb-10 max-w-2xl">
-            <p className="text-black/75 dark:text-white/65 text-base leading-[1.7]">Most underperforming Shopify stores aren&apos;t failing because of the platform - they&apos;re failing because of app bloat, a stock theme stretched past its limits, and checkout decisions made without understanding what Shopify actually allows you to customize.</p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {[
-              {n:'Pain Point 01',t:'App Bloat Quietly Destroying Page Speed',d:'A dozen apps each injecting their own JavaScript on every page load – most added for a single feature and never removed after the original use case changed. This is the single biggest cause of slow Shopify stores, and it compounds silently: each new app looks harmless in isolation and catastrophic when you look at the total script payload.',fix:'Audit every app against what it\'s actually doing on each page.',fixd:' Replace simple functionality with lightweight custom Liquid or JavaScript instead of another third-party script tag. A well-scoped app stack of 6 to 10 apps performs radically differently from the 14 to 18 most stores accumulate.'},
-              {n:'Pain Point 02',t:'A Stock Theme Customized Past Its Breaking Point',d:'Years of small overrides, custom CSS patches, and code changes nobody documented – until the theme is a fragile structure that nobody on the team can safely touch without the risk of breaking something unrelated. The original theme template is unrecognizable, and upgrading it is no longer possible without rebuilding anyway.',fix:'Rebuild on a clean Online Store 2.0 section architecture.',fixd:' A properly structured OS 2.0 theme stays flexible and merchant-editable for years without turning into maintenance archaeology. The rebuild is an investment that prevents the same problem from recurring.'},
-              {n:'Pain Point 03',t:'Fighting Checkout Customization That Shopify Does Not Allow',d:'Standard Shopify checkout has real, hard limits – not workarounds, not undocumented hacks, actual platform restrictions on checkout logic, page flow, and field customization. A meaningful share of Shopify development time at general agencies gets spent trying to force changes the platform simply will not allow on a standard plan.',fix:'Know the platform\'s actual limits before scoping the build.',fixd:' Optimize everything that is customizable – branding, upsells, post-purchase flows – instead of wasting budget on what isn\'t. If you genuinely need checkout extensibility, the answer is Shopify Plus, not more development time.'},
-              {n:'Pain Point 04',t:'Product Pages That Sell Nothing Because They Show Everything the Same Way',d:'The same template applied identically across the entire catalog – your bestselling hero product, a clearance bundle, and a simple accessory all getting the exact same page structure, the same amount of content space, the same visual weight. Products that need different sales narratives aren\'t getting them.',fix:'Build alternate section templates for different product types',fixd:' so hero products get a page designed specifically to sell them, bundles get clear value framing, and simple accessories get a clean, fast-loading minimal layout. OS 2.0 section templates make this maintainable without multiplying development complexity.'},
-              {n:'Pain Point 05',t:'Thin Content Leaving SEO and AI Discovery Behind',d:'Shopify\'s native content tools – metafields, metaobjects, collection descriptions, blog – are genuinely capable of supporting strong SEO content architecture. Most stores never use them, leaving collection pages with empty description fields and product pages with manufacturer copy pasted across multiple SKUs. Google and AI shopping tools have nothing real to index.',fix:'Build a real content layer using Shopify\'s native tools –',fixd:' structured metafields for product specifications, genuine editorial copy on collection pages, FAQ sections using structured data. This is what our Shopify web development services include by default, not as an optional extra.'},
-              {n:'Pain Point 06',t:'Outgrowing Standard Shopify Without Anyone Flagging It',d:'B2B pricing logic, multi-storefront management, or high-volume custom workflows that standard Shopify cannot support – and a development team that keeps finding workarounds instead of acknowledging that the right answer is Shopify Plus or a headless build. Workarounds compound. At some point they become the architecture.',fix:'An honest assessment of where your store is versus what the platform can support at your tier.',fixd:' If Shopify Plus is the correct answer, say so clearly and scope it properly. If it isn\'t yet, say that too – and design the standard build so the upgrade path is clean when you need it.'},
-            ].map((p,i) => (
-              <div key={i} className="sp-fade rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-white dark:bg-white/[0.02] p-6">
-                <span className="inline-flex px-3 py-1 rounded-full bg-vare-purple/10 text-vare-purple text-[10px] font-bold uppercase tracking-wider mb-4">{p.n}</span>
-                <h3 className="text-black dark:text-white font-bold text-base mb-2">{p.t}</h3>
-                <p className="text-black dark:text-white text-base leading-[1.7] mb-5">{p.d}</p>
-                <div className="flex items-start gap-2.5 pt-4 border-t border-gray-100 dark:border-white/[0.04]">
-                  <div className="w-6 h-6 rounded-full bg-vare-purple/10 flex items-center justify-center flex-shrink-0 mt-0.5"><span className="text-[8px] font-black text-vare-purple">FIX</span></div>
-                  <p className="text-black/65 dark:text-white/55 text-[13px] leading-[1.6]"><strong className="text-vare-purple">{p.fix}</strong>{p.fixd}</p>
-                </div>
-              </div>
+
+          <ol className="grid gap-12 md:grid-cols-3 md:gap-10">
+            {phases.map((p, i) => (
+              <li key={p.name} className="relative md:pr-6">
+                <span aria-hidden className="mb-5 block bg-gradient-to-r from-[#c9a6ff] to-[#ff5fb8] bg-clip-text text-7xl font-black leading-none tracking-tighter text-transparent">
+                  0{i + 1}
+                </span>
+                <span aria-hidden className="mb-6 block h-px w-full bg-gradient-to-r from-white/40 to-transparent" />
+                <h3 className="mb-2 text-2xl font-black tracking-tight text-white">{p.name}</h3>
+                <p className="text-lg leading-relaxed text-white/65">{p.body}</p>
+              </li>
             ))}
+          </ol>
+
+          <div className="mt-16 border-t border-white/10 pt-10">
+            <h3 className="mb-6 text-xl font-extrabold text-white">Before any Shopify store goes live, we check:</h3>
+            <ul className="flex flex-wrap gap-3">
+              {launchChecks.map((c) => (
+                <li key={c} className="flex items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.06] px-5 py-3 text-[0.95rem] font-semibold">
+                  <Check size={16} strokeWidth={3.5} aria-hidden className="shrink-0 text-vare-pink" />
+                  {c}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
 
-      {/* ─── Our Approach ─── */}
-      <section className="py-24 sm:py-28 bg-white dark:bg-[#0a0e1a]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div className="sp-fade">
-              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
-                <span className="w-2 h-2 rounded-full bg-vare-purple" /><span className="text-vare-purple">Our Approach</span>
-              </span>
-              <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15] mb-6">Shopify Is Opinionated <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">On Purpose. Work With It, Not Against It.</span></h2>
-              <div className="rounded-xl border-l-2 border-vare-purple/30 bg-gray-50 dark:bg-white/[0.03] p-5 mb-6">
-                <p className="text-black/75 dark:text-white/65 text-base leading-[1.7]">Shopify deliberately limits certain customizations - especially checkout - in exchange for reliability, security, and PCI compliance handled automatically; the stores that perform best accept those constraints and focus customization where Shopify actually allows it.</p>
-              </div>
-              <p className="text-black/65 dark:text-white text-base leading-[1.75] mb-4">A lot of wasted Shopify development time goes into fighting the platform&apos;s guardrails instead of building inside them. The better path is understanding exactly where Shopify is flexible - theme architecture, app logic, metafields, custom sections - and where it isn&apos;t, then building a store that&apos;s fast and distinctive within those real boundaries.</p>
-              <p className="text-black/65 dark:text-white text-base leading-[1.75]">That&apos;s a fundamentally different approach than WooCommerce, where almost everything is customizable but nothing is guaranteed to work well together. Shopify trades some flexibility for reliability - and a build that respects that trade performs better than one that resents it.</p>
+      {/* ================= CASE STUDIES: cover cards ================= */}
+      <section id="work" className="scroll-mt-24 py-20 sm:py-28">
+        <div className="mx-auto max-w-7xl px-6">
+          <div className="mb-14 flex flex-wrap items-end justify-between gap-8">
+            <div className="max-w-3xl">
+              <H2 className="mb-5">Shopify stores we’ve built</H2>
+              <p className="text-xl leading-[1.65] text-gray-700 dark:text-white/65">
+                Shopify store development for small brands across the US, designed for the phone first.
+              </p>
             </div>
-            <div className="sp-fade">
-              <div className="rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02] overflow-hidden">
-                <div className="grid grid-cols-2">
-                  <div className="px-5 py-4 border-b border-r border-gray-200 dark:border-white/[0.06]"><span className="text-xs font-bold text-black/55 dark:text-white/50 uppercase tracking-widest">Typical Shopify Build</span></div>
-                  <div className="px-5 py-4 border-b border-gray-200 dark:border-white/[0.06]"><span className="text-[10px] font-bold text-vare-purple uppercase tracking-widest">Vareweb Shopify Build</span></div>
-                </div>
-                {[
-                  ['12+ apps, several redundant','Lean, intentional app stack'],
-                  ['Stock theme stretched past its limits','Clean Online Store 2.0 architecture'],
-                  ['Fighting checkout customization limits','Optimized within real platform limits'],
-                  ['Thin, unused content tools','Genuine content & metafield strategy'],
-                ].map(([gen,vw],i) => (
-                  <div key={i} className="grid grid-cols-2 border-b border-gray-100 dark:border-white/[0.04] last:border-0">
-                    <div className="px-5 py-4 border-r border-gray-200 dark:border-white/[0.06]"><p className="text-black dark:text-white/55 text-[13px] leading-[1.6]">{gen}</p></div>
-                    <div className="px-5 py-4"><p className="text-black dark:text-white/50 text-[13px] leading-[1.6]">{vw}</p></div>
-                  </div>
-                ))}
-              </div>
-            </div>
+            <Link
+              href="/portfolio"
+              className="inline-flex items-center gap-2 rounded-full border border-gray-300 px-6 py-3 text-sm font-bold transition-colors hover:border-vare-purple hover:text-vare-purple dark:border-white/20"
+            >
+              View all case studies <ArrowUpRight size={16} aria-hidden />
+            </Link>
           </div>
-        </div>
-      </section>
 
-      {/* ─── Shopify or Shopify Plus? ─── */}
-      <section className="py-24 sm:py-28 bg-gray-50 dark:bg-[#0d1225]/50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="sp-fade mb-12 max-w-2xl">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
-              <span className="w-2 h-2 rounded-full bg-vare-purple" /><span className="text-vare-purple">Shopify or Shopify Plus?</span>
-            </span>
-            <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15] mb-6">Knowing When You Have <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Actually Outgrown Standard Shopify</span></h2>
-            <div className="rounded-xl border-l-2 border-vare-purple/30 bg-gray-100 dark:bg-white/[0.03] p-5">
-              <p className="text-black/75 dark:text-white/65 text-base leading-[1.7]">Standard Shopify is the correct choice for the large majority of single-brand stores. Shopify Plus becomes worth the significantly higher monthly cost when you need specific capabilities the lower tier genuinely does not provide. The wrong answer in either direction is expensive.</p>
-            </div>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {/* Shopify (Standard) */}
-            <div className="sp-fade rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-white dark:bg-white/[0.02] p-6">
-              <div className="mb-5">
-                <h3 className="text-black dark:text-white font-bold text-lg mb-1">Shopify (Standard)</h3>
-                <p className="text-black dark:text-white/55 text-[13px]">Right for the large majority of single-brand stores</p>
-              </div>
-              <div className="mb-5">
-                <p className="text-[10px] font-bold text-emerald-500 uppercase tracking-[0.15em] mb-3">What You Get</p>
-                <ul className="space-y-2">
-                  {['Full theme & app customization','Reliable secure PCI-compliant checkout','Lower monthly cost than Plus','Massive app & theme ecosystem'].map((item,i) => (
-                    <li key={i} className="flex items-start gap-2 text-[13px] text-black/65 dark:text-white/55"><CheckCircle className="w-3.5 h-3.5 text-emerald-500 flex-shrink-0 mt-0.5" />{item}</li>
-                  ))}
-                </ul>
-              </div>
-              <div className="mb-5">
-                <p className="text-[10px] font-bold text-red-400 uppercase tracking-[0.15em] mb-3">What You Don&apos;t Get</p>
-                <ul className="space-y-2">
-                  {['Custom checkout page logic','Native multi-storefront management','Highest-tier API rate limits'].map((item,i) => (
-                    <li key={i} className="flex items-start gap-2 text-[13px] text-black dark:text-white/55"><span className="mt-1 text-red-400">×</span>{item}</li>
-                  ))}
-                </ul>
-              </div>
-              <div className="pt-4 border-t border-gray-100 dark:border-white/[0.04]">
-                <p className="text-xs text-black/55 dark:text-white/50">Best for: <span className="text-black/65 dark:text-white/55 font-bold">single-brand DTC, most growing retailers</span></p>
-              </div>
-            </div>
-            {/* Shopify Plus */}
-            <div className="sp-fade rounded-2xl border border-vare-purple/20 bg-white dark:bg-white/[0.02] p-6">
-              <div className="mb-5">
-                <h3 className="text-black dark:text-white font-bold text-lg mb-1">Shopify Plus</h3>
-                <p className="text-black dark:text-white/55 text-[13px]">Right when you need enterprise-tier control</p>
-              </div>
-              <div className="mb-5">
-                <p className="text-[10px] font-bold text-emerald-500 uppercase tracking-[0.15em] mb-3">What You Get</p>
-                <ul className="space-y-2">
-                  {['Checkout.liquid & checkout extensibility','Multi-storefront (Organization) management','Higher API limits for custom integrations','Dedicated platform support'].map((item,i) => (
-                    <li key={i} className="flex items-start gap-2 text-[13px] text-black/65 dark:text-white/55"><CheckCircle className="w-3.5 h-3.5 text-emerald-500 flex-shrink-0 mt-0.5" />{item}</li>
-                  ))}
-                </ul>
-              </div>
-              <div className="mb-5">
-                <p className="text-[10px] font-bold text-amber-400 uppercase tracking-[0.15em] mb-3">What It Costs You</p>
-                <ul className="space-y-2">
-                  {['Significantly higher monthly platform cost','Often requires more complex agency support'].map((item,i) => (
-                    <li key={i} className="flex items-start gap-2 text-[13px] text-black dark:text-white/55"><span className="mt-1 text-amber-400">!</span>{item}</li>
-                  ))}
-                </ul>
-              </div>
-              <div className="pt-4 border-t border-gray-100 dark:border-white/[0.04]">
-                <p className="text-xs text-black/55 dark:text-white/50">Best for: <span className="text-black/65 dark:text-white/55 font-bold">multi-brand operations, high-volume enterprise retail</span></p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ─── Theme Architecture ─── */}
-      <section className="py-24 sm:py-28 bg-white dark:bg-[#0a0e1a]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div className="sp-fade">
-              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
-                <span className="w-2 h-2 rounded-full bg-vare-purple" /><span className="text-vare-purple">Theme Architecture</span>
-              </span>
-              <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15] mb-6">Online Store 2.0 Changed What <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">a Custom Shopify Build Actually Means</span></h2>
-              <p className="text-black/65 dark:text-white text-base leading-[1.75] mb-8">OS 2.0 introduced flexible sections and blocks on every template – not just the homepage. A well-built theme today should be editable by your team for most day-to-day changes without touching code. As a Shopify website design company that has built on OS 2.0 since it launched, we structure every theme around that goal from the first component, not as a feature added after the core build.</p>
-              <div className="space-y-5">
-                {[
-                  {code:'LIQ',t:'Clean Liquid Architecture',d:'Well-structured Liquid templates with logical partials, minimal inline scripts, and a predictable file organization.'},
-                  {code:'SEC',t:'Sections & Blocks Everywhere',d:'Every template built with flexible sections and blocks, so your team can rearrange and customize pages without touching code.'},
-                  {code:'MTA',t:'Metafields & Metaobjects',d:'Structured custom data using metafields and metaobjects instead of app-dependent workarounds for product and collection content.'},
-                  {code:'APP',t:'App Block Compatibility',d:'Theme architecture designed to work cleanly with app blocks, avoiding the script injection conflicts that slow most Shopify stores.'},
-                ].map((item,i) => (
-                  <div key={i} className="flex items-start gap-3">
-                    <div className="w-8 h-8 rounded-full bg-vare-purple/10 flex items-center justify-center flex-shrink-0"><span className="text-[8px] font-black text-vare-purple">{item.code}</span></div>
-                    <div><p className="text-black dark:text-white text-sm font-bold">{item.t}</p><p className="text-black dark:text-white/55 text-[13px] leading-[1.6] mt-0.5">{item.d}</p></div>
-                  </div>
-                ))}
-              </div>
-            </div>
-            <div className="sp-fade">
-              <div className="rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02] p-6">
-                <p className="text-xs font-bold text-black/55 dark:text-white/50 uppercase tracking-widest mb-5">Theme &amp; App Health Check</p>
-                <div className="space-y-0 divide-y divide-gray-100 dark:divide-white/[0.04]">
-                  {[
-                    {l:'Active app count',v:'7 (was 16)',c:'text-emerald-500'},
-                    {l:'Avg. page load time',v:'1.2s',c:'text-emerald-500'},
-                    {l:'Theme architecture',v:'OS 2.0 ✓',c:'text-emerald-500'},
-                    {l:'Core Web Vitals',v:'All green ✓',c:'text-emerald-500'},
-                    {l:'Merchant-editable sections',v:'100%',c:'text-vare-purple'},
-                  ].map((row,i) => (
-                    <div key={i} className="flex items-center justify-between py-3.5 first:pt-0 last:pb-0">
-                      <span className="text-black dark:text-white/50 text-sm">{row.l}</span>
-                      <span className={`text-sm font-bold ${row.c}`}>{row.v}</span>
+          <div className="-mx-6 flex snap-x snap-mandatory gap-5 overflow-x-auto px-6 pb-4 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-3 md:gap-7 md:overflow-visible md:px-0 md:pb-0">
+            {stores.map((c, i) => (
+              <article
+                key={c.slug}
+                className={`group relative aspect-[3/4] w-[82%] shrink-0 snap-center overflow-hidden rounded-[2rem] bg-[#1a1028] text-white shadow-xl md:w-auto ${i === 1 ? 'md:translate-y-10' : ''}`}
+              >
+                { }
+                <img
+                  src={c.img}
+                  alt={c.alt}
+                  loading="lazy"
+                  width={780}
+                  height={1688}
+                  className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.04]"
+                />
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0a0612] via-[#0a0612]/95 via-55% to-transparent px-7 pb-7 pt-36">
+                  <p className="mb-2 text-xs font-bold text-[#ff8fcf]">Shopify · {c.place}</p>
+                  <h3 className="mb-2 text-2xl font-black leading-tight tracking-tight text-white">
+                    <Link href={`/portfolio/${c.slug}`} className="after:absolute after:inset-0">
+                      {c.name}
+                    </Link>
+                  </h3>
+                  <p className="mb-5 text-[0.95rem] leading-relaxed text-white/70">{c.line}</p>
+                  <dl className="flex items-end justify-between gap-6">
+                    <div className="flex gap-7">
+                      {c.facts.map(([n, l]) => (
+                        <div key={l}>
+                          <dt className="sr-only">{l}</dt>
+                          <dd>
+                            <span className="block text-2xl font-black tracking-tight">{n}</span>
+                            <span className="block text-xs text-white/55">{l}</span>
+                          </dd>
+                        </div>
+                      ))}
                     </div>
-                  ))}
+                    <span aria-hidden className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white text-[#0a0612] transition-transform group-hover:rotate-45">
+                      <ArrowUpRight size={18} />
+                    </span>
+                  </dl>
                 </div>
-              </div>
-            </div>
+              </article>
+            ))}
           </div>
+
+          <p className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-2 md:mt-20">
+            <span className="font-extrabold">More Shopify builds:</span>
+            {moreBuilds.map(([href, label]) => (
+              <A key={href} href={href}>{label}</A>
+            ))}
+          </p>
+
+          <CtaBar
+            title="Want a store like these?"
+            note="Tell us what you sell and when you want to launch."
+            button="Start your Shopify store"
+          />
         </div>
       </section>
 
-      {/* ─── What's Included ─── */}
-      <section className="py-24 sm:py-28 bg-gray-50 dark:bg-[#0d1225]/50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="sp-fade mb-12 max-w-2xl">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
-              <span className="w-2 h-2 rounded-full bg-vare-pink" /><span className="text-vare-pink">What&apos;s Included</span>
-            </span>
-            <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">What Our Shopify Store <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Development Services Deliver</span></h2>
-            <p className="text-black dark:text-white mt-4">Custom theme development, checkout optimization, app strategy, and content architecture – the full scope of what a Shopify store actually needs to perform, delivered as one engagement rather than separate contracts that never quite align.</p>
+      {/* ================= PRICING: packages, comparison table, single jobs ================= */}
+      <section className="bg-gray-50 py-20 sm:py-28 dark:bg-[#0d1225]/50">
+        <div className="mx-auto max-w-7xl px-6">
+          <div className="mx-auto mb-16 max-w-3xl text-center">
+            <H2 id="cost" className="mb-6">How much does Shopify development cost?</H2>
+            <p className="text-xl leading-[1.65] text-gray-700 dark:text-white/65">
+              Our Shopify development services have fixed prices: $499 for a tune-up of a live store, $999 for a full
+              store with up to 1,000 products, and $1,999 for a larger store with a migration. Single fixes start at
+              $99.
+            </p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {[
-              {code:'DEV',t:'Custom Theme Development',d:'A fully custom Online Store 2.0 theme built around your brand – not a purchased theme with your colors swapped in. Clean Liquid architecture, merchant-editable sections on every template, and a codebase the next developer can actually work with.'},
-              {code:'CHK',t:'Checkout Optimization',d:'Conversion-focused checkout configuration optimized within Shopify\'s platform limits on standard, or full checkout extensibility and Checkout.liquid builds on Shopify Plus. We\'ll tell you which applies to your situation before any work starts.'},
-              {code:'APP',t:'App Audit & Strategy',d:'A full app stack audit identifying redundant, unused, or performance-damaging apps and replacing them with lean alternatives or native Shopify functionality. Most stores cut their app count in half without losing a single capability they were actively using.'},
-              {code:'MTA',t:'Metafields & Content Architecture',d:'Structured product and collection content using native metafields and metaobjects, built for both merchant editing and SEO visibility. The content layer most eCommerce website agency builds skip – and most stores regret not having done from the start.'},
-              {code:'MIG',t:'Migration to Shopify',d:'Full product, customer, and content migrations from WooCommerce, Magento, or BigCommerce – with 301 redirect mapping to protect existing SEO equity through the transition and a feature parity gap analysis before cutover day.'},
-              {code:'PLS',t:'Shopify Plus & Headless Builds',d:'Checkout extensibility, multi-storefront Organization setup, and Hydrogen headless builds for stores that have genuinely outgrown standard Shopify – scoped honestly against your actual requirements, not upsold as a default recommendation.'},
-            ].map((c,i) => (
-              <div key={i} className="sp-fade rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-white dark:bg-white/[0.02] p-6">
-                <div className="w-8 h-8 rounded-full bg-vare-purple/10 flex items-center justify-center mb-4"><span className="text-[7px] font-black text-vare-purple">{c.code}</span></div>
-                <h3 className="text-black dark:text-white font-bold text-base mb-2">{c.t}</h3>
-                <p className="text-black dark:text-white text-base leading-[1.7]">{c.d}</p>
-              </div>
+
+          <div className="grid gap-7 lg:grid-cols-3 lg:items-center">
+            {plans.map((p) => (
+              <article
+                key={p.name}
+                className={
+                  p.featured
+                    ? 'relative rounded-[2.2rem] bg-gradient-to-br from-vare-purple via-vare-pink to-vare-purple-light p-[2px] shadow-[0_40px_80px_-30px_rgba(236,0,140,0.5)]'
+                    : 'rounded-[2.2rem] border border-gray-200 bg-white dark:border-white/10 dark:bg-white/[0.04]'
+                }
+              >
+                <div className={p.featured ? 'rounded-[calc(2.2rem-2px)] bg-[#0a0612] p-9 text-white sm:p-10 lg:py-14' : 'p-9 sm:p-10'}>
+                  <h3 className={p.featured ? 'mb-2 text-xl font-extrabold text-white' : 'mb-2 text-xl font-extrabold'}>{p.name}</h3>
+                  <p className={p.featured ? 'mb-8 text-white/65' : 'mb-8 text-gray-600 dark:text-white/60'}>{p.who}</p>
+                  <p className="mb-8">
+                    <span className="block text-[3.25rem] font-black leading-none tracking-[-0.03em]">{p.price}</span>
+                    <span className={p.featured ? 'mt-3 block text-white/60' : 'mt-3 block text-gray-500 dark:text-white/50'}>{p.time}</span>
+                  </p>
+                  <ul className={p.featured ? 'mb-9 space-y-3.5 border-t border-white/15 pt-8 font-medium' : 'mb-9 space-y-3.5 border-t border-gray-200 pt-8 font-medium dark:border-white/10'}>
+                    {p.includes.map((x) => (
+                      <li key={x} className="flex gap-3">
+                        <Check size={18} strokeWidth={3} aria-hidden className="mt-0.5 shrink-0 text-vare-pink" />
+                        {x}
+                      </li>
+                    ))}
+                  </ul>
+                  <Link
+                    href="/contact"
+                    className={
+                      p.featured
+                        ? 'flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light px-6 py-4 text-sm font-bold text-white transition-transform hover:-translate-y-0.5'
+                        : 'flex items-center justify-center gap-2 rounded-full border border-gray-300 px-6 py-4 text-sm font-bold transition-colors hover:border-vare-purple hover:text-vare-purple dark:border-white/20 dark:hover:bg-white/10 dark:hover:text-white'
+                    }
+                  >
+                    {p.cta} <ArrowRight size={15} aria-hidden />
+                  </Link>
+                </div>
+              </article>
             ))}
           </div>
-        </div>
-      </section>
 
-      {/* ─── Built For Your Situation ─── */}
-      <section className="py-24 sm:py-28 bg-white dark:bg-[#0a0e1a]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="sp-fade mb-12 max-w-2xl">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
-              <span className="w-2 h-2 rounded-full bg-vare-purple" /><span className="text-vare-purple">Built for Your Situation</span>
-            </span>
-            <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">The Right Engagement <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">For Where You&apos;re Starting</span></h2>
-            <p className="text-black dark:text-white mt-4">A brand-new build, a platform migration, and a rescue of an existing slow store all need a different starting point.</p>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {[
-              {tag:'Greenfield',t:'New Shopify Builds',d:'Starting from scratch with a clean Online Store 2.0 theme, lean app stack, and structured content from day one.',bullets:['Custom OS 2.0 theme from scratch','Lean, intentional app selection','Metafield & content architecture','Conversion-optimized product pages'],stat:'5–8 wks',statl:'avg. build timeline'},
-              {tag:'Migration',t:'WooCommerce → Shopify',d:'Moving to Shopify for reliability and managed infrastructure, without losing existing SEO equity or customer data.',bullets:['Full product & customer data migration','301 redirect mapping for SEO preservation','Feature parity gap analysis','Parallel staging & safe cutover'],stat:'Zero',statl:'SEO equity lost on migration'},
-              {tag:'Rescue',t:'Slow or Overgrown Store Rebuilds',d:'An existing Shopify store weighed down by too many apps, a stretched theme, and slow page loads.',bullets:['Full app stack audit & cleanup','Theme rebuild on OS 2.0','Performance & Core Web Vitals fix','Checkout flow optimization'],stat:'-55%',statl:'avg. app count reduction'},
-              {tag:'Enterprise',t:'Shopify Plus & Headless Scale-Up',d:'Stores that have genuinely outgrown standard Shopify and need Plus-tier or headless capabilities.',bullets:['Checkout extensibility setup','Multi-storefront management','Hydrogen headless builds','Custom API & integration work'],stat:'99.9%',statl:'avg. uptime at scale'},
-            ].map((c,i) => (
-              <div key={i} className="sp-fade rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-gray-50 dark:bg-white/[0.02] p-6 flex flex-col">
-                <span className="text-vare-purple text-xs font-bold uppercase tracking-[0.15em] mb-3">{c.tag}</span>
-                <h3 className="text-black dark:text-white font-bold text-base mb-2">{c.t}</h3>
-                <p className="text-black dark:text-white text-[13px] leading-[1.6] mb-5">{c.d}</p>
-                <ul className="space-y-2 mb-6 flex-1">{c.bullets.map((b,j) => <li key={j} className="flex items-start gap-2 text-xs text-black/70 dark:text-white"><span className="mt-1 text-black/20 dark:text-white/15">→</span>{b}</li>)}</ul>
-                <div className="mt-auto pt-4 border-t border-gray-100 dark:border-white/[0.04]"><span className="text-vare-purple text-lg font-black">{c.stat}</span><span className="text-black/55 dark:text-white/50 text-xs ml-1.5">{c.statl}</span></div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ─── Our Process + Stats ─── */}
-      <section className="py-24 sm:py-28 bg-gray-50 dark:bg-[#0d1225]/50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="sp-fade text-center mb-12">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
-              <span className="w-2 h-2 rounded-full bg-vare-purple" /><span className="text-vare-purple">Our Process</span>
-            </span>
-            <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15]">From Audit <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">to a Fast, Clean Store</span></h2>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
-            {[
-              {n:'01 / Audit',t:'Theme & App Audit',d:'Full theme architecture and app stack review to identify exactly what\'s slowing the store down or causing conflicts.'},
-              {n:'02 / Plan',t:'Architecture & Strategy Plan',d:'A clear plan for app consolidation, theme rebuild scope, and any Plus or headless requirements.'},
-              {n:'03 / Build',t:'Development & Migration',d:'Theme and custom development on a staging environment, with careful migration and testing before anything goes live.'},
-              {n:'04 / Launch',t:'Launch & Ongoing Care',d:'Coordinated launch followed by app monitoring, theme updates, and performance checks on an ongoing basis.'},
-            ].map((s,i) => (
-              <div key={i} className="sp-fade rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-white dark:bg-white/[0.02] p-6">
-                <span className="text-vare-purple text-xs font-bold uppercase tracking-[0.15em] mb-3 block">{s.n}</span>
-                <h3 className="text-black dark:text-white font-bold text-base mb-2">{s.t}</h3>
-                <p className="text-black dark:text-white text-[13px] leading-[1.6]">{s.d}</p>
-              </div>
-            ))}
-          </div>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            {[{v:'95+',l:'Shopify Stores Built'},{v:'<1.3s',l:'Avg. Page Load Time'},{v:'-55%',l:'Avg. App Count Reduction'},{v:'4.9/5',l:'Average Client Rating'}].map((s,i) => (
-              <div key={i} className="sp-fade text-center"><div className="text-4xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">{s.v}</div><div className="text-black/55 dark:text-white/50 text-xs mt-2">{s.l}</div></div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <ServiceCaseStudiesSection
-        keywords={['shopify']}
-        heading="Shopify"
-        accentText="Case Studies"
-        fadeClass="sp-fade"
-        className="bg-gray-50 dark:bg-[#0d1225]/50"
-      />
-
-      {/* ─── Built for Search and AI ─── */}
-      <section className="py-24 sm:py-28 bg-gray-50 dark:bg-[#0d1225]/50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div className="sp-fade">
-              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
-                <span className="w-2 h-2 rounded-full bg-vare-purple" /><span className="text-vare-purple">Built for Search and AI</span>
+          {/* custom quote */}
+          <div className="mt-7 flex flex-wrap items-center justify-between gap-x-10 gap-y-5 rounded-[2rem] border-2 border-dashed border-gray-300 px-8 py-7 sm:px-10 dark:border-white/20">
+            <p>
+              <span className="block text-2xl font-black tracking-tight">Custom quote</span>
+              <span className="mt-1 block text-lg text-gray-600 dark:text-white/60">
+                A custom Shopify theme, Shopify Plus, headless or a catalog over 3,000 products.
               </span>
-              <h2 className="text-3xl md:text-[2.5rem] font-black text-black dark:text-white leading-[1.15] mb-6">A Fast Shopify Store <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">Is Also a More Visible One</span></h2>
-              <p className="text-black/65 dark:text-white text-base leading-[1.75] mb-8">Page speed, clean markup, and structured content aren&apos;t just user-experience concerns - they&apos;re direct inputs into how well a store ranks and whether AI shopping assistants can parse it accurately. A Shopify build done right gives our SEO team a foundation to build on instead of technical debt to work around.</p>
-              <div className="space-y-3">
-                {['Clean, semantic markup from the theme up','Product & FAQ schema implemented by default','Coordinated with our SEO & content teams','Core Web Vitals benchmarked at launch'].map((item,i) => (
-                  <div key={i} className="flex items-center gap-3"><CheckCircle className="w-4 h-4 text-vare-purple flex-shrink-0" /><span className="text-black/65 dark:text-white/55 text-sm">{item}</span></div>
-                ))}
-              </div>
-            </div>
-            <div className="sp-fade">
-              <div className="rounded-2xl border border-gray-200 dark:border-white/[0.06] bg-white dark:bg-white/[0.02] p-6">
-                <div className="space-y-0 divide-y divide-gray-100 dark:divide-white/[0.04]">
-                  {[
-                    {l:'Core Web Vitals',v:'All green ✓',c:'text-emerald-500'},
-                    {l:'Product schema coverage',v:'100%',c:'text-emerald-500'},
-                    {l:'App script conflict scan',v:'Clean ✓',c:'text-emerald-500'},
-                    {l:'Mobile performance score',v:'96 / 100',c:'text-emerald-500'},
-                    {l:'Maintenance cadence',v:'Weekly',c:'text-vare-purple'},
-                  ].map((row,i) => (
-                    <div key={i} className="flex items-center justify-between py-3.5 first:pt-0 last:pb-0">
-                      <span className="text-black dark:text-white/50 text-sm">{row.l}</span>
-                      <span className={`text-sm font-bold ${row.c}`}>{row.v}</span>
-                    </div>
+            </p>
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-2 rounded-full border border-gray-300 bg-white px-7 py-4 text-sm font-bold transition-colors hover:border-vare-purple hover:text-vare-purple dark:border-white/20 dark:bg-transparent dark:hover:bg-white/10 dark:hover:text-white"
+            >
+              Request a quote <ArrowRight size={15} aria-hidden />
+            </Link>
+          </div>
+
+          {/* comparison table */}
+          <h3 className="mb-8 mt-20 text-center text-3xl font-black tracking-tight md:text-4xl">
+            What’s included in each Shopify package
+          </h3>
+          <p className="mb-3 text-xs font-semibold text-gray-500 md:hidden dark:text-white/45">Swipe to compare</p>
+          <div className="overflow-x-auto rounded-[2rem] border border-gray-200 bg-white dark:border-white/10 dark:bg-white/[0.04]">
+            <table className="w-full min-w-[640px] table-fixed text-left text-base md:text-lg">
+              <caption className="sr-only">Vareweb Shopify packages compared: Store Tune-Up, Full Store and Growth Store</caption>
+              <thead>
+                <tr>
+                  <td className="w-[26%] px-5 py-6 md:px-8" />
+                  {compareCols.map((c, i) => (
+                    <th key={c} scope="col" className={i === 1 ? 'bg-vare-purple/[0.07] px-6 py-6 text-xl font-black dark:bg-white/[0.06]' : 'px-6 py-6 text-xl font-black'}>
+                      {c}
+                    </th>
                   ))}
-                </div>
-              </div>
+                </tr>
+              </thead>
+              <tbody>
+                {compareRows.map((r, ri) => (
+                  <tr key={r.label} className="border-t border-gray-200 dark:border-white/10">
+                    <th scope="row" className="px-5 py-5 text-sm font-bold text-gray-600 md:px-8 md:text-base dark:text-white/55">{r.label}</th>
+                    {r.cells.map((c, i) => (
+                      <td
+                        key={`${r.label}-${i}`}
+                        className={`px-6 py-5 ${i === 1 ? 'bg-vare-purple/[0.07] dark:bg-white/[0.06]' : ''} ${ri === 0 ? 'text-2xl font-black' : c === 'Not included' ? 'text-gray-400 dark:text-white/35' : 'font-semibold'}`}
+                      >
+                        {c}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          {/* single jobs */}
+          <div className="mt-20 grid gap-10 lg:grid-cols-[0.75fr_1.25fr] lg:gap-16">
+            <div>
+              <h3 className="mb-5 text-3xl font-black tracking-tight md:text-4xl">Only need one thing done?</h3>
+              <p className="mb-5 text-lg leading-[1.7] text-gray-700 dark:text-white/65">
+                Single Shopify jobs have fixed prices too, and most are finished in 2 to 3 days.
+              </p>
+              <p className="leading-[1.75] text-gray-600 dark:text-white/55">
+                Not included in any price: your Shopify plan (from $29 a month on Basic, billed yearly), paid apps, a
+                paid theme licence, product photography and writing product descriptions from scratch. You send product
+                details in a spreadsheet and we upload them.
+              </p>
             </div>
+            <ul className="divide-y divide-gray-200 rounded-[2rem] bg-white px-7 py-3 sm:px-9 dark:divide-white/10 dark:bg-white/[0.05]">
+              {singleJobs.map(([job, note, price]) => (
+                <li key={job} className="flex items-center justify-between gap-6 py-5">
+                  <span>
+                    <span className="block text-lg font-extrabold leading-snug">{job}</span>
+                    <span className="block text-gray-600 dark:text-white/55">{note}</span>
+                  </span>
+                  <span className="shrink-0 text-right text-xl font-black tracking-tight text-vare-purple dark:text-vare-purple-light">{price}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
 
-      {/* ─── FAQ ─── */}
-      <section className="py-24 sm:py-28 bg-white dark:bg-[#0a0e1a]">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="sp-fade text-center mb-12">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-6">
-              <span className="w-2 h-2 rounded-full bg-vare-pink" /><span className="text-vare-pink">Questions &amp; Answers</span>
-            </span>
-            <h2 className="text-2xl md:text-3xl font-black text-black dark:text-white">Shopify Development <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple to-vare-purple-light">FAQ</span></h2>
-            <p className="text-black dark:text-white mt-3 text-sm">Straight answers to the questions we hear most often from new clients.</p>
+      {/* ================= SEO + AI SEARCH: gradient panel ================= */}
+      <section className="px-3 py-20 sm:px-5 sm:py-28">
+        <div className="relative isolate mx-auto grid max-w-[84rem] gap-12 overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-vare-purple via-[#8a2a8e] to-vare-pink px-7 py-14 text-white sm:px-14 sm:py-20 lg:grid-cols-[1fr_1fr] lg:items-center lg:gap-16">
+          <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 -z-10 h-80 w-80 rounded-full bg-white/20 blur-[90px]" />
+          <div>
+            <H2 id="seo" className="mb-6 text-white">Shopify stores built for SEO and AI search</H2>
+            <p className="mb-9 max-w-lg text-xl leading-[1.65] text-white/85">
+              A store nobody finds doesn’t sell. Every build ships with what Google and AI engines like ChatGPT need to
+              read it.
+            </p>
+            <Link
+              href="/services/ecommerce-seo"
+              className="inline-flex items-center gap-2 rounded-full bg-white px-8 py-4 text-sm font-bold text-vare-purple transition-all hover:-translate-y-0.5 hover:shadow-[0_10px_40px_rgba(0,0,0,0.25)]"
+            >
+              See our ecommerce SEO services <ArrowRight size={16} aria-hidden />
+            </Link>
           </div>
-          <div className="divide-y divide-gray-200 dark:divide-white/[0.06]">
-            {[
-              {q:'Do we actually need Shopify Plus, or is standard Shopify enough?',a:'Standard Shopify is the correct answer for the large majority of single-brand stores. Shopify Plus becomes worth the significantly higher monthly cost specifically when you need checkout extensibility, multi-storefront management via the Organization dashboard, or higher API limits for custom integrations. It is a meaningfully different tier, not just a larger plan. We give every client an honest read on which one actually fits their revenue level and operational complexity before any scope is proposed.'},
-              {q:'Why is our Shopify store slow when Shopify is supposed to be fast?',a:'App bloat, almost always. Shopify\'s infrastructure is genuinely fast – but 14 third-party apps each injecting their own JavaScript on every page load creates a script payload that Shopify\'s CDN cannot overcome. Slow Shopify stores are an app and theme problem, not a platform problem. A proper audit identifies the exact apps and scripts contributing to page load time so they can be consolidated, replaced with custom code, or removed entirely.'},
-              {q:'Can we actually customize the Shopify checkout?',a:'On standard Shopify, checkout customization has real, hard limits set by the platform. You can customize branding, add upsell blocks, and configure some settings – but not the checkout page flow, field logic, or core structure. On Shopify Plus, you get Checkout Extensibility, which allows meaningful customization via apps and custom UI extensions. We scope every project against what the platform actually allows rather than what clients assume is possible, so there are no surprises mid-build.'},
-              {q:'Can you migrate us from WooCommerce to Shopify?',a:'Yes, and we do it properly. Full migration covers product data, customer records, order history, and content, with 301 redirect mapping for every changed URL to protect existing search rankings through the transition. We also run a feature parity gap analysis before migration starts – identifying every WooCommerce-specific functionality that works differently on Shopify and resolving it before it becomes a launch-day problem. Most migrations we handle involve stores with significant organic traffic where preserving SEO equity is non-negotiable.'},
-              {q:'How many apps should a Shopify store actually have?',a:'A well-scoped Shopify store should run on 6 to 10 apps covering genuine, non-overlapping needs, with native Shopify features or lightweight custom Liquid handling everything else. Most stores we audit run 14 to 18, with 4 to 6 apps doing redundant work, 2 to 3 abandoned apps still loading scripts on every page, and several adding features that Shopify now handles natively. The cleanup alone – without a single new feature – typically produces meaningful speed improvements.'},
-              {q:'Do you handle ongoing maintenance after launch?',a:'Yes. Ongoing care covers app monitoring, theme updates when Shopify releases OS 2.0 changes, performance benchmarking, Core Web Vitals checks, and content support. Shopify handles hosting and platform security, but your theme and app stack need active management to stay fast and conflict-free as apps update and your catalog grows. We offer ongoing monthly retainers specifically structured around what a Shopify store actually needs post-launch, not a generic web maintenance package.'},
-              {q:'What separates dedicated Shopify developers from a general web agency?',a:'Platform-specific depth. A general agency building on Shopify for the first time has to learn the platform\'s constraints, OS 2.0 architecture, checkout limitations, and app ecosystem on your project. Dedicated Shopify developers already know where the hard limits are, which apps conflict with each other, what OS 2.0 sections can and cannot do, and how to build a theme that stays maintainable as your team grows. That depth is the difference between a store that performs well at launch and one that still performs well two years later.'},
-              {q:'Are you a Shopify website design company that builds fully custom themes?',a:'Yes. Every build starts from a blank OS 2.0 theme structure – not a purchased theme with your logo and colors swapped in. Custom theme development means the architecture is designed around your catalog structure, your content needs, and your conversion goals. The sections are built for your specific product types, not generic enough to work for everyone. And because we write clean, well-documented Liquid, the next developer who works on your store can actually understand what was built and why.'},
-              {q:'Are you a Shopify web design agency or just a development team?',a:'Both. Our Shopify work combines visual design – brand-aligned UI, typography, layout, and product photography integration – with the development that makes it perform. We do not outsource either side of the build. Design and development work together from the wireframe stage, which means the final theme is both visually coherent and technically clean, rather than a design handed off to a developer who implements it in ways that create performance issues or maintainability problems later.'},
-              {q:'As an eCommerce website agency, do you handle SEO as part of the Shopify build?',a:'Technical SEO is built into every Shopify project by default – semantic markup, structured data for products and FAQs, clean URL structure, 301 redirects on migration, and Core Web Vitals benchmarking at launch. For ongoing SEO content strategy, collection page optimization, and link building, we coordinate with or hand off to SEO specialists depending on the engagement. The goal is always to hand off a store where the technical foundation is solid enough that SEO work can compound on top of it, rather than fighting technical debt first.'},
-            ].map((faq,i) => (
-              <div key={i} className="sp-fade">
-                <button onClick={() => setOpenFaq(openFaq === i ? null : i)} className="w-full flex items-center justify-between gap-4 py-6 text-left">
-                  <span className={`text-base font-bold transition-colors ${openFaq === i ? 'text-vare-purple' : 'text-black dark:text-white'}`}>{faq.q}</span>
-                  <span className={`text-vare-purple transition-transform duration-300 flex-shrink-0 ${openFaq === i ? 'rotate-45' : ''}`}>+</span>
-                </button>
-                <div className={`overflow-hidden transition-all duration-500 ${openFaq === i ? 'max-h-96 opacity-100 pb-6' : 'max-h-0 opacity-0'}`}>
-                  <p className="text-black dark:text-white text-base leading-[1.7]">{faq.a}</p>
+          <ul className="space-y-4">
+            {seoLinks.map(([href, title, note]) => (
+              <li key={href}>
+                <Link
+                  href={href}
+                  className="group flex items-center justify-between gap-6 rounded-3xl bg-white/[0.12] px-7 py-6 backdrop-blur transition-colors hover:bg-white/20"
+                >
+                  <span>
+                    <span className="block text-xl font-extrabold leading-snug">{title}</span>
+                    <span className="mt-1 block text-white/75">{note}</span>
+                  </span>
+                  <ArrowUpRight size={22} aria-hidden className="shrink-0 transition-transform group-hover:rotate-45" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* ================= BLOG ================= */}
+      <section className="pb-20 sm:pb-28">
+        <div className="mx-auto max-w-7xl px-6">
+          <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
+            <H2 id="guides">Shopify guides from our team</H2>
+            <Link
+              href="/blogs"
+              className="inline-flex items-center gap-2 rounded-full border border-gray-300 px-6 py-3 text-sm font-bold transition-colors hover:border-vare-purple hover:text-vare-purple dark:border-white/20"
+            >
+              View all articles <ArrowUpRight size={16} aria-hidden />
+            </Link>
+          </div>
+          <div className="-mx-6 flex snap-x snap-mandatory gap-5 overflow-x-auto px-6 pb-4 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-3 md:gap-7 md:overflow-visible md:px-0 md:pb-0">
+            {blogCards.map((b) => (
+              <article key={b.href} className="group relative w-[84%] shrink-0 snap-center md:w-auto">
+                <div className="mb-6 aspect-[16/9] overflow-hidden rounded-[1.75rem] bg-[#e9e2f3]">
+                  { }
+                  <img src={b.img} alt={b.alt} loading="lazy" width={736} height={413} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
                 </div>
-              </div>
+                <p className="mb-2.5 text-sm font-bold text-vare-pink">{b.topic}</p>
+                <h3 className="text-[1.4rem] font-extrabold leading-snug tracking-tight transition-colors group-hover:text-vare-purple dark:group-hover:text-vare-purple-light">
+                  <Link href={b.href} className="after:absolute after:inset-0">
+                    {b.title}
+                  </Link>
+                </h3>
+              </article>
             ))}
           </div>
         </div>
       </section>
 
-      <ServiceBlogSection
-        keyword="Shopify"
-        heading="Shopify"
-        accentText="Insights"
-        fadeClass="sp-fade"
-        className="bg-gray-50 dark:bg-[#0d1225]/50"
-      />
+      {/* ================= FAQ ================= */}
+      <section className="bg-gray-50 py-20 sm:py-28 dark:bg-[#0d1225]/50">
+        <div className="mx-auto grid max-w-7xl gap-12 px-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+          <div className="self-start lg:sticky lg:top-32">
+            <H2 id="faq" className="mb-8">Shopify development questions</H2>
+            <p className="mb-4 font-extrabold">Guides for the next question</p>
+            <ul className="mb-10 space-y-3 text-lg">
+              {moreGuides.map(([href, label]) => (
+                <li key={href}>
+                  <A href={href}>{label}</A>
+                </li>
+              ))}
+            </ul>
+            <p className="mb-4 font-extrabold">Related services</p>
+            <ul className="flex flex-wrap gap-2.5">
+              {relatedServices.map(([href, label]) => (
+                <li key={href}>
+                  <Link
+                    href={href}
+                    className="inline-flex items-center gap-2 rounded-full border border-gray-300 bg-white px-4 py-2 text-sm font-bold transition-colors hover:border-vare-purple hover:text-vare-purple dark:border-white/20 dark:bg-transparent"
+                  >
+                    {label} <ArrowUpRight size={14} aria-hidden />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="space-y-3">
+            {faqs.map((f) => (
+              <details key={f.q} className="group rounded-3xl bg-white px-7 py-6 open:shadow-lg dark:bg-white/[0.05]">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-xl font-extrabold leading-snug [&::-webkit-details-marker]:hidden">
+                  <h3>{f.q}</h3>
+                  <span
+                    aria-hidden
+                    className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-vare-purple/10 text-vare-purple transition-transform group-open:rotate-45 dark:bg-white/10 dark:text-white"
+                  >
+                    <Plus size={18} strokeWidth={2.5} />
+                  </span>
+                </summary>
+                <p className="mt-4 max-w-2xl text-lg leading-[1.7] text-gray-700 dark:text-white/65">{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
 
-      {/* ─── CTA ─── */}
-      <section className="py-20 bg-gray-50 dark:bg-[#0d1225]/50">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="rounded-[2rem] bg-gradient-to-br from-gray-300 via-gray-100 to-white dark:from-[#0d1225] dark:via-[#0a0e1a] dark:to-[#0a0e1a] border border-gray-200 shadow-2xl dark:border-white/[0.2] relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-vare-purple/[0.06] dark:bg-vare-purple/[0.08] rounded-full blur-[150px]" />
-            <div className="relative z-10 py-16 sm:py-20 px-8 sm:px-12 md:px-20 text-center">
-              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 dark:border-white/[0.08] text-xs font-bold uppercase tracking-[0.15em] mb-8"><span className="w-2 h-2 rounded-full bg-vare-purple" /><span className="text-vare-purple">Start Building</span></span>
-              <h2 className="text-4xl md:text-5xl font-black text-black dark:text-white mb-6 leading-[1.15]">Find Out What Is Actually <span className="text-transparent bg-clip-text bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light">Slowing Your Shopify Store Down</span></h2>
-              <p className="text-black dark:text-white max-w-xl mx-auto mb-10 text-base leading-relaxed">Get a free theme and app audit from a Texas-based Shopify web design agency – and see exactly which apps, theme issues, and configuration decisions are costing you speed and sales, with specific fixes rather than a generic recommendations report.</p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Link href="/contact" className="px-10 py-4 bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light text-white font-bold text-sm rounded-full hover:shadow-[0_10px_40px_rgba(99,53,133,0.35)] transition-all hover:-translate-y-0.5">Get a Free Shopify Audit</Link>
-                <Link href="/contact" className="px-10 py-4 bg-transparent text-black/80 dark:text-white/80 font-bold text-sm rounded-full border border-gray-300 dark:border-white/15 hover:bg-gray-100 dark:hover:bg-white/5 transition-all">Talk to Our Team</Link>
-              </div>
-              <div className="flex items-center justify-center gap-6 mt-8">
-                {['Free Theme & App Audit','Transparent Timeline','No Long-Term Lock-In'].map((t,i) => (
-                  <span key={i} className="text-black/50 dark:text-white/45 text-xs">{t}</span>
-                ))}
-              </div>
-            </div>
+      {/* ================= CLOSING CTA ================= */}
+      <section className="px-3 py-20 sm:px-5 sm:py-28">
+        <div className="relative isolate mx-auto max-w-[84rem] overflow-hidden rounded-[2.5rem] bg-[#0a0612] px-7 py-16 text-center text-white sm:px-14 sm:py-24">
+          <div aria-hidden className="pointer-events-none absolute left-1/2 top-0 -z-10 h-[380px] w-[820px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-r from-vare-purple via-vare-pink to-vare-purple-light opacity-70 blur-[110px]" />
+          <h2 className="mx-auto mb-6 max-w-4xl text-[clamp(2.4rem,5.4vw,4.4rem)] font-black leading-[1.02] tracking-[-0.035em] text-white">
+            Tell us what your Shopify store needs.
+          </h2>
+          <p className="mx-auto mb-10 max-w-xl text-xl leading-[1.65] text-white/75">
+            A new store, a fix or a move from another platform. You get a fixed quote and a timeline before any work
+            starts.
+          </p>
+          <div className="flex flex-wrap items-center justify-center gap-4">
+            <PrimaryButton href="/contact">Get a free quote</PrimaryButton>
+            <a
+              href="tel:+14694666031"
+              className="inline-flex items-center gap-2 rounded-full border border-white/25 px-7 py-4 text-sm font-bold transition-colors hover:bg-white/10"
+            >
+              Call +1 (469) 466-6031
+            </a>
           </div>
         </div>
       </section>
