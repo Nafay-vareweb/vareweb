@@ -6,6 +6,9 @@ const CDN = 'https://res.cloudinary.com/np6wf7ks/image/upload';
 export const BRAND_IMAGES = {
   hoverLogo: `${CDN}/v1792710676/vareweb/brand/hover-logo.png`,
   hoverLogoDark: `${CDN}/v1792710676/vareweb/brand/hover-logo-dark.png`,
+  /** Browser-tab and home-screen icons: small copies of hoverLogoDark (the original is 870×638, 231 KB). */
+  favicon: `${CDN}/c_fit,w_64,h_64/f_png/v1792710676/vareweb/brand/hover-logo-dark.png`,
+  appleIcon: `${CDN}/c_fit,w_180,h_180/f_png/v1792710676/vareweb/brand/hover-logo-dark.png`,
   /** 512×512 square logo (schema.org Organization logo). */
   logo: `${CDN}/v1792710677/vareweb/brand/logo.png`,
   /** 1200×630 default social share image. */

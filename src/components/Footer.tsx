@@ -57,6 +57,7 @@ export default function Footer() {
     technology: [
       { label: 'What We Build', href: '/services' },
       { label: 'Success Stories', href: '/portfolio' },
+      { label: 'Game Studio', href: '/gaming' },
       { label: 'Innovation Lab', href: '/newsletter' },
     ],
     contact: [
@@ -163,7 +164,8 @@ export default function Footer() {
                   <button
                     type="submit"
                     disabled={isLoading}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-white/80 hover:text-white disabled:opacity-40 transition-colors"
+                    aria-label="Subscribe"
+                    className="absolute right-1.5 top-1/2 -translate-y-1/2 p-1.5 text-white/80 hover:text-white disabled:opacity-40 transition-colors"
                   >
                     <Send size={16} />
                   </button>

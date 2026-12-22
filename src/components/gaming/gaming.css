@@ -1,0 +1,576 @@
+/* /gaming page styles. Everything is scoped under .gx-root so none of it leaks
+   into the rest of the site. The page follows the site theme: light by default,
+   dark when <html> carries the .dark class (next-themes). Brand palette:
+   neon #A020F0, electric #8000FF, bright #9B30FF, deep #4B0082,
+   dark violet #1A0633, glow #C000FF, black #080808. */
+.gx-root {
+  --gx-neon: #a020f0;
+  --gx-bright: #9b30ff;
+  --gx-glow: #c000ff;
+
+  /* Light theme */
+  --gx-bg: #ffffff;
+  --gx-bg-alt: #f7f2ff;
+  --gx-surface: #ffffff;
+  --gx-surface-2: #f3ebff;
+  --gx-fg: #0b0414;
+  --gx-fg-2: rgba(11, 4, 20, 0.74);
+  --gx-fg-3: rgba(11, 4, 20, 0.6);
+  --gx-line: rgba(75, 0, 130, 0.13);
+  --gx-line-strong: rgba(128, 0, 255, 0.34);
+  /* Outlined display words (genre marquee): 3:1 against the tinted band. */
+  --gx-stroke: #ad5cff;
+  --gx-ink: #6a00d6;
+  --gx-chip: rgba(128, 0, 255, 0.07);
+  --gx-shadow: 0 28px 60px -34px rgba(75, 0, 130, 0.42);
+  --gx-blob: 0.3;
+  --gx-grain: 0.035;
+
+  background: var(--gx-bg);
+  color: var(--gx-fg);
+  font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  overflow-x: clip;
+  color-scheme: light;
+}
+
+.dark .gx-root {
+  --gx-bg: #080808;
+  --gx-bg-alt: #0c0614;
+  --gx-surface: #0f0918;
+  --gx-surface-2: #1a0633;
+  --gx-fg: #ffffff;
+  --gx-fg-2: rgba(255, 255, 255, 0.74);
+  --gx-fg-3: rgba(255, 255, 255, 0.52);
+  --gx-line: rgba(255, 255, 255, 0.09);
+  --gx-line-strong: rgba(192, 0, 255, 0.45);
+  --gx-stroke: #8a3fc4;
+  --gx-ink: #d4b0ff;
+  --gx-chip: rgba(160, 32, 240, 0.13);
+  --gx-shadow: 0 28px 60px -34px rgba(0, 0, 0, 0.9);
+  --gx-blob: 0.5;
+  --gx-grain: 0.07;
+  color-scheme: dark;
+}
+
+.gx-root ::selection {
+  background: var(--gx-neon);
+  color: #fff;
+}
+
+/* Section rhythm: plain and tinted backgrounds alternate down the page. */
+.gx-section {
+  position: relative;
+  background: var(--gx-bg);
+}
+.gx-section-alt {
+  position: relative;
+  background: var(--gx-bg-alt);
+}
+
+/* Sections below the hero render only as they near the screen; see defer.ts for the
+   placeholder heights. Paint containment comes with it: like overflow: hidden, nothing a
+   section draws can spill outside its box. */
+.gx-defer {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto var(--gx-h-sm, 1500px);
+}
+@media (min-width: 768px) {
+  .gx-defer {
+    contain-intrinsic-block-size: auto var(--gx-h-md, 1500px);
+  }
+}
+@media (min-width: 1280px) {
+  .gx-defer {
+    contain-intrinsic-block-size: auto var(--gx-h-lg, 1500px);
+  }
+}
+
+/* Type. Everything uses the site font (Inter); display text is set heavy and tight. */
+.gx-display {
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-weight: 900;
+  letter-spacing: -0.035em;
+}
+.gx-mono {
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.gx-eyebrow {
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--gx-ink);
+}
+
+.gx-text-silver {
+  background: linear-gradient(180deg, #1c0b33 0%, #0b0414 55%, #3a2756 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.dark .gx-text-silver {
+  background: linear-gradient(180deg, #ffffff 0%, #ece6f6 45%, #9a92aa 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.gx-text-neon {
+  background: linear-gradient(92deg, #a020f0 0%, #8000ff 55%, #6a00d6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.dark .gx-text-neon {
+  background: linear-gradient(92deg, #c000ff 0%, #9b30ff 45%, #8000ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 0 22px rgba(160, 32, 240, 0.5));
+}
+
+/* Text that always sits on imagery or video keeps a fixed light colour. */
+.gx-on-media {
+  color: #fff;
+}
+/* The site gives every heading the theme's text colour (in the base layer); on imagery a heading follows
+   its container instead. Kept in the same layer so explicit colour utilities still win. */
+@layer base {
+  .gx-on-media :is(h1, h2, h3, h4, h5, h6) {
+    color: inherit;
+  }
+}
+/* ...and so do the neon headings and ghost buttons drawn on it, in either theme. */
+.gx-on-media .gx-text-neon {
+  background: linear-gradient(92deg, #c000ff 0%, #9b30ff 45%, #8000ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 0 22px rgba(160, 32, 240, 0.5));
+}
+.gx-on-media .gx-btn-ghost {
+  color: #fff;
+  border-color: rgba(192, 0, 255, 0.55);
+  background: rgba(160, 32, 240, 0.14);
+}
+
+/* Angled HUD corners */
+.gx-clip {
+  clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
+}
+.gx-clip-sm {
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+}
+
+/* Neon outline that follows .gx-clip shapes (draw with a padded wrapper) */
+.gx-frame {
+  position: relative;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(192, 0, 255, 0.85), rgba(75, 0, 130, 0.25) 40%, rgba(155, 48, 255, 0.8));
+}
+
+/* Cards and chips */
+.gx-card {
+  background: var(--gx-surface);
+  border: 1px solid var(--gx-line);
+  box-shadow: var(--gx-shadow);
+}
+.gx-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border: 1px solid var(--gx-line-strong);
+  background: var(--gx-chip);
+  color: var(--gx-ink);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.55rem;
+}
+
+.gx-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.95rem 1.5rem;
+  font-family: var(--font-inter), sans-serif;
+  font-weight: 800;
+  font-size: 0.8rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #fff;
+  background: linear-gradient(135deg, #a020f0, #8000ff);
+  clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+  transition: transform 0.25s ease, filter 0.25s ease;
+}
+.gx-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.12) drop-shadow(0 0 18px rgba(192, 0, 255, 0.55));
+}
+.gx-btn:focus-visible,
+.gx-btn-ghost:focus-visible,
+.gx-btn-outline:focus-visible {
+  outline: 2px solid var(--gx-bright);
+  outline-offset: 3px;
+}
+.gx-btn-ghost {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.95rem 1.5rem;
+  font-family: var(--font-inter), sans-serif;
+  font-weight: 800;
+  font-size: 0.8rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gx-fg);
+  border: 1px solid var(--gx-line-strong);
+  background: var(--gx-chip);
+  backdrop-filter: blur(8px);
+  transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+.gx-btn-ghost:hover {
+  background: rgba(160, 32, 240, 0.16);
+  border-color: var(--gx-glow);
+  transform: translateY(-2px);
+  box-shadow: 0 0 24px rgba(192, 0, 255, 0.3);
+}
+
+/* The hero's outlined pill button (as in the reference layout) */
+.gx-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.8rem 1.25rem;
+  border-radius: 0.6rem;
+  font-family: var(--font-inter), sans-serif;
+  font-weight: 700;
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gx-fg);
+  border: 1px solid rgba(160, 32, 240, 0.75);
+  background: rgba(160, 32, 240, 0.1);
+  box-shadow: 0 0 22px rgba(160, 32, 240, 0.28), inset 0 0 14px rgba(160, 32, 240, 0.14);
+  backdrop-filter: blur(6px);
+  transition: background 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+.gx-btn-outline:hover {
+  background: rgba(160, 32, 240, 0.22);
+  box-shadow: 0 0 34px rgba(192, 0, 255, 0.5), inset 0 0 18px rgba(192, 0, 255, 0.25);
+  transform: translateY(-2px);
+}
+
+/* Hero still frame. Background images rather than <img> tags: a browser downloads an <img>
+   even when CSS hides it, but only fetches the background a rule actually applies, so each
+   visitor gets one picture, for their theme and screen shape. The URLs come from media.ts
+   as custom properties set on the element. */
+.gx-hero-still {
+  background: var(--gx-still-day-portrait) 50% 50% / cover no-repeat;
+}
+.dark .gx-hero-still {
+  background-image: var(--gx-still-night-portrait);
+}
+@media (min-aspect-ratio: 1/1) {
+  .gx-hero-still {
+    background-image: var(--gx-still-day-medium);
+    background-position: 60% 50%;
+  }
+  .dark .gx-hero-still {
+    background-image: var(--gx-still-night-medium);
+  }
+}
+@media (min-aspect-ratio: 1/1) and (min-width: 1281px) {
+  .gx-hero-still {
+    background-image: var(--gx-still-day-large);
+  }
+  .dark .gx-hero-still {
+    background-image: var(--gx-still-night-large);
+  }
+}
+
+/* Hero readability layers: a soft pool behind the copy column and a fade along the floor
+   for the corner labels. Light theme uses white, dark theme uses black. */
+.gx-hero-scrim {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.84) 0%, rgba(255, 255, 255, 0.5) 40%, transparent 64%);
+}
+.dark .gx-hero-scrim {
+  background: linear-gradient(180deg, rgba(8, 8, 8, 0.8) 0%, rgba(8, 8, 8, 0.38) 40%, transparent 62%);
+}
+@media (min-width: 768px) {
+  .gx-hero-scrim {
+    background:
+      radial-gradient(ellipse 44% 62% at 17% 56%, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.62) 46%, transparent 76%),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.42) 0%, transparent 42%);
+  }
+  .dark .gx-hero-scrim {
+    background:
+      radial-gradient(ellipse 44% 62% at 17% 56%, rgba(8, 8, 8, 0.72) 0%, rgba(8, 8, 8, 0.4) 46%, transparent 76%),
+      linear-gradient(90deg, rgba(8, 8, 8, 0.32) 0%, transparent 42%);
+  }
+}
+.gx-hero-floor {
+  background: linear-gradient(0deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.3) 45%, transparent 100%);
+}
+.dark .gx-hero-floor {
+  background: linear-gradient(0deg, rgba(8, 8, 8, 0.7) 0%, rgba(8, 8, 8, 0.25) 45%, transparent 100%);
+}
+
+/* Film grain + scanlines overlays */
+.gx-grain {
+  pointer-events: none;
+  position: absolute;
+  inset: -50%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  opacity: var(--gx-grain);
+  mix-blend-mode: overlay;
+  animation: gx-grain 0.9s steps(4) infinite;
+}
+.gx-scanlines {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 3px);
+  mix-blend-mode: overlay;
+}
+
+/* Ambient section glows */
+.gx-glow-blob {
+  pointer-events: none;
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  opacity: var(--gx-blob);
+}
+
+/* Perspective grid floor. The grid lives on a pseudo-element one cell taller than the floor
+   and slides with transform, which the compositor runs on the GPU; animating
+   background-position instead repainted the whole floor on every frame. */
+.gx-grid-floor {
+  position: absolute;
+  left: -50%;
+  right: -50%;
+  bottom: 0;
+  height: 70%;
+  overflow: hidden;
+  transform: perspective(420px) rotateX(62deg);
+  transform-origin: center top;
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 35%, #000 70%, transparent 100%);
+  opacity: 0.45;
+}
+.gx-grid-floor::before {
+  content: '';
+  position: absolute;
+  inset: -64px 0 0;
+  background-image:
+    linear-gradient(to right, rgba(160, 32, 240, 0.5) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(160, 32, 240, 0.5) 1px, transparent 1px);
+  background-size: 64px 64px;
+  animation: gx-grid-scroll 2.4s linear infinite;
+  will-change: transform;
+}
+
+/* Marquee */
+.gx-marquee {
+  display: flex;
+  width: max-content;
+  animation: gx-marquee var(--gx-marquee-speed, 38s) linear infinite;
+}
+.gx-marquee[data-reverse='true'] {
+  animation-direction: reverse;
+}
+.gx-marquee-wrap:hover .gx-marquee {
+  animation-play-state: paused;
+}
+
+/* On for the first half of each beat, off for the second. Opacity, so the compositor runs it. */
+.gx-blink {
+  animation: gx-blink 1.1s step-end infinite;
+}
+
+.gx-pulse-dot {
+  position: relative;
+}
+.gx-pulse-dot::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 9999px;
+  border: 1px solid currentColor;
+  animation: gx-ring 1.6s ease-out infinite;
+}
+
+.gx-float {
+  animation: gx-float 6s ease-in-out infinite;
+}
+
+/* Scrollbars inside horizontal strips */
+.gx-strip {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(160, 32, 240, 0.6) transparent;
+}
+
+/* Campaign map: hexagonal stage nodes and the reticle that travels between them */
+.gx-hex {
+  clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
+}
+.gx-spin {
+  animation: gx-spin 9s linear infinite;
+}
+
+/* Content easing in as a panel opens */
+.gx-fade-up {
+  animation: gx-fade-up 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+/* A leaderboard row that just arrived */
+.gx-flash {
+  animation: gx-flash 2.2s ease-out backwards;
+}
+
+.gx-seg-fill {
+  transform-origin: left center;
+}
+
+/* Hall of Legends: the spotlight card tilts, with a foil that follows the pointer */
+.gx-legend {
+  --mx: 50%;
+  --my: 50%;
+  --rx: 0deg;
+  --ry: 0deg;
+  position: relative;
+  transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
+  transform-style: preserve-3d;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s ease;
+}
+.gx-legend:hover,
+.gx-legend:focus-visible {
+  box-shadow: 0 30px 60px -30px rgba(128, 0, 255, 0.55);
+}
+.gx-legend-foil {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  mix-blend-mode: color-dodge;
+  background:
+    radial-gradient(circle at var(--mx) var(--my), rgba(255, 255, 255, 0.55), transparent 40%),
+    linear-gradient(115deg, transparent 20%, rgba(255, 119, 245, 0.35) 36%, rgba(128, 214, 255, 0.35) 50%, rgba(192, 0, 255, 0.35) 64%, transparent 80%);
+  background-size: 100% 100%, 220% 220%;
+  background-position: center, var(--mx) var(--my);
+  transition: opacity 0.3s ease;
+}
+.gx-legend:hover .gx-legend-foil,
+.gx-legend:focus-visible .gx-legend-foil {
+  opacity: 1;
+}
+/* The slow sunburst behind a legend's emblem */
+.gx-sunburst {
+  transform: translate(-50%, -50%);
+  animation: gx-sunburst 80s linear infinite;
+}
+.gx-pixels {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 10px 10px;
+}
+
+/* Achievement toast */
+@keyframes gx-toast {
+  0% { opacity: 0; transform: translateY(20px) scale(0.96); }
+  12% { opacity: 1; transform: none; }
+  88% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateY(10px); }
+}
+.gx-toast {
+  animation: gx-toast 4.2s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes gx-grain {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-6%, 4%); }
+  50% { transform: translate(5%, -6%); }
+  75% { transform: translate(-3%, -2%); }
+  100% { transform: translate(0, 0); }
+}
+@keyframes gx-grid-scroll {
+  from { transform: translateY(0); }
+  to { transform: translateY(64px); }
+}
+@keyframes gx-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes gx-blink {
+  0% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+@keyframes gx-ring {
+  from { transform: scale(0.6); opacity: 0.9; }
+  to { transform: scale(2.2); opacity: 0; }
+}
+@keyframes gx-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+@keyframes gx-rise {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes gx-lower-third {
+  from { opacity: 0; transform: translateX(-24px); clip-path: inset(0 100% 0 0); }
+  to { opacity: 1; transform: translateX(0); clip-path: inset(0 0 0 0); }
+}
+@keyframes gx-portrait-in {
+  0% { opacity: 0; transform: scale(1.12); filter: saturate(0) brightness(2) blur(6px); }
+  35% { opacity: 1; }
+  100% { opacity: 1; transform: scale(1.04); filter: saturate(1) brightness(1) blur(0); }
+}
+@keyframes gx-sunburst {
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+@keyframes gx-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes gx-fade-up {
+  from { opacity: 0; transform: translateY(10px); }
+}
+@keyframes gx-flash {
+  from { background-color: rgba(192, 0, 255, 0.42); box-shadow: inset 3px 0 0 #c000ff; }
+}
+
+.gx-rise { animation: gx-rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.gx-lower-third { animation: gx-lower-third 0.75s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.gx-portrait-in { animation: gx-portrait-in 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+
+/* Reveal-on-scroll helper (toggled by data-in from JS) */
+.gx-reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.gx-reveal[data-in='true'] {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gx-root *,
+  .gx-root *::before,
+  .gx-root *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .gx-reveal {
+    opacity: 1;
+    transform: none;
+  }
+  .gx-legend {
+    transform: none !important;
+  }
+}

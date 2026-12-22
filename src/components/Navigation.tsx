@@ -10,10 +10,11 @@ import { useTheme } from 'next-themes';
 import {
   Menu, X, ChevronDown, ChevronRight, Home, User, Layers, Grid, Tag, FileText, Briefcase,
   Monitor, Smartphone, Search, Zap, ShoppingCart, PenTool,
-  Sun, Moon, RefreshCw, Palette, Code, Share2, Star, MessageSquare, Phone,
+  Sun, Moon, RefreshCw, Palette, Code, Share2, Star, MessageSquare, Phone, Gamepad2,
   type LucideIcon,
 } from 'lucide-react';
 import { BRAND_IMAGES } from '@/lib/brandImages';
+import { GAMING_MEDIA, cld } from '@/components/gaming/media';
 
 const serviceCategories = [
   { label: 'Web Design', services: [
@@ -28,6 +29,7 @@ const serviceCategories = [
     { name: 'Shopify Development', href: '/services/shopify-development', icon: ShoppingCart, desc: 'Clean Liquid theme builds', image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=600&q=80' },
     { name: 'WooCommerce Development', href: '/services/woocommerce-development', icon: Code, desc: 'WordPress eCommerce done right', image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80' },
     { name: 'Mobile App Development', href: '/services/mobile-app-development', icon: Smartphone, desc: 'Native and cross-platform apps', image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=600&q=80' },
+    { name: 'Game Development', href: '/gaming', icon: Gamepad2, desc: '3D, mobile & multiplayer games', image: cld(GAMING_MEDIA.posters.kingdomland, 'w_500') },
   ]},
   { label: 'Digital Marketing', services: [
     { name: 'SEO Optimization', href: '/services/search-engine-optimization', icon: Search, desc: 'Dominate search rankings', image: 'https://images.unsplash.com/photo-1562577309-4932fdd64cd1?auto=format&fit=crop&w=600&q=80' },
@@ -259,13 +261,13 @@ export default function Navigation() {
               <div className="absolute inset-0 flex items-center transition-transform duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] group-hover:-translate-x-full">
                 <Image
                   src={BRAND_IMAGES.hoverLogoDark}
-                  alt="VareWeb" width={60} height={60}
+                  alt="" width={60} height={60}
                   style={{ width: 'auto', height: 'auto' }}
                   className=" dark:hidden" priority
                 />
                 <Image
                   src={BRAND_IMAGES.hoverLogo}
-                  alt="VareWeb" width={60} height={60}
+                  alt="" width={60} height={60}
                   style={{ width: 'auto', height: 'auto' }}
                   className="object-cover hidden dark:block" priority
                 />
@@ -336,7 +338,10 @@ export default function Navigation() {
                 Support Center
               </Link>
               <button
+                type="button"
                 onClick={() => setIsOpen(!isOpen)}
+                aria-label={isOpen ? 'Close menu' : 'Open menu'}
+                aria-expanded={isOpen}
                 className={`lg:hidden p-1.5 min-[400px]:p-2 rounded-md transition-colors duration-200 ${
                   scrolled ? 'text-black dark:text-white hover:bg-gray-100 dark:hover:bg-white/[0.06]' : 'text-black dark:text-white hover:bg-black/5 dark:hover:bg-white/10'
                 }`}

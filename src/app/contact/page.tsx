@@ -255,6 +255,19 @@ function ContactContent() {
     }
   }, []);
 
+  // A brief from the game forge on /gaming arrives through sessionStorage.
+  // Read on the first frame (not during render) so the server HTML still matches.
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => {
+      const brief = sessionStorage.getItem('gx-brief');
+      if (!brief) return;
+      sessionStorage.removeItem('gx-brief');
+      setCurrentService('Game Development');
+      setFormData((f) => ({ ...f, message: brief }));
+    });
+    return () => cancelAnimationFrame(frame);
+  }, []);
+
   useEffect(() => {
     const num1 = Math.floor(Math.random() * 10) + 1;
     const num2 = Math.floor(Math.random() * 10) + 1;
@@ -275,7 +288,7 @@ function ContactContent() {
   const phoneField = usePhoneField(formData.phone, (phone) => setFormData((f) => ({ ...f, phone })), { required: true });
 
   const timeSlots = ['9:00 AM', '10:00 AM', '11:00 AM', '1:00 PM', '2:00 PM', '3:00 PM', '4:00 PM', '5:00 PM'];
-  const serviceOptions = ['Web Design', 'Logo Design', 'Digital Marketing', 'SEO Optimization', 'eCommerce', 'Custom Software', 'Mobile App Development', 'GHL Development & Automation', 'Not Sure Yet'];
+  const serviceOptions = ['Web Design', 'Logo Design', 'Digital Marketing', 'SEO Optimization', 'eCommerce', 'Custom Software', 'Mobile App Development', 'GHL Development & Automation', 'Game Development','AI Chatbot', 'Brand Strategy', 'UI/UX Design' , 'Not Sure Yet'];
   const budgetOptions = ['Under $500','$500 – $1,000', '$1,500 – $5,000', '$5,000 – $15,000', '$15,000 – $50,000', '$50,000+'];
   const timelineOptions = ['ASAP', 'Within 1 Month', '1 to 3 Months', '3 to 6 Months', 'Just Exploring'];
   const howFoundOptions = ['Google Search', 'Referral', 'Social Media', 'LinkedIn', 'Pigeon','Other'];
@@ -484,7 +497,7 @@ function ContactContent() {
         </section>
 
         {/* ─── Contact Content ─── */}
-        <section ref={contentRef} className="py-24 sm:py-32 mesh-gradient-dark relative overflow-hidden">
+        <section id="contact-form" ref={contentRef} className="py-24 sm:py-32 mesh-gradient-dark relative overflow-hidden">
           <div className="absolute inset-0 bg-background/50 backdrop-blur-3xl" />
 
           <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

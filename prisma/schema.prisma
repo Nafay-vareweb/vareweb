@@ -931,3 +931,25 @@ model AuditLog {
   @@index([createdAt])
   @@index([actorId])
 }
+
+// Global high scores for Rift Runner, the arcade game on /gaming (see
+// src/lib/server/arcade.ts). One row per run: the id comes from the signed
+// run token, so a run that goes on into endless mode raises its own entry
+// instead of adding another. Players give 1–3 initials only; no IP address
+// or other personal data is stored.
+model ArcadeScore {
+  id        String   @id @db.VarChar(32)
+  name      String   @db.VarChar(3)
+  score     Int
+  wave      Int
+  kills     Int      @default(0)
+  ship      String   @db.VarChar(16)
+  won       Boolean  @default(false)
+  // Seconds of play the game reported for the run.
+  seconds   Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([score])
+  @@index([updatedAt])
+}
