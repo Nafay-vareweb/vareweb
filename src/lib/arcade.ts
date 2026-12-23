@@ -1,4 +1,4 @@
-// Rift Runner's global leaderboard (the arcade on /gaming): what the board
+// Rift Runner's global leaderboard (the arcade on /services/game-development): what the board
 // looks like and what a posted score must pass. Shared by the game, for
 // instant feedback, and by the score API, which makes the real check.
 

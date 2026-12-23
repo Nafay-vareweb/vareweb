@@ -136,32 +136,52 @@ export default function PortalHero() {
 
     // three.js and the world are about 1 MB of script plus shader compiles. The still frame is
     // the same scene, so the page paints and becomes usable first, and the world boots on the
-    // visitor's first scroll, touch, key or mouse move (it fades in over the still).
+    // visitor's first scroll, touch, key or mouse move, or (on a desktop or laptop) once the page
+    // has loaded and gone idle, whichever comes first. It fades in over the still.
     let booted = false;
     const boot = () => {
       if (booted) return;
       booted = true;
       for (const type of INTENT_EVENTS) window.removeEventListener(type, boot);
       import('./voxelWorld')
-        .then(({ createVoxelWorld }) => {
+        .then(async ({ createVoxelWorld }) => {
           const canvas = canvasRef.current;
+          if (cancelled || !canvas) return;
+          // Built in steps, so the page stays responsive meanwhile.
+          const world = await createVoxelWorld(canvas, { lowPower, theme: isDarkRef.current ? 'dark' : 'light' });
           const stage = stageRef.current;
-          if (cancelled || !canvas || !stage) return;
-          try {
-            const world = createVoxelWorld(canvas, { lowPower, theme: isDarkRef.current ? 'dark' : 'light' });
-            worldRef.current = world;
-            world.resize(stage.clientWidth, stage.clientHeight);
-            world.start();
-            world.ready.then(() => !cancelled && setMode('webgl'));
-          } catch {
-            setMode('fallback');
-          }
+          if (cancelled || !stage) return world.dispose();
+          worldRef.current = world;
+          // The theme may have been switched while it was being built.
+          world.setTheme(isDarkRef.current ? 'dark' : 'light', true);
+          world.resize(stage.clientWidth, stage.clientHeight);
+          world.start();
+          world.ready.then(() => !cancelled && setMode('webgl'));
         })
         .catch(() => !cancelled && setMode('fallback'));
     };
     // Already scrolled (a reload or a back navigation): the visitor is mid-page, boot now.
     if (window.scrollY > 0) boot();
     else for (const type of INTENT_EVENTS) window.addEventListener(type, boot, { passive: true });
+
+    // No input yet: on a desktop or laptop, boot anyway once the page has loaded and the browser
+    // is idle, so the hero comes alive for someone who is only reading. It waits while the tab is
+    // in the background. Phones and low-end machines wait for the first input (on a phone that
+    // is the first touch to scroll, almost at once), sparing their battery, data and CPU, as does
+    // a browser that asks to save data.
+    const conn = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+    const autoBoot = !booted && !lowPower && !conn?.saveData && !/2g$/.test(conn?.effectiveType ?? '');
+    const hasIdle = typeof window.requestIdleCallback === 'function';
+    let idleId = 0;
+    const queueBoot = () => {
+      if (booted || idleId || document.visibilityState !== 'visible' || document.readyState !== 'complete') return;
+      idleId = hasIdle ? window.requestIdleCallback(boot, { timeout: 2500 }) : window.setTimeout(boot, 500);
+    };
+    if (autoBoot) {
+      window.addEventListener('load', queueBoot);
+      document.addEventListener('visibilitychange', queueBoot);
+      queueBoot();
+    }
 
     const stage = stageRef.current;
     const ro = new ResizeObserver(() => {
@@ -176,6 +196,12 @@ export default function PortalHero() {
     return () => {
       cancelled = true;
       for (const type of INTENT_EVENTS) window.removeEventListener(type, boot);
+      window.removeEventListener('load', queueBoot);
+      document.removeEventListener('visibilitychange', queueBoot);
+      if (idleId) {
+        if (hasIdle) window.cancelIdleCallback(idleId);
+        else window.clearTimeout(idleId);
+      }
       ro.disconnect();
       window.removeEventListener('pointermove', onPointer);
       worldRef.current?.dispose();
@@ -314,7 +340,7 @@ export default function PortalHero() {
       ))}
       <div
         ref={stageRef}
-        className="sticky w-full overflow-hidden bg-(--gx-bg)"
+        className="gx-hero-ui sticky w-full overflow-hidden bg-(--gx-bg)"
         style={{ top: 'var(--vareweb-banner-h, 0px)', height: 'calc(100svh - var(--vareweb-banner-h, 0px))' }}
       >
         {/* Still frame: shown until the world is running, and as the fallback. A CSS background
@@ -333,7 +359,11 @@ export default function PortalHero() {
         />
 
         {/* Readability scrim behind the copy (left on wide screens, top on phones) */}
-        <div ref={scrimRef} className="gx-hero-scrim pointer-events-none absolute inset-0 z-[3]" />
+        <div ref={scrimRef} className="pointer-events-none absolute inset-0 z-[3]">
+          <div className="gx-hero-scrim absolute inset-0" />
+          {/* Light theme: a soft light band under the site header, which sits on the world at the top of the page */}
+          <div className="gx-hero-top absolute inset-x-0 top-0 h-24 md:h-32" />
+        </div>
         <div className="pointer-events-none absolute inset-0 z-[4] overflow-hidden">
           <div className="gx-grain" />
         </div>

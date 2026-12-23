@@ -1,4 +1,4 @@
-// RIFT RUNNER: a three.js arcade shooter built for the /gaming page.
+// RIFT RUNNER: a three.js arcade shooter built for the /services/game-development page.
 // Pick a ship, fly down the rift, shoot drones, crystals and hunters, thread
 // the laser fences, draft an upgrade after every wave and beat the Warden at
 // the end of each of the three sectors to seal the rift. Loaded on demand;

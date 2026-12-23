@@ -57,7 +57,7 @@ export default function Footer() {
     technology: [
       { label: 'What We Build', href: '/services' },
       { label: 'Success Stories', href: '/portfolio' },
-      { label: 'Game Studio', href: '/gaming' },
+      { label: 'Game Studio', href: '/services/game-development' },
       { label: 'Innovation Lab', href: '/newsletter' },
     ],
     contact: [

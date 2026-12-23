@@ -1,4 +1,4 @@
-// Page achievements: small rewards for exploring the /gaming page. Unlocks are kept
+// Page achievements: small rewards for exploring the /services/game-development page. Unlocks are kept
 // in localStorage and announced with a window event that the toast layer listens to.
 
 export type AchievementId =

@@ -84,6 +84,8 @@ const nextConfig: NextConfig = {
 
   async redirects() {
     return [
+      // The game development page used to live at /gaming.
+      { source: "/gaming", destination: "/services/game-development", permanent: true },
       { source: "/blog", destination: "/blogs", permanent: true },
       { source: "/blog/:slug", destination: "/blogs/:slug", permanent: true },
       {

@@ -213,6 +213,13 @@ const organizationSchema = {
         "@type": "Offer",
         itemOffered: {
           "@type": "Service",
+          name: "Game Development",
+        },
+      },
+      {
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
           name: "Brand Identity Design",
         },
       },

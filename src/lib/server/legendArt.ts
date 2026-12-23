@@ -1,6 +1,6 @@
 import { LEGENDS } from '@/components/gaming/legendsData';
 
-// Hall of Legends portraits for the /gaming page, found by name in Cloudinary.
+// Hall of Legends portraits for the /services/game-development page, found by name in Cloudinary.
 //
 // To add or replace a portrait, upload an image to the Cloudinary folder
 // vareweb/gaming/legends and give the file the legend's name (its id in LEGENDS):
@@ -21,7 +21,7 @@ const FOLDER = 'vareweb/gaming/legends';
 // (legendAt in src/components/gaming/media.ts), so keep that part as it is.
 const TRANSFORM = 'c_fill,g_auto,ar_5:7/c_limit,w_1000/f_auto,q_auto:good';
 
-/** Keep in step with `revalidate` in src/app/gaming/page.tsx. */
+/** Keep in step with `revalidate` in src/app/services/game-development/page.tsx. */
 const REVALIDATE_SECONDS = 600;
 
 type Resource = { public_id: string; display_name?: string; resource_type: string; created_at: string; secure_url: string };

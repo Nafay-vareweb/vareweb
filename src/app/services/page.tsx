@@ -10,7 +10,7 @@ import {
   ArrowRight, Layers, Code, Zap, TrendingUp, CheckCircle,
   Code2, Server, Cloud, BarChart3, Star, Target,
   Stethoscope, Landmark, GraduationCap, Building2, UtensilsCrossed, Plane, Cpu,
-  Wrench, Workflow, Share2, MessageSquare, Mic, Headphones,
+  Wrench, Workflow, Share2, MessageSquare, Mic, Headphones, Gamepad2,
 } from 'lucide-react';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -180,6 +180,22 @@ export const services = [
        'Ongoing maintenance and performance monitoring',
      ],
    },
+  {
+    icon: Gamepad2,
+    title: 'Game Development',
+    slug: 'game-development',
+    category: 'Web Development',
+    desc: 'We design and develop games for PC, mobile and the web in Unreal Engine, Unity and WebGL: 3D action, fighting and arcade, multiplayer and metaverse worlds. One team takes your game from the first sketch to launch day.',
+    desc2: 'Watch our showreel and play the arcade game we built for our game studio page: the same craft goes into every client project, from prototype to live updates.',
+    color: 'from-violet-600 to-fuchsia-600',
+    features: [
+      'Full-cycle development, from concept and prototype to launch',
+      '3D action, fighting and arcade games',
+      'Multiplayer, leaderboards and game servers',
+      'iOS, Android and WebGL browser games',
+      'Game art, UI, animation and VFX',
+    ],
+  },
   {
     icon: Share2,
     title: 'Social Media Management',

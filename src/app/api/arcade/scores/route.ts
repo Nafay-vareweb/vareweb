@@ -7,7 +7,7 @@ import { readRunToken } from '@/lib/server/arcadeToken';
 import { ARCADE_POST_RULE, getBoards, postRun } from '@/lib/server/arcade';
 import { ARCADE_SHIPS, RUN_LIMITS, cleanInitials, initialsProblem, runProblem } from '@/lib/arcade';
 
-// Public: Rift Runner's global leaderboard on /gaming. GET is polled by every
+// Public: Rift Runner's global leaderboard on /services/game-development. GET is polled by every
 // visitor watching the arcade and is answered from a short in-memory cache
 // (src/lib/server/arcade.ts). POST adds a run, which must carry the token the
 // run was started with (/api/arcade/run) and add up for the time it took.

@@ -1,4 +1,4 @@
-// The /gaming hero world. An original voxel scene laid out like the reference shot:
+// The /services/game-development hero world. An original voxel scene laid out like the reference shot:
 // a hooded builder and a fox stand on a grass hill above a lava pool, facing a huge
 // riftstone portal. Through the portal you see a second world: a floating castle at
 // sunset. Scrolling pushes the camera past the builder and through the portal.
@@ -1170,7 +1170,14 @@ const smooth = (a: number, b: number, x: number) => {
 };
 
 // ------------------------------------------------------------------ the world
-export function createVoxelWorld(canvas: HTMLCanvasElement, opts: { lowPower: boolean; theme: WorldTheme }): VoxelWorld {
+// Hands the main thread back to the browser between the heavy steps of building the world,
+// so a tap or a key pressed meanwhile is answered at once instead of after the whole build.
+function yieldToMain() {
+  const scheduler = (globalThis as { scheduler?: { yield?: () => Promise<void> } }).scheduler;
+  return scheduler?.yield ? scheduler.yield() : new Promise<void>((resolve) => setTimeout(resolve, 0));
+}
+
+export async function createVoxelWorld(canvas: HTMLCanvasElement, opts: { lowPower: boolean; theme: WorldTheme }): Promise<VoxelWorld> {
   const { lowPower } = opts;
   const shadows = !lowPower;
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
@@ -1191,6 +1198,7 @@ export function createVoxelWorld(canvas: HTMLCanvasElement, opts: { lowPower: bo
 
   // Textures
   const atlas = buildAtlas();
+  await yieldToMain();
   const setupTex = (tex: THREE.Texture, srgb = true) => {
     tex.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace;
     tex.magFilter = THREE.NearestFilter;
@@ -1270,6 +1278,7 @@ export function createVoxelWorld(canvas: HTMLCanvasElement, opts: { lowPower: bo
 
   const worldA = gridToGroup(buildWorldA(), matA, shadows);
   sceneA.add(worldA);
+  await yieldToMain();
 
   const islandTL = gridToGroup(
     buildIsland(4.6, 8, 11, (g) => {
@@ -1300,6 +1309,7 @@ export function createVoxelWorld(canvas: HTMLCanvasElement, opts: { lowPower: bo
   const islandFar2 = gridToGroup(buildIsland(3.6, 6, 47), matA, false);
   islandFar2.position.set(25, 22, -28);
   sceneA.add(islandFar2);
+  await yieldToMain();
 
   // Day clouds: flat blocky slabs, hidden at night.
   const cloudMat = track(new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xffffff, emissiveIntensity: 0.25, transparent: true, opacity: 0.92, roughness: 1, fog: false }));
@@ -1342,6 +1352,7 @@ export function createVoxelWorld(canvas: HTMLCanvasElement, opts: { lowPower: bo
   owl.group.scale.setScalar(1.2);
   const actors = [hero, fox, golem, owl];
   actors.forEach((a) => sceneA.add(a.group));
+  await yieldToMain();
 
   // Lights
   const hemi = new THREE.HemisphereLight(0xffffff, 0x000000, 1);
@@ -1552,7 +1563,9 @@ export function createVoxelWorld(canvas: HTMLCanvasElement, opts: { lowPower: bo
   skyB.frustumCulled = false;
   skyB.renderOrder = -1;
   sceneB.add(skyB);
+  await yieldToMain();
   sceneB.add(gridToGroup(buildWorldB(), matB, false));
+  await yieldToMain();
   const lakeUniforms = { uSunDir: { value: sunDirB }, uTime: { value: 0 }, uFog: { value: fogB } };
   const lake = new THREE.Mesh(
     track(new THREE.PlaneGeometry(420, 260)),
@@ -1661,7 +1674,39 @@ export function createVoxelWorld(canvas: HTMLCanvasElement, opts: { lowPower: bo
     `,
   });
   composer.addPass(fx);
-  composer.addPass(new OutputPass());
+  const output = new OutputPass();
+  composer.addPass(output);
+
+  // Shaders compile slowly on some GPUs (on Windows each one is translated to HLSL), and the
+  // first frame waited on every program in turn: the page froze for seconds (about 7 s on an
+  // Intel HD 530). Compile them all up front instead. With KHR_parallel_shader_compile the
+  // browser compiles in the background and the page stays responsive; frames start once
+  // they are done. Each material is compiled for the target it draws to, so the programs
+  // match the ones rendering asks for: the scenes and passes draw into render targets, the
+  // output pass draws to the screen. (Shadow depth programs still compile on the first frame.)
+  await yieldToMain();
+  const compiled = (() => {
+    // The full-screen triangle the passes draw with (as three's FullScreenQuad builds it).
+    const tri = new THREE.BufferGeometry();
+    tri.setAttribute('position', new THREE.Float32BufferAttribute([-1, 3, 0, -1, -1, 0, 3, -1, 0], 3));
+    tri.setAttribute('uv', new THREE.Float32BufferAttribute([0, 2, 0, 0, 2, 0], 2));
+    const quadCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+    const offscreen = new THREE.Scene();
+    for (const m of [bloom.materialHighPassFilter, ...bloom.separableBlurMaterials, bloom.compositeMaterial, bloom.blendMaterial, fx.material]) {
+      offscreen.add(new THREE.Mesh(tri, m));
+    }
+    // OutputPass sets these defines on its first render (sRGB output, ACES tone mapping);
+    // setting them now lets it compile here, and its first render then reuses the program.
+    output.material.defines = { SRGB_TRANSFER: '', ACES_FILMIC_TONE_MAPPING: '' };
+    const onscreen = new THREE.Scene().add(new THREE.Mesh(tri, output.material));
+    renderer.setRenderTarget(rtB);
+    const jobs = [renderer.compileAsync(sceneA, camera), renderer.compileAsync(sceneB, camB), renderer.compileAsync(offscreen, quadCam)];
+    renderer.setRenderTarget(null);
+    jobs.push(renderer.compileAsync(onscreen, quadCam));
+    return Promise.all(jobs)
+      .catch(() => {})
+      .finally(() => tri.dispose());
+  })();
 
   // Path curves
   const posCurve = new THREE.CatmullRomCurve3(KEYS.map((k) => new THREE.Vector3(...k.pos)), false, 'centripetal');
@@ -1699,6 +1744,16 @@ export function createVoxelWorld(canvas: HTMLCanvasElement, opts: { lowPower: bo
   let raf = 0;
   let last = performance.now();
   let time = 0;
+  // Frames start once the shaders have compiled (see `compiled`).
+  let warm = false;
+  const loop = () => {
+    last = performance.now();
+    raf = requestAnimationFrame(frame);
+  };
+  compiled.then(() => {
+    warm = true;
+    if (running) loop();
+  });
   let resolveReady: () => void = () => {};
   const ready = new Promise<void>((res) => {
     resolveReady = res;
@@ -1920,8 +1975,7 @@ export function createVoxelWorld(canvas: HTMLCanvasElement, opts: { lowPower: bo
     start() {
       if (running) return;
       running = true;
-      last = performance.now();
-      raf = requestAnimationFrame(frame);
+      if (warm) loop();
     },
     stop() {
       running = false;

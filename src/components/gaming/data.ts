@@ -1,4 +1,4 @@
-// Content for the /gaming page. Everything here is taken from the studio's
+// Content for the /services/game-development page. Everything here is taken from the studio's
 // own showreel (GAMING_MEDIA.reel): chapter times were measured from the
 // reel's title cards, and the copy only describes what the footage shows.
 

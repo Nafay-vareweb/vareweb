@@ -1,4 +1,4 @@
-// The /gaming page's images and reel, hosted on Cloudinary (asset folder vareweb/gaming)
+// The /services/game-development page's images and reel, hosted on Cloudinary (asset folder vareweb/gaming)
 // instead of /public. The URLs are versioned, so browsers and the CDN cache them for
 // good: to change one, upload a new version and update its URL here.
 //
@@ -36,6 +36,12 @@ export const GAMING_MEDIA = {
   reel: `${CDN}/video/upload/v1797953620/vareweb/gaming/showreel.mp4`,
   /** The hero's still frame per theme and screen shape; CSS picks one, so only that one downloads. */
   heroStill: { day: heroSizes(HERO_DAY), night: heroSizes(HERO_NIGHT) },
+  /**
+   * The services menu's preview: the night portal with the castle inside, the builder and the fox
+   * in front. A full-height slice centred on the portal, in the panel's tall 1:2 shape (about
+   * 210×420 on screen), at 420×840 so it stays sharp on 2× screens.
+   */
+  menuImage: cld(HERO_NIGHT, 'c_crop,w_516,h_1032,x_928,y_0/w_420'),
   /** 1200×630 JPEG for link previews (og:image). */
   shareImage: HERO_NIGHT.replace('/image/upload/', '/image/upload/c_fill,w_1200,h_630/q_auto,f_jpg/'),
   /** 1024×576 frames from each game's chapter of the reel. */

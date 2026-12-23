@@ -255,7 +255,7 @@ function ContactContent() {
     }
   }, []);
 
-  // A brief from the game forge on /gaming arrives through sessionStorage.
+  // A brief from the game forge on /services/game-development arrives through sessionStorage.
   // Read on the first frame (not during render) so the server HTML still matches.
   useEffect(() => {
     const frame = requestAnimationFrame(() => {

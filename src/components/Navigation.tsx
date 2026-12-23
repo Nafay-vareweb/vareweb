@@ -14,7 +14,7 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import { BRAND_IMAGES } from '@/lib/brandImages';
-import { GAMING_MEDIA, cld } from '@/components/gaming/media';
+import { GAMING_MEDIA } from '@/components/gaming/media';
 
 const serviceCategories = [
   { label: 'Web Design', services: [
@@ -29,7 +29,7 @@ const serviceCategories = [
     { name: 'Shopify Development', href: '/services/shopify-development', icon: ShoppingCart, desc: 'Clean Liquid theme builds', image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=600&q=80' },
     { name: 'WooCommerce Development', href: '/services/woocommerce-development', icon: Code, desc: 'WordPress eCommerce done right', image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80' },
     { name: 'Mobile App Development', href: '/services/mobile-app-development', icon: Smartphone, desc: 'Native and cross-platform apps', image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=600&q=80' },
-    { name: 'Game Development', href: '/gaming', icon: Gamepad2, desc: '3D, mobile & multiplayer games', image: cld(GAMING_MEDIA.posters.kingdomland, 'w_500') },
+    { name: 'Game Development', href: '/services/game-development', icon: Gamepad2, desc: '3D, mobile & multiplayer games', image: GAMING_MEDIA.menuImage },
   ]},
   { label: 'Digital Marketing', services: [
     { name: 'SEO Optimization', href: '/services/search-engine-optimization', icon: Search, desc: 'Dominate search rankings', image: 'https://images.unsplash.com/photo-1562577309-4932fdd64cd1?auto=format&fit=crop&w=600&q=80' },

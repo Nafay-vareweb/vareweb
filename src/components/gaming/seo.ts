@@ -1,8 +1,9 @@
-// Shared by the /gaming layout (meta tags) and page (structured data), so both say the same thing.
+// Shared by the game development page's layout (meta tags) and page (structured data), so both
+// say the same thing. The page lives at src/app/services/game-development (/gaming redirects there).
 import { GAMING_MEDIA } from './media';
 
 export const GAMING_SEO = {
-  url: 'https://vareweb.com/gaming',
+  url: 'https://vareweb.com/services/game-development',
   /** 65 characters: fits a Google result title. */
   title: 'Game Development Studio: 3D, Mobile & Multiplayer Games | Vareweb',
   /** 158 characters: fits a Google result snippet. */

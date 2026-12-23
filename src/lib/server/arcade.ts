@@ -3,7 +3,7 @@ import { prisma } from '@/lib/prisma';
 import type { RateLimitRule } from '@/lib/server/rateLimit';
 import { BOARD_SIZE, RECENT_SIZE, WEEK_MS, type ArcadeShip, type BoardEntry, type Boards } from '@/lib/arcade';
 
-// Rift Runner's global leaderboard (the arcade on /gaming), kept in the
+// Rift Runner's global leaderboard (the arcade on /services/game-development), kept in the
 // ArcadeScore table. Every visitor watching the arcade polls it, so a read is
 // cached in memory for a few seconds and a failure (for example, before the
 // table has been created) is remembered for a while: the database sees a few

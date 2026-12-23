@@ -1,4 +1,4 @@
-/* /gaming page styles. Everything is scoped under .gx-root so none of it leaks
+/* /services/game-development page styles. Everything is scoped under .gx-root so none of it leaks
    into the rest of the site. The page follows the site theme: light by default,
    dark when <html> carries the .dark class (next-themes). Brand palette:
    neon #A020F0, electric #8000FF, bright #9B30FF, deep #4B0082,
@@ -292,19 +292,45 @@
   }
 }
 
-/* Hero readability layers: a soft pool behind the copy column and a fade along the floor
-   for the corner labels. Light theme uses white, dark theme uses black. */
+/* The hero's copy and corner labels sit on the 3D world, which is bright by day, so in both
+   themes they are light text on a dark pool (white text on a white haze washed out). The
+   colour variables are swapped for this subtree, and gradient headings use their on-dark look. */
+.gx-hero-ui {
+  --gx-fg: #ffffff;
+  --gx-fg-2: rgba(255, 255, 255, 0.86);
+  --gx-fg-3: rgba(255, 255, 255, 0.64);
+  text-shadow: 0 1px 14px rgba(13, 7, 22, 0.55);
+}
+.gx-hero-ui .gx-text-silver {
+  background: linear-gradient(180deg, #ffffff 0%, #ece6f6 45%, #9a92aa 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-shadow: none;
+}
+.gx-hero-ui .gx-text-neon {
+  background: linear-gradient(92deg, #c000ff 0%, #9b30ff 45%, #8000ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 0 22px rgba(160, 32, 240, 0.5));
+  text-shadow: none;
+}
+
+/* Hero readability layers: a dark pool behind the copy column and a fade along the floor
+   for the corner labels. By day the pool is deep violet and fades out over the top strip,
+   so the site header's dark links stay readable on the sky above it. */
 .gx-hero-scrim {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.84) 0%, rgba(255, 255, 255, 0.5) 40%, transparent 64%);
+  background: linear-gradient(180deg, rgba(13, 7, 22, 0.84) 0%, rgba(13, 7, 22, 0.62) 45%, transparent 78%);
+  mask-image: linear-gradient(180deg, transparent 0, #000 7rem);
 }
 .dark .gx-hero-scrim {
   background: linear-gradient(180deg, rgba(8, 8, 8, 0.8) 0%, rgba(8, 8, 8, 0.38) 40%, transparent 62%);
+  mask-image: none;
 }
 @media (min-width: 768px) {
   .gx-hero-scrim {
     background:
-      radial-gradient(ellipse 44% 62% at 17% 56%, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.62) 46%, transparent 76%),
-      linear-gradient(90deg, rgba(255, 255, 255, 0.42) 0%, transparent 42%);
+      radial-gradient(ellipse 46% 64% at 17% 56%, rgba(13, 7, 22, 0.8) 0%, rgba(13, 7, 22, 0.52) 48%, transparent 78%),
+      linear-gradient(90deg, rgba(13, 7, 22, 0.45) 0%, transparent 45%);
   }
   .dark .gx-hero-scrim {
     background:
@@ -312,8 +338,14 @@
       linear-gradient(90deg, rgba(8, 8, 8, 0.32) 0%, transparent 42%);
   }
 }
+.gx-hero-top {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.45) 55%, transparent 100%);
+}
+.dark .gx-hero-top {
+  display: none;
+}
 .gx-hero-floor {
-  background: linear-gradient(0deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.3) 45%, transparent 100%);
+  background: linear-gradient(0deg, rgba(13, 7, 22, 0.7) 0%, rgba(13, 7, 22, 0.26) 45%, transparent 100%);
 }
 .dark .gx-hero-floor {
   background: linear-gradient(0deg, rgba(8, 8, 8, 0.7) 0%, rgba(8, 8, 8, 0.25) 45%, transparent 100%);
